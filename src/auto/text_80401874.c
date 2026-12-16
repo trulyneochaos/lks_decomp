@@ -2415,6 +2415,210 @@ void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on)
     }
 }
 
+extern const char lbl_804CBC28[];
+#pragma push
+#pragma use_lmw_stmw on
+void hidh_l2cif_data_ind_80403158(unsigned int handle, unsigned char *p_buf, unsigned char *p_cb)
+{
+    unsigned char *p;
+    unsigned char *p_hcon;
+    unsigned char i;
+    int n;
+    int tcid;
+    int psh;
+    unsigned char *base;
+
+    base = hh_cb;
+    i = 0;
+    p = p_buf + *(unsigned short *)(p_buf + 8 - 4);
+    for (n = 0; n < 4; n++) {
+        S402F60_ *p1 = (S402F60_ *)base + i;
+        if (p1->used && p1->st && (handle == p1->a || handle == p1->b)) break;
+        i++;
+        p1 = (S402F60_ *)base + i;
+        if (p1->used && p1->st && (handle == p1->a || handle == p1->b)) break;
+        i++;
+        p1 = (S402F60_ *)base + i;
+        if (p1->used && p1->st && (handle == p1->a || handle == p1->b)) break;
+        i++;
+        p1 = (S402F60_ *)base + i;
+        if (p1->used && p1->st && (handle == p1->a || handle == p1->b)) break;
+        i++;
+    }
+    if (i != 0x10)
+        p_hcon = (unsigned char *)&((S402F60_ *)base)[i].st;
+    else
+        p_hcon = 0;
+    if (p_hcon == 0) {
+        if (hh_cb[0x401] >= 2)
+            ((void (*)(int, const char *, int))LogMsg_1)(0x1e0001, lbl_804CBC28, 0);
+        GKI_freebuf(p_buf);
+        return;
+    }
+    tcid = p[0];
+    psh = (tcid >> 4) & 0xf;
+    tcid &= 0xf;
+    *(unsigned short *)(p_buf + 4) += 1;
+    *(unsigned short *)(p_buf + 2) -= 1;
+    if (tcid < 10) {
+        if (tcid == 1) {
+            if (psh == 5)
+                p = 0;
+            goto do_3;
+        }
+        if (tcid == 2) {
+        do_3:
+            if (handle == *(unsigned short *)(p_hcon + 0x16))
+                (*(void (**)(int, int, unsigned char *, unsigned char *))(hh_cb + 0x340))(i, 3, p_buf + 8, p_buf);
+            return;
+        }
+        if (tcid != 0) {
+            if (hh_cb[0x401] >= 4)
+                ((void (*)(int, const char *))LogMsg_0)(0x1e0003, lbl_804CB8B4);
+            return;
+        }
+        if (psh == 5) {
+            if (*(unsigned short *)(p_hcon + 0x14) == 0 && *(unsigned short *)(p_hcon + 0x16) == 0) {
+                p_hcon[0x10] = 5;
+                if (*(unsigned short *)(p_hcon + 0x16) != 0)
+                    L2CA_DisconnectReq((void *)*(unsigned short *)(p_hcon + 0x16));
+                if (*(unsigned short *)(p_hcon + 0x14) != 0)
+                    L2CA_DisconnectReq((void *)*(unsigned short *)(p_hcon + 0x14));
+            } else {
+                p_hcon[0x10] = 0;
+            }
+            (*(void (**)(int, int, int, int))(hh_cb + 0x340))(i, 8, 0, 0);
+            GKI_freebuf(p_buf);
+            return;
+        }
+        (*(void (**)(int, int, int, int))(hh_cb + 0x340))(i, 7, 0, 0);
+        GKI_freebuf(p_buf);
+        return;
+    }
+    if (tcid == 10) {
+        if (handle == *(unsigned short *)(p_hcon + 0x16))
+            (*(void (**)(int, int, unsigned char *, unsigned char *))(hh_cb + 0x340))(i, 3, p_buf + 8, p_buf);
+        return;
+    }
+    if (tcid == 12) {
+        (*(void (**)(int, int, unsigned char, unsigned char *))(hh_cb + 0x340))(i, 6, p[1], p_buf);
+        return;
+    }
+    if (hh_cb[0x401] >= 4)
+        ((void (*)(int, const char *))LogMsg_0)(0x1e0003, lbl_804CB8B4);
+}
+#pragma pop
+extern void *GKI_getpoolbuf(int pool_id);
+int hidh_conn_snd_data(int dhandle, int trans_type, int param, int data, int rpt_id, void *buf)
+{
+    unsigned char *p_hcon = hh_cb + dhandle * 0x34;
+    unsigned char *p;
+    void *p_buf;
+    unsigned short lcid;
+    int pool_id;
+    int type = 0;
+    int fDone = 0;
+    int nrtx = 0;
+    int len1, len2;
+    int out_len;
+
+    if ((p_hcon[0x11] & 0x40) == 0)
+        return 8;
+    if (rpt_id != 0) {
+        GKI_freebuf(buf);
+        return 8;
+    }
+    if (trans_type == 1) {
+        lcid = *(unsigned short *)(p_hcon + 0x14);
+        pool_id = 2;
+    } else if (trans_type < 4) {
+        return 5;
+    } else if (trans_type == 0xa) {
+        lcid = *(unsigned short *)(p_hcon + 0x16);
+        pool_id = 2;
+    } else {
+        lcid = *(unsigned short *)(p_hcon + 0x16);
+        pool_id = 2;
+    }
+    if (trans_type == 9)
+        type = 1;
+    else if (trans_type == 4 && (param & 8))
+        type = 2;
+
+    len1 = data & 0xff;
+    len2 = (data >> 8) & 0xff;
+    out_len = param & 0xf;
+    nrtx = 9;
+
+    do {
+        if (buf != 0) {
+            if (param & 0xf) {
+                p_buf = GKI_getpoolbuf(pool_id);
+                if (p_buf == 0)
+                    return 3;
+                *(unsigned short *)((char *)p_buf + 4) = nrtx;
+                nrtx = 0;
+                fDone = 0;
+                p = (unsigned char *)p_buf + 8;
+            } else {
+                unsigned short max_len = *(unsigned short *)(p_hcon + 0x18) - 1;
+                len2 = *(unsigned short *)((char *)buf + 2);
+                if (len2 <= max_len) {
+                    p_buf = GKI_getpoolbuf(pool_id);
+                    if (p_buf == 0)
+                        return 3;
+                    *(unsigned short *)((char *)p_buf + 4) = nrtx;
+                    p = (unsigned char *)p_buf + 8;
+                    out_len = max_len;
+                    fDone = 1;
+                } else {
+                    p_buf = buf;
+                    out_len = len2;
+                    *(unsigned short *)((char *)buf + 4) -= 1;
+                    p = (unsigned char *)buf + 8;
+                }
+            }
+        } else {
+            p_buf = buf;
+            out_len = *(unsigned short *)((char *)buf + 4);
+            *(unsigned short *)((char *)buf + 4) -= 1;
+            p = (unsigned char *)buf + *(unsigned short *)((char *)buf + 4) + 8;
+            fDone = 0;
+        }
+
+        *p++ = (unsigned char)((dhandle << 4) | (param & 0xf));
+        if (dhandle == 4 && rpt_id != 0) {
+            *p = (unsigned char)rpt_id;
+            out_len = 1;
+            len2 = 1;
+        }
+        if (fDone) {
+            memcpy(p, (char *)buf + 8 + *(unsigned short *)((char *)buf + 4), out_len);
+            *(unsigned short *)((char *)buf + 4) += out_len;
+            *(unsigned short *)((char *)buf + 2) -= out_len;
+        } else if (type == 1) {
+            p[(unsigned short)out_len] = (unsigned char)len1;
+        } else if (type == 2) {
+            p[(unsigned short)out_len] = (unsigned char)len1;
+            p[(unsigned short)out_len + 1] = (unsigned char)len2;
+        }
+        *(unsigned short *)((char *)p_buf + 2) = (unsigned short)(out_len + type + 1);
+        len2 -= out_len;
+
+        if ((p_hcon[0x11] & 0x40) == 0) {
+            if (L2CA_DataWrite(lcid, p_buf) == 0)
+                return 8;
+        }
+        if (len2 != 0) {
+            dhandle = 0xb;
+        } else if (out_len == *(unsigned short *)(p_hcon + 0x18) - 1) {
+            dhandle = 0xb;
+            fDone = 1;
+        }
+    } while (len2 != 0 || fDone != 0);
+    return 0;
+}
+
 extern const char lbl_804CB9D4[];
 #pragma optimize_for_size reset
 int hidh_proc_repage_timeout(int *p_tle)
@@ -2488,6 +2692,80 @@ void hidh_sec_check_complete_orig(unsigned char *bd_addr, void *p_ref_data, int 
     }
 }
 
+void hidh_l2cif_connect_cfm_80402158(unsigned short cid, int cfm)
+{
+    unsigned char i;
+    unsigned char *p = 0;
+    unsigned char *q;
+    const char *msg = lbl_804CB870;
+    unsigned short a;
+    int level;
+
+    for (i = 0; i < 0x10; i++) {
+        unsigned char *d = hh_cb + i * 0x34;
+        if (d[0] && d[0x10] && (cid == *(unsigned short *)(d + 0x14) || cid == *(unsigned short *)(d + 0x16)))
+            break;
+    }
+    if (i != 0x10)
+        p = hh_cb + i * 0x34 + 0x10;
+    q = p;
+    if (p == 0)
+        goto lfail;
+    if (p[1] & 1) {
+        a = *(unsigned short *)(p + 4);
+        if (cid == a) {
+            if (p[0] == 1)
+                goto lfail;
+            if (p[0] == 0)
+                goto lfail;
+            goto lprocess;
+        } else {
+            if (cid == *(unsigned short *)(p + 6)) {
+                if (p[0] != 2)
+                    goto lprocess;
+            }
+            goto lfail;
+        }
+    }
+    goto lprocess;
+lfail:
+    level = hh_cb[0x401];
+    if (level >= 2)
+        ((void (*)(int, const char *, int))LogMsg_1)(0x1e0001, msg + 0x1bc, cid);
+    return;
+lprocess:
+    if (cfm) {
+        if (cid == a)
+            *(unsigned short *)(p + 4) = 0;
+        else
+            *(unsigned short *)(p + 6) = 0;
+        if (hh_cb[0x401] >= 4)
+            ((void (*)(int, const char *))LogMsg_0)(0x1e0003, msg + 0x44);
+        q = hh_cb + i * 0x34;
+        if (*(unsigned short *)(q + 0x14) == 0 && *(unsigned short *)(q + 0x16) == 0)
+            q[0x10] = 0;
+        else {
+            q[0x10] = 5;
+            if (*(unsigned short *)(q + 0x16) != 0)
+                L2CA_DisconnectReq((void *)(unsigned int)*(unsigned short *)(q + 0x16));
+            if (*(unsigned short *)(q + 0x14) != 0)
+                L2CA_DisconnectReq((void *)(unsigned int)*(unsigned short *)(q + 0x14));
+        }
+        (*(void (**)(int, int, int, int))(hh_cb + 0x340))(i, 1, cfm | 0x100, 0);
+    } else if (cid == a) {
+        p[0] = 6;
+        *(unsigned short *)(p + 0xa) = 0x100;
+        btm_sec_mx_access_request(q + 0x11, 0x11, 1, 6,
+                                  (*(unsigned short *)(q + 0x18) & 0x8000) ? 2 : 1,
+                                  hidh_sec_check_complete_orig, 0);
+    } else {
+        p[0] = 3;
+        L2CA_ConfigReq(cid, hh_cb + 0x344);
+        if (hh_cb[0x401] >= 4)
+            ((void (*)(int, const char *, void *))LogMsg_1)(0x1e0003, msg + 0x1e8, p);
+    }
+}
+
 extern const char lbl_804CBA8C[];
 extern const char lbl_804CBAB8[];
 int L2CA_ConfigRsp(void *arg, unsigned short *data);
@@ -2527,6 +2805,58 @@ void hidh_l2cif_config_ind_804024A0(unsigned short cid, unsigned short *cfg)
         p[0] = 4;
         (hh_cb + i * 0x34)[0xa] = 1;
         (*(void (**)(int, int, int, int))(hh_cb + 0x340))(i, 0, 0, 0);
+    }
+}
+
+void hidh_l2cif_config_cfm_80402748(unsigned short cid, unsigned char *p_cfg)
+{
+    unsigned char i = 0;
+    unsigned char *p = 0;
+    char *msg = lbl_804CB870;
+
+    if (hh_cb[0x401] >= 4)
+        ((void (*)(int, char *, int, unsigned short))LogMsg_2)(0x1e0003, msg + 0x274, cid,
+                                                               *(unsigned short *)p_cfg);
+    for (i = 0; i < 0x10; i++) {
+        unsigned char *d = hh_cb + i * 0x34;
+        if (d[0] && d[0x10] && (cid == *(unsigned short *)(d + 0x14) || cid == *(unsigned short *)(d + 0x16)))
+            break;
+    }
+    if (i != 0x10)
+        p = hh_cb + i * 0x34 + 0x10;
+    if (!p) {
+        if (hh_cb[0x401] >= 2)
+            ((void (*)(int, char *, int))LogMsg_1)(0x1e0001, msg + 0x21c, cid);
+        return;
+    }
+    if (*(unsigned short *)p_cfg == 0)
+        goto cfm_done;
+    {
+        unsigned char *d = hh_cb + i * 0x34;
+        if (hh_cb[0x401] >= 4)
+            ((void (*)(int, char *))LogMsg_0)(0x1e0003, msg + 0x44);
+        if (*(unsigned short *)(d + 0x14) == 0 && *(unsigned short *)(d + 0x16) == 0) {
+            d[0x10] = 0;
+            goto exit_path;
+        }
+        d[0x10] = 5;
+        if (*(unsigned short *)(d + 0x16) != 0)
+            L2CA_DisconnectReq((void *)*(unsigned short *)(d + 0x16));
+        if (*(unsigned short *)(d + 0x14) != 0)
+            L2CA_DisconnectReq((void *)*(unsigned short *)(d + 0x14));
+    exit_path:
+        (*(void (**)(unsigned char, int, int, int))(hh_cb + 0x340))(i, 1, *(unsigned short *)p_cfg | 0x400, 0);
+        return;
+    }
+cfm_done:
+    if (cid == *(unsigned short *)(p + 4))
+        p[1] |= 4;
+    else
+        p[1] |= 0x10;
+    if ((p[1] & 0x1e) == 0x1e && p[0] == 3) {
+        p[0] = 4;
+        (hh_cb + i * 0x34)[0xa] = 1;
+        (*(void (**)(unsigned char, int, int, int))(hh_cb + 0x340))(i, 0, 0, 0);
     }
 }
 
@@ -2825,7 +3155,7 @@ int L2CA_SetIdleTimeout(int arg, int value, int flag)
     void *p;
     unsigned char *entry;
 
-    if (!flag) {
+    if (flag) {
         *(unsigned short *)(l2cb + 0x7ba) = value;
     } else {
         p = l2cu_find_ccb_by_cid(0, (void *)arg);
