@@ -30,6 +30,7 @@ typedef struct {
 } decform_t;
 
 #pragma sdata_threshold 0
+static const char str_pool[] = "0x0p0\0-INF\0-inf\0INF\0inf\0-NAN\0-nan\0NAN\0nan";
 extern char *lbl_804C8138;
 extern void __num2dec(const decform_t *f, double x, decimal_t *d);
 extern char *strcpy(char *dst, const char *src);
