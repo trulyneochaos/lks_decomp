@@ -8,7 +8,7 @@ extern const char lbl_8048DE18[];
 extern const char lbl_804AF892[];
 extern const char lbl_804AF878[];
 extern const char lbl_804AF866[];
-extern char lbl_80556D28[];
+extern void *lbl_80556D28;
 void fn_80335BD0(unsigned char *self, int idx, int row, int col, int fmt, int bias)
 {
     unsigned char *p;
