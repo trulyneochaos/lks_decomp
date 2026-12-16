@@ -30,7 +30,7 @@ extern short fn_8016C300(void);
 extern void *fn_8020CF34(void);
 extern void *fn_8020DBD4(void *, int);
 extern void dtor_8005FFA8(void *, int);
-extern char *fn_80207A94(void *);
+extern short *fn_80207A94(void *);
 extern void *fn_80198F30(void);
 extern int fn_80057CB0(void *, int, int);
 extern int fn_80057F18(void *, int);
