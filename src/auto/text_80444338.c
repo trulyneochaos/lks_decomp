@@ -352,6 +352,107 @@ void *fn_80445524(void *self, int deleting)
     return self;
 }
 
+extern void fn_8044979C(void *);
+void fn_80445564(float *self, char *p, char *src);
+void fn_8044589C(void *, void *);
+extern void fn_8044B260(void *, int);
+extern void *fn_80443CE8(void *);
+unsigned char buf_80445564[0x70];
+void fn_80445564(float *self, char *p, char *src)
+{
+    float f1 = lbl_80495E10[0];
+    unsigned char buf[0x70];
+    float v4c, v4a, a, b, ys, xs, ny, nx;
+    unsigned char mode;
+    int m1, sh;
+    self[0] = f1;
+    self[1] = f1;
+    self[2] = f1;
+    self[3] = f1;
+    fn_8044979C(src);
+    buf[0] = src[0];
+    buf[1] = src[1];
+    buf[2] = src[2];
+    buf[3] = src[3];
+    buf[4] = src[4];
+    buf[5] = src[5];
+    buf[6] = src[6];
+    buf[7] = src[7];
+    buf[8] = src[8];
+    buf[9] = src[9];
+    buf[10] = src[10];
+    buf[11] = src[11];
+    buf[12] = src[12];
+    buf[13] = src[13];
+    buf[14] = src[14];
+    buf[15] = src[15];
+    buf[16] = src[16];
+    buf[17] = src[17];
+    buf[18] = src[18];
+    buf[19] = src[19];
+    buf[20] = src[20];
+    buf[21] = src[21];
+    buf[22] = src[22];
+    buf[23] = src[23];
+    buf[24] = src[24];
+    buf[25] = src[25];
+    buf[26] = src[26];
+    buf[27] = src[27];
+    buf[28] = src[28];
+    buf[29] = src[29];
+    buf[30] = src[30];
+    buf[31] = src[31];
+    *(int *)(buf + 0x20) = *(int *)(src + 0x20);
+    *(int *)(buf + 0x24) = *(int *)(src + 0x24);
+    *(int *)(buf + 0x28) = *(int *)(src + 0x28);
+    *(int *)(buf + 0x2c) = *(int *)(src + 0x2c);
+    *(int *)(buf + 0x30) = *(int *)(src + 0x30);
+    *(int *)(buf + 0x34) = *(int *)(src + 0x34);
+    *(int *)(buf + 0x38) = *(int *)(src + 0x38);
+    *(int *)(buf + 0x3c) = *(int *)(src + 0x3c);
+    buf[0x40] = src[0x40];
+    buf[0x41] = src[0x41];
+    buf[0x42] = src[0x42];
+    buf[0x43] = src[0x43];
+    *(float *)(buf + 0x44) = *(float *)(src + 0x44);
+    *(int *)(buf + 0x48) = *(int *)(src + 0x48);
+    *(float *)(buf + 0x4c) = *(float *)(src + 0x4c);
+    *(float *)(buf + 0x50) = *(float *)(src + 0x50);
+    *(int *)(buf + 0x54) = *(int *)(src + 0x54);
+    *(int *)(buf + 0x58) = *(int *)(src + 0x58);
+    *(int *)(buf + 0x5c) = *(int *)(src + 0x5c);
+    fn_8044589C(self, buf);
+    fn_8044B260(buf, -1);
+    fn_80443CE8(p);
+    v4c = *(float *)(p + 0x4c);
+    v4a = *(float *)(p + 0x50);
+    mode = *(unsigned char *)(p + 0xfc);
+    m1 = mode / 3;
+    sh = mode % 3;
+    if (m1 == 0) {
+        a = lbl_80495E10[0];
+    } else if (m1 == 1) {
+        a = lbl_80495E10[4];
+    } else {
+        a = lbl_80495E10[5];
+    }
+    if (sh == 0) {
+        b = lbl_80495E10[0];
+    } else if (sh == 1) {
+        b = lbl_80495E10[4];
+    } else {
+        b = lbl_80495E10[5];
+    }
+    ys = self[3] - self[0];
+    xs = self[2] - self[1];
+    ny = (v4c - ys) * a + ys + v4c;
+    nx = (v4a - xs) * b + xs + v4a;
+    self[0] = ny;
+    self[1] = nx;
+    self[2] = ny + ys;
+    self[3] = nx + xs;
+}
+
 extern char lbl_80554218[];
 void *fn_80445A04(void)
 {
