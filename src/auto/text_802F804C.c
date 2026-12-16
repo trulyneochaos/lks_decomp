@@ -21,7 +21,7 @@ static inline void nw4r_ut_CheckPointer(u32 a, int line, int off)
     v6 = 1;
     if (!(((a & 0xffffff00u) == 0x80000000u) || ((a & 0xfffffe00u) == 0x7f000000u)))
         v1 = 0;
-    if (v1 == 0 || (a & 0xf8000000u) != 0x70000000u)
+    if (v1 == 0 || (a & 0xffffffe0u) != 0x70000000u)
         v2 = 0;
     if (v2 == 0 || (a & 0xf0000000u) != 0x40000000u)
         v3 = 0;
