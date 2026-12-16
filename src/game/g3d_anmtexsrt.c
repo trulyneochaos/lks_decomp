@@ -615,6 +615,64 @@ void fn_80307930(unsigned char *self)
     }
     fn_80305D14(self);
 }
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void fn_80307A88(unsigned char *self, int idx, const char *p, unsigned short *res)
+{
+    unsigned long q = (unsigned long)self;
+    bool b5 = true;
+    bool b6 = true;
+    bool b7 = true;
+    bool b8 = true;
+    bool b9 = true;
+    bool b10 = true;
+    unsigned long hi = q & 0xFF000000;
+    int i;
+    if (hi != 0x80000000 && (q & 0xFF800000) != 0x81000000) b10 = false;
+    if (!b10 && (q & 0xF8000000) != 0x90000000) b9 = false;
+    if (!b9 && hi != 0xC0000000) b8 = false;
+    if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = false;
+    if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = false;
+    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = false;
+    if (!b5) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x187, lbl_8048A4CF + 0x12, self);
+    }
+    switch (idx) {
+    case 1:
+    case 2:
+        for (i = 0; i < *(int *)(self + 0x18); i++) {
+            unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+            if (obj == (unsigned char *)res) {
+                (*(void (**)(unsigned char *, int))((char *)*(void **)obj + 0x40))(obj, i);
+                break;
+            }
+        }
+        if (i >= *(int *)(self + 0x18)) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x19c, lbl_8048A4CF + 0x339, p, res);
+        }
+        break;
+    case 3:
+    case 4:
+        if (*(void **)(self + 4) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x1a2, lbl_8048A4CF + 0x386);
+            *(void **)(self + 4) = 0;
+        }
+        break;
+    case 0x10001:
+        if (*(void **)(self + 4) != 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x1a9, lbl_8048A4CF + 0x3a8);
+            *(void **)(self + 4) = res;
+        }
+        break;
+    }
+    i = idx;
+}
+#pragma cplusplus reset
+#pragma pop
+
 #pragma pop
 
 #pragma pop
@@ -881,7 +939,11 @@ static inline int IsValidPtr(const void *p)
 
 // --- auto/text_803098DC.c
 #pragma push
-
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+extern "C" void fn_8032F1E0(void *self, void *r, float f);
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80309B3C.c
