@@ -178,7 +178,7 @@ int fn_8036DF90(char *self, unsigned int r4)
 extern char lbl_80490E88[];
 // no prototype: keeps cr1eq cleared for the log level
 extern void Panic__Q24nw4r2dbFPCciPCce();
-static int is_valid(float *p)
+static inline int is_valid(float *p)
 {
     int b7, b6, b5, b4, b3, b2, b1, b0;
 
