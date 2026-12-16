@@ -108,7 +108,7 @@ static inline void PSVECSubtract(const void *pa, const void *pb, void *po)
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
 #define INFI_DOUBLE(x) ((double)x)
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg);
+extern void Panic__Q24nw4r2dbFPCciPCce();
 extern int GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void PSMTXMultVec(void *, void *, void *);
 extern float PSVECMag(void *);
