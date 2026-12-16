@@ -23,8 +23,6 @@ static inline void Tbl_rm(Tbl *v, unsigned int val)
             v->data[i] = v->data[i + 1];
         }
         v->count = v->count - 1;
-        return;
-        v->count = v->count - 1;
     }
 }
 typedef struct Vec {
