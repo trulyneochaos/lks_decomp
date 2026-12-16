@@ -9,12 +9,8 @@ public:
     virtual void v10();
     virtual void v14();
 };
-class VObj8016E198b {
-public:
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
+struct VObj8016E198b {
+    char pad[0x10];
 };
 #pragma cplusplus reset
 
