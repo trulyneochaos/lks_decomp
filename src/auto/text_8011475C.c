@@ -3,8 +3,8 @@
 
 extern char lbl_8049723F[];
 extern char lbl_80497225[];
-extern char *lbl_80554F24;
-extern char *lbl_805558D8;
+extern int lbl_80554F24[];
+extern int lbl_805558D8[];
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
 extern char lbl_80466058[];
