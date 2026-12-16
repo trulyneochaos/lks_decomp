@@ -1921,6 +1921,8 @@ void AXFXReverbHiExpShutdown(int* p);
 
 extern float lbl_8055EFCC;
 extern float lbl_8055EFD0, lbl_8055EFD4, lbl_8055EFD8;
+extern float lbl_8055F00C;
+extern unsigned int __AXFXAlloc;
 extern double lbl_8055EFE0;
 void AXFXReverbHiExpCallback(char* p);
 
