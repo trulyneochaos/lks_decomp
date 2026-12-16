@@ -82,6 +82,7 @@ extern void fn_80157ADC(void *, void *, void *, void *, int);
 extern void *fn_801571A4(void);
 extern void OSReport(const char *, ...);
 
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" int fn_800BBC90(char *self)
 {
