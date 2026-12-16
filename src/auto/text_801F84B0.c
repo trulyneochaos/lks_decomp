@@ -34,6 +34,8 @@ typedef struct {
     int sel1;
     void *field14;
 } S4;
+struct Big { int kind; void **field4; int sel0; void *fieldC; int sel1; void *field14; int pad[0x30]; };
+typedef struct { char pad0[0x20]; struct Big *f; } PtrHolder;
 typedef struct { void *p[4]; float f; } T4f;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
@@ -81,10 +83,8 @@ void *fn_801F84B0(S2 *s2, int mode)
         }
         fn_800EC75C(*(char **)lbl_80557778, 0);
         ok = 0;
-        if (t->kind == 3) {
-            if (s->field8 != 0) {
-                ok = 1;
-            }
+        if (t->kind == 3 && s->field8 != 0) {
+            ok = 1;
         }
         if (ok != 0 && *s2->field4 == 0) {
             *s2->field4 = out;
@@ -121,15 +121,11 @@ void *fn_801F84B0(S2 *s2, int mode)
         }
         out = fn_800EC75C(out, 0);
         ok = 0;
-        if (t->kind == 3) {
-            if (s->field8 != 0) {
-                ok = 1;
-            }
+        if (t->kind == 3 && s->field8 != 0) {
+            ok = 1;
         }
-        if (ok != 0) {
-            if (*s2->field4 == 0) {
-                *s2->field4 = out;
-            }
+        if (ok && *s2->field4 == 0) {
+            *s2->field4 = out;
         }
         break;
     default:
