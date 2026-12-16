@@ -13,7 +13,7 @@ extern void fn_800D8DFC(void);
 extern void fn_800D8DA8(void *);
 extern void fn_801813B0(void *, void *);
 extern int fn_800D8E28(char *, const float *, float, float, float, float);
-extern void fn_80059AB4(void);
+extern void *fn_80059AB4(void);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
 extern int fn_803C7660(int, int, int);
