@@ -849,7 +849,18 @@ void fn_8030528C(unsigned char *self, int r30, int r31, int r32)
 
 // --- auto/text_8030402C.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#undef IsValidPtrTop
+#define IsValidPtrTop IsValidPtrTop2
+static inline int IsValidPtrTop2(const void *p)
+{
+    unsigned int v = (unsigned int)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80304378.c
