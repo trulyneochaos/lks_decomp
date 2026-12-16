@@ -11,15 +11,15 @@ static inline int IsValidPtrIf(unsigned int p)
 {
     int a, b, c, d, e, f, g;
     if (p == 0) return 0;
-    a = 1; b = 1; c = 1; d = 1; e = 1; f = 1; g = 1;
-    if ((p & 0xFF000000) == 0x80000000) a = 0;
+    a = 0; b = 1; c = 1; d = 1; e = 1; f = 1; g = 1;
+    if ((p & 0xFF000000) == 0x80000000) a = 1;
     if ((p & 0xFF800000) == 0x81000000) b = 0;
     if ((p & 0xF8000000) == 0x90000000) c = 0;
     if ((p & 0xFF000000) == 0xC0000000) d = 0;
     if ((p & 0xFF800000) == 0xC1000000) e = 0;
     if ((p & 0xF8000000) == 0xD0000000) f = 0;
     if ((p & 0xFFFFC000) == 0xE0000000) g = 0;
-    if (a && b && c && d && e && f && g) {
+    if (!a && b && c && d && e && f && g) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C79C, 0x4a, lbl_8048C79C + 0x10, p);
         return 0;
     }
