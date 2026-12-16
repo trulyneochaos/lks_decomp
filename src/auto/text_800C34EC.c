@@ -87,7 +87,7 @@ extern "C" int fn_800C34EC(char *self)
         *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
         break;
     case 2:
-        if (camera->vf15() != 0) {
+        if (((int (*)(void))*((void ***)camera)[0])() != 0) {
             camera->vf14(lbl_8046361D + 0x37f, 0x11);
         }
         fn_8017FE34(fn_8017FA20(), 0x23a0);
