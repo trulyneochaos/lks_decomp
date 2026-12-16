@@ -17,7 +17,7 @@ extern void OSReport();
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *, int);
 extern void *fn_801135FC(void *);
-extern int fn_8007A5D0(char *, char *);
+extern void *fn_8007A5D0();
 extern void *fn_8007E62C(void *);
 extern void fn_80318598(void *, void *, int);
 extern void fn_8031841C(void *, int);
