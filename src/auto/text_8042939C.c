@@ -7,6 +7,7 @@ extern int lbl_805574B0, lbl_805574B4, lbl_805574B8, lbl_805574BC, lbl_80558428,
 extern const char *lbl_805574A8;
 extern float lbl_80553E68[];
 extern float lbl_805574C0;
+extern const float lbl_8055F7CC;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
 extern int WPADRead(int chan, void *buf);
@@ -3925,7 +3926,7 @@ void fn_8042C3D0(int i)
     unsigned char *q;
     int mode;
     unsigned char *tbl;
-    int dpd;
+    unsigned int dpd;
 
     if (WPADProbe(i, &type) != -1) {
         idx = p[0x10e];
@@ -3938,7 +3939,7 @@ void fn_8042C3D0(int i)
         if (p[0x10f] < 16)
             p[0x10f] = p[0x10f] + 1;
         if (p[0x524] != 0) {
-            float a, b, c, d;
+            float a, d, c, b;
             if (p[0x525] != 0) {
                 if (WPADGetSensorBarPosition() == 1)
                     a = lbl_8055F820;
@@ -3947,8 +3948,8 @@ void fn_8042C3D0(int i)
             } else {
                 a = lbl_8055F7C0;
             }
-            c = lbl_8055F7DC;
             b = lbl_8055F7D4;
+            c = lbl_8055F7DC;
             *(float *)(p + 0xb8) = lbl_8055F7C0;
             *(float *)(p + 0xbc) = -a;
             d = (float)sqrt(b * b + c * c);
