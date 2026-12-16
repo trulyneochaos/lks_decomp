@@ -60,6 +60,7 @@ typedef struct VM {
 int fn_80075904(VM *self, Var *arg)
 {
     Var a, b, r;
+    int n;
 
     if (self->unk8 > (char *)(self->unk0 + *(int *)((char *)self->unk18 + 8) * 2)) {
         VM_ERROR(lbl_8045F69C + 0xdd);
