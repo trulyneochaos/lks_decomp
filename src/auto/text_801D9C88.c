@@ -40,9 +40,10 @@ extern void *lbl_80473358[4];
 extern float lbl_8055BED4;
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
-extern int fn_80122A28(void *self, void *arg, int n);
+extern char *fn_80122A28(void *self, void *arg, int n);
 
-int fn_801D9C88(Arg *args, Obj *self)
+#pragma cplusplus on
+extern "C" int fn_801D9C88(Arg *args, Obj *self)
 {
     float v0, v1, v2;
     float vec[3];
@@ -52,7 +53,6 @@ int fn_801D9C88(Arg *args, Obj *self)
     void *names0[4];
     void *names1[4];
     void *names2[4];
-    Obj *o;
     if (args[0].type == 1) {
         v0 = args[0].value;
     } else {
@@ -95,7 +95,6 @@ int fn_801D9C88(Arg *args, Obj *self)
     if (fn_80122A28(args, self, 4) == 0) {
         return 0;
     }
-    o = *(Obj **)((char *)args + 0x10);
-    ((void (*)(Obj *, void *))((char *)(*(void ***)o)[5]))(o, (void *)vec);
+    (*(VObj **)((char *)args + 0x10))->v14(vec);
     return 1;
 }
