@@ -6,6 +6,7 @@ extern int lbl_8045F54C[];
 extern int sprintf(char *, const char *, ...);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma inline auto
 int fn_80077C34(char *this, int *arg)
 {
     int n;
