@@ -55,8 +55,10 @@ extern "C" int fn_80285074(char *self, int arg)
       if (e == 0) {
         goto next;
       }
+      char *o = *(char **)(self + 0x110);
+      char *v = *(char **)(cur + 0x11c);
       fn_80286768(e);
-      ((SoundList *) *(char **)(self + 0x110))->Remove(e);
+      ((SoundList *) o)->Remove(v);
       *(char **)(cur + 0x11c) = 0;
     }
   next:
