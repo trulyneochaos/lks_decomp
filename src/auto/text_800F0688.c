@@ -13,7 +13,7 @@ typedef struct S800F0688 {
     char *bp;
     char buf[0x40];
 } S800F0688;
-#pragma force_frame_pointer on
+#pragma noframepointer on
 #pragma use_lmw_stmw on
 extern void *fn_800AEE70(void);
 extern char *fn_800B3CE4(void *, int);
