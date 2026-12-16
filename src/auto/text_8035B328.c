@@ -12,8 +12,7 @@ extern float lbl_8055EAD8;
 typedef float fn_8035B328_v2sf __attribute__((mode(V2SF)));
 static inline void fn_8035B328_vsub(Vec3x *out, const Vec3x *a, const Vec3x *b)
 {
-    out->x = a->x - b->x;
-    out->y = a->y - b->y;
+    *(fn_8035B328_v2sf *)&out->x = *(const fn_8035B328_v2sf *)&a->x - *(const fn_8035B328_v2sf *)&b->x;
     out->z = a->z - b->z;
 }
 static inline int fn_8035B328_norm(Vec3x *v)
@@ -68,15 +67,18 @@ void fn_8035B328(Vec3x *out, char *arg1, char *arg2)
             e = *(char **)(e + idx);
         }
         f = *(char **)(arg2 + idx + 4);
-        while (f != 0) {
-            if (*(int *)(f + 0xc) == 1)
-                break;
-            f = *(char **)(f + idx + 4);
+        for (;;) {
+            while (f != 0) {
+                if (*(int *)(f + 0xc) == 1)
+                    break;
+                f = *(char **)(f + idx + 4);
+            }
+            break;
         }
         if (e != 0)
-            fn_8035B328_vsub(out, (Vec3x *)(arg2 + 0xac), (Vec3x *)(e + 0xac));
+            fn_8035B113_vsub(out, (Vec3x *)(arg2 + 0xac), (Vec3x *)(e + 0xac));
         else
-            fn_8035B328_vsub(out, (Vec3x *)(arg2 + 0xac), (Vec3x *)(arg1 + 0xa4));
+            fn_8035B113_vsub(out, (Vec3x *)(arg2 + 0xac), (Vec3x *)(arg1 + 0xa4));
         if (!fn_8035B328_norm(out)) {
             out->x = *(float *)(arg1 + 0x98);
             out->y = *(float *)(arg1 + 0x9c);
