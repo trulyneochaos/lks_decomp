@@ -1755,8 +1755,6 @@ void FinishFromReload(void)
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
 void CloseCallbackFromReloadError(void)
 {
     FinishFromReload();
