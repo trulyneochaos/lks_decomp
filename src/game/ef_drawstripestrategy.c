@@ -175,33 +175,7 @@ void (*fn_80363E9C(void *self, unsigned char **p))()
 
 // --- auto/text_80361840.c
 #pragma push
-#pragma inline_depth off
-inline int fn_80361840_chk(void *p)
-{
-    unsigned int a = (unsigned int)p;
-    int f = 1;
-    int q5 = f, q6 = f, q7 = f, q8 = f, q9 = f;
-    if ((unsigned int)((a & 0x7F800000u) + 0x80000000u) != 0) {
-        if ((unsigned int)((a & 0x7F000000u) + 0x7F000000u) != 0) f = 0;
-    }
-    if (f != 0) {
-        if ((unsigned int)((a & 0x7E000000u) + 0x70000000u) != 0) q9 = 0;
-    }
-    if (q9 != 0) {
-        if ((unsigned int)((a & 0xFF000000u) + 0x40000000u) != 0) q8 = 0;
-    }
-    if (q8 != 0) {
-        if ((unsigned int)((a & 0x7F000000u) + 0x3F000000u) != 0) q7 = 0;
-    }
-    if (q7 != 0) {
-        if ((unsigned int)((a & 0x7E000000u) + 0x30000000u) != 0) q6 = 0;
-    }
-    if (q6 != 0) {
-        if ((unsigned int)((a & 0x3FFFC000u) + 0x20000000u) != 0) q5 = 0;
-    }
-    return q5 != 0;
-}
-#pragma inline_depth on
+
 #pragma pop
 
 // --- auto/text_80361BF0.c
