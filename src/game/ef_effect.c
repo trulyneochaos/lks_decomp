@@ -43,6 +43,7 @@ extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
     *(void **)(self + 0x48) = 0;
     *(void **)(self + 0x4c) = 0;
     *(void **)(self + 0x50) = 0;
+    lbl_8055EBB0 = 0.0f;
     *(float *)(self + 0x84) = lbl_8055EBB0;
     *(float *)(self + 0x88) = lbl_8055EBB0;
     *(float *)(self + 0x8c) = lbl_8055EBB0;
