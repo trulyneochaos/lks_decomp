@@ -258,7 +258,9 @@ extern char lbl_804ADEC8[];
 extern void *lbl_80555138[];
 extern float lbl_8055E380;
 extern double lbl_8055E388;
+#if 0
 void fn_802FA284(void *a, void *b, void *c, void *d);
+#endif
 #pragma pop
 
 // --- auto/text_802FB43C.c
