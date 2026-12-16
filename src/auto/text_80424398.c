@@ -3323,6 +3323,74 @@ void WUDGetAllocatedMemSize(void)
 {
     __ntd_get_allocated_mem_size();
 }
+#pragma dont_inline reset
+
+extern const char lbl_804D0CDC[];
+void WUDShutdown(int saveNand)
+{
+    unsigned char *base = _wcb;
+    unsigned char *p;
+    int level;
+    int level2;
+    int i;
+    int count;
+    unsigned char *node;
+    unsigned char *end;
+
+    WUD_DEBUGPrint(lbl_804D0CDC);
+    level = OSDisableInterrupts();
+    level2 = OSDisableInterrupts();
+    if (base[0xc] == 0 && base[0xd] == 0 && base[0xf] == 4 && base[0x10] == 5) {
+        OSRestoreInterrupts(level2);
+        i = 0;
+    } else {
+        OSRestoreInterrupts(level2);
+        i = 1;
+    }
+    if (i) {
+        OSCancelAlarm(base + 0x710);
+        memset(base + 0x750, 0, 0x2bc);
+        p = base + 0x750;
+        count = 0;
+        node = *(unsigned char **)(base + 0x64);
+        end = p;
+        p = end + 1;
+        end = end + 7;
+        while (node != 0) {
+            memcpy(p, *(unsigned char **)node + 0x40, 6);
+            memcpy(end, *(unsigned char **)node, 0x40);
+            node = *(unsigned char **)(node + 8);
+            p += 0x46;
+            end += 0x46;
+        }
+        base[0x750] = base[0x12];
+        memset(base + 0x1d60, 0, 0x204);
+        if (saveNand != 0) {
+            node = *(unsigned char **)(base + 0x14);
+            end = base + 0x1d60;
+            p = end + 1;
+            end = end + 7;
+            count = (int)(end + 0x40);
+            while (node != 0) {
+                memcpy(p, *(unsigned char **)node + 0x40, 6);
+                memcpy(end, *(unsigned char **)node, 0x40);
+                memcpy((unsigned char *)count, *(unsigned char **)node + 0x46, 0x10);
+                node = *(unsigned char **)(node + 8);
+                p += 0x56;
+                end += 0x56;
+                count += 0x56;
+            }
+            base[0x1d60] = base[0x13];
+        } else {
+            base[0x1d60] = 0;
+        }
+        base[0x11] = 1;
+        OSCreateAlarm(base + 0x710);
+        OSSetPeriodicAlarm(base + 0x710, OSGetTime(), (*(volatile unsigned int *)0x800000f8 >> 2) / 1000 * 10, ShutdownHandler0);
+        base[0x708] = 4;
+    }
+    OSRestoreInterrupts(level);
+}
 
 extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
 int WUDGetStatus(void)
@@ -3564,6 +3632,55 @@ void WUDSetVisibility(unsigned char a, unsigned char b)
 void reset_again_cb(void)
 {
     WUDiInitSub();
+}
+
+extern unsigned char install_num_80558411;
+extern unsigned char patch_num_80558412;
+extern unsigned char patch_install_804D0EE0[];
+extern void install_patch_cb(int a);
+extern void write_patch_cb(int a);
+extern int offset_80558418;
+void write_patch_cb(int a)
+{
+    unsigned char buf[0x104];
+    unsigned char count;
+    int n;
+
+    if (a != 0) {
+        if (offset_80558418 == size_8055841C) {
+            unsigned char tmp[0x100];
+            int cnt = patch_install_804D0EE0[0];
+            install_num_80558411 = 0;
+            patch_num_80558412 = cnt;
+            if (cnt < 0x13) {
+                buf[0] = cnt;
+                memcpy(buf + 1, patch_install_804D0EE0 + 1, cnt * 0xd);
+                install_num_80558411 += cnt;
+                BTM_VendorSpecificCommand(0xfc4f, cnt * 0xd + 1, buf, install_patch_cb);
+            }
+            (void)tmp;
+            return;
+        }
+        n = size_8055841C - offset_80558418;
+        count = (n < 0xfb) ? n : 0xfb;
+        if (count != 0) {
+            unsigned int word = (unsigned int)addr_80558414 + offset_80558418;
+            unsigned char *dst;
+            int i;
+            buf[0] = word >> 24;
+            buf[1] = word >> 16;
+            buf[2] = word >> 8;
+            buf[3] = word;
+            dst = buf + 4;
+            for (i = 0; i < count; i++) {
+                dst[i] = patch_binary[offset_80558418 + i];
+            }
+            offset_80558418 += count;
+            BTM_VendorSpecificCommand(0xfc4c, count + 4, buf, write_patch_cb);
+        }
+        return;
+    }
+    BTM_DeviceReset((unsigned int)reset_again_cb);
 }
 
 extern void BTM_DeviceReset(unsigned int);
