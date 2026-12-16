@@ -252,6 +252,8 @@ extern unsigned long __AXITD;
 extern unsigned long __AXVPB;
 extern unsigned long __AXMaxVoices;
 void __AXVPBInitCommon(void);
+extern int __AXMaxDspCycles;
+extern int __AXRecDspCycles;
 typedef struct { unsigned pad : 28; unsigned b : 2; unsigned a : 2; } Bf2190;
 typedef struct { unsigned p0 : 29; unsigned f : 1; unsigned p1 : 2; } Bf3DC8;
 typedef struct { unsigned int p0 : 27; unsigned int f : 1; unsigned int p1 : 4; } Bf3C90;
