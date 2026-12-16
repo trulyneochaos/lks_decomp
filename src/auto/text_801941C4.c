@@ -22,7 +22,7 @@ extern char lbl_804A4860[];
 
 extern void *fn_80166CB8(void *, int);
 extern int fn_8029FA08(void *, int, int, void *, int, int, Vec3 *, float);
-extern void fn_80166698(void);
+extern int fn_80166698(void);
 extern void fn_80164F58(void *, void *, void *);
 extern void fn_80164BD8(void *, int, void *);
 extern void *fn_8019BAA0(void);
