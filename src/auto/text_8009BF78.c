@@ -40,7 +40,7 @@ extern void fn_80099334(void *);
 extern void fn_801BBE70(void *self, float a, float b, void *c);
 extern void PSVECCrossProduct(void *a, void *b, void *c);
 extern void PSMTXIdentity(float *m);
-extern float fn_803D4D30(Vec *a, float f);
+extern float fn_803D4D30(void *a, float f);
 extern void Panic__Q24nw4r2dbFPCciPCce(int b, char *file, int line, char *fmt, char *msg, char *exp);
 
 #pragma push
