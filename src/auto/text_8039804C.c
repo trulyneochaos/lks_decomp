@@ -491,6 +491,20 @@ typedef struct OSAlarmQueue {
     OSAlarm* tail;
 } OSAlarmQueue;
 extern OSAlarmQueue AlarmQueue_80557D58;
+void PPCMtdec(unsigned int value);
+
+static inline void __setTimer(long long t, long long fire)
+{
+    long long dif = fire - t;
+
+    if (dif < 0) {
+        PPCMtdec(0);
+    } else if (dif > 0x7fffffff) {
+        PPCMtdec(0x7fffffff);
+    } else {
+        PPCMtdec((unsigned int)dif);
+    }
+}
 
 typedef struct DVDCommandBlock DVDCommandBlock;
 struct DVDCommandBlock {
@@ -1188,30 +1202,31 @@ void OSCancelAlarm(OSAlarm* alarm)
 #pragma scheduling off
 void DecrementerExceptionCallback(unsigned char exception, struct OSContext* context)
 {
+    long long t;
     OSAlarm* alarm;
     OSAlarm* next;
-    long long time;
+    OSAlarmHandler handler;
     unsigned char ctx[0x2c8];
     long long dif;
 
-    time = __OSGetSystemTime();
+    t = __OSGetSystemTime();
     alarm = AlarmQueue_80557D58.head;
 
     if (alarm == 0) {
         OSLoadContext((unsigned int*)context);
     }
 
-    if (time < alarm->start) {
+    if (t < alarm->start) {
         if (alarm->period > 0) {
-            time = alarm->start;
+            t = alarm->start;
         } else {
-            time = __OSGetSystemTime();
+            t = __OSGetSystemTime();
         }
     } else {
-        time = __OSGetSystemTime();
+        t = __OSGetSystemTime();
     }
 
-    dif = alarm->fire - time;
+    dif = alarm->fire - t;
     if (dif < 0) {
         PPCMtdec(0);
     } else if (dif > 0x7fffffff) {
@@ -1220,36 +1235,40 @@ void DecrementerExceptionCallback(unsigned char exception, struct OSContext* con
         PPCMtdec((unsigned int)dif);
     }
 
-    AlarmQueue_80557D58.head = alarm->next;
-    if (AlarmQueue_80557D58.head != 0) {
-        AlarmQueue_80557D58.head->prev = 0;
+    next = alarm->next;
+    if (next) {
+        next->prev = 0;
     } else {
         AlarmQueue_80557D58.tail = 0;
     }
 
+    handler = alarm->handler;
     alarm->handler = 0;
-    next = alarm->next;
+    AlarmQueue_80557D58.head = next;
 
     if (alarm->period != 0) {
-        InsertAlarm(alarm, 0, alarm->handler);
+        InsertAlarm(alarm, 0, handler);
     }
 
-    if (next) {
-        time = __OSGetSystemTime();
-        dif = next->fire - time;
-        if (dif < 0) {
-            PPCMtdec(0);
-        } else if (dif > 0x7fffffff) {
-            PPCMtdec(0x7fffffff);
-        } else {
-            PPCMtdec((unsigned int)dif);
+    if (alarm == 0) {
+        alarm = AlarmQueue_80557D58.head;
+        if (alarm) {
+            t = __OSGetSystemTime();
+            dif = alarm->fire - t;
+            if (dif < 0) {
+                PPCMtdec(0);
+            } else if (dif > 0x7fffffff) {
+                PPCMtdec(0x7fffffff);
+            } else {
+                PPCMtdec((unsigned int)dif);
+            }
         }
     }
 
     OSDisableScheduler();
     OSClearContext((void*)ctx);
     OSSetCurrentContext((void*)ctx);
-    alarm->handler(alarm, context);
+    handler(alarm, context);
     OSClearContext((void*)ctx);
     OSSetCurrentContext(context);
     OSEnableScheduler();
@@ -1500,6 +1519,33 @@ void* OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align)
     arenaLo = (arenaLo + align - 1) & ~(align - 1);
     __OSArenaLo_80557088 = arenaLo;
     return ptr;
+}
+
+int __AIClockInit(int in) {
+    volatile unsigned int* aiRegs = (volatile unsigned int*)0xcc006800;
+    unsigned int counter = in & 0xf;
+    unsigned int start;
+    unsigned int divisor;
+
+    aiRegs[0x180/4] = (aiRegs[0x180/4] & 0xffffff00) | (counter << 8);
+    aiRegs[0x180/4] &= ~0x100;
+    aiRegs[0x1d0/4] = aiRegs[0x1d0/4] & ~0x3;
+
+    start = OSGetTick();
+    divisor = (*(volatile unsigned int*)0x800000f8 >> 2) / 277;
+    while ((OSGetTick() - start) / divisor < 100) {}
+
+    aiRegs[0x1cc/4] = aiRegs[0x1cc/4] & ~0x3ff;
+    if (in == 0) {
+        aiRegs[0x1cc/4] |= 0xfc0;
+        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0x7f800) | 0x464;
+    } else {
+        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0x3ff) | 0xffc0;
+        aiRegs[0x1cc/4] &= ~0x3f;
+        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0xf) | 0xe;
+        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0x3ffff) | 0x4b0;
+    }
+    return 0;
 }
 
 extern void* memcpy(void*, const void*, unsigned long);
