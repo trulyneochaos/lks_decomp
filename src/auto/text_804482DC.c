@@ -81,6 +81,79 @@ extern float lbl_80495E10;
 
 unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(unsigned char **pp);
 
+extern float lbl_80495E68;
+extern float lbl_80495E6C;
+extern int lbl_80554240;
+extern int lbl_80554240_dummy;
+void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b);
+void fn_80449164(unsigned char *self, const unsigned char *c);
+#pragma sdata2_threshold 0
+void fn_804482DC(void *selfArg)
+{
+    unsigned char *self = (unsigned char *)selfArg;
+    unsigned char tmp[8];
+    unsigned char *p;
+
+    *(int *)(self + 0x00) = -1;
+    *(int *)(self + 0x04) = -1;
+    *(int *)(self + 0x08) = -1;
+    *(int *)(self + 0x0c) = -1;
+    *(int *)(self + 0x10) = -1;
+    *(int *)(self + 0x14) = -1;
+    *(int *)(self + 0x18) = -1;
+    *(int *)(self + 0x1c) = -1;
+    self[0x42] = 0xff;
+    self[0x43] = 0;
+    *(float *)(self + 0x44) = 0.0f;
+    *(int *)(self + 0x48) = 0;
+
+    lbl_80554240 = 0xff;
+    *(int *)((char *)&lbl_80554240 + 4) = 0;
+
+    *(int *)(tmp + 0) = 0;
+    *(int *)(tmp + 4) = -1;
+    fn_80448FD0(self + 0x18, tmp, tmp + 4);
+
+    *(int *)(self + 0x20) = 0;
+    self[0x08] = self[0x18];
+    self[0x09] = self[0x19];
+    self[0x0a] = self[0x1a];
+    self[0x0b] = self[0x1b];
+
+    p = (*(int *)(self + 0x20) != 1) ? self + 0x18 : self + 0x1c;
+    self[0x0c] = p[0];
+    self[0x0d] = p[1];
+    self[0x0e] = p[2];
+    self[0x0f] = p[3];
+
+    p = (*(int *)(self + 0x20) != 2) ? self + 0x18 : self + 0x1c;
+    self[0x10] = p[0];
+    self[0x11] = p[1];
+    self[0x12] = p[2];
+    self[0x13] = p[3];
+
+    p = (*(int *)(self + 0x20) == 0) ? self + 0x18 : self + 0x1c;
+    self[0x14] = p[0];
+    self[0x15] = p[1];
+    self[0x16] = p[2];
+    self[0x17] = p[3];
+
+    self[0x0b] = self[0x0b] * self[0x42] / 255;
+    self[0x0f] = self[0x0f] * self[0x42] / 255;
+    self[0x13] = self[0x13] * self[0x42] / 255;
+    self[0x17] = self[0x17] * self[0x42] / 255;
+
+    *(int *)(tmp + 4) = 0;
+    fn_80449164(self, tmp + 4);
+
+    *(float *)(self + 0x2c) = 0.0f;
+    *(float *)(self + 0x24) = 1.0f;
+    *(float *)(self + 0x28) = 1.0f;
+    *(float *)(self + 0x30) = 0.0f;
+    *(float *)(self + 0x34) = 0.0f;
+    *(int *)(self + 0x38) = 1;
+    *(int *)(self + 0x3c) = 1;
+}
 void *fn_80448508(void *p, int flag)
 {
     if (p != 0) {
