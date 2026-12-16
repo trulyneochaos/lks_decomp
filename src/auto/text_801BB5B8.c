@@ -6,8 +6,9 @@ struct PackVt { char pad[0x20]; char *(*v0c)(void *, unsigned int); };
 #pragma cplusplus on
 class CPackFile {
 public:
-    static CPackFile *CPackFile_2(char **, int);
+    static CPackFile *CPackFile_2(void *, int);
     static void __dt__9CPackFileFv(void *, int);
+    static char *LoadPackage(void *, char *, void *, unsigned int);
 };
 class CPackInfo {
 public:
