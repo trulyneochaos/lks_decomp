@@ -7,8 +7,7 @@ static int copy_mode(unsigned char *dst, const unsigned char *src, int x, int r6
 
     switch (mode) {
     case 0:
-        memcpy(dst, src, (unsigned int)(x * r6));
-        break;
+        return (memcpy(dst, src, (unsigned int)(x * r6)), 1);
     case 1:
         for (i = r6 - 1; i >= 0; i--) {
             for (r = 0; r < x; r++)
