@@ -18,6 +18,7 @@ typedef struct Obj {
 } Obj;
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 extern char lbl_8045C666[];
 extern int fn_8004B4C4(void *);
 extern int fn_8004DB88(void *, unsigned int);
