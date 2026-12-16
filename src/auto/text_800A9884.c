@@ -24,8 +24,7 @@ extern char lbl_80461A68[];
 extern char lbl_80461A84[];
 extern char lbl_805553B8[];
 extern void __clone__Q29CPackInfo16PackHeaderAccessFv(void *, void *);
-#pragma force_active on
-extern char lbl_805553BC[];
+static const char s_create[] = "Create";
 #pragma use_lmw_stmw on
 int fn_800A9884(char *self, char *src, char *name, void *arg4)
 {
