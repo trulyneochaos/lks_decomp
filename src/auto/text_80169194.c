@@ -7,7 +7,6 @@ public:
     virtual void v04();
     virtual void v08();
     virtual void v0C(int);
-    virtual void v10(int);
     virtual void v14(int);
 };
 #pragma cplusplus reset
@@ -15,6 +14,7 @@ public:
 #pragma cplusplus on
 extern "C" void fn_80235180(void *);
 extern "C" void fn_80236590(void *, int);
+#pragma cplusplus on
 extern "C" void fn_80169194(char *self, int arg) {
     ((V80169194 *)self)->v0C(arg);
     ((V80169194 *)(self + 0xa0))->v0C(arg);
