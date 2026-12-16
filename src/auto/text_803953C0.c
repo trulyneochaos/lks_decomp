@@ -20,8 +20,10 @@ static inline void Tbl_rm(Tbl *v, unsigned int val)
         break;
     }
     if (idx >= 0 && (unsigned int)idx < n) {
+        q = &v->data[idx];
         for (i = idx; i < (int)v->count - 1; i++) {
-            v->data[i] = v->data[i + 1];
+            *q = q[1];
+            q++;
         }
         v->count = v->count - 1;
     }
