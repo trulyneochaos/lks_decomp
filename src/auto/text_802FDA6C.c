@@ -17,7 +17,7 @@ struct Inst_802FDA6C {
     static void operator delete(void *, void *) {}
     Inst_802FDA6C(void *alloc, ResHandle_802FDA6C *h, void *p1, void *p2, void *p3, void *p4)
     {
-        fn_802FDF0C(this, alloc, h, p1, p2, p3);
+        fn_802FDF0C(this, alloc, h, p1, p2, p3, p4);
     }
 };
 #pragma cplusplus reset
