@@ -13,6 +13,10 @@ extern void *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_80297A34(void *self, void *data, int count);
 extern char __vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask[];
 extern void __ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(int *);
+typedef struct {
+    int node;
+} Iter;
+
 struct StrmLoadTask {
     void *vtable;
     int mFlags;
