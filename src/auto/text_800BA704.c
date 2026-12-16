@@ -68,72 +68,73 @@ extern void fn_800BAD4C(void *, int);
 extern int fn_800BAC14(void *, void *);
 #pragma use_lmw_stmw on
 extern "C" int fn_800BA704(char *self) {
-    Obj800BA704 *o;
     char buf[0x110];
-    Vec800BA704 pos;
-    Vec800BA704 pos2;
-    Vec800BA704 tmp;
+    char pos[0x10];
+    char pos2[0x10];
+    char tmp[0x10];
     char *p;
     int i, n, r;
     u16 cnt;
-    *reinterpret_cast<void **>(&buf[0]) = 0;
-    *reinterpret_cast<void **>(&pos.x) = 0;
-    *reinterpret_cast<void **>(&pos2.x) = 0;
-    *reinterpret_cast<void **>(&tmp.x) = 0;
+    char *ent;
+
     if (*(void **)(self + 0x24) == 0)
         return 1;
     if (fn_8008FEC8(fn_80059AB4() + 0x1614, 0x66) != 0)
         return 1;
     if (fn_8008FE10(fn_80059AB4() + 0x1614, 0x8f) == 0
-        && fn_8008FE10(fn_80059AB4() + 0x1614, 0x90) == 0)
+        && !fn_8008FE10(fn_80059AB4() + 0x1614, 0x90))
         *(u8 *)(self + 0x18) = 1;
     switch (*(u8 *)(self + 0x18)) {
     case 0:
-        o = *(Obj800BA704 **)(self + 0x24);
-        r = ((short (*)(void *, int))o->vt->f50)(o, 0);
+        r = ((short (*)(void *, int))VT50(*(void **)(self + 0x24)))(*(void **)(self + 0x24), 0);
         if (r != 0) {
             if (fn_801B42AC((void *)r, fn_8018E73C(5)) == 1) {
-                ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(6), 0);
+                ((void (*)(void *, int, int))VT38(*(void **)(self + 0x24)))(*(void **)(self + 0x24), fn_8018E73C(6), 0);
             } else {
-                ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(5), 0);
+                ((void (*)(void *, int, int))VT38(*(void **)(self + 0x24)))(*(void **)(self + 0x24), fn_8018E73C(5), 0);
             }
         } else {
-            ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(5), 0);
+            ((void (*)(void *, int, int))VT38(*(void **)(self + 0x24)))(*(void **)(self + 0x24), fn_8018E73C(5), 0);
         }
-        ((void (*)(void *, float))o->vt->f44)(o, lbl_80559488);
-        if (fn_80050844(o->ptr, 3) != 0) {
-            fn_8007F5C0(o->ptr + 0xc, &pos.x, lbl_8046361D + 3);
-            ((void (*)(void *, float *, float *))o->vt->f20)(o, &pos.x, &pos2.x);
+        {
+            char *o = *(char **)(self + 0x24);
+            ((void (*)(char *, float))VT44(o))(o, lbl_80559488);
+        }
+        if (fn_80050844(*(void **)(*(char **)(self + 0x24) + 0x20), 3) != 0) {
+            fn_8007F5C0((char *)(*(int *)(*(char **)(self + 0x24) + 0x20)) + 0xc, pos, lbl_8046361D + 3);
+            ((void (*)(void *, void *, void *))VT20(*(void **)(self + 0x24)))(*(void **)(self + 0x24), pos, pos2);
             fn_800D7294(buf);
-            fn_800D73FC(buf, lbl_8046361D + 8, &tmp.x, 3, &pos2.x, lbl_8055948C, lbl_8055948C, lbl_80559490);
+            fn_800D73FC(buf, lbl_8046361D + 8, tmp, 3, pos2, lbl_8055948C, lbl_8055948C, lbl_80559490);
             fn_800D718C(buf);
             p = (char *)fn_800D725C(0);
             if (p != 0) {
-                pos2.y = fn_8007235C(pos2.y + lbl_80559494);
-                fn_800D76FC(p, &pos2.x);
+                *(float *)(pos2 + 4) = fn_8007235C(*(float *)(pos2 + 4) + lbl_80559494);
+                fn_800D76FC(p, pos2);
                 dtor_8004B678(buf, -1);
                 *(u8 *)(self + 0x18) = 2;
             }
         }
         break;
-    case 1:
-        o = *(Obj800BA704 **)(self + 0x24);
-        if (lbl_80559498 <= o->vt->f48(o)) {
+    case 1: {
+        char *o = *(char **)(self + 0x24);
+        if (lbl_80559498 > ((float (*)(char *))VT48(o))(o)) {
+        } else {
             *(u8 *)(self + 0x18) = 1;
         }
         break;
+    }
     case 2:
-        o = *(Obj800BA704 **)(self + 0x24);
-        r = ((short (*)(void *, int))o->vt->f50)(o, 0);
+        r = ((short (*)(void *, int))VT50(*(void **)(self + 0x24)))(*(void **)(self + 0x24), 0);
         if (r != 0 && fn_801B42AC((void *)r, fn_8018E73C(5)) == 1) {
-            ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(6), 0);
+            ((void (*)(void *, int, int))VT38(*(void **)(self + 0x24)))(*(void **)(self + 0x24), fn_8018E73C(6), 0);
         }
         break;
     }
     cnt = *(u16 *)(self + 0x34);
     n = 0;
     for (i = 0; (unsigned)n < cnt; n++, i += 4) {
-        if (*(void **)(self + 0x38 + i) == 0)
+        ent = *(char **)(self + 0x38 + i);
+        if (ent == 0)
             continue;
         p = (char *)fn_8005631C(lbl_80557568, *(int *)(self + 0x38 + i));
         if (*(int *)(self + 0x38 + i) < 0x18) {
@@ -153,7 +154,7 @@ extern "C" int fn_800BA704(char *self) {
                     continue;
                 if (fn_8004DB88(p + 0x344, 0x1000) != 0)
                     continue;
-                if (fn_8014D68C(*(void **)(p + 0x10), 0) > 0) {
+                if (*(void **)(p + 0x10) != 0 && fn_8014D68C(*(void **)(p + 0x10), 0) > 0) {
                     OSReport(lbl_8046361D + 0x25);
                     continue;
                 }
@@ -162,14 +163,14 @@ extern "C" int fn_800BA704(char *self) {
                 if (fn_8014D5C0(p, 0x67) == 0) {
                     if (fn_8014D5C0(p, 0x8c) != 0)
                         OSReport(lbl_8046361D + 0x5c);
-                    fn_800BC894(p, 2, 0);
+                    fn_800BC894(*(void **)(self + 0x38 + i), 2, 0);
                     continue;
                 }
             }
-            fn_800BAD4C(p, 2);
+            fn_800BAD4C(*(void **)(self + 0x38 + i), 2);
         }
     }
-    o = *(Obj800BA704 **)(self + 0x24);
-    ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(0), 0x11);
+    ((void (*)(void *, int, int))VT38(*(void **)(self + 0x24)))(*(void **)(self + 0x24), fn_8018E73C(0), 0x11);
     return 1;
 }
+short fn_801B42AC_like; 
