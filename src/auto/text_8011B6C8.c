@@ -51,6 +51,9 @@ static inline void vcopy(void *outp, const void *a)
 static inline void vsum3(void *outp, void *a, void *b, void *c, float s1, float s2, float s3)
 {
     Vec3 t1, t2, t3;
+    vcopy(&t1, a);
+    vcopy(&t2, b);
+    vcopy(&t3, c);
     vscale(&t1, s1);
     vscale(&t2, s2);
     vscale(&t3, s3);
