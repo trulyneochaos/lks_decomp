@@ -28,13 +28,11 @@ static inline void wait_active2(char *self, int k)
 
     while (1) {
         int t1;
-        int t2;
 
         OSSleepTicks(0x10624DD3u / 0x4000u);
         t1 = *(int *)(self + k * 0x24 + 0x188c);
         if (t1 == 1) {
-            t2 = *(int *)(self + k * 4 + 0x1308);
-            if (t2 == 0)
+            if (*(int *)(self + k * 4 + 0x1308) == 0)
                 ok = 1;
         } else if (t1 == 3) {
             if (*(int *)*(void **)(self + k * 0x24 + 0x1894) == 0)
