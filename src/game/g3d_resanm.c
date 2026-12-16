@@ -38,25 +38,25 @@ static inline int getResName(unsigned int p)
         r10 = 0;
     }
     if (r10 != 0) goto L1;
-    if (r10 == 0) goto fail;
+    if (r10 != 0) goto fail;
 L1:
     if ((p & 0xf8000000u) != 0x90000000u && (p & 0xff000000u) != 0xc0000000u) {
         r9 = 0;
     }
     if (r9 != 0) goto L2;
-    if (r9 == 0) goto fail;
+    if (r9 != 0) goto fail;
 L2:
     if ((p & 0xff800000u) != 0xc1000000u && (p & 0xf8000000u) != 0xd0000000u) {
         r8 = 0;
     }
     if (r8 != 0) goto L3;
-    if (r8 == 0) goto fail;
+    if (r8 != 0) goto fail;
 L3:
     if ((p & 0xffffc000u) != 0xe0000000u) {
         r7 = 0;
     }
     if (r7 != 0) goto L4;
-    if (r7 == 0) goto fail;
+    if (r7 != 0) goto fail;
 L4:
     if (r6 != 0) return 1;
 fail:
