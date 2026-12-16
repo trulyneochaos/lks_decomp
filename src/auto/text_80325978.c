@@ -85,6 +85,7 @@ extern void GXLoadNrmMtxIndx3x3(u16 id, u32 ptr);
 extern void GDSetTexCoordScale2__Q34nw4r3g3d4fifoF13_GXTexCoordIDUsUcUcUsUcUc(u8, u16, u8, u8, u16, u8, u8);
 extern void GDSetGenMode2__Q34nw4r3g3d4fifoFUcUcUcUc11_GXCullMode(u8, u8, u8, u8, int);
 extern void GDLoadTexMtxImm3x3__Q34nw4r3g3d4fifoFRCQ34nw4r4math5MTX33Ul(char *m, u32 id);
+typedef struct MTX33 { float m[3][3]; } MTX33;
 extern void GDResetCurrentMtx__Q34nw4r3g3d4fifoFv(void);
 extern void GDSetCurrentMtx__Q34nw4r3g3d4fifoFPCUl(const u32 *p);
 extern char *fn_80325DE4(int idx);
