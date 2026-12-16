@@ -49,6 +49,9 @@ extern char lbl_804A91C0[], lbl_804A91E4[], lbl_804A91F0[], lbl_804A9214[];
 extern char lbl_804A9220[], lbl_804A9244[], lbl_804A9250[], lbl_804A9274[];
 extern char lbl_804A9280[], lbl_804A92A4[];
 
+#define CHECK_PTR(p, file, line, msg) \
+    do { if ((p) == 0) Panic__Q24nw4r2dbFPCciPCce(file, line, msg); } while (0)
+
 static void Fh_destroyHeap(FhHeap *heap)
 {
     FhSection *section;
@@ -112,6 +115,7 @@ int fn_8027EE00(FhHeap *heap, unsigned unkSize, int size)
     unsigned base;
     int save;
     int iter[4];
+    FhNode *anchor;
 
     if (heap->handle == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047ACF8, 0x4b, lbl_8047ACF8 + 0x12);
@@ -134,14 +138,14 @@ int fn_8027EE00(FhHeap *heap, unsigned unkSize, int size)
     block->callbackArg = 0;
     if (block == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
-    save = 0;
-    iter[3] = (int)&heap->list;
-    iter[2] = (int)&heap->list;
-    iter[1] = (int)&heap->list;
-    iter[0] = (int)&heap->list;
+    anchor = heap->list.sentinel;
+    iter[0] = (int)anchor;
+    iter[1] = (int)anchor;
+    iter[2] = (int)anchor;
+    iter[3] = (int)anchor;
     if (block == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&heap->list, (int *)&iter[2], block);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(&heap->list, &iter[2], block);
     save = 1;
     if (save != 0)
         return 1;
