@@ -307,7 +307,6 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 extern char lbl_804AE548[];
-extern "C" void *fn_80305900(void *p, void *q, void *r, void *s, void *t, void *u);
 #pragma cplusplus reset
 #pragma pop
 
@@ -427,7 +426,7 @@ extern "C" int fn_80305BC0(int *self, int index);
 extern "C" int fn_80306B80(unsigned char *self, int matId)
 {
     unsigned char *anm;
-    int found = 0;
+    int found;
     unsigned int i;
     int j;
     unsigned short n;
@@ -445,8 +444,12 @@ extern "C" int fn_80306B80(unsigned char *self, int matId)
     if (anm != 0) {
         if (!IsValidPtrIf05BC0(anm))
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xd0, lbl_8048A4CF + 0x264, anm);
-        ((void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3])(anm, 0x10003, 0, (unsigned int)self);
+        {
+            void (*fn)(unsigned char *, int, int, unsigned int) = (void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3];
+            fn(anm, 0x10003, 0, (unsigned int)self);
+        }
         *(unsigned char **)(*(char **)(self + 0x1c) + matId * 4) = 0;
+        found = 0;
         for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
             n = 0x8000;
             for (j = 0; j < *(int *)(self + 0x18); j++) {
@@ -1036,6 +1039,55 @@ float fn_80309178(unsigned char *self)
             fn_803098DC(self);
     }
 }
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+int fn_803092C4(unsigned char *self, unsigned char *arg1)
+{
+    u32 i;
+    int num;
+    int ret;
+    if (!IsValidPtrC(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2ab, lbl_8048A4CF + 0x12, self);
+    if (*(u32 *)arg1 == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2ac, lbl_8048A4CF + 0x312);
+    if (fn_80337CD8(arg1) > *(int *)(self + 0x10))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2ad, lbl_8048A4CF + 0x53e);
+    num = fn_8030887C((int **)(self + 0x2c));
+    ret = 0;
+    for (i = 0; (int)i < num; i++) {
+        u32 ptr;
+        if (*(u32 *)(self + 0x2c) == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80556AD4);
+        if (*(int *)(*(u32 *)(self + 0x2c) + 0x10) != 0)
+            ptr = *(u32 *)fn_802F92A8(&ptr, *(u32 *)(self + 0x2c) + *(int *)(*(u32 *)(self + 0x2c) + 0x10));
+        else
+            ptr = *(u32 *)fn_802F92A8(&ptr, 0);
+        if (ptr != 0) {
+            if ((int)i >= *(u32 *)(ptr + 4))
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556AD0);
+        } else {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804ADD8C, 0x2a, lbl_804ADD54, 0, i, *(u32 *)(0 + 4) - 1);
+        }
+        if (ptr == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556AD0);
+        if (*(u32 *)(ptr + 0x24) != 0) {
+            u32 off = *(u32 *)(ptr + 0x24);
+            u32 base = off ? (u32)ptr + off : 0;
+            u32 v = *(u32 *)base;
+            u32 q = base + v - 4;
+            u32 r = (u32)fn_80337B2C(arg1, &q);
+            if (r == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, lbl_80554F0C, lbl_80556ADC);
+            ret = 1;
+            *(u16 *)(*(u32 *)(self + 0x14) + *(u32 *)(r + 0xc) * 2) = (u16)i;
+        }
+    }
+    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 1);
+    return ret;
+}
+#pragma pop
 
 extern void fn_8032F1E0(void *self, void *r, int i, float f);
 void *fn_80309630(unsigned char *self, unsigned char *out, int idx)
