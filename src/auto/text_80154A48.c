@@ -57,13 +57,16 @@ typedef struct S154 {
 
 void fn_80154A48(S154 *self, int *obj, void *arg)
 {
-    void *r;
-    void *lp;
-    float v[3];
-    char tmp[0x34];
     float mtx[12];
+    int tmp[13];
+    float v[3];
+    void *lp;
+    void *w1;
+    void *w2;
+    void *r;
     unsigned int i, n, found;
     char *node;
+    void *t;
     if (self->a == 0 || (int)self->info == 0) return;
     fn_8015494C(self, arg);
     if (obj == 0) return;
@@ -87,10 +90,12 @@ void fn_80154A48(S154 *self, int *obj, void *arg)
     if (node == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80555B2C);
     {
         float w, h;
-        void *t;
         struct S154C *e;
         unsigned int j;
-        t = fn_tex(node + 0x40);
+        n = (unsigned int)(node + 0x40);
+        if ((n & 3) != 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8049832E, 0x28, lbl_80498308);
+        w1 = (void *)n;
+        t = fn_80333878(&w1, 0);
         w = GXGetTexObjWidth(t);
         h = GXGetTexObjHeight(t);
         e = self->info->tab;
@@ -108,14 +113,17 @@ void fn_80154A48(S154 *self, int *obj, void *arg)
         if (obj[1] == 1) {
             node = fn_80337C4C(&lp, found);
             if (node == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80555B2C);
-            fn_apply(node + 0x1a8, mtx);
+            n = (unsigned int)(node + 0x1a8);
+            if ((n & 3) != 0) Panic__Q24nw4r2dbFPCciPCce(lbl_804982C2, 0x6b, lbl_8049829C);
+            w2 = (void *)n;
+            fn_803341C0(&w2, 0, mtx);
         } else {
             fn_80317F38(tmp, fn_8007E62C(obj), found);
             r = fn_80317AE4(tmp);
             if (r) fn_803341C0(&r, 0, mtx);
         }
-        self->pos[0] = v[0];
-        self->pos[1] = v[1];
-        self->pos[2] = v[2];
     }
+    self->pos[0] = v[0];
+    self->pos[1] = v[1];
+    self->pos[2] = v[2];
 }
