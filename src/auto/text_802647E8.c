@@ -172,11 +172,11 @@ void *fn_800ED600();
 int fn_800F05BC(void *, void *);
 Actor2647 *fn_800B3CE4(void *, int);
 void fn_801151F0(Actor2647 *, unsigned short);
-Vec2647 fn_80343FE4(Actor2647 *);
+void fn_80343FE4(Vec2647 *, Actor2647 *);
 }
 static inline void getOrigin2647(Actor2647 *self, Vec2647 *out)
 {
-    *out = fn_80343FE4(self);
+    fn_80343FE4(out, self);
 }
 static inline bool hasLink2647(Actor2647 *self)
 {
@@ -201,16 +201,17 @@ extern "C" int fn_802647E8(Actor2647 *self, int type, Vec2647 *target, float val
 {
     if (type == 0xffff)
         return -1;
-    double request[11];
+    double request[10];
     Vec2647 pos, delta, origin;
     fn_8012E2D8(request);
-    delta.x = target->x - self->pos.x;
-    delta.y = target->y - self->pos.y;
-    delta.z = target->z - self->pos.z;
+    Vec2647 *offset = &delta;
+    offset->x = target->x - self->pos.x;
+    offset->y = target->y - self->pos.y;
+    offset->z = target->z - self->pos.z;
     float angle = (unsigned)self->parent != 0xffffffff && hasLink2647(self) ? fn_803440F4(self) : self->angle;
     int id = self->id;
     memcpy(&pos, &self->pos, 12);
-    fn_8012E38C(request, self->getType(), &pos, type, &delta, 3, 0, 0,
+    fn_8012E38C(request, self->getType(), &pos, type, offset, 3, 0, 0,
                 self->flags, self->value, (unsigned short)-1, (unsigned short)-1, id,
                 lbl_8055CB14, self->scale, value, angle, lbl_8055CBAC, lbl_8055CBAC);
     int result = fn_800F05BC(fn_800ED600(), request);
@@ -218,7 +219,7 @@ extern "C" int fn_802647E8(Actor2647 *self, int type, Vec2647 *target, float val
     if (obj) {
         fn_801151F0(obj, self->getType());
         if (hasLink2647(self))
-            origin = fn_80343FE4(self);
+            getOrigin2647(self, &origin);
         else
             memcpy(&origin, &self->pos, 12);
         obj->pos.x = origin.x;
