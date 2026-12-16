@@ -21,7 +21,7 @@ extern void fn_8007FABC(void *, int *, int *);
 extern unsigned int fn_80331E54(void *);
 extern int fn_803324F4(void *);
 extern int fn_80331794(void *, int);
-extern void fn_80086DB4(void *, int *, int *);
+extern void fn_80086DB4(void *, void *, int *);
 extern unsigned int fn_80331880(void *);
 extern int fn_80332468(void *);
 extern int fn_803314A8(void *, int);
@@ -33,7 +33,7 @@ extern void fn_800873A0(void *, int *, int *);
 extern unsigned int fn_80332054(void *);
 }
 #pragma cplusplus on
-int fn_8007E320(char *self, void *list, char *entry)
+extern "C" int fn_8007E320(char *self, void *list, char *entry)
 {
     char buf[0x20];
     int v;
