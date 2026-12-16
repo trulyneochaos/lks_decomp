@@ -14,6 +14,10 @@ extern void __register_global_object(void *, void *, void *);
 extern void AXFreeVoice(void *);
 extern void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *,void *);
 extern void __ct__Q44nw4r3snd6detail7AxVoiceFv(void *);
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+extern void fn_802747F4(void *self, int deleting);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
 // --- auto/text_802777D8.c
 #pragma push
 extern char lbl_804A8DF4[];
