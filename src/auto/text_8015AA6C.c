@@ -72,7 +72,7 @@ static inline void release_slot(char *self, int k)
     if (*(int *)(self + k * 4 + 0x1308)) {
         fn_800809D8(lbl_804D9398, (u8)(k + 8), 0);
         fn_80080820(lbl_804D9398, (u8)(k + 8));
-        fn_80072A80(amba + 0x1f4);
+        fn_80072A80(amba + 0x90);
         *(int *)(self + k * 4 + 0x1308) = 0;
     }
     fn_802A56AC(self + 0x173c, k);
