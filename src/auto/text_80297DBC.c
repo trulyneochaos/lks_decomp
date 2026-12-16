@@ -16,6 +16,34 @@ typedef struct {
     volatile int mOldState;
 } AutoInterruptLock;
 
+static int popList(char *list, char *self)
+{
+    AutoInterruptLock lock;
+    char *it;
+    lock.mOldState = OSDisableInterrupts();
+    if (*(int *)list == 0) {
+        OSRestoreInterrupts(lock.mOldState);
+        return 0;
+    }
+    if (*(int *)list == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
+    }
+    it = *(char **)(list + 4);
+    if (it == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
+    }
+    if (it - 4 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
+    }
+    Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(list, &it);
+    OSRestoreInterrupts(lock.mOldState);
+    if (*(int *)list != 0) {
+        OSRestoreInterrupts(lock.mOldState);
+        return 0;
+    }
+    return 1;
+}
+
 void *fn_80297DBC(char *self)
 {
     {
