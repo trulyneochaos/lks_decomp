@@ -982,6 +982,8 @@ float fn_8044B590(void *self, unsigned short *str)
 
 extern int fn_8044B7C8(void*, void*, int, int);
 
+#define OUTSIDE_CLASS 1
+
 #pragma cplusplus on
 class Dim80449F6C {
 public:
