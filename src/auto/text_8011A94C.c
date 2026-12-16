@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } Vec3;
 typedef struct { float x, y, z, w; } Vec4;
-typedef struct { char pad[0xd8]; char b0[0x10]; char b1[0x10]; } Frame;
+typedef float f32x2_8011A94C __attribute__((vector_size(8)));
 
 #pragma push
 #pragma ppc_ps on
@@ -11,7 +11,6 @@ typedef float v2sfps __attribute__((mode(V2SF)));
 #pragma pop
 typedef struct { v2sfps xy; float z; } __attribute__((aligned(8))) VPadPsa;
 #pragma push
-#pragma ppc_ps on
 #pragma paired on
 typedef float v4f_ps __attribute__((ext_vector_type(4)));
 #pragma pop
