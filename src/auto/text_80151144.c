@@ -18,13 +18,20 @@ typedef struct Obj80151144 {
     void *vac;               /* 0xac */
 } Obj80151144;
 
-typedef struct VT151144 {
-    char pad[0x18];
+typedef struct VT151144 VT151144;
+struct VT151144 {
     int (*f18)(void *);
-    char pad1c[0x10];
     void (*f2c)(void *, void *);
     void (*f30)(void *, void *);
-} VT151144;
+};
+
+typedef struct VObj151144 {
+    VT151144 *vt;   /* vtable pointer is already biased to the method area */
+} VObj151144;
+
+static inline int vt18(void *o) { return ((VObj151144 *)o)->vt->f18(o); }
+static inline void vt2c(void *o, void *a) { ((VObj151144 *)o)->vt->f2c(o, a); }
+static inline void vt30(void *o, void *a) { ((VObj151144 *)o)->vt->f30(o, a); }
 
 extern void fn_8014F390(void *);
 extern int fn_8015254C(void *);
