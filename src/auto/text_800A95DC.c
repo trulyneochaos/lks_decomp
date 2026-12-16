@@ -7,8 +7,7 @@ typedef struct {
 typedef struct {
     unsigned char pad0[0x4];
     int unk4;
-    unsigned char pad8[0x4];
-    unsigned char pad[0x4a0];
+    unsigned char pad[0x4a4];
     unsigned char unk4a8;
     unsigned char unk4a9;
     unsigned char unk4aa;
