@@ -22,8 +22,7 @@ extern int sprintf(char *, const char *, ...);
 static void assign_res_node_valid(char **pp)
 {
     char *p;
-    if (*pp == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
+    if (*pp == 0) {}
     if (*(char **)((char *)*pp + 0x60) == 0) {
         *pp = 0;
         return;
@@ -33,6 +32,7 @@ static void assign_res_node_valid(char **pp)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8, lbl_80554F24, lbl_805558FC);
     *pp = p;
 }
+#pragma use_lmw_stmw on
 void fn_8011B178(char *self)
 {
     int i, j;
@@ -53,39 +53,40 @@ void fn_8011B178(char *self)
         return;
     for (j = 0; j < 3; j++) {
         for (i = 0; *(signed char *)(self + 0xec4) < 0x20; i++) {
-            char *base = self;
-            void *p;
+            char *base;
             sprintf(name, lbl_804661C8 + 0xf7, j, i);
             tree = fn_800FBB6C((char *)fn_801009C0(*(void **)(self + 0xaf0)));
             entry = (char *)fn_80336DCC(&tree, name);
             if (entry == 0)
                 continue;
-            if (entry != 0) {
-                void *q = 0;
-                if (entry == 0)
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
-                p = *(char **)(entry + 0x60) != 0 ? (char *)entry + *(int *)(entry + 0x60) : 0;
-                if (p != 0 && ((int)p & 3) != 0)
+            if (entry == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
+            } else {
+                if (*(int *)(entry + 0x60) != 0 && ((entry = (char *)entry + *(int *)(entry + 0x60)), ((int)entry & 3) != 0))
                     Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8, lbl_80554F24, lbl_805558FC);
-                (void)q;
+                else
+                    entry = (*(int *)(entry + 0x60) != 0) ? entry : 0;
             }
-            if (p == 0) {
-                if (entry != 0) {
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
-                }
+            if (entry == 0)
+                continue;
+            if (entry == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8, lbl_80554F24, lbl_805558FC);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8, lbl_80554F24, lbl_805558FC);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8, lbl_80554F24, lbl_805558FC);
                 continue;
             }
             base = self + (signed char)*(unsigned char *)(self + 0xec4) * 0x10;
-            *(void **)(base + 0xcc4) = p;
+            *(void **)(base + 0xcc4) = entry;
             *(unsigned char *)(base + 0xcc8) = j;
             *(unsigned char *)(base + 0xcc9) = i;
             *(int *)(base + 0xccc) = -1;
-            if (p == 0)
+            if (entry == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_805558F8);
-            if (*(int *)((char *)p + 8) != 0)
-                *(void **)(base + 0xcd0) = (char *)p + *(int *)((char *)p + 8);
+            if (*(int *)(entry + 8) != 0)
+                *(void **)(base + 0xcd0) = entry + *(int *)(entry + 8);
             else
                 *(void **)(base + 0xcd0) = 0;
             *(unsigned char *)(self + 0xec4) = *(unsigned char *)(self + 0xec4) + 1;
