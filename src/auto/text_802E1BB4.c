@@ -8,7 +8,7 @@ char *fn_8018FCD0(void);
 int fn_80190480(void *);
 char *fn_80169180(void);
 void fn_8016BD04(char *);
-int fn_8019BAA0(void);
+void *fn_8019BAA0(void);
 int fn_8019E0D0(void *);
 void *fn_8005FE94(int);
 int fn_80181F60(char *, int);
