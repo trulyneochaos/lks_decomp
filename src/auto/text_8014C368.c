@@ -28,7 +28,7 @@ typedef struct VObj8014C368 {
 } VObj8014C368;
 typedef struct VObj8014C368Vt {
     void (*v0)(VObj8014C368 *); void (*v04)(VObj8014C368 *); void (*v08)(VObj8014C368 *);
-    void (*v0C)(VObj8014C368 *); void (*v10)(VObj8014C368 *); void (*v14)(VObj8014C368 *);
+    void (*v0C)(VObj8014C368 *); int (*v10)(VObj8014C368 *); void (*v14)(VObj8014C368 *);
     void (*v18)(VObj8014C368 *, void *); void (*v1C)(VObj8014C368 *); void (*v20)(VObj8014C368 *);
     void (*v24)(VObj8014C368 *); int (*v28)(VObj8014C368 *); void (*v2C)(VObj8014C368 *);
     int (*v30)(VObj8014C368 *, void *); void (*v34)(VObj8014C368 *); void (*v38)(VObj8014C368 *);
