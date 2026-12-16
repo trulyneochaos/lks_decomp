@@ -840,6 +840,38 @@ extern "C" void fn_80308178(unsigned char *self, int *a, int matId)
     }
     *a = 0;
 }
+
+#pragma cplusplus on
+extern "C" void *fn_80308420(void *alloc, unsigned long *size, int **res, void **model, int cache)
+{
+    unsigned long n, count, bytes, total;
+    char *mem, *results, *bindings;
+    if (!*res || !*model) return 0;
+    n = ((unsigned int (*)(int **))fn_8030887C)(res);
+    count = fn_80337CD8(model);
+    bytes = (cache ? n : 0) * 0xe8;
+    total = bytes + count * 2 + 0x34;
+    if (size) {
+        PTRCHK_9630((unsigned long)size, 0x229, 0x3cb);
+        *size = total;
+    }
+    if (!alloc) return 0;
+    PTRCHK_9630((unsigned long)alloc, 0x232, 0x17e);
+    mem = (char *)MEMAllocFromAllocator(alloc, total);
+    if (!mem) return 0;
+    PTRCHK_9630((unsigned long)mem, 0x23c, 0x3ff);
+    results = cache ? mem + 0x34 : 0;
+    bindings = mem + 0x34 + bytes;
+    if ((unsigned long)mem & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x240, lbl_8048A4CF + 0x431, mem);
+    if ((unsigned long)results & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x241, lbl_8048A4CF + 0x4ab, results);
+    if ((unsigned long)bindings & 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x242, lbl_8048A4CF + 0x4f5, bindings);
+    return new (mem) TexSrtInstance(alloc, (TexSrtHandle *)res, bindings, count, results);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma pop
 
