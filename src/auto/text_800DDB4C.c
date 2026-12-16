@@ -39,7 +39,7 @@ struct Vtbl800DDB4C {
     void (*v06)(void *);
     void (*v07)(void *);
     void (*v08)(void *);
-    void (*v09)(void *);
+    int (*v09)(void *);
     void (*v0A)(void *, char *, int);
     void (*v0B)(void *);
     void (*v0C)(void *);
