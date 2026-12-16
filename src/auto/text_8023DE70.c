@@ -3,8 +3,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma push
+#pragma optimization_level 3
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 
 extern char lbl_80477774[];
 extern char lbl_804A7BF0[];
