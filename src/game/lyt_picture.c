@@ -152,6 +152,7 @@ void fn_80389A88(char *self, char *src)
 }
 
 #pragma pop
+#pragma cplusplus reset
 
 // --- auto/text_80389A88.c
 #pragma push
