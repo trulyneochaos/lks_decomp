@@ -33,12 +33,9 @@ extern "C" int fn_80285074(char *self, int arg)
 
   SoundLock lock;
   any = 0;
-  for (i = 0, cur = self; i < 16; i++, cur += 4) {
-    if (i > 15) {
-      e = 0;
-    } else {
-      e = *(char **)(cur + 0x11c);
-    }
+  cur = self;
+  for (i = 0; i < 16; i++, cur += 4) {
+    e = (i > 15) ? 0 : *(char **)(cur + 0x11c);
     if (e == 0) {
       goto next;
     }
@@ -59,7 +56,7 @@ extern "C" int fn_80285074(char *self, int arg)
       any = 1;
     }
   }
-  if (any != 0) {
+  if (any) {
     return 0;
   }
   return 1;
