@@ -1182,6 +1182,78 @@ void OSCancelAlarm(OSAlarm* alarm)
     OSRestoreInterrupts(enabled);
 }
 
+#pragma scheduling off
+void DecrementerExceptionCallback(unsigned char exception, struct OSContext* context)
+{
+    OSAlarm* alarm;
+    OSAlarm* next;
+    long long time;
+    unsigned char ctx[0x2c8];
+    long long dif;
+
+    time = __OSGetSystemTime();
+    alarm = AlarmQueue_80557D58.head;
+
+    if (alarm == 0) {
+        OSLoadContext((unsigned int*)context);
+    }
+
+    if (time < alarm->start) {
+        if (alarm->period > 0) {
+            time = alarm->start;
+        } else {
+            time = __OSGetSystemTime();
+        }
+    } else {
+        time = __OSGetSystemTime();
+    }
+
+    dif = alarm->fire - time;
+    if (dif < 0) {
+        PPCMtdec(0);
+    } else if (dif > 0x7fffffff) {
+        PPCMtdec(0x7fffffff);
+    } else {
+        PPCMtdec((unsigned int)dif);
+    }
+
+    AlarmQueue_80557D58.head = alarm->next;
+    if (AlarmQueue_80557D58.head != 0) {
+        AlarmQueue_80557D58.head->prev = 0;
+    } else {
+        AlarmQueue_80557D58.tail = 0;
+    }
+
+    alarm->handler = 0;
+    next = alarm->next;
+
+    if (alarm->period != 0) {
+        InsertAlarm(alarm, 0, alarm->handler);
+    }
+
+    if (next) {
+        time = __OSGetSystemTime();
+        dif = next->fire - time;
+        if (dif < 0) {
+            PPCMtdec(0);
+        } else if (dif > 0x7fffffff) {
+            PPCMtdec(0x7fffffff);
+        } else {
+            PPCMtdec((unsigned int)dif);
+        }
+    }
+
+    OSDisableScheduler();
+    OSClearContext((void*)ctx);
+    OSSetCurrentContext((void*)ctx);
+    alarm->handler(alarm, context);
+    OSClearContext((void*)ctx);
+    OSSetCurrentContext(context);
+    OSEnableScheduler();
+    __OSReschedule();
+    OSLoadContext((unsigned int*)context);
+}
+
 #pragma pop
 void OSSetAlarmTag(int* p, int v) {
     p[1] = v;
@@ -1478,7 +1550,7 @@ void __OSInitAudioSystem(void)
     }
 }
 
-extern unsigned int OSGetTick( void );
+extern OSTick OSGetTick( void );
 void __OSStopAudioSystem(void)
 {
     volatile unsigned short *dsp = (volatile unsigned short *)0xCC005000;
