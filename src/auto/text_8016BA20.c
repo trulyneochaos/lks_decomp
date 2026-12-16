@@ -4,6 +4,15 @@
 typedef struct { float v[3]; } V3;
 typedef V3 Vec3;
 typedef struct { char pad[0x2c]; float v[3]; char p2[0x8f]; unsigned char b0; } FlagObj;
+typedef struct { int x, y; } Pair;
+typedef struct {
+    int a;
+    int b;
+    int c;
+    Pair pairs[0x1a];
+    int pad[4];
+    FlagObj *tail;
+} Obj;
 typedef struct {
     int pad[0xd];
     int unk34;  /* 0x34 */
