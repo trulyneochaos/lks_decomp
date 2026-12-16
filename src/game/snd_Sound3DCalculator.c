@@ -39,6 +39,13 @@ static inline void PSVECSubtract3(const Vec *a, const Vec *b, Vec *o)
     o->y = a->y - b->y;
     o->z = a->z - b->z;
 }
+#pragma ppc_ps on
+typedef float v2sf __attribute__((mode(V2SF)));
+static inline void vecps_sub(float *d, const float *a, const float *b)
+{
+    *(v2sf *)d = *(const v2sf *)a - *(const v2sf *)b;
+    d[2] = a[2] - b[2];
+}
 typedef struct {
     float x, y, z;
     float pad[3];
