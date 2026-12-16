@@ -17,13 +17,12 @@ extern void *fn_8007C738(void *);
 extern char lbl_80498416[];
 extern char lbl_804983FC[];
 extern char lbl_805550CF;
-extern char lbl_805550BC;
+extern char lbl_80556D38;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 static inline void *db_assert_check(void *p)
 {
-    char ok = p != 0;
-    if (!ok) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_805550BC);
+    if (p == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556D38);
     }
     return p;
 }
