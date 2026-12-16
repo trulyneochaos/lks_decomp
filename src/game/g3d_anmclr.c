@@ -277,6 +277,7 @@ extern void void_dummy_marker(void);
 #pragma inline_depth off
 typedef unsigned char u8;
 typedef unsigned long u32;
+static inline int IsValidPtr2(const void *p);
 static inline int IsValidPtr2(const void *p)
 {
     u32 v = (u32)p;
