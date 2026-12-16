@@ -20,7 +20,7 @@ static inline void emit(Entry *e, float v)
 extern int *lbl_80557778;
 extern int lbl_805575D8;
 extern int lbl_805575DC;
-extern int lbl_80473358;
+extern void *lbl_80473358[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern int lbl_80555040;
