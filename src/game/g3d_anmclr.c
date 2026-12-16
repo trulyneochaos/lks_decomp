@@ -264,6 +264,7 @@ void *fn_802FAC30(void *allocator, unsigned int *size, unsigned char *res, void 
 }
 
 #pragma cplusplus off
+
 float fn_802FB5C4(unsigned char *self)
 {
     if (!IsValidPtr(self))
