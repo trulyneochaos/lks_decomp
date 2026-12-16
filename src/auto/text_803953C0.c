@@ -9,15 +9,14 @@ static inline void Tbl_rm(Tbl *v, unsigned int val)
 {
     unsigned int n = v->count;
     unsigned int *q = v->data;
-    int idx = -1;
+    int idx;
     int i;
-    for (i = 0; i < n; i++, q++) {
-        if (*q != val) {
-            continue;
-        }
-        idx = i;
-        break;
+    for (i = 0; i < (int)n; i++, q++) {
+        if (*q == val)
+            goto found;
     }
+    idx = -1;
+found:
     if (idx >= 0 && (unsigned int)idx < n) {
         i = idx;
         q = &v->data[idx];
