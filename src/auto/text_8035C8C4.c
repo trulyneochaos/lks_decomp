@@ -63,5 +63,19 @@ char *__ct__Q34nw4r2ef16DrawStrategyImplFv(char *p)
         o->tex[i].transX = zero;
         o->tex[i].transY = zero;
     }
+    for (i = 0; i < 4; i++) {
+        ((int *)(p + 0x94))[i * 12] = 0;
+        ((float *)(p + 0x94))[i * 12 + 1] = one;
+        ((float *)(p + 0x94))[i * 12 + 2] = one;
+        ((float *)(p + 0x94))[i * 12 + 3] = one;
+        ((float *)(p + 0x94))[i * 12 + 4] = one;
+        ((int *)(p + 0x94))[i * 12 + 5] = 0;
+        ((int *)(p + 0x94))[i * 12 + 6] = 0;
+        ((float *)(p + 0x94))[i * 12 + 7] = one;
+        ((float *)(p + 0x94))[i * 12 + 8] = one;
+        ((float *)(p + 0x94))[i * 12 + 9] = zero;
+        ((float *)(p + 0x94))[i * 12 + 10] = zero;
+        ((float *)(p + 0x94))[i * 12 + 11] = zero;
+    }
     return p;
 }
