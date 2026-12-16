@@ -642,9 +642,28 @@ typedef struct OSSramEx {
     unsigned char pad1[8];
 } OSSramEx;
 
-typedef struct OSSramControl {
-    unsigned char pad0[0x14];
+typedef struct OSSramSettings {
+    unsigned short checksum;
+    unsigned short inverse;
+    unsigned short offset;
+    unsigned short unknown;
+    unsigned short wireless;
+} OSSramSettings;
+
+typedef struct OSSram {
+    OSSramSettings settings;
     OSSramEx sramEx;
+    unsigned char pad[0x40 - sizeof(OSSramSettings) - sizeof(OSSramEx)];
+} OSSram;
+
+typedef struct OSSramControl {
+    union {
+        OSSram sram;
+        struct {
+            unsigned char pad0[0x14];
+            OSSramEx sramEx;
+        };
+    };
     unsigned offset;
     int interruptLevel;
     int locked;
