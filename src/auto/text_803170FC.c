@@ -3,6 +3,7 @@
 
 #pragma use_lmw_stmw on
 extern char lbl_8048BD4C[];
+extern void fn_8031FCA4(char *self, unsigned int task, unsigned int param, void *pInfo);
 extern char lbl_804AEAF8[];
 extern char lbl_804AEBEE[];
 extern char lbl_804AEBB4[];
@@ -12,41 +13,50 @@ extern char lbl_804AED29[];
 extern char lbl_804AED50[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void fn_8031FCA4(char *self, unsigned int task, unsigned int param, void *pInfo);
+#pragma use_lmw_stmw on
+extern char lbl_804AEB00[];
+extern void fn_8031F904(char *self, unsigned int task, unsigned int param, void *pInfo);
+#pragma use_lmw_stmw on
 void fn_803170FC(char *self, unsigned int task, unsigned int param, void *pInfo)
 {
     unsigned int flags;
-    char *q;
-    unsigned int i;
-    int timing;
+    int disabled;
 
-    flags = *(unsigned int *)(self + 0xcc);
-    if (task < 9 && ((1u << (task - 1)) & flags)) {
-        flags = 0;
+    if (task < 9 && ((1u << (task - 1)) & *(unsigned int *)(self + 0xcc))) {
+        disabled = 1;
+    } else {
+        disabled = 0;
     }
-    if (flags == 0) {
+    if (!disabled) {
         switch (task) {
-        case 1:
+        case 1: {
+            char *arr[3];
+            char *c;
+            unsigned int i;
+
+            flags = *(unsigned int *)(self + 0xcc);
             ((void (*)(void *, char *, int, int))(***(void ****)pInfo))(pInfo, self,
                 (flags & 4) ? 0 : 1, (flags & 2) ? 0 : 1);
             ((void (*)(char *))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8));
-            {
-                void *p = pInfo;
-                char *c = *(char **)(self + 0xe8);
-                if (p == 0) {
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEC14, 0x45, lbl_804AEBEE);
-                }
-                if (c == 0) {
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEBDB, 0x46, lbl_804AEBB4);
-                }
+            *arr = lbl_804AEB00;
+            c = *(char **)(self + 0xe8);
+            arr[1] = pInfo;
+            arr[2] = c;
+            if (pInfo == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AEC14, 0x45, lbl_804AEBEE);
+            }
+            if (c == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AEBDB, 0x46, lbl_804AEBB4);
             }
             for (i = 0; i < *(unsigned int *)(self + 0xe4); i++) {
-                char *c = *(char **)(*(char **)(self + 0xdc) + i * 4);
+                c = *(char **)(*(char **)(self + 0xdc) + i * 4);
                 if (i >= *(unsigned int *)(self + 0xe4)) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804AED50, 0x22b, lbl_804AED29);
                 }
-                ((void (*)(char *, char *, unsigned int, void *))(***(void ****)c))(c, pInfo, param, q);
+                ((void (*)(char *, void *, unsigned int, void *))(***(void ****)c))(c, pInfo, param, arr);
             }
             break;
+        }
         case 2:
         case 4:
             switch (param) {
@@ -55,7 +65,7 @@ void fn_803170FC(char *self, unsigned int task, unsigned int param, void *pInfo)
                 break;
             case 1:
             case 2:
-                ((void (*)(char *, void *))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8), q);
+                ((void (*)(char *, void *))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8), pInfo);
                 break;
             default:
                 ((void (*)(char *, void *, void *))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8), *(void **)((char *)pInfo + 4), *(void **)(*(char **)((char *)pInfo + 4) + 4));
@@ -63,11 +73,11 @@ void fn_803170FC(char *self, unsigned int task, unsigned int param, void *pInfo)
             }
             break;
         case 3:
-            ((void (*)(char *, char *))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8), pInfo);
+            ((void (*)(char *, void *, void *))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8), pInfo, (void *)&param);
             break;
         case 5:
         case 6:
-            fn_8031FCA4(self, task, param, pInfo);
+            fn_8031F904(self, task, param, pInfo);
             break;
         case 7:
             ((void (*)(char *, unsigned int))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8), param);
@@ -80,9 +90,11 @@ void fn_803170FC(char *self, unsigned int task, unsigned int param, void *pInfo)
             }
             break;
         }
-        case 0x10001:
-            ((void (*)(char *, unsigned int, void *))(***(void ****)((char *)pInfo + 4)))(*(char **)((char *)pInfo + 4), param, q);
+        case 0x10001: {
+            char *child = *(char **)((char *)pInfo + 4);
+            ((void (*)(char *, unsigned int, char *))(***(void ****)child))(child, param, self);
             break;
+        }
         case 0x10003:
             ((void (*)(char *, unsigned int))(***(void ****)(self + 0xe8)))(*(char **)(self + 0xe8), param);
             break;
@@ -95,7 +107,7 @@ void fn_803170FC(char *self, unsigned int task, unsigned int param, void *pInfo)
             break;
         }
         default:
-            fn_8031FCA4(self, task, param, pInfo);
+            fn_8031F904(self, task, param, pInfo);
             break;
         }
     }
