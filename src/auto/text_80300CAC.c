@@ -5,7 +5,7 @@ typedef struct {
     char pad0[0xc];
     float t;
     char pad1[0x10];
-    char unk20[0x108];
+    char unk20[8];
     unsigned char *p28;
     unsigned char *p2c;
     unsigned char *p30;
@@ -29,9 +29,9 @@ extern void fn_8032C448(unsigned int *, void *, float);
 extern void fn_8032C1C8(unsigned int *, void *, float);
 extern void fn_80328B28(unsigned int *, void *, float);
 #pragma optimize_for_size on
-void fn_80300CAC(void *selfp)
+void fn_80300CAC(Obj *o)
 {
-    unsigned int self = (unsigned int)selfp;
+    unsigned int self = (unsigned int)o;
     unsigned int n0, n1, n2, n3;
     unsigned int i;
     float t;
@@ -45,39 +45,39 @@ void fn_80300CAC(void *selfp)
     if (!ok2) { if (!((self & 0xff800000) == 0xc1000000)) ok3 = 0; }
     if (!ok3) { if (!((self & 0xf8000000) == 0xd0000000)) ok4 = 0; }
     if (!ok4) { if (!((self & 0xffffc000) == 0xe0000000)) ok5 = 0; }
-    if (!ok5) Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6b2, lbl_804896EB + 0xf, selfp);
-    if (fn_80300B88(selfp, 1) == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6b3, lbl_804896EB + 0x5b8, selfp);
+    if (!ok5) Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6b2, lbl_804896EB + 0xf, o);
+    if (fn_80300B88(o, 1) == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6b3, lbl_804896EB + 0x5b8, o);
     }
 
-    n0 = fn_8032D2DC((char *)selfp + 0x20);
-    n1 = fn_8032D698((char *)selfp + 0x20);
-    n2 = fn_8032D8B4((char *)selfp + 0x20);
-    n3 = fn_8032DAD0((char *)selfp + 0x20);
-    t = *(float *)((char *)selfp + 0xc);
+    n0 = fn_8032D2DC(o->unk20);
+    n1 = fn_8032D698(o->unk20);
+    n2 = fn_8032D8B4(o->unk20);
+    n3 = fn_8032DAD0(o->unk20);
+    t = o->t;
 
     for (i = 0; i < n0; i++) {
-        p = fn_8032D2D8((char *)selfp + 0x20, i);
+        p = fn_8032D2D8(o->unk20, i);
         if (p == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6be, lbl_804896EB + 0x48e, selfp);
-        fn_80328920((unsigned int *)&p, *(char **)((char *)selfp + 0x28) + i * 8, t);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6be, lbl_804896EB + 0x48e, o);
+        fn_80328920((unsigned int *)&p, o->p28 + i * 8, t);
     }
     for (i = 0; i < n1; i++) {
-        p = fn_8032D694((char *)selfp + 0x20, i);
+        p = fn_8032D694(o->unk20, i);
         if (p == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6c6, lbl_804896EB + 0x465, selfp);
-        fn_8032C448((unsigned int *)&p, *(char **)((char *)selfp + 0x2c) + i * 0x40, t);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6c6, lbl_804896EB + 0x465, o);
+        fn_8032C448((unsigned int *)&p, o->p2c + i * 0x40, t);
     }
     for (i = 0; i < n2; i++) {
-        p = fn_8032D8B0((char *)selfp + 0x20, i);
+        p = fn_8032D8B0(o->unk20, i);
         if (p == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6ce, lbl_804896EB + 0x5ed, selfp);
-        fn_8032C1C8((unsigned int *)&p, *(char **)((char *)selfp + 0x30) + i * 0x10, t);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6ce, lbl_804896EB + 0x5ed, o);
+        fn_8032C1C8((unsigned int *)&p, o->p30 + i * 0x10, t);
     }
     for (i = 0; i < n3; i++) {
-        p = fn_8032DACC((char *)selfp + 0x20, i);
+        p = fn_8032DACC(o->unk20, i);
         if (p == 0)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6d6, lbl_804896EB + 0x614, selfp);
-        fn_80328B28((unsigned int *)&p, *(char **)((char *)selfp + 0x34) + i * 0x34, t);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6d6, lbl_804896EB + 0x614, o);
+        fn_80328B28((unsigned int *)&p, o->p34 + i * 0x34, t);
     }
 }
