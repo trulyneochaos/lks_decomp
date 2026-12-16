@@ -6,6 +6,8 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 
+#pragma optimize_for_size on
+
 typedef struct {
     u8 pad0[8];
     s16 index;
@@ -33,6 +35,7 @@ void fn_80238880(char *self)
 {
     char *p;
     int i;
+    short idx;
     char *e;
     void *t;
 
@@ -47,13 +50,17 @@ void fn_80238880(char *self)
         t = fn_8020DC08(fn_8020CF34(), i);
         if (t == 0)
             continue;
-        if (((Entry80238880 *)t)->index <= 0)
+        idx = ((Entry80238880 *)t)->index;
+        if (idx <= 0)
             continue;
-        e = self + 0xa0 * ((Entry80238880 *)t)->index;
+        e = self + 0xa0 * idx;
         *(int *)(e + 0xc8) = *(int *)t;
-        if ((unsigned int)((Entry80238880 *)t)->index > *(unsigned int *)(self + 0x10000 - 0x5f30))
-            *(int *)(self + 0x10000 - 0x5f30) = ((Entry80238880 *)t)->index;
-        i = ((Entry80238880 *)t)->index - 1;
+        if ((unsigned int)idx > *(unsigned int *)(self + 0x10000 - 0x5f30))
+            *(int *)(self + 0x10000 - 0x5f30) = idx;
+        {
+            short n = idx - 1;
+            i = n;
+        }
         fn_8005FE94(0);
         *(u8 *)(e + 0xd4) = fn_8016D254(fn_80191278(), *(int *)t);
         if (*(int *)(e + 0xcc) != 0) {
