@@ -46,8 +46,7 @@ static inline Var push(Machine *this, Var v)
         exit(1);
     }
     this->cur--;
-    t.type = this->cur->type;
-    t.v.i = this->cur->v.i;
+    t = *this->cur;
     this->cur->type = 0;
     this->cur->v.i = 0;
     if ((char *)this->cur >= (char *)this->sp) {
