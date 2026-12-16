@@ -44,10 +44,14 @@ extern char lbl_804A8C38[];
 extern const float lbl_8055CE74;
 extern double lbl_8055CE78;
 #pragma use_lmw_stmw on
+extern int dummy_order(void);
 void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
 {
     char *base;
     int saved;
+    int *it;
+    float f1;
+    float f3;
 
     if (aux == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479AC8, 0x198, lbl_80479AC8 + 0x43);
@@ -55,12 +59,15 @@ void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
     if (self->block[aux].started < self->block[aux].frame) {
         fn_80273EDC(self, aux);
     }
-    if (self->block[aux].frame < self->block[aux].started) {
-        self->block[aux].cur = self->block[aux].target;
+    if (self->block[aux].started <= self->block[aux].frame) {
+        f1 = self->block[aux].target;
     } else {
-        self->block[aux].cur = (float)self->block[aux].started / (float)self->block[aux].frame *
-            (self->block[aux].target - self->block[aux].cur) + self->block[aux].cur;
+        f3 = (float)self->block[aux].frame - (float)self->block[aux].started;
+        f1 = self->block[aux].cur +
+             f3 * (self->block[aux].target - self->block[aux].cur) /
+             ((float)self->block[aux].started - (float)self->block[aux].frame);
     }
+    self->block[aux].cur = f1;
     self->block[aux].target = lbl_8055CE74;
     self->block[aux].frame = 0;
     self->block[aux].started = 0;
@@ -75,11 +82,11 @@ void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
         fn_803B701C(0x18000);
         break;
     }
-    if (!((int (*)(void *))(*(void ***)obj)[3])(obj)) {
+    if (((int (*)(void *))(*(void ***)obj)[3])(obj) == 0) {
         return;
     }
     saved = OSDisableInterrupts();
-    if (aux < 0 || aux >= 3) {
+    if (!(aux >= 0 && aux < 3)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, aux, 0, 3);
     }
     if (self->list[aux].first == 0) {
@@ -96,13 +103,14 @@ void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
         }
     }
     self->state[aux] = 2;
-    if (aux < 0 || aux >= 3) {
+    if (!(aux >= 0 && aux < 3)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, aux, 0, 3);
     }
     if (obj == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A8C5C, 0x233, lbl_804A8C38);
     }
     base = (char *)&self->list[aux];
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(base, base + 4, obj);
+    it = (int *)(base + 4);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(base, &it, (char *)obj + 4);
     OSRestoreInterrupts(saved);
 }
