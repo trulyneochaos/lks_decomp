@@ -20,9 +20,20 @@ typedef struct {
     unsigned char ok;
 } Holder8007C450;
 
+static inline void *HolderGet8007C450(Holder8007C450 *h)
+{
+    return h->p;
+}
+
 static inline int HolderOk8007C450(Holder8007C450 *h)
 {
     return h->p != 0;
+}
+
+static inline void HolderFree8007C450(Holder8007C450 *h)
+{
+    unsigned int *t = *(unsigned int **)((char *)h->p + 0x144);
+    t[0] |= 0x40;
 }
 
 void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
@@ -30,7 +41,6 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
     List list;
     int n;
     int x;
-
     Holder8007C450 h;
 
     if (!fn_8007C0BC())
