@@ -4,6 +4,7 @@ typedef struct { char *s[4]; } NameTbl;
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma frame_pointer on
 extern NameTbl lbl_80473548;
 extern char lbl_8049D6D8[], lbl_8049D6C8[], lbl_80473558[];
 extern char *lbl_80555040;
@@ -32,6 +33,9 @@ int fn_801EE5A8(int *self)
     void *list;
     void *p;
     int flag;
+    void *mgr;
+    void *base;
+    void *v;
 
     if (self[0] == 0) {
         id = self[1];
@@ -62,23 +66,25 @@ int fn_801EE5A8(int *self)
     }
     fn_800CD920(rp);
     fn_800CD9C4(rp, *(void **)((char *)obj + 0x288), (int)p);
-    {
-        char *mgr = (char *)fn_80059AB4();
-        char *base = mgr + 0x164c;
+    mgr = fn_80059AB4();
+    base = (char *)mgr + 0x164c;
+    if (*(unsigned char *)((char *)mgr + 0x1680) == 0) {
+        v = 0;
+    } else {
+        v = fn_800733DC(0x2c, (char *)base + 0x10);
+        if (v != 0) {
+            fn_800CD920((void *)self);
+        } else {
+            fn_8007347C(v, (char *)base + 0x10);
+            fn_803C7660(0, 0, 0);
+        }
+    }
+    if (v == 0) {
         list = 0;
-        if (*(unsigned char *)(mgr + 0x1680) != 0) {
-            list = fn_800733DC(0x2c, base + 0x10);
-            if (list != 0) {
-                fn_800CD920(self);
-            } else {
-                fn_8007347C(list, base + 0x10);
-                fn_803C7660(0, 0, 0);
-            }
-        }
-        if (list != 0) {
-            memcpy(list, rp, 0x2c);
-            fn_8008FBA8(base, list);
-        }
+    } else {
+        memcpy(v, rp, 0x2c);
+        fn_8008FBA8(base, v);
+        list = v;
     }
     flag = 0;
     if (self[4] == 3 && self[5] != 0)
