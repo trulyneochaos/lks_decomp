@@ -28,9 +28,8 @@ typedef struct Machine {
     int *unk154;
 } Machine;
 
-static inline void push(Machine *this, int ty, int val)
+static inline void push(Machine *this, Var v)
 {
-    Var v;
     Var *cur;
 
     if ((char *)this->sp + this->unk18 * 8 < (char *)this->cur) {
@@ -43,16 +42,9 @@ static inline void push(Machine *this, int ty, int val)
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
     }
-    v.type = 0;
-    v.v.i = 0;
-    cur = this->cur - 1;
-    this->cur = cur;
-    v.type = cur->type;
-    v.v.i = cur->v.i;
-    cur->type = 0;
-    cur[1].type = 0;
-    v.type = ty;
-    v.v.i = val;
+    v = *this->cur;
+    *this->cur = (Var){0, 0};
+    this->cur[1].type = 0;
     if ((char *)this->cur >= (char *)this->sp) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xc8);
         if (this->unk14 != 0) {
@@ -63,8 +55,7 @@ static inline void push(Machine *this, int ty, int val)
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
     }
-    this->cur->v.i = v.v.i;
-    this->cur->type = v.type;
+    *this->cur = v;
     this->cur++;
     if (*this->unk154 < (this->cur - this->base)) {
         *this->unk154 = (this->cur - this->base);
@@ -77,11 +68,13 @@ Var *fn_80075238(Machine *this, Var *arg)
 
     if (ty != 0 && ty != 1 && ty != 2) {
     } else {
-        int val = arg->v.i;
+        Var v;
+        v.type = ty;
+        v.v.i = arg->v.i;
         if (ty == 2) {
-            val = (int)((char *)this->unk14 + val * 4);
+            v.v.i = (int)((char *)this->unk14 + v.v.i * 4);
         }
-        push(this, ty, val);
+        push(this, v);
     }
     return (Var *)((char *)this->unk14 + lbl_8045F54C[ty * 4]);
 }
