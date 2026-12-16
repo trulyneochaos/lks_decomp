@@ -1,6 +1,7 @@
 extern unsigned char _speakerVolume;
 typedef struct { unsigned int time_of_resp; unsigned int inq_count; unsigned char inq_info[0x12]; unsigned char in_use; } inq_db_ent;
 typedef struct { unsigned char bd[8]; } bd8_t;
+typedef struct { unsigned char x[0xa]; unsigned char bd[6]; unsigned char in_use; } inq_db_entry;
 extern char lbl_804CA128[];
 void BTM_SetPinType(int a, void *b, int c);
 void btsnd_hcic_read_buffer_size(unsigned char *p);
@@ -2949,84 +2950,82 @@ extern int memcmp(void *, void *, int);
 void btm_process_inq_results(unsigned char *p, int inq_res_mode)
 {
     unsigned char *b = btm_cb;
-    unsigned char *cbpm = *(void **)(b + 0x16b4);
+    void *cbpm = *(void **)(b + 0x16b4);
     unsigned char bd[8];
-    unsigned char *e;
+    inq_db_ent *e;
     int j;
-    unsigned char flag = 1;
+    int flag = 1;
     unsigned char rssi = 0;
-    unsigned short num;
-    unsigned char cnt;
-    unsigned char len;
+    unsigned short num = 0;
     unsigned char rssi2;
     unsigned char idx;
+    unsigned char *q;
+    unsigned char *cb2;
     int i;
 
     if (b[0x1848] == 0)
         return;
-    len = p[0];
-    p++;
-    for (i = 0; i < (int)len; i++) {
-        bd[5] = p[0];
-        bd[4] = p[1];
-        bd[3] = p[2];
-        bd[2] = p[3];
-        bd[1] = p[4];
-        bd[0] = p[5];
-        rssi2 = p[6];
-        idx = p[7];
-        p += 8;
+    q = p + 1;
+    for (i = 0; i < p[0]; i++) {
+        bd[5] = q[0];
+        bd[4] = q[1];
+        bd[3] = q[2];
+        bd[2] = q[3];
+        bd[1] = q[4];
+        bd[0] = q[5];
+        rssi2 = q[6];
+        idx = q[7];
+        q += 8;
         if (inq_res_mode == 0) {
-            num = p[0];
-            p++;
-            bd[1] = p[0];
-            bd[0] = p[1];
-            bd[2] = p[2];
-            bd[3] = p[3];
-            num = (unsigned short)((p[4] << 8) | num);
-            p += 5;
+            num = q[0];
+            q++;
+            bd[1] = q[0];
+            bd[0] = q[1];
+            bd[2] = q[2];
+            bd[3] = q[3];
+            num = (unsigned short)((q[4] << 8) + num);
+            q += 5;
         } else {
-            num = 0;
-            rssi = p[0];
-            p++;
+            rssi = q[0];
+            q++;
         }
-        if (!btm_inq_find_bdaddr(bd)) {
-            void *cb2 = *(void **)(b + 0x184c);
-            if (cb2 == 0 || ((unsigned char (*)(void *, void *))cb2)(bd, bd + 4)) {
-                e = b + 0x16e4;
-                for (j = 0; j < 12; j++, e += 0x1c) {
-                    if (e[0x1a] != 0 && memcmp(e + 0xa, bd, 6) == 0)
+        if (btm_inq_find_bdaddr(bd) == 0) {
+            cb2 = *(unsigned char **)(b + 0x184c);
+            if (cb2 == 0 || ((unsigned char (*)(void *, void *))cb2)(bd, bd + 4) != 0) {
+                e = (inq_db_ent *)(b + 0x16e4);
+                for (j = 0; j < 12; j++, e = (inq_db_ent *)((unsigned char *)e + 0x1c)) {
+                    if (e->in_use != 0 && memcmp((unsigned char *)e + 0xa, bd, 6) == 0)
                         break;
                 }
                 if (j >= 12)
                     e = 0;
                 if (e == 0) {
-                    e = btm_inq_db_new(bd);
+                    e = (inq_db_ent *)btm_inq_db_new(bd);
                     flag = 1;
-                } else if (*(unsigned int *)(e + 4) != *(unsigned int *)(b + 0x16c0)) {
-                    flag = 1;
-                } else {
+                } else if (e->inq_count == *(unsigned int *)(b + 0x16c0)) {
                     flag = 0;
+                } else {
+                    flag = 1;
                 }
-                if (flag) {
-                    unsigned char *r = e + 8;
-                    e[0x13] = rssi2;
-                    e[0x14] = idx;
-                    e[0x15] = num;
-                    e[0x10] = bd[2];
-                    e[0x11] = bd[1];
-                    e[0x12] = bd[0];
+                if (flag != 0) {
+                    unsigned char *r = (unsigned char *)e + 8;
+                    ((unsigned char *)e)[0x13] = rssi2;
+                    ((unsigned char *)e)[0x14] = idx;
+                    ((unsigned char *)e)[0x15] = (unsigned char)num;
+                    ((unsigned char *)e)[0x10] = bd[2];
+                    ((unsigned char *)e)[0x11] = bd[1];
+                    ((unsigned char *)e)[0x12] = bd[0];
                     *(unsigned short *)r = num | 0x8000;
                     if (inq_res_mode != 0)
                         r[6] = rssi;
                     else
                         r[6] = 0x7f;
-                    *(unsigned int *)e = GKI_get_tick_count();
-                    *(unsigned int *)(e + 4) = *(unsigned int *)(b + 0x16c0);
+                    e->time_of_resp = GKI_get_tick_count();
+                    e->inq_count = *(unsigned int *)(b + 0x16c0);
                     b[0x183f] = b[0x183f] + 1;
                     if ((b[0x1848] & 4) == 0 && b[0x1836] != 0 && b[0x183f] == b[0x1836])
                         btsnd_hcic_inq_cancel();
-                    e[0x18] = 0;
+                    ((unsigned char *)e)[0x18] = 0;
                     if (cbpm != 0)
                         ((void (*)(unsigned char *))cbpm)(r);
                     if (*(void **)(b + 0x16bc) != 0)
