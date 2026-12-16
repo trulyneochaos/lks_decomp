@@ -16,8 +16,8 @@ static inline unsigned int isGLB(unsigned int addr)
 
 static inline void GXPosition3f32(float x, float y, float z)
 {
-    *(volatile float *)0xCC008000 = x;
     *(volatile float *)0xCC008000 = y;
+    *(volatile float *)0xCC008000 = x;
     *(volatile float *)0xCC008000 = z;
 }
 
