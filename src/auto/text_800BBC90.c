@@ -77,7 +77,6 @@ public:
     virtual void vf16ag();
     virtual void vf16ah();
     virtual void vf16ai();
-    virtual void vf16aj();
     virtual int vf17();
     virtual void vf18();
     virtual void vf19();
