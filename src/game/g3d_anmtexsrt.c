@@ -307,6 +307,7 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 extern char lbl_804AE548[];
+extern "C" void *fn_80305900(void *p, void *q, void *r, void *s, void *t, void *u);
 #pragma cplusplus reset
 #pragma pop
 
@@ -354,35 +355,59 @@ void* dtor_80306738(void* p)
 #pragma cplusplus on
 extern "C" int fn_80306880(unsigned char *self, int matId, unsigned char *anm)
 {
-    int ret;
-    int any = 0;
-    int i;
-    int ok;
-    if (!IsValidPtrIf05BC0(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa6, lbl_8048A4CF + 0x12, self);
-    ok = 0;
-    if (matId >= 0) {
-        if (matId <= *(int *)(self + 0x18) - 1)
-            ok = 1;
+  int any = 0;
+  int i;
+  int ok;
+  int *new_var;
+  if (!IsValidPtrIf05BC0(self))
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa6, lbl_8048A4CF + 0x12, self);
+  }
+  new_var = (int *) anm;
+  matId = matId;
+  ok = 0;
+  if (matId >= 0)
+  {
+    if (matId <= ((*((int *) (self + 0x18))) - 1))
+    {
+      ok = 1;
     }
-    if (ok == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa7, lbl_8048A4CF + 0x22c, matId, 0, *(int *)(self + 0x18) - 1);
-    if (!IsValidPtrIf05BC0(anm))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa8, lbl_8048A4CF + 0x85, anm);
-    ret = ((int (*)(unsigned char *, int))(*(void ***)self)[16])(self, matId);
-    if (ret == 0) {
-        for (i = 0; i < (int)*(unsigned int *)(self + 0x10); i++) {
-            if (fn_80305BC0((int *)anm, i) != 0) {
-                any = 1;
-                ((unsigned short *)(*(void **)(self + 0x14)))[i] = matId;
-            }
-        }
-        if (any != 0)
-            SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 1);
-        *(unsigned char **)((unsigned char *)*(void **)(self + 0x1c) + matId * 4) = anm;
-        ((void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3])(anm, 0x10002, 0, (unsigned int)self);
+    if (1)
+    {
+      do
+      {
+      }
+      while (0);
     }
-    return ret;
+  }
+  if (ok == 0)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa7, lbl_8048A4CF + 0x22c, matId, 0, (*((int *) (self + 0x18))) - 1);
+  }
+  if (!IsValidPtrIf05BC0(anm))
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0xa8, lbl_8048A4CF + 0x85, anm);
+  }
+  if (any == 0)
+  {
+    any = ((int (*)(unsigned char *, int)) (*((void ***) self))[(unsigned char) 16])(self, matId);
+    for (i = 0; i < ((int) (*((unsigned int *) (self + 0x10)))); i++)
+    {
+      if (fn_80305BC0(new_var, i) != 0)
+      {
+        any = 1;
+        ((unsigned short *) (*((void **) (self + 0x14))))[i] = matId;
+      }
+    }
+
+    if (any != 0)
+    {
+      SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 1);
+    }
+    *((unsigned char **) (((unsigned char *) (*((void **) (self + 0x1c)))) + (2 * (matId * 2)))) = anm;
+    ((void (*)(unsigned char *, int, int, unsigned int)) (*((void ***) anm))[3])(anm, 0x10002, 0, (unsigned int) self);
+  }
+  return any;
 }
 #pragma pop
 
