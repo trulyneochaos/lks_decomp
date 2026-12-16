@@ -77,22 +77,22 @@ int fn_8020233C(int *param_1)
     }
     base = fn_800AEE70();
     obj = fn_800B3E98(base, val);
+    ok = 0;
     if (param_1[2] == 3 && param_1[3] != 0) {
         int *q = (int *)param_1[3];
         if (q[0] == 0)
             q[1] = -1;
     }
-    if (obj == 0 || *(int *)(obj + 0x10) == 0) {
-        OSReport(lbl_80473AA8, val);
-        return 0;
+    if (obj != 0 && *(int *)(obj + 0x10) != 0) {
+        if (fn_800EC954(obj, &pos, &d, lbl_80473AA8 + 0x154) == 0) {
+            OSReport(lbl_80473AA8 + 0x159, val);
+        } else if (fn_800EC954(obj, &cur, &d, lbl_80473AA8 + 0x16d) == 0) {
+            OSReport(lbl_80473AA8 + 0x159, val);
+        } else {
+            ok = 1;
+        }
     }
-    if (fn_800EC954(obj, &pos, &d, lbl_80473AA8 + 0x154) == 0) {
-        OSReport(lbl_80473AA8 + 0x159, val);
-        OSReport(lbl_80473AA8, val);
-        return 0;
-    }
-    if (fn_800EC954(obj, &cur, &d, lbl_80473AA8 + 0x16d) == 0) {
-        OSReport(lbl_80473AA8 + 0x159, val);
+    if (!ok) {
         OSReport(lbl_80473AA8, val);
         return 0;
     }
