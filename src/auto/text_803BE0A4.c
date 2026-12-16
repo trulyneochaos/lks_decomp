@@ -1111,6 +1111,7 @@ void __OSShutdownDevices(unsigned int);
 extern unsigned char GPFifoReady_80558211;
 extern unsigned char CPGPLinked_80558228;
 extern char GPFifo_8050D120[];
+#define GX_REG(o) (*(volatile unsigned int*)((char*)__cpReg + (o)))
 int OSEnableScheduler(void);
 void __OSRelaunchTitle(void*);
 void __OSReboot(unsigned int, int);
@@ -2023,6 +2024,92 @@ int CPGPLinkCheck(void)
     OSReport(lbl_804C7438, GPFifo[0], GPFifo[1]);
     return 0;
 }
+
+#pragma push
+#pragma optimize_for_size off
+void GXSetGPFifo(void *fifo)
+{
+    int enabled;
+    volatile unsigned int* g;
+    volatile unsigned short* cp;
+    volatile unsigned int* f;
+    volatile unsigned int* cf;
+
+    enabled = OSDisableInterrupts();
+    g = (volatile unsigned int*)__GXData;
+    cp = (volatile unsigned short*)__cpReg;
+    g[2] &= ~1;
+    cp[1] = g[2];
+    g[2] &= ~2;
+    cp[1] = g[2];
+    if (fifo == 0)
+    {
+        GPFifoReady_80558211 = 0;
+        CPGPLinked_80558228 = 0;
+        g[2] &= ~8;
+        cp[1] = g[2];
+        GPFifo_8050D120[0x21] = 0;
+        GPFifo_8050D120[0x22] = 0;
+        OSRestoreInterrupts(enabled);
+    }
+    else
+    {
+        f = (volatile unsigned int*)fifo;
+        cf = (volatile unsigned int*)GPFifo_8050D120;
+        cf[0] = f[0];
+        cf[1] = f[1];
+        cf[2] = f[2];
+        cf[3] = f[3];
+        cf[4] = f[4];
+        cf[5] = f[5];
+        cf[6] = f[6];
+        cf[7] = f[7];
+        cf[8] = f[8];
+        GPFifoReady_80558211 = 1;
+        GPFifo_8050D120[0x22] = 1;
+        cp[0x10] = cf[0];
+        cp[0x12] = cf[1];
+        cp[0x18] = cf[7];
+        cp[0x1a] = cf[6];
+        cp[0x1c] = cf[5];
+        cp[0x14] = cf[3];
+        cp[0x16] = cf[4];
+        cp[0x11] = (unsigned short)((cf[0] >> 2) & 0x3fff);
+        cp[0x13] = (unsigned short)((cf[1] >> 2) & 0x3fff);
+        cp[0x19] = (unsigned short)((int)cf[7] >> 16);
+        cp[0x1b] = (unsigned short)((cf[6] >> 2) & 0x3fff);
+        cp[0x1d] = (unsigned short)((cf[5] >> 2) & 0x3fff);
+        cp[0x15] = (unsigned short)(cf[3] >> 16);
+        cp[0x17] = (unsigned short)(cf[4] >> 16);
+        PPCSync();
+        if (CPGPLinkCheck())
+        {
+            CPGPLinked_80558228 = 1;
+            GPFifo_8050D120[0x21] = 1;
+            g[2] = (g[2] | 4) & ~9;
+            cp[1] = g[2];
+            g[2] = g[2] | 0x10;
+            cp[1] = g[2];
+        }
+        else
+        {
+            CPGPLinked_80558228 = 0;
+            GPFifo_8050D120[0x21] = 0;
+            g[2] &= ~4;
+            cp[1] = g[2];
+            g[2] &= ~8;
+            cp[1] = g[2];
+        }
+        g[2] &= ~3;
+        cp[1] = g[2];
+        g[4] |= 3;
+        cp[2] = g[4];
+        g[2] |= 1;
+        cp[1] = g[2];
+        OSRestoreInterrupts(enabled);
+    }
+}
+#pragma pop
 
 #pragma optimize_for_size reset
 extern unsigned char GPFifoReady;
