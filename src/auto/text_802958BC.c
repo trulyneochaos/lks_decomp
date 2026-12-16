@@ -47,7 +47,7 @@ static inline float u32_to_float(unsigned int v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)(c.d - lbl_8055D108);
+    return (float)(c.d - lbl_8055D108) / lbl_8055D120;
 }
 
 static inline float u32_to_float_x(unsigned int v)
@@ -58,7 +58,7 @@ static inline float u32_to_float_x(unsigned int v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)(c.d - lbl_8055D110);
+    return (float)(c.d - lbl_8055D110) / lbl_8055D11C;
 }
 
 void fn_802958BC(char* self, Arg* arg)
