@@ -33,7 +33,8 @@ static inline Var push(Machine *this, Var v)
     Var *cur;
     Var *sp;
 
-    if ((char *)this->sp + this->unk18 * 8 < (char *)this->cur) {
+    sp = (Var *)((char *)this->sp + this->unk18 * 8);
+    if (sp < this->cur) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xdd);
         if (this->unk14 != 0) {
             if (this->unk10 != 0) {
