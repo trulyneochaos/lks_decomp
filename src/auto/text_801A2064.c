@@ -55,35 +55,37 @@ int fn_801A2064(char *self, int index, int arg)
     base = self + index * 0x55c;
     *(int *)(base + 0x114) = 0;
     for (i = 0; (unsigned int)i < (unsigned int)count; i++) {
-        if ((unsigned int)i >= 0x30) {
-            OSReport(lbl_8047027B + 0x12e, lbl_8047027B, 0x30);
-        } else {
+        if ((unsigned int)i >= 0x30) goto report;
+        ((void)0);
+        {
             void *e = CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(db, i, arg);
-            if (e != 0) {
-                fn_800611C0();
-                if ((unsigned char)fn_80061B74() == 2) {
-                    if (*(unsigned int *)((char *)e + 0x28) != 0x3e5) {
-                        if (fn_801A244C(self, e) != 0 && fn_801A28C4(self, e) != 0) {
-                            *(char *)(base + 0x128 + *(int *)(base + 0x114) * 0x1c) = 0;
-                            *(void **)(base + 0x124 + *(int *)(base + 0x114) * 0x1c) = e;
-                            *(int *)(base + 0x12c + *(int *)(base + 0x114) * 0x1c) = 1;
-                            *(int *)(base + 0x130 + *(int *)(base + 0x114) * 0x1c) = *(int *)((char *)e + 0x4);
-                            *(int *)(base + 0x134 + *(int *)(base + 0x114) * 0x1c) = CDPMenuKingdomPlanDataBase_GetKingsomPlanElementNameType(db, i, arg);
-                            *(int *)(base + 0x138 + *(int *)(base + 0x114) * 0x1c) = CDPMenuKingdomPlanDataBase_GetKingdomPlanElementTextType(db, i, arg);
-                            *(int *)(base + 0x13c + *(int *)(base + 0x114) * 0x1c) = CDPMenuKingdomPlanDataBase_GetKingdomPlanElementImageType(db, i, arg);
-                            if ((unsigned int)(*(int *)((char *)e + 0x28) + 1) != 0xffff) {
-                                if (fn_801917E0((void *)fn_8005FE94(0), *(int *)((char *)e + 0x28)) != 0) {
-                                    *(char *)(base + 0x128 + *(int *)(base + 0x114) * 0x1c) = 1;
-                                } else {
-                                    ok = 0;
-                                    *(char *)(base + 0x128 + *(int *)(base + 0x114) * 0x1c) = 0;
-                                }
-                            }
-                        }
-                    }
+            if (e == 0) goto next;
+            fn_800611C0();
+            if ((unsigned char)fn_80061B74() != 2) goto next;
+            if (*(unsigned int *)((char *)e + 0x28) == 0x3e5) goto next;
+            if (fn_801A244C(self, e) == 0) goto next;
+            if (fn_801A28C4(self, e) == 0) goto next;
+            *(char *)(base + 0x128 + *(int *)(base + 0x114) * 0x1c) = 0;
+            *(void **)(base + 0x124 + *(int *)(base + 0x114) * 0x1c) = e;
+            *(int *)(base + 0x12c + *(int *)(base + 0x114) * 0x1c) = 1;
+            *(int *)(base + 0x130 + *(int *)(base + 0x114) * 0x1c) = *(int *)((char *)e + 0x4);
+            *(int *)(base + 0x134 + *(int *)(base + 0x114) * 0x1c) = CDPMenuKingdomPlanDataBase_GetKingsomPlanElementNameType(db, i, arg);
+            *(int *)(base + 0x138 + *(int *)(base + 0x114) * 0x1c) = CDPMenuKingdomPlanDataBase_GetKingdomPlanElementTextType(db, i, arg);
+            *(int *)(base + 0x13c + *(int *)(base + 0x114) * 0x1c) = CDPMenuKingdomPlanDataBase_GetKingdomPlanElementImageType(db, i, arg);
+            if ((unsigned int)(*(int *)((char *)e + 0x28) + 1) != 0xffff) {
+                if (fn_801917E0((void *)fn_8005FE94(0), *(int *)((char *)e + 0x28)) != 0) {
+                    *(char *)(base + 0x128 + *(int *)(base + 0x114) * 0x1c) = 1;
+                } else {
+                    ok = 0;
+                    *(char *)(base + 0x128 + *(int *)(base + 0x114) * 0x1c) = 0;
                 }
             }
         }
+        goto next;
+report:
+        OSReport(lbl_8047027B + 0x12e, lbl_8047027B, 0x30);
+next:
+        ;
         *(int *)(base + 0x114) = *(int *)(base + 0x114) + 1;
     }
     return ok;
