@@ -15,7 +15,7 @@ static inline void setVal(void *self, float v)
     unsigned int p = (unsigned int)self;
 
     if (((p & 0xff000000u) + 0x80000000u) == 0) goto L1;
-    if (((p & 0xff800000u) + 0x7f000000u) == 0) goto L1;
+    if (((p & 0xfffffe00u) + 0x7f000000u) == 0) goto L1;
     b6 = 0;
 L1:
     if (b6 == 0) goto L2;
