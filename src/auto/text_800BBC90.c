@@ -17,6 +17,7 @@ public:
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
+    virtual void vf13b();
     virtual void vf14(char *, int);
     virtual int vf15();
     virtual void vf16(float, float);
@@ -101,9 +102,9 @@ extern "C" int fn_800BBC90(char *self)
     unsigned char out;
     float v14[3];
     float v20[3];
+    int r44[3];
     float v2c[8];
     float v44[3];
-    void *r44;
     camera = (Camera935E0 *)fn_8005631C(lbl_80557568, *(int *)(self + 0x2c));
     if (camera == 0) {
         OSReport(lbl_8046361D + 0x10e, *(int *)(self + 0x2c));
@@ -124,12 +125,12 @@ extern "C" int fn_800BBC90(char *self)
         t29 = *(unsigned char *)(self + 0x29);
         t20 = *(unsigned char *)(self + 0x20);
         t28 = *(unsigned char *)(self + 0x28);
-        if (t29 + t21 >= 0x3c) {
-            t29 = t29 + t21 - 0x3c;
+        if (t21 + t29 >= 0x3c) {
+            t29 = t21 + t29 - 0x3c;
             t20++;
         }
-        if (t28 + t20 >= 0x18) {
-            t28 = t28 + t20 - 0x18;
+        if (t20 + t28 >= 0x18) {
+            t28 = t20 + t28 - 0x18;
             t24++;
         }
         fn_8009973C(q, &n74, &out);
@@ -166,13 +167,12 @@ extern "C" int fn_800BBC90(char *self)
         break;
     case 201:
         if (camera->vf15() != 0) {
-            camera->vf10();
             camera->vf14(lbl_8046361D + 0x158, 0x11);
-            camera->vf6(v2c);
-            v20[0] = v2c[0];
-            v20[1] = v2c[1];
-            v20[2] = v2c[2];
-            fn_80157ADC(&r44, fn_801571A4(), lbl_8046361D + 0x167, v20, 0);
+            camera->vf6((float *)r44);
+            v20[0] = ((float *)r44)[0];
+            v20[1] = ((float *)r44)[1];
+            v20[2] = ((float *)r44)[2];
+            fn_80157ADC(v2c, fn_801571A4(), lbl_8046361D + 0x167, v20, 0);
             camera->vf16(lbl_80559488, lbl_805594AC);
             *(unsigned char *)(self + 0x18) = 0xca;
         }
