@@ -33,17 +33,15 @@ typedef struct { OSThread_803A1C84 *head; OSThread_803A1C84 *tail; } OSThreadQue
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
-static inline void fillFPUContext_803A1C84(void* context)
+static void setFPR_803A1C84(unsigned int* gpr, unsigned int* fps)
 {
-    unsigned int* gpr = (unsigned int*)((char*)context + 0x90);
-    unsigned int* fps = (unsigned int*)((char*)context + 0x1c8);
     int i;
 
-    for (i = 0; i < 32; i += 2) {
-        gpr[0] = 0xffffffff;
-        gpr[1] = 0xffffffff;
-        fps[0] = 0xffffffff;
-        fps[1] = 0xffffffff;
+    for (i = 0; i < 16; i++) {
+        gpr[0] = -1;
+        gpr[1] = -1;
+        fps[0] = -1;
+        fps[1] = -1;
         gpr += 2;
         fps += 2;
     }
