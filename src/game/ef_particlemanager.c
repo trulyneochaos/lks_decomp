@@ -399,6 +399,21 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 }
 
 #pragma push
+#pragma paired on
+typedef struct { float x, y, z, w; } fn_803770D4_Vec4 __attribute__((aligned(8)));
+#pragma push
+#pragma ppc_ps on
+typedef float fn_803770D4_v2sfa __attribute__((mode(V2SF)));
+
+static inline void fn_803770D4_vsub(float *out, const float *a, const float *b)
+{
+    ((fn_803770D4_v2sfa *)out)[0] = ((const fn_803770D4_v2sfa *)a)[0] - ((const fn_803770D4_v2sfa *)b)[0];
+    ((fn_803770D4_v2sfa *)out)[1] = ((const fn_803770D4_v2sfa *)a)[1] - ((const fn_803770D4_v2sfa *)b)[1];
+}
+#pragma pop
+#pragma pop
+
+#pragma push
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
 
@@ -421,9 +436,12 @@ static inline void fn_803770D4_sub1(fn_803770D4_v2sf *r, const float *a, const f
 #pragma inline_max_size 255
 typedef float fn_803770D4_v2sf2 __attribute__((mode(V2SF)));
 #pragma push
+#pragma ppc_ps on
+#pragma aligned on
+typedef volatile fn_803770D4_v2sf fn_803770D4_v2sfv;
+#pragma push
 #pragma paired on
 #pragma ppc_ps on
-#pragma inline_depth 1
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
@@ -447,7 +465,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 
             PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
             ((fn_803770D4_v2sf *)v)[0] = ((fn_803770D4_v2sf *)v)[0] - ((const fn_803770D4_v2sf *)(self + 0x7c))[0];
-            ((fn_803770D4_v2sf *)v)[1] = ((fn_803770D4_v2sf *)(v + 2))[0] - ((const fn_803770D4_v2sf *)(self + 0x84))[0];
+            ((fn_803770D4_v2sf *)v)[1] = ((fn_803770D4_v2sf *)(v + 2))[1] - ((const fn_803770D4_v2sf *)(self + 0x84))[1];
             mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
                 fn_803770D4_scale(mb, self);
@@ -475,11 +493,8 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
             }
         }
         break;
-    default:
-        break;
     }
 }
-#pragma pop
 // --- auto/text_803770D4.c
 #pragma push
 
