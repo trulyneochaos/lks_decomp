@@ -492,7 +492,7 @@ extern "C" void fn_80371010(void *self)
 #pragma push
 extern void PSMTXCopy(void *, void *);
 extern void fn_803717D4(void *, void *);
-extern void fn_803713AC(void *, void *, int, int, int, int);
+extern void *fn_803713AC(void *, void *, int, int, int, int);
 extern void MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(void *, const void *, const void *);
 extern void fn_8037FE34(float, float, float, void *);
 extern void PSMTXConcat(const void *, const void *, void *);
@@ -665,6 +665,62 @@ extern "C" void fn_803711D4(char *self)
         fn_80371924(self);
     }
 }
+
+extern void PSMTXIdentity(void *);
+extern void fn_8037E5F8(void *, void *);
+extern void fn_8037D968(void *, void *);
+extern void fn_8037E72C(void *, void *);
+void *fn_803713AC(void *dst, void *src, int scale, int rotate, signed char percent, int pivot)
+{
+    struct Matrix { float m[12]; };
+    float m[12], pos[3], scaled[3], size[3], inv[3];
+    float factor;
+    if (!((((((((u32)dst & 0xff000000U) == 0x80000000U || ((u32)dst & 0xff800000U) == 0x81000000U) || ((u32)dst & 0xf8000000U) == 0x90000000U) || ((u32)dst & 0xff000000U) == 0xc0000000U) || ((u32)dst & 0xff800000U) == 0xc1000000U) || ((u32)dst & 0xf8000000U) == 0xd0000000U) || ((u32)dst & 0xffffc000U) == 0xe0000000U))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x459, lbl_8049123C + 0x241, dst);
+    if (!((((((((u32)src & 0xff000000U) == 0x80000000U || ((u32)src & 0xff800000U) == 0x81000000U) || ((u32)src & 0xf8000000U) == 0x90000000U) || ((u32)src & 0xff000000U) == 0xc0000000U) || ((u32)src & 0xff800000U) == 0xc1000000U) || ((u32)src & 0xf8000000U) == 0xd0000000U) || ((u32)src & 0xffffc000U) == 0xe0000000U))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x45a, lbl_8049123C + 0x276, src);
+    if (dst == src)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x45b, lbl_8049123C + 0x2a9);
+    if (scale && rotate && percent == 100) {
+        *(struct Matrix *)dst = *(struct Matrix *)src;
+        return dst;
+    }
+    if (!scale && !rotate && !percent) {
+        PSMTXIdentity(dst);
+        return dst;
+    }
+    PSMTXIdentity(dst);
+    fn_8037E5F8(src, pos);
+    if (percent == 100)
+        MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(dst, dst, pos);
+    else if (percent) {
+        factor = percent / 100.0f;
+        scaled[0] = pos[0] * factor;
+        scaled[1] = pos[1] * factor;
+        scaled[2] = pos[2] * factor;
+        MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(dst, dst, scaled);
+    }
+    if (rotate || scale) {
+        if (pivot && percent != 100)
+            MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(dst, dst, pos);
+        if (rotate) {
+            fn_8037D968(src, m);
+            PSMTXConcat(dst, m, dst);
+        }
+        if (scale) {
+            fn_8037E72C(src, size);
+            fn_8037FFA0(dst, dst, size);
+        }
+        if (pivot && percent != 100) {
+            inv[0] = -pos[0];
+            inv[1] = -pos[1];
+            inv[2] = -pos[2];
+            MTX34Trans__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3(dst, dst, inv);
+        }
+    }
+    return dst;
+}
+
 #pragma pop
 
 #pragma pop
