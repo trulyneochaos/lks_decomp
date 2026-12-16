@@ -25,6 +25,8 @@ extern void __destroy_arr(void *, void *, int, int);
 extern void dtor_801B6E84(void *, int);
 extern void fn_800ECBAC(void *, int);
 extern unsigned int lbl_8049C6AC[];
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_801157F8(char *self)
 {
     unsigned short tag;
