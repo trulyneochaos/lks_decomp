@@ -13,9 +13,7 @@ typedef v2sf v2sf2;
 
 static inline __vec2 ps_merge00(f32x2 a, f32x2 b)
 {
-    v2sf aa = (v2sf)a;
-    v2sf bb = (v2sf)b;
-    return (__vec2)(v2sf)(aa + bb);
+    return __builtin_shufflevector((__vec2)a, (__vec2)b, 0, 2);
 }
 
 static inline __vec2 ps_madds0(__vec2 a, float s, __vec2 c)
@@ -43,7 +41,9 @@ void fn_8030FAC0(void *out, void *a, void *b, void *bl, void *p, const char *nam
 {
     char *res;
     unsigned char *anim;
-    f32x2 w0, w1, w2;
+    __vec2 w0;
+    __vec2 w1;
+    __vec2 w2;
     int i;
 
     if (a == 0) {
@@ -58,32 +58,35 @@ void fn_8030FAC0(void *out, void *a, void *b, void *bl, void *p, const char *nam
         if (type == 3) {
             unsigned int node = (anim[2] << 8) + anim[3];
             unsigned int count = anim[4];
-            f32x2 zero;
-            float *zf = (float *)&zero;
+            float zf[2];
+            __vec2 zero;
             zf[0] = lbl_8055E404;
             zf[1] = lbl_8055E404;
-            w0 = w1 = w2 = zero;
+            zero = ps_merge00(*(f32x2 *)zf, *(f32x2 *)zf);
+            w0 = zero;
+            w1 = zero;
+            w2 = zero;
             *(unsigned int *)((char *)b + node * 4) = 0xf000;
             anim += 4;
             for (i = 0; i < count; i++) {
                 unsigned int idx = (anim[0] << 8) + anim[1];
                 float *mptr;
                 float weight;
-                f32x2 *m;
+                __vec2 *m;
                 if (idx >= 0x200)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_8048B4F8 + 0x9, 0x16f, lbl_8048B4F8 + 0x100, 0);
                 mptr = (float *)(res + idx * 0x30);
                 weight = (float)(((anim[2] << 24) | (anim[3] << 16) | (anim[4] << 8) | anim[5]));
-                m = (f32x2 *)mptr;
-                w0 = m[0] * weight + w0;
-                w1 = m[1] * weight + w1;
-                w2 = m[2] * weight + w2;
+                m = (__vec2 *)mptr;
+                w0 = ps_madds0(m[0], weight, w0);
+                w1 = ps_madds0(m[1], weight, w1);
+                w2 = ps_madds0(m[2], weight, w2);
                 *(unsigned int *)((char *)b + idx * 4) &= *(unsigned int *)((char *)b + node * 4);
                 anim += 6;
             }
-            *(f32x2 *)((char *)out + node * 0x30 + 0) = w0;
-            *(f32x2 *)((char *)out + node * 0x30 + 8) = w1;
-            *(f32x2 *)((char *)out + node * 0x30 + 16) = w2;
+            *(__vec2 *)((char *)out + node * 0x30 + 0) = w0;
+            *(__vec2 *)((char *)out + node * 0x30 + 8) = w1;
+            *(__vec2 *)((char *)out + node * 0x30 + 16) = w2;
         } else if (type == 5) {
             unsigned int node = (anim[1] << 8) + anim[2];
             unsigned int node2 = (anim[3] << 8) + anim[4];
