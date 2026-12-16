@@ -274,7 +274,7 @@ static int fn_80293544_alias(void* p, void* out);
 #pragma opt_common_subs off
 int fn_80293544(void* p, void* out)
 {
-    if (*(unsigned int*)((char*)p + 0x4) == 0)
+    if (*(unsigned int*)((char*)p + 0x4) == 0x0)
         return 0;
     fn_80292CDC((char*)p + 0x4, out);
     return 1;
