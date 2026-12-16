@@ -52,7 +52,7 @@ typedef struct {
 extern u16 fn_802B4BC4(void);
 extern u16 fn_802B4C94(u16 *out, u16 idx);
 extern u32 fn_8012EDDC(void);
-extern void fn_8029EFA4(u16 idx, void *ptr);
+extern void fn_8029EFA4(void *a, void *b);
 extern void fn_802B4E20(Tmp802B4E20 *out, Data802B44C8 *data, u16 index, int mode);
 extern void fn_802B4F74(Tmp802B4F74 *out, Data802B44C8 *data, u16 index);
 extern void fn_802B4FF0(void *out, Data802B44C8 *data, u16 index);
