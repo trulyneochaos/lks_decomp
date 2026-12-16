@@ -57,9 +57,7 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x2a8, lbl_80492304 + 0x354);
     }
 
-    p->mpFileHeader = 0;
-    p->mpResBlock = 0;
-    p->mpTagBlock = 0;
+    Init__Q34nw4r3lyt12AnimResourceFv((char *)p);
     p->mpResAccessor = 0;
 
     {
