@@ -7,7 +7,7 @@ struct NodeInv {
     unsigned char field5;
     unsigned char flag6;
     float f8;
-    float field_c;
+    int field_c;
     float f10;
 };
 
