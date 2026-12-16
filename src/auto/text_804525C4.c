@@ -210,14 +210,32 @@ extern float lbl_8055F8C0;
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef float v2sf __attribute__((vector_size(8)));
+#pragma push
+#pragma paired on
+#pragma push
 #pragma ppc_ps on
 typedef float v2sft __attribute__((mode(V2SF)));
+#pragma pop
+#pragma pop
+static inline void VEC3Subt(float *out, const float *a, const float *b)
+{
+    ((v2sft *)out)[0] = ((const v2sft *)a)[0] - ((const v2sft *)b)[0];
+    ((v2sft *)out)[1] = ((const v2sft *)a)[1] - ((const v2sft *)b)[1];
+}
 float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 {
-    Vec3f d;
-    ((v2sft *)&d.x)[0] = ((v2sft *)&a->x)[0] - ((v2sft *)&b->x)[0];
-    ((v2sft *)&d.x)[1] = ((v2sft *)&a->x)[1] - ((v2sft *)&b->x)[1];
-    return d.x;
+    Vec3f d, e;
+    float s;
+    VEC3Subt(&d.x, &a->x, &b->x);
+    s = d.x * b->x + d.y * b->y + d.z * b->z;
+    e.x = b->x + d.x * s;
+    e.y = b->y + d.y * s;
+    e.z = b->z + d.z * s;
+    VEC3Subt(&d.x, &a->x, &e.x);
+    s = d.x * d.x + d.y * d.y + d.z * d.z;
+    if (out != 0)
+        *out = s;
+    return s;
 }
 extern float fn_80452670(Vec3f *a, LineVec *b, float *out)
 {
