@@ -52,7 +52,7 @@ static inline void wait_active(char *self, int k)
 static inline void release_slot(char *self, int k)
 {
     char *entry = self + k * 0x78;
-    char *amba = self + k * 0x24 - 0x90;
+    char *amba = self + k * 0x24 + 0x164;
 
     if (*(void **)(entry + 0x420)) {
         fn_8007347C(*(void **)(entry + 0x420), self + 0x1068);
