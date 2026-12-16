@@ -17,18 +17,14 @@ extern void UnsetRun(char *thread);
 extern int SelectThread(int);
 extern int __OSGetEffectivePriority(char *thread);
 typedef struct OSThread_803A1C84 {
-    char *field_0x00[0xab];
+    char *field_0x00[0xac];
     unsigned short state;
     unsigned short attr;
     int suspend;
     int priority;
-    int field_0x2d4;
-    void *field_0x2d8;
     void *queue;
     struct OSThread_803A1C84 *queueNext;
     struct OSThread_803A1C84 *queuePrev;
-    struct OSThread_803A1C84 *field_0x2e8[2];
-    struct OSThread_803A1C84 *mutex;
 } OSThread_803A1C84;
 typedef struct { OSThread_803A1C84 *head; OSThread_803A1C84 *tail; } OSThreadQueue_803A1C84;
 
@@ -1213,6 +1209,86 @@ int __OSPromoteThread(char *thread, int priority)
         if (!SetEffectivePriority(thread, priority))
             return 1;
     }
+}
+
+extern unsigned int OSGetCurrentContext(void);
+extern unsigned char IdleContext_804F1510[];
+extern void OSSetCurrentContext(void *);
+extern int OSSaveContext(unsigned char *);
+extern void (*SwitchThreadCallback_805570C0)(OSThread_803A1C84 *, OSThread_803A1C84 *);
+extern int OSEnableInterrupts(void);
+void OSLoadContext(void *);
+int SelectThread(int param_1)
+{
+    OSThread_803A1C84 *cur;
+    OSThread_803A1C84 *next;
+    OSThreadQueue_803A1C84 *queue;
+
+    if (Reschedule_80557DD0 > 0)
+        return 0;
+    if (param_1 == 0) {
+        cur = (OSThread_803A1C84 *)OSGetCurrentContext();
+        if (cur != *(OSThread_803A1C84 **)0x800000E4)
+            return 0;
+        if (cur == 0 || cur->state != 2) {
+        } else {
+            if (param_1 == 0 && cur->priority <= 31 - RunQueueBits_80557DD8) {
+                cur->state = 1;
+                queue = (OSThreadQueue_803A1C84 *)(RunQueue_804F1410 + (cur->priority << 3));
+                cur->queue = queue;
+                if (queue->head == 0) {
+                    queue->head = cur;
+                    cur->queueNext = 0;
+                } else {
+                    queue->head->queuePrev = cur;
+                    cur->queueNext = queue->head;
+                }
+                cur->queuePrev = 0;
+                queue->tail = cur;
+                RunQueueBits_80557DD8 |= 1 << (31 - cur->priority);
+                RunQueueHint_80557DD4 = 1;
+            }
+            if (!(cur->attr & 2)) {
+                if (OSSaveContext((unsigned char *)cur)) {
+                }
+            }
+        }
+    }
+    if (RunQueueBits_80557DD8 == 0) {
+        SwitchThreadCallback_805570C0((OSThread_803A1C84 *)OSGetCurrentContext(), 0);
+        *(OSThread_803A1C84 **)0x800000E4 = 0;
+        OSSetCurrentContext(IdleContext_804F1510);
+        OSEnableInterrupts();
+        while (RunQueueBits_80557DD8 == 0) {
+            if (RunQueueBits_80557DD8 != 0)
+                break;
+            OSDisableInterrupts();
+            if (RunQueueBits_80557DD8 == 0) {
+                OSClearContext(IdleContext_804F1510);
+            }
+        }
+    }
+    RunQueueHint_80557DD4 = 0;
+    queue = (OSThreadQueue_803A1C84 *)(RunQueue_804F1410 + (31 - RunQueueBits_80557DD8) * 8);
+    next = queue->head;
+    if (next == 0) {
+        queue->head = 0;
+    } else {
+        if (next->queueNext == 0)
+            queue->tail = 0;
+        else
+            next->queueNext->queuePrev = 0;
+        queue->head = next->queueNext;
+        if (next->queueNext == 0)
+            RunQueueBits_80557DD8 &= ~(1 << (31 - next->priority));
+    }
+    next->queue = 0;
+    next->state = 2;
+    SwitchThreadCallback_805570C0((OSThread_803A1C84 *)OSGetCurrentContext(), next);
+    *(OSThread_803A1C84 **)0x800000E4 = next;
+    OSSetCurrentContext(next);
+    OSLoadContext(next);
+    return 0;
 }
 
 void OSYieldThread(void)
