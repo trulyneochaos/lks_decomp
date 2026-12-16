@@ -4305,6 +4305,7 @@ static int isPatchedSeqId_80433E1C(int id)
 {
     return id == 0x17 || id == 4 || id == 0x19;
 }
+#define isPatchedSeqId_80433E1C(id) ((id) == 0x17 || (id) == 4 || (id) == 0x19)
 extern int OSReceiveMessage(void *queue, int *msg, int flags);
 extern void HBMSEQRunAudioFrame(void);
 extern void fn_8044E66C(void);
