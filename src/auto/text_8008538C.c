@@ -93,7 +93,7 @@ float fn_8008538C(char *self)
         else
             obj = 0;
         res = *(void **)((char *)obj + 0x2c);
-        if (res == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, lbl_80555144);
+        if (res == 0) ASSERT_MSG(lbl_80498C08, lbl_80498C30, 0x27, lbl_80498C14, lbl_80555144);
         c.w[0] = *(unsigned short *)((char *)res + 0x20) - 1;
         return (float)(c.d - lbl_80558B08);
     case 4:
