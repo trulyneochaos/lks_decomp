@@ -73,9 +73,9 @@ void fn_8029E190(unsigned char *self)
     }
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (self[0xe9] != 0) {
-        unsigned char *p = self;
+        char *p = (char *)self;
         if (self != 0) {
-            p = self + 0xdc;
+            p = (char *)self + 0xdc;
         }
         fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
         self[0xe9] = 0;
