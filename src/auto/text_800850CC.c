@@ -5,6 +5,7 @@
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern const float lbl_80558B10;
 extern const double lbl_80558B08;
+extern const char *lbl_80558B08_dummy;
 extern char lbl_80498C6C[];
 extern char lbl_80498C50[];
 extern char lbl_80498C44[];
