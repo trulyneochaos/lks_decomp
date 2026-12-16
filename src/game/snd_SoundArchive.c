@@ -128,6 +128,7 @@ void fn_80289F64(void* self) {
 }
 
 int fn_8028B970(void *p, unsigned int idx, unsigned int *out);
+int fn_8028BAFC(void *p, unsigned int a, unsigned int b, unsigned int *out);
 void fn_80289F6C(void* self) {
     ((void (*)(void *))fn_8028B970)(*(char**)((char*)self + 4));
 }
