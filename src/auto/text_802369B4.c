@@ -1,2 +1,25 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+#pragma use_lmw_stmw on
+typedef unsigned int u32;
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern char *fn_802803C0();
+extern void fn_802333CC(int, const char *, int, int);
+extern float lbl_8055C924;
+extern float lbl_8055C960;
+extern char lbl_804996AF[];
+extern char lbl_8049967C[];
+extern char lbl_8049966B[];
+extern char lbl_80499639[];
+extern unsigned int fn_80457D48(void *, const char *, int);
+extern unsigned int strlen(const char *);
+extern unsigned int __cvt_fp2unsigned(float);
+static inline int IsValidPtrIf(const void *p)
+{
+    unsigned int v = (unsigned int)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
