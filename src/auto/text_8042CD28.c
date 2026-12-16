@@ -3272,7 +3272,7 @@ void __THPDecompressiMCURow640x480(void) {
         __THPInverseDCTY8((s16 *)(buf + 8), base);
         __THPInverseDCTY8((s16 *)(buf + 0xc), base + 8);
 
-        base >>= 1;
+        base /= 2;
         Gwid_805584A0 = 0x140;
         Gbase_805584C0 = lc[1];
         Gq_80558480 = __THPInfo->quantTabs[__THPInfo->components[1].quantizationTableSelector];
@@ -3304,6 +3304,67 @@ void __THPDecompressiMCURow640x480(void) {
     __THPInfo->dLC[1] += 0xa00;
     __THPInfo->dLC[2] += 0xa00;
 }
+
+void __THPDecompressiMCURowNxN(void) {
+    u8 i;
+    u8 *p = (u8 *)__THPMCUBuffer_80553EA0;
+    u8 *lc = (u8 *)__THPLCWork672_80553FE0;
+    u32 bufbase = 0;
+    THPFileInfo *info = __THPInfo;
+
+    LCQueueWait(3);
+
+    for (i = 0; i < info->yPixelSize; i++) {
+        __THPHuffDecodeDCTCompY(info, (s16 *)(p + 0x00));
+        __THPHuffDecodeDCTCompY(info, (s16 *)(p + 0x04));
+        __THPHuffDecodeDCTCompY(info, (s16 *)(p + 0x08));
+        __THPHuffDecodeDCTCompY(info, (s16 *)(p + 0x0c));
+        __THPHuffDecodeDCTCompU(info, (s16 *)(p + 0x10));
+        __THPHuffDecodeDCTCompV(info, (s16 *)(p + 0x14));
+
+        Gwid_805584A0 = 0x280;
+        Gbase_805584C0 = lc;
+        Gq_80558480 = info->quantTabs[info->components[0].quantizationTableSelector];
+        __THPInverseDCTNoYPos((s16 *)(p + 0x00), bufbase);
+        __THPInverseDCTNoYPos((s16 *)(p + 0x04), bufbase + 8);
+        __THPInverseDCTY8((short *)(p + 0x08), bufbase);
+        __THPInverseDCTY8((short *)(p + 0x0c), bufbase + 8);
+
+        bufbase >>= 1;
+        Gwid_805584A0 = 0x140;
+        Gbase_805584C0 = lc + 4;
+        Gq_80558480 = info->quantTabs[info->components[1].quantizationTableSelector];
+        __THPInverseDCTNoYPos((s16 *)(p + 0x10), bufbase);
+
+        Gbase_805584C0 = lc + 8;
+        Gq_80558480 = info->quantTabs[info->components[2].quantizationTableSelector];
+        __THPInverseDCTNoYPos((s16 *)(p + 0x14), bufbase);
+
+        if (info->validHuffmanTabs != 0) {
+            if (--info->currMCU == 0) {
+                info->currMCU = info->nMCU;
+                info->cnt = ((info->cnt + 6) & ~7) + 1;
+                if (info->cnt > 0x21) {
+                    info->cnt = 0x21;
+                    info->components[0].predDC = 0;
+                    info->components[1].predDC = 0;
+                    info->components[2].predDC = 0;
+                }
+            }
+        }
+        bufbase += 8;
+        p += 0x18;
+    }
+
+    LCStoreData(info->dLC[0], lc + 0, 0x1400);
+    LCStoreData(info->dLC[1], lc + 4, 0xa00);
+    LCStoreData(info->dLC[2], lc + 8, 0xa00);
+
+    info->dLC[0] += 0x1400;
+    info->dLC[1] += 0xa00;
+    info->dLC[2] += 0xa00;
+}
+
 void __THPDecompressiMCURow512x448(void) {
     u8 i;
     u32 base;
