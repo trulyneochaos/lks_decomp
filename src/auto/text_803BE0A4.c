@@ -2023,6 +2023,9 @@ int CPGPLinkCheck(void)
 
 #pragma optimize_for_size reset
 extern unsigned char GPFifoReady;
+extern unsigned char GPFifoReady_80558211;
+extern unsigned char CPGPLinked_80558228;
+extern char GPFifo_8050D120[];
 unsigned char __GXIsGPFifoReady(void)
 {
     return GPFifoReady;
@@ -2088,11 +2091,11 @@ void __GXCleanGPFifo(void)
             cpufifo[6] = b;
             cpufifo[7] = fifo[7];
             *(volatile unsigned int*)((char*)__piReg + 0x14) = b;
-            g[2] = (g[2] | 4) & ~(4 | 1);
+            g[2] = (g[2] | 4) & ~9;
             *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
             g[2] = g[2] | 0x10;
             *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
-            g[2] = g[2] & ~(2 | 4);
+            g[2] = g[2] & ~6;
             *(volatile unsigned short*)((char*)__cpReg + 2) = (unsigned short)g[2];
         }
         __GXCurrentBP = 0;
