@@ -254,17 +254,19 @@ typedef struct {
     unsigned short state;
     unsigned short type;
     AXPBMIX_T mix;
-    unsigned char pad[0xd6 - 0x44];
+    unsigned short lpfOn;
+    unsigned short lpfA0;
+    unsigned short lpfYn1;
+    unsigned short lpfB0;
+    unsigned char pad[0xfe - 0x4c];
     unsigned short remote;
     unsigned short rmtMixerCtrl;
     unsigned short rmtMix[16];
     unsigned short rmtDpop[8];
     unsigned short rmtSrc[5];
-    unsigned char pad2[0xa];
-    unsigned char pad3[0x18];
-    unsigned short lpfOn;
-    unsigned short lpfYn1;
-    unsigned short pad4[8];
+    unsigned short pad2[5];
+    unsigned short rmtIIR[14];
+    unsigned char pad3[0x10];
 } AXPB_T;
 typedef struct {
     void* next;
