@@ -19,6 +19,13 @@ struct NoCtor {
     ~NoCtor() {}
 };
 void fn_801073A8_dummy(void);
+struct ArrEntry {
+    char data[0x320];
+    static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
+    static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
+    ArrEntry();
+    ~ArrEntry();
+};
 extern "C" void *__end__catch(void *);
 inline void *keepArr(void **p, void *a)
 {
@@ -41,7 +48,7 @@ extern "C" void fn_801073A8(void **self, void *heap)
             fn_803C7660(0, 0, 0);
         }
     }
-    *self = keepArr(self, array);
+    *self = array;
     for (unsigned int i = 0; i < 9; i++) {
         fn_80109454((char *)self[0] + i * 0x320);
     }
