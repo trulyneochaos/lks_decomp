@@ -4,4 +4,10 @@
 // --- auto/text_80332DD4.c
 #pragma push
 
+typedef struct {
+    unsigned int *pData;
+    unsigned char pad[4];
+    unsigned char *res;
+} ResLightSet;
+
 #pragma pop
