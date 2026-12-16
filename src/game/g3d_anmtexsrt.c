@@ -959,6 +959,7 @@ extern "C" int fn_80337CD8(void *);
 extern "C" void *fn_802F92A8(void *self, unsigned int v);
 extern "C" void *fn_80337B2C(unsigned char *self, void *scratch);
 #pragma cplusplus reset
+#pragma cplusplus off
 #pragma inline_depth off
 typedef unsigned char u8;
 typedef unsigned short u16;
