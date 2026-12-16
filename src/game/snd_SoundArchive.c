@@ -122,9 +122,9 @@ void fn_80289F5C(void* self) {
     fn_8028B170(*(char**)((char*)self + 4));
 }
 
-void fn_8028B30C(void* p);
+int fn_8028B30C(void* p, int i1, int i2, char *out);
 void fn_80289F64(void* self) {
-    fn_8028B30C(*(char**)((char*)self + 4));
+    ((void (*)(void *))fn_8028B30C)(*(char**)((char*)self + 4));
 }
 
 int fn_8028B970(void* p, int idx, unsigned int *out);
