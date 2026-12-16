@@ -17,5 +17,5 @@ extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, i
 extern void *fn_80336F78(void *self, int idx);
 extern int fn_802F4320(const void *name, int idx);
 extern int fn_802F96A8(void *dic, int *name);
-extern void fn_80337004(void *);
+extern int fn_80337004(void *);
 extern char *fn_802F9630(const void *self);
