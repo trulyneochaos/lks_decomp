@@ -3,6 +3,7 @@
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma inline auto
 
 typedef unsigned char u8;
 extern char lbl_804D9398[];
@@ -68,6 +69,10 @@ static inline void release_slot(char *self, int k)
     fn_802A56AC(self + 0x173c, k);
 }
 
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma inline auto
 void fn_8015AA6C(char *self, int unused)
 {
     int i;
