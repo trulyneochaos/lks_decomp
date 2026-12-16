@@ -595,6 +595,8 @@ extern void (*IsTRKConnected[])(void);
 extern unsigned char gTRKCPUState[];
 extern unsigned char gTRKStepStatus[];
 extern EXIControl Ecb_8050D4D0[];
+extern unsigned char __OSGetDIConfig(void);
+extern unsigned int OSGetConsoleType(void);
 extern void OSRegisterVersion(const char *);
 extern void EXIIntrruptHandler(int, void *);
 extern void TCIntrruptHandler(int, void *);
@@ -675,9 +677,9 @@ extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback call
     }
     exi->tcCallback = callback;
     if (callback != 0) {
-        volatile unsigned int *p = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
-        p[0x6800 / 4] = (p[0x6800 / 4] & 0x7f5) | 8;
-        __OSUnmaskInterrupts(0x20U >> (chan * (3 << 0)));
+        *(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x6800) =
+            (*(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x6800) & 0x7f5) | 8;
+        __OSUnmaskInterrupts(0x20U >> (chan * 3));
         exi->state |= 2;
     }
     if (mode != 0) {
@@ -685,11 +687,11 @@ extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback call
         be = 0;
         for (i = 0; i < length; i++)
             be |= ((unsigned char *)buffer)[i] << ((3 - i) << 3);
-        *(volatile unsigned int *)((char *)0xcd000000 + chan * 0x14 + 0x6810) = be;
+        *(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x6810) = be;
         exi->immBuf = buffer;
         exi->immLen = (-(int)mode | (int)mode) < 0 ? length : 0;
     }
-    *(volatile unsigned int *)((char *)0xcd000000 + chan * 0x14 + 0x680c) = (mode << 2) | 1 | ((length - 1) << 4);
+    *(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x680c) = (mode << 2) | 1 | ((length - 1) << 4);
     OSRestoreInterrupts(enabled);
     return 1;
 }
@@ -736,6 +738,38 @@ int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback)
     OSRestoreInterrupts(enabled);
     return 1;
 }
+
+#pragma scheduling off
+int EXISync(int chan)
+{
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    int enabled;
+    unsigned int data;
+    int i;
+    int len;
+    unsigned char *buf;
+    volatile unsigned int *regs;
+
+    enabled = OSDisableInterrupts();
+    if (!(exi->state & 2)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    if (exi->state & 1) {
+        regs = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
+        if ((exi->state & 4) && (len = exi->immLen) != 0) {
+            buf = exi->immBuf;
+            data = regs[0x6804];
+            for (i = 0; i < len; i++) {
+                *buf++ = data >> ((3 - i) * 8);
+            }
+        }
+        exi->state &= ~3;
+    }
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 #pragma opt_propagation reset
 #pragma scheduling reset
 extern void SetExiInterruptMask(int chan, EXIControl *exi);
