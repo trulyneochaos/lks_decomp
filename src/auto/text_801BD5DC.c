@@ -14,6 +14,7 @@ extern int fn_801BE1C8(char *);
 extern int fn_801BE948(void *, int);
 extern int fn_801BF028(char *, void *, void *, int, int, int);
 extern char lbl_80555EA8[];
+extern void *alloca(unsigned long);
 void fn_801BD5DC_init(void *p, unsigned long n);
 int (*(fn_801BD5DC_look)(int n))(void *, unsigned long)
 {
@@ -37,7 +38,6 @@ void fn_801BD5DC(char *self, char *out)
         break;
     case 1:
         if (fn_801BE948(lbl_80555E84, 0x1a0) != 0) r = 1;
-        if (r == 0) goto fail;
         break;
     }
     if (r == 0) goto fail;
@@ -52,12 +52,11 @@ void fn_801BD5DC(char *self, char *out)
     }
     fn_801BD1A4(buf + 0x4b4);
     memcpy(buf + 0x4b4, b, 0x18c);
-    OSReport(lbl_80471B9D + 0x10f, *(signed char *)(self + 0x7cb), *(signed char *)(self + 0x7c8), *(signed char *)(self + 0x7c9), *(signed char *)(self + 0x7ca), *(signed char *)(self + 0x7cc), *(signed char *)(self + 0x7cd), *(signed char *)(self + 0x7ce), ((signed char *)b)[4], ((signed char *)b)[5], ((signed char *)b)[6], ((signed char *)b)[7], 0);
-    if (res != 0) {
+    OSReport(lbl_80471B9D + 0x10f, ((signed char *)self)[0x7cb], ((signed char *)self)[0x7c8], ((signed char *)self)[0x7c9], ((signed char *)self)[0x7ca], ((signed char *)self)[0x7cc], ((signed char *)self)[0x7cd], ((signed char *)self)[0x7ce], ((signed char *)buf)[0x61c], ((signed char *)buf)[0x61d], ((signed char *)buf)[0x61e], ((signed char *)buf)[0x61f], 0);
+    if (res == 0) {
         res = 1;
-    } else {
         for (i = 0; i < 4; i++) {
-            if (((signed char *)b)[i] != *(signed char *)(self + 0x7c8 + i)) {
+            if (((signed char *)buf)[0x61c + i] != ((signed char *)self)[0x7c8 + i]) {
                 res = 2;
                 break;
             }
@@ -67,8 +66,8 @@ void fn_801BD5DC(char *self, char *out)
     fn_801BD94C(self + 0x660, fn_801BD1A4(buf + 0x328));
     OSReport(lbl_80471B9D + 0x13b, lbl_80555EA8);
     if (out != 0) {
-        sprintf(out, lbl_80471B9D + 0x189, *(signed char *)(self + 0x7cc), *(signed char *)(self + 0x7cd), *(signed char *)(self + 0x7c8), *(signed char *)(self + 0x7c9), *(signed char *)(self + 0x7ca), *(signed char *)(self + 0x7cb));
-        OSReport(lbl_80471B9D + 0x10f, *(signed char *)(self + 0x7cb), *(signed char *)(self + 0x7c8), *(signed char *)(self + 0x7c9), *(signed char *)(self + 0x7ca), *(signed char *)(self + 0x7cc), *(signed char *)(self + 0x7cd), *(signed char *)(self + 0x7ce), ((signed char *)b)[4], ((signed char *)b)[5], ((signed char *)b)[6], ((signed char *)b)[7], 0);
+        sprintf(out, lbl_80471B9D + 0x189, ((signed char *)self)[0x7cc], ((signed char *)self)[0x7cd], ((signed char *)self)[0x7c8], ((signed char *)self)[0x7c9], ((signed char *)self)[0x7ca], ((signed char *)self)[0x7cb]);
+        OSReport(lbl_80471B9D + 0x10f, ((signed char *)self)[0x7cb], ((signed char *)self)[0x7c8], ((signed char *)self)[0x7c9], ((signed char *)self)[0x7ca], ((signed char *)self)[0x7cc], ((signed char *)self)[0x7cd], ((signed char *)self)[0x7ce], ((signed char *)buf)[0x61c], ((signed char *)buf)[0x61d], ((signed char *)buf)[0x61e], ((signed char *)buf)[0x61f], 0);
         return;
     }
     fn_801BD94C(self + 0x660, fn_801BD1A4(buf + 0x19c));
