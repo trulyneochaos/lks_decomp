@@ -2369,6 +2369,69 @@ void __GXSetSUTexRegs(void)
     }
 }
 
+#pragma global_optimizer off
+void __GXSetTmemConfig(unsigned int config)
+{
+    switch (config) {
+    case 2:
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x00000 >> 5, 3, 3, 0, 0x8C));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x80000 >> 5, 3, 3, 0x90));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x10000 >> 5, 3, 3, 0, 0x8D));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x90000 >> 5, 3, 3, 0x91));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x20000 >> 5, 3, 3, 0, 0x8E));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xA0000 >> 5, 3, 3, 0x92));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x30000 >> 5, 3, 3, 0, 0x8F));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xB0000 >> 5, 3, 3, 0x93));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x40000 >> 5, 3, 3, 0, 0xAC));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x88000 >> 5, 3, 3, 0xB0));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x50000 >> 5, 3, 3, 0, 0xAD));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x98000 >> 5, 3, 3, 0xB1));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x60000 >> 5, 3, 3, 0, 0xAE));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xA8000 >> 5, 3, 3, 0xB2));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x70000 >> 5, 3, 3, 0, 0xAF));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xB8000 >> 5, 3, 3, 0xB3));
+        break;
+    case 1:
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x00000 >> 5, 3, 3, 0, 0x8C));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x80000 >> 5, 3, 3, 0x90));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x10000 >> 5, 3, 3, 0, 0x8D));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x90000 >> 5, 3, 3, 0x91));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x20000 >> 5, 3, 3, 0, 0x8E));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xA0000 >> 5, 3, 3, 0x92));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x30000 >> 5, 3, 3, 0, 0x8F));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xB0000 >> 5, 3, 3, 0x93));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x40000 >> 5, 3, 3, 0, 0xAC));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xC0000 >> 5, 3, 3, 0xB0));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x50000 >> 5, 3, 3, 0, 0xAD));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xD0000 >> 5, 3, 3, 0xB1));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x60000 >> 5, 3, 3, 0, 0xAE));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xE0000 >> 5, 3, 3, 0xB2));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x70000 >> 5, 3, 3, 0, 0xAF));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xF0000 >> 5, 3, 3, 0xB3));
+        break;
+    case 0:
+    default:
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x00000 >> 5, 3, 3, 0, 0x8C));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x80000 >> 5, 3, 3, 0x90));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x08000 >> 5, 3, 3, 0, 0x8D));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x88000 >> 5, 3, 3, 0x91));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x10000 >> 5, 3, 3, 0, 0x8E));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x90000 >> 5, 3, 3, 0x92));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x18000 >> 5, 3, 3, 0, 0x8F));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0x98000 >> 5, 3, 3, 0x93));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x20000 >> 5, 3, 3, 0, 0xAC));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xA0000 >> 5, 3, 3, 0xB0));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x28000 >> 5, 3, 3, 0, 0xAD));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xA8000 >> 5, 3, 3, 0xB1));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x30000 >> 5, 3, 3, 0, 0xAE));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xB0000 >> 5, 3, 3, 0xB2));
+        GX_BP_LOAD_REG(TX_SETIMAGE1(0x38000 >> 5, 3, 3, 0, 0xAF));
+        GX_BP_LOAD_REG(TX_SETIMAGE2(0xB8000 >> 5, 3, 3, 0xB3));
+        break;
+    }
+}
+#pragma global_optimizer reset
+
 void GXSetTevIndirect(int a, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6, unsigned int p7, unsigned int p8, unsigned char p9, unsigned int p10);
 
 #pragma global_optimizer off
