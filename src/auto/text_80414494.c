@@ -3109,13 +3109,6 @@ const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned fla
     return next;
 }
 
-typedef struct {
-    unsigned short count;
-    struct {
-        unsigned short len;
-        unsigned char data[16];
-    } uuid[16];
-} SdpuUidSeq;
 
 extern const unsigned char sdp_base_uuid[];
 int sdpu_is_base_uuid(const unsigned char *arg0)
