@@ -181,13 +181,13 @@ extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const v
 static inline int fn_8037CAAC_ptrok_i(unsigned int id)
 {
     unsigned int v = id;
-    if ((((v & 0xff000000u) + 0x80000000u) >> 24) == 0) return 1;
-    if ((((v & 0xff800000u) + 0x7f000000u) >> 24) == 0x7f) return 1;
-    if ((((v & 0xf8000000u) + 0x70000000u) >> 24) == 0x70) return 1;
-    if ((((v & 0xff000000u) + 0x40000000u) >> 24) == 0x40) return 1;
-    if ((((v & 0xff800000u) + 0x3f000000u) >> 24) == 0x3f) return 1;
-    if ((((v & 0xf8000000u) + 0x30000000u) >> 24) == 0x30) return 1;
-    if ((((v & 0xffffc000u) + 0x20000000u) >> 14) == 0x8000) return 1;
+    if ((v & 0xff000000u) + 0x80000000u == 0) return 1;
+    if ((v & 0xff800000u) + 0x7f000000u == 0) return 1;
+    if ((v & 0xf8000000u) + 0x70000000u == 0) return 1;
+    if ((v & 0xff000000u) + 0x40000000u == 0) return 1;
+    if ((v & 0xff800000u) + 0x3f000000u == 0) return 1;
+    if ((v & 0xf8000000u) + 0x30000000u == 0) return 1;
+    if ((v & 0xffffc000u) + 0x20000000u == 0) return 1;
     return 0;
 }
 
