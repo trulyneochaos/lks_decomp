@@ -278,23 +278,6 @@ extern int __fpclassifyf(float);
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_80488FE7[];
-inline char _my_lbl() {}
-typedef unsigned short u16;
-extern void fn_802FA284(void *, void *, void *, void *);
-extern char lbl_80498C30[];
-extern char lbl_80498C14[];
-extern char lbl_80498C08[];
-extern char lbl_80556A4C[];
-extern char lbl_804AE0C6[];
-extern char lbl_804ADE48[];
-extern char lbl_804ADE0A[];
-extern char lbl_804ADDFD[];
-extern char lbl_804ADDC8[];
-extern char lbl_804ADEC8[];
-extern void *lbl_80555138[];
-extern float lbl_8055E380;
-extern double lbl_8055E388;
-extern void void_dummy_marker(void);
 #pragma inline_depth off
 typedef unsigned char u8;
 typedef unsigned long u32;
