@@ -26,14 +26,31 @@ public:
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_801616C0(char *self, void *pos)
+class V80316C0 {
+public:
+    virtual void v0(); virtual void v4();
+    virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54();
+    virtual void v58(void *);
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
+extern "C" void fn_801616C0(char *self, float *pos)
 {
-    unsigned short i, n;
+    unsigned short i;
+    unsigned int n;
     int found;
-    void *src;
+    PosSource_801616C0 *src;
     char *e;
     void *a, *b;
     float d, best;
+    int idx;
+    float pos24[3];
     float v3[3];
     float out[3];
 
@@ -42,33 +59,33 @@ extern "C" void fn_801616C0(char *self, void *pos)
     *(int *)(self + 0x4594) = 0;
     if (*(unsigned char *)(self + 0x0) != 0) {
         *(float *)(self + 0x51dc) = *(float *)(self + 0x51dc) + *(float *)(self + 0x51e0);
-        if (15.0f > *(float *)(self + 0x51dc)) {
+        if (!(*(float *)(self + 0x51dc) > 15.0f)) {
             *(float *)(self + 0x51dc) = 15.0f;
         }
     }
     n = fn_800A04B0(self + 0x4598, pos, 0x7c0, *(float *)(self + 0x51dc));
-    src = fn_80056288(lbl_80557568);
-    (*(void (**)(void *, void *))(*(void ***)src)[8])(src, pos);
+    src = (PosSource_801616C0 *)fn_80056288(lbl_80557568);
+    src->v1c(pos24);
     best = 9999.0f;
     found = 0;
     for (i = 0; i < n; i++) {
-        if (*(unsigned short *)(self + 0x4598) > (unsigned int)i) {
-            e = self + 0x459c + (i << 3);
-        } else {
+        if (*(unsigned short *)(self + 0x4598) <= i) {
             e = 0;
+        } else {
+            e = self + 0x459c + (i << 3);
         }
         if (fn_80160988(self, e) == 0) continue;
         a = fn_8009FF6C(e);
         if (fn_80160A90(self, a) != 0) {
             (*(void (**)(void *, void *))(*(void ***)a)[6])(a, v3);
             d = PSVECSquareDistance(v3, pos);
-            if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 2.0f, &v3[0], v3) == 0) continue;
+            if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 65.0f, pos24, v3) == 0) continue;
             *(int *)(self + 0x4bbc + (*(int *)(self + 0x4594) << 3)) = *(int *)((char *)a + 0x18);
             *(int *)(self + 0x4594) = *(int *)(self + 0x4594) + 1;
             if (d < best) {
                 float f0 = 15.0f * 15.0f / d;
                 f0 = 0.04f * f0 + 0.7f;
-                if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 15.0f * f0, &v3[0], v3) != 0) {
+                if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 15.0f * f0, pos24, v3) != 0) {
                     best = d;
                     fn_8015FD6C(self + 4, a);
                     found = 1;
@@ -79,13 +96,13 @@ extern "C" void fn_801616C0(char *self, void *pos)
             if (b != 0) {
                 if (fn_8010153C(b, out, 0) == 0) continue;
                 d = PSVECSquareDistance(out, pos);
-                if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 2.0f, &v3[0], out) == 0) continue;
+                if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 65.0f, pos24, out) == 0) continue;
                 *(short *)(self + 0x4bc0 + (*(int *)(self + 0x4594) << 3)) = fn_80105020(b);
                 *(int *)(self + 0x4594) = *(int *)(self + 0x4594) + 1;
                 if (d < best) {
                     float f0 = 15.0f * 15.0f / d;
                     f0 = 0.01f * f0 + 1.0f;
-                    if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 15.0f * f0, &v3[0], out) != 0) {
+                    if (fn_8004FEEC(pos, *(float *)(self + 0x51dc), 15.0f * f0, pos24, out) != 0) {
                         best = d;
                         fn_8015FE54(self + 4, b);
                         found = 1;
