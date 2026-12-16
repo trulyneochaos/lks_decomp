@@ -360,10 +360,8 @@ chk6:
         goto chk7;
     r5 = 0;
 chk7:
-    if (r5 == 0) {
-        k = (unsigned int)p[line << 0];
+    if (r5 == 0)
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, line, msg, val);
-    }
 }
 
 
