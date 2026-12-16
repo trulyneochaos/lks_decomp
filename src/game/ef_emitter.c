@@ -327,6 +327,7 @@ static inline int IsValidPtr8036EA50(const void *p)
 extern char lbl_804B0E78[];
 extern char lbl_804B0E44[];
 extern unsigned short fn_8037D650(void *list, void **out, unsigned short max);
+extern void fn_8036EEBC(void *, void *, void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 static inline void fn_8036F350_check(unsigned int addr, int line, const char *msg,
                                      unsigned int val, char *file)
