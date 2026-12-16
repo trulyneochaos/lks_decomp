@@ -52,6 +52,12 @@ static inline char *AssertPtrPol(void *p, int ofs)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
     return (char *)p + ofs;
 }
+static inline char *AssertTex2(void *p)
+{
+    u32 v = (u32)((char *)p + 0x144);
+    if (v & 3) Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2, v);
+    return (char *)v;
+}
 static inline char *AssertMtxCM(void *p, int ofs)
 {
     if (((u32)((char *)p + ofs) & 3) != 0)
