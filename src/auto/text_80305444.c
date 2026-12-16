@@ -3,8 +3,8 @@
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 extern int fn_80333878(void *self, int idx);
 extern int fn_80333D18(void *self, int idx);
-extern void fn_8033A734(void **self, void **pData, unsigned short *pW, unsigned short *pH, int *pFmt, int *pWrapS, int *pWrapT, unsigned char *pMip);
-extern void fn_8033A570(void **self, void **pData, unsigned short *pW, unsigned short *pH, int *pFmt, int *pWrapS, int *pWrapT, unsigned char *pMip);
+extern void fn_8033A734(void *self, void *pData, void *pW, void *pH, void *pFmt, void *pWrapS, void *pWrapT, void *pMip);
+extern void fn_8033A570(void *self, void *pData, void *pW, void *pH, void *pFmt, void *pWrapS, void *pWrapT, void *pMip);
 extern void GXInitTexObjCI(void *tex, void *img, unsigned short w, unsigned short h, int fmt, int wrapS, int wrapT, int mipmap, unsigned int tlut);
 extern void GXInitTexObj(void *tex, void *img, unsigned short w, unsigned short h, int fmt, int wrapS, int wrapT, int mipmap);
 extern void GXInitTexObjLOD(void *tex, int minFilt, int magFilt, float minLod, float maxLod, float lodBias, int biasClamp, int doEdgeLod, int aniso);
