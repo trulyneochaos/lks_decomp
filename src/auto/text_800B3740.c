@@ -1,5 +1,24 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct E800B3740 {
+    char pad0[0x18];
+    int id;
+    char pad1[0x4b2 - 0x1c];
+    short s4b2;
+    char pad2[0x594 - 0x4b4];
+    unsigned char f594;
+} E800B3740;
+
+typedef struct Ctx800B3740 {
+    unsigned short w0;
+    char pad[0x12];
+    unsigned short w12;
+    char pad2[0x14];
+    int f14;
+    char pad3[0x20 - 0x18];
+    unsigned char f20;
+} Ctx800B3740;
+
 extern void *fn_8015371C(void);
 extern void fn_80153C54(void *, int);
 extern void fn_80153A8C(void *, int, int);
@@ -188,3 +207,43 @@ struct Mgr800B3740 {
     virtual void rem(void *);
 };
 #pragma cplusplus reset
+
+int fn_800B3740(char *self, void *pkt) {
+    int i;
+    int idx = -1;
+    int obj = 0;
+    char *p;
+    int id;
+
+    if (*(unsigned short *)(self + 0x788c) & 0x20) {
+        return -1;
+    }
+    for (i = 0; i < 0x40; i++) {
+        if (*(int *)(self + 0x76e4 + i * 4) == 0) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx < 0) {
+        return -1;
+    }
+    fn_80230F20(self + 0x50);
+    fn_80230F38(self + 0x50, *(unsigned short *)pkt);
+    if (*(int *)(self + 0x64) == 0) {
+        return -1;
+    }
+    p = self + 0xc8;
+    if (*(unsigned char *)(fn_80230FAC(self + 0x50) + 0x20) == 2) {
+        obj = fn_800735BC(0x106c, p);
+    } else if (*(unsigned char *)(fn_80230FAC(self + 0x50) + 0x20) == 1) {
+        obj = fn_800735BC(0xaec, p);
+    } else if (*(unsigned char *)(fn_80230FAC(self + 0x50) + 0x20) == 3) {
+        obj = fn_800735BC(0xaf0, p);
+    } else if (*(unsigned char *)(fn_80230FAC(self + 0x50) + 0x20) == 0) {
+        obj = fn_800735BC(0xaec, p);
+    }
+    if (obj == 0) {
+        return -1;
+    }
+    return *(int *)(obj + 0x18);
+}
