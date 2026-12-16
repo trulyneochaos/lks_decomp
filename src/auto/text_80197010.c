@@ -35,6 +35,8 @@ static inline void vec3_add(Vec3f *o, const Vec3f *a, const Vec3f *b)
     ((v2sf2 *)o)[0] = ((const v2sf2 *)a)[0] + ((const v2sf2 *)b)[0];
     ((v2sf2 *)o)[1] = ((const v2sf2 *)a)[1] + ((const v2sf2 *)b)[1];
 }
+#pragma pop
+#pragma pop
 
 void fn_80197010(char *self)
 {
