@@ -425,6 +425,8 @@ extern void GKI_enable(void);
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
+extern const char lbl_804C8BF4[];
+extern const char lbl_804C8BDC[];
 extern void fn_803E5770(int, int*);
 extern int fn_803E0370(int, int*, int*, void (*)(int, int*), int*);
 extern void *memmove(void *dst, const void *src, unsigned long n);
