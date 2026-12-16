@@ -113,18 +113,6 @@ public:
     virtual void vf16ah();
     virtual void vf16ai();
     virtual void vf16aj();
-    virtual void vf16ak();
-    virtual void vf16al();
-    virtual void vf16am();
-    virtual void vf16an();
-    virtual void vf16ao();
-    virtual void vf16ap();
-    virtual void vf16aq();
-    virtual void vf16ar();
-    virtual void vf16as();
-    virtual void vf16at();
-    virtual void vf16au();
-    virtual void vf16av();
     virtual int vf17();
     virtual void vf18();
     virtual void vf19();
