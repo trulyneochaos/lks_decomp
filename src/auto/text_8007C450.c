@@ -13,3 +13,87 @@ extern void fn_80333270(void *, int);
 extern void *fn_8007E62C(void *);
 extern void *fn_80337BC0(void *, int);
 extern void *fn_8007C738(void *);
+
+#pragma cplusplus on
+class Handle8007C450 {
+public:
+    int v;
+    Handle8007C450() { v = 0; }
+    ~Handle8007C450() { v = 0; }
+    operator bool() const { return v != 0; }
+};
+#pragma cplusplus reset
+
+void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
+{
+    List list;
+    int n;
+    int x;
+    Flag f;
+
+    if (!fn_8007C0BC())
+        return;
+    list.p = fn_8007C188(self);
+    if (list.p == 0)
+        return;
+    n = fn_80337CD8(&list);
+    switch (*(int *)(self + 4)) {
+    case 0:
+    case 1:
+        f.mode = fn_8007E62C(self) != 0;
+        if (a < 0) {
+            int i;
+            for (i = 0; i < n; i++) {
+                List r;
+                fn_80317F38(&r, list.p, i);
+                if (r.p != 0) {
+                    x = fn_80317904(&r, 0);
+                    if (x != 0) {
+                        fn_803349F8(&x, b, c, d);
+                        fn_80333270(&x, 0);
+                    }
+                }
+            }
+        } else {
+            List r;
+            fn_80317F38(&r, list.p, a);
+            if (r.p != 0) {
+                x = fn_80317904(&r, 0);
+                if (x != 0) {
+                    fn_803349F8(&x, b, c, d);
+                    fn_80333270(&x, 0);
+                }
+            }
+        }
+        break;
+    case 2:
+        if (a < 0) {
+            int i;
+            for (i = 0; i < n; i++) {
+                void *node = fn_80337C4C(&list, i);
+                void *res;
+                if (node != 0) {
+                    res = fn_8007C738(node);
+                    if (res != 0) {
+                        List r;
+                        r.p = res;
+                        fn_803349F8(&r, b, c, d);
+                        fn_80333270(&r, 0);
+                    }
+                }
+            }
+        } else {
+            void *res = fn_80337BC0(&list, a);
+            if (res != 0) {
+                res = fn_8007C738(res);
+                if (res != 0) {
+                    List r;
+                    r.p = res;
+                    fn_803349F8(&r, b, c, d);
+                    fn_80333270(&r, 0);
+                }
+            }
+        }
+        break;
+    }
+}
