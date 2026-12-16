@@ -3,6 +3,7 @@
 #include <stdio.h>
 #pragma cplusplus on
 extern "C" int fn_8019E070(void);
+extern "C" unsigned int __cvt_fp2unsigned(double);
 extern "C" int fn_8029F49C(void *);
 extern "C" float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *);
 extern "C" float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
@@ -32,6 +33,7 @@ extern "C" float lbl_8055D20C;
 
 #pragma cplusplus on
 extern "C" void fn_8029F5B4(char *, char *, char *);
+#pragma cplusplus on
 void fn_8029F5B4(char *self, char *str, char *arg)
 {
     class Component {
@@ -64,7 +66,7 @@ void fn_8029F5B4(char *self, char *str, char *arg)
         pos[0] = pos[0] + lbl_8055D20C;
         pos[1] = pos[1] + (tmp * h - 176.0f - 4.0f);
         fn_80062088(&a, lbl_8055B594, lbl_8055B595, lbl_8055B596, 0xff);
-        fn_80062088(&b, lbl_8055B59B, lbl_8055B59B, lbl_8055B59C, 0xff);
+        fn_80062088(&b, lbl_8055B594, lbl_8055B594, lbl_8055B59C, 0xff);
         fn_8016534C(&c, &b);
         fn_80068FB0(self, &c);
         dtor_8004B298(&c, -1);
@@ -99,7 +101,7 @@ void fn_8029F5B4(char *self, char *str, char *arg)
         fn_8009CF94(self, old);
     }
 }
-#pragma cplusplus on
+#pragma cplusplus reset
 extern "C" void fn_8029F5B4(char *, char *, char *);
 void fn_8029F5B4(char *self, char *str, char *arg);
 #pragma cplusplus reset
