@@ -105,15 +105,13 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
     p->mpTagBlock = 0;
     p->mpResAccessor = 0;
 
-    {
-        const BinaryFileHeader *pFileHeader = (const BinaryFileHeader *)pResAccessor;
-        sig = FILESIGNATURE_RLAN;
-        if (!TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeaderUl((unsigned int *)pFileHeader, sig)) {
-            Warning__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x2b0, lbl_80492304 + 0x37e);
-            return;
-        }
-    }
+    ok = 0;
     pFileHeader = (const BinaryFileHeader *)pResAccessor;
+    sig = FILESIGNATURE_RLAN;
+    if (!TestFileHeader__Q34nw4r3lyt6detailFRCQ44nw4r3lyt3res16BinaryFileHeaderUl((unsigned int *)pFileHeader, sig)) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x2b0, lbl_80492304 + 0x37e);
+        return;
+    }
 
     {
         unsigned int a = (pFileHeader->version >> 8) & 0xff;
