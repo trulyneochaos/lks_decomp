@@ -43,7 +43,7 @@ int fn_8020EA58(Parser *p, u8 *s)
         c = (s8)s[0];
         if (c == 0) {
             p->state = 3;
-            return n - 1;
+            return n;
         }
         if (c != 0xd) {
             if (c == 0xa)
