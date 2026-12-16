@@ -25,6 +25,62 @@ int fn_8036C570(void *obj)
     return fn_8036CB80(obj);
 }
 
+#pragma push
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern "C" void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *data);
+extern "C" void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *data);
+extern "C" char lbl_80490CB0[];
+extern "C" char lbl_804B0D44[];
+extern "C" char lbl_804B0D20[];
+extern "C" char lbl_804B0DF4[];
+extern "C" char lbl_804B0DB8[];
+extern "C" int fn_8036C574(char *self, unsigned int mask, char *obj)
+{
+    if ((mask & 0xFF000000) == 0x80000000 || (mask & 0xFE000000) == 0x7F000000
+        || (mask & 0xF8000000) == 0x70000000 || (mask & 0xFF000000) == 0x40000000
+        || (mask & 0xFE000000) == 0x3F000000 || (mask & 0xF8000000) == 0x30000000
+        || (mask & 0xFFFFC000) == 0x20000000) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x64, lbl_80490CB0 + 0xb7, mask);
+    }
+    if (*(char **)(obj + 0xf4) != 0) {
+        char *p = *(char **)(obj + 0xf4);
+        if (*(int *)(p + 0x10) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
+        }
+        if (--*(int *)(p + 0x10) == 0 && *(int *)(p + 0xc) == 2) {
+            (*(void (**)(void *, int))(*(char **)(p + 0x1c) + 8))(p, 2);
+        }
+    }
+    if (*(char **)(obj + 0xf8) != 0) {
+        char *p = *(char **)(obj + 0xf8);
+        if (*(int *)(p + 0x10) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
+        }
+        if (--*(int *)(p + 0x10) == 0 && *(int *)(p + 0xc) == 2) {
+            (*(void (**)(void *, int))(*(char **)(p + 0x1c) + 8))(p, 2);
+        }
+        *(char **)(obj + 0xf8) = 0;
+    }
+    {
+        char *p = *(char **)(obj + 0xbc);
+        if (*(int *)(p + 0x10) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
+        }
+        if (--*(int *)(p + 0x10) == 0 && *(int *)(p + 0xc) == 2) {
+            (*(void (**)(void *, int))(*(char **)(p + 0x1c) + 8))(p, 2);
+        }
+    }
+    if (*(unsigned short *)(self + 0x2c) >= *(unsigned short *)(self + 0x3c)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0DF4, 0x86, lbl_804B0DB8);
+    }
+    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x24, obj);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x30, obj);
+    *(int *)(obj + 0xc) = 3;
+    return 1;
+}
+#pragma pop
+
 #pragma cplusplus on
 extern "C" int fn_8036CA04(void *self_, unsigned int mask)
 {
@@ -230,5 +286,12 @@ void SetRootMtx__Q34nw4r2ef6EffectFRCQ34nw4r4math5MTX34(char *self, void *arg) {
 
 // --- auto/text_8036D528.c
 #pragma push
-
+#pragma cplusplus on
+static inline int IsValidObj_8036D528(unsigned mask)
+{
+    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000)
+        || ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000)
+        || ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000)
+        || ((mask & 0xFFFFC000) == 0x20000000);
+}
 #pragma pop
