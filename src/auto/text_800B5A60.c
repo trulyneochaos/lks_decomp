@@ -35,7 +35,15 @@ extern void *fn_80056288(void *);
 extern void *fn_800EC4AC(char *);
 extern float PSVECSquareDistance(float *, float *);
 extern float lbl_805553D4;
-int fn_800B5A60(char *self)
+#pragma cplusplus on
+struct Position800B5A60 {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void getPosition(float *);
+};
+extern "C" int fn_800B5A60(char *self)
 {
     int i;
     unsigned int count = 0;
