@@ -116,12 +116,7 @@ void fn_8011CFF0(char *self, void *arg)
             o = fn_800B4654(fn_800AEE70(), e);
             if (o == 0) continue;
             fn_800EC8F4(o, &dir);
-            {
-                v2sf_pair a = *(v2sf_pair *)&pos;
-                v2sf_pair b0 = *(v2sf_pair *)&dir;
-                *(v2sf_pair *)&d = a - b0;
-                d.z = pos.z - dir.z;
-            }
+            vsub(&d, &pos, &dir);
             if (PSVECMag(&d) < lbl_8055A460) {
                 fn_8011DF48(o);
                 ((void (*)(void *, int))(*(void ***)o)[0x9c / 4])(o, 0x3ef);
