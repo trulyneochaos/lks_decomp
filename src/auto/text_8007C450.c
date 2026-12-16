@@ -24,12 +24,12 @@ public:
 };
 #pragma cplusplus reset
 
+#pragma cplusplus on
 void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
 {
     List list;
     int n;
     int x;
-    Flag f;
 
     if (!fn_8007C0BC())
         return;
@@ -40,7 +40,13 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
     switch (*(int *)(self + 4)) {
     case 0:
     case 1:
-        f.mode = fn_8007E62C(self) != 0;
+        {
+            Handle8007C450 h;
+            h.v = (int)fn_8007E62C(self);
+            if (h) {
+                fn_803349F8(&h, b, c, d);
+            }
+        }
         if (a < 0) {
             int i;
             for (i = 0; i < n; i++) {
@@ -97,3 +103,4 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
         break;
     }
 }
+#pragma cplusplus reset
