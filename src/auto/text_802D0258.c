@@ -12,12 +12,12 @@ typedef struct { char *ptr; } Cursor;
 static inline int IsValidPtrSet(const void *p)
 {
     return !(((int)((unsigned int)p & 0xFF000000) == (int)0x80000000) ||
-             ((int)(((unsigned int)p & 0xFF800000) + 0x7f000000) == 0) ||
-             ((int)(((unsigned int)p & 0xF8000000) + 0x70000000) == 0) ||
-             ((int)(((unsigned int)p & 0xFF000000) + 0x40000000) == 0) ||
-             ((int)(((unsigned int)p & 0xFF800000) + 0x3f000000) == 0) ||
-             ((int)(((unsigned int)p & 0xF8000000) + 0x30000000) == 0) ||
-             ((int)((unsigned int)p & 0xFFFFC000) == (int)0x20000000));
+             (((unsigned int)p & 0xFF800000) + 0x7f000000 == 0) ||
+             (((unsigned int)p & 0xF8000000) + 0x70000000 == 0) ||
+             (((unsigned int)p & 0xFF000000) + 0x40000000 == 0) ||
+             (((unsigned int)p & 0xFF800000) + 0x3f000000 == 0) ||
+             (((unsigned int)p & 0xF8000000) + 0x30000000 == 0) ||
+             (((unsigned int)p & 0xFFFFC000) + 0x20000000 == 0));
 }
 
 static inline void setVal(void *self, float v)
