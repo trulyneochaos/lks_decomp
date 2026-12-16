@@ -70,6 +70,7 @@ public:
 typedef struct {
     int pad0;
     int pad4;
+    int pad8;
     int a;
     int b;
     int c;
@@ -143,7 +144,7 @@ extern "C" int fn_800C4238(char *self)
     fn_8008FF40((char *)fn_80059AB4() + 0x1614, 0x6d, entries);
     if (entries[1] != 0) return 1;
     km = 0;
-    switch (self[0x18]) {
+    switch ((unsigned char)self[0x18]) {
     case 0:
         fn_801CBF90(fn_801CBBC4(), 0);
         seq->v040(lbl_8046361D + 0x158, 0x11);
