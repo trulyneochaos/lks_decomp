@@ -4,7 +4,7 @@ typedef struct {
     const char *names[4];
 } ArgumentTypeNames;
 extern const ArgumentTypeNames lbl_80473548;
-extern const ArgumentTypeNames lbl_80473558;
+extern char lbl_80473558[];
 extern char lbl_8049D6D8[], lbl_8049D6C8[], *lbl_80555040;
 extern void (*lbl_805575D8)(int, char *);
 extern int lbl_805575DC;
