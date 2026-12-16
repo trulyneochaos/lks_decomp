@@ -24,26 +24,28 @@ extern void fn_802A5D24(char *, int);
 
 static inline void wait_active(char *self, int k)
 {
-    int ok = 0;
+    char *attr = self + k * 0x24 + 0xb4;
+    int *active = (int *)(self + k * 4 + 0x14);
 
     while (1) {
-        if (*(int *)(self + k * 0x24 + 0x184) == 1) {
-            if (*(int *)(self + k * 4 + 0x1308) == 0)
+        int ok = 0;
+
+        if (*(int *)(attr + 0x188c) == 1) {
+            if (*active == 0)
                 ok = 1;
-        } else if (*(int *)(self + k * 0x24 + 0x184) == 3) {
-            if (*(int *)*(void **)(self + k * 0x24 + 0x18c) == 0)
+        } else if (*(int *)(attr + 0x188c) == 3) {
+            if (*(int *)*(void **)(attr + 0x1894) == 0)
                 ok = 1;
         }
-        if (!ok)
-            OSSleepTicks(0x10624DD3u / 0x4000u);
-        else
+        if (ok)
             break;
+        OSSleepTicks(0x10624DD3u / 0x4000u);
     }
 }
 
 static inline void release_slot(char *self, int k)
 {
-    char *entry = self + k * 0x78;
+    char *entry = self + k * 0x78 + 0x258;
 
     if (*(void **)(entry + 0x480)) {
         fn_8007347C(*(void **)(entry + 0x480), self + 0xb7c);
@@ -53,18 +55,18 @@ static inline void release_slot(char *self, int k)
         fn_8007347C(*(void **)(entry + 0x4ec), self + 0xb7c);
         *(void **)(entry + 0x4ec) = 0;
     }
-    if (*(char **)(entry + 0x47c)) {
-        if (!(entry + 0x484))
+    if (*(char **)(entry + 0x440)) {
+        if (!(entry + 0x448))
             Panic__Q24nw4r2dbFPCciPCce(lbl_804985B0, 0x233, lbl_8049858C);
-        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(entry + 0x47c) + 12, entry + 0x4e0);
-        fn_8007347C(*(void **)(entry + 0x47c), self + 0xb7c);
-        *(void **)(entry + 0x47c) = 0;
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(entry + 0x440) + 12, entry + 0x4a4);
+        fn_8007347C(*(void **)(entry + 0x440), self + 0xb7c);
+        *(void **)(entry + 0x440) = 0;
     }
-    if (*(int *)(self + k * 4 + 0x1308)) {
+    if (*(int *)(self + k * 4 + 0x14)) {
         fn_800809D8(lbl_804D9398, (u8)(k + 8), 0);
         fn_80080820(lbl_804D9398, (u8)(k + 8));
-        fn_80072A80(self + k * 0x24 + 0x1cc);
-        *(int *)(self + k * 4 + 0x1308) = 0;
+        fn_80072A80(self + k * 0x24 + 0xb4 + 0x1d8);
+        *(int *)(self + k * 4 + 0x14) = 0;
     }
     fn_802A56AC(self + 0x173c, k);
 }
@@ -81,8 +83,8 @@ void fn_8015A5E8(char *self, int unused)
         }
         if (!*(u8 *)(self + 0x10b5)) {
             for (i = 0; i < 2; i++) {
-                wait_active(self, i + 5);
-                release_slot(self, i + 5);
+                wait_active(self, i);
+                release_slot(self, i);
             }
             *(u8 *)(self + 0x10b5) = 1;
             fn_802A5D24(self + 0x173c, 5);
@@ -98,8 +100,8 @@ void fn_8015A5E8(char *self, int unused)
         *(u8 *)(self + 0x10b5) = 0;
         fn_802A5D24(self + 0x173c, 7);
         for (i = 0; i < 2; i++) {
-            wait_active(self, i + 5);
-            release_slot(self, i + 5);
+            wait_active(self, i);
+            release_slot(self, i);
         }
     }
 }
