@@ -1,4 +1,6 @@
 extern unsigned char _speakerVolume;
+typedef struct { unsigned int time_of_resp; unsigned int inq_count; unsigned char inq_info[0x12]; unsigned char in_use; } inq_db_ent;
+typedef struct { unsigned char bd[8]; } bd8_t;
 extern char lbl_804CA128[];
 void BTM_SetPinType(int a, void *b, int c);
 void btsnd_hcic_read_buffer_size(unsigned char *p);
@@ -2867,6 +2869,8 @@ int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond)
 
 void btm_event_filter_complete(unsigned char *p)
 {
+    unsigned char *g2;
+    unsigned char *lap;
     unsigned char *g = btm_cb;
     void (*cb)(unsigned char *) = *(void (**)(unsigned char *))(g + 0x16b8);
     unsigned char st;
@@ -2889,7 +2893,7 @@ void btm_event_filter_complete(unsigned char *p)
             cb(&st);
         return;
     }
-    if (p[0] != 0) {
+    if (st != 0) {
         btm_process_inq_complete(10);
         g[0x1844] = 0;
         g[0x1848] = 0;
@@ -2906,15 +2910,10 @@ void btm_event_filter_complete(unsigned char *p)
             btm_process_inq_complete(10);
         }
     } else {
-        unsigned char *lap;
-        unsigned char *g2;
         unsigned char flags;
-        unsigned int mn = g[0x1836];
         g[0x1847] = 3;
         g[0x1844] = 0;
-        if (mn > 0xc)
-            mn = 0xc;
-        g[0x1836] = mn;
+        g[0x1836] = g[0x1836] > 0xc ? 0xc : g[0x1836];
         flags = g[0x1848];
         lap = general_inq_lap_8055F730;
         if (flags & 1)
@@ -2934,10 +2933,105 @@ void btm_event_filter_complete(unsigned char *p)
             if (*(void **)(g + 0x16dc) != 0) {
                 *(unsigned short *)(g + 0x16e2) = 0x96;
                 memset(*(void **)(g + 0x16dc), 0, 0x708);
-                if ((unsigned char)btsnd_hcic_inquiry(lap, g[0x1835], 0) == 0)
-                    btm_process_inq_complete(3);
-            } else {
-                btm_process_inq_complete(3);
+                if ((unsigned char)btsnd_hcic_inquiry(lap, g[0x1835], 0) != 0)
+                    return;
+            }
+            btm_process_inq_complete(3);
+        }
+    }
+}
+
+extern int btm_inq_find_bdaddr(unsigned char *);
+extern unsigned char *btm_inq_db_new(unsigned char *);
+extern unsigned int GKI_get_tick_count(void);
+extern int btsnd_hcic_inq_cancel(void);
+extern int memcmp(void *, void *, int);
+void btm_process_inq_results(unsigned char *p, int inq_res_mode)
+{
+    unsigned char *b = btm_cb;
+    unsigned char *cbpm = *(void **)(b + 0x16b4);
+    unsigned char bd[8];
+    unsigned char *e;
+    int j;
+    unsigned char flag = 1;
+    unsigned char rssi = 0;
+    unsigned short num;
+    unsigned char cnt;
+    unsigned char len;
+    unsigned char rssi2;
+    unsigned char idx;
+    int i;
+
+    if (b[0x1848] == 0)
+        return;
+    len = p[0];
+    p++;
+    for (i = 0; i < (int)len; i++) {
+        bd[5] = p[0];
+        bd[4] = p[1];
+        bd[3] = p[2];
+        bd[2] = p[3];
+        bd[1] = p[4];
+        bd[0] = p[5];
+        rssi2 = p[6];
+        idx = p[7];
+        p += 8;
+        if (inq_res_mode == 0) {
+            num = p[0];
+            p++;
+            bd[1] = p[0];
+            bd[0] = p[1];
+            bd[2] = p[2];
+            bd[3] = p[3];
+            num = (unsigned short)((p[4] << 8) | num);
+            p += 5;
+        } else {
+            num = 0;
+            rssi = p[0];
+            p++;
+        }
+        if (!btm_inq_find_bdaddr(bd)) {
+            void *cb2 = *(void **)(b + 0x184c);
+            if (cb2 == 0 || ((unsigned char (*)(void *, void *))cb2)(bd, bd + 4)) {
+                e = b + 0x16e4;
+                for (j = 0; j < 12; j++, e += 0x1c) {
+                    if (e[0x1a] != 0 && memcmp(e + 0xa, bd, 6) == 0)
+                        break;
+                }
+                if (j >= 12)
+                    e = 0;
+                if (e == 0) {
+                    e = btm_inq_db_new(bd);
+                    flag = 1;
+                } else if (*(unsigned int *)(e + 4) != *(unsigned int *)(b + 0x16c0)) {
+                    flag = 1;
+                } else {
+                    flag = 0;
+                }
+                if (flag) {
+                    unsigned char *r = e + 8;
+                    e[0x13] = rssi2;
+                    e[0x14] = idx;
+                    e[0x15] = num;
+                    e[0x10] = bd[2];
+                    e[0x11] = bd[1];
+                    e[0x12] = bd[0];
+                    *(unsigned short *)r = num | 0x8000;
+                    if (inq_res_mode != 0)
+                        r[6] = rssi;
+                    else
+                        r[6] = 0x7f;
+                    *(unsigned int *)e = GKI_get_tick_count();
+                    *(unsigned int *)(e + 4) = *(unsigned int *)(b + 0x16c0);
+                    b[0x183f] = b[0x183f] + 1;
+                    if ((b[0x1848] & 4) == 0 && b[0x1836] != 0 && b[0x183f] == b[0x1836])
+                        btsnd_hcic_inq_cancel();
+                    e[0x18] = 0;
+                    if (cbpm != 0)
+                        ((void (*)(unsigned char *))cbpm)(r);
+                    if (*(void **)(b + 0x16bc) != 0)
+                        (*(void (**)(unsigned char *, int))(b + 0x16bc))(r, 1);
+                }
             }
         }
     }
