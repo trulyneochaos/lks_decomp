@@ -16,7 +16,7 @@ extern "C" int fn_801649F8(char *, int);
 extern "C" int fn_80164810(char *, int);
 extern "C" int fn_80164F58(char *, void *, const char *);
 extern "C" char *sprintf(char *, const char *, ...);
-extern "C" int fn_8033FFE8(char *, int);
+extern "C" int fn_8033FFE8(unsigned char *, int);
 extern "C" void *memset(void *, int, int);
 extern "C" char lbl_80493C70[];
 extern "C" const float lbl_80493BFC[];
@@ -31,8 +31,7 @@ extern "C" int fn_80392338(unsigned char *self)
     float v[3];
     float f;
     int i, j;
-    int tries, played;
-    unsigned i2;
+    unsigned char n;
 
     if (*(void **)(self + 4) == 0)
         return 0;
@@ -103,30 +102,31 @@ extern "C" int fn_80392338(unsigned char *self)
                 *(float *)(buf + 4) = lbl_80493BFC[e->b15];
             }
             break;
+        case 3:
+            *(float *)(buf + 8) = 140.0f;
+            break;
         case 1:
-            *(float *)(buf + 8) = -274.0f;
+            *(float *)(buf + 8) = 140.0f;
             memset(name, 0, 0x15);
-            tries = 0;
-            played = 0;
-            while (tries < 0x3) {
-                if (self[0x15 + tries * 2] >= 0)
-                    name[self[0x15 + tries * 2]] = 1;
-                tries++;
-            }
-            for (tries = (signed char)e->b15 - 2; tries < 0; tries = 0) {
-                if (name[tries] == 0) {
-                    e->b15 = tries;
+            for (j = 0; j < 0x15; j += 2)
+                name[*(unsigned char *)(self + 0x21 + j)] |= 1 << j;
+            n = (unsigned char)e->b15 - 2;
+            do {
+                if (name[n] == 0) {
+                    e->b15 = n;
                     break;
                 }
-            }
-            if (e->b15 < 1) {
-                f = lbl_80493BFC[(signed char)e->b15] - *(float *)(buf + 4);
-                if (f > 2.0f)
-                    f = 2.0f;
-                if (f < -2.0f)
-                    f = -2.0f;
-                *(float *)(buf + 4) += f;
-            }
+                if (e->b15 < 1) {
+                    f = lbl_80493BFC[(unsigned char)e->b15] - *(float *)(buf + 4);
+                    if (f > 2.0f)
+                        f = 2.0f;
+                    if (f < -2.0f)
+                        f = -2.0f;
+                    *(float *)(buf + 4) += f;
+                    break;
+                }
+                n = e->b15 - 2;
+            } while (1);
             break;
         case 2:
             f = *(float *)(buf + 8) - *(float *)(self + 0x10);
@@ -136,21 +136,18 @@ extern "C" int fn_80392338(unsigned char *self)
                 e->b15 = -1;
                 *(float *)(buf + 8) = 140.0f;
                 if (*(unsigned char *)(self + 0xf) == 0) {
-                    tries = 0;
+                    i = 0;
                     for (j = 0; j < 0x15; j += 2) {
                         if (*(unsigned char *)(self + 0x14 + j) != 0)
-                            tries++;
+                            i++;
                     }
-                    if (tries == 1)
+                    if (i == 1)
                         *(int *)(self + 8) = 1;
-                    if (tries == 0) {
+                    if (i == 0) {
                         memset(self, 0, 0x80);
                     }
                 }
             }
-            break;
-        case 3:
-            *(float *)(buf + 8) = 140.0f;
             break;
         }
         fn_80164F58((char *)snd, buf, name);
