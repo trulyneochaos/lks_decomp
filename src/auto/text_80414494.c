@@ -146,8 +146,7 @@ typedef struct WPADControlBlock_8041 {
     unsigned int dataFormat;
     unsigned int pad4;
     int status;
-    unsigned char pad5[0x8d0 - 0x8c0];
-    unsigned int pad6[3];
+    unsigned char pad5[0x8dc - 0x8c0];
     int setup;
     unsigned char pad7[0x988 - 0x8e0];
     void (*infoCallback)(int, int);
@@ -3106,7 +3105,7 @@ unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void 
         return memcmp(p_uuid1, p_uuid2, alen) == 0;
     }
     if (alen > blen) {
-        if (blen == 4) {
+        if (alen == 4) {
             return p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1];
         }
         memcpy(tmp, p_uuid1, 16);
@@ -3117,7 +3116,7 @@ unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void 
             memcpy(base + 2, p_uuid2, blen);
         return memcmp(tmp, base, 16) == 0;
     }
-    if (alen == 4) {
+    if (blen == 4) {
         return p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1];
     }
     memcpy(base, p_uuid2, 16);
