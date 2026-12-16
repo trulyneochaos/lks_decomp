@@ -61,7 +61,6 @@ struct G3dObj5 {
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
     virtual const char *getName();
 };
 #pragma cplusplus reset
@@ -129,7 +128,7 @@ void fn_802FA544(u8 *self)
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
 
-int fn_802FA694(unsigned char *self, unsigned char *arg1, unsigned char *arg2)
+int fn_802FA694(struct G3dObj5 *self, unsigned char *arg1, struct G3dObj5 *arg2)
 {
     const char *name1;
     const char *name2;
@@ -137,8 +136,8 @@ int fn_802FA694(unsigned char *self, unsigned char *arg1, unsigned char *arg2)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x5a, lbl_80488FE7 + 0xf, (const char *)self);
     if (!IsValidPtr5(arg2))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x5b, lbl_80488FE7 + 0x82, (const char *)arg2);
-    name1 = (*(const char *(**)(void *))(*(unsigned char **)self + 0x18))(self);
-    name2 = (*(const char *(**)(void *))(*(unsigned char **)arg2 + 0x18))(arg2);
+    name1 = self->getName();
+    name2 = arg2->getName();
     Warning__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x61, lbl_80488FE7 + 0xb5,
                                  (const char *)arg1, (const char *)arg2, name2, name1);
     return 0;
@@ -334,8 +333,8 @@ void fn_802FB988(unsigned char *self)
 extern void fn_8032BBDC(float *p, u32 a, float b);
 void fn_802FC0EC(unsigned char *self)
 {
-    float f;
     u32 i;
+    float f;
 
     if (!IsValidPtr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2fa, lbl_80488FE7 + 0xf, self);
@@ -343,9 +342,10 @@ void fn_802FC0EC(unsigned char *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2fb, lbl_80488FE7 + 0x637);
     f = *(float *)(self + 0x18);
     for (i = 0; i < *(u32 *)(self + 0x10); i++) {
-        u16 idx = ((u16 *)*(void **)(self + 0x14))[i];
-        if (!(idx & 0x8000)) {
-            fn_8032BBDC((float *)(self + 0x2c), *(u32 *)(self + 0x30) + (idx & 0x3fff) * 0x5c, f);
+        u16 ch = ((u16 *)*(void **)(self + 0x14))[i];
+        if (!(ch & 0x8000)) {
+            u32 a = ch & 0x3fff;
+            fn_8032BBDC((float *)(self + 0x2c), *(u32 *)(self + 0x30) + a * 0x5c, f);
         }
     }
 }
