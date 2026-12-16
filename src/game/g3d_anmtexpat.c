@@ -261,7 +261,7 @@ typedef struct G3dObjVt2 { char pad[0x18]; const char* (*GetRefNum)(void* pThis)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma inline_depth off
-extern char lbl_804AE368[];
+char lbl_804AE368[];
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 void *fn_8030103C(void *self, void *a, void *b);
@@ -376,7 +376,7 @@ void fn_803022BC(unsigned char *self, int idx)
 	}
 	w = *(unsigned int *)(self + 0x10);
 	for (i = 0; i < w; i++) {
-		int cur = 0x8000;
+		unsigned int cur = 0x8000;
 		for (j = 0; j < *(int *)(self + 0x18); j++) {
 			void *p = *(void **)(*(char **)(self + 0x1c) + j * 4);
 			if (p != 0) {
