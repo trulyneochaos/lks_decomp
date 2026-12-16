@@ -18,7 +18,8 @@ typedef struct Obj802C417C {
     unsigned char b8d;
     char pad8e[2];
     int unk90;
-    char pad94[0x70];
+    int i94;
+    char pad98[0x6c];
     int i104;
     int i108;
     int i10c;
