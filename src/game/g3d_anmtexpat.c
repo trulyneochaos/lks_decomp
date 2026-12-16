@@ -968,6 +968,9 @@ static inline int IsValidPtr3(const void *p)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma inline_depth off
+extern int fn_80337CD8(void *);
+extern int fn_80337B2C(void *, void **);
+extern void fn_802F92A8(void *out, void *arg);
 extern char lbl_80489DFF[];
 extern char lbl_80498BB4[];
 extern char lbl_80498B98[];
