@@ -3,7 +3,7 @@
 
 typedef struct { int type; union { float f; void *p; } value; } Result;
 typedef struct { const char *names[4]; } TypeNames;
-extern const TypeNames lbl_804760B0;
+extern volatile const TypeNames lbl_804760B0;
 extern char lbl_8049D6D8[], lbl_8049D6C8[], lbl_804760C0[];
 extern char *lbl_80555040;
 extern void (*lbl_805575D8)(void *, char *);
