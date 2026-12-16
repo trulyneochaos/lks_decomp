@@ -279,10 +279,10 @@ public:
     virtual void v30();
     virtual void v34();
     virtual void v38();
-    virtual void v3C(AnimLinkNode_80384550 *);
+    virtual AnimTransformBasic_80384550 *v3C(int, void *);
     virtual void v40();
     virtual void v44(void *, int, int);
-    virtual void v48(void *, int, int);
+    virtual void v48(AnimTransformBasic_80384550 *);
     virtual void v48();
     virtual AnimLinkNode_80384550 *v4C(void *);
     virtual void v50();
