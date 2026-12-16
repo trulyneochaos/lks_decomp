@@ -11,17 +11,7 @@ extern const double lbl_805592E0;
 extern int fn_800A7B58(const Vec *a, const Vec *b, const Vec *c, const Vec *d, const Vec *e,
                        Vec *p1, Vec *p2, Vec *out1, Vec *out2, int k);
 
-static inline float i2f(int v)
-{
-    union {
-        unsigned int w[2];
-        double d;
-    } c;
-
-    c.w[1] = 0x43300000;
-    c.w[0] = (unsigned int)v ^ 0x80000000;
-    return (float)(c.d - lbl_805592E0);
-}
+void fn_800A7B58_placeholder(void);
 
 int fn_800A7830(const Vec *a, const Vec *b, const Vec *c, const Vec *d, const Vec *e,
                 Vec *p1, Vec *p2, Vec *out1, Vec *out2)
