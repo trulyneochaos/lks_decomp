@@ -15,7 +15,7 @@ typedef struct Obj {
 extern void *fn_8010EB68(void);
 extern void *fn_800651A8(void);
 extern void *fn_8014C77C(void);
-extern int fn_8014CB7C(void *self, unsigned int mask);
+extern int fn_8014CB7C(char *self, unsigned int mask);
 extern void fn_8014CB54(void *self, unsigned int mask, int on);
 extern void fn_8014CB94(void *self, unsigned char v);
 extern void *fn_800AEE70(void);
