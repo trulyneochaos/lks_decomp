@@ -3409,7 +3409,7 @@ static inline unsigned int typecheck(unsigned int *obj, unsigned int *type)
 #pragma pop
 #pragma push
 #pragma cplusplus on
-static inline void fn_80431CE0(void *obj)
+static inline void obj_init_maybe(void *obj)
 {
     *(unsigned int *)obj = (unsigned int)lbl_804D1D78;
     *(unsigned char *)((char *)obj + 0x18) = 0;
@@ -3543,10 +3543,16 @@ extern "C" void fn_80431E08(unsigned char *self, char *arg)
         unsigned char *obj = (unsigned char *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x30);
         unsigned int *info;
         void *tmp;
+        if (*(void **)(self + 0x14) != 0) {
+            obj = (unsigned char *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x30);
+            info = (unsigned int *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x10);
+        } else {
+            obj = (unsigned char *)fn_800733C4(0x30);
+            info = (unsigned int *)fn_800733C4(0x10);
+        }
         if (obj == 0)
             break;
         fn_80431CE0(obj);
-        info = (unsigned int *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x10);
         if (info != 0) {
             info[0] = (unsigned int)(node - 4);
             info[1] = (unsigned int)obj;
@@ -6015,7 +6021,7 @@ void fn_8043D39C(unsigned char *self, unsigned int group, unsigned char *pane, u
                 float frame = *(float *)(self + 0x10);
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
+                    float v = (short)(unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
                     if (v > 1023.0f)
                         v = 1023.0f;
                     fn_80441B3C(out, *(unsigned char *)(k + 1), (int)v);
