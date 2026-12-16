@@ -89,7 +89,7 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, char *status, int *o
     int j;
     EntryD *e;
     void *heap;
-    int r27v;
+    int k;
     void *res;
     int r;
     EntryD *e2;
