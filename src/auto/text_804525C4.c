@@ -244,10 +244,10 @@ typedef struct Vector4 { float x, y, z, w; float dummy; } Vector4_ps;
 
 static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 {
-    v2sf_ps xy = ((const v2sf_ps *)a)[0];
-    v2sf_ps pxy = ((const v2sf_ps *)b)[0];
     v2sf_ps z = ((const v2sf_ps *)a)[1];
     v2sf_ps pz = ((const v2sf_ps *)b)[1];
+    v2sf_ps xy = ((const v2sf_ps *)a)[0];
+    v2sf_ps pxy = ((const v2sf_ps *)b)[0];
     ((v2sf_ps *)out)[0] = xy - pxy;
     ((v2sf_ps *)out)[1] = z - pz;
 }
