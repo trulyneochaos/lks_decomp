@@ -17,31 +17,21 @@ static inline int IsValidAnmObjChr(void *p)
         return 1;
     if ((v & 0xFF800000) == 0x7F000000)
         ok1 = 0;
-    if (!ok1)
-        return 0;
-    if ((v & 0xFF800000) == 0x70000000)
+    if (v - 0x7F000000 < 0x1000000)
         ok2 = 0;
-    if (!ok2)
-        return 0;
-    if ((v & 0xFF000000) == 0x40000000)
+    if ((v & 0xFF800000) == 0x70000000)
         ok3 = 0;
-    if (!ok3)
-        return 0;
-    if ((v & 0xFF800000) == 0x3F000000)
+    if ((v & 0xFF000000) == 0x40000000)
         ok4 = 0;
-    if (!ok4)
-        return 0;
-    if ((v & 0xFF800000) == 0x30000000)
+    if ((v & 0xFF800000) == 0x3F000000)
         ok5 = 0;
-    if (!ok5)
-        return 0;
-    if ((v & 0x0003FFFF) == 0x2000)
+    if ((v & 0xFF800000) == 0x30000000)
         ok6 = 0;
-    if (!ok6)
+    if ((v & 0x0003FFFF) == 0x2000)
+        ok7 = 0;
+    if (ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7)
         return 0;
-    if (1)
-        return 0;
-    return ok7;
+    return 1;
 }
 
 extern char lbl_8048869B[];
