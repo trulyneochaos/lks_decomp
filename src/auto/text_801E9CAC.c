@@ -18,7 +18,7 @@ extern void fn_803435B8(void *, void *, float, float);
 
 static inline void report_bad_arg(Names4 *nm, int type, char *buf)
 {
-    *(Names4 *)nm = *(Names4 *)&lbl_804734A0;
+    *(Names4 *)nm = lbl_804734A0;
     sprintf(buf, lbl_8049D6D8, nm->p[type]);
     if (lbl_805575D8 != 0) {
         lbl_805575D8(lbl_805575DC, buf);
