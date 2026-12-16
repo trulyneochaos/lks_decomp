@@ -90,8 +90,6 @@ static int fn_8028CBF8_cnt(void *a4)
 int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned int a6, void *a7)
 {
     S8028CBF8_info info1;
-    S8028CBF8_info info2;
-    int info3[8];
     int n1;
     int n2;
     int m;
@@ -129,23 +127,18 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
     if (a4 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
-    n2 = 0;
-    if (fn_80289F44(a4, &info2) != 0) {
-        n2 = info2.f[4];
-    }
-    if (a6 < n2 * (0x10000 - 0x6000)) {
+    n2 = fn_8028CBF8_cnt(a4);
+    if (a6 < (unsigned int)(n2 * (0x10000 - 0x6000))) {
         m = 0;
     } else {
-        m = 0;
-        if (fn_80289F44(a4, info3) != 0) {
-            m = info3[4];
-        }
+        m = fn_8028CBF8_cnt(a4);
     }
     fn_802927BC(self + 0xc4, a7, a6, m);
-    if (fn_80291CF8() != 0) {
+    if (1 != 0) {
         *(char **)(self + 0x2c) = self + 0xb8;
+        return 1;
     }
-    return 1;
+    return 0;
 }
 
 void fn_8028CE08(char *self)
@@ -663,10 +656,10 @@ int fn_8028FCE8(int *self, unsigned int id, void *allocatable, unsigned int bloc
 
 // --- auto/text_8028FCE8.c
 #pragma push
-static int *patchnw4r(int *tbl, unsigned int id, char *s, int line)
+static int *patchnw4r(unsigned int *tbl, unsigned int id, char *s, int line)
 {
     if (tbl != 0) {
-        return id < (unsigned int)tbl[0] ? tbl : 0;
+        return id < (unsigned int)tbl[0] ? (int *)tbl : 0;
     }
     Warning__Q24nw4r2dbFPCciPCce(s, line, s + 0x311);
     return 0;
