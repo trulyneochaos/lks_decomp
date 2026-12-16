@@ -17,8 +17,12 @@ typedef float f32x2 __attribute__((mode(V2SF)));
 
 static inline void vsub3(float *o, const float *a, const float *b)
 {
-    ((v2sf *)o)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
-    ((v2sf *)o)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
+    v2sf x = ((const v2sf *)a)[0];
+    v2sf px = ((const v2sf *)b)[0];
+    v2sf z = ((const v2sf *)a)[1];
+    v2sf pz = ((const v2sf *)b)[1];
+    ((v2sf *)o)[0] = x - px;
+    ((v2sf *)o)[1] = z - pz;
 }
 
 static inline void vscale3(float *o, const float *a, float s)
@@ -80,6 +84,7 @@ void fn_802DABC4(Poll802DABC4 *self)
     for (i = 0; i < 0x80; i++, self++) {
         float x[4];
         float y[4];
+        float trig[4];
         float k;
         if (self->delay != 0) {
             self->delay--;
@@ -106,14 +111,22 @@ void fn_802DABC4(Poll802DABC4 *self)
         y[1] = lbl_8055DD28 * r2;
         y[2] = lbl_8055DD28 * r3;
         y[3] = lbl_8055DD28 * r4;
+        trig[0] = lbl_8055DD2C * r1;
+        trig[1] = lbl_8055DD2C * r1;
+        trig[2] = lbl_8055DD2C * r1;
+        trig[3] = lbl_8055DD2C * r1;
         k = lbl_8055DD18 * r5 + lbl_8055DD18;
 
-        self->pos[1] = p[1] + x[0] * k + lbl_8055DD2C * r1;
-        self->pos[2] = p[2] + x[1] * k + lbl_8055DD2C * r2;
-        self->vx = y[0] + x[2] * k + lbl_8055DD2C * r3;
-        self->vy = y[1] + x[3] * k + lbl_8055DD2C * r4;
-        self->vz = y[2] + lbl_8055DD18 * r6 + lbl_8055DD2C * r5;
-        c = y[3] + x[1] * k + lbl_8055DD2C * r7;
+        tmp[0] = x[0] * k + trig[0];
+        tmp[1] = x[1] * k + trig[1];
+        tmp[2] = x[2] * k + trig[2];
+        tmp[3] = x[3] * k + trig[3];
+        self->pos[1] = p[1] + tmp[0];
+        self->pos[2] = p[2] + tmp[1];
+        self->vx = y[0] + tmp[2];
+        self->vy = x[0] + tmp[3];
+        self->vz = y[1] + lbl_8055DD18 * r6 + lbl_8055DD2C * r5;
+        c = y[2] + tmp[1] + lbl_8055DD2C * r7;
         self->unk18 = c;
     }
 }
