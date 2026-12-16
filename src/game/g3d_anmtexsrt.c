@@ -54,6 +54,17 @@ static inline int IsValidPtrIf05BC0(const void *p)
            ((v & 0xFFFFC000) == 0xE0000000);
 }
 
+#define PTRCHK_9630(q, line, off) { \
+    unsigned long hi = (q) & 0xFF000000; \
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
+    if (hi != 0x80000000 && ((q) & 0xFF800000) != 0x81000000) b10 = 0; \
+    if (!b10 && ((q) & 0xF8000000) != 0x90000000) b9 = 0; \
+    if (!b9 && hi != 0xC0000000) b8 = 0; \
+    if (!b8 && ((q) & 0xFF800000) != 0xC1000000) b7 = 0; \
+    if (!b7 && ((q) & 0xF8000000) != 0xD0000000) b6 = 0; \
+    if (!b6 && ((q) & 0xFFFFC000) != 0xE0000000) b5 = 0; \
+    if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, line, lbl_8048A4CF + off, (void *)(q)); }
+
 // --- auto/text_80305A68.c
 #pragma push
 
