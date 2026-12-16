@@ -2,6 +2,8 @@ extern unsigned char _speakerVolume;
 extern char lbl_805573B8[4];
 extern char lbl_805573C0[4];
 extern int ParseConfBuf(void*, void*);
+typedef struct { const char *name; int id; } NameAndID_804C8CF0;
+extern NameAndID_804C8CF0 NameAndIDTbl_804C8CF0[];
 extern unsigned char DirtyFlag_8055835D;
 extern unsigned int ItemIDMaxPlus1;
 extern unsigned int ItemIDMaxPlus1_80558354;
@@ -1469,6 +1471,56 @@ int fn_803E56C4(int a, int b, int c, int d, int* blk)
     blk[0xb4 / 4] = (int)USER_DIR_LIST;
     blk[0x7c / 4] = 0x14;
     return nandConvertErrorCode(fn_803E0370((int)nandGetHomeDir(), &blk[0x9c / 4], &blk[0xa0 / 4], fn_803E5770, blk));
+}
+
+void fn_803E5770(int result, int *blk)
+{
+    if (result == 0 || result == -0x6a) {
+        int dir = *(int *)blk[0xb4 / 4];
+        if (result == 0) {
+            blk[0xa4 / 4] += blk[0xac / 4];
+            blk[0xa8 / 4] += blk[0xb0 / 4];
+        }
+        if (dir != 0) {
+            int r;
+            blk[0xb4 / 4] = (int)((int *)blk[0xb4 / 4] + 1);
+            r = fn_803E0370(dir, &blk[0xac / 4], &blk[0xb0 / 4], fn_803E5770, blk);
+            if (r != 0) {
+                ((void (*)(int, int *))blk[1])(nandConvertErrorCode(r), blk);
+            }
+        } else if (blk[0x7c / 4] == 0x14) {
+            unsigned int w90 = blk[0x90 / 4];
+            unsigned int w9c = blk[0x9c / 4];
+            unsigned int wa8 = blk[0xa8 / 4];
+            unsigned int wa4 = blk[0xa4 / 4];
+            unsigned int wa0 = blk[0xa0 / 4];
+            unsigned int w94 = blk[0x94 / 4];
+            unsigned int flags = 0;
+            if (w9c + w90 > 0x400)
+                flags |= 1;
+            if (wa0 + w94 > 0x21)
+                flags |= 2;
+            if (wa4 + w90 > 0x4400)
+                flags |= 4;
+            if (w94 + wa8 > 0xfa0)
+                flags |= 8;
+            *(unsigned int *)blk[0x98 / 4] = flags;
+            ((void (*)(int, int *))blk[1])(nandConvertErrorCode(0), blk);
+        } else if (blk[0x7c / 4] == 0x15) {
+            unsigned int a = (unsigned int)blk[0xa4 / 4] > 0x4400 ? 0 : 0x4400 - (unsigned int)blk[0xa4 / 4];
+            unsigned int b = (unsigned int)blk[0xa8 / 4] > 0xfa0 ? 0 : 0xfa0 - (unsigned int)blk[0xa8 / 4];
+            unsigned int c = (unsigned int)blk[0x9c / 4] > 0x400 ? 0 : 0x400 - (unsigned int)blk[0x9c / 4];
+            unsigned int d = (unsigned int)blk[0xa0 / 4] > 0x21 ? 0 : 0x21 - (unsigned int)blk[0xa0 / 4];
+            *(unsigned int *)blk[0xc / 4] = a < c ? a : c;
+            *(unsigned int *)blk[0x10 / 4] = b < d ? b : d;
+            ((void (*)(int, int *))blk[1])(nandConvertErrorCode(0), blk);
+        } else {
+            OSReport(lbl_804C8BF4, lbl_804C8BDC);
+            ((void (*)(int, int *))blk[1])(nandConvertErrorCode(-0x75), blk);
+        }
+    } else {
+        ((void (*)(int, int *))blk[1])(nandConvertErrorCode(result), blk);
+    }
 }
 
 int reserveFileDescriptor(void)
