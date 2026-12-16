@@ -32,6 +32,80 @@ int fn_8036016C(void* a, void* b) { return *(unsigned char*)((char*)b + 0xb2) & 
 void fn_803609A8(void) {
 }
 
+extern float lbl_8055EB40;
+extern float lbl_8055EB44;
+void fn_803609AC();
+void fn_803613B4();
+void fn_80361840(char *self, char *info, char *pManager)
+{
+    char *pm;
+    char *res;
+    char *ptcl;
+    void *(*getFirst)(void *);
+    void *(*getNext)(void *, void *);
+    int drawOrder;
+    int i;
+    int n;
+    int step;
+    float a;
+    float b;
+    float c;
+    char bufA[12];
+    char bufB[12];
+
+    if (!fn_80361840_chk(info))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x1ed, lbl_804904A0 + 0x1a, info);
+
+    pm = *(char **)info;
+    res = *(char **)(pm + 0x24);
+    ptcl = ((void *(*)(void *))(*(char ***)self)[6])(self);
+    drawOrder = *(unsigned short *)(res + 0x9c) & 0x10;
+    n = ((int (*)(char *, int))(*(char ***)self)[4])(self, drawOrder);
+    getNext = ((void *(*)(char *, int))(*(char ***)self)[5])(self, drawOrder);
+
+    a = 0.01f * (float)*(signed char *)(res + 0x145);
+    b = 0.01f * (float)*(signed char *)(res + 0x146);
+    switch ((*(unsigned char *)(res + 0x14e) >> 6) & 3) {
+    case 0:
+        c = 1.0f / (float)(*(unsigned short *)(pm + 0x50) - 1);
+        break;
+    case 2:
+        c = 1.0f;
+        break;
+    default:
+        c = 1.0f / (float)*(unsigned short *)(pm + 0x50);
+        break;
+    }
+
+    i = 0;
+    step = 1;
+    if (drawOrder != 0) {
+        i = n - 1;
+        step = -1;
+    }
+
+    for (;;) {
+        if (drawOrder != 0) {
+            fn_803609AC(self, bufA, info, pManager, ptcl, ((void *(*)(char *))getFirst)(pm), a, b, c * (float)i);
+            ptcl = ((void *(*)(char *, void *))getNext)(pm, ptcl);
+            memcpy(bufB, bufA, 12);
+        } else {
+            fn_803609AC(self, bufA, info, pManager, ptcl, ((void *(*)(char *))getFirst)(pm), a, b, c * (float)i);
+            memcpy(bufB, bufA, 12);
+            fn_803609AC(self, bufA, info, pManager, ptcl, ((void *(*)(char *, void *))getNext)(pm, ptcl), a, b, c * (float)i);
+        }
+        fn_803613B4(self, bufB, bufA, pManager, *(unsigned char *)(res + 0x14c), *(void **)(info + 0xd4));
+        if (drawOrder == 0) {
+            ptcl = ((void *(*)(char *, void *))getNext)(pm, ptcl);
+        }
+        i += step;
+        if (drawOrder == 0)
+            break;
+        if (ptcl == 0)
+            break;
+    }
+}
+
 void (*fn_80363E9C(void *self, unsigned char **p))()
 {
     unsigned char *q;
@@ -91,6 +165,7 @@ void (*fn_80363E9C(void *self, unsigned char **p))()
 
 // --- auto/text_80361840.c
 #pragma push
+#pragma dont_inline on
 static inline int fn_80361840_chk(void *p)
 {
     unsigned int a = (unsigned int)p;
