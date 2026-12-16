@@ -32,14 +32,12 @@ struct KeyFrameAnmData {
 };
 static inline int getResName(unsigned int p)
 {
-    if ((p & 0xff000000u) == 0x80000000u) return 1;
-    if ((p & 0xff800000u) == 0x81000000u) return 1;
-    if ((p & 0xf8000000u) == 0x90000000u) return 1;
-    if ((p & 0xff000000u) == 0xc0000000u) return 1;
-    if ((p & 0xff800000u) == 0xc1000000u) return 1;
-    if ((p & 0xf8000000u) == 0xd0000000u) return 1;
-    if ((p & 0xffffc000u) == 0xe0000000u) return 1;
-    return 0;
+    int b0 = 1, b1 = 1, b2 = 1, b3 = 1, b4 = 1, b5 = 1, b6 = 1;
+    if (!((p & 0xff000000u) == 0x80000000u || (p & 0xff800000u) == 0x81000000u)) b0 = 0;
+    if (!((p & 0xf8000000u) == 0x90000000u || (p & 0xff000000u) == 0xc0000000u)) b1 = 0;
+    if (!((p & 0xff800000u) == 0xc1000000u || (p & 0xf8000000u) == 0xd0000000u)) b2 = 0;
+    if (!((p & 0xffffc000u) == 0xe0000000u)) b3 = 0;
+    return b0 && b1 && b2 && b3 && b4 && b5 && b6;
 }
 static float calcKeyFrame(struct KeyFrameAnmData *pData, float frame);
 float fn_80328434(struct KeyFrameAnmData *pData, float frame)
