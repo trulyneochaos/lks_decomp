@@ -3296,6 +3296,7 @@ int ShutdownHandler0(void *arg0, void *arg1) {
 }
 
 #pragma global_optimizer off
+#pragma inline off
 void InitCore(void)
 {
     extern unsigned char _wcb[];
@@ -3311,9 +3312,8 @@ void InitCore(void)
 
     WUD_DEBUGPrint(lbl_804D0CA4);
 
-    memset(base + 0xd20, 0, 0x40);
-    memset(base + 0x1f68, 0, 0x20);
-    memset(base + 0x1f88, 0, 0x20);
+    WUDiZero16(base + 0xd20, base + 0x1f68);
+    WUDiZero16(base + 0x1f88, base + 0x1f88);
 
     *(void **)(base + 0x18) = base + 0x58;
     *(void **)(base + 0x14) = base + 0x1c;
