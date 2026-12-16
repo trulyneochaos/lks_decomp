@@ -1827,6 +1827,96 @@ void bta_dm_disable_pm(void)
     BTM_PmRegister(4, bta_dm_cb + 0x95, 0);
 }
 
+extern unsigned short lbl_80495448[];
+void bta_dm_pm_cback(unsigned int event, unsigned int a, unsigned int b, unsigned char *p)
+{
+    unsigned char ver[4];
+    unsigned short policy[2];
+    unsigned char i;
+    unsigned char *e;
+    unsigned char *q;
+    int idx;
+
+    if (BTM_ReadLocalVersion((unsigned short *)ver))
+        return;
+    if (*(unsigned short *)((unsigned char *)ver + 6) != 0xf)
+        return;
+    if (ver[0] >= 3)
+        return;
+
+    if (event == 4) {
+        policy[0] = lbl_80495448[2] & 0xb;
+        BTM_SetLinkPolicy(p, policy);
+        return;
+    }
+    if (event == 5) {
+        policy[0] = lbl_80495448[2];
+        BTM_SetLinkPolicy(p, policy);
+    }
+
+    for (i = 1; i <= lbl_805573F0[1]; i++) {
+        q = lbl_805573F0 + i * 3;
+        if (q[0] == a) {
+            if (q[1] == 0xff || q[1] == b)
+                break;
+        }
+    }
+    if (i > lbl_805573F0[1])
+        return;
+
+    for (i = 0; i < 3; i++) {
+        e = bta_dm_cb + i * 0x20;
+        if (e[0xb6] != 0 && bdcmp(e + 0xb0, p) == 0) {
+            bta_sys_stop_timer((int)(e + 0x98));
+            e[0xb6] = 0;
+        }
+    }
+
+    q = lbl_805573F0 + i * 3;
+    if (*(unsigned char *)(lbl_805573F4 + q[2] * 0x4a + event * 8 + 2) == 0)
+        return;
+
+    for (i = 0; i < bta_dm_conn_srvcs[0]; i++) {
+        e = bta_dm_conn_srvcs + i * 9;
+        if (e[7] == a && e[8] == b) {
+            if (bdcmp(e + 1, p) == 0)
+                break;
+        }
+    }
+
+    q = lbl_805573F0 + idx * 3;
+    if (*(unsigned char *)(lbl_805573F4 + q[2] * 0x4a + event * 8 + 2) == 0x10) {
+        if (i != bta_dm_conn_srvcs[0]) {
+            for (; i < bta_dm_conn_srvcs[0]; i++)
+                memcpy(bta_dm_conn_srvcs + i * 9 + 1, bta_dm_conn_srvcs + (i + 1) * 9 + 1, 9);
+            bta_dm_conn_srvcs[0]--;
+        } else {
+            if (bta_dm_conn_srvcs[0] == 5) {
+                if (appl_trace_level >= 2)
+                    LogMsg_0(0x501, lbl_804C91C0);
+                return;
+            }
+            e = bta_dm_conn_srvcs + i * 9;
+            e[7] = a;
+            e[8] = b;
+            bdcpy(e + 1, p);
+            bta_dm_conn_srvcs[0]++;
+        }
+    }
+
+    for (i = 0; i < bta_dm_cb[0x4d]; i++) {
+        q = bta_dm_cb + i * 11;
+        if (bdcmp(q, p) == 0) {
+            q[9] = 0;
+            q[10] = 0;
+        }
+    }
+
+    e = bta_dm_conn_srvcs + i * 9;
+    e[9] = event;
+    bta_dm_pm_set_mode(p, 0);
+}
+
 void bta_dm_pm_btm_cback(unsigned char* a, unsigned char b, unsigned short c, unsigned char d)
 {
     unsigned char* p = (unsigned char*)GKI_getbuf(0x14);
@@ -2562,6 +2652,103 @@ void BTA_HhGetAclQueueInfo(void)
     }
 }
 
+extern unsigned char* bta_hh_st_tbl[];
+extern unsigned char *bta_hh_action[];
+unsigned char* bta_hh_evt_code_803F1050(int evt);
+void bta_hh_sm_execute(void* pself, int evt, void* pp)
+{
+    unsigned char* self = (unsigned char*)pself;
+    unsigned char* p = (unsigned char*)pp;
+    unsigned char buf[0x20];
+    char* msg = (char*)lbl_804C9738;
+    unsigned char st;
+    unsigned char newst;
+    unsigned char* s;
+    unsigned char* s2;
+    unsigned char* tbl;
+    int ev;
+    memset(buf, 0, 0x20);
+    if (self == 0) {
+        if (*(void**)(bta_hh_cb + 0x224) == 0)
+            return;
+        switch (evt) {
+        case 0x1701:
+        case 0x1702:
+            bdcpy(buf, p + 8);
+            buf[6] = 9;
+            buf[7] = 0xff;
+            st = 2;
+            break;
+        case 0x1708:
+            st = *(unsigned short*)(p + 0x10);
+            if (st == 0xb) {
+                bdcpy(buf, p + 8);
+                buf[6] = 9;
+                buf[7] = 0xff;
+            }
+            break;
+        case 0x1709:
+            buf[6] = 0xd;
+            buf[7] = *(unsigned short*)(p + 6);
+            break;
+        case 0x170a:
+            st = p[8];
+            if (st == 7 || st == 5 || st == 9) {
+                buf[0] = 0xd;
+                buf[1] = *(unsigned short*)(p + 6);
+            } else if (st != 0xa && st != 1) {
+                buf[1] = *(unsigned short*)(p + 6);
+                buf[0] = 0xd;
+                st = 3;
+            }
+            break;
+        }
+        if (appl_trace_level >= 1) {
+            ((void (*)(int, char*, unsigned int))LogMsg_1)(0x500, msg, *(unsigned short*)(p + 6));
+        }
+        if (st != 0) {
+            (*(void (**)(int, void*))(bta_hh_cb + 0x224))(st, buf);
+        }
+        return;
+    }
+    st = self[0x1c];
+    if (appl_trace_level >= 4) {
+        switch (st) {
+        case 0: s = (unsigned char*)(msg + 0x1c); break;
+        case 1: s = (unsigned char*)(msg + 0x2c); break;
+        case 2: s = (unsigned char*)(msg + 0x3c); break;
+        case 3: s = (unsigned char*)(msg + 0x50); break;
+        default: s = (unsigned char*)(msg + 0x60); break;
+        }
+        ((void (*)(int, char*, unsigned int, unsigned char*, unsigned char*))LogMsg_3)(0x503, msg + 0x78, st, s, bta_hh_evt_code_803F1050(evt));
+    }
+    tbl = bta_hh_st_tbl[st - 1];
+    ev = (unsigned char)evt;
+    newst = tbl[ev * 2 + 1];
+    self[0x1c] = newst;
+    ev = tbl[ev * 2];
+    if (ev != 0xc) {
+        ((void (*)(unsigned char*, unsigned char*))bta_hh_action[ev])(self, p);
+    }
+    if (st != self[0x1c] && appl_trace_level >= 5) {
+        switch (st) {
+        case 0: s = (unsigned char*)(msg + 0x1c); break;
+        case 1: s = (unsigned char*)(msg + 0x2c); break;
+        case 2: s = (unsigned char*)(msg + 0x3c); break;
+        case 3: s = (unsigned char*)(msg + 0x50); break;
+        default: s = (unsigned char*)(msg + 0x60); break;
+        }
+        switch (self[0x1c]) {
+        case 0: s2 = (unsigned char*)(msg + 0x1c); break;
+        case 1: s2 = (unsigned char*)(msg + 0x2c); break;
+        case 2: s2 = (unsigned char*)(msg + 0x3c); break;
+        case 3: s2 = (unsigned char*)(msg + 0x50); break;
+        default: s2 = (unsigned char*)(msg + 0x60); break;
+        }
+        ((void (*)(int, char*, unsigned char*, unsigned char*, unsigned char*))LogMsg_3)(0x504, msg + 0xac, s, s2, bta_hh_evt_code_803F1050(evt));
+    }
+}
+
 void bta_hh_api_enable(void);
 void bta_hh_api_disable(void);
 void bta_hh_disc_cmpl(void);
@@ -2814,7 +3001,7 @@ void btm_acl_device_down(void)
     }
 }
 
-extern unsigned char BTM_SetPowerMode(int, void *, void *);
+extern int BTM_SetPowerMode(int, void *, void *);
 extern char lbl_804C9D38[];
 extern unsigned char *btm_find_dev(void *key);
 extern int btm_is_sco_active_by_bdaddr(void *mac);
