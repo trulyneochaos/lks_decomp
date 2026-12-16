@@ -19,6 +19,19 @@ struct Obj {
     virtual void v2c();
     virtual void v30();
     virtual void *v34();
+    virtual void v38();
+    virtual float v3c();
+    virtual void *v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4c();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual float v5c();
+    virtual float v60();
+    virtual void *v64();
+    virtual void v68();
 };
 #pragma cplusplus reset
 
@@ -51,9 +64,9 @@ extern "C" int fn_8011F7A8(char *self, char *arg)
     if (!fn_802644AC(arg)) {
         return 1;
     }
-    id = *(int *)(arg + 0x18);
     obj = (Obj *)arg;
     ok = 0;
+    id = *(int *)(arg + 0x18);
     for (i = 0; i < 3; i++) {
         char *slot = self + 0x64c + i * 4;
         if (id == *(int *)slot) {
