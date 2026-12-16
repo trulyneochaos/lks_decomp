@@ -267,11 +267,10 @@ static inline void VEC3AddPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 
 static inline float VEC3DotPS(const Vec3f *a, const Vec3f *b)
 {
-    v2sf_ps az = ((const v2sf_ps *)&a->z)[0];
-    v2sf_ps bz = ((const v2sf_ps *)&b->z)[0];
-    v2sf_ps azb = az * bz;
-    v2sf_ps xy = ((const v2sf_ps *)&a->x)[0] * ((const v2sf_ps *)&b->x)[0];
-    return __builtin_shufflevector(azb, xy, 1, 3);
+    v4f_ps va = *(const v4f_ps *)a;
+    v4f_ps vb = *(const v4f_ps *)b;
+    v4f_ps p = va * vb;
+    return ((float *)&p)[0] + ((float *)&p)[1] + ((float *)&p)[2];
 }
 
 static inline float VEC3LenSqrPS(const Vec3f *a)
