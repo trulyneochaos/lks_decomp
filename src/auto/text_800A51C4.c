@@ -18,7 +18,7 @@ typedef struct {
 } Sub;
 
 typedef struct {
-    char pad0[4];
+    int unk0_extra;
     Sub *sub;
     int *unk8;
     char *unkc;
