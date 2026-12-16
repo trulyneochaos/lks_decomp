@@ -12,17 +12,17 @@ typedef float v2sfps __attribute__((mode(V2SF)));
 
 static inline void vadd(void *o, const void *a, const void *b)
 {
-    *(v2sfps *)((char *)o + 0) = *(const v2sfps *)((const char *)a + 0) + *(const v2sfps *)((const char *)b + 0);
+    ((v2sfps *)o)[0] = ((const v2sfps *)a)[0] + ((const v2sfps *)b)[0];
     *((float *)o + 2) = *((const float *)a + 2) + *((const float *)b + 2);
 }
 static inline void vsub(void *o, const void *a, const void *b)
 {
-    *(v2sfps *)((char *)o + 0) = *(const v2sfps *)((const char *)a + 0) - *(const v2sfps *)((const char *)b + 0);
+    ((v2sfps *)o)[0] = ((const v2sfps *)a)[0] - ((const v2sfps *)b)[0];
     *((float *)o + 2) = *((const float *)a + 2) - *((const float *)b + 2);
 }
 static inline void vscale(void *o, const void *a, float s)
 {
-    *(v2sfps *)((char *)o + 0) = *(const v2sfps *)((const char *)a + 0) * s;
+    ((v2sfps *)o)[0] = ((const v2sfps *)a)[0] * s;
     *((float *)o + 2) = *((const float *)a + 2) * s;
 }
 #pragma pop
