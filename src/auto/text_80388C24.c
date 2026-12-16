@@ -4,10 +4,12 @@ typedef struct Joint_s {
     char pad0[0xc];
     char *parent;
     char pad1[4];
-    char pad2[0x14];
+    char pad2[0x10];
     char *next;
     char pad3[0x10];
-    unsigned char field2c[0x18];
+    float fx, fy, fz;
+    char pad6[4];
+    float rx, ry, rz;
     float sx;
     float sy;
     char pad4[8];
