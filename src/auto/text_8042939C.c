@@ -6,6 +6,7 @@ extern int WPADControlDpd(int chan, int cmd, void (*cb)(int, int));
 extern unsigned char lbl_804D1ACC[];
 extern float lbl_8055F820;
 extern float lbl_8055F824;
+void fn_8042C6A8(int index, int result);
 extern float lbl_8055F7D0;
 extern float lbl_8055F7D4;
 extern float lbl_8055F7D8;
