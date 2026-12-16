@@ -39,9 +39,9 @@ extern char lbl_804D4850[];
 
 /* Layout copied out of a text position when measuring a line. */
 typedef struct Nw4rTextPosCopy {
-    unsigned char bytes[0x20];
-    unsigned int words[8];
-    unsigned char flags[4];
+    char bytes_0x00[32];
+    unsigned int words_0x20[8];
+    char flags_0x40[4];
     float unk_0x44;
     unsigned int unk_0x48;
     float unk_0x4c;
