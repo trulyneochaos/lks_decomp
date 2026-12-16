@@ -72,8 +72,8 @@ int fn_8020233C(int *param_1)
     }
     base = fn_800AEE70();
     obj = fn_800B3E98(base, val);
-    if (param_1[2] == 3 && param_1[3] != 0) {
-        int *q = (int *)param_1[3];
+    if (param_1[4] == 3 && param_1[5] != 0) {
+        int *q = (int *)param_1[5];
         if (q[0] == 0)
             q[1] = -1;
     }
