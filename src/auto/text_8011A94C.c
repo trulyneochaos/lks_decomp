@@ -17,26 +17,9 @@ typedef float v4f_ps __attribute__((ext_vector_type(4)));
 
 static inline void vadd(void *o, const void *a, const void *b)
 {
-    v2sfps *xo = (v2sfps *)o;
-    const v2sfps *xa = (const v2sfps *)a;
-    const v2sfps *xb = (const v2sfps *)b;
-    *xo = *xa + *xb;
+    ((f32x2_8011A94C *)o)[0] = ((const f32x2_8011A94C *)a)[0] + ((const f32x2_8011A94C *)b)[0];
+    ((f32x2_8011A94C *)o)[1] = ((const f32x2_8011A94C *)a)[0] * 0.0f;
     ((Vec3 *)o)->z = ((const Vec3 *)a)->z + ((const Vec3 *)b)->z;
-}
-static inline void vsub(void *o, const void *a, const void *b)
-{
-    v2sfps *xo = (v2sfps *)o;
-    const v2sfps *xa = (const v2sfps *)a;
-    const v2sfps *xb = (const v2sfps *)b;
-    *xo = *xa - *xb;
-    ((Vec3 *)o)->z = ((const Vec3 *)a)->z - ((const Vec3 *)b)->z;
-}
-static inline void vscale(void *o, const void *a, float s)
-{
-    v2sfps *xo = (v2sfps *)o;
-    const v2sfps *xa = (const v2sfps *)a;
-    *xo = *xa * s;
-    ((Vec3 *)o)->z = ((const Vec3 *)a)->z * s;
 }
 
 extern void *fn_801011B8(void *o);
