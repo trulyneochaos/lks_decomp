@@ -6228,7 +6228,7 @@ void *fn_80433BFC(int id)
 #pragma global_optimizer reset
 #pragma pop
 
-static inline void doItem804395C8(unsigned char *self, const char *name, int idx)
+static inline void itemDo395C8(unsigned char *self, const char *name, int idx)
 {
     unsigned char *a;
     unsigned char *b;
