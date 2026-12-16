@@ -12,6 +12,7 @@ typedef struct {
     void *unk_d4[10];
     void *unk_fc[4];
     void *unk_10c[32];
+    void *unk_18c;
 } Data802B480C;
 
 typedef struct {
@@ -61,3 +62,60 @@ extern void fn_802B544C(void *out, Data802B480C *data, u16 index);
 extern void fn_802B54C8(void *out, Data802B480C *data, u16 index, u16 mode);
 extern void fn_802B561C(void *out, Data802B480C *data, u16 index, u16 mode);
 extern char lbl_804835C4;
+
+int fn_802B480C(Data802B480C *data, u16 *out, In802B480C *in)
+{
+    u16 mode;
+    int idx;
+    Tmp802B4E20 e;
+    Tmp802B4F74 f;
+    u16 b0[2];
+    u16 g0[2];
+    u16 h0[2];
+    u16 k0[2];
+    u16 m0[3];
+    u16 n0[3];
+    u16 p0[2];
+    u16 x0[2];
+    u16 x1[2];
+    u16 t0, t1;
+
+    mode = in->unk_0;
+    idx = in->unk_2;
+    fn_802B4E20(&e, data, mode, idx);
+    fn_802B4F74((Tmp802B4F74 *)b0, data, mode);
+    fn_802B4FF0(&g0, data, mode);
+    fn_802B506C(&h0, data, mode);
+    fn_802B50E8(&k0, data, mode);
+    fn_802B5164(&m0, data, mode);
+    fn_802B51E0(&p0, data, mode);
+    fn_802B525C(&x0, data, mode);
+    fn_802B52D8(&x1, data, mode);
+    fn_802B5354(&t0, data, mode);
+    fn_802B53D0(&t1, data, mode);
+    fn_802B544C((u16 *)((char *)&t1 + 0), data, mode);
+    fn_802B54C8((u16 *)&t0, data, mode, idx);
+    fn_802B561C((u16 *)&t1, data, mode, idx);
+    out[0] = (u16)fn_8029EFA4(in->unk_4, e.b);
+    out[2] = (u16)fn_8029EFA4(in->unk_6, f.b);
+    out[4] = (u16)fn_8029EFA4(in->unk_8, (char *)&t0);
+    out[6] = (u16)fn_8029EFA4(in->unk_a, (char *)&t1);
+    out[8] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[0]);
+    out[10] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[1]);
+    out[12] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[2]);
+    out[14] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[3]);
+    out[16] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[4]);
+    out[18] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[5]);
+    out[20] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[6]);
+    out[22] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[7]);
+    out[24] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[8]);
+    out[26] = (u16)fn_8029EFA4(in->unk_e, data->unk_d4[9]);
+    out[28] = (u16)fn_8029EFA4(in->unk_10, data->unk_fc[0]);
+    out[34] = (u16)fn_8029EFA4(in->unk_12, (char *)&h0);
+    out[40] = (u16)fn_8029EFA4(in->unk_14, (char *)&p0);
+    out[44] = (u16)fn_8029EFA4(in->unk_16, (char *)&x0);
+    out[50] = (u16)fn_8029EFA4(in->unk_18, data->unk_10c[31]);
+    out[54] = (u16)fn_8029EFA4(in->unk_1a, (char *)&k0);
+    *(u16 *)fn_8029EFF0(in->unk_e, data->unk_fc[1], 2) = 0;
+    return 0;
+}
