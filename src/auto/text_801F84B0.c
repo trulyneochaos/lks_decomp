@@ -17,7 +17,7 @@ extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern char lbl_80473910[];
 extern char lbl_804A67C0[];
-extern void *lbl_80473900;
+extern T4 lbl_80473900;
 extern float lbl_8055A558;
 extern void *lbl_80557778;
 extern int sprintf(char *str, const char *fmt, ...);
@@ -36,14 +36,12 @@ void *fn_801F84B0(S *s, int mode)
     void *h;
     int ok;
 
-    if (mode == 2 || mode == 3) {
-        if (mode == 1) {
-            return (void *)0;
-        }
+    switch (mode) {
+    case 2:
         if (s->sel0 == 0) {
             out = s->fieldC;
         } else {
-            *(T4 *)names = *(T4 *)lbl_80473900;
+            *(T4 *)names = *(T4 *)&lbl_80473900;
             sprintf(buf0, lbl_8049D6D8, names[s->sel0], names[1]);
             if (lbl_805575D8 != 0) {
                 lbl_805575D8(lbl_805575DC, buf0);
@@ -52,6 +50,7 @@ void *fn_801F84B0(S *s, int mode)
             OSReport(lbl_80555040);
             out = 0;
         }
+        fn_800EC75C((char *)lbl_80557778, 0);
         ok = 0;
         if (s->kind == 3 && s->field4 != 0) {
             ok = 1;
@@ -59,31 +58,43 @@ void *fn_801F84B0(S *s, int mode)
         if (ok && *(void **)s->field4 == 0) {
             *(void **)s->field4 = out;
         }
-        if (mode == 3) {
-            if (s->sel1 == 0) {
-                h = s->field14;
-            } else {
-                *(T4 *)names = *(T4 *)lbl_80473900;
-                sprintf(buf2, lbl_8049D6D8, names[s->sel1], names[1]);
-                if (lbl_805575D8 != 0) {
-                    lbl_805575D8(lbl_805575DC, buf2);
-                }
-                OSReport(lbl_8049D6C8, buf2);
-                OSReport(lbl_80555040);
-                h = 0;
+        return (void *)1;
+    case 3:
+        if (s->sel0 == 0) {
+            out = s->fieldC;
+        } else {
+            *(T4 *)names = *(T4 *)&lbl_80473900;
+            sprintf(buf0, lbl_8049D6D8, names[s->sel0], names[1]);
+            if (lbl_805575D8 != 0) {
+                lbl_805575D8(lbl_805575DC, buf0);
             }
-            if (fn_800B3E98(fn_800AEE70(), h) == 0) {
-                OSReport(lbl_804A67C0, lbl_80473910 + 0x6a, h);
-                return (void *)1;
+            OSReport(lbl_8049D6C8, buf0);
+            OSReport(lbl_80555040);
+            out = 0;
+        }
+        if (s->sel1 == 0) {
+            h = s->field14;
+        } else {
+            *(T4 *)names = *(T4 *)&lbl_80473900;
+            sprintf(buf1, lbl_8049D6D8, names[s->sel1], names[1]);
+            if (lbl_805575D8 != 0) {
+                lbl_805575D8(lbl_805575DC, buf1);
             }
-            out = fn_800EC75C(out, 0);
-            ok = 0;
-            if (s->kind == 3 && s->field4 != 0) {
-                ok = 1;
-            }
-            if (ok && *(void **)s->field4 == 0) {
-                *(void **)s->field4 = out;
-            }
+            OSReport(lbl_8049D6C8, buf1);
+            OSReport(lbl_80555040);
+            h = 0;
+        }
+        if (fn_800B3E98(fn_800AEE70(), h) == 0) {
+            OSReport(lbl_804A67C0, lbl_80473910 + 0x6a, h);
+            return (void *)1;
+        }
+        out = fn_800EC75C(out, 0);
+        ok = 0;
+        if (s->kind == 3 && s->field4 != 0) {
+            ok = 1;
+        }
+        if (ok && *(void **)s->field4 == 0) {
+            *(void **)s->field4 = out;
         }
         return (void *)1;
     }
