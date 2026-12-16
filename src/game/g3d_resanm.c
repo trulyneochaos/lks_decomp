@@ -34,35 +34,21 @@ static inline int getResName(unsigned int p)
 {
     int r10, r9, r8, r7, r6, r5;
     r5 = 1; r6 = 1; r7 = 1; r8 = 1; r9 = 1; r10 = 1;
-    if ((p & 0xff000000u) == 0x80000000u) goto L0;
-    if ((p & 0xff800000u) == 0x81000000u) goto L0;
-    r10 = 0;
-L0:
-    if (r10 != 0) goto L1;
-    if (r9 == 0) return 0;
-L1:
-    if ((p & 0xf8000000u) == 0x90000000u) goto L2;
-    if ((p & 0xff000000u) == 0xc0000000u) goto L2;
-    r9 = 0;
-L2:
-    if (r9 != 0) goto L3;
-    if (r8 == 0) return 0;
-L3:
-    if ((p & 0xff800000u) == 0xc1000000u) goto L4;
-    if ((p & 0xf8000000u) == 0xd0000000u) goto L4;
-    r8 = 0;
-L4:
-    if (r8 != 0) goto L5;
-    if (r7 == 0) return 0;
-L5:
-    if ((p & 0xffffc000u) == 0xe0000000u) goto L6;
-    r7 = 0;
-L6:
-    if (r7 != 0) goto L7;
-    if (r6 == 0) return 0;
-L7:
-    if (r5 == 0) return 0;
-    return 1;
+    for (;;) {
+        if ((p & 0xff000000u) != 0x80000000u) {
+            if ((p & 0xff800000u) != 0x81000000u) { r10 = 0; break; }
+        }
+        if ((p & 0xf8000000u) != 0x90000000u) {
+            if ((p & 0xff000000u) != 0xc0000000u) { r9 = 0; break; }
+        }
+        if ((p & 0xff800000u) != 0xc1000000u) {
+            if ((p & 0xf8000000u) != 0xd0000000u) { r8 = 0; break; }
+        }
+        if ((p & 0xffffc000u) != 0xe0000000u) { r7 = 0; break; }
+        break;
+    }
+    if (r10 != 0 && r9 != 0 && r8 != 0 && r7 != 0 && r6 != 0 && r5 != 0) return 1;
+    return 0;
 }
 static float calcKeyFrame(struct KeyFrameAnmData *pData, float frame);
 float fn_80328434(struct KeyFrameAnmData *pData, float frame)
