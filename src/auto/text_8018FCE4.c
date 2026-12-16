@@ -14,6 +14,8 @@ struct S8018FCE4 {
     unsigned char field143D;
     char pad143E[2];
     int field1440[5];
+    unsigned char field144D;
+    char pad144E[3];
     unsigned char field1451;
 };
 
@@ -45,7 +47,7 @@ extern float lbl_8055B234;
 extern float lbl_8055B238;
 extern double lbl_8055B240;
 extern char lbl_8046E180[];
-unsigned int fn_8018FCE4(struct S8018FCE4 *self) {
+void fn_8018FCE4(struct S8018FCE4 *self) {
     if (self->field143D != 0) {
         if (self->field8 == 4) {
             if (self->field8 == 4) {
@@ -53,7 +55,7 @@ unsigned int fn_8018FCE4(struct S8018FCE4 *self) {
                 fn_800F7D10(self->field10);
             }
         }
-        return 0;
+        return;
     }
     switch (self->field8) {
     case 0:
@@ -70,13 +72,15 @@ unsigned int fn_8018FCE4(struct S8018FCE4 *self) {
         }
         fn_800F758C(self->field10, self->field4, 0);
         self->field8 = 2;
-        goto merged;
+        break;
     case 2: {
         unsigned int r = fn_800F77E0(self->field10);
         if (r == 1) {
             self->field8 = 3;
             self->fieldC = 0;
-        } else if (r == 2) {
+            return;
+        }
+        if (r == 2) {
             fn_800F7C90(self->field10);
             fn_800F74D8(self->field10);
             self->field1440[0] = 0;
@@ -85,7 +89,7 @@ unsigned int fn_8018FCE4(struct S8018FCE4 *self) {
             self->field1440[3] = 0;
             self->field8 = 0;
         }
-        goto merged;
+        return;
     }
     case 3: {
         int r = fn_800FA060();
@@ -95,25 +99,22 @@ unsigned int fn_8018FCE4(struct S8018FCE4 *self) {
         } else {
             fn_800F77FC(self->field10);
         }
-        goto merged;
+        return;
     }
     default:
-        goto merged;
+        return;
     }
-merged:
     if (self->field8 == 5) {
         fn_800F7C90(self->field10);
         self->field8 = 0;
     }
     if (self->field8 == 0) {
-        fn_80158654();
-        fn_8015A194();
-        {
-            char *p = fn_80059AB4();
-            fn_80090738(p + 0x164c, 1);
-            fn_80090738(p + 0x1684, 1);
-        }
-        fn_802C7B48(fn_80059AB4() + 0x28f8, self->field1451);
+        char *ctx;
+        ((void (*)(void *, int))fn_80158654)(0, 0);
+        ctx = fn_80059AB4();
+        fn_80090738(ctx + 0x164c, 1);
+        fn_80090738(ctx + 0x1684, 1);
+        fn_802C7B48(ctx + 0x28f8, self->field1451);
     }
     switch (self->field1430) {
     case 0:
@@ -158,5 +159,4 @@ merged:
         self->field1430 = 0;
         break;
     }
-    return 0;
 }
