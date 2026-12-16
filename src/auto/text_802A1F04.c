@@ -6,10 +6,8 @@ typedef struct VTbl {
     int (*f18)(void *, char *, int, int);
 } VTbl;
 typedef struct Obj {
-    void *field0;
+    char pad8[8];
     VTbl *vtbl;
-    char pad[4];
-    void *fieldc;
 } Obj;
 
 extern void *fn_8010EB68(void);
