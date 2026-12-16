@@ -42,12 +42,7 @@ static inline void vscale(void *v, float s)
     p->z *= s;
 }
 
-void fn_t_test_ps(VPadPsa *o, const VPadPsa *a, float s)
-{
-    o->xy = a->xy;
-    o->z = a->z;
-    o->xy = a->xy * s;
-}
+
 
 void fn_8011B6C8(char *self)
 {
