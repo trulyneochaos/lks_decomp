@@ -16,6 +16,7 @@ extern int __fpclassifyf(float);
 extern float FrSqrt__Q24nw4r4mathFf(float);
 extern float PSVECSquareDistance(const float *, const float *);
 extern const float lbl_8055C040;
+extern const float lbl_8055C00C;
 #define lbl_8055C040 (*(volatile float *)&lbl_8055C040)
 extern const char *lbl_80473A48[4];
 extern const char lbl_8049D6D8[];
@@ -46,12 +47,15 @@ int fn_80202764(Arg80202764 *self)
     void *base;
     int i;
     float d;
+    struct S80202764 { const char *entry[4]; };
+    struct S80202764 tbl2;
 
     thr = lbl_8055C040;
     if (self->type == 0) {
         id = self->id;
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80473A48[self->type], lbl_80473A48[1]);
+        tbl2 = *(struct S80202764 *)lbl_80473A48;
+        sprintf(buf, lbl_8049D6D8, tbl2.entry[self->type], tbl2.entry[0]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
@@ -59,9 +63,9 @@ int fn_80202764(Arg80202764 *self)
         id = 0;
     }
     obj = fn_800B3E98(fn_800AEE70(), id);
-    if (obj == 0 || *(int *)((char *)obj + 0x10) == 0) {
+    if (obj == 0) {
         OSReport(lbl_80473AA8, id);
-    } else {
+    } else if (*(int *)((char *)obj + 0x10) != 0) {
         ((void (*)(void *, float *))(*(void ***)obj)[6])(obj, cur);
         base = fn_800AEE70();
         for (i = 0; i < 0x1e; i++) {
