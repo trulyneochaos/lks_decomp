@@ -26,6 +26,9 @@ extern void fn_80298ED0_actual(void *, int, int, int, int);
 extern char fn_8029AB30[];
 #define Panic() Panic__Q24nw4r2dbFPCciPCce(lbl_804AA9E8, 0x242, lbl_804AA9C4)
 #define PanicA() Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x183, lbl_804810C4 + 0xc8)
+#define Check2(x) do { int ok = ((x) >= 1 && (x) <= 2); if (!ok) Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x144, lbl_804810C4 + 0xe, x, 1, 2); } while (0)
+#define Check4(x) do { int ok = ((x) >= 1 && (x) <= 4); if (!ok) Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x147, lbl_804810C4 + 0x58, x, 1, 4); } while (0)
+#define Clamp(x, lo, hi) ((x) > (hi) ? (hi) : ((x) < (lo) ? (lo) : (x)))
 
 #pragma use_lmw_stmw on
 int fn_802995B4(Voice *self, int channelCount, int voiceOutCount, int prio, int a4, int a5)
