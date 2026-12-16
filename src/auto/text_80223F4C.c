@@ -16,11 +16,11 @@ typedef struct {
 
 typedef struct {
     void *list1;
-    void *list2;
     int (*start)(void *);
+    void *list2;
     void *list3;
-    void *list4;
     void (*func14)(void *);
+    void *list4;
 } Vtbl80223F4C;
 
 extern int OSIsThreadTerminated(void *);
