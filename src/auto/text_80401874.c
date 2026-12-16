@@ -22,6 +22,7 @@ typedef struct L2cInitCb {
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
 typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
 extern char *sdpu_find_ccb_by_cid(unsigned int);
+unsigned char L2CA_DataWrite(unsigned short, void *);
 extern char lbl_804CE3E8[];
 extern char lbl_804CE420[];
 extern void sdp_disc_server_rsp(int);
