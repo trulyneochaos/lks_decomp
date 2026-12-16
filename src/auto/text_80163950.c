@@ -25,8 +25,17 @@ extern "C" void fn_8038232C(void *, void *);
 extern "C" void fn_803C9B60(void *);
 
 typedef struct {
-    char pad[0x38];
+    char pad[0x14];
+    int count;
+    char pad2[0x20];
 } MemObj;
+
+typedef struct {
+    char pad[0xc];
+    void *slot0C;
+    int field14;
+    char pad2[0x34];
+} Obj80163950;
 
 extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *desc,
                            void *arc, void *path, void *arg, void *out, void *arg2)
