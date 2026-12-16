@@ -10,6 +10,17 @@ extern void *MEMAllocFromAllocator(void *, unsigned long);
 extern void fn_802FDF0C(void *, void *, void *, void *, void *, void *);
 extern void fn_803C7660(int, int, int);
 typedef struct { int *data; } ResHandle_802FDA6C;
+#pragma cplusplus on
+struct Inst_802FDA6C {
+    char storage[0x38];
+    static void *operator new(unsigned long, void *p) { return p; }
+    static void operator delete(void *, void *) {}
+    Inst_802FDA6C(void *alloc, ResHandle_802FDA6C *h, void *p1, void *p2, void *p3, void *p4)
+    {
+        fn_802FDF0C(this, alloc, h, p1, p2, p3);
+    }
+};
+#pragma cplusplus reset
 
 #define PTRCHK_DA6C(q, line, off) { \
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
@@ -21,3 +32,35 @@ typedef struct { int *data; } ResHandle_802FDA6C;
     if (!b7 && ((unsigned long)(q) & 0xF8000000) != 0xD0000000) b6 = 0; \
     if (!b6 && ((unsigned long)(q) & 0xFFFFC000) != 0xE0000000) b5 = 0; \
     if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, line, lbl_804896EB + off, (void *)(q)); }
+
+void *fn_802FDA6C(void *alloc, unsigned long *size, ResHandle_802FDA6C *res, int cache)
+{
+    int a, b, c, d;
+    unsigned long o1, o2, o3, o4, total;
+    char *mem;
+    if (!res->data) return 0;
+    a = cache ? fn_8032D2DC(res) : 0;
+    b = cache ? fn_8032D698(res) : 0;
+    c = cache ? fn_8032D8B4(res) : 0;
+    d = cache ? fn_8032DAD0(res) : 0;
+    o1 = ((unsigned long)(a * 8 + 0x38 + 3)) & ~3;
+    o2 = (o1 + b * 64 + 3) & ~3;
+    o3 = (o2 + c * 16 + 3) & ~3;
+    total = (o3 + d * 0x34 + 3) & ~3;
+    if (size) {
+        PTRCHK_DA6C(size, 0x45b, 0x2fd);
+        *size = total;
+    }
+    if (!alloc) return 0;
+    PTRCHK_DA6C(alloc, 0x464, 0x331);
+    mem = (char *)MEMAllocFromAllocator(alloc, total);
+    if (!mem) return 0;
+    PTRCHK_DA6C(mem, 0x46e, 0x365);
+    if ((unsigned long)mem & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x46f, lbl_804896EB + 0x397, mem);
+    if (mem) {
+        ResHandle_802FDA6C h = *res;
+        fn_802FDF0C(mem, alloc, &h, cache ? mem + 0x38 : 0, cache ? mem + o1 : 0, 0);
+    }
+    return mem;
+}
