@@ -5,7 +5,7 @@
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 extern char lbl_804AF8CC[], lbl_804AF90B[], lbl_804AF925[];
 extern char lbl_8048DE18[];
-extern char lbl_80556D14;
+extern const char lbl_80556D14[];
 extern const float lbl_8055E5B0, lbl_8055E5B4, lbl_8055E5B8, lbl_8055E5BC, lbl_8055E5C0;
 extern const double lbl_8055E5C8;
 unsigned int fn_8033493C(const unsigned char *p);
@@ -66,15 +66,17 @@ int fn_8033512C(int *mtx, int fmt, float *out)
     w2 = fn_8033493C(p + 0xb);
     exp = lbl_8055E5B4;
     e = (((w0 >> 14) & 7) << 4) | (((w1 >> 14) & 7) << 2) | ((w2 >> 14) & 7);
-    e -= 0x11;
+    e = e - 0x11;
     if (e > 0) {
         do {
-            exp *= lbl_8055E5B8;
-        } while (--e > 0);
+            exp = exp * lbl_8055E5B8;
+            e = e - 1;
+        } while (e != 0);
     } else if (e < 0) {
         do {
-            exp *= lbl_8055E5BC;
-        } while (++e < 0);
+            exp = exp * lbl_8055E5BC;
+            e = e + 1;
+        } while (e != 0);
     }
     if (out != 0) {
         out[3] = s11_to_float(w0 + 0x400) * exp * lbl_8055E5C0;
