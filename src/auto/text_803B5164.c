@@ -262,6 +262,9 @@ typedef struct {
     unsigned short rmtSrc[5];
     unsigned char pad2[0xa];
     unsigned char pad3[0x18];
+    unsigned short lpfOn;
+    unsigned short lpfYn1;
+    unsigned short pad4[8];
 } AXPB_T;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 4; unsigned int f1 : 4; unsigned int f2 : 4; unsigned int f3 : 4; } GXW4;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 3; unsigned int f1 : 3; unsigned int f2 : 3; unsigned int f3 : 3; unsigned int rest : 4; } GXW3;
