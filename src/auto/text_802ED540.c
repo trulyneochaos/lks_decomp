@@ -19,11 +19,12 @@ extern int lbl_804AD938[];
 extern unsigned char lbl_804AD958[];
 
 typedef struct {
-    char pad0[0x14];
-    unsigned char f14;
-    char pad1[3];
-    int f18;
+    char pad0[4];
     int state;
+    char pad1[0x10];
+    unsigned char f14;
+    char pad2[3];
+    int f18;
 } Frame;
 
 static int check_flag(void)
