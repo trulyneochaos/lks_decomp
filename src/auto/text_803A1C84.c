@@ -1234,6 +1234,9 @@ int __OSPromoteThread(char *thread, int priority)
 
 extern unsigned int OSGetCurrentContext(void);
 extern unsigned char IdleContext_804F1510[];
+extern char DefaultThread_804F10F8[];
+extern char _stack_addr[];
+extern char _stack_end[];
 extern void OSSetCurrentContext(void *);
 extern int OSSaveContext(unsigned char *);
 extern void (*SwitchThreadCallback_805570C0)(OSThread_803A1C84 *, OSThread_803A1C84 *);
