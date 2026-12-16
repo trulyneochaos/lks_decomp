@@ -63,7 +63,7 @@ extern void fn_802B54C8(void *out, Data802B480C *data, u16 index, u16 mode);
 extern void fn_802B561C(void *out, Data802B480C *data, u16 index, u16 mode);
 extern char lbl_804835C4;
 
-int fn_802B480C(Data802B480C *data, u16 *out, In802B480C *in)
+int fn_802B480C(Data802B480C *data, u32 *out, In802B480C *in)
 {
     u16 mode;
     int idx;
@@ -96,26 +96,26 @@ int fn_802B480C(Data802B480C *data, u16 *out, In802B480C *in)
     fn_802B544C((u16 *)((char *)&t1 + 0), data, mode);
     fn_802B54C8((u16 *)&t0, data, mode, idx);
     fn_802B561C((u16 *)&t1, data, mode, idx);
-    out[0] = (u16)fn_8029EFA4(in->unk_4, e.b);
-    out[2] = (u16)fn_8029EFA4(in->unk_6, f.b);
-    out[4] = (u16)fn_8029EFA4(in->unk_8, (char *)&t0);
-    out[6] = (u16)fn_8029EFA4(in->unk_a, (char *)&t1);
-    out[8] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[0]);
-    out[10] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[1]);
-    out[12] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[2]);
-    out[14] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[3]);
-    out[16] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[4]);
-    out[18] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[5]);
-    out[20] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[6]);
-    out[22] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[7]);
-    out[24] = (u16)fn_8029EFA4(in->unk_c, data->unk_d4[8]);
-    out[26] = (u16)fn_8029EFA4(in->unk_e, data->unk_d4[9]);
-    out[28] = (u16)fn_8029EFA4(in->unk_10, data->unk_fc[0]);
-    out[34] = (u16)fn_8029EFA4(in->unk_12, (char *)&h0);
-    out[40] = (u16)fn_8029EFA4(in->unk_14, (char *)&p0);
-    out[44] = (u16)fn_8029EFA4(in->unk_16, (char *)&x0);
-    out[50] = (u16)fn_8029EFA4(in->unk_18, data->unk_10c[31]);
-    out[54] = (u16)fn_8029EFA4(in->unk_1a, (char *)&k0);
-    *(u16 *)fn_8029EFF0(in->unk_e, data->unk_fc[1], 2) = 0;
+    out[0] = (u32)fn_8029EFA4(in->unk_4, e.b);
+    out[1] = (u32)fn_8029EFA4(in->unk_6, f.b);
+    out[2] = (u32)fn_8029EFA4(in->unk_8, (char *)&t0);
+    out[3] = (u32)fn_8029EFA4(in->unk_a, (char *)&t1);
+    out[4] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[0]);
+    out[5] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[1]);
+    out[6] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[2]);
+    out[7] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[3]);
+    out[8] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[4]);
+    out[9] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[5]);
+    out[10] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[6]);
+    out[11] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[7]);
+    out[12] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[8]);
+    out[13] = (u32)fn_8029EFA4(in->unk_e, data->unk_d4[9]);
+    out[14] = (u32)fn_8029EFA4(in->unk_10, data->unk_fc[0]);
+    out[17] = (u32)fn_8029EFA4(in->unk_12, (char *)&h0);
+    out[20] = (u32)fn_8029EFA4(in->unk_14, (char *)&p0);
+    out[22] = (u32)fn_8029EFA4(in->unk_16, (char *)&x0);
+    out[25] = (u32)fn_8029EFA4(in->unk_18, data->unk_10c[31]);
+    out[27] = (u32)fn_8029EFA4(in->unk_1a, (char *)&k0);
+    *(u16 *)fn_8029EFF0(in->unk_2, data->unk_fc[2], 2) = 0;
     return 0;
 }
