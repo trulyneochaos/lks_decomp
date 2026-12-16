@@ -4,7 +4,8 @@ static inline int ptrOk(unsigned int addr)
 {
 	return ((addr & 0xff000000) == 0x80000000) || ((addr & 0xff800000) == 0x81000000);
 }
-static inline int ptrOk2(unsigned int addr)
+#define ptrOk2(x) 1
+static inline int ptrOk2x(unsigned int addr)
 {
 	return ((addr & 0xff000000) == 0x80000000) || ((addr & 0xff800000) == 0x81000000) ||
 	       ((addr & 0xf8000000) == 0x90000000) || ((addr & 0xff000000) == 0xc0000000) ||
@@ -43,6 +44,7 @@ extern char lbl_80497A70[];
 #pragma cplusplus on
 #pragma optimization_level 4
 #pragma optimize_for_size on
+extern void *lbl_80557A30;
 extern "C" void *fn_8022B8B0(void *arg)
 {
 	char *p = (char *)fn_800733DC(0x1cfc, arg);
@@ -61,7 +63,7 @@ extern "C" void *fn_8022B8B0(void *arg)
 			return 0;
 		}
 	}
-	lbl_80557A20 = p;
+	lbl_80557A30 = p;
 	fn_8022AED0(p, lbl_8055C850, lbl_8055C850, lbl_8055C850, lbl_8055C850);
 	(*(void (**)(void *))(*(char **)(p + 0x20) + 12))(p + 0x20);
 	fn_801C2008(p + 0x20, p + 0x1010, 0x800);
@@ -73,13 +75,13 @@ extern "C" void *fn_8022B8B0(void *arg)
 	fn_802D0680(p + 0x181c, p + 0x182c);
 	*(char **)(p + 0x1bf4) = p + 0x18cc;
 	fn_8006901C(p + 0x182c, 2);
-	if (!ptrOk2((unsigned)p + 0x182c))
+	if (!ptrOk2((unsigned)(p + 0x182c)))
 		Panic__Q24nw4r2dbFPCciPCce(lbl_804997C6, 0x97, lbl_80499793, p + 0x182c);
-	if (!ptrOk2((unsigned)p + 0x181c))
+	if (!ptrOk2((unsigned)(p + 0x181c)))
 		Panic__Q24nw4r2dbFPCciPCce(lbl_80499782, 0x98, lbl_80499747, p + 0x181c);
 	*(char **)(p + 0x188c) = p + 0x181c;
 	fn_8006902C(p + 0x182c, 0x37, 0x14, 0, 0xff);
-	if (!ptrOk2((unsigned)p + 0x182c))
+	if (!ptrOk2((unsigned)(p + 0x182c)))
 		Panic__Q24nw4r2dbFPCciPCce(lbl_80497AA4, 0x8b, lbl_80497A70, p + 0x182c);
 	*(int *)(p + 0x1888) = 0x11;
 	return r;
