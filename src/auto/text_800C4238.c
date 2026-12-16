@@ -33,8 +33,11 @@ typedef struct {
 } Unk800C4238A;
 
 typedef struct {
-    int pad[9];
-    void *p04;
+    int pad0;
+    int pad4;
+    int a;
+    int b;
+    int c;
 } Unk800C4238B;
 
 extern char lbl_8046361D[];
