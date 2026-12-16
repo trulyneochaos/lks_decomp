@@ -22,7 +22,7 @@ typedef struct Machine {
     int unkC;
     int unk10;
     int unk14;
-    int unk18;
+    int *unk18;
     char pad[0x154 - 0x20];
     int *unk154;
 } Machine;
@@ -56,3 +56,34 @@ typedef struct Machine {
             }                                                                    \
         }                                                                        \
     } while (0)
+
+Var *fn_80075D04(Machine *self, Var *arg)
+{
+    Var a, b, r;
+
+    if (self->sp <= (char *)self->base + (*(int *)((char *)self->unk18 + 8) << 3)) {
+        VM_ERROR(lbl_8045F69C + 0xdd);
+    }
+    STACK_POP(a);
+    if (self->sp <= (char *)self->base + (*(int *)((char *)self->unk18 + 8) << 3)) {
+        VM_ERROR(lbl_8045F69C + 0xdd);
+    }
+    STACK_POP(b);
+    switch (a.type) {
+    case 0:
+        STACK_POP(r);
+        r.type = 0;
+        r.v.i = b.v.i * r.v.i;
+        STACK_PUSH(r);
+        break;
+    case 1:
+        r.type = 1;
+        r.v.f = b.v.f * r.v.f;
+        STACK_PUSH(r);
+        break;
+    default:
+        VM_ERROR(lbl_8045F69C + 0x12f);
+        break;
+    }
+    return (Var *)((char *)self->unk14 + lbl_8045F54C[arg->type]);
+}
