@@ -43,6 +43,8 @@ extern int fn_80073314(void *, void *);
 extern void OSReport(const char *, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+extern void *memmove(void *, const void *, unsigned long);
+extern void *memset(void *, int, unsigned long);
 
 extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
 {
