@@ -33,6 +33,18 @@ typedef struct { OSThread_803A1C84 *head; OSThread_803A1C84 *tail; } OSThreadQue
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+static void fillFPUContext_803A1C84(void* context)
+{
+    unsigned int* p = (unsigned int*)((char*)context + 0x1c8);
+    int i;
+
+    for (i = 0; i < 32; i++) {
+        p[0] = 0xffffffff;
+        p[1] = 0xffffffff;
+        p += 2;
+    }
+}
+
 typedef void (*OSErrorHandler)(unsigned char, void*, void*);
 extern OSErrorHandler __OSErrorTable[17];
 extern unsigned int __OSFpscrEnableBits;
@@ -1307,6 +1319,66 @@ void OSYieldThread(void)
     int enabled = OSDisableInterrupts();
     SelectThread(1);
     OSRestoreInterrupts(enabled);
+}
+
+int OSCreateThread(char* thread, void* (*func)(void*), void* funcArg, void* stackBase, unsigned int stackSize, int priority, int attr)
+{
+    char* stackEnd;
+    int enabled;
+    OSThread_803A1C84* queue;
+    int i;
+
+    if (priority < 0 || priority > 31) {
+        return 0;
+    }
+
+    stackEnd = (char*)stackBase + (stackSize & 0xFFFFFFF8);
+
+    *(unsigned short*)(thread + 0x2c8) = 1;
+    *(unsigned short*)(thread + 0x2ca) = attr & 1;
+    *(int*)(thread + 0x2d4) = priority;
+    *(int*)(thread + 0x2d0) = priority;
+    *(int*)(thread + 0x2cc) = 1;
+    *(int*)(thread + 0x2d8) = -1;
+    *(void**)(thread + 0x2f0) = 0;
+    *(void**)(thread + 0x2ec) = 0;
+    *(void**)(thread + 0x2e8) = 0;
+    *(void**)(thread + 0x2f8) = 0;
+    *(void**)(thread + 0x2f4) = 0;
+    *(void**)(stackEnd - 8) = 0;
+    *(void**)(stackEnd - 4) = 0;
+
+    OSInitContext((unsigned char*)thread, (unsigned int)func, (unsigned int)(stackEnd - 8));
+    *(void**)(thread + 0x84) = OSExitThread;
+    *(void**)(thread + 0x0c) = funcArg;
+    *(void**)(thread + 0x304) = stackEnd;
+    *(unsigned int*)(thread + 0x308) = ((unsigned int)stackEnd) - ((unsigned int)stackBase);
+    *(int*)(thread + 0x308) = (int)0xdeadc0de;
+    *(void**)(thread + 0x30c) = 0;
+    *(void**)(thread + 0x310) = 0;
+    *(void**)(thread + 0x314) = 0;
+
+    enabled = OSDisableInterrupts();
+    if (__OSErrorTable[16] != 0) {
+        *(unsigned int*)(thread + 0x19c) |= 0x900;
+        *(unsigned short*)(thread + 0x1a2) |= 1;
+        *(unsigned int*)(thread + 0x194) = (__OSFpscrEnableBits & 0xF8) | 4;
+        for (i = 0; i < 16; i++) {
+            *(int*)(thread + 0x90 + i * 8) = -1;
+            *(int*)(thread + 0x1c8 + i * 8) = -1;
+        }
+    }
+    queue = *(OSThread_803A1C84**)0x800000e0;
+    if (queue != 0) {
+        *(void**)((char*)queue + 0x2fc) = thread;
+    } else {
+        *(char**)0x800000dc = thread;
+    }
+    *(void**)(thread + 0x300) = queue;
+    *(void**)(thread + 0x2fc) = 0;
+    *(char**)0x800000e0 = thread;
+    OSRestoreInterrupts(enabled);
+    return 1;
 }
 
 extern volatile int RunQueueHint_80557DD4;
