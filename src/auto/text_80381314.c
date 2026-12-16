@@ -76,6 +76,18 @@ static inline void SetAnimResource(AnimResourceRes *p, const void *anmResBuf)
     }
 }
 
+static int ok_version(const BinaryFileHeader *pFileHeader)
+{
+    unsigned short v = pFileHeader->version;
+    int a, b;
+    a = (unsigned int)((v >> 8) & 0xff);
+    b = (unsigned int)(v & 0xff);
+    if (a == 0 && b >= 8 && b <= 10) {
+        return 1;
+    }
+    return 0;
+}
+
 void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
 {
     const BinaryFileHeader *pFileHeader;
