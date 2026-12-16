@@ -153,6 +153,7 @@ int fn_80293544(void* p, void* out)
     return 1;
 }
 
+#pragma use_lmw_stmw on
 extern char lbl_804AA558[];
 extern char lbl_804AA580[];
 extern char lbl_80556588;
