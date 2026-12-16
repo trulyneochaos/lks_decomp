@@ -107,7 +107,7 @@ extern int GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void PSMTXMultVec(void *, void *, void *);
 extern float PSVECMag(void *);
 extern void fn_802884C0(void *, float, float, float, float, float, float, void *, void *);
-extern void fn_802888D8(void *, float, float, float, float, void *, void *);
+extern void fn_802888D8(const void *, float, float, float, float, float *, float *);
 extern float lbl_8055D050;
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern double pow(double, double);
