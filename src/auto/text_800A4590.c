@@ -12,8 +12,14 @@ struct Ent {
     float x, y, z;
     char pad2[0x4];
     unsigned short *shape;
-    char pad50[0x0];
 };
+
+typedef struct {
+    char pad0[0x2c];
+    Vec4 nxl;       /* 0x2c */
+    Vec4 n2l;       /* 0x2c */
+    Vec3 n2;        /* 0x2c */
+} Ent3;
 
 typedef struct {
     Vec3 center;    /* 0x0 */
