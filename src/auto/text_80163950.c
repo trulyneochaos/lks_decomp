@@ -45,8 +45,9 @@ typedef struct {
     char pad2[0x34];
 } Obj80163950;
 
+#pragma cplusplus on
 extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *desc,
-                           void *arc, void *path, void *arg, void *out, void *arg2)
+                           void *arc, void *path, void *arg, char *out, void *arg2)
 {
     char *r;
     int i;
@@ -96,15 +97,15 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         OSReport(lbl_80468528 + 0x17f, 0x95, lbl_804A24D0, name);
         return 0;
     }
-    for (i = 0; i < ((MemObj *)self)->count; i++) {
+    for (i = 0; i < ((Obj80163950 *)self)->field14; i++) {
         *(void **)((char *)self + 0x18 + i * 4) = 0;
     }
-    if (((MemObj *)self)->pad2 == 0) {
+    if (*(void **)((char *)self + 0x48) == 0) {
         OSReport(lbl_80468528 + 0x1d1, 0x9f, lbl_804A24D0, name);
         return 0;
     }
-    for (i = 0; i < ((MemObj *)self)->count; i++) {
-        ((float *)((char *)self + 0x48))[i] = lbl_8055ABB0;
+    for (i = 0; i < ((Obj80163950 *)self)->field14; i++) {
+        *(float *)((char *)self + 0x48 + i * 4) = lbl_8055ABB0;
     }
     *(void **)((char *)self + 0xa8) = arg2;
     return 1;
