@@ -1,2 +1,80 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+
+extern void GXSetColorUpdate(int);
+extern void GXSetAlphaUpdate(int);
+extern void GXSetCullMode(int);
+extern void GXSetZMode(int, int, int);
+extern void GXSetAlphaCompare(int, int, int, int, int);
+extern void GXSetFog(int, float, float, float, float, void *);
+extern void PSMTXIdentity(void *);
+extern void GXLoadTexMtxImm(void *, int, int);
+extern void GXSetTexCoordGen2(int, int, int, int, int, int);
+extern void GXSetNumChans(int);
+extern void GXSetNumTexGens(int);
+extern void GXSetNumTevStages(int);
+extern void GXSetTevSwapModeTable(int, int, int, int, int);
+extern void GXSetTevSwapMode(int, int, int);
+extern void GXSetTevOrder(int, int, int, int);
+extern void GXSetTevKAlphaSel(int, int);
+extern void GXSetTevColorIn(int, int, int, int, int);
+extern void GXSetTevColorOp(int, int, int, int, int, int);
+extern void GXSetTevAlphaIn(int, int, int, int, int);
+extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetChanCtrl(int, int, int, int, int, int, int);
+extern void GXSetChanMatColor(int, void *);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern float lbl_8055DCB0;
+extern unsigned char lbl_8055DCF0, lbl_8055DCF1, lbl_8055DCF2, lbl_8055DCF3;
+void fn_802D9AE8(void)
+{
+    unsigned int white;
+    unsigned char fogColor[4];
+    unsigned char matColor[4];
+    float mtx[12];
+    unsigned char *wp;
+
+    GXSetColorUpdate(1);
+    GXSetAlphaUpdate(0);
+    GXSetCullMode(0);
+    GXSetZMode(1, 3, 1);
+    GXSetAlphaCompare(6, 0x80, 0, 7, 0);
+    white = 0xffffffff;
+    wp = (unsigned char *)&white;
+    fogColor[0] = wp[0];
+    fogColor[1] = wp[1];
+    fogColor[2] = wp[2];
+    fogColor[3] = wp[3];
+    GXSetFog(0, lbl_8055DCB0, lbl_8055DCB0, lbl_8055DCB0, lbl_8055DCB0, fogColor);
+    PSMTXIdentity(mtx);
+    GXLoadTexMtxImm(mtx, 0x1e, 1);
+    GXSetTexCoordGen2(0, 1, 4, 0x1e, 0, 0x7d);
+    GXSetNumChans(1);
+    GXSetNumTexGens(1);
+    GXSetNumTevStages(1);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevOrder(0, 0, 0, 4);
+    GXSetTevKAlphaSel(0, 0);
+    GXSetTevColorIn(0, 0xf, 0xf, 0xf, 8);
+    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+    GXSetTevAlphaIn(0, 7, 7, 7, 4);
+    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+    GXSetBlendMode(1, 4, 5, 0);
+    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    matColor[0] = lbl_8055DCF0;
+    matColor[1] = lbl_8055DCF1;
+    matColor[2] = lbl_8055DCF2;
+    matColor[3] = lbl_8055DCF3;
+    GXSetChanMatColor(4, matColor);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xb, 1);
+    GXSetVtxDesc(0xd, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xb, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xd, 1, 4, 0);
+}
