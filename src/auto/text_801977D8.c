@@ -27,15 +27,18 @@ extern void *CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(void *, int
 extern int CDPMenuKingdomPlanDataBase_GetAreaNameFile(void *);
 
 typedef struct {
-    int v;
-    unsigned char used;
-} IdEntry;
-
-typedef struct {
     int displayName;
     int id;
     unsigned char used;
 } FoundEntry;
+
+typedef struct {
+    int a;
+    int b;
+    int c;
+    unsigned char used;
+    int f[5];
+} Table801977D8;
 
 extern int lbl_8046F4C8[];
 extern int lbl_8046F5B8[];
