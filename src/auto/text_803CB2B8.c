@@ -34,7 +34,6 @@ extern void __num2dec(const decform_t *f, double x, decimal_t *d);
 extern char *strcpy(char *dst, const char *src);
 extern double __fabs(double x);
 #define fabs __fabs
-#pragma sdata_threshold 0
 
 extern char *long2str_803CADF0(int num, char *buff, fmt_t *f);
 
