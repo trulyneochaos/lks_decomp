@@ -84,7 +84,7 @@ c4:
     ok3 = 0;
 c5:
     if (ok3) goto c6;
-    if (((v & 0xf8000000u) + 0xd0000000u) == 0) goto c6;
+    if ((v & 0xf8000000u) == 0x30000000u) goto c6;
     ok2 = 0;
 c6:
     if (ok2) goto c7;
