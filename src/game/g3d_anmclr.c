@@ -269,7 +269,6 @@ static inline int IsValidPtr7(const void *p)
     return 1;
 }
 
-
 // --- auto/text_802FB43C.c
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
