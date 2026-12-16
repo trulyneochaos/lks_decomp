@@ -18,17 +18,13 @@ static inline f32x2 vec2sub(f32x2 a, f32x2 b) { return a - b; }
 void fn_800A0D7C(B *self, A *a, A *b, char c, char d)
 {
     V v;
-    f32x2 va, vb;
+    f32x2 *pv = (f32x2 *)&v;
 
     self->a = a;
     self->b = b;
     self->c = c;
     self->d = d;
-    va = *(f32x2 *)&a->v.x;
-    vb = *(f32x2 *)&b->v.x;
-    *(f32x2 *)&v.x = vec2sub(va, vb);
-    va = *(f32x2 *)&a->v.z;
-    vb = *(f32x2 *)&b->v.z;
-    *(f32x2 *)&v.z = vec2sub(va, vb);
+    pv[0] = *(f32x2 *)&a->v.x - *(f32x2 *)&b->v.x;
+    pv[1] = *(f32x2 *)&a->v.z - *(f32x2 *)&b->v.z;
     self->len = PSVECMag(&v);
 }
