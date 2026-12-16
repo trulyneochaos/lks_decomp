@@ -1,7 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
-#pragma name_mangling off
 typedef struct {
     void *p0;
     void *p1;
@@ -38,7 +37,7 @@ extern void *fn_8019B69C(void *, int);
 extern int sprintf(char *, const char *, ...);
 extern void fn_80068E30(void *, void *);
 
-extern "C" void fn_802F1C10(char *self, void *arg1)
+void fn_802F1C10(char *self, void *arg1)
 {
     class Component {
     public:
@@ -46,6 +45,11 @@ extern "C" void fn_802F1C10(char *self, void *arg1)
         virtual void Reset() = 0;
         virtual void SetMode(int) = 0;
         virtual void SetPos(float, float) = 0;
+        virtual void SetMode2(int) = 0;
+        virtual void SetMode3(int) = 0;
+        virtual void SetMode4(int) = 0;
+        virtual void SetMode5(int) = 0;
+        virtual void SetMode6(int) = 0;
         virtual void Done() = 0;
     };
     Component *comp = (Component *)arg1;
@@ -57,7 +61,7 @@ extern "C" void fn_802F1C10(char *self, void *arg1)
     WordPair t;
     void *h;
     char buf[0x100];
-    unsigned int n;
+    int n;
     o = fn_80166CB8(*(void **)(self + 0x78), *(void **)(self + 0x7c));
     h = fn_80165E6C(o, lbl_805569E8);
     fn_80190E50(&wp, h);
@@ -67,11 +71,11 @@ extern "C" void fn_802F1C10(char *self, void *arg1)
     fn_80062088(&c4, lbl_8055B5A6[0], lbl_8055B5A7[0], lbl_8055B5A8[0], 0xff);
     fn_80062088(&c5, lbl_8055B598[0], lbl_8055B599[0], lbl_8055B59A[0], 0xff);
     for (i = 0; i < *(int *)(self + 0x1a58a0); i++) {
-        fn_80165C98(&t, o, lbl_80487B64 + 0x11f);
     }
     (void)pos;
     (void)buf;
     (void)n;
     (void)comp;
     (void)h;
+    (void)t;
 }
