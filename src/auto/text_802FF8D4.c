@@ -31,7 +31,8 @@ typedef struct Dst {
 
 static inline int fn_802FF8D4_IsValid(unsigned int p)
 {
-  int f = 1, e = 1, d = 1, c = 1, b = 1, a = 1;
+  int a, b, c, d, e, f;
+  a = b = c = d = e = f = 1;
   if (!((p & 0xFF000000) == 0x80000000 || (p & 0xFF800000) == 0x81000000)) f = 0;
   if (f == 0 && (p & 0xF8000000) != 0x90000000) e = 0;
   if (e == 0 && (p & 0xFF000000) != 0xC0000000) d = 0;
@@ -63,7 +64,7 @@ void fn_802FF8D4(Obj *self, Dst **out, int arg)
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x5b1, lbl_804896EB + 0x441);
   *(int *)(tmp + 0xc) = -1;
-  res = ((Res *(*)(Obj *, char *, int))(*(void ***)self)[0x88 / 4])(self, tmp, arg);
+  res = self->vtbl->get(self, tmp, arg);
   v = res->id;
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AE1EE, 0x41, lbl_804AE1CE);
