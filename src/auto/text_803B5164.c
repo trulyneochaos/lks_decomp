@@ -228,6 +228,42 @@ void __AXOutNewFrame(void);
 void __GXSetDirtyState(void);
 extern int FinishQueue[2];
 extern unsigned char DrawDone;
+typedef struct { unsigned short a, a1; } AXPBPAIR;
+typedef struct {
+    unsigned short vL, vDeltaL, vR, vDeltaR;
+    unsigned short vAuxAL, vDeltaAuxAL, vAuxAR, vDeltaAuxAR;
+    unsigned short vAuxBL, vDeltaAuxBL, vAuxBR, vDeltaAuxBR;
+    unsigned short vAuxCL, vDeltaAuxCL, vAuxCR, vDeltaAuxCR;
+    unsigned short vS, vDeltaS, vAuxAS, vDeltaAuxAS;
+    unsigned short vAuxBS, vDeltaAuxBS, vAuxCS, vDeltaAuxCS;
+} AXPBMIX_T;
+typedef struct {
+    void* next;
+    void* prev;
+    void* next1;
+    unsigned int priority;
+    void* callback;
+    unsigned int userContext;
+    unsigned int index;
+    unsigned int sync;
+    unsigned int depop;
+    void* itdBuffer;
+    unsigned short nextHi, nextLo, currHi, currLo;
+    unsigned short srcSelect, coefSelect;
+    unsigned int mixerCtrl;
+    unsigned short state;
+    unsigned short type;
+    AXPBMIX_T mix;
+    unsigned char pad[0x130 - 0x44];
+    unsigned short pad8[8];
+    unsigned short remote;
+    unsigned short rmtMixerCtrl;
+    unsigned short rmtMix[16];
+    unsigned short rmtDpop[8];
+    unsigned short rmtSrc[5];
+    unsigned char pad2[0xa];
+    unsigned char pad3[0x18];
+} AXPB_T;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 4; unsigned int f1 : 4; unsigned int f2 : 4; unsigned int f3 : 4; } GXW4;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 3; unsigned int f1 : 3; unsigned int f2 : 3; unsigned int f3 : 3; unsigned int rest : 4; } GXW3;
 typedef struct { unsigned int hi : 16; unsigned int f : 4; unsigned int idx : 12; } GXW42;
@@ -2728,6 +2764,112 @@ unsigned long __AXGetNumVoices(void)
     return __AXNumVoices;
 }
 
+extern unsigned long __AXPB, __AXITD, __AXVPB, __AXMaxVoices;
+extern int __AXMaxDspCycles, __AXRecDspCycles;
+extern unsigned long __AXMixCycles[];
+extern unsigned long __AXRmtMixCycles[];
+extern unsigned long __AXGetCommandListCycles(void);
+extern void* __AXGetStackHead(int i);
+extern void __AXPushCallbackStack(int* node);
+extern void DCInvalidateRange(void*, unsigned int);
+void __AXSyncPBs(unsigned int baseCycles)
+{
+    unsigned long max;
+    unsigned long offset;
+    int i;
+    char* vpb;
+    char* pb;
+
+    __AXNumVoices = 0;
+    max = __AXMaxVoices;
+    DCInvalidateRange((void*)__AXPB, max * 0x140);
+    DCInvalidateRange((void*)__AXITD, max << 6);
+    offset = __AXGetCommandListCycles() + max * 0x258 + baseCycles + 0x20;
+    for (i = 0x1f; i > 0; i--) {
+        vpb = (char*)__AXGetStackHead(i);
+        while (vpb != 0) {
+            if (*(unsigned short*)(vpb + 0x6c) == 1) {
+                offset += 0x81;
+                if (*(unsigned int*)(vpb + 0x20) != 0) {
+                    pb = (char*)__AXPB + *(unsigned int*)(vpb + 0x18) * 0x140;
+                    __AXDepopVoice((void*)pb);
+                }
+                if (*(unsigned short*)(vpb + 0x38) == 1) {
+                    offset += 0x183;
+                    if (*(unsigned short*)(vpb + 0xe2) != 0) {
+                        offset += 0x135;
+                        if (*(unsigned short*)(vpb + 0xea) != 0) {
+                            offset += 0x400;
+                        }
+                    }
+                    if (*(unsigned short*)(vpb + 0x6c) == 1) {
+                        offset += 0x1b;
+                    }
+                    if (*(unsigned short*)(vpb + 0x30) == 0) {
+                        offset += 0x619;
+                    } else if (*(unsigned short*)(vpb + 0x30) == 1) {
+                        offset += 0x5ba;
+                    } else {
+                        offset += 0x25d;
+                    }
+                    offset += __AXMixCycles[*(unsigned int*)(vpb + 0x34) >> 13 & 0x1f];
+                    offset += __AXMixCycles[*(unsigned int*)(vpb + 0x34) >> 27 & 0x1f];
+                    offset += __AXMixCycles[*(unsigned int*)(vpb + 0x34) >> 8 & 0x1f];
+                    offset += __AXMixCycles[*(unsigned int*)(vpb + 0x34) >> 18 & 0x1f];
+                    if (*(unsigned short*)(vpb + 0xfe) == 1) {
+                        offset += 0x265;
+                        if (*(unsigned short*)(vpb + 0x13c) == 1) {
+                            offset += 0x76;
+                        } else if (*(unsigned short*)(vpb + 0x13c) == 2) {
+                            offset += 0x342;
+                        }
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 2 & 3];
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 0 & 3];
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 4 & 3];
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 12 & 3];
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 4 & 3];
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 6 & 3];
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 8 & 3];
+                        offset += __AXRmtMixCycles[*(unsigned int*)(vpb + 0x100) >> 10 & 3];
+                    }
+                    if (__AXMaxDspCycles < offset) {
+                        __AXServiceVPB((void*)vpb);
+                        *(unsigned int*)(vpb + 0x1c) = 0;
+                        *(unsigned int*)(vpb + 0x20) = 0;
+                    } else {
+                        pb = (char*)__AXPB + *(unsigned int*)(vpb + 0x18) * 0x140;
+                        if (*(unsigned short*)(pb + 0x10) == 1) {
+                            __AXDepopVoice((void*)pb);
+                        }
+                        *(unsigned short*)(vpb + 0x38) = 0;
+                        *(unsigned short*)(pb + 0x10) = 0;
+                        __AXPushCallbackStack((int*)vpb);
+                    }
+                } else {
+                    __AXServiceVPB((void*)vpb);
+                    *(unsigned int*)(vpb + 0x1c) = 0;
+                    *(unsigned int*)(vpb + 0x20) = 0;
+                }
+            }
+            vpb = *(char**)vpb;
+        }
+    }
+    __AXRecDspCycles = offset;
+    vpb = (char*)__AXGetStackHead(0);
+    while (vpb != 0) {
+        if (*(unsigned int*)(vpb + 0x20) != 0) {
+            pb = (char*)__AXPB + *(unsigned int*)(vpb + 0x18) * 0x140;
+            __AXDepopVoice((void*)pb);
+        }
+        *(unsigned int*)(vpb + 0x20) = 0;
+        pb = (char*)__AXPB + *(unsigned int*)(vpb + 0x18) * 0x140;
+        *(unsigned short*)(pb + 0x10) = 0;
+        vpb = *(char**)vpb;
+    }
+    DCInvalidateRange((void*)__AXPB, __AXMaxVoices * 0x140);
+    DCFlushRange((void*)__AXITD, __AXMaxVoices << 6);
+}
+
 extern unsigned long __AXPB;
 unsigned long __AXGetPBs(void)
 {
@@ -2772,6 +2914,69 @@ void fn_803B85BC(void *pa, void *pb)
     __AXITD = b + a * 0x140;
     __AXVPB = __AXITD + (a << 6);
     __AXVPBInitCommon();
+}
+
+void __AXVPBInitCommon(void)
+{
+    unsigned long i;
+    unsigned int n;
+    unsigned int *p;
+
+    __AXMaxDspCycles = *(unsigned int *)0x800000F8 / 667;
+    __AXRecDspCycles = 0;
+
+    p = (unsigned int *)__AXPB;
+    n = __AXMaxVoices * 0x50;
+    for (; n != 0; n--) *p++ = 0;
+    p = (unsigned int *)__AXITD;
+    n = __AXMaxVoices * 16;
+    for (; n != 0; n--) *p++ = 0;
+    p = (unsigned int *)__AXVPB;
+    n = __AXMaxVoices * 0x5a;
+    for (; n != 0; n--) *p++ = 0;
+
+    for (i = 0; i < __AXMaxVoices; i++) {
+        char *pb = (char *)__AXPB + i * 0x140;
+        char *itd = (char *)__AXITD + i * 0x40;
+        char *vpb = (char *)__AXVPB + i * 0x168;
+        *(unsigned int *)(vpb + 0x18) = i;
+        *(char **)(vpb + 0x24) = itd;
+        *(unsigned short *)(vpb + 0x38) = 0;
+        *(unsigned short *)(vpb + 0x6c) = 0;
+        *(unsigned int *)(vpb + 0x1c) = 0x18a80024;
+        *(unsigned short *)(vpb + 0xe2) = 0;
+        *(unsigned short *)(vpb + 0xea) = 0;
+        *(unsigned short *)(vpb + 0xfe) = 0;
+        *(unsigned short *)(vpb + 0x13c) = 0;
+        *(unsigned short *)(vpb + 0x132) = 0;
+        *(unsigned short *)(vpb + 0x134) = 0;
+        *(unsigned short *)(vpb + 0x136) = 0;
+        *(unsigned short *)(vpb + 0x138) = 0;
+        *(unsigned short *)(vpb + 0x13a) = 0;
+        if (i == __AXMaxVoices - 1) {
+            *(unsigned short *)(pb + 2) = 0;
+            *(unsigned short *)(pb + 0) = 0;
+            *(unsigned short *)(vpb + 0x2a) = 0;
+            *(unsigned short *)(vpb + 0x28) = 0;
+        } else {
+            unsigned int nx = (unsigned int)pb + 0x140;
+            *(unsigned short *)(vpb + 0x28) = nx >> 16;
+            *(unsigned short *)(vpb + 0x2a) = nx;
+            *(unsigned short *)(pb + 0) = nx >> 16;
+            *(unsigned short *)(pb + 2) = nx;
+        }
+        *(unsigned short *)(vpb + 0x2c) = (unsigned int)pb >> 16;
+        *(unsigned short *)(vpb + 0x2e) = (unsigned int)pb;
+        *(unsigned short *)(pb + 4) = (unsigned int)pb >> 16;
+        *(unsigned short *)(pb + 6) = (unsigned int)pb;
+        *(unsigned short *)(vpb + 0x6e) = (unsigned int)itd >> 16;
+        *(unsigned short *)(vpb + 0x70) = (unsigned int)itd;
+        *(unsigned short *)(pb + 0x46) = (unsigned int)itd >> 16;
+        *(unsigned short *)(pb + 0x48) = (unsigned int)itd;
+        *(unsigned int *)(vpb + 0xc) = 1;
+        __AXPushFreeStack((int *)vpb);
+    }
+    DCFlushRange((void *)__AXPB, __AXMaxVoices * 0x140);
 }
 
 void fn_803B8888(void)
