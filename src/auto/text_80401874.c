@@ -2109,6 +2109,7 @@ void btm_sec_update_clock_offset(unsigned int id, unsigned short v);
 extern unsigned char btm_sec_execute_procedure(unsigned char *);
 extern unsigned char lbl_804CB29C[];
 extern void LogMsg_0(int, const char *);
+typedef struct { unsigned char pad[0x10]; unsigned char conn_state; unsigned char pad2[5]; unsigned short ctrl_cid; unsigned short intr_cid; unsigned char pad3[2]; unsigned short disc_reason; unsigned char pad4[0x1c]; } HCON;
 unsigned char btm_sec_collision_timeout(void);
 
 void* btm_read_trusted_mask(void* key);
