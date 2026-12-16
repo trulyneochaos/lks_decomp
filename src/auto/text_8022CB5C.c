@@ -1,2 +1,35 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct Obj8022CB5C Obj8022CB5C;
+typedef struct { void (*fn[0x30])(Obj8022CB5C *, int); } Vt8022CB5C;
+struct Obj8022CB5C { Vt8022CB5C *vt; };
+extern char lbl_80476380[];
+extern char lbl_804D8578[];
+extern float lbl_8055C878;
+extern float lbl_8055C87C;
+extern int fn_8022AEF0(void *);
+extern void fn_8022AF10(void *, int);
+extern int fn_8022AF44(void *);
+extern void *fn_80166698(void);
+extern void *fn_80166CB8(void *, int);
+extern void fn_80164BD8(void *, int, void *);
+extern int fn_80164D88(void *, int, void *, int, float);
+extern int fn_80164EB8(void *, int);
+extern void fn_80164C74(void *, int, float);
+extern int fn_80079CF8(void *, int, int);
+extern void *fn_802E3F4C(int, int);
+extern void fn_8019DE18(void);
+extern void fn_8019DE28(void);
+extern void fn_8019DEB0(void);
+extern void fn_8019DEEC(void);
+extern char *fn_8005FE94(int);
+extern int fn_8016CDD8(void *);
+extern void fn_8016CDE0(void *, int);
+extern void *fn_800604D0(void);
+extern int fn_8016C634(void *, int, int);
+extern void fn_802B678C(void *);
+extern unsigned int fn_8012EDDC(void);
+extern void *memcpy(void *, const void *, unsigned int);
+extern void fn_801C66E4(void *);
+extern char *fn_801C7C0C(void);
+extern void fn_801C2FC8(void *, void *);
