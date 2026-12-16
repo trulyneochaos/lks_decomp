@@ -28,6 +28,7 @@ extern "C" void fn_8008DBB4(unsigned int);
 extern "C" Vec lbl_804D9690;
 extern "C" Vec lbl_804D96A8;
 extern "C" Vec lbl_804D96B4;
+extern "C" float lbl_804D6B80;
 extern "C" float lbl_805593EC;
 extern "C" float lbl_805593F0;
 extern "C" float lbl_805593F8;
