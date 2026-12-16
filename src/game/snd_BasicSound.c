@@ -290,6 +290,12 @@ void fn_8027A8E8(int* s) {
         s[0xa0 / 4]++;
     }
 }
+
+void fn_8027A91C(struct BasicSoundA91C *self)
+{
+    return;
+}
+
 #pragma pop
 
 // --- auto/text_8027A91C.c
@@ -377,6 +383,7 @@ typedef struct BasicSoundA91CRet {
     float fc;
     float f10;
     float f14;
+    char pad18x[4];
     char pad18[4];
     int i1c;
     float f20;
