@@ -3,6 +3,7 @@
 
 #pragma push
 #pragma cplusplus on
+extern "C" void fn_80458DA4(void *);
 struct FontInformation {
     unsigned char fontType;
     signed char linefeed;
@@ -715,6 +716,78 @@ extern "C" float Print__Q34nw4r2ut10CharWriterFUs(SUnk804559CC* p, unsigned shor
     }
     p->cursorX += x;
 }
+
+#pragma push
+#pragma cplusplus on
+extern "C" void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
+extern "C" void GXInitTexObjLOD(void *, int, int, float, float, float, int, int, int);
+extern "C" void GXLoadTexObj(void *, int);
+extern "C" void GXBegin(int, int, int);
+extern "C" void PrintGlyph__Q34nw4r2ut10CharWriterFfffRCQ34nw4r2ut5Glyph(void *self, float x, float y, float z, void *glyph)
+{
+    unsigned char *g = (unsigned char *)glyph;
+    unsigned char *p = (unsigned char *)self;
+    unsigned int texLeft, texTop, texWidth, texHeight;
+    unsigned int x0, y0, x1, y1;
+    float fx1, fy1;
+    unsigned char texObj[0x40];
+
+    texLeft = *(unsigned short *)(g + 0x10);
+    texWidth = *(unsigned short *)(g + 0xc);
+    x0 = (texLeft + g[5]) << 15;
+    x0 /= texWidth;
+    texTop = *(unsigned short *)(g + 0x12);
+    texHeight = *(unsigned short *)(g + 0xe);
+    y0 = (texTop + g[7]) << 15;
+    y0 /= texHeight;
+    x1 = (texLeft << 15) / texWidth;
+    y1 = (texTop << 15) / texHeight;
+
+    fx1 = x + (float)x1 * *(float *)(p + 0x24);
+    fy1 = y + (float)y1 * *(float *)(p + 0x28);
+
+    if (mLoadingTexture__Q34nw4r2ut10CharWriter.texture != *(void **)g ||
+        mLoadingTexture__Q34nw4r2ut10CharWriter.slot != *(int *)(p + 0x38) ||
+        mLoadingTexture__Q34nw4r2ut10CharWriter.atSmall != *(int *)(p + 0x3c)) {
+        GXInitTexObj(texObj, *(void **)g, g[4], *(unsigned char *)(g + 5), g[8] & 0xf, 0, 0, 0);
+        GXInitTexObjLOD(texObj, mLoadingTexture__Q34nw4r2ut10CharWriter.atLarge,
+                        mLoadingTexture__Q34nw4r2ut10CharWriter.atSmall, *(float *)&lbl_8055F8E8,
+                        *(float *)&lbl_8055F8E8, *(float *)&lbl_8055F8E8, 0, 0, 0);
+        GXLoadTexObj(texObj, 0);
+        mLoadingTexture__Q34nw4r2ut10CharWriter.slot = *(int *)(p + 0x38);
+        mLoadingTexture__Q34nw4r2ut10CharWriter.texture = *(void **)g;
+        mLoadingTexture__Q34nw4r2ut10CharWriter.atSmall = *(int *)(p + 0x3c);
+        mLoadingTexture__Q34nw4r2ut10CharWriter.atLarge = *(int *)(p + 0x3c);
+    }
+
+    GXBegin(0x80, 0, 4);
+    *(volatile float *)0xcc008000 = x;
+    *(volatile float *)0xcc008000 = y;
+    *(volatile float *)0xcc008000 = z;
+    *(volatile int *)0xcc008000 = *(int *)(p + 0x8);
+    *(volatile unsigned short *)0xcc008000 = x1;
+    *(volatile unsigned short *)0xcc008000 = y0;
+    *(volatile float *)0xcc008000 = fx1;
+    *(volatile float *)0xcc008000 = y;
+    *(volatile float *)0xcc008000 = z;
+    *(volatile int *)0xcc008000 = *(int *)(p + 0xc);
+    *(volatile unsigned short *)0xcc008000 = x0;
+    *(volatile unsigned short *)0xcc008000 = y0;
+    *(volatile float *)0xcc008000 = fx1;
+    *(volatile float *)0xcc008000 = fy1;
+    *(volatile float *)0xcc008000 = z;
+    *(volatile int *)0xcc008000 = *(int *)(p + 0x14);
+    *(volatile unsigned short *)0xcc008000 = x0;
+    *(volatile unsigned short *)0xcc008000 = y1;
+    *(volatile float *)0xcc008000 = x;
+    *(volatile float *)0xcc008000 = fy1;
+    *(volatile float *)0xcc008000 = z;
+    *(volatile int *)0xcc008000 = *(int *)(p + 0x10);
+    *(volatile unsigned short *)0xcc008000 = x1;
+    *(volatile unsigned short *)0xcc008000 = y1;
+}
+#pragma pop
+
 #pragma pop
 
 extern "C" void UpdateVertexColor__Q34nw4r2ut10CharWriterFv(unsigned char *self)
