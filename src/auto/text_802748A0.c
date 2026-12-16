@@ -46,12 +46,12 @@ int fn_802748A0(char *self)
     start = 0;
   }
   voice = (unsigned int) fn_802734AC((void **) GetInstance__Q44nw4r3snd6detail9AxManagerFv());
+  v = 0;
   format = *((int *) (self + 0x14));
   if (voice != 0)
   {
     voice += 0x80000000;
   }
-  v = 0;
   switch (format)
   {
     case 3:
