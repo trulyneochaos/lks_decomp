@@ -10,6 +10,10 @@ typedef struct {
 extern Unk_804F72A0_600 lbl_804F72A0_600[];
 void __OSFPRInit(void);
 void OSReport(const char *, ...);
+typedef void (*OSErrorHandler)(unsigned char, void *, ...);
+extern OSErrorHandler __OSErrorTable[17];
+extern unsigned int __OSFpscrEnableBits;
+OSErrorHandler OSSetErrorHandler(unsigned short, OSErrorHandler);
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -866,6 +870,77 @@ void __OSGetIOSRev(OSIOSRev *rev)
     rev->field_0x6 = (unsigned short)(((b >> 8) & 0xF) * 10 + (t & 0xF) + 2000);
 }
 
+extern void* BootInfo_80557D48;
+extern unsigned int OSGetPhysicalMem2Size(void);
+unsigned int OSGetConsoleType(void)
+{
+    void* bi = BootInfo_80557D48;
+    unsigned int rev, t, r;
+    if (bi == 0) {
+        r = 0x10000002;
+        goto out;
+    }
+    if (*(unsigned int*)((char*)bi + 0x2c) != 0) {
+        r = *(unsigned int*)((char*)bi + 0x2c);
+        goto out;
+    }
+    t = *(unsigned short*)0x800030E6;
+    rev = *(unsigned int*)0x80003138;
+    if ((t & 0x8000) == 0) {
+        r = 0x100;
+        goto out;
+    }
+    t &= 0xFFFF;
+    if (t == 0x203) {
+        goto hollywood;
+    } else if (t < 0x203) {
+        if (t >= 4) {
+            if (t < 0x201) {
+                r = 0x100;
+                goto out;
+            }
+            goto broadway;
+        }
+        if (t >= 2) {
+            goto hollywood;
+        }
+        r = 0x100;
+        goto out;
+    }
+    if (t == 0x300) {
+        goto hollywood;
+    }
+    r = 0x100;
+    goto out;
+hollywood:
+    switch (rev) {
+    case 0: r = 0x10000010; goto out;
+    case 1: r = 0x10000011; goto out;
+    case 2: r = 0x10000012; goto out;
+    case 0x10: r = 0x10000020; goto out;
+    case 0x11: r = 0x10000021; goto out;
+    }
+    r = 0x100;
+    goto out;
+broadway:
+    switch (rev) {
+    case 0: r = 0x10000010; goto out;
+    case 1: r = 0x10000011; goto out;
+    case 2: r = 0x10000012; goto out;
+    case 0x10: r = 0x10000020; goto out;
+    case 0x11: r = 0x10000021; goto out;
+    }
+    if (rev > 0x11) {
+        r = 0x10000021;
+        goto out;
+    }
+    r = 0x100;
+    goto out;
+out:
+    (void)OSGetPhysicalMem2Size();
+    return r;
+}
+
 extern unsigned long OSGetArenaHi(void);
 extern unsigned long OSGetArenaLo(void);
 #pragma dont_inline on
@@ -1242,7 +1317,7 @@ void DecrementerExceptionCallback(unsigned char exception, struct OSContext* con
     } else if (dif > 0x7fffffff) {
         PPCMtdec(0x7fffffff);
     } else {
-        PPCMtdec((unsigned int)dif);
+        PPCMtdec(dif);
     }
 
     AlarmQueue_80557D58.head = alarm->next;
@@ -1259,7 +1334,7 @@ void DecrementerExceptionCallback(unsigned char exception, struct OSContext* con
         InsertAlarm(alarm, 0, 0);
     }
 
-    if (next != 0) {
+    if (next) {
         t = __OSGetSystemTime();
         dif = next->fire - t;
         if (dif < 0) {
@@ -1267,7 +1342,7 @@ void DecrementerExceptionCallback(unsigned char exception, struct OSContext* con
         } else if (dif > 0x7fffffff) {
             PPCMtdec(0x7fffffff);
         } else {
-            PPCMtdec((unsigned int)dif);
+            PPCMtdec(dif);
         }
     }
 
@@ -2713,6 +2788,67 @@ unsigned char* ParseStringW(int type, unsigned char* src, void* out1, void* out2
     *(unsigned short**)out1 = conv;
     *(unsigned int*)out2 = GetFontCode(type, c);
     return src;
+}
+
+char* OSGetFontTexel(const char* string, void* image, int pos, int stride, int* widthOut)
+{
+    unsigned short enc = FontEncode;
+    unsigned char* font;
+    unsigned int index;
+    unsigned char* table;
+    const char* next;
+    int cell, col, col2;
+    int cellWidth, cellHeight, sheetWidth, sheetHeight, sheetSize, sheetRowSize;
+    int bpp, line;
+    int x, y, r, w;
+    int i, j;
+    unsigned char t;
+
+    if (enc == 0xffff) {
+        switch (*(int*)0x800000CC) {
+        case 0:
+            enc = (*(unsigned short*)0xCC00206E & 2) >> 1;
+            FontEncode = enc;
+            break;
+        case 1:
+        case 2:
+        default:
+            enc = 0;
+            FontEncode = enc;
+            break;
+        }
+        ParseString = (void (*)(void))ParseStringS;
+    }
+    next = ((const char* (*)(unsigned short, const char*, unsigned char**, unsigned int*))ParseString)(enc, string, &font, &index);
+    cellWidth = *(unsigned short*)(font + 0x10);
+    cellHeight = *(unsigned short*)(font + 0x12);
+    sheetHeight = *(unsigned short*)(font + 0x1a);
+    sheetWidth = *(unsigned short*)(font + 0x1c);
+    cell = index / (sheetHeight * sheetWidth);
+    sheetSize = *(unsigned int*)(font + 0x14);
+    col2 = index - cell * (sheetHeight * sheetWidth);
+    col = col2 / sheetHeight;
+    r = col2 - col * sheetHeight;
+    bpp = *(unsigned short*)(font + 0x1e);
+    bpp = (bpp + 2) / 2;
+    bpp = 1 << bpp;
+    sheetRowSize = sheetWidth * bpp / 8;
+    table = font + *(unsigned int*)(font + 0x24) + cell * sheetSize;
+    x = pos / stride;
+    y = pos - x * stride;
+    i = 0;
+    while (i < cellHeight) {
+        line = r * cellHeight + i;
+        for (j = 0; j < cellWidth; j++) {
+            unsigned char* dstLine = (unsigned char*)image + x * (stride / 8) + (y * cellWidth + j) * bpp / 8 + (col * cellHeight + i) * sheetRowSize;
+            unsigned char* srcLine = table + line * sheetRowSize + col * cellWidth * bpp / 8;
+            dstLine[0] = 0xf0 | (srcLine[j * bpp / 8] & 0xf);
+        }
+        i++;
+    }
+    if (widthOut)
+        *widthOut = font[*(unsigned short*)(font + 0x22) + index];
+    return (char*)next;
 }
 
 void ExpandFontSheet(unsigned char* sheet, unsigned char* dst, unsigned char* table)
