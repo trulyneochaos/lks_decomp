@@ -19,6 +19,7 @@ extern "C" void fn_80090B8C(void *out, void *a, void *b, void *c);
 
 #pragma cplusplus on
 #pragma global_optimizer off
+#pragma optimize_for_size on
 extern "C" int fn_801CFC80(char *p, int param_2)
 {
     float v0[3];
