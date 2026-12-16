@@ -33,7 +33,6 @@ typedef struct {
     void *fieldC;
     int sel1;
     void *field14;
-    char pad[0x100];
 } S4;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
