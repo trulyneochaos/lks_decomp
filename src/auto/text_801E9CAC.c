@@ -16,18 +16,24 @@ extern float lbl_8055BF30;
 extern void fn_801813B0(void *, void *);
 extern void fn_803435B8(void *, void *, float, float);
 
-static inline void chk_arg(Names4 *nm, char *buf, int *val)
+static inline int get_arg(int *a, float *out)
 {
-    if (*val != 1) {
-        *nm = lbl_804734A0;
-        sprintf(buf, lbl_8049D6D8, nm->p[*val]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf);
-        }
-        OSReport(lbl_8049D6C8, buf);
-        OSReport(lbl_80555040);
-        *val = 0;
+    Names4 nm;
+    char buf[0x40];
+
+    if (*a == 1) {
+        *out = *(float *)(a + 1);
+        return 1;
     }
+    nm = lbl_804734A0;
+    sprintf(buf, lbl_8049D6D8, nm.p[*a]);
+    if (lbl_805575D8 != 0) {
+        lbl_805575D8(lbl_805575DC, buf);
+    }
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+    *out = lbl_8055BF30;
+    return 0;
 }
 
 int fn_801E9CAC(int *self, int argc)
