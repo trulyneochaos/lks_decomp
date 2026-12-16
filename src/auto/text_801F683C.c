@@ -53,7 +53,6 @@ public:
     virtual void pad4();
     virtual void f(Vec3_801F683C *);
 };
-#pragma cplusplus reset
 #pragma push
 #pragma cplusplus on
 #pragma force_active on
@@ -68,11 +67,9 @@ extern "C" int fn_801F683C(int *self)
         v = self[1];
     } else {
         NameTbl tbl;
-        int dummy;
 
-        dummy = 0;
         tbl = lbl_80473900;
-        sprintf(buf, lbl_8049D6D8, tbl.s[self[0]]);
+        sprintf(buf, lbl_8049D6D8, tbl.s[self[0]], tbl.s[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
