@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma dont_inline on
 typedef unsigned char u8;
 
 typedef struct VObj800CD9D0 VObj800CD9D0;
