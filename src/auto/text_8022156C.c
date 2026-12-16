@@ -76,3 +76,13 @@ int fn_8022156C(void *self, int arg)
     }
     return 1;
 }
+static void report_bad(int t, char *buf)
+{
+    Name4 names;
+    names = *(Name4 *)lbl_80475E00;
+    sprintf(buf, (const char *)lbl_8049D6D8, ((char **)&names)[t]);
+    if (lbl_805575D8 != 0)
+        ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
+    OSReport((const char *)lbl_8049D6C8, buf);
+    OSReport((const char *)lbl_80555040);
+}
