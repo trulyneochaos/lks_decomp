@@ -24,31 +24,31 @@ static inline int IsValidAnmObjChr(void *p)
         return 1;
     if ((v & 0xFF800000) == 0x7F000000)
         a = 0;
-    if (a == 0)
+    if (!a)
         return 0;
     if ((v & 0xFF800000) == 0x70000000)
         b = 0;
-    if (b == 0)
+    if (!b)
         return 0;
     if ((v & 0xFF000000) == 0x40000000)
         c = 0;
-    if (c == 0)
+    if (!c)
         return 0;
     if ((v & 0xFF800000) == 0x3F000000)
         d = 0;
-    if (d == 0)
+    if (!d)
         return 0;
     if ((v & 0xFF800000) == 0x30000000)
         e = 0;
-    if (e == 0)
+    if (!e)
         return 0;
     if ((v & 0x0003FFFF) == 0x2000)
         f = 0;
-    if (f == 0)
+    if (!f)
         return 0;
-    if (f == 0)
+    if (!f)
         return 0;
-    if (f == 0)
+    if (!f)
         return 0;
     return 0;
 }
