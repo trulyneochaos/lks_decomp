@@ -37,6 +37,20 @@ typedef struct Nw4rTextPos {
 
 extern char lbl_804D4850[];
 
+/* Layout copied out of a text position when measuring a line. */
+typedef struct Nw4rTextPosCopy {
+    unsigned char bytes[0x20];
+    unsigned int words[8];
+    unsigned char flags[4];
+    float unk_0x44;
+    unsigned int unk_0x48;
+    float unk_0x4c;
+    float unk_0x50;
+    unsigned int unk_0x54;
+    unsigned int unk_0x58;
+    unsigned int unk_0x5c;
+} Nw4rTextPosCopy;
+
 /* Reader interface passed around through TextWriter+0x14. */
 #pragma cplusplus on
 class Reader;
@@ -629,6 +643,13 @@ int fn_8044A9F0(int unused, int cmd, float *args)
 extern "C" double __fsel(double, double, double);
 #pragma dont_inline on
 #pragma fp_contract off
+extern float fn_804497D8(void *);
+extern float fn_804497E0(void *);
+extern void fn_8044979C(void *, float, float);
+extern void fn_804497A8(void *, float);
+extern float fn_80449588(void *);
+extern float fn_80449658(void *);
+extern float fn_80449524(void *);
 extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args)
 {
     __fsel(0.0, 0.0, 0.0);
@@ -721,36 +742,48 @@ extern unsigned char fn_80449650(unsigned char *);
 #pragma fp_contract off
 int fn_8044ADD8(int unused, int cmd, float *args)
 {
-    switch (cmd) {
-    case 10: {
-        void *o = *(void **)args;
-        float a = args[2];
-        float h = fn_8044B2B8(o);
-        fn_8044979C(o, a, fn_804497E0(o) + h);
-        return 3;
+  switch (cmd)
+  {
+    case 10:
+    {
+      void *o = *((void **) args);
+      float a = args[2];
+      float h;
+      fn_8044979C(o, a, fn_804497E0(o) + fn_8044B2B8(o));
+      return 3;
     }
-    case 9: {
-        void *o = *(void **)args;
-        int n = fn_8044B35C((char *)o);
-        if (n > 0) {
-            float s;
-            float cur;
-            float diff;
-            float base;
-            if (((int (*)(void *))fn_80449650)(o) != 0)
-                s = fn_80449658(o);
-            else
-                s = fn_80449524(o);
-            cur = fn_804497D8(o);
-            diff = cur - args[2];
-            base = (float)n * s;
-            fn_804497A8(o, args[2] + base * (float)((int)(diff / base) + 1));
-            return 1;
+
+    case 9:
+    {
+      void *o = *((void **) args);
+      int n = fn_8044B35C((char *) o);
+      if (n > 0)
+      {
+        float s;
+        float cur;
+        float diff;
+        float base;
+        if (((int (*)(void *)) fn_80449650)(o) != 0)
+        {
+          s = fn_80449658(o);
         }
-        break;
+        else
+        {
+          s = fn_80449524(o);
+        }
+        cur = fn_804497D8(o);
+        diff = cur - args[2];
+        base = s;
+        base = ((float) n) * base;
+        fn_804497A8(o, args[2] + (base * ((float) (((int) (diff / base)) + 1))));
+        return 1;
+      }
+      break;
     }
-    }
-    return 0;
+
+  }
+
+  return 0;
 }
 #pragma pop
 
@@ -868,6 +901,74 @@ void fn_8044B364(void *self, unsigned int value)
 unsigned int fn_8044B36C(const void *self)
 {
     return *(const unsigned int *)((const char *)self + 0x5c);
+}
+
+float fn_8044B590(void *self, unsigned short *str)
+{
+    unsigned char buf[0x60];
+    unsigned char *src = (unsigned char *)str;
+    float h;
+    int len = wcslen(str);
+    buf[0] = src[0];
+    buf[1] = src[1];
+    buf[2] = src[2];
+    buf[3] = src[3];
+    buf[4] = src[4];
+    buf[5] = src[5];
+    buf[6] = src[6];
+    buf[7] = src[7];
+    buf[8] = src[8];
+    buf[9] = src[9];
+    buf[10] = src[10];
+    buf[11] = src[11];
+    buf[12] = src[12];
+    buf[13] = src[13];
+    buf[14] = src[14];
+    buf[15] = src[15];
+    buf[16] = src[16];
+    buf[17] = src[17];
+    buf[18] = src[18];
+    buf[19] = src[19];
+    buf[20] = src[20];
+    buf[21] = src[21];
+    buf[22] = src[22];
+    buf[23] = src[23];
+    buf[24] = src[24];
+    buf[25] = src[25];
+    buf[26] = src[26];
+    buf[27] = src[27];
+    buf[28] = src[28];
+    buf[29] = src[29];
+    buf[30] = src[30];
+    buf[31] = src[31];
+    *(unsigned int *)(buf + 0x20) = *(unsigned int *)(src + 0x20);
+    *(unsigned int *)(buf + 0x24) = *(unsigned int *)(src + 0x24);
+    *(unsigned int *)(buf + 0x28) = *(unsigned int *)(src + 0x28);
+    *(unsigned int *)(buf + 0x2c) = *(unsigned int *)(src + 0x2c);
+    *(unsigned int *)(buf + 0x30) = *(unsigned int *)(src + 0x30);
+    *(unsigned int *)(buf + 0x34) = *(unsigned int *)(src + 0x34);
+    *(unsigned int *)(buf + 0x38) = *(unsigned int *)(src + 0x38);
+    *(unsigned int *)(buf + 0x3c) = *(unsigned int *)(src + 0x3c);
+    buf[0x40] = src[0x40];
+    buf[0x41] = src[0x41];
+    buf[0x42] = src[0x42];
+    buf[0x43] = src[0x43];
+    *(float *)(buf + 0x44) = *(float *)(src + 0x44);
+    *(unsigned int *)(buf + 0x48) = *(unsigned int *)(src + 0x48);
+    *(float *)(buf + 0x4c) = *(float *)(src + 0x4c);
+    *(float *)(buf + 0x50) = *(float *)(src + 0x50);
+    *(unsigned int *)(buf + 0x54) = *(unsigned int *)(src + 0x54);
+    *(unsigned int *)(buf + 0x58) = *(unsigned int *)(src + 0x58);
+    *(unsigned int *)(buf + 0x5c) = *(unsigned int *)(src + 0x5c);
+    h = fn_8044BCBC(buf, str, len);
+    {
+        float f30 = h;
+        float f31 = fn_804497E0(buf);
+        float x = fn_804497D8(buf);
+        fn_8044979C(self, x, f31);
+        fn_80448508(buf, 0);
+        return f30;
+    }
 }
 
 extern int fn_8044B7C8(void*, void*, int, int);
