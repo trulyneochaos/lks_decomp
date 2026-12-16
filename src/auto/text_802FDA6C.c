@@ -15,6 +15,10 @@ struct Inst_802FDA6C {
     char storage[0x38];
     static void *operator new(unsigned long, void *p) { return p; }
     static void operator delete(void *, void *) {}
+    Inst_802FDA6C(void *alloc, ResHandle_802FDA6C h, void *p1, void *p2, void *p3, void *p4)
+    {
+        fn_802FDF0C(this, alloc, &h, p1, p2, p3, p4);
+    }
     Inst_802FDA6C(void *alloc, ResHandle_802FDA6C *h, void *p1, void *p2, void *p3, void *p4)
     {
         fn_802FDF0C(this, alloc, h, p1, p2, p3, p4);
@@ -33,20 +37,26 @@ struct Inst_802FDA6C {
     if (!b6 && ((unsigned long)(q) & 0xFFFFC000) != 0xE0000000) b5 = 0; \
     if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, line, lbl_804896EB + off, (void *)(q)); }
 
-void *fn_802FDA6C(void *alloc, unsigned long *size, ResHandle_802FDA6C *res, int cache)
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void *fn_802FDA6C(void *alloc, unsigned long *size, ResHandle_802FDA6C *res, int cache)
 {
-    int a, b, c, d;
-    unsigned long o1, o2, o3, o4, total;
     char *mem;
+    unsigned long o1, o2, o3, total;
+    int a, b, c, d;
     if (!res->data) return 0;
     a = cache ? fn_8032D2DC(res) : 0;
     b = cache ? fn_8032D698(res) : 0;
     c = cache ? fn_8032D8B4(res) : 0;
     d = cache ? fn_8032DAD0(res) : 0;
-    o1 = ((unsigned long)(a * 8 + 0x38 + 3)) & ~3;
-    o2 = (o1 + b * 64 + 3) & ~3;
-    o3 = (o2 + c * 16 + 3) & ~3;
-    total = (o3 + d * 0x34 + 3) & ~3;
+    a <<= 3;
+    b <<= 6;
+    c <<= 4;
+    d *= 0x34;
+    o1 = ((unsigned long)(a + 0x38 + 3)) & ~3;
+    o2 = (o1 + b + 3) & ~3;
+    o3 = (o2 + c + 3) & ~3;
+    total = (o3 + d + 3) & ~3;
     if (size) {
         PTRCHK_DA6C(size, 0x45b, 0x2fd);
         *size = total;
@@ -60,7 +70,8 @@ void *fn_802FDA6C(void *alloc, unsigned long *size, ResHandle_802FDA6C *res, int
         Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x46f, lbl_804896EB + 0x397, mem);
     if (mem) {
         ResHandle_802FDA6C h = *res;
-        fn_802FDF0C(mem, alloc, &h, cache ? mem + 0x38 : 0, cache ? mem + o1 : 0, 0);
+        new (mem) Inst_802FDA6C(alloc, &h, a ? mem + 0x38 : 0, b ? mem + o1 : 0, c ? mem + o2 : 0, d ? mem + o3 : 0);
     }
     return mem;
 }
+#pragma cplusplus reset
