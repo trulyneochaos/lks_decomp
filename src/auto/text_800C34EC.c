@@ -19,7 +19,7 @@ public:
     virtual void vf12();
     virtual void vf13();
     virtual void vf14(char *, int);
-    virtual void vf15();
+    virtual int vf15();
 };
 #pragma cplusplus reset
 
