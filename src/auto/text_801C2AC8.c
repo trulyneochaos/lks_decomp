@@ -47,7 +47,7 @@ static inline int check(void *ptr, const char *file, int line, const char *msg)
         if ((unsigned int)((self & 0x3fffc000) + 0x20000000) != 0) b = 0;
     }
     if (b != 0) {
-        if ((unsigned int)((self & 0x7f800000) + 0x80000000) != 0) a = 0;
+        if ((unsigned int)((self & 0xff800000) + 0x81000000) != 0) a = 0;
     }
     if (a == 0) {
         Panic__Q24nw4r2dbFPCciPCce(file, line, msg, ptr);
