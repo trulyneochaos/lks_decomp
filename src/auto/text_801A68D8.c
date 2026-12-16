@@ -23,3 +23,6 @@ void fn_801A68D8(char *p) {
     }
     ((void (**)(char *))p)[4](p);
 }
+typedef struct {
+    int f[0x800];
+} Obj;
