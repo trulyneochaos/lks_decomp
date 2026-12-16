@@ -48,7 +48,28 @@ unsigned int fn_80367798(int a, int b, int c, int d)
     u.b[0] ^= u.b[1];
     return u.w;
 }
-#pragma pop
+
+#pragma use_lmw_stmw on
+void fn_80367818(unsigned char *curve, unsigned short *keys, int idx, unsigned int *loop, unsigned int *next)
+{
+    extern char lbl_80490758[];
+    extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+    if (!fn_80366F14_IsValid((unsigned int)curve))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x2f9, lbl_80490758 + 0x11, curve);
+    if (!fn_80366F14_IsValid((unsigned int)keys))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x2fa, lbl_80490758 + 0x1e1, keys);
+    if (!fn_80366F14_IsValid((unsigned int)loop))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x2fb, lbl_80490758 + 0x2ba, loop);
+    if (!fn_80366F14_IsValid((unsigned int)next))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x2fc, lbl_80490758 + 0x2ed, next);
+    *next = *loop;
+    if ((curve[4] & 0x40) && ((curve[4] & 0x20) || curve[5] > 1)) {
+        if (!(*loop & 1) && idx + 1 >= *keys - 1 && ((curve[4] & 0x20) || *loop < curve[5] - 1))
+            ++*next;
+        if ((*loop & 1) && idx == 0 && *loop != 0)
+            ++*loop;
+    }
+}
 
 // --- auto/text_80367818.c
 #pragma push
@@ -248,60 +269,21 @@ extern void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e);
 #pragma use_lmw_stmw on
 void fn_8036A9E0(int key, int key2, unsigned short *out)
 {
-    int v1 = 1, v2 = 1, v3 = 1, v4 = 1, v5 = 1, v6 = 1;
-    int w1 = 1, w2 = 1, w3 = 1, w4 = 1, w5 = 1, w6 = 1;
-    unsigned int high;
     unsigned short n;
     unsigned char flags;
-    unsigned short n2;
-    unsigned char maxval;
-    unsigned int q;
+    unsigned int a;
     float x, y;
 
-    (void)w1; (void)w2; (void)w3; (void)w4; (void)w5; (void)w6;
-    (void)q; (void)x; (void)y;
-    (void)n; (void)n2; (void)flags; (void)maxval;
-
-    high = ((unsigned int)key & 0xff000000);
-    if (!(high == 0x80000000) && !((key & 0xff800000) == 0x81000000))
-        v6 = 0;
-    if (!v6 && !((key & 0xf8000000) == 0x90000000))
-        v5 = 0;
-    if (!v5 && !(high == 0xc0000000))
-        v4 = 0;
-    if (!v4 && !((key & 0xff800000) == 0xc1000000))
-        v3 = 0;
-    if (!v3 && !((key & 0xf8000000) == 0xd0000000))
-        v2 = 0;
-    if (!v2 && !((key & 0xffffc000) == 0xe0000000))
-        v1 = 0;
-    if (!v1)
+    if (!fn_8036AEBC_IsValid((unsigned int)key))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x88b, lbl_80490758 + 0x11, key);
-
-    high = ((unsigned int)key2 & 0xff000000);
-    if (!(high == 0x80000000) && !((key2 & 0xff800000) == 0x81000000))
-        w6 = 0;
-    if (!w6 && !((key2 & 0xf8000000) == 0x90000000))
-        w5 = 0;
-    if (!w5 && !(high == 0xc0000000))
-        w4 = 0;
-    if (!w4 && !((key2 & 0xff800000) == 0xc1000000))
-        w3 = 0;
-    if (!w3 && !((key2 & 0xf8000000) == 0xd0000000))
-        w2 = 0;
-    if (!w2 && !((key2 & 0xffffc000) == 0xe0000000))
-        w1 = 0;
-    if (!w1)
+    if (!fn_8036AEBC_IsValid((unsigned int)key2))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x88c, lbl_80490758 + 0x46, key2);
-
     n = *(unsigned short *)(key + 8);
     if (n <= 1) {
         *out = 0;
         return;
     }
-    n2 = *(unsigned short *)(key + 2) & 0xffffff;
     flags = *(unsigned char *)(key + 4);
-    (void)n2;
     if (!(flags & 0x20) && *(unsigned char *)(key + 5) <= 1) {
         if (!(flags & 0x80)) {
             if ((unsigned int)key2 >= (unsigned int)(n - 1))
@@ -314,39 +296,39 @@ void fn_8036A9E0(int key, int key2, unsigned short *out)
             *out = n - 1;
             return;
         }
-        x = (float)(1 - 1);
-        if ((float)(n - 1) * ((float)(key2 - 1) / (float)(n - 1)) > x) {
-            *out = (int)x;
+        x = (float)(unsigned int)(n - 1) * ((float)(unsigned int)(key2 - 1) / (float)(unsigned int)(n - 1));
+        if (x > 0.0f) {
+            *out = 0;
             return;
         }
-        *out = (unsigned short)(int)x;
+        *out = 0;
         return;
     }
     if (!(flags & 0x80)) {
-        q = (unsigned int)key2 / (unsigned int)(n - 1);
+        a = (unsigned int)key2 / (unsigned int)(n - 1);
         if (!(flags & 0x40)) {
-            if (q >= *(unsigned char *)(key + 5))
+            if (a >= *(unsigned char *)(key + 5))
                 *out = n - 1;
             else
-                *out = key2 - q * (n - 1);
+                *out = key2 - a * (n - 1);
             return;
         }
-        if (q >= *(unsigned char *)(key + 5)) {
-            if (*(unsigned char *)(key + 5) == 0)
+        if (a >= *(unsigned char *)(key + 5)) {
+            if (*(unsigned char *)(key + 5) % 2 == 0)
                 *out = 0;
             else
                 *out = n - 1;
             return;
         }
-        if (!(q & 1))
-            *out = key2 - q * (n - 1);
+        if (!(a & 1))
+            *out = key2 - a * (n - 1);
         else
-            *out = (n - 1) * (q + 1) - key2;
+            *out = (n - 1) * (a + 1) - key2;
         return;
     }
     if ((unsigned int)key2 >= (unsigned int)(key2 - 1)) {
         if (flags & 0x40) {
-            if (*(unsigned char *)(key + 5) != 0) {
+            if (*(unsigned char *)(key + 5) % 2 == 0) {
                 *out = n - 1;
                 return;
             }
@@ -354,49 +336,60 @@ void fn_8036A9E0(int key, int key2, unsigned short *out)
         *out = 0;
         return;
     }
-    x = (float)(1 - 1);
-    y = (float)(n - 1) * ((float)(key2 - 1) / (float)(n - 1));
-    q = (unsigned int)((float)key2 / x * y);
-    {
-        int a = q * (n - 1);
-        float b = (float)key2 - (float)(key2 - 1) * y;
-        (void)a;
-        if (!(flags & 0x40))
-            *out = (int)b;
-        else if (!(*(unsigned char *)(key + 5) & 1))
-            *out = (int)b;
-        else
-            *out = (int)((float)(n - 1) - b);
-    }
+    x = (float)(unsigned int)(n - 1) * ((float)(unsigned int)(key2 - 1) / (float)(unsigned int)(n - 1));
+    y = (float)(unsigned int)key2 - (float)(unsigned int)(key2 - 1) * x;
+    if (!(flags & 0x40))
+        *out = (int)y;
+    else if (!(*(unsigned char *)(key + 5) & 1))
+        *out = (int)y;
+    else
+        *out = (int)((float)(unsigned int)(n - 1) - y);
 }
 #pragma pop
 void fn_8036AEBC(unsigned char *key, float *dst, int key2, unsigned short *out)
 {
-    unsigned char flags;
-    unsigned char maxval;
-    int a, b, c, d, e;
-    unsigned char n;
-    int i;
-    unsigned short out16;
-    float *p;
+  unsigned char flags;
+  unsigned char maxval;
+  int a;
+  float *new_var;
+  int new_var2;
+  int b;
+  int c;
+  int d;
+  int e;
+  unsigned char n;
+  unsigned short out16;
+  float *p;
+  if (!fn_80366F14_IsValid((unsigned int) key))
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x930, lbl_80490758 + 0x141, key);
+  }
+  new_var2 = !fn_80366F14_IsValid((unsigned int) dst);
+  if (new_var2)
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x931, lbl_80490758 + 0x178, dst);
+  }
+  flags = key[3];
+  new_var = dst++;
+  n = lbl_804B0B90[flags & 0xFFFFu];
+  ;
+  if (0)
+  {
+  }
+  if (lbl_804B0A90[flags] != 0)
+  {
+    fn_80366F14((int) key, &a, &b, &c, &d, &e);
+    fn_8036A9E0(a, key2, &out16);
+    p = (float *) (((char *) b) + (((maxval = maxval) * out16) * 4));
+  }
+  for (; 1 < n; maxval <<= 1)
+  {
+    if (flags & maxval)
+    {
+      *new_var = *(p++);
+    }
+  }
 
-    if (!fn_80366F14_IsValid((unsigned int)key))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x930, lbl_80490758 + 0x141, key);
-    if (!fn_80366F14_IsValid((unsigned int)dst))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x931, lbl_80490758 + 0x178, dst);
-    flags = key[3];
-    maxval = lbl_804B0A90[flags];
-    n = lbl_804B0B90[flags];
-    if (maxval != 0) {
-        fn_80366F14((int)key, &a, &b, &c, &d, &e);
-        fn_8036A9E0(a, key2, &out16);
-        p = (float *)((char *)b + maxval * out16 * 4);
-    }
-    for (i = 1; i < n; i = (short)i << 1) {
-        if (flags & i) {
-            *dst++ = *p++;
-        }
-    }
 }
 
 #pragma pop
