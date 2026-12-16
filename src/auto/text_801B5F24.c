@@ -34,6 +34,7 @@ void fn_80084174(void *, void *);
 int fn_80083FF0(void *);
 void *fn_8004CCE0(void *, float, float, float);
 void fn_80084480(void *, void *);
+#pragma use_lmw_stmw on
 void fn_801B5F24(char *self)
 {
     char *desc;
@@ -42,6 +43,7 @@ void fn_801B5F24(char *self)
     unsigned int pos[3];
     unsigned int tgt[3];
     float f;
+    void *m;
 
     if (fn_80079CF8(lbl_804D8578, 0, 5) != 0) {
         if (*(short *)((char *)lbl_805578F8 + 0x11c) != 0) {
@@ -61,7 +63,7 @@ void fn_801B5F24(char *self)
                 if (fn_801802D8() != 0) {
                     fn_802D89BC();
                     fn_802D89C8();
-                    fn_801B6270(self);
+                    fn_801B6270((char *)lbl_805578F8);
                     return;
                 }
             }
@@ -72,7 +74,7 @@ void fn_801B5F24(char *self)
     if (fn_80079D20(lbl_804D8578, 0, 5) != 0) {
         *(unsigned char *)(self + 0x110) = 1;
         fn_802D89BC();
-        fn_802D8BE8(0);
+        fn_802D8BE8(m);
         fn_802D89BC();
         fn_802D89C8();
     }
@@ -80,7 +82,7 @@ void fn_801B5F24(char *self)
         if (fn_80084044(self + 0x104) != 0) {
             *(unsigned char *)(self + 0x110) = 1;
             fn_802D89BC();
-            fn_802D8BE8(0);
+            fn_802D8BE8(m);
             fn_802D89BC();
             fn_802D89C8();
         }
