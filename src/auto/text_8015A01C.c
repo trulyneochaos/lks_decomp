@@ -28,3 +28,5 @@ void fn_8015A01C(unsigned char* self, unsigned int index)
         fn_8033EC90(self + 0x7458, 2, 3);
     }
 }
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
