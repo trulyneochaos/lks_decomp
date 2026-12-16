@@ -5,6 +5,8 @@
 #pragma optimize_for_size on
 
 #pragma cplusplus on
+#pragma cplusplus off
+#pragma cplusplus on
 struct VObj8014845C {
     virtual void v0();
     virtual void v4();
@@ -87,7 +89,7 @@ void fn_8014845C(char *self, void *obj, void *arg, void *heap)
     *(int *)(self + 0x384) = -1;
     *(float *)(self + 0x388) = lbl_8055A928;
     s = self;
-    *(unsigned char *)(s + 0x38c) = 0;
+    s[0x38c] = 0;
     fn_801486DC(s);
     fn_80149A88(s);
     mo = *(void **)(s + 0x28);
