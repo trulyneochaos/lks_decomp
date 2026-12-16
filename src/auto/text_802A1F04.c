@@ -90,8 +90,6 @@ extern "C" unsigned char fn_802A1F04(char *self)
     case 5:
         if (*(void **)(self + 0x20) != 0) {
             if (*(int *)(*(char **)(self + 0x20) + 0x80) == 3) {
-                char pack[0x54];
-                int info[2];
                 unsigned int i;
                 CPackFile__CPackFile_2(pack, (char *)fn_800A224C(self));
                 for (i = 0; i < *(unsigned int *)a; i++) {
