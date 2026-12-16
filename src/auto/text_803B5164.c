@@ -262,8 +262,9 @@ typedef struct {
     unsigned short adpcm[20];
     unsigned short src[7];
     unsigned short adpcmLoop[3];
-    unsigned short lpfOn, lpfA, lpfYn1, lpfB0;
-    unsigned short biquad[10];
+    unsigned short lpfOn, lpfYn1, lpfA0, lpfB0;
+    unsigned short biquadOn;
+    unsigned short biquad[9];
     unsigned short remote;
     unsigned short rmtMixerCtrl;
     unsigned short rmtMix[16];
