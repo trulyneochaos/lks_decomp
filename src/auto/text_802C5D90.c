@@ -1,7 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef char RunStr[4];
-typedef struct {
+typedef struct Obj5D {
+    void **vtbl;
     char pad[0x18];
     unsigned char state;
     char pad2[0x17];
@@ -54,14 +55,14 @@ int fn_802C5D90(Obj5D *self)
     void *obj;
     unsigned char r;
     int n;
-    float f, spd;
+    float f2, spd;
 
     obj = fn_8005631C(lbl_80557568, self->field44);
     if (obj == 0) {
         return 1;
     }
     if (self->f30 != 0) {
-        ((void (*)(void *, float))(*(void ***)self)[0x38 / 4])(self, lbl_8055DA28);
+        (*(void (**)(void *, float))(*(void ***)self + 0x38 / 4))(self, lbl_8055DA28);
         return 1;
     }
     switch (self->state) {
@@ -90,7 +91,7 @@ int fn_802C5D90(Obj5D *self)
             }
             fn_80159A84((void *)fn_80158654(), n & 0xff, buf, &self->field3c, 0);
             if (fn_80081F30((void **)&self->field3c) != 0) {
-                fn_80081F90((void **)&self->field3c, fn_801581C4());
+                fn_80081F90_3((void **)&self->field3c, fn_801581C4(), 0);
             }
             self->state = self->state + 1;
         }
@@ -100,9 +101,9 @@ int fn_802C5D90(Obj5D *self)
             spd = lbl_8055DA10;
             self->f60 = self->f60 + spd;
         } else if (self->f64 != lbl_8055DA28) {
-            f = (self->f60 - self->f5c) / self->f64;
-            spd = 1.0f - f;
-            spd = f * self->f68 + spd;
+            f2 = (self->f60 - self->f5c) / self->f64;
+            spd = 1.0f - f2;
+            spd = f2 * self->f68 + spd;
             self->f60 = self->f60 + spd;
         } else {
             spd = self->f68;
@@ -120,7 +121,7 @@ int fn_802C5D90(Obj5D *self)
         break;
     }
     if ((unsigned int)++self->field40 > 0x258) {
-        OSReport(lbl_80484138 + 0x18b, lbl_8055675C, self->field44, self->field48, self->field48b);
+        OSReport(lbl_80484138 + 0x18b, lbl_80484138 + 0x124, (char *)lbl_8055675C_r, self->field44, self->field48, self->field48b);
         return 1;
     }
     return 2;
