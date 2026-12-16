@@ -12,7 +12,7 @@ typedef struct {
     unsigned char pad20[0x10];
 } LaytMaterialInfo_8043CEA8;
 
-#pragma inline_depth 4
+#pragma force_active on
 static inline void itemDo395C8(unsigned char *self, const char *name, int idx)
 {
     unsigned char *a;
