@@ -11,8 +11,8 @@ struct VObj {
 struct Obj800B3740 {
     V32(p) V32(q) V32(r) V8(s) V8(t)
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(void *);
-    virtual int v7(void *);
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v7();
     virtual void v8();
     virtual void v9();
     virtual void v10();
