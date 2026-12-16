@@ -208,6 +208,18 @@ static void fillP(ParamT* first, ParamT* last)
     }
 }
 
+static int isPtrOk80272834(u32 a)
+{
+    int b1 = 1, b2 = 1, b3 = 1, b4 = 1, b5 = 1, b6 = 1;
+    if ((((a & 0xFFFFFFFFu) + 0x80000000u) != 0) && (((a & 0xFFFFFE00u) + 0x7F000000u) != 0)) b1 = 0;
+    if (b1 && ((a & 0xF8000000u) != 0x70000000u)) b2 = 0;
+    if (b2 && ((a & 0xFFFFFFFFu) != 0x40000000u)) b3 = 0;
+    if (b3 && ((a & 0xFFFFFE00u) != 0x3F000000u)) b4 = 0;
+    if (b4 && ((a & 0xF8000000u) != 0x30000000u)) b5 = 0;
+    if (b5 && ((a & 0xFFFFC000u) != 0x20000000u)) b6 = 0;
+    return b6;
+}
+
 #pragma inline_depth 0
 #pragma unroll 1
 AxMgr* fn_80272834(AxMgr* self)
