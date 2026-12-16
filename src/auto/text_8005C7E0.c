@@ -37,7 +37,7 @@ void fn_80235DDC(void *);
 void *fn_801C7C0C(void);
 void fn_801C8044(void *);
 int fn_8019BAA0(void);
-void fn_8019E388(void *, int);
+int fn_8019E388(int, int);
 void fn_802E4298(void);
 void *fn_8022BCB0(void);
 void *fn_8022C9C0(void);
