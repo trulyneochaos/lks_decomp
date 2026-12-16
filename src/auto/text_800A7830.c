@@ -51,7 +51,7 @@ int fn_800A7830(const Vec *a, const Vec *b, const Vec *c, const Vec *d, const Ve
     *(v2sf *)&v4.x = *(const v2sf *)&d->x - *(const v2sf *)&e->x;
     *(v2sf *)&v4.z = *(const v2sf *)&d->z - *(const v2sf *)&e->z;
     t = v4.z * a->y + v4.x * a->x + v4.y * a->z;
-    if (v3.z == lbl_805592D4)
+    if (v3.z <= lbl_805592D4)
         return 0;
     e1 = v3.x * e->x + v3.z * e->y + v3.y * e->z;
     r = -(t + e1) / v3.z;
