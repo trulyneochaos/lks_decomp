@@ -26,7 +26,7 @@ extern void *fn_8004AF38(int);
 extern void fn_8004BDB4(void *, void *);
 extern void *fn_800651A8(void);
 extern void fn_800A2254(void *);
-extern void fn_8020CF34(void);
+extern int fn_8020CF34(void);
 extern void fn_8020D2A0(void *, int, void *, int);
 
 struct Vtbl800DDB4C {
@@ -55,11 +55,12 @@ struct Vtbl800DDB4C {
     void (*v2B)(void *, void *, int);
 };
 
-void fn_800DDB4C(char *self)
+int fn_800DDB4C(char *self)
 {
     int pad;
-    int r4;
+    int arg;
     int r3;
+    int r4;
     void *o;
     int s;
     int idx;
@@ -67,14 +68,16 @@ void fn_800DDB4C(char *self)
     struct Vtbl800DDB4C *vt;
 
     if (fn_80181F60((char *)fn_8005FE94(0) + 0x32030, 0x15f) == 0) {
-        return;
+        return 1;
     }
-    o = fn_8005631C(lbl_80557568, 4);
     s = (int)fn_8005631C(lbl_80557568, 0xf);
+    o = fn_8005631C(lbl_80557568, 4);
     fn_802BE78C();
     r3 = fn_802BF788(0x13, 0, -1);
-    if (o != 0 && s == 0) {
-        return;
+    if (o != 0 && s != 0) {
+        ;
+    } else {
+        return 1;
     }
     idx = (signed char)fn_80181F7C((char *)fn_8005FE94(0) + 0x32030, 0x320);
     vt = *(struct Vtbl800DDB4C **)(self + 0x4c);
@@ -91,7 +94,7 @@ void fn_800DDB4C(char *self)
             idx = 4;
             break;
         case 5:
-            vt->v0A(self + 0x4c, lbl_80464944 + 0x10e, 0);
+            vt->v0A(self + 0x4c, lbl_80464944 + 0x10e, 0x0);
             fn_80181F70((char *)fn_8005FE94(0) + 0x32030, 0x320, 6);
             idx = 6;
             break;
@@ -103,6 +106,21 @@ void fn_800DDB4C(char *self)
             break;
         }
     }
-    if (r3 != 0 || pad != 0) {
+    if (idx >= 1 && idx <= 2) {
+        if (vt->v0D(o) != 0) {
+            r4 = (int)fn_8004AF38(3);
+            vt->v2B(o, buf, r4);
+            fn_8007EA50(self + 0x4c, buf);
+        }
+    } else if (idx >= 3 && idx <= 7) {
+        if (r3 != 0) {
+            fn_8004BDB4(buf + 0x28, (char *)r3 + 0xc);
+            fn_8007E818(self + 0x4c, buf + 0xc);
+            fn_8007E914(self + 0x4c, buf);
+            fn_8007E62C(self + 0x4c);
+            fn_8031E4E8();
+            vt->v05(self + 0x4c);
+        }
     }
+    return 2;
 }
