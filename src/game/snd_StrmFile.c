@@ -8,7 +8,16 @@
 
 // --- auto/text_80292CDC.c
 #pragma push
-
+extern char lbl_8047E110[];
+extern char lbl_804AA5A8[];
+extern char lbl_804AA5D0[];
+extern char lbl_804AA620[];
+extern char lbl_80556598;
+extern char lbl_805565A0;
+extern char lbl_805565B0;
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
+extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
+extern void *memcpy(void *dst, const void *src, unsigned int n);
 #pragma pop
 
 // --- auto/text_80293054.c
