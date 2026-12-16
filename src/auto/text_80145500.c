@@ -28,7 +28,7 @@ extern "C" void fn_80145BC8(void *self, int a, int b, int c);
 extern "C" void fn_801457A8(void *self);
 extern "C" void fn_8015141C(void *p, int a, int b);
 extern "C" void fn_8014F704(void *p);
-extern "C" void fn_80151B38();
+extern "C" void fn_80151B38(void *p, float *pos, const char *fmt, ...);
 extern "C" void fn_8014D614(void *e, int a, int b);
 extern "C" void *fn_8014D6A0(void *e);
 extern "C" void *fn_800651A8(void);
