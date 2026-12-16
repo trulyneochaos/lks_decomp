@@ -4,8 +4,7 @@ typedef struct {
     float x, y, z;
 } Vec3;
 
-#pragma push
-#pragma pool_data off
+
 
 extern char lbl_80484138[];
 extern short lbl_8055AA38;
