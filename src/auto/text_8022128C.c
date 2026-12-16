@@ -21,69 +21,71 @@ extern float lbl_8055C6B8;
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void fn_803919C8(void *p, float, float, float);
-static void show(int type, char *buf)
-{
-    void *names[4];
-    *(void **)names = *(void **)(lbl_80475E00);
-    sprintf(buf, lbl_8049D6D8, names[type], names[1]);
-    if (lbl_805575D8 != 0)
-        lbl_805575D8(lbl_805575DC, buf);
-    OSReport(lbl_8049D6C8, buf);
-    OSReport(lbl_80555040);
-}
+
 int fn_8022128C(Arg *p, int sel)
 {
     float v0, v1, v2;
-    char buf[64];
-    void *names[4];
-    int *tbl = lbl_80475E00;
-    float f1;
+    char buf0[64], buf1[64], buf2[64], buf3[64];
+    void *names0[4], *names1[4], *names2[4], *names3[4];
+    void *node;
     if (sel != 4)
         return 0;
     if (p->type == 0) {
-        p = *(Arg **)&p->value;
+        node = *(void **)&p->value;
     } else {
-        *(void **)names = *(void **)tbl;
-        sprintf(buf, lbl_8049D6D8, names[p->type], names[1]);
+        names0[0] = *(void **)&lbl_80475E00[0];
+        names0[1] = *(void **)&lbl_80475E00[1];
+        names0[2] = *(void **)&lbl_80475E00[2];
+        names0[3] = *(void **)&lbl_80475E00[3];
+        sprintf(buf0, lbl_8049D6D8, names0[p->type], names0[1]);
         if (lbl_805575D8 != 0)
-            lbl_805575D8(lbl_805575DC, buf);
-        OSReport(lbl_8049D6C8, buf);
+            lbl_805575D8(lbl_805575DC, buf0);
+        OSReport(lbl_8049D6C8, buf0);
         OSReport(lbl_80555040);
-        p = 0;
+        node = 0;
     }
-    if (p[2].type == 1) {
-        v0 = p[2].value;
+    if (((Arg *)node)[1].type == 1) {
+        v0 = ((Arg *)node)[1].value;
     } else {
-        *(void **)names = *(void **)tbl;
-        sprintf(buf, lbl_8049D6D8, names[p[2].type], names[1]);
+        names1[0] = *(void **)&lbl_80475E00[0];
+        names1[1] = *(void **)&lbl_80475E00[1];
+        names1[2] = *(void **)&lbl_80475E00[2];
+        names1[3] = *(void **)&lbl_80475E00[3];
+        sprintf(buf1, lbl_8049D6D8, names1[((Arg *)node)[1].type], names1[1]);
         if (lbl_805575D8 != 0)
-            lbl_805575D8(lbl_805575DC, buf);
-        OSReport(lbl_8049D6C8, buf);
+            lbl_805575D8(lbl_805575DC, buf1);
+        OSReport(lbl_8049D6C8, buf1);
         OSReport(lbl_80555040);
         v0 = lbl_8055C6B8;
     }
-    if (p[3].type == 1) {
-        v1 = p[3].value;
+    if (((Arg *)node)[2].type == 1) {
+        v1 = ((Arg *)node)[2].value;
     } else {
-        *(void **)names = *(void **)tbl;
-        sprintf(buf, lbl_8049D6D8, names[p[3].type], names[1]);
+        names2[0] = *(void **)&lbl_80475E00[0];
+        names2[1] = *(void **)&lbl_80475E00[1];
+        names2[2] = *(void **)&lbl_80475E00[2];
+        names2[3] = *(void **)&lbl_80475E00[3];
+        sprintf(buf2, lbl_8049D6D8, names2[((Arg *)node)[2].type], names2[1]);
         if (lbl_805575D8 != 0)
-            lbl_805575D8(lbl_805575DC, buf);
-        OSReport(lbl_8049D6C8, buf);
+            lbl_805575D8(lbl_805575DC, buf2);
+        OSReport(lbl_8049D6C8, buf2);
         OSReport(lbl_80555040);
         v1 = lbl_8055C6B8;
     }
-    if (p[4].type == 1) {
-        v2 = p[4].value;
+    if (((Arg *)node)[3].type == 1) {
+        v2 = ((Arg *)node)[3].value;
     } else {
-        *(void **)names = *(void **)tbl;
-        sprintf(buf, lbl_8049D6D8, names[p[4].type], names[1]);
+        names3[0] = *(void **)&lbl_80475E00[0];
+        names3[1] = *(void **)&lbl_80475E00[1];
+        names3[2] = *(void **)&lbl_80475E00[2];
+        names3[3] = *(void **)&lbl_80475E00[3];
+        sprintf(buf3, lbl_8049D6D8, names3[((Arg *)node)[3].type], names3[1]);
         if (lbl_805575D8 != 0)
-            lbl_805575D8(lbl_805575DC, buf);
-        OSReport(lbl_8049D6C8, buf);
+            lbl_805575D8(lbl_805575DC, buf3);
+        OSReport(lbl_8049D6C8, buf3);
         OSReport(lbl_80555040);
         v2 = lbl_8055C6B8;
     }
-    fn_803919C8(p, v0, v1, v2);
+    fn_803919C8(node, v0, v1, v2);
     return 1;
 }
