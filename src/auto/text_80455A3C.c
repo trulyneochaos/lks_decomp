@@ -528,13 +528,18 @@ typedef struct {
     int atLarge;
 } LoadingTexture80455A3C;
 extern LoadingTexture80455A3C mLoadingTexture__Q34nw4r2ut10CharWriter;
+typedef struct {
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
+    unsigned char a;
+} Color80455A3C;
 void __ct__Q34nw4r2ut10CharWriterFv(void *self)
 {
     unsigned char *p = (unsigned char *)self;
     unsigned char obj0[4];
     unsigned char obj1[4];
     unsigned char *src;
-    int i;
 
     *(int *)(p + 0x0) = -1;
     *(int *)(p + 0x4) = -1;
@@ -548,6 +553,9 @@ void __ct__Q34nw4r2ut10CharWriterFv(void *self)
     p[0x43] = 0;
     *(float *)(p + 0x44) = lbl_8055F8E8;
     *(int *)(p + 0x48) = 0;
+
+    mLoadingTexture__Q34nw4r2ut10CharWriter.slot = -1;
+    mLoadingTexture__Q34nw4r2ut10CharWriter.texture = 0;
 
     obj0[0] = 0xff;
     obj0[1] = 0x80;
@@ -584,9 +592,11 @@ void __ct__Q34nw4r2ut10CharWriterFv(void *self)
     p[0x16] = src[2];
     p[0x17] = src[3];
 
-    for (i = 0; i < 4; i++) {
-        undef32:;
-    }
+    p[0xb] = (unsigned char)(p[0xb] * p[0x42] / 255);
+    p[0xf] = (unsigned char)(p[0xf] * p[0x42] / 255);
+    p[0x13] = (unsigned char)(p[0x13] * p[0x42] / 255);
+    p[0x17] = (unsigned char)(p[0x17] * p[0x42] / 255);
+
     fn_8006C694(self, obj1);
 
     *(float *)(p + 0x2c) = lbl_8055F8E8;
@@ -839,10 +849,10 @@ extern "C" float fn_80458518(unsigned char *p)
     *(unsigned int *)(buf + 0x58) = *(unsigned int *)(p + 0x58);
     *(unsigned int *)(buf + 0x5c) = *(unsigned int *)(p + 0x5c);
     *(unsigned int *)(buf + 0x60) = *(unsigned int *)(p + 0x60);
-    ret = fn_80458EB4(buf);
+    ret = fn_80458EB4(&buf[0]);
     *(float *)(p + 0x2c) = *(float *)(buf + 0x2c);
     *(float *)(p + 0x30) = *(float *)(buf + 0x30);
-    __dt__Q34nw4r2ut10CharWriterFv(buf, 0);
+    __dt__Q34nw4r2ut10CharWriterFv(&buf[0], 0);
     return ret;
 }
 #pragma pop
