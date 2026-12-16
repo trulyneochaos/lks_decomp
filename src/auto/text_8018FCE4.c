@@ -47,6 +47,12 @@ extern float lbl_8055B234;
 extern float lbl_8055B238;
 extern double lbl_8055B240;
 extern char lbl_8046E180[];
+static float sub_d(float a, float b) {
+    double da = a;
+    double db = b;
+    return (float)(da - db);
+}
+
 void fn_8018FCE4(struct S8018FCE4 *self) {
     if (self->field143D != 0) {
         if (self->field8 == 4) {
@@ -101,27 +107,33 @@ void fn_8018FCE4(struct S8018FCE4 *self) {
         }
         return;
     }
-    default:
-        return;
-    }
-    if (self->field8 == 5) {
+    case 4:
+        break;
+    case 5:
         fn_800F7C90(self->field10);
         self->field8 = 0;
+        break;
+    case 6:
+        break;
+    case 7:
+        break;
     }
-    if (self->field8 == 0) {
+    {
         char *ctx;
         ((void (*)(void *, int))fn_80158654)(0, 0);
         ctx = fn_80059AB4();
         fn_80090738(ctx + 0x164c, 1);
         fn_80090738(ctx + 0x1684, 1);
-        fn_802C7B48(ctx + 0x28f8, self->field1451);
+        fn_802C7B48(fn_80059AB4() + 0x28f8, self->field1451);
     }
     switch (self->field1430) {
     case 0:
         self->fieldC = 0xff;
         break;
     case 1: {
-        float f = 255.0f * ((float)(self->field1434 - 176) / (float)(self->field1438 - 176));
+        float a = (float)(self->field1434 - 176);
+        float b = (float)(self->field1438 - 176);
+        float f = 255.0f * (a / b);
         if (f < 0.0f)
             f = 0.0f;
         if (f > 255.0f)
@@ -136,7 +148,9 @@ void fn_8018FCE4(struct S8018FCE4 *self) {
         break;
     }
     case 2: {
-        float f = 255.0f * (1.0f - (float)(self->field1434 - 176) / (float)(self->field1438 - 176));
+        float a = (float)(self->field1434 - 176);
+        float b = (float)(self->field1438 - 176);
+        float f = 255.0f * (1.0f - (a / b));
         if (f < 0.0f)
             f = 0.0f;
         if (f > 255.0f)
