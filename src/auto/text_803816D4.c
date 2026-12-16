@@ -51,6 +51,18 @@ typedef struct {
     u16 field_10;
 } Hdr2;
 
+typedef struct {
+    char pad[0x10];
+    u16 cnt;
+} TblHdr;
+
+typedef struct {
+    char pad[0x10];
+    u16 cnt;
+    char pad2[0x10 - 2];
+    u32 ofs;
+} TblHdr2;
+
 extern int fn_80382680(void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80492304[];
