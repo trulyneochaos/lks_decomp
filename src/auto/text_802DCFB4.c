@@ -12,6 +12,7 @@ typedef struct {
 typedef struct {
     char pad[0x10];
     P3 pts[5];
+    char tail[0x18];
 } Buf802DCFB4;
 extern int fn_8012EDDC(void);
 extern float fn_80451478(float);
