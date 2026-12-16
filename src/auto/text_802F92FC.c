@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma inline_depth off
 #pragma use_lmw_stmw on
+#pragma push
+#pragma inline_depth on
 static inline int IsValidPtr(const void *p)
 {
     unsigned int v = (unsigned int)p;
