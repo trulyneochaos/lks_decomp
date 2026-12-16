@@ -51,7 +51,7 @@ typedef struct {
     f32 w;
 } V4;
 
-static inline int nw4r_ptr_ok3(const char *p)
+static inline int nw4r_ptr_ok3(char *p)
 {
     int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r3;
     r3 = ((unsigned)p & 0xFF000000) == 0x80000000;
