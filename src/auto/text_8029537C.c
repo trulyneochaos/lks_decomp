@@ -79,21 +79,24 @@ extern "C" int fn_8029537C(char *self)
     *(int *)(self + 0x150) = *(int *)(self + 0x144);
     {
         int state = OSDisableInterrupts();
-        int ok = 1;
+        int ok;
 
         if (*(unsigned char *)(self + 0x12b) == 0) {
+            ok = 0;
             for (i = 0; i < *(int *)(self + 0x82c); i++) {
                 if (fn_802928F4(*(void **)(self + 0x820)) != 0) {
                     ok = 1;
-                } else {
-                    q = self + 0x834;
-                    for (k = 0; k < i; k++) {
-                        fn_802929EC(*(void **)(self + 0x820), *(unsigned int *)(q));
-                        *(int *)(q) = 0;
-                        q += 0x34;
-                    }
+                    break;
+                }
+                q = self + 0x834;
+                for (k = 0; k < i; k++) {
+                    fn_802929EC(*(void **)(self + 0x820), *(unsigned int *)(q));
+                    *(int *)(q) = 0;
+                    q += 0x34;
                 }
             }
+        } else {
+            ok = 1;
         }
         if (ok == 0) {
             OSRestoreInterrupts(state);
