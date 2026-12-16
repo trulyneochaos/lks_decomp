@@ -727,38 +727,45 @@ extern void *lbl_80555138[];
 extern float lbl_8055E3B0, lbl_8055E3B4;
 extern double lbl_8055E3B8;
 extern void fn_8030103C(unsigned char *self, void *arg1, void *arg2, void *arg3);
+#pragma inline_depth off
 void fn_8030402C(unsigned char *self, void *arg1, void *arg2, void *arg3, void *arg4)
 {
     void *ptr;
     int num;
-    int ok;
+    unsigned int v;
 
     fn_8030103C(self, arg1, arg2, arg3);
-    if (arg2 == 0)
+    if (*(void **)arg2 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, &lbl_80556AA8);
-    num = *(int *)((char *)arg2 + 0x38);
-    ok = (num >= 0 && num <= 1);
-    if (!ok)
+    num = *(int *)((char *)*(void **)arg2 + 0x38);
+    if (num < 0 || num > 1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804ADE48, 0x3c, lbl_804ADE0A, (const char *)num, 0, 1);
     ptr = lbl_80555138[num];
-    if (arg2 == 0)
+    if (*(void **)arg2 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, &lbl_80556AA8);
     *(float *)(self + 0x18) = lbl_8055E3B0;
     *(float *)(self + 0x1c) = lbl_8055E3B4;
     *(float *)(self + 0x20) = lbl_8055E3B0;
-    *(float *)(self + 0x24) = (float)((double)(unsigned int)*(unsigned short *)((char *)arg2 + 0x30) - lbl_8055E3B8);
+    *(float *)(self + 0x24) = (float)((double)(unsigned int)*(unsigned short *)((char *)*(void **)arg2 + 0x30) - lbl_8055E3B8);
     *(void **)(self + 0x28) = ptr;
-    if (!IsValidPtrAT(ptr))
+    v = (unsigned int)ptr;
+    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+          ((v & 0xFFFFC000) == 0xE0000000)))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDFD, 0x6a, lbl_804ADDC8, (const char *)ptr);
-    *(void **)(self + 0x2c) = arg2;
+    *(void **)(self + 0x2c) = *(void **)arg2;
     *(void **)self = lbl_804AE290;
     *(void **)(self + 0x30) = arg4;
-    if (!IsValidPtrAT(self))
+    v = (unsigned int)self;
+    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+          ((v & 0xFFFFC000) == 0xE0000000)))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x25a, lbl_80489DFF + 0x12, (const char *)self);
     if (*(void **)(self + 0x30) != 0)
         fn_8030502C(self);
 }
-#pragma pop
 
 extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 extern float lbl_80556A68;
@@ -926,7 +933,26 @@ extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 // --- auto/text_803048C4.c
 #pragma push
 extern char lbl_80489DFF[];
+extern char lbl_80498BB4[];
+extern char lbl_80498B98[];
+extern char lbl_80498B88[];
+extern char lbl_804ADDB7[];
+extern char lbl_804ADD9D[];
+extern char lbl_804ADD8C[];
+extern char lbl_804ADD54[];
+extern char lbl_80497136[];
+extern char lbl_8049711C[];
+extern char lbl_80556AA8;
+extern char lbl_80556A40;
+extern char lbl_80556A98;
+extern char lbl_80554F0C;
+extern char lbl_80556AAC;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, int, int);
+extern unsigned short fn_80303FC8(void *);
+extern int fn_80337CD8(void *);
+extern int fn_80337B2C(void *, void **);
+extern void fn_802F92A8(void *out, void *arg);
 extern int fn_803012FC(unsigned char *self, int matId);
 #pragma inline_depth off
 typedef unsigned char u8;
