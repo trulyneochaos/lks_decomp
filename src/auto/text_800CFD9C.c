@@ -15,7 +15,7 @@ typedef struct Fn800CFD9CSelf {
     char pad[0x20];
     int unk20;
     int state;
-    int counter;
+    unsigned counter;
 } Fn800CFD9CSelf;
 
 extern void *lbl_80557568;
