@@ -18,7 +18,6 @@ extern "C" char lbl_804AA3CC[];
 extern "C" char lbl_804AA3A8[];
 extern "C" char lbl_804DFD78[];
 extern "C" char lbl_804DFD68[];
-extern "C" char lbl_80557AE8[];
 extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
 extern "C" void OSLockMutex(void *);
 extern "C" void OSUnlockMutex(void *);
