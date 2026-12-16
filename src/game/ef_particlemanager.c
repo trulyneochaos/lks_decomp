@@ -327,6 +327,31 @@ static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, 
     if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
     r10 = 0;
+    if (r10 != 0)
+        goto chk3;
+    if ((a & 0xF8000000) == 0x90000000u)
+        goto chk3;
+    r9 = 0;
+    if (r9 != 0)
+        goto chk4;
+    if ((a & 0xFF000000) == 0xC0000000u)
+        goto chk4;
+    r8 = 0;
+    if (r8 != 0)
+        goto chk5;
+    if ((a & 0xFF800000) == 0xC1000000u)
+        goto chk5;
+    r7 = 0;
+    if (r7 != 0)
+        goto chk6;
+    if ((a & 0xF8000000) == 0xD0000000u)
+        goto chk6;
+    r6 = 0;
+    if (r6 != 0)
+        goto chk7;
+    if ((a & 0xFFFFC000) == 0xE0000000u)
+        goto chk7;
+    r5 = 0;
 chk2:
     if (r10 != 0)
         goto chk3;
