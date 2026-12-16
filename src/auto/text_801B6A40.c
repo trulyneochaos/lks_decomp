@@ -39,6 +39,7 @@ int fn_801B6A40(char *self, int a, float *pos, float *dir, int obj)
     float mag;
     float ang;
     float a2;
+    int ret;
 
     if (pos[0] == lbl_8055B8B0 && pos[1] == lbl_8055B8B0) {
         if (obj == 0) {
@@ -53,15 +54,17 @@ int fn_801B6A40(char *self, int a, float *pos, float *dir, int obj)
         fn_8004BDB4(tmp, pos);
         a2 = lbl_8055B93C;
         ang = lbl_8055B8B0;
-        if (pos[0] == lbl_8055B8B0 && pos[1] == lbl_8055B8B0) {
+        if (!(pos[0] != lbl_8055B8B0 || pos[1] != lbl_8055B8B0)) {
             ang = lbl_8055B904;
         } else {
             ang = lbl_8055B904 * Atan2FIdx__Q24nw4r4mathFff(tmp[2], tmp[0]);
         }
-        a2 = lbl_8055B8FC * fn_801B4F40(pos);
+        a2 = fn_801B4F40(pos);
         s = lbl_8055B8D4 * a2;
         if (obj != 0 && fn_80160930((unsigned char *)obj) != 0) {
-            fn_8004BDB4(diff, tmp);
+            diff[0] = tmp[0];
+            diff[1] = tmp[1];
+            diff[2] = tmp[2];
             mag = PSVECMag(diff);
             fn_80072780(diff, diff);
             if (fn_80160938((char *)obj) != 0) {
@@ -83,12 +86,15 @@ int fn_801B6A40(char *self, int a, float *pos, float *dir, int obj)
                 }
             }
         }
+        ret = 0;
         if (!(ang < lbl_8055B900)) {
             goto done;
         }
         fn_8008D1F8((float *)(self + 4), pos[1], ang, s, lbl_8055B8B0);
-        return 1;
+        ret = 1;
+        return ret;
     }
 done:
-    return 0;
+    ret = 0;
+    return ret;
 }
