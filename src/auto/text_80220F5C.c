@@ -20,7 +20,7 @@ extern void* lbl_805575DC;
 extern void OSReport(const char* format, ...);
 extern int sprintf(char* str, const char* format, ...);
 extern void* fn_80391814(int, int, int, int, int);
-static void dump_bad(int type, char* buf)
+static inline void dump_bad(int type, char* buf)
 {
     Tbl80220F5C tbl = lbl_80475E00;
     sprintf(buf, lbl_8049D6D8, tbl.name[type]);
