@@ -49,6 +49,8 @@ extern "C" unsigned char fn_802A1F04(char *self)
     char *c = (char *)fn_8014C77C();
     unsigned char ret = 2;
     char buf[0x40];
+    char pack[0x54];
+    int info[2];
 
     switch (*(unsigned char *)(self + 0x18)) {
     case 0:
