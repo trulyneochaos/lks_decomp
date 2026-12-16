@@ -9,16 +9,15 @@ typedef struct AuxList {
 } AuxList;
 
 typedef struct AuxBlock {
-    char pad_0x0[0x54];
-    float cur;      /* 0x54 */
-    float target;   /* 0x58 */
-    int frame;      /* 0x5c */
-    int started;    /* 0x60 */
+    float cur;      /* 0x0 */
+    float target;   /* 0x4 */
+    int frame;      /* 0x8 */
+    int started;    /* 0xc */
 } AuxBlock;
 
 typedef struct AuxPlayer {
-    char pad_0x0[0x18];
-    AuxBlock block[3];        /* 0x18 */
+    char pad_0x0[0x54];
+    AuxBlock block[3];        /* 0x54 */
     char pad_0x84[0xb4 - 0x84];
     AuxList list[3];          /* 0xb4 */
     char pad_0xc0[0xf0 - 0xc0];
