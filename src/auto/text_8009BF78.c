@@ -8,6 +8,8 @@ extern unsigned char lbl_80557039;
 extern float lbl_80557678;
 extern float lbl_804D9980[];
 extern float lbl_80554F9C;
+extern char lbl_80497333[];
+extern char lbl_8049730C[];
 
 extern char *fn_80064C80(void *p, int a);
 extern void *fn_80090FAC(void);
