@@ -980,10 +980,6 @@ float fn_8044B590(void *self, unsigned short *str)
     }
 }
 
-extern int fn_8044B7C8(void*, void*, int, int);
-
-#define OUTSIDE_CLASS 1
-
 #pragma cplusplus on
 class Dim80449F6C {
 public:
@@ -1003,9 +999,6 @@ public:
     virtual int height();
 };
 typedef int (Dim80449F6C::*DimMethod80449F6C)();
-struct PMF2_80449F6C {
-    int a, b, c;
-};
 #pragma cplusplus reset
 int fn_8044BBA4(void *a, float *b, int c, int d)
 {
