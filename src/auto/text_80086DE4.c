@@ -30,9 +30,12 @@ typedef struct AnmBase {
 
 typedef struct AnmRefInfo {
     int unk0;
-    int unk8;
-    unsigned short unkC;
-    float unk10;
+    int p4;
+    int p8;
+    int pC;
+    int p10;
+    int p14;
+    int p18;
 } AnmRefInfo;
 
 typedef struct AnmRef {
