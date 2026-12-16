@@ -203,7 +203,7 @@ static void fillP(ParamT* first, ParamT* last)
             first->f4 = 0.0f;
             first->a8 = 0;
             first->ac = 0;
-            first = (ParamT*)((u8*)first + 16);
+            ++first;
         } while (first < last);
     }
 }
