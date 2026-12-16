@@ -38,10 +38,13 @@ static inline int IsValidPtrSet(const void *p)
              ((int)((unsigned int)p & 0xFFFFC000) == (int)0xE0000000));
 }
 
+typedef struct Buf160 {
+    char data[0x100];
+} Buf160;
+
 int fn_802369B4(char *self, int a, int b)
 {
     char buf[0x100];
-    char pad[0x150];
     char *p;
     char *name;
     float f;
