@@ -1,6 +1,8 @@
 // ef_drawstripestrategy.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 17 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+extern char lbl_804904A0[];
+
 // --- auto/text_8035FD34.c
 #pragma push
 
