@@ -1,5 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -29,8 +32,9 @@ int fn_8017D96C(char *arg0)
 {
     char *base;
     int amt;
+    float *v;
     float s;
-    float v[3];
+    float vv[3];
 
     base = fn_80169180();
     if (base == 0) {
@@ -63,7 +67,7 @@ int fn_8017D96C(char *arg0)
         fn_801703C8(arg0 + 0x8, *(u8 *)(base + 0x3910));
         break;
     case 8:
-        *(float *)(base + 0x38f0) = fn_8016F998(arg0 + 0x8) + lbl_8055C920;
+        *(float *)(base + 0x38f0) = lbl_8055C920 + fn_8016F998(arg0 + 0x8);
         break;
     case 9:
         *(float *)(base + 0x38f0) = lbl_8055C920;
@@ -90,17 +94,17 @@ int fn_8017D96C(char *arg0)
         fn_80341034(base + 0x80cc);
         break;
     case 17:
-        (*(void (**)(void *, int))(*(char **)(base + 0x8130) + 0x14))(base + 0x8130, 1);
+        (*(void (**)(char *, int))(*(char **)(base + 0x8130) + 0x14))(base + 0x8130, 1);
         break;
     case 18:
         s = fn_8016F998(arg0 + 0x8);
-        v[0] = s;
-        v[1] = fn_8016F998(arg0 + 0x10);
-        v[2] = lbl_8055AF60;
-        fn_80394C98(base + 0x8130, v);
+        *(float *)((char *)&vv[0] + 0) = s;
+        *(float *)((char *)&vv[0] + 4) = fn_8016F998(arg0 + 0x10);
+        *(float *)((char *)&vv[0] + 8) = lbl_8055AF60;
+        fn_80394C98(base + 0x8130, vv);
         break;
     case 19:
-        (*(void (**)(void *, int))(*(char **)(base + 0x8130) + 0x14))(base + 0x8130, 0);
+        (*(void (**)(char *, int))(*(char **)(base + 0x8130) + 0x14))(base + 0x8130, 0);
         break;
     case 20: {
         char *p = fn_800AEE70();
