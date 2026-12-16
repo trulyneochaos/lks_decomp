@@ -84,6 +84,4 @@ void fn_80238880(char *self)
     *(int *)(self + 0x10000 - 0x5f30) = fn_802B8174();
     fn_802F1FF4(self);
 }
-#pragma push
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
+
