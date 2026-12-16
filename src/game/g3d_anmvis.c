@@ -56,6 +56,32 @@ void fn_8030A330(unsigned char *self)
 
   SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
+
+void fn_8030A480(unsigned char *self, unsigned char *self2, unsigned char *arg3)
+{
+    register unsigned int p;
+    int a, b, c, d, e, f, g;
+    volatile int v;
+
+    p = (unsigned int)self;
+    a = (p & 0xFF000000) == 0x80000000;
+    b = (p & 0xFF800000) == 0x81000000;
+    c = (p & 0xF8000000) == 0x90000000;
+    d = (p & 0xFF000000) == 0xC0000000;
+    e = (p & 0xFF800000) == 0xC1000000;
+    f = (p & 0xF8000000) == 0xD0000000;
+    g = (p & 0xFFFFC000) == 0xE0000000;
+    v = a;
+    v = b;
+    v = c;
+    v = d;
+    v = e;
+    v = f;
+    v = g;
+    if (!(a || b || c || d || e || f || g))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048AC40, 0x5b, lbl_8048AC40 + 0xf, self);
+}
+
 #pragma pop
 
 void *fn_8030A6E8(AnmObj* pObj)
@@ -301,7 +327,14 @@ void fn_8030B528(unsigned char *self, float f)
 
 // --- auto/text_8030B918.c
 #pragma push
-
+static inline int IsValidPtr3(const void *p)
+{
+    unsigned long v = (unsigned long)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_8030BCC8.c
