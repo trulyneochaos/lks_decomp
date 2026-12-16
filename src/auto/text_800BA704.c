@@ -47,7 +47,7 @@ extern char *fn_800D73FC(char *, char *, void *, int, void *, float, float, floa
 extern int fn_800D718C(char *);
 extern void *fn_800D725C(int);
 extern float fn_8007235C(float);
-extern int fn_800D76FC(char *, float *);
+extern int fn_800D76FC(char *, void *);
 extern char *dtor_8004B678(char *, int);
 extern void *fn_8005631C(void *, int);
 extern int fn_8004EAE0(char *, char *);
