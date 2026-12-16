@@ -20,7 +20,6 @@ struct ArrEntry {
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
     static void *operator new[](unsigned long size) { return fn_8007342C(size, 0); }
     ~ArrEntry() {}
-    ArrEntry();
 };
 void fn_801073A8_dummy(void);
 extern "C" void *__end__catch(void *);
