@@ -34,8 +34,8 @@ struct VarStruct {
 };
 struct Script {
     void *vtbl;
-    char pad[0x8];
-    void *desc;
+    int pad4;
+    void *field8;
     void **slots;
     int next;
     void *unk14;
