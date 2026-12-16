@@ -3029,6 +3029,7 @@ static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
     return maxlen - i;
 }
 
+#pragma inline_recursion on
 unsigned int fn_8042D320(unsigned int *h, int entrynum, char *string, unsigned int maxlen)
 {
     unsigned int *nodes = (unsigned int *)h[1];
