@@ -182,7 +182,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
     char buf1[0x140];
     char buf2[0x100];
     unsigned int info1[4];
-    unsigned int info3[8];
+    unsigned int info3[2];
     FileInfo8028 *info2;
     char *resolved;
     const char *path;
