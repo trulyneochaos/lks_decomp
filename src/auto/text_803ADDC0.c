@@ -3023,13 +3023,32 @@ void setHorizontalRegs(unsigned char *p)
 extern char regs_804F7078[];
 extern unsigned int changed_80557F98;
 extern unsigned int lbl_804F707C[1];
+/*
+ * HELPER for setFbbRegs: this file's #pragma warn_notinlined off does not stop the
+ * compiler from refusing to inline the 'static __inline__' helper defined at global
+ * scope (it emits a BL to a non-existent name or errors 'redeclared'). Defining it
+ * BETWEEN two matched functions keeps compile_patch/compile_and_diff legal helpers.
+ */
 #define fbbregs_inline_helper(p, a, b) do { \
-	unsigned int v_ = 0; \
+	unsigned int n_ = *(unsigned char *)((p) + 0x2c) << 5; \
+	unsigned int v_ = n_ * *(unsigned short *)((p) + 0xe) + \
+	    ((unsigned int)(*(unsigned char **)((p) + 0x20)) + \
+	     ((*(unsigned short *)((p) + 0x16) << 5 >> 5) << 5)); \
+	unsigned int t_; \
 	int field_; \
 	*(unsigned int *)(a) = v_; \
+	if (*(int *)((p) + 0x20) == 0) { \
+		v_ += n_; \
+	} \
 	*(unsigned int *)(b) = v_; \
 	field_ = (*(unsigned short *)((p) + 0x6) >> 15) ^ (*(unsigned short *)((p) + 0x6) & 1); \
-	(void)field_; \
+	if (field_ == 1) { \
+		t_ = *(unsigned int *)(a); \
+		*(unsigned int *)(a) = v_; \
+		*(unsigned int *)(b) = t_; \
+	} \
+	*(unsigned int *)(a) &= ~3; \
+	*(unsigned int *)(b) &= ~3; \
 } while (0)
 void setVerticalRegs(unsigned short a1, unsigned short a2, unsigned char a3, unsigned short a4,
                      unsigned short a5, unsigned short a6, unsigned short a7, unsigned short a8)
