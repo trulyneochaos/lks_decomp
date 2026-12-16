@@ -51,7 +51,7 @@ char *fn_803002A0(Holder *self, char *dst, int key)
   }
   if (self->tbl != 0) {
     if (t == 0)
-      Panic__Q24nw4r2dbFPCciPCce(lbl_804AE1BB, 0x3e, lbl_804AE1A1, lbl_804A55B4, lbl_80556A78);
+      Panic__Q24nw4r2dbFPCciPCce(lbl_804AE1BB, 0x3e, lbl_804AE1A1, lbl_804A55B4, &lbl_80556A78);
     return self->tbl + t->idx * 16;
   }
   fn_8032C1C8(&t, dst, self->f);
