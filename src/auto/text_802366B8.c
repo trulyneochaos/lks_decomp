@@ -61,9 +61,7 @@ int fn_802366B8(char *self, int a)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804996AF, 0xd4, lbl_8049967C, self + 0x19b0);
         if (IsValidPtrSet(buf))
             Panic__Q24nw4r2dbFPCciPCce(lbl_8049966B, 0xd5, lbl_80499639, buf);
-        fn_80457D48(self + 0x19b0, buf, strlen(buf));
-        f = lbl_8055C960;
-        f += *(float *)(self + 0x1c);
+        f = lbl_8055C960 + fn_80457D48(self + 0x19b0, buf, strlen(buf));
         n = (u32)(f / *(float *)(self + 0x1c));
     }
     return i + n;
