@@ -35,8 +35,8 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 static inline int ptr_check_8034D5FC(unsigned int p)
 {
     int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r4 = 1;
-    if ((unsigned int)((p & 0x7FFFFFFFu) + 0x80000000u) != 0) {
-        if ((p & 0x7F000000u) == 0) r10 = (p & 0x7F800000u) == 0x7F000000u;
+    if ((int)((p & 0x7FFFFFFFu) + 0x80000000u) != 0) {
+        if ((int)((p & 0x7F000000u) + 0x7F000000u) == 0) r10 = 0;
     }
 
     if (r10 != 0) {
