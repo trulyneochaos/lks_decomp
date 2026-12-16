@@ -522,8 +522,6 @@ unsigned short fn_80303FC8(Outer *o)
     return o->p->v;
 }
 
-extern void fn_802F89E0(float *p, float x);
-extern void fn_8030502C(unsigned char *self);
 extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 extern float lbl_80556A68;
 extern "C" int __fpclassifyf(float);
