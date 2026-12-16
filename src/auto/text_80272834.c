@@ -198,13 +198,14 @@ typedef ParamT* ParamP;
 static void fillP(ParamT* first, ParamT* last)
 {
     if (first < last) {
+        u32 n = (u32)((u8*)last - (u8*)first) / 16;
         do {
             first->f0 = 0.0f;
             first->f4 = 0.0f;
             first->a8 = 0;
             first->ac = 0;
             ++first;
-        } while (first < last);
+        } while (--n != 0);
     }
 }
 
