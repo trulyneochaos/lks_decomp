@@ -31,7 +31,7 @@ typedef struct {
     void (*unk18)(void);
     void (*unk1c)(void);
     void (*unk20)(void);
-    void (*unk24)(void);
+    int (*unk24)(void);
 } Vtbl801C2064;
 
 extern float fn_80084CA0(void);
