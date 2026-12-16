@@ -132,9 +132,8 @@ struct Obj24C0 {
     virtual void v1ea(); virtual void v1eb(); virtual void v1ec(); virtual void v1ed();
     virtual void v1ee(); virtual void v1ef();
     virtual void sp(char *, int, char *);
-    char pad0[0x18];
     int id;
-    char pad1[0x1fc];
+    char pad1[0x1f8];
     unsigned int flags;
 };
 struct Mgr24C0 {
