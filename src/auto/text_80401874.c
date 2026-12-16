@@ -326,7 +326,7 @@ extern char *l2cu_find_lcb_by_handle(unsigned short);
 extern void l2c_csm_execute(void *, int, void *);
 extern void l2cu_release_lcb(void *);
 extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn();
+extern void l2cu_create_conn(void);
 extern int l2c_link_hci_disc_comp(unsigned short, int);
 extern void rfc_port_timer_start(unsigned char *, int);
 extern void* memcpy(void*, const void*, unsigned long);
@@ -2325,12 +2325,13 @@ void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned i
     unsigned char *base = hh_cb;
     unsigned char *p;
     int i;
-    int ok;
+    int ok = 1;
 
-    if (base[0x401] >= 4)
+    if (hh_cb[0x401] >= 4)
         ((void (*)(int, const char *, char *, unsigned int))LogMsg_2)(0x1e0003, lbl_804CB870 + 0x58, bd_addr, psm);
     for (i = 0; i < 0x10; i++) {
-        if (hh_cb[i * 0x34] && memcmp(bd_addr, hh_cb + i * 0x34 + 1, 6) == 0)
+        p = hh_cb + i * 0x34;
+        if (p[0] && memcmp(bd_addr, p + 1, 6) == 0)
             break;
     }
     if (i == 0x10) {
@@ -2338,7 +2339,6 @@ void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned i
         return;
     }
     p = hh_cb + i * 0x34;
-    ok = 1;
     if (psm == 0x13) {
         if (*(unsigned short *)(p + 0x14) == 0) {
             if (base[0x401] >= 2)
@@ -2347,6 +2347,7 @@ void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned i
         }
     } else if (psm == 6) {
         if (p[0x10] != 2) {
+            base = hh_cb;
             if (base[0x401] >= 2)
                 ((void (*)(int, const char *, int))LogMsg_1)(0x1e0001, lbl_804CB870 + 0xc0, p[0x10]);
             ok = 0;
@@ -2368,8 +2369,7 @@ void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned i
         p[0x12] = (unsigned char)psm;
         *(unsigned short *)(p + 0x1a) = 0x100;
         p[0x10] = 6;
-        btm_sec_mx_access_request(p + 1, 0x11, 0, 6, (*(unsigned short *)(p + 0x8) >> 15) ? 1 : 2,
-                                  hidh_sec_check_complete_term, 0);
+        btm_sec_mx_access_request(p + 1, 0x11, 0, 6, (p[8] & 2) ? 1 : 2, hidh_sec_check_complete_term, 0);
     } else {
         p[0x10] = 3;
         *(unsigned short *)(p + 0x16) = lcid;
