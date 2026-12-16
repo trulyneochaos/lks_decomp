@@ -20,8 +20,6 @@ public:
     virtual void vf13();
     virtual void vf14(char *, int);
     virtual int vf15();
-    virtual void vf16();
-    virtual void vf17();
 };
 #pragma cplusplus reset
 
@@ -44,14 +42,14 @@ extern void OSReport(const char *, ...);
 extern "C" int fn_800C34EC(char *self)
 {
     Camera935E0 *camera;
-    float tmp[3];
-    float v38[3];
-    char *dec;
     float v14[3];
-    float out[3];
+    float v8[3];
+    float v38[3];
     float v20[3];
     float v2c[3];
     float v44[3];
+    float *dec;
+    float v24[3];
     int ok;
 
     camera = (Camera935E0 *)fn_8005631C(lbl_80557568, 1);
@@ -63,20 +61,21 @@ extern "C" int fn_800C34EC(char *self)
         camera->vf14(lbl_8046361D + 0xc6, 0x11);
         camera->vf6(v38);
         camera->vf8(v44);
-        fn_8004CCE0(v14, lbl_805594C0, lbl_80559488, lbl_805594C0);
+        fn_8004CCE0(v8, lbl_805594C0, lbl_80559488, lbl_805594C0);
+        v14[0] = v8[0];
+        v14[1] = v8[1];
+        v14[2] = v8[2];
         fn_80050034(camera, v14);
         fn_8004BDB4(v20, v44);
         fn_80092BF0(v2c, v38, (float *)(self + 0x24), lbl_8055948C);
-        ok = fn_8008D1F8(v2c, v20[3], *(float *)(self + 0x30), lbl_805594C4, lbl_805594C8);
+        ok = fn_8008D1F8(v2c, v20[0], *(float *)(self + 0x30), lbl_805594C4, lbl_805594C8);
         if (fn_800BD534(PSVECSquareDistance(v2c, (float *)(self + 0x24))) < lbl_805594BC && ok != 0) {
-            *(float *)(self + 0x24) = *(float *)(self + 0x30);
-            camera->vf5(v2c);
-            camera->vf7(v20);
+            v24[0] = *(float *)(self + 0x30);
             *(unsigned char *)(self + 0x18) = 1;
         }
         if (*(short *)(self + 0x20) > 0x3c) {
             *(unsigned char *)(self + 0x18) = 1;
-            *(float *)(self + 0x24) = *(float *)(self + 0x30);
+            v24[0] = *(float *)(self + 0x30);
             OSReport(lbl_8046361D + 0x4b1);
         }
         camera->vf5(v2c);
