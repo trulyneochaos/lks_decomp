@@ -31,7 +31,7 @@ int fn_80122A28(char *self, int a, int type)
             result = *(int *)(self + ((type - 1) << 3) + 4);
         } else {
             t = lbl_80466690;
-            sprintf(out, lbl_8049D6D8, t.n[w]);
+            sprintf(out, lbl_8049D6D8, t.n[w], t.n[0]);
             if (lbl_805575D8 != 0) {
                 ((void (*)(void *, char *))lbl_805575D8)((void *)lbl_805575DC, out);
             }
