@@ -7,7 +7,9 @@ typedef struct {
     /* 0x000 */ void *vtable;
     /* 0x004 */ char unk004[0x08];
     /* 0x00C */ f32 f_0c;
-    /* 0x010 */ char unk010[0xc0];
+    /* 0x010 */ char unk010[0xb0];
+    /* 0x0C0 */ u32 f_0c0;
+    /* 0x0C4 */ char unk0c4[0x0c];
     /* 0x0D0 */ u8 f_0d0;
     /* 0x0D1 */ u8 f_0d1;
     /* 0x0D2 */ char unk0d2[0x2d6];
@@ -60,7 +62,6 @@ void fn_801C5204(Obj801C *self)
     f32 v;
     f32 v2;
     char *p;
-    Arr801C *arr;
 
     a = fn_80079CF8(lbl_804D8578, 0, 4);
     b = fn_80079CF8(lbl_804D8578, 0, 4);
@@ -159,15 +160,30 @@ void fn_801C5204(Obj801C *self)
     }
 
     if (flag != 0) {
-        fn_80068F8C(&self->unk010[0]);
-        v = fn_80068F94();
-        fn_80068F8C(&self->unk010[0]);
-        v2 = fn_80068F94();
-        v = v + 0.0f;
-        v = v - 0.0f;
-        arr = (Arr801C *)(void *)self;
-        if (*(u8 *)((char *)arr + 0x3fc) != 0) {
-            (void)v;
+        {
+            u8 e[5];
+            f32 f1, f2;
+            fn_80068F8C(&self->unk010[0]);
+            v = fn_80068F94();
+            fn_80068F8C(&self->unk010[0]);
+            v2 = fn_80068F94();
+            e[0] = 3; e[1] = 9; e[2] = 1; e[3] = 0x15; e[4] = 0x15;
+            f1 = v2 + 1.0f;
+            f2 = v + 1.0f - 2.0f;
+            if (self->unk3a8[0x50] != 0 /* placeholder */) {
+            }
+            if (*(u8 *)((char *)self + 0x3fc) != 0 && *(u8 *)(*(void **)((char *)self + 0x3fc)) != 0
+                && self->f_1010 < 0x32) {
+                char *dst = (char *)self + self->f_1010 * 16;
+                dst[0xd8] = e[0];
+                dst[0xd9] = e[1];
+                dst[0xda] = e[2];
+                dst[0xdb] = e[3];
+                dst[0xdc] = e[4];
+                *(f32 *)(dst + 0xe0) = f2;
+                *(f32 *)(dst + 0xe4) = f1;
+                self->f_1010 = self->f_1010 + 1;
+            }
         }
     }
 }
