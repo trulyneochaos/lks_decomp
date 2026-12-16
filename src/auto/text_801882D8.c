@@ -12,6 +12,10 @@ void GXSetVtxAttrFmt(int, int, int, int, int);
 void GXBegin(int, int, int);
 void GXSetVtxDescv(void *);
 void GXSetVtxAttrFmtv(int, void *);
+typedef struct {
+    float x, y, z;
+} Vec3;
+extern const Vec3 lbl_8046DD28_V[9];
 void fn_801882D8(float r, float g, float b, float a)
 {
     volatile float *position = (volatile float *)0xcc008000;
