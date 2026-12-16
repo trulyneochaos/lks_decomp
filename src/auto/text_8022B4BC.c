@@ -28,6 +28,22 @@ typedef struct {
 } Obj;
 void fn_8022B4BC(Obj *self);
 
+static inline int ptrIsValid(const void *p)
+{
+    unsigned int v = (unsigned int)p;
+    int c0, c1, c2, c3, c4, c5, c6;
+
+    c0 = c1 = c2 = c3 = c4 = c5 = c6 = 1;
+    if ((v & 0xFF000000) == 0x80000000 || (v & 0xFF800000) == 0x81000000) c0 = 0;
+    if (!c0 && (v & 0xF8000000) == 0x90000000) c1 = 0;
+    if (!c1 && (v & 0xFF000000) == 0xC0000000) c2 = 0;
+    if (!c2 && (v & 0xFF800000) == 0xC1000000) c3 = 0;
+    if (!c3 && (v & 0xF8000000) == 0xD0000000) c4 = 0;
+    if (!c4 && (v & 0xFFFFC000) == 0xE0000000) c5 = 0;
+    if (!c5 && (v & 0xBF000000) == 0x40000000) c6 = 0;
+    return c6;
+}
+
 void fn_8022B4BC(Obj *self)
 {
     char buf[0x38];
