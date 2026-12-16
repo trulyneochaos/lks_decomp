@@ -152,7 +152,7 @@ int fn_80282194(char *self, char *name)
 
 // --- auto/text_80282194.c
 #pragma push
-static int check819(unsigned char *p, unsigned char *end, int line)
+static inline int check819(unsigned char *p, unsigned char *end, int line)
 {
     if (p >= end) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, line, lbl_8047BA5C + 0x80);
