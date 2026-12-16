@@ -171,52 +171,54 @@ typedef struct AXFX_BUFFERUPDATE {
 } AXFX_BUFFERUPDATE;
 
 typedef struct AXFX_REVERBHI_EXP {
-    float* earlyLine[3];
+    int* earlyLine[3];
     unsigned int earlyPos[3];
     unsigned int earlyLength;
     unsigned int earlyMaxLength;
-    float earlyCoef[3];
+    int earlyCoef[3];
 
-    float* preDelayLine[3];
+    int* preDelayLine[3];
     unsigned int preDelayPos;
     unsigned int preDelayLength;
     unsigned int preDelayMaxLength;
 
-    float* combLine[3][3];
+    int* combLine[3][3];
     unsigned int combPos[3];
     unsigned int combLength[3];
     unsigned int combMaxLength[3];
-    float combCoef[3];
+    int combCoef[3];
 
-    float* allpassLine[3][2];
+    int* allpassLine[3][2];
     unsigned int allpassPos[2];
     unsigned int allpassLength[2];
     unsigned int allpassMaxLength[2];
 
-    float* lastAllpassLine[3];
+    int* lastAllpassLine[3];
     unsigned int lastAllpassPos[3];
     unsigned int lastAllpassLength[3];
     unsigned int lastAllpassMaxLength[3];
 
-    float allpassCoef;
-    float lastLpfOut[3];
-    float lpfCoef;
+    int allpassCoef;
+    int lastLpfOut[3];
+    int lpfCoef;
     unsigned int active;
     unsigned int earlyMode;
-    float preDelayTimeMax;
-    float preDelayTime;
+    int preDelayTimeMax;
+    int preDelayTime;
     unsigned int fusedMode;
-    float fusedTime;
-    float coloration;
-    float damping;
-    float crosstalk;
-    float earlyGain;
-    float fusedGain;
+    int fusedTime;
+    int coloration;
+    int damping;
+    int crosstalk;
+    int earlyGain;
+    int fusedGain;
     AXFX_BUS* busIn;
     AXFX_BUS* busOut;
-    float outGain;
-    float sendGain;
+    int outGain;
+    int sendGain;
 } AXFX_REVERBHI_EXP;
+
+static __inline__ int prodf(int a, int b) { return (a * b) >> 7; }
 typedef struct {
     int f00;
     int f04;
@@ -2026,6 +2028,129 @@ void fn_803BA0F8(int *p)
         p[2] = 0;
     }
     OSRestoreInterrupts(e);
+}
+
+void fn_803BA1A4(int* p, void* u_q)
+{
+    int* u = (int*)u_q;
+    unsigned int i, j, k;
+    int* busParam[3];
+    int sp6C[3];
+    int sp60[3];
+    int* busIn[3];
+    int* busOut[3];
+    int sp40, sp3C;
+    int* earlyLine;
+    int* allpassLine;
+    int* preDelayLine;
+    int* combLine;
+    int sp34, acc, tmp, ap;
+    int allpassCoef, lpfCoef, sp20, sp18, sp14;
+    int sp10, spC, sp8;
+    AXFX_BUFFERUPDATE* uu = (AXFX_BUFFERUPDATE*)u_q;
+
+    if (p[0xd]) {
+        p[0xd] &= ~1;
+        return;
+    }
+    busParam[0] = (int*)uu->left;
+    busParam[1] = (int*)uu->right;
+    busParam[2] = (int*)uu->surround;
+    if (p[0x12]) {
+        busIn[0] = (int*)((int*)p[0x12])[0];
+        busIn[1] = (int*)((int*)p[0x12])[1];
+        busIn[2] = (int*)((int*)p[0x12])[2];
+    }
+    if (p[0x13]) {
+        busOut[0] = (int*)((int*)p[0x13])[0];
+        busOut[1] = (int*)((int*)p[0x13])[1];
+        busOut[2] = (int*)((int*)p[0x13])[2];
+    }
+    sp20 = 0x80 - p[0x2a];
+    lpfCoef = p[0x2a];
+    allpassCoef = p[0x2b];
+    sp18 = p[0x24];
+    sp14 = p[0x1c];
+    for (i = 0; i < 0x60; i++) {
+        for (j = 0; j < 3; j++) {
+            if (p[0x12]) {
+                sp40 = busParam[j][0] + busIn[j][0];
+                busIn[j]++;
+            } else {
+                sp40 = busParam[j][0];
+            }
+            earlyLine = (int*)p[j];
+            sp3C = (p[8] * earlyLine[p[3]]) + (p[9] * earlyLine[p[4]]) + (p[0xa] * earlyLine[p[5]]);
+            earlyLine[p[5]] = sp40;
+            if (p[0x10]) {
+                preDelayLine = (int*)p[0xb + j];
+                sp34 = preDelayLine[p[0xe]];
+                preDelayLine[p[0xe]] = sp40;
+            } else {
+                sp34 = sp40;
+            }
+            acc = 0;
+            for (k = 0; k < 3; k++) {
+                combLine = (int*)p[0x11 + j * 3 + k];
+                tmp = combLine[p[0x1a + k]];
+                combLine[p[0x1a + k]] = sp34 + prodf(tmp, p[0x23 + k]);
+                acc += tmp;
+            }
+            for (k = 0; k < 2; k++) {
+                allpassLine = (int*)p[0x26 + j * 2 + k];
+                tmp = allpassLine[p[0x2c + k]];
+                ap = acc + prodf(tmp, allpassCoef);
+                allpassLine[p[0x2c + k]] = ap;
+                acc = tmp - prodf(ap, allpassCoef);
+            }
+            tmp = prodf(sp20, acc) + prodf(lpfCoef, p[0x3f + j]);
+            p[0x3f + j] = tmp;
+            allpassLine = (int*)p[0x32 + j];
+            tmp = allpassLine[p[0x35 + j]];
+            ap = tmp + prodf(tmp, allpassCoef);
+            allpassLine[p[0x35 + j]] = ap;
+            sp60[j] = tmp - prodf(ap, allpassCoef);
+            if (++p[0x35 + j] >= p[0x38 + j]) {
+                p[0x35 + j] = 0;
+            }
+            sp60[j] = prodf(sp60[j], sp18);
+            sp60[j] += sp3C;
+        }
+        sp10 = sp60[1] + sp60[2];
+        spC = sp60[0] + sp60[2];
+        sp8 = sp60[0] + sp60[1];
+        sp6C[0] = sp60[0] + prodf(sp10, sp14);
+        sp6C[1] = sp60[1] + prodf(spC, sp14);
+        sp6C[2] = sp60[2] + prodf(sp8, sp14);
+        *busParam[0]++ = prodf(sp6C[0], p[0x50]);
+        *busParam[1]++ = prodf(sp6C[1], p[0x50]);
+        *busParam[2]++ = prodf(sp6C[2], p[0x50]);
+        if (p[0x13]) {
+            *busOut[0]++ = prodf(sp6C[0], p[0x51]);
+            *busOut[1]++ = prodf(sp6C[1], p[0x51]);
+            *busOut[2]++ = prodf(sp6C[2], p[0x51]);
+        }
+        for (k = 0; k < 3; k++) {
+            if (++p[3 + k] >= p[6]) {
+                p[3 + k] = 0;
+            }
+        }
+        if (p[0x10]) {
+            if (++p[0xe] >= p[0xf]) {
+                p[0xe] = 0;
+            }
+        }
+        for (k = 0; k < 3; k++) {
+            if (++p[0x1a + k] >= p[0x1d + k]) {
+                p[0x1a + k] = 0;
+            }
+        }
+        for (k = 0; k < 2; k++) {
+            if (++p[0x2c + k] >= p[0x2e + k]) {
+                p[0x2c + k] = 0;
+            }
+        }
+    }
 }
 
 extern float lbl_8055F00C, lbl_8055F010, lbl_8055F014, lbl_8055F018;
