@@ -29,16 +29,17 @@ int fn_8020EA58(Parser *p, u8 *s)
     int i;
     int found;
     char *five[5];
-    char *a0;
+    char **t;
+    char *cp;
     u8 *q;
     s8 c;
 
     if (s == p->ptr)
         return 0;
     p->ptr = s;
-    n = ((s[0] >> 7) & 1) + 1;
+    n = ((u32)s[0] >> 7) + 1;
     found = 0;
-    if ((u32)(n - 1) <= 1) {
+    if ((u32)(n - 1) < 2) {
         c = (s8)s[0];
         if (c == 0) {
             p->state = 3;
@@ -50,7 +51,8 @@ int fn_8020EA58(Parser *p, u8 *s)
             for (i = 0; i < 5; i++)
                 five[i] = lbl_80474980[i];
             for (i = 0; i < 5; i++) {
-                if (c == *five[i]) {
+                cp = five[i];
+                if (c == *cp) {
                     found = 1;
                     break;
                 }
@@ -58,11 +60,12 @@ int fn_8020EA58(Parser *p, u8 *s)
         }
     } else {
         char *arr[3];
+        t = lbl_80474998;
         for (i = 0; i < 3; i++)
-            arr[i] = lbl_80474998[i * 2];
+            arr[i] = t[i * 2];
         for (i = 0; i < 3; i++) {
-            a0 = arr[i];
-            if ((s8)s[0] == a0[0] && (s8)s[1] == a0[1]) {
+            cp = arr[i];
+            if ((s8)s[0] == cp[0] && (s8)s[1] == cp[1]) {
                 found = 1;
                 break;
             }
