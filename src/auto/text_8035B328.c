@@ -12,7 +12,8 @@ extern float lbl_8055EAD8;
 typedef float fn_8035B328_v2sf __attribute__((mode(V2SF)));
 static inline void fn_8035B328_vsub(Vec3x *out, const Vec3x *a, const Vec3x *b)
 {
-    *(fn_8035B328_v2sf *)&out->x = *(const fn_8035B328_v2sf *)&a->x - *(const fn_8035B328_v2sf *)&b->x;
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
     out->z = a->z - b->z;
 }
 static inline int fn_8035B328_norm(Vec3x *v)
