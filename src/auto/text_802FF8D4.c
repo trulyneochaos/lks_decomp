@@ -4,6 +4,23 @@ typedef struct Obj {
   void **vtbl;
 } Obj;
 
+typedef struct Color4 {
+  unsigned char r, g, b, a;
+} Color4;
+
+typedef struct Res {
+  int id;
+  float x, y;
+  Color4 col;
+} Res;
+
+typedef struct Dst {
+  int id;
+  float x, y;
+  int pad[2];
+  Color4 col;
+} Dst;
+
 static inline int fn_802FF8D4_IsValid(unsigned int p)
 {
   int f = 1, e = 1, d = 1, c = 1, b = 1, a = 1;
