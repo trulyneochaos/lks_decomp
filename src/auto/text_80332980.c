@@ -152,4 +152,3 @@ int fn_80332980(void *self)
 
     return 1;
 }
-#pragma use_lmw_stmw on
