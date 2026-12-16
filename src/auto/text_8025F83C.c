@@ -12,3 +12,114 @@ static inline float i32_to_float(int v, const double *base)
     c.w[0] = v ^ 0x80000000;
     return (float)c.d - *base;
 }
+
+extern int fn_80231630(void *);
+
+extern void *fn_800AEE70(void);
+extern void *fn_800B3E98(void *base, int id);
+extern void fn_800EC8F4(void *obj, float *out);
+extern void *fn_800EC4AC(void *obj);
+extern float PSVECSquareDistance(const float *a, const float *b);
+extern void fn_80263D64(float *out, char *self, unsigned short v);
+extern int fn_80231630(void *buf);
+extern int fn_801217F0(void *p);
+extern int fn_8012EDDC(void);
+extern float lbl_8055CB14;
+extern float lbl_8055CBDC;
+extern float lbl_8055CBE0;
+extern double lbl_8055CB30;
+extern void *jumptable_804A8860[];
+int fn_8025F83C(char *self, void **buf, int n)
+{
+    int i;
+    void *obj;
+    float f0, f1;
+    float vec[3];
+    int buf8[2];
+    unsigned char kind;
+
+    if (n == 0) {
+        return -1;
+    }
+    kind = *(unsigned char *)(self + 0x70b);
+    if (kind > 6) {
+        goto def;
+    }
+    switch (kind) {
+    case 0:
+        f0 = lbl_8055CBDC;
+        for (i = 0; i < n; i++) {
+            obj = fn_800B3E98(fn_800AEE70(), *(int *)buf[i]);
+            fn_800EC8F4(obj, vec);
+            f1 = PSVECSquareDistance(vec, (float *)(self + 0x4b4));
+            fn_80263D64((float *)&buf8, self, *(unsigned short *)(self + 0x5de));
+            if (buf8[0] != 0 && fn_80231630(&buf8) == 3) {
+                if (*(int *)((char *)obj + 8) == 2) {
+                    if (fn_801217F0(obj) == *(int *)(self + 0x18)) {
+                        f1 += *(float *)(self + 0x65c) * *(float *)(self + 0x65c);
+                    }
+                }
+            }
+            if (f0 > f1) {
+                f0 = f1;
+            }
+        }
+        break;
+    case 1:
+        f0 = lbl_8055CB14;
+        for (i = 0; i < n; i++) {
+            obj = fn_800B3E98(fn_800AEE70(), *(int *)buf[i]);
+            fn_800EC8F4(obj, vec);
+            f1 = PSVECSquareDistance(vec, (float *)(self + 0x4b4));
+            if (f0 < f1) {
+                f0 = f1;
+            }
+        }
+        break;
+    case 2:
+        f0 = lbl_8055CBE0;
+        for (i = 0; i < n; i++) {
+            obj = fn_800B3E98(fn_800AEE70(), *(int *)buf[i]);
+            f1 = i32_to_float((*(int (**)(void))(*(char **)fn_800EC4AC(obj) + 0xd4))(), &lbl_8055CB30);
+            if (f0 > f1) {
+                f0 = f1;
+            }
+        }
+        break;
+    case 3:
+        f0 = lbl_8055CB14;
+        for (i = 0; i < n; i++) {
+            obj = fn_800B3E98(fn_800AEE70(), *(int *)buf[i]);
+            f1 = i32_to_float((*(int (**)(void))(*(char **)fn_800EC4AC(obj) + 0xd4))(), &lbl_8055CB30);
+            if (f0 < f1) {
+                f0 = f1;
+            }
+        }
+        break;
+    case 4:
+        f0 = lbl_8055CBE0;
+        for (i = 0; i < n; i++) {
+            obj = fn_800B3E98(fn_800AEE70(), *(int *)buf[i]);
+            f1 = (*(float (**)(void))(*(char **)fn_800EC4AC(obj) + 0xdc))();
+            if (f0 > f1) {
+                f0 = f1;
+            }
+        }
+        break;
+    case 5:
+        f0 = lbl_8055CB14;
+        for (i = 0; i < n; i++) {
+            obj = fn_800B3E98(fn_800AEE70(), *(int *)buf[i]);
+            f1 = (*(float (**)(void))(*(char **)fn_800EC4AC(obj) + 0xdc))();
+            if (f0 < f1) {
+                f0 = f1;
+            }
+        }
+        break;
+    default:
+    def:
+        obj = buf[fn_8012EDDC() % (unsigned int)n];
+        return (char *)obj + 1 == 0 ? -1 : (int)obj;
+    }
+    return -1;
+}
