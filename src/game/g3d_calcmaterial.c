@@ -39,6 +39,42 @@ extern void fn_80309E14(void *, void *, unsigned int);
 extern void fn_802FC504(void *, void *, unsigned int);
 extern void fn_80333370(void *, int);
 extern void fn_803332F0(void *, int);
+static inline char *AssertTexCM(void *p, int ofs)
+{
+    if (((u32)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
+    return (char *)p + ofs;
+}
+static inline char *AssertMtxCM(void *p, int ofs)
+{
+    if (((u32)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049832E, 0x28, lbl_80498308);
+    return (char *)p + ofs;
+}
+static inline char *AssertTlutCM(void *p, int ofs)
+{
+    if (((u32)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804982C2, 0x6b, lbl_8049829C);
+    return (char *)p + ofs;
+}
+static inline char *AssertResMatCM(void *p, int ofs)
+{
+    if (((u32)((char *)p + ofs) & 0x1f) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AE768, 0x19d, lbl_804AE740);
+    return (char *)p + ofs;
+}
+static inline char *AssertResMdlCM(void *p, int ofs)
+{
+    if (((u32)((char *)p + ofs) & 0x1f) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498256, 0x17a, lbl_8049822F);
+    return (char *)p + ofs;
+}
+static inline char *AssertVtxPosCM(void *p, int ofs)
+{
+    if (((u32)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049821F, 0x1d1, lbl_804981F9);
+    return (char *)p + ofs;
+}
 static inline int IsValidPtrCM(const void *p)
 {
     u32 v = (u32)p;
@@ -49,3 +85,80 @@ static inline int IsValidPtrCM(const void *p)
 }
 #pragma pop
 
+void fn_8030C2AC(unsigned char *self, unsigned char *arg1, unsigned char *arg2, unsigned char *arg3)
+{
+    unsigned int cnt;
+    unsigned int i;
+
+    if (*(int *)self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B190, 0x2c, lbl_8048B190 + 0x15, self);
+    cnt = fn_80337CD8(self);
+    for (i = 0; i < cnt; i++) {
+        unsigned int node = (unsigned int)fn_80337C4C(self, i);
+        if (arg1 && fn_803011A4(arg1, i)) {
+            unsigned char *p = (unsigned char *)node;
+            unsigned int x = 0;
+            unsigned int r;
+            r = (*(unsigned int (**)(unsigned char *, unsigned int *, unsigned int))(*(unsigned char **)arg1 + 0x38))(arg1, &x, i);
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if ((unsigned int)(p + 0x144) & 3)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if ((unsigned int)(p + 0x40) & 3)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049832E, 0x28, lbl_80498308);
+            fn_80305444(p + 0x40, p + 0x144, (void *)r);
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if ((unsigned int)(p + 0x40) & 3)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049832E, 0x28, lbl_80498308);
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if ((unsigned int)(p + 0x144) & 3)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
+        }
+        if (arg2 && fn_80305A68(arg2, i)) {
+            unsigned int node2 = 0;
+            unsigned char *p = (unsigned char *)node;
+            unsigned int x = 0;
+            unsigned int r;
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if ((unsigned int)(p + 0x1a8) & 3)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804982C2, 0x6b, lbl_8049829C);
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if (*(int *)(p + 0x3c) != 0)
+                node2 = node + *(int *)(p + 0x3c);
+            else
+                node2 = 0;
+            if ((node2 + 0xa0) & 0x1f)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AE768, 0x19d, lbl_804AE740);
+            r = (*(unsigned int (**)(unsigned char *, unsigned int *, unsigned int))(*(unsigned char **)arg2 + 0x38))(arg2, &x, i);
+            fn_80309E14((void *)(node2 + 0xa0), (void *)(node + 0x1a8), r);
+            fn_80333370((void *)(node2 + 0x1a8), 0);
+        }
+        if (arg3 && fn_802FA3EC(arg3, i)) {
+            unsigned int node2 = 0;
+            unsigned char *p = (unsigned char *)node;
+            unsigned int x = 0;
+            unsigned int r;
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if (*(int *)(p + 0x3c) != 0)
+                node2 = node + *(int *)(p + 0x3c);
+            else
+                node2 = 0;
+            if ((node2 + 0x20) & 0x1f)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80498256, 0x17a, lbl_8049822F);
+            if (!p)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80556B18);
+            if ((node + 0x3f0) & 3)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049821F, 0x1d1, lbl_804981F9);
+            r = (*(unsigned int (**)(unsigned char *, unsigned int *, unsigned int))(*(unsigned char **)arg3 + 0x38))(arg3, &x, i);
+            fn_802FC504((void *)(node2 + 0x20), (void *)(node + 0x3f0), r);
+            fn_803332F0((void *)(node2 + 0x20), 0);
+        }
+    }
+}
