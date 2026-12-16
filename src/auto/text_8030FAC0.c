@@ -11,7 +11,7 @@ typedef v2sf __vec2 __attribute__((vector_size(8)));
 typedef v2sf v2sf2;
 #pragma ppc_ps on
 
-static inline __vec2 ps_merge00(__vec2 a, __vec2 b)
+static inline f32x2 ps_merge00(f32x2 a, f32x2 b)
 {
     return __builtin_shufflevector(a, b, 0, 2);
 }
