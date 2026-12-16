@@ -1,2 +1,63 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct Vec3 { float x, y, z; } Vec3;
+
+typedef struct Obj {
+    void (*v00)(struct Obj *);
+    void (*v04)(struct Obj *);
+    void (*v08)(struct Obj *);
+    void (*v0c)(struct Obj *);
+    void (*v10)(struct Obj *);
+    void (*v14)(struct Obj *);
+    void (*v18)(struct Obj *, Vec3 *);
+    void (*v1c)(struct Obj *);
+    void *(*v20)(struct Obj *, void *, void *);
+    void *(*v24)(struct Obj *);
+    void *(*v28)(struct Obj *);
+    void *(*v2c)(struct Obj *);
+    void *(*v30)(struct Obj *);
+    void *(*v34)(struct Obj *);
+    void *(*v38)(struct Obj *);
+    void *(*v3c)(struct Obj *);
+    void *(*v40)(struct Obj *);
+    void *(*v44)(struct Obj *);
+    void *(*v48)(struct Obj *);
+    void *(*v4c)(struct Obj *);
+    void *(*v50)(struct Obj *);
+    void *(*v54)(struct Obj *);
+    void *(*v58)(struct Obj *);
+    void *(*v5c)(struct Obj *);
+    void *(*v60)(struct Obj *);
+    void *(*v64)(struct Obj *);
+    void *(*v68)(struct Obj *);
+    void *(*v6c)(struct Obj *);
+    void *(*v70)(struct Obj *);
+    void *(*v74)(struct Obj *);
+    void *(*v78)(struct Obj *);
+    void *(*v7c)(struct Obj *);
+    void *(*v80)(struct Obj *);
+    void *(*v84)(struct Obj *);
+    void *(*v88)(struct Obj *);
+    void *(*v8c)(struct Obj *);
+    void *(*v90)(struct Obj *);
+    void *(*v94)(struct Obj *);
+    void *(*v98)(struct Obj *);
+    void *(*v9c)(struct Obj *);
+    void *(*va0)(struct Obj *);
+    void *(*va4)(struct Obj *);
+    void *(*va8)(struct Obj *);
+    void *(*vac)(struct Obj *, void *, void *);
+    void *(*vb0)(struct Obj *);
+} Obj;
+
+extern void fn_80341FEC(void *);
+extern void *fn_80341FF0(void *);
+extern int fn_800EC544(void *);
+extern void *fn_800AEE70(void);
+extern void *fn_800B3CE4(void *, int);
+extern void *fn_80050844(void *, int);
+extern void PSVECNormalize(Vec3 *in, Vec3 *out);
+extern float fn_800E7F98(Vec3 *out, Vec3 *a, Vec3 *b, Vec3 *c, int flags, float f);
+extern void fn_8007EA50(void *, void *);
+extern void fn_8004C018(void *);
+extern float lbl_8055A400;
