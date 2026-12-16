@@ -41,7 +41,7 @@ int fn_801E9824(char *self, int n)
     if (*(int *)(self + 8) == 0) {
         b = *(int *)(self + 0xc);
     } else {
-        names1 = *(T4 *)lbl_804734A0;
+        names1 = *(T4 *)&lbl_804734A0;
         sprintf(buf1, lbl_8049D6D8, names1.p[*(int *)(self + 8)], names1.p[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf1);
