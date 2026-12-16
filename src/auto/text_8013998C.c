@@ -36,9 +36,9 @@ void fn_8013998C(char *self)
         fn_8014D564(obj, 0x3b, 0);
         fn_8014D564(obj, 0x3c, 0);
         f = fn_8014D8D0(obj);
-        if (f <= lbl_8055A890)
+        if (lbl_8055A890 <= f)
             fn_8014D564(obj, 0x3b, 1);
-        else if (f >= lbl_8055A894)
+        else if (f <= lbl_8055A894)
             fn_8014D564(obj, 0x3c, 1);
         fn_8014D564(obj, 0x43, 0);
         if (slot != 0 && fn_8004F544(slot) == 2)
