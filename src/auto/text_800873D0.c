@@ -63,6 +63,7 @@ extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
         item->f1c = 0;
         item->f14 = 0;
         item->f20 = lbl_80558B00;
+        __alloca(0);
         item->f4 = (void *)mode;
     }
     if (item == 0) {
