@@ -1431,7 +1431,7 @@ extern void* memcpy(void*, const void*, unsigned long);
 extern int __AIClockInit(int);
 extern unsigned char DSPInitCode_804B2708[];
 typedef unsigned int OSTick;
-extern unsigned int OSGetTick(void);
+extern OSTick OSGetTick(void);
 void __OSInitAudioSystem(void)
 {
     unsigned int start;
