@@ -4334,24 +4334,6 @@ void fn_8043439C(void)
 }
 
 extern unsigned char lbl_804959E0[];
-typedef struct HomeButtonSeq {
-    unsigned char pad[0x418];
-    int field418;
-    unsigned char pad2[0x2e1c - 0x41c];
-    unsigned char inUse;
-    unsigned char pad3[3];
-    struct HomeButtonSeq *next;
-    struct HomeButtonSeq *prev;
-    int seqId;
-} HomeButtonSeq;
-typedef struct HomeButtonSeqList {
-    HomeButtonSeq *head;
-    HomeButtonSeq *tail;
-} HomeButtonSeqList;
-static int isPatchedSeqId_80433E1C(int id)
-{
-    return id == 0x17 || id == 4 || id == 0x19;
-}
 typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
 static char **seqSlotList(char *base, int id)
 {
