@@ -33,7 +33,8 @@ extern int fn_800F0494(void *, void *);
 extern void dtor_80068304(void *, int);
 extern char lbl_804D6FBC[];
 #pragma use_lmw_stmw on
-extern int fn_800B3740(int);
+extern int fn_800B3740();
+#pragma noframepointer off
 static char *get_obj(char *mgr, int result)
 {
     return fn_800B3CE4(mgr, result);
