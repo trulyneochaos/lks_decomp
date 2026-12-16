@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 typedef struct {
-    u8 *vtable;
+    int vtable;
     u16 a;
 } K8023F5A0;
 extern void fn_8023E790(u8 *self);
