@@ -5,9 +5,9 @@ typedef struct {
     int kind;
     void **field4;
     int sel0;
-    void *fieldC;
+    char *fieldC;
     int sel1;
-    void *field14;
+    char *field14;
 } S;
 
 extern char lbl_8049D6D8[];
@@ -33,15 +33,15 @@ void *fn_801F84B0(S *s, int mode)
     char buf0[0x80];
     char buf1[0x40];
     char buf2[0x40];
-    char buf3[0x40];
     T4 names;
     void *h;
-    char pad[0x40];
     int ok;
 
     switch (mode) {
     case 2:
-        if (s->sel0 != 0) {
+        if (s->sel0 == 0) {
+            out = s->fieldC;
+        } else {
             names = lbl_80473900;
             sprintf(buf0, lbl_8049D6D8, names.p[s->sel0], names.p[1]);
             if (lbl_805575D8 != 0) {
@@ -50,8 +50,6 @@ void *fn_801F84B0(S *s, int mode)
             OSReport(lbl_8049D6C8, buf0);
             OSReport(lbl_80555040);
             out = 0;
-        } else {
-            out = s->fieldC;
         }
         fn_800EC75C(*(char **)lbl_80557778, 0);
         ok = 0;
@@ -96,7 +94,7 @@ void *fn_801F84B0(S *s, int mode)
         if (s->kind == 3 && *(void **)((char *)s + 4) != 0) {
             ok = 1;
         }
-        if (ok && *s->field4 == 0) {
+        if (ok != 0 && *s->field4 == 0) {
             *s->field4 = out;
         }
         break;
