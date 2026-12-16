@@ -94,7 +94,7 @@ extern int fn_801AFE24(void);
 extern void fn_802B6570(char *);
 extern int fn_801AFE54(void);
 extern int fn_8020A620(void);
-extern void *fn_80053C18(int);
+extern void *fn_80053C18();
 extern void fn_80058E50(void *, void *);
 extern void fn_80093ADC(void *, void *, int);
 extern void fn_80095B10(void *, void *, int);
