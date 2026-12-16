@@ -3,6 +3,9 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
+extern const float lbl_8055EBC0;
+extern const float lbl_8055EBC4;
+extern void GetInstance__Q34nw4r2ef8ResourceFv(void);
 typedef struct Ar80371A98 {
     int field0;
     int pad0;
