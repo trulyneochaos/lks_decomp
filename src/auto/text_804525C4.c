@@ -283,6 +283,13 @@ static inline float VEC3LenSqrPS(const Vec3f *a)
     return (s + t) + u;
 }
 
+static inline void VEC3ScaleSubPS(Vec3f *out, const Vec3f *c, const Vec3f *n, float d)
+{
+    out->x = c->x - n->x * d;
+    out->y = c->y - n->y * d;
+    out->z = c->z - n->z * d;
+}
+
 float fn_80452670(Vec3f *a, LineVec *b, float *out)
 {
     Vec3f n;
