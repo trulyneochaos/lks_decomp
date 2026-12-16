@@ -11,6 +11,12 @@ static inline void vec_diff_xy(float *out, const Vec3 *a, const Vec3 *b)
     *(V2SF *)out = *(const V2SF *)a - *(const V2SF *)b;
 }
 
+static inline float vec_magsq(const Vec3 *v)
+{
+    float s = v->x * v->x + v->y * v->y;
+    return s + v->z * v->z;
+}
+
 typedef struct {
     unsigned char pad0[0x4];
     int unk4;
@@ -53,8 +59,8 @@ void fn_800A95DC(Unk800A95DC *self)
     fn_800A8F98(&v2, (char *)self + 8, 0);
     a = 0;
     b = 0;
-    c = vec_magsq(&v1);
-    m2 = vec_magsq(&v2);
+    c = v1.x * v1.x + v1.y * v1.y + v1.z * v1.z;
+    m2 = v2.x * v2.x + v2.y * v2.y + v2.z * v2.z;
     if (lbl_80559310 >= c) {
         if (lbl_80559314 <= m2 && m2 < lbl_80559310 + 1.0f) {
             a = 1;
@@ -64,8 +70,7 @@ void fn_800A95DC(Unk800A95DC *self)
         }
     }
     fn_800A8F98(&v3, (char *)self + 8, 3);
-    d.x = v2.x - v3.x;
-    d.y = v2.y - v3.y;
+    vec_diff_xy(&d.x, &v2, &v3);
     d.z = v2.z - v3.z;
     dy2 = __fabsf(d.y);
     dx2 = __fabsf(d.x);
@@ -89,7 +94,7 @@ void fn_800A95DC(Unk800A95DC *self)
         if (d.y < lbl_80559324)
             type = 4;
     }
-    if (a != 0 && type == 2) {
+    if (a && type == 2) {
         self->unk4 = self->unk4 + 1;
     } else {
         self->unk4 = self->unk4 - 1;
@@ -102,12 +107,12 @@ void fn_800A95DC(Unk800A95DC *self)
     self->unk4aa = 0;
     self->unk4ab = 0;
     self->unk4ac = 0;
-    if (type == 1 && old != type && b != 0)
+    if (type == 1 && old != type && b)
         self->unk4a9 = 1;
-    if (type == 2 && old != type && b != 0)
+    if (type == 2 && old != type && b)
         self->unk4aa = 1;
-    if (type == 3 && old != type && b != 0)
+    if (type == 3 && old != type && b)
         self->unk4ab = 1;
-    if (type == 4 && old != type && b != 0)
+    if (type == 4 && old != type && b)
         self->unk4ac = 1;
 }
