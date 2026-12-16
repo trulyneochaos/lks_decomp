@@ -80,10 +80,10 @@ void fn_8011C29C(char *self, char *p)
     e = (short)e;
     *(short *)(self + 0x630) = e;
     if (e > 1) {
-        e = (int)(*(int (**)(char *))(*(char **)self + 0x24))(self);
+        e = (int)(*(short (**)(char *))(*(char **)self + 0x24))(self);
         fn_802C4FA4(e, 0);
     } else {
-        e = (int)(*(int (**)(char *))(*(char **)self + 0x24))(self);
+        e = (int)(*(short (**)(char *))(*(char **)self + 0x24))(self);
         fn_802C4FA4(e, 1);
     }
     d = *(short *)(self + 0x66e) + 1;
