@@ -303,7 +303,11 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 
 // --- auto/text_803063C0.c
 #pragma push
-extern char lbl_804AE548_s;
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+extern char lbl_804AE548[];
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_803066F8.c
