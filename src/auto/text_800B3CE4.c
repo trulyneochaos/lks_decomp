@@ -2,12 +2,13 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void *fn_800B3CE4(char *p, unsigned int id) {
+    char *cur, *e;
     int i;
-    if (id + 0x10000 == 0xffff) return 0;
-    for (i = 0; i < 0x40; i++) {
-        int *e = *(int **)(p + 0x76e4 + i * 4);
-        if (e != 0 && id == *(unsigned int *)((char *)e + 0x18))
-            return *(void **)(p + 0x76e4 + i * 4);
+    if (id == -1) return 0;
+    for (cur = p, i = 0; i < 64; cur += 4, i++) {
+        e = *(char **)(cur + 0x76e4);
+        if (e && id == *(unsigned int *)(e + 24))
+            return ((void **)(p + 0x76e4))[i];
     }
     return 0;
 }
@@ -18,15 +19,14 @@ int fn_800B3E78(char *p, unsigned int i) {
     return *(int *)(p + i * 4 + 0x76e4);
 }
 
+#pragma unroll 5
 void *fn_800B3E98(char *p, unsigned int id) {
     int i;
-    if (id + 0xffff0000 != 0xffff) return 0;
+    if (id + 0x10000 != 0xffff) return 0;
     for (i = 0; i < 0x13; i++) {
-        int *q = *(int **)(p + 0x77f4);
-        int *e = (int *)*(int *)((char *)q + i * 4);
+        int *e = *(int **)((char *)*(int **)(p + 0x77f4) + i * 4);
         if (e != 0 && id == *(unsigned int *)((char *)e + 0xc))
-            return (void *)*(int *)((char *)q + i * 4);
+            return (void *)*(int **)((char *)*(int **)(p + 0x77f4) + i * 4);
     }
     return 0;
 }
-
