@@ -302,23 +302,22 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char 
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *data);
 extern char lbl_80498994[];
 extern char lbl_80498960[];
+static inline int IsValidPtrIf05BC0_8036D528(const void *p)
+{
+    unsigned long v = (unsigned long)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
+#pragma use_lmw_stmw on
 char *fn_8036D528(char *self, char **objp, int a, int b)
 {
     char *obj = *objp;
     char *et;
-    unsigned mask;
-    mask = (unsigned)obj;
-    if (!(((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000)
-          || ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000)
-          || ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000)
-          || ((mask & 0xFFFFC000) == 0x20000000)))
+    if (!IsValidPtrIf05BC0_8036D528(obj))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498994, 0x5f, lbl_80498960, obj);
-    obj = *objp;
-    mask = (unsigned)obj;
-    if (!(((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000)
-          || ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000)
-          || ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000)
-          || ((mask & 0xFFFFC000) == 0x20000000)))
+    if (!IsValidPtrIf05BC0_8036D528(obj))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x79, lbl_80490CB0 + 0x44, obj);
     if (!(*(unsigned *)(obj + 8) & 2))
         Warning__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x7d, lbl_80490CB0 + 0xec, *(char **)obj);
