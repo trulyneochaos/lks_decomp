@@ -4,34 +4,39 @@
 static inline int IsValidAnmObjChr(void *p)
 {
     unsigned int v = (unsigned int)p;
-    int ok1, ok2, ok3, ok4, ok5, ok6, ok7;
+    int a, b, c, d, e, f, g;
 
-    ok1 = 1;
-    ok2 = 1;
-    ok3 = 1;
-    ok4 = 1;
-    ok5 = 1;
-    ok6 = 1;
-    ok7 = 1;
+    a = 1;
+    b = 1;
+    c = 1;
+    d = 1;
+    e = 1;
+    f = 1;
+    g = 1;
     if ((v & 0xFF000000) == 0x80000000)
         return 1;
     if ((v & 0xFF800000) == 0x7F000000)
-        ok1 = 0;
-    if (v - 0x7F000000 < 0x1000000)
-        ok2 = 0;
-    if ((v & 0xFF800000) == 0x70000000)
-        ok3 = 0;
-    if ((v & 0xFF000000) == 0x40000000)
-        ok4 = 0;
-    if ((v & 0xFF800000) == 0x3F000000)
-        ok5 = 0;
-    if ((v & 0xFF800000) == 0x30000000)
-        ok6 = 0;
-    if ((v & 0x0003FFFF) == 0x2000)
-        ok7 = 0;
-    if (ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7)
+        a = 0;
+    if (a)
+        if ((v & 0xFF800000) == 0x70000000)
+            b = 0;
+    if (b)
+        if ((v & 0xFF000000) == 0x40000000)
+            c = 0;
+    if (c)
+        if ((v & 0xFF800000) == 0x3F000000)
+            d = 0;
+    if (d)
+        if ((v & 0xFF800000) == 0x30000000)
+            e = 0;
+    if (e)
+        if ((v & 0x0003FFFF) == 0x2000)
+            f = 0;
+    if (f)
         return 0;
-    return 1;
+    if (g)
+        return 0;
+    return 0;
 }
 
 extern char lbl_8048869B[];
