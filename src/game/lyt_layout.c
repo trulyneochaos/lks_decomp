@@ -194,6 +194,7 @@ extern "C" void UnbindAllAnimation__Q34nw4r3lyt6LayoutFv(Dispatch803844F0 *self)
 #pragma cplusplus on
 typedef struct AnimLinkNode_80384550 AnimLinkNode_80384550;
 struct AnimLinkNode_80384550 { AnimLinkNode_80384550 *prev; AnimLinkNode_80384550 *next; };
+class AnimTransform_80384550b;
 
 class AnimTransformBasic_80384550 {
 public:
