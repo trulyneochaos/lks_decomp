@@ -7,7 +7,7 @@ extern int fn_8032D698(void *);
 extern int fn_8032D8B4(void *);
 extern int fn_8032DAD0(void *);
 extern void *MEMAllocFromAllocator(void *, unsigned long);
-extern void fn_802FDF0C(void *, void *, void *, void *, void *, void *);
+extern void fn_802FDF0C();
 extern void fn_803C7660(int, int, int);
 typedef struct { int *data; } ResHandle_802FDA6C;
 #pragma cplusplus on
