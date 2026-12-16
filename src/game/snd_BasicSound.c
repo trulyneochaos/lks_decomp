@@ -179,7 +179,22 @@ extern const float lbl_8055CEE4;
 
 // --- auto/text_8027A01C.c
 #pragma push
-
+#pragma optimize_for_size on
+extern const float lbl_8055CEE0;
+extern const float lbl_8055CEE4;
+extern const double lbl_8055CEE8;
+extern char lbl_80479FC0[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+typedef struct BasicSoundA01C {
+    char pad0[0x68];
+    float f68;
+    float f6c;
+    int i70;
+    int i74;
+    char pad78[4];
+    int i7c;
+    unsigned char b80;
+} BasicSoundA01C;
 #pragma pop
 
 // --- auto/text_8027A2C4.c
