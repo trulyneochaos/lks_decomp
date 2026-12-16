@@ -8,7 +8,7 @@ public:
     virtual void v018(); virtual void v01c(void *); virtual void v020(); virtual void v024();
     virtual int v028(); virtual int v02c(); virtual int v030(); virtual int v034();
     virtual int v038(char *, int);
-    virtual int v03c(); virtual int v040(); virtual int v044(); virtual int v048();
+    virtual int v03c(); virtual int v040(char *, int); virtual int v044(); virtual int v048();
     virtual int v04c(); virtual int v050(); virtual int v054(); virtual int v058();
     virtual int v05c(); virtual int v060(); virtual int v064(); virtual int v068();
     virtual int v06c(); virtual int v070(); virtual int v074(); virtual int v078();
