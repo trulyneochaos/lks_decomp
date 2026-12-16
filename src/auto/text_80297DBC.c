@@ -26,7 +26,6 @@ extern "C" void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkLi
 static inline int eraseList(char *list)
 {
     AutoInterruptLock lock;
-    int result = 0;
 
     if (*(int *)list == 0) {
         return 1;
@@ -45,7 +44,6 @@ static inline int eraseList(char *list)
             Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(list, &it);
         }
     }
-    return result;
 }
 
 #pragma cplusplus reset
