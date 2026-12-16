@@ -25,6 +25,13 @@ struct SelfInv {
     struct NodeInv *sorted[0x20];
 };
 
+struct PanicArg {
+    int m0;
+    int m4;
+    void *m8;
+    int mc;
+};
+
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
