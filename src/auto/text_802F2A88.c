@@ -141,4 +141,3 @@ void fn_802F2A88(char *self, char *str, int flag) {
         }
     }
 }
-typedef struct { unsigned char a, b; } Cmd2;
