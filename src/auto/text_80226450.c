@@ -43,6 +43,13 @@ static inline void vec3sub(float *dst, const float *a, const float *b)
 }
 #pragma pop
 
+typedef union {
+    double d;
+    float f[2];
+} V2;
+
+static inline float vec_getx(const float *p) { return p[0]; }
+
 void fn_80226450(char *self, char *arg)
 {
     char *mgr;
