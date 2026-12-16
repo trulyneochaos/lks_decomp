@@ -397,6 +397,7 @@ typedef struct {
 extern float fn_8045A0DC(void *obj);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
+#pragma disable_dead_code_elimination on
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" { static inline float __fsel_f(float a, float b, float c) { return a >= 0.0f ? b : c; } }
@@ -416,24 +417,19 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         z = *(float *)(b + 0x30);
         t = args[2];
         w = z + fn_8045A0DC(b);
-        *(float *)(b + 0x2c) = args[2];
         *(float *)(b + 0x2c) = t;
         *(float *)(b + 0x30) = w;
         out[0] = *(float *)(a + 0x2c);
         e = *(float *)(a + 0x30);
         h = e + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
         {
-            float v = out[1];
-            float u = out[0];
-            float r = out[2];
-            float dh = h - v;
-            float dw = r - u;
-            float n1 = h - dh;
-            float n2 = r - dw;
-            out[1] = (dh >= 0.0f) ? v : h;
-            out[0] = (dw >= 0.0f) ? u : r;
-            out[2] = (dw >= 0.0f) ? r : u;
-            out[3] = (dh >= 0.0f) ? h : v;
+            float f1 = out[1];
+            float f2 = out[0];
+            float f3 = out[2];
+            out[1] = __fsel_f(h - f1, f1, h);
+            out[0] = __fsel_f(f3 - f2, f2, f3);
+            out[2] = __fsel_f(f3 - f2, f3, f2);
+            out[3] = __fsel_f(h - f1, h, f1);
         }
         return 3;
     case 9:
@@ -455,15 +451,13 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         out[1] = *(float *)(a + 0x30);
         h = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
         {
-            float v = out[1];
-            float u = out[0];
-            float r = out[2];
-            float dh = h - v;
-            float dw = r - u;
-            out[0] = (dw >= 0.0f) ? u : r;
-            out[2] = (dw >= 0.0f) ? r : u;
-            out[1] = (dh >= 0.0f) ? v : h;
-            out[3] = (dh >= 0.0f) ? h : v;
+            float f2 = out[1];
+            float f6 = out[0];
+            float f4 = out[2];
+            out[0] = __fsel_f(f4 - f6, f6, f4);
+            out[2] = __fsel_f(f4 - f6, f4, f6);
+            out[1] = __fsel_f(h - f2, f2, h);
+            out[3] = __fsel_f(h - f2, h, f2);
         }
         return 1;
     }
