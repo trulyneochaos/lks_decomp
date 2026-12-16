@@ -7,8 +7,15 @@ extern const double lbl_8055C168;
 
 static inline float int_to_float(int i)
 {
-    double d = i + 4503599627370496.0;
-    return (float)(d - lbl_8055C168);
+    union
+    {
+        unsigned int w[2];
+        double d;
+    } c;
+
+    c.w[1] = 0x43300000;
+    c.w[0] = (unsigned int)i ^ 0x80000000;
+    return (float)(c.d - lbl_8055C168);
 }
 
 void fn_80210C3C(unsigned char *self)
