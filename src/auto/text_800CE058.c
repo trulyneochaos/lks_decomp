@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+#pragma sdata_threshold 8
 
 class V {
 public:
@@ -58,17 +59,23 @@ int fn_800CE058(char *self)
     switch (*(unsigned char *)(self + 0x18)) {
     case 0:
         fn_800728C0(self + 0x2080);
-        if (fn_800728E4(self + 0x2080, self + 0x80, 0x2000, 1) != 0) {
+        if (fn_800728E4(self + 0x2080, self + 0x80, 0x2000, 1) == 0) {
+            OSReport(lbl_8046361D + 0x3de, lbl_8046361D + 0xa85, 0x2493,
+                     lbl_805553FA, *(int *)(self + 0x24), *(int *)(self + 0x20));
+            status = 1;
+            break;
+        }
+        {
             int sp;
 
             fn_8007A01C(buf);
+            *(void **)(buf + 0xc) = self + 0x2080;
+            *(int *)(buf + 0x1c) = 2;
             buf[0x18] = 0;
             buf[0x19] = 0;
-            *(int *)(buf + 0x1c) = 2;
             *(int *)(buf + 0x20) = 0xe8;
-            *(char **)(buf + 0xc) = self + 0x2080;
             sp = 0;
-            if (fn_80051CB8(lbl_80557568, *(int *)(self + 0x20), &sp, buf + 0x8, 0) != 0) {
+            if (fn_80051CB8(lbl_80557568, *(int *)(self + 0x24), &sp, buf + 0x8, 0) != 0) {
                 fn_8009ADA0(self + 0x34, sp);
                 fn_8009B084(buf, buf + 0x28);
                 ((V *)(self + 0x20a4))->v3();
@@ -82,33 +89,30 @@ int fn_800CE058(char *self)
             *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
             dtor_8004CC60(buf, -1);
             status = 2;
-        } else {
-            OSReport(lbl_8046361D + 0x3de, lbl_8046361D + 0xa85, 0x2493,
-                     lbl_805553FA, *(int *)(self + 0x24), *(int *)(self + 0x20));
-            status = 1;
         }
-        dtor_8004CC60(buf, -1);
         break;
     case 1:
         dtor_8004CC60(buf, -1);
         break;
     case 0xa:
+        status = 1;
         if (*(int *)(self + 0x20) != 0) {
             V *obj = fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
 
             if (obj == 0) {
                 OSReport(lbl_8046361D + 0x3de, lbl_8046361D + 0x9e5, 0x24de,
                          lbl_805553FA, *(int *)(self + 0x24), *(int *)(self + 0x20));
-                status = 1;
+                break;
+            }
+            if (*(unsigned char *)(self + 0x18) < 0xa) {
+                obj->v43(lbl_8046361D + 0xb1e);
+                fn_8007EA50(self + 0x20a4, buf);
             } else {
-                if (*(unsigned char *)(self + 0x18) < 0xa) {
-                    obj->v43(lbl_8046361D + 0xb1e);
-                    fn_8007EA50(self + 0x20a4, buf);
-                }
                 ((V *)(self + 0x20a4))->v0();
             }
+            status = 2;
         }
-        /* fallthrough */
+        break;
     case 0x32:
         dtor_8004CC60(buf, -1);
         break;
