@@ -147,6 +147,20 @@ void fn_802784D4(char *self, char *node)
 #pragma pop
 
 // --- auto/text_80277DAC.c
+extern char lbl_804DF9DC[], lbl_804DF9D0[];
+extern signed char lbl_80557AA8;
+extern char lbl_804A8DC4[];
+extern char lbl_804A8DA0[];
+extern char lbl_804A8D64[];
+extern char lbl_804A8D40[];
+extern char lbl_804A8D94[];
+extern char lbl_804A8D70[];
+extern void __dt__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
+extern void __register_global_object(void *, void *, void *);
+extern void AXFreeVoice(void *);
+extern void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *,void *);
+extern void __ct__Q44nw4r3snd6detail7AxVoiceFv(void *);
+
 #pragma push
 
 #pragma pop
@@ -242,7 +256,7 @@ void fn_802785F8(char *self)
         }
         fn_802747F4(voice, -1);
         inner = OSDisableInterrupts();
-        if (*(signed char *)(voice + 0x1d) != 0) {
+        if (*(unsigned char *)(voice + 0x1d) != 0) {
             if (voice == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
             }
@@ -256,8 +270,8 @@ void fn_802785F8(char *self)
         if (voice == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
         }
-        *(char **)(self + 0x8) = voice;
-        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(lbl_804DF9DC + 0xc, self + 8, voice + 0x40);
+        iter = voice;
+        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(lbl_804DF9DC + 0xc, &iter, voice + 0x40);
         OSRestoreInterrupts(inner);
         OSRestoreInterrupts(outer);
     }
