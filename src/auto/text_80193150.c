@@ -7,7 +7,7 @@ extern void *fn_800604D0(char *);
 extern void fn_801934DC(void *, void *);
 extern void *fn_80191278(char *);
 extern void *fn_80193538(void *, void *);
-extern int fn_8016C4CC(void *);
+extern unsigned int fn_8016C4CC(void *);
 extern int fn_8016D0A4(void *);
 extern int fn_8016C524(void *, unsigned int);
 extern int fn_8016D104(void *, int);
