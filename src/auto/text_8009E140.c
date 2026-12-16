@@ -28,6 +28,8 @@ typedef struct {
     float y;
 } Frame;
 
+struct Cvt { u32 u; u32 u2; };
+
 typedef struct { float x, y; } Vec2;
 
 extern float lbl_80559160;
@@ -57,16 +59,11 @@ extern void fn_8009E130(float, float);
 void fn_8009E140(Obj *obj)
 {
     int a, b, c;
-    GXColor col0, col1, col2;
-    float s, ww, xx, yy, zz;
-    float f1, f2, f3;
-    struct { void *p; u32 u; } cvt;
-    Vec2 v;
-    u32 *p24 = (u32 *)0x24;
-    u32 *p28 = (u32 *)0x28;
-    u32 *p2c = (u32 *)0x2c;
-    u32 *p30 = (u32 *)0x30;
+    float ww, yy, f1, f2, f3, s;
+    struct { u32 u; u32 u2; } cvt;
+    Frame f;
     void *p;
+    int i;
 
     if (obj->unk6c == lbl_80559160) {
         return;
@@ -86,71 +83,69 @@ void fn_8009E140(Obj *obj)
         b = a;
     }
     p = obj->unk54;
-    *(u32 *)0x14 = *(u32 *)p;
-    fn_8008D38C((char *)obj + 0x58, (void *)0x14, &v);
-    v.y = v.y - lbl_805591C0;
+    *(u32 *)&f.a[0] = *(u32 *)p;
+    fn_8008D38C(&f.x, (char *)obj + 0x58, &f.a[0]);
+    f.y = f.y - lbl_805591C0;
     f3 = lbl_80559160;
     f1 = lbl_80559150;
     f2 = f3 + f1;
     c = (int)(lbl_805591CC * obj->unk6c);
-    cvt.p = &v;
-    xx = cvt.u - lbl_80559190;
-    ww = xx * lbl_805591C8;
+    cvt.u = 0x43300000;
+    cvt.u2 = (a - 1) ^ 0x80000000;
+    ww = (*(double *)&cvt - lbl_80559190) * lbl_805591C8;
     yy = ww + lbl_805591C8;
     s = lbl_8055917C * (lbl_805591C4 * obj->unk70);
-    zz = f3;
-    c = 200 - b * 10;
-    if (c < 0) {
-        c = 0;
+    *(float *)&f.e[0] = f3;
+    *(float *)&f.b[0] = ww;
+    *(float *)&f.c[0] = yy;
+    *(float *)&f.d[0] = f2;
+    i = 200 - b * 10;
+    if (i < 0) {
+        i = 0;
     }
-    if (c > 255) {
-        c = 255;
+    if (i > 255) {
+        i = 255;
     }
-    *p28 = (u32)f3;
-    *p24 = *(u32 *)&ww;
-    *p2c = *(u32 *)&yy;
-    *p30 = *(u32 *)&f2;
-    col1.r = obj->unk74;
-    col1.g = obj->unk75;
-    col1.b = obj->unk76;
-    col1.a = c;
-    GXSetTevKColor(0, col1);
-    GXSetTevKColor(1, col1);
-    GXSetTevKColor(2, col1);
-    col2.r = lbl_805591B8;
-    col2.g = lbl_805591B9;
-    col2.b = lbl_805591BA;
-    col2.a = lbl_805591BB;
-    col0.r = lbl_805591BC;
-    col0.g = lbl_805591BD;
-    col0.b = lbl_805591BE;
-    col0.a = lbl_805591BF;
+    f.a[0] = obj->unk74;
+    f.a[1] = obj->unk75;
+    f.a[2] = obj->unk76;
+    f.a[3] = i;
+    f.a[0] = lbl_805591B8;
+    f.a[1] = lbl_805591B9;
+    f.a[2] = lbl_805591BA;
+    f.a[3] = lbl_805591BB;
+    f.a[0] = lbl_805591BC;
+    f.a[1] = lbl_805591BD;
+    f.a[2] = lbl_805591BE;
+    f.a[3] = lbl_805591BF;
+    GXSetTevKColor(0, *(GXColor *)f.a);
+    GXSetTevKColor(1, *(GXColor *)f.a);
+    GXSetTevKColor(2, *(GXColor *)f.a);
     GXBegin(0x80, 0, 4);
-    fn_8009E120(v.x - s, v.y - s);
+    fn_8009E120(f.x - s, f.y - s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
-    *(volatile u8 *)0xCC008000 = 200;
-    *(volatile u32 *)0x80000000 = *p24;
-    *(volatile u32 *)0x80000000 = *p28;
-    fn_8009E120(v.x + s, v.y - s);
+    *(volatile u8 *)0xCC008000 = (u8)i;
+    *(volatile float *)0x80000000 = *(float *)&f.b[0];
+    *(volatile float *)0x80000000 = *(float *)&f.e[0];
+    fn_8009E120(f.x + s, f.y - s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
-    *(volatile u8 *)0xCC008000 = 200;
-    fn_8009E130(*(float *)p2c, *(float *)p28);
-    fn_8009E120(v.x + s, v.y + s);
+    *(volatile u8 *)0xCC008000 = (u8)i;
+    fn_8009E130(*(float *)&f.c[0], *(float *)&f.e[0]);
+    fn_8009E120(f.x + s, f.y + s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
-    *(volatile u8 *)0xCC008000 = 200;
-    fn_8009E130(*(float *)p2c, *(float *)p30);
-    fn_8009E120(v.x - s, v.y + s);
+    *(volatile u8 *)0xCC008000 = (u8)i;
+    fn_8009E130(*(float *)&f.c[0], *(float *)&f.d[0]);
+    fn_8009E120(f.x - s, f.y + s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
-    *(volatile u8 *)0xCC008000 = 200;
-    *(volatile u32 *)0x80000000 = *p24;
-    *(volatile u32 *)0x80000000 = *p30;
-    (void)zz; (void)col2; (void)col0;
+    *(volatile u8 *)0xCC008000 = (u8)i;
+    *(volatile float *)0x80000000 = *(float *)&f.b[0];
+    *(volatile float *)0x80000000 = *(float *)&f.d[0];
 }
