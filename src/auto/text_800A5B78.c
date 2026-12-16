@@ -4,7 +4,7 @@
 extern int fn_80090AD4(void *a, void *b);
 extern int fn_800A5E20(int a, void *b, void *c);
 #pragma use_lmw_stmw on
-int fn_800A5B78_lookup(int self, void *name)
+static inline int fn_800A5B78_lookup(int self, void *name)
 {
     int i;
     int n;
