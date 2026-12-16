@@ -10,6 +10,17 @@ extern float lbl_805574C0;
 extern const float lbl_8055F7CC;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
+
+static inline float clamp_acc(float v, float limit)
+{
+    if (v < lbl_8055F7C0) {
+        limit = -limit;
+        if (v < limit) return limit;
+    } else {
+        if (v > limit) return limit;
+    }
+    return v;
+}
 extern int WPADRead(int chan, void *buf);
 extern int WPADControlDpd(int chan, int cmd, void (*cb)(int, int));
 extern unsigned char lbl_804D1ACC[];
@@ -3452,6 +3463,116 @@ void calc_acc_vertical(void *self)
     }
 }
 
+extern float lbl_8055750C, lbl_80557510;
+extern void PSMTXMultVec(float *, void *, void *);
+#pragma fp_contract off
+void fn_80429D50(unsigned char *self, unsigned char *data)
+{
+    typedef struct { float x, y, z; } Vec;
+    Vec ext;
+    float v, limit;
+    switch (data[0x36]) {
+    case 1: case 2: case 4: case 5: case 7: case 8:
+        break;
+    case 3: case 6:
+    default:
+        return;
+    }
+    v = -*(short *)(data + 0x2) * *(float *)(self + 0x4dc);
+    limit = lbl_8055750C;
+    if (v < lbl_8055F7C0) {
+        limit = -limit;
+        if (v < limit) goto clamp1;
+    } else {
+        if (v > limit) goto clamp1;
+    }
+    limit = v;
+clamp1:
+    (*(Vec *)(self + 0x4a4)).x = limit;
+    v = -*(short *)(data + 0x6) * *(float *)(self + 0x4e4);
+    limit = lbl_8055750C;
+    if (v < lbl_8055F7C0) {
+        limit = -limit;
+        if (v < limit) goto clamp2;
+    } else {
+        if (v > limit) goto clamp2;
+    }
+    limit = v;
+clamp2:
+    (*(Vec *)(self + 0x4a4)).y = limit;
+    v = *(short *)(data + 0x4) * *(float *)(self + 0x4e0);
+    limit = lbl_8055750C;
+    if (v < lbl_8055F7C0) {
+        limit = -limit;
+        if (v < limit) goto clamp3;
+    } else {
+        if (v > limit) goto clamp3;
+    }
+    limit = v;
+clamp3:
+    (*(Vec *)(self + 0x4a4)).z = limit;
+    {
+        Vec prev = *((Vec *)(self + 0xc));
+        fn_804299E4(self, (float *)(self + 0xc), (*(Vec *)(self + 0x4a4)).x);
+        fn_804299E4(self, (float *)(self + 0x10), (*(Vec *)(self + 0x4a4)).y);
+        fn_804299E4(self, (float *)(self + 0x14), (*(Vec *)(self + 0x4a4)).z);
+        *(float *)(((Vec *)(self + 0xc)) + 1) = sqrt(*(float *)(self + 0x14) * *(float *)(self + 0x14) + (*(float *)(self + 0xc) * *(float *)(self + 0xc) + *(float *)(self + 0x10) * *(float *)(self + 0x10)));
+        prev.x -= *(float *)(self + 0xc);
+        prev.y -= *(float *)(self + 0x10);
+        prev.z -= *(float *)(self + 0x14);
+        ((float *)(((Vec *)(self + 0xc)) + 1))[1] = sqrt(prev.z * prev.z + (prev.x * prev.x + prev.y * prev.y));
+    }
+    calc_acc_horizon((char *)self);
+    calc_acc_vertical(self);
+    if (*(signed char *)(data + 0x29) || data[0x28] != 1 || (data[0x36] != 4 && data[0x36] != 5))
+        return;
+    v = -*(short *)(data + 0x2a) * *(float *)(self + 0x4e8);
+    limit = lbl_80557510;
+    if (v < lbl_8055F7C0) {
+        limit = -limit;
+        if (v < limit) goto clamp4;
+    } else {
+        if (v > limit) goto clamp4;
+    }
+    limit = v;
+clamp4:
+    ext.x = limit;
+    v = -*(short *)(data + 0x2e) * *(float *)(self + 0x4f0);
+    limit = lbl_80557510;
+    if (v < lbl_8055F7C0) {
+        limit = -limit;
+        if (v < limit) goto clamp5;
+    } else {
+        if (v > limit) goto clamp5;
+    }
+    limit = v;
+clamp5:
+    ext.y = limit;
+    v = *(short *)(data + 0x2c) * *(float *)(self + 0x4ec);
+    limit = lbl_80557510;
+    if (v < lbl_8055F7C0) {
+        limit = -limit;
+        if (v < limit) goto clamp6;
+    } else {
+        if (v > limit) goto clamp6;
+    }
+    limit = v;
+clamp6:
+    ext.z = limit;
+    if (self[0x526])
+        PSMTXMultVec(lbl_80553E68, &ext, &ext);
+    {
+        Vec prev = *((Vec *)(self + 0x68));
+        fn_804299E4(self, (float *)(self + 0x68), ext.x);
+        fn_804299E4(self, (float *)(self + 0x6c), ext.y);
+        fn_804299E4(self, (float *)(self + 0x70), ext.z);
+        *(float *)(((Vec *)(self + 0x68)) + 1) = sqrt(*(float *)(self + 0x70) * *(float *)(self + 0x70) + (*(float *)(self + 0x68) * *(float *)(self + 0x68) + *(float *)(self + 0x6c) * *(float *)(self + 0x6c)));
+        prev.x -= *(float *)(self + 0x68);
+        prev.y -= *(float *)(self + 0x6c);
+        prev.z -= *(float *)(self + 0x70);
+        ((float *)(((Vec *)(self + 0x68)) + 1))[1] = sqrt(prev.z * prev.z + (prev.x * prev.x + prev.y * prev.y));
+    }
+}
 extern float kp_err_first_inpr;
 extern float kp_err_dist_max;
 int select_2obj_first(char *self)
@@ -3714,6 +3835,84 @@ int select_1obj_continue(char *self)
     return 1;
 }
 
+#pragma fp_contract off
+extern float lbl_8055F7F0, lbl_8055F7F4, lbl_8055F7F8, kp_err_up_inpr, kp_err_acc_inpr;
+int select_2obj_first(char *);
+int select_2obj_continue(char *);
+int select_1obj_first(char *);
+int select_1obj_continue(char *);
+void fn_8042A8F0(char *, int);
+#pragma push
+#pragma optimization_level 2
+#pragma fp_contract off
+void read_kpad_dpd(char *s, unsigned char *data)
+{
+    short *src;
+    char *p, *q;
+    signed char result;
+    float x, y, len, inv;
+    if (data[0x36] == 2 || data[0x36] == 5 || data[0x36] == 8) {
+        src = (short *)(data+0x20);
+        for (p=s+0xe8; p>=s+0xc4; p-=12, src-=4) {
+            if (src[2]) {
+                *(float *)p = lbl_8055F7F0 * src[0] - lbl_8055F7F4;
+                *(float *)(p+4) = lbl_8055F7F0 * src[1] - lbl_8055F7F8;
+                p[8] = 0;
+                p[9] = 0;
+            } else p[8] = -1;
+        }
+    } else {
+        for (p=s+0xe8; p>=s+0xc4; p-=12) p[8] = -1;
+    }
+    for (p=s+0xe8; p>=s+0xc4; p-=12)
+        if ((signed char)p[8]>=0 && (*(float *)p<=(*(float *)(s+0x4f4)) || *(float *)p>=(*(float *)(s+0x4fc)) || *(float *)(p+4)<=(*(float *)(s+0x4f8)) || *(float *)(p+4)>=(*(float *)(s+0x500))))
+            p[8] |= 1;
+    for (p=s+0xc4; p<s+0xe8; p+=12)
+        if (!(signed char)p[8])
+            for (q=p+12; q<=s+0xe8; q+=12)
+                if (!(signed char)q[8] && *(float *)p==*(float *)q && *(float *)(p+4)==*(float *)(q+4)) q[8] |= 2;
+    (*(short *)(s+0x10c)) = 0;
+    for (p=s+0xe8; p>=s+0xc4; p-=12)
+        if (!(signed char)p[8]) (*(short *)(s+0x10c))++;
+    if ((*(float *)(s+0x54)) <= kp_err_up_inpr) goto fail;
+    if ((signed char)s[0x5e]==2 || (signed char)s[0x5e]==-2) {
+        if ((*(short *)(s+0x10c))>=2 && (result=select_2obj_continue(s))) goto done;
+        if ((*(short *)(s+0x10c))>=1 && (result=select_1obj_continue(s))) goto done;
+    } else if ((signed char)s[0x5e]==1 || (signed char)s[0x5e]==-1) {
+        if ((*(short *)(s+0x10c))>=2 && (result=select_2obj_first(s))) goto done;
+        if ((*(short *)(s+0x10c))>=1 && (result=select_1obj_continue(s))) goto done;
+    } else {
+        if ((*(short *)(s+0x10c))>=2 && (result=select_2obj_first(s))) goto done;
+        if ((*(short *)(s+0x10c))==1 && (result=select_1obj_first(s))) goto done;
+    }
+fail:
+    result=0;
+done:
+    if (result) {
+        x=(*(float *)(s+0x100))-(*(float *)(s+0xf4));
+        y=(*(float *)(s+0x104))-(*(float *)(s+0xf8));
+        len=sqrt(x*x+y*y);
+        inv=lbl_8055F7D4/len;
+        (*(float *)(s+0x490))=len;
+        x*=inv;
+        y*=inv;
+        (*(float *)(s+0x494))=x;
+        (*(float *)(s+0x49c))=(*(float *)(s+0x510))*inv;
+        (*(float *)(s+0x498))=y;
+        (*(float *)(s+0x4b0))=(*(float *)(s+0xb0))*x+(*(float *)(s+0xb4))*y;
+        (*(float *)(s+0x4b4))=(*(float *)(s+0xb4))*x-(*(float *)(s+0xb0))*y;
+        if (!*(unsigned short *)(s+0x4c8) && (*(float *)(s+0x4b0))*(*(float *)(s+0x4b8))+(*(float *)(s+0x4b4))*(*(float *)(s+0x4bc))<=kp_err_acc_inpr) {
+            s[0xfc]=s[0x108]=1;
+            result=0;
+        }
+        if (s[0x5e]==2 && result==2) {
+            if ((unsigned char)s[0x4ca]==200) (*(float *)(s+0x4a0))=(*(float *)(s+0x490));
+            else s[0x4ca]++;
+        } else s[0x4ca]=0;
+    } else s[0x4ca]=0;
+    fn_8042A8F0(s,result);
+}
+#pragma pop
 void clamp_stick_circle(float *out, int x, int y, int deadzone, int max)
 {
     float fx = (float)(unsigned int)(x ^ 0x80000000);
