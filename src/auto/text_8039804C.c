@@ -418,6 +418,7 @@ typedef struct OSContext {
     double psf[32];
 } OSContext;
 extern int __cvt_fp2unsigned(double);
+extern char lbl_804B29C0[];
 
 typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
 struct OSShutdownFunctionInfo {
