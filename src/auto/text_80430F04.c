@@ -4428,9 +4428,7 @@ static char **seqSlotList(char *base, int id)
 #pragma peephole off
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
-#pragma sdata_threshold 0
 #pragma sdata_threshold 8
-#pragma sdata_threshold 0
 #define seqUnlink80433E1C(seq, list) \
     do { \
         HBMSEQSetState((seq), 0); \
@@ -4464,14 +4462,28 @@ void fn_80433E1C(void)
             for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14334);
                  seq != 0; seq = seq->next) {
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
-                    list = (HomeButtonSeqList *)(lbl_80554198 + (seq->seqId == 0x17 || seq->seqId == 4 || seq->seqId == 0x19 ? 0x1433c : 0x14334));
+                    switch (seq->seqId) {
+                    case 0x17: case 4: case 0x19:
+                        list = (HomeButtonSeqList *)(base + 0x1433c);
+                        break;
+                    default:
+                        list = (HomeButtonSeqList *)(base + 0x14334);
+                        break;
+                    }
                     seqUnlink80433E1C(seq, list);
                 }
             }
             for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14750);
                  seq != 0; seq = seq->next) {
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
-                    list = (HomeButtonSeqList *)(lbl_80554198 + (seq->seqId == 0x17 || seq->seqId == 4 || seq->seqId == 0x19 ? 0x1433c : 0x14334));
+                    switch (seq->seqId) {
+                    case 0x17: case 4: case 0x19:
+                        list = (HomeButtonSeqList *)(base + 0x1433c);
+                        break;
+                    default:
+                        list = (HomeButtonSeqList *)(base + 0x14334);
+                        break;
+                    }
                     seqUnlink80433E1C(seq, list);
                 }
             }
