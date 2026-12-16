@@ -4059,6 +4059,9 @@ extern u8* __THPWorkArea;
 extern u8* __THPHuffmanSizeTab;
 extern u16* __THPHuffmanCodeTab;
 extern u8* __THPHuffmanBits;
+#define __THPHuffmanSizeTab __THPHuffmanSizeTab
+#define __THPHuffmanCodeTab __THPHuffmanCodeTab
+#define __THPHuffmanBits __THPHuffmanBits
 void __THPPrepBitStream(void);
 void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
