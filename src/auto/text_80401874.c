@@ -2536,7 +2536,7 @@ void hidh_l2cif_disconnect_ind_80402A54(unsigned short l2cap_cid, int ack_needed
 {
     unsigned char i;
     S402F60_ *p = 0;
-    int disc_res = 0;
+    unsigned short disc_res = 0;
 
     for (i = 0; i < 0x10; i++) {
         S402F60_ *e = (S402F60_ *)hh_cb + i;
@@ -2556,7 +2556,7 @@ void hidh_l2cif_disconnect_ind_80402A54(unsigned short l2cap_cid, int ack_needed
     if (hh_cb[0x401] >= 4)
         ((void (*)(int, const char *, int))LogMsg_1)(0x1e0003, lbl_804CBB3C, l2cap_cid);
     *(unsigned char *)p = 5;
-    if (*(unsigned short *)((char *)p + 4) == l2cap_cid)
+    if (l2cap_cid == *(unsigned short *)((char *)p + 4))
         *(unsigned short *)((char *)p + 4) = 0;
     else
         *(unsigned short *)((char *)p + 6) = 0;
@@ -2567,8 +2567,7 @@ void hidh_l2cif_disconnect_ind_80402A54(unsigned short l2cap_cid, int ack_needed
             disc_res = btm_get_acl_disc_reason_code();
         {
             unsigned short r = *(unsigned short *)((char *)p + 0xa);
-            unsigned short d = disc_res;
-            if (d == 5 || d == 6 || d == 0xe || d == 0x18 || d == 0x26 || d == 0x29 || d == 0x25 || d == 0x17)
+            if (disc_res == 5 || disc_res == 6 || disc_res == 0xe || disc_res == 0x18 || disc_res == 0x26 || disc_res == 0x29 || disc_res == 0x25 || disc_res == 0x17)
                 r = 0xf;
             (*(void (**)(int, int, int, int))(hh_cb + 0x340))(i, 1, r, 0);
         }
