@@ -29,17 +29,17 @@ extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 extern int fn_80293054(void **self, void *buffer, unsigned int size);
 #pragma cplusplus on
-class DvdFileStream;
-
-class FileStream {
+#pragma push
+#pragma virtual_dtor_off
+class StrmStream {
 public:
-    virtual void v() = 0;
-    virtual void Cancel() = 0;
-    virtual void Read(void *, unsigned long) = 0;
-    virtual void Seek(long, unsigned long) = 0;
-    virtual void Peek() = 0;
-    virtual void unk() = 0;
+    virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0;
+    virtual void v4() = 0; virtual int Read(void *, unsigned long) = 0; virtual void v6() = 0;
+    virtual void v7() = 0; virtual void v8() = 0; virtual void v9() = 0; virtual void vA() = 0;
+    virtual void vB() = 0; virtual void vC() = 0; virtual void vD() = 0; virtual void vE() = 0;
+    virtual void vF() = 0; virtual void v10() = 0; virtual void Seek(long, unsigned long) = 0;
 };
+#pragma pop
 #pragma cplusplus reset
 typedef struct {
     unsigned char format;
