@@ -25,11 +25,13 @@ static inline float fn_801FA288_get(int type, float val)
     } else {
         {
             const char *tab[4];
-            tab[0] = lbl_80473900[0];
-            tab[1] = lbl_80473900[1];
-            tab[2] = lbl_80473900[2];
-            tab[3] = lbl_80473900[3];
-            sprintf(buf, (char *)lbl_8049D6D8, tab[type]);
+            const char *const *src = lbl_80473900;
+            int n = type;
+            tab[0] = src[0];
+            tab[1] = src[1];
+            tab[2] = src[2];
+            tab[3] = src[3];
+            sprintf(buf, (char *)lbl_8049D6D8, tab[n]);
         }
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
@@ -44,7 +46,7 @@ static inline float fn_801FA288_get(int type, float val)
 int fn_801FA288(void *self)
 {
     float f0, f1, f2, f3;
-    float cur[3], diff[3];
+    float cur[3], diff[3], zero;
     int i, count, ok, r3;
 
     f0 = fn_801FA288_get(*(int *)((char *)self + 0), *(float *)((char *)self + 4));
@@ -56,15 +58,17 @@ int fn_801FA288(void *self)
     cur[2] = f2;
     count = 0;
     for (i = 0; i < 0x5f; i++) {
+        float *d = diff;
         void *obj = fn_800B3E78(fn_800AEE70(), i);
         if (obj == 0) {
             continue;
         }
-        (*(void (**)(void *, float *))(*(char **)obj + 0x18))(obj, diff);
-        diff[0] = diff[0] - cur[0];
-        diff[1] = diff[1] - cur[1];
-        diff[2] = diff[2] - cur[2];
-        if (PSVECMag(diff) != 0.0f) {
+        (*(void (**)(void *, float *))(*(char **)obj + 0x18))(obj, d);
+        d[0] = d[0] - cur[0];
+        d[1] = d[1] - cur[1];
+        d[2] = d[2] - cur[2];
+        zero = lbl_8055BFC8;
+        if (PSVECMag(d) > zero) {
             count++;
         }
     }
