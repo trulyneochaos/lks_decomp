@@ -164,7 +164,7 @@ extern "C" int fn_800C4238(char *self)
     case 2: {
         Unk800C4238B *tmp;
         fn_8020A620();
-        tmp = (Unk800C4238B *)fn_80053C18(*(short *)(self + 0x28));
+        tmp = (Unk800C4238B *)fn_80053C18((void *)fn_8020A620(), *(short *)(self + 0x28));
         seq->v014((char *)tmp + 0xc);
         n = tmp->a; km = tmp->b;
         fn_80058E50(s, &n);
