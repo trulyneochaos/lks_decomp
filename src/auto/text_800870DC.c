@@ -5,6 +5,8 @@ extern const float lbl_80555158;
 
 typedef struct {
     int unk0;
+    char pad04[0x14];
+    int p18;
 } Hdr870DC;
 
 typedef struct {
