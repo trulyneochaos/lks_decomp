@@ -29,6 +29,8 @@ extern int lbl_805578D8;
 extern unsigned char lbl_805578F0;
 extern char lbl_80471328[];
 extern void fn_801B34D8(char *self, void *arg);
+extern const volatile double lbl_8055B838v;
+extern void fn_801B36C0(char *obj, int k, float a, float b);
 extern void fn_801B36C0(char *obj, int k, float a, float b);
 extern void fn_801B3838(char *self, int type, unsigned int value);
 extern void fn_801B3650(char *self, float x, float y);
