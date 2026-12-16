@@ -3,6 +3,7 @@
 typedef struct Vec3 { float x, y, z; } Vec3;
 
 typedef struct Obj {
+    void *vt;
     void (*v00)(struct Obj *);
     void (*v04)(struct Obj *);
     void (*v08)(struct Obj *);
