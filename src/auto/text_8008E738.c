@@ -95,4 +95,3 @@ found:
     }
     return 1;
 }
-typedef struct Vec3 { float x, y, z; } Vec3;
