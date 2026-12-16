@@ -250,7 +250,7 @@ public:
     virtual void vf5();
     virtual int getId();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(int, int);
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
