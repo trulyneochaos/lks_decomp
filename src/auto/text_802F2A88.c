@@ -1,10 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct { unsigned char a; unsigned char b; } Cmd2;
-#pragma push
-#pragma pack(1)
-#pragma pop
+typedef struct { unsigned char a; unsigned char b; unsigned char c; } Cmd2;
 extern int sprintf(char *, const char *, ...);
 extern int fn_802F33DC(void);
 extern char *fn_80158654(void);
