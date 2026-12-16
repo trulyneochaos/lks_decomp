@@ -54,8 +54,9 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
 {
     char *r;
     int i;
-    MemObj ml;
+    void (**ml)(void);
 
+    ml = (void (**)(void))0;
     *(void **)((char *)self + 0xb0) = arg;
     if (desc == 0) {
         OSReport(lbl_80468528 + 0x2d, 0x6d, lbl_804A24D0);
@@ -64,15 +65,15 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
     *(void **)((char *)self + 0xac) = desc;
     r = (char *)fn_800733DC(0xa4, path);
     if (r != 0) {
-        *(void **)((char *)self + 0x34);
-        *(void **)&ml = self;
+        *(void **)ml = (void *)0x34;
+        *(void **)ml = self;
         fn_80163C5C(r);
         *(void **)((char *)self + 0xc) = r;
     }
     r = (char *)fn_800733DC(0x20, path);
     if (r != 0) {
-        *(void **)((char *)self + 0x1c);
-        *(void **)&ml = self;
+        *(void **)ml = (void *)0x1c;
+        *(void **)ml = self;
         fn_80383CC0(r);
     }
     fn_8007347C(r, path);
