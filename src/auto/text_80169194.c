@@ -9,7 +9,7 @@ public:
 };
 struct V80169194V {
     void (*v00)();
-    void (*v04)();
+    void (*v04)(void *, int);
     void (*v08)();
     void (*v0C)();
     void (*v10)();
