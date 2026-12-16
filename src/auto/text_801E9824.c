@@ -79,4 +79,3 @@ int fn_801E9824(char *self, int n)
     fn_8034357C(lbl_804E6F14 + a * 0x8c, b, c, d, 0, 0, 0);
     return 1;
 }
-typedef struct { void *p[4]; } T4;
