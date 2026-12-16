@@ -89,6 +89,7 @@ void fn_80361840(char *self, char *info, char *pManager)
 
     i = 0;
     step = 1;
+    cnt = 0;
     if (drawOrder != 0) {
         i = n - 1;
         step = -1;
