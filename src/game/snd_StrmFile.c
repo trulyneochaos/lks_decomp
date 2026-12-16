@@ -228,19 +228,7 @@ int fn_802937FC(void *self, unsigned short *out1, unsigned short *out2, int a, i
 
 // --- auto/text_80293580.c
 #pragma push
-typedef struct {
-    unsigned char dataType;
-    unsigned char pad1;
-    unsigned char pad2;
-    unsigned char pad3;
-    unsigned int dataOffset;
-} StrmBlkRef;
 
-typedef struct {
-    unsigned char count;
-    unsigned char pad[7];
-    StrmBlkRef refs[1];
-} StrmBlk;
 #pragma pop
 
 // --- auto/text_802937FC.c
