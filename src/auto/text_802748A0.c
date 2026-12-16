@@ -8,7 +8,7 @@ typedef struct {
 } Unk802748A0;
 
 typedef struct { int level; int pad; } IntrLock;
-static inline int fn_802748A0_lock(IntrLock *l) { return l->level = OSDisableInterrupts(); }
+static inline void fn_802748A0_lock(IntrLock *l) { l->level = OSDisableInterrupts(); }
 
 extern char lbl_80479B70[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
