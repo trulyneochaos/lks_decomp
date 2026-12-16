@@ -786,26 +786,23 @@ float fn_80304500(unsigned char *self)
 }
 
 extern "C" int __fpclassifyf(float);
+#pragma inline_depth off
 void fn_80304614(unsigned char *self, float f)
 {
-    unsigned long v = (unsigned long)self;
+    int valid = 1;
     int ok;
-    int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-        ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-        ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-        ((v & 0xFFFFC000) == 0xE0000000);
-    if (!valid) {
+
+    if ((unsigned int)self < 0x80000000u || (unsigned int)self > 0x8FFFFFFFu)
+        valid = 0;
+    if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x27b, lbl_80489DFF + 0x12, (const char *)self);
-    }
-    ok = (__fpclassifyf(f) > 2) && (__fpclassifyf(f) != 1);
-    if (!ok) {
+    ok = __fpclassifyf(f) > 2 && __fpclassifyf(f) != 1;
+    if (!ok)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x27c, lbl_80489DFF + 0x2d5, 0);
-    }
     *(float *)(self + 0x1c) = f;
     if (lbl_8055E3B0 == f && *(int *)(self + 0x30) != 0)
         fn_8030502C(self);
 }
-
 float fn_803047B0(unsigned char *self)
 {
     unsigned long v = (unsigned long)self;
@@ -968,14 +965,10 @@ static inline int IsValidPtr3(const void *p)
 
 // --- auto/text_80304A10.c
 #pragma push
-
-#pragma pop
-
-// --- auto/text_80304D7C.c
-#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma inline_depth off
 extern char lbl_80489DFF[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 extern char lbl_80498BB4[];
 extern char lbl_80498B98[];
 extern char lbl_80498B88[];
@@ -990,11 +983,17 @@ extern char lbl_80556A40;
 extern char lbl_80556A98;
 extern char lbl_80554F0C;
 extern char lbl_80556AAC;
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, int, int);
 extern unsigned short fn_80303FC8(void *);
 extern int fn_80337CD8(void *);
 extern int fn_80337B2C(void *, void **);
 extern void fn_802F92A8(void *out, void *arg);
+#pragma pop
+
+// --- auto/text_80304D7C.c
+#pragma push
+
 #pragma pop
 
 // --- auto/text_8030502C.c
