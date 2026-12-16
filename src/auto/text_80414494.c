@@ -5186,6 +5186,13 @@ extern unsigned char _devCmpt_805583EC[];
 extern unsigned char _devMode_805583F0[4];
 extern unsigned char _devType_805583F4[4];
 extern int __OSInIPL;
+static inline int sumBytes(unsigned char *data, int start, int end)
+{
+    int i;
+    int sum = 0;
+    for (i = start; i < end; i++) sum += data[i];
+    return sum;
+}
 extern void WPADiCreateKey(int);
 extern void WPADiCreateKeyFor3rd(int);
 extern const char lbl_804CF0D0[];
