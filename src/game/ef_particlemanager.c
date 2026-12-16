@@ -380,10 +380,15 @@ static inline void fn_803770D4_scale(unsigned char *c, char *self)
 
 static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 {
-    c[0] = (unsigned char)((((((unsigned char)self[0x71] << 8) + t * ((unsigned char)self[0x6d] - (unsigned char)self[0x71])) & 0xffff) * c[0] + 0x80) >> 16);
-    c[1] = (unsigned char)((((((unsigned char)self[0x72] << 8) + t * ((unsigned char)self[0x6e] - (unsigned char)self[0x72])) & 0xffff) * c[1] + 0x80) >> 16);
-    c[2] = (unsigned char)((((((unsigned char)self[0x73] << 8) + t * ((unsigned char)self[0x6f] - (unsigned char)self[0x73])) & 0xffff) * c[2] + 0x80) >> 16);
-    c[3] = (unsigned char)((((((unsigned char)self[0x74] << 8) + t * ((unsigned char)self[0x70] - (unsigned char)self[0x74])) & 0xffff) * c[3] + 0x80) >> 16);
+    int k0 = (((unsigned char)self[0x71] << 8) + t * ((unsigned char)self[0x6d] - (unsigned char)self[0x71])) & 0xffff;
+    int k1 = (((unsigned char)self[0x72] << 8) + t * ((unsigned char)self[0x6e] - (unsigned char)self[0x72])) & 0xffff;
+    int k2 = (((unsigned char)self[0x73] << 8) + t * ((unsigned char)self[0x6f] - (unsigned char)self[0x73])) & 0xffff;
+    int k3 = (((unsigned char)self[0x74] << 8) + t * ((unsigned char)self[0x70] - (unsigned char)self[0x74])) & 0xffff;
+
+    c[0] = (unsigned char)((k0 * c[0] + 0x80) >> 16);
+    c[1] = (unsigned char)((k1 * c[1] + 0x80) >> 16);
+    c[2] = (unsigned char)((k2 * c[2] + 0x80) >> 16);
+    c[3] = (unsigned char)((k3 * c[3] + 0x80) >> 16);
 }
 
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
