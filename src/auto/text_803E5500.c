@@ -1331,7 +1331,7 @@ int NANDClose(void** info);
 
 #pragma push
 #pragma auto_inline off
-int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block);
+int NANDCloseAsync(void* file, void* callback, void* block);
 #pragma pop
 void nandCloseCallback(int result, void* block);
 
