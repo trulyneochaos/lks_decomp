@@ -10,6 +10,7 @@ extern Names4 lbl_804734A0;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern int sprintf(char *, const char *, ...);
+extern char *lbl_80473500;
 extern void OSReport(const char *, ...);
 extern char lbl_804E6F14[];
 extern float lbl_8055BF30;
@@ -44,37 +45,19 @@ int fn_801E9CAC(int *self, int argc)
     if (self[0] == 0) {
         idx = self[1];
     } else {
-        nm = lbl_804734A0;
-        sprintf(buf1, lbl_8049D6D8, nm.p[self[0]]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf1);
-        }
-        OSReport(lbl_8049D6C8, buf1);
-        OSReport(lbl_80555040);
+        report_bad_arg(&nm, self[0], buf1);
         idx = 0;
     }
     if (self[8] == 1) {
         a = *(float *)(self + 9);
     } else {
-        nm = lbl_804734A0;
-        sprintf(buf2, lbl_8049D6D8, nm.p[self[8]]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf2);
-        }
-        OSReport(lbl_8049D6C8, buf2);
-        OSReport(lbl_80555040);
+        report_bad_arg(&nm, self[8], buf2);
         a = lbl_8055BF30;
     }
     if (self[10] == 1) {
         b = *(float *)(self + 11);
     } else {
-        nm = lbl_804734A0;
-        sprintf(buf3, lbl_8049D6D8, nm.p[self[10]]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf3);
-        }
-        OSReport(lbl_8049D6C8, buf3);
-        OSReport(lbl_80555040);
+        report_bad_arg(&nm, self[10], buf3);
         b = lbl_8055BF30;
     }
     fn_801813B0(self + 2, &v);
