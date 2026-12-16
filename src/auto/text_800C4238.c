@@ -70,8 +70,8 @@ extern void *fn_80095E60(void *);
 extern void *fn_800AEE70(void);
 extern void fn_8008FDF4(int *);
 extern unsigned int fn_8008FF40(void *, int, void *);
-extern int fn_801CBBC4(void);
-extern int fn_801CBF90(int, ...);
+extern unsigned char *fn_801CBBC4(void);
+extern void fn_801CBF90(unsigned char *, unsigned char);
 extern int fn_801AFE24(void);
 extern void fn_802B6570(char *);
 extern int fn_801AFE54(void);
@@ -109,9 +109,8 @@ extern "C" int fn_800C4238(char *self)
     void *s;
     void *b;
     int km;
-    int params[2];
-    int entries[1];
-    int m, t, u, n;
+    int entries[3];
+    int n;
     Unk800C4238A *p;
 
     g = (char *)fn_80059AB4();
@@ -120,16 +119,16 @@ extern "C" int fn_800C4238(char *self)
     b = fn_800AEE70();
     if (seq == 0) return 1;
     if (seq->v0d4() < 1) return 1;
-    fn_8008FDF4(&params[0]);
-    params[0] = 1;
-    params[1] = (int)entries;
-    fn_80059AB4();
-    fn_8008FF40(g + 0x1614, 0x6d, params);
-    if (params[1] != 0) return 1;
+    fn_8008FDF4(entries);
+    entries[0] = 1;
+    entries[1] = 0;
+    entries[2] = (int)(entries + 3);
+    fn_8008FF40((char *)fn_80059AB4() + 0x1614, 0x6d, entries);
+    if (entries[1] != 0) return 1;
     km = 0;
     switch (self[0x18]) {
     case 0:
-        fn_801CBF90(fn_801CBBC4());
+        fn_801CBF90(fn_801CBBC4(), 0);
         seq->v038(lbl_8046361D + 0x158, 0x11);
         *(int *)(self + 0x5c) = *(int *)(g + 0x84);
         *(unsigned int *)(g + 0x84) = (*(unsigned int *)(g + 0x84) | 0x801f0000) | 8;
@@ -147,7 +146,7 @@ extern "C" int fn_800C4238(char *self)
     case 2: {
         Unk800C4238B *tmp = (Unk800C4238B *)fn_80053C18(*(short *)(self + 0x28));
         seq->v014((char *)tmp + 0xc);
-        n = tmp->a; m = tmp->b; t = tmp->c;
+        n = tmp->a; km = tmp->b;
         fn_80058E50(s, &n);
         fn_80093ADC(g, s, 0);
         fn_80095B10(g, s, 1);
@@ -164,11 +163,11 @@ extern "C" int fn_800C4238(char *self)
             *(void **)(self + 0x24) = obj;
             if (obj != 0) {
                 float v[4];
-                fn_8010153C(obj, &m, 0);
+                fn_8010153C(obj, &n, 0);
                 v[0] = lbl_80559488;
                 v[2] = lbl_80559488;
-                v[1] = fn_8007235C(*(float *)((char *)&m + 0xc));
-                seq->v014(&m);
+                v[1] = fn_8007235C(*(float *)((char *)&n + 0x10));
+                seq->v014(&n);
                 seq->v01c(v);
                 fn_800BB010(1);
                 fn_800B2F50(b, 2, 1);
@@ -206,7 +205,7 @@ extern "C" int fn_800C4238(char *self)
         p2 = (char *)fn_8005FE94(0) + 0x32030;
         if (fn_80181F60(p2 + 0xa04, 0xa04) == 0) {
             fn_80181F4C(p2 + 0xa04, 0xa3c, 1);
-            fn_801CBF90(fn_801CBBC4());
+            fn_801CBF90(fn_801CBBC4(), 1);
             return 1;
         }
         break;
@@ -220,4 +219,3 @@ extern "C" int fn_800C4238(char *self)
     }
     return 0;
 }
-#pragma cplusplus reset
