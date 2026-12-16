@@ -33,9 +33,9 @@ struct Wrap {
 };
 extern void *memset(void *dst, int val, unsigned long n);
 
-extern void fn_80241304(Wrap *dst, Node *node);
-extern void fn_80241368(Wrap *dst, Node *node, Wrap *src);
-extern void fn_80241564(Wrap *dst, Node *src);
+extern void fn_80241304(Wrap *dst, void *node);
+extern void fn_80241368(Wrap *dst, void *node, Wrap *src);
+extern void fn_80241564(Wrap *dst, void *src);
 extern void fn_8023E110(void *qdb, int n, void *entry);
 extern void *fn_8005FE94(int);
 extern char fn_80181F7C(char *p, int x);
