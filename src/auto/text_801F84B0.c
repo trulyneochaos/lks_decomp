@@ -26,6 +26,15 @@ typedef struct {
     int sel1;
     void *field14;
 } S3;
+typedef struct {
+    int kind;
+    void *field8;
+    int sel0;
+    void *fieldC;
+    int sel1;
+    void *field14;
+    char pad[0x100];
+} S4;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
@@ -44,7 +53,7 @@ extern void *fn_800B3E98(void *, void *);
 
 void *fn_801F84B0(S2 *s2, int mode)
 {
-    S *s = (S *)s2;
+    S3 *s = (S3 *)s2;
     void *out;
     char buf0[0x40];
     char buf1[0x40];
@@ -52,7 +61,6 @@ void *fn_801F84B0(S2 *s2, int mode)
     T4 names;
     void *h;
     int ok;
-    void *string;
 
     switch (mode) {
     case 2:
@@ -71,7 +79,7 @@ void *fn_801F84B0(S2 *s2, int mode)
         fn_800EC75C(*(char **)lbl_80557778, 0);
         ok = 0;
         if (s2->kind == 3) {
-            if (s2->field4 != 0) {
+            if (s->field8 != 0) {
                 ok = 1;
             }
         }
@@ -111,7 +119,7 @@ void *fn_801F84B0(S2 *s2, int mode)
         out = fn_800EC75C(out, 0);
         ok = 0;
         if (s2->kind == 3) {
-            if (s2->field4 != 0) {
+            if (s->field8 != 0) {
                 ok = 1;
             }
         }
