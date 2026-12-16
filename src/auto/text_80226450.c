@@ -33,7 +33,6 @@ extern float lbl_8055C788, lbl_8055C78C;
 
 #pragma push
 #pragma paired on
-typedef float f32x2 __attribute__((vector_size(8)));
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
 
