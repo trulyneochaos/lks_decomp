@@ -10,29 +10,31 @@ extern float lbl_8055E4E0;
 extern float lbl_8055E4E4;
 static inline int checkPtr(unsigned int a)
 {
-    int b6, b5, b4, b3;
-    b6 = 1;
-    if ((a & 0xFF000000) != 0x80000000) {
-        if ((a & 0xFF800000) == 0x7F000000) b6 = 0;
-    } else b6 = 0;
-    if (b6 == 0) {
-        b5 = 1;
-        if ((a & 0xF8000000) != 0x70000000) {
-            if ((a & 0xFF000000) == 0x40000000) b5 = 0;
-        } else b5 = 0;
-        if (b5 == 0) {
-            b4 = 1;
-            if ((a & 0xFF800000) != 0x3F000000) {
-                if ((a & 0xF8000000) == 0x30000000) b4 = 0;
-            } else b4 = 0;
-            if (b4 == 0) {
-                b3 = 1;
-                if ((a & 0xFFFFC000) == 0x20000000) b3 = 0;
-                return b3;
-            }
-        }
-    }
-    return b6;
+    int b6 = 1, b5 = 1, b4 = 1, b3 = 1;
+    if ((a & 0xFF000000) == 0x80000000) goto fail;
+    if ((a & 0xFF800000) == 0x7F000000) { b6 = 0; if (!b6) { goto next; } }
+    goto out;
+next:
+    if ((a & 0xF8000000) == 0x70000000) goto fail2;
+    if ((a & 0xFF000000) == 0x40000000) { b5 = 0; if (!b5) goto next2; }
+    goto out;
+next2:
+    if ((a & 0xFF800000) == 0x3F000000) goto fail3;
+    if ((a & 0xF8000000) == 0x30000000) { b4 = 0; if (!b4) goto next3; }
+    goto out;
+next3:
+    if ((a & 0xFFFFC000) == 0x20000000) { b3 = 0; if (!b3) return 0; }
+    goto out;
+fail:
+    b6 = 0;
+    goto out;
+fail2:
+    b5 = 0;
+    goto out;
+fail3:
+    b4 = 0;
+out:
+    return 1;
 }
 
 void fn_80327FE8(unsigned int self, unsigned int a, int b, int c)
