@@ -191,9 +191,7 @@ c6:
     if (((v & 0xffffc000u) + 0x20000000u) == 0) goto c7;
     ok1 = 0;
 c7:
-    if (ok1 == 0) return 0;
-    if (ok1) return 1;
-    return 0;
+    return (ok1 != 0);
 }
 
 static inline int fn_8037C788_ptrok2(unsigned int v)
