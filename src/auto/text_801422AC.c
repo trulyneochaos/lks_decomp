@@ -58,7 +58,7 @@ extern "C" int fn_801422AC(char* self, unsigned int arg, unsigned int msg)
     };
     if (msg != 2)
         return 0;
-    short id = (short)fn_801336B4(&arg);
+    short id = (short)fn_801336B4(self, &arg);
     int value = fn_8013360C(self, &arg);
     Listener* listener = (Listener*)fn_80139EE0(self, id);
     if (listener->update(0, value)) {
