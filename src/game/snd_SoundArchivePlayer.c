@@ -26,7 +26,7 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 // --- auto/text_8028CBF8.c
 #pragma push
-
+#pragma use_lmw_stmw on
 #pragma pop
 
 // --- auto/text_8028CE08.c
@@ -73,6 +73,68 @@ extern char lbl_804AA240[];
 extern char lbl_804AA218[];
 extern char lbl_804AA200[];
 extern char lbl_804AA1D8[];
+extern unsigned char fn_80291CF8(void);
+extern int fn_8028D184(void *, void *, void *, void *);
+extern void fn_802927BC(char *, void *, unsigned int, int);
+int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned int a6, void *a7)
+{
+    int info[4];
+    int n;
+    unsigned int size;
+
+    if (fn_80291CF8() == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x82, lbl_8047D2B8 + 0x1b);
+    }
+    if (fn_80291CF8() == 0) {
+        return 0;
+    }
+    if (a4 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x88, lbl_8047D2B8 + 0x59);
+    }
+    if (a5 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x89, lbl_8047D2B8 + 0x7d);
+    }
+    if (a6 != 0 && a7 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x8b, lbl_8047D2B8 + 0xa4);
+    }
+    if (a4 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
+    }
+    size = 0;
+    if (fn_80289F44(a4, info) != 0) {
+        size = info[4];
+    }
+    if (a6 < (size * 0xffffa000U) / 0xffffa000U) {
+    }
+    if (a6 < size * 0xffffa000U) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x8d, lbl_8047D2B8 + 0xcf);
+    }
+    if (fn_8028D184(self, a4, buf, a4) == 0) {
+        return 0;
+    }
+    if (a4 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
+    }
+    n = 0;
+    if (fn_80289F44(a4, info) != 0) {
+        n = info[4];
+    }
+    if (a6 < n * 0xffffa000U) {
+        n = 0;
+    } else {
+        n = 0;
+        if (fn_80289F44(a4, info) != 0) {
+            n = info[4];
+        }
+    }
+    fn_802927BC(self + 0xc4, a7, a6, n);
+    if (1 != 0) {
+        *(char **)(self + 0x2c) = self + 0xb8;
+        return 1;
+    }
+    return 0;
+}
+
 void fn_8028CE08(char *self)
 {
     int i;
@@ -482,33 +544,34 @@ void fn_8029D2D0(char *, unsigned char);
 
 #pragma optimize_for_size off
 #pragma inline_depth(0)
-int fn_8028FB44(char *self, char *sound, int *fileId, int *a, char **fileStream, int startOffsetType, int startOffset)
+int fn_8028FB44(char *self, char *sound, int fileId, int *a, char **fileStream, int startOffsetType, int startOffset)
 {
-    int r;
-    int offType;
-    int off;
     int data;
+    int useFileOffset;
+    int offset;
 
     if (fileStream == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x63f, lbl_8047D2B8 + 0x688);
     }
-    data = fn_8028E04C((S8028E04C *)*(void **)(self + 0x24), *fileId);
+    data = fn_8028E04C((S8028E04C *)*(void **)(self + 0x24), fileId);
     if (data == 0) {
         return 4;
     }
-    offType = 0;
-    off = 0;
     switch (startOffsetType) {
     case 0:
-        offType = 1;
+        useFileOffset = 1;
+        offset = 0;
         break;
     case 1:
+        useFileOffset = 0;
+        offset = 0;
         break;
     default:
-        off = startOffset;
+        useFileOffset = 0;
+        offset = startOffset;
         break;
     }
-    if (fn_8029D048(sound, *a, *fileId, *fileStream, data, off, offType, self + 0x24) == 0) {
+    if (fn_8029D048(sound, a[1], fileId, *fileStream, data, offset, useFileOffset, self + 0x24) == 0) {
         return 0xff;
     }
     if (sound == 0) {
@@ -517,12 +580,12 @@ int fn_8028FB44(char *self, char *sound, int *fileId, int *a, char **fileStream,
     if (a == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x67f, lbl_8047D2B8 + 0x77f);
     }
-    fn_8027B2C0(sound, (float)fileId[4] / 127.0f);
-    fn_8027B638(sound, fileId[5]);
-    fn_8027B674(sound, fileId[6]);
-    SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(sound, fileId[7]);
-    fn_8029D24C(sound, *a);
-    fn_8029D2D0(sound, *(unsigned char *)fileStream);
+    fn_8027B2C0(sound, (float)a[4] / 127.0f);
+    fn_8027B638(sound, a[6]);
+    fn_8027B674(sound, a[5]);
+    SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(sound, a[7]);
+    fn_8029D24C(sound, a[1]);
+    fn_8029D2D0(sound, *(unsigned char *)(a + 2));
     return 0;
 }
 
