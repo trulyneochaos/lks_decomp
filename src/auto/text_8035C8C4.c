@@ -40,6 +40,8 @@ typedef struct {
     int texmapMap2[4];
 } DrawStrategyImpl8035C8C4;
 
+inline void *memset(void *dst, int c, unsigned long n);
+
 extern char __vt__Q34nw4r2ef16DrawStrategyImpl[];
 extern const float lbl_8055EB10;
 extern const float lbl_8055EB14;
