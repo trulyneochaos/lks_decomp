@@ -6,6 +6,8 @@ typedef unsigned int u32;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char *fn_802803C0();
 extern void fn_802333CC(void *, const char *, int, int);
+extern char *fn_80342710(void *, int);
+extern void *fn_802322A0(void);
 extern char *strcpy(char *, const char *);
 extern float lbl_8055C924;
 extern float lbl_8055C960;
@@ -23,4 +25,29 @@ static inline int IsValidPtrIf(const void *p)
            ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
            ((v & 0xFFFFC000) == 0xE0000000);
+}
+
+int fn_802369B4(char *self, int a, int b)
+{
+    char buf[0x100];
+    char *p;
+    int n;
+    float f;
+
+    n = 0;
+    p = fn_802803C0() + 0x2ec;
+    fn_80342710(p, a - 1);
+    strcpy(buf, p);
+    fn_802333CC((void *)fn_802322A0(), buf, -1, a - 1);
+    if (*(float *)(self + 0x1c) > lbl_8055C924) {
+        if (!IsValidPtrIf(self + 0x19b0))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804996AF, 0xd4, lbl_8049967C, self + 0x19b0);
+        if (!IsValidPtrIf(buf))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049966B, 0xd5, lbl_80499639, buf);
+        fn_80457D48(self + 0x19b0, buf, strlen(buf));
+        f = lbl_8055C960 + *(float *)(self + 0x1c);
+        n = (u32)(f / *(float *)(self + 0x1c));
+        return n;
+    }
+    return n;
 }
