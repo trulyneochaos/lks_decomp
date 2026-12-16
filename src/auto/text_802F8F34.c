@@ -28,24 +28,25 @@ static inline int IsValidAnmObjChr(void *p)
 {
     u32 a = (u32)p;
 
-    return ((a & 0xFF000000) == 0x80000000) || ((a & 0xFF800000) == 0x7F000000) ||
-           ((a & 0xFF800000) == 0x70000000) || ((a & 0xFF000000) == 0x40000000) ||
-           ((a & 0xFF800000) == 0x3F000000) || ((a & 0xFF800000) == 0x30000000) ||
-           ((a & 0xFFFFC000) == 0x2000);
+    return ((a & 0xFF000000) + 0x80000000) == 0 || ((a & 0x7F000000) + 0x7F000000) == 0 ||
+           ((a & 0x7E000000) + 0x70000000) == 0 || ((a & 0xFF000000) + 0x40000000) == 0 ||
+           ((a & 0x7F000000) + 0x3F000000) == 0 || ((a & 0x7E000000) + 0x30000000) == 0 ||
+           ((a & 0x3FFFC000) + 0x20000000) == 0;
 }
 
 #pragma use_lmw_stmw on
 int fn_802F8F34(char *self, char *resMdl)
 {
-    int i;
+    u16 i;
     int n;
     int found;
     char *node;
-    int stk;
+    char *p;
     int v;
+    int stk;
 
     if (!IsValidAnmObjChr(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x45e, lbl_8048869B + 0x61);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x45e, lbl_8048869B + 0x61, self);
     if (*(int *)resMdl == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x45f, lbl_8048869B + 0xf);
     if (fn_80337004(resMdl) > *(int *)(self + 0x10))
@@ -55,32 +56,29 @@ int fn_802F8F34(char *self, char *resMdl)
     for (i = 0; i < n; i++) {
         if (*(int *)(self + 0x2c) == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50,
-                                       lbl_80498C44, lbl_80556A04);
+                                       lbl_80498C44, &lbl_80556A04);
         node = (char *)fn_802F925C(self + 0x2c, *(int *)(*(int *)(self + 0x2c) + 0x10));
         if (node != 0) {
-            if ((u16)i > *(int *)(node + 4) - 1) {
+            if (i > *(int *)(node + 4) - 1) {
                 if (node == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D,
-                                               lbl_80556A40, lbl_80556A00);
+                                               &lbl_80556A40, &lbl_80556A00);
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804ADD8C, 0x2a, lbl_804ADD54, 0,
-                                           (u16)i, *(int *)(node + 4) - 1);
+                                           i, *(int *)(node + 4) - 1);
             }
             if (node == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D,
-                                           lbl_80556A40, lbl_80556A00);
-            {
-                void *p = node + ((u16)i << 4);
-                int off = *(int *)((char *)p + 0x24);
-                if (off != 0)
-                    stk = (int)(node + off);
-                else
-                    stk = 0;
-            }
-            stk = *(int *)(stk + 0) + stk - 4;
-            if (fn_80336E58(resMdl, &stk) != 0) {
-                v = stk;
-                fn_8007E194(&v);
-                *(u16 *)(*(int *)(self + 0x14) + (u16)i * 2) = (u16)i;
+                                           &lbl_80556A40, &lbl_80556A00);
+            p = node + i * 16;
+            if (*(int *)(p + 0x24) != 0)
+                p = node + *(int *)(p + 0x24);
+            else
+                p = 0;
+            v = p ? *(int *)p + (int)p - 4 : 0;
+            stk = fn_80336E58(resMdl, &v);
+            if (stk != 0) {
+                fn_8007E194(&stk);
+                *(u16 *)(*(int *)(self + 0x14) + i * 2) = i;
                 found = 1;
             }
         }
