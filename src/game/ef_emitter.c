@@ -328,7 +328,6 @@ static inline int IsValidPtr8036EA50(const void *p)
 
 // --- auto/text_8036F794.c
 #pragma push
-#define lbl_8055EBC4 lbl_8055EBC4
 #pragma pop
 
 // --- auto/text_8036FB7C.c
