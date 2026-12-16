@@ -73,7 +73,6 @@ static inline int IsValidAnmObjChr(void *p)
 }
 
 #pragma use_lmw_stmw on
-#pragma inline_depth 1
 int fn_802F8F34(char *self, char *resMdl)
 {
     int i;
