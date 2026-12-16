@@ -7,9 +7,9 @@ static inline void emit(Entry *e, float v) {
         if (e->p != 0) b = 1;
     }
     if (b) {
-        e = e->p;
-        if (*(int *)e == 1) {
-            *(float *)((char *)e + 4) = v;
+        Entry *p = e->p;
+        if (p->type == 1) {
+            *(float *)((char *)p + 4) = v;
         }
     }
 }
