@@ -73,6 +73,8 @@ void *fn_80086AEC(void *out, int arg, int *params, int type)
     int k;
     void *src;
 
+    /* the build here is C90: declarations must be at block top */
+
     if (*params == 0)
         return 0;
     if (out == 0)
