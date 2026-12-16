@@ -218,7 +218,7 @@ typedef struct AXFX_REVERBHI_EXP {
     int sendGain;
 } AXFX_REVERBHI_EXP;
 
-static __inline__ int prodf(int a, int b) { return (a * b) >> 7; }
+#define prodf(a, b) (((a) * (b)) >> 7)
 typedef struct {
     int f00;
     int f04;
@@ -2030,9 +2030,8 @@ void fn_803BA0F8(int *p)
     OSRestoreInterrupts(e);
 }
 
-void fn_803BA1A4(int* p, void* u_q)
+void fn_803BA1A4(AXFX_REVERBHI_EXP* p, AXFX_BUFFERUPDATE* update)
 {
-    int* u = (int*)u_q;
     unsigned int i, j, k;
     int* busParam[3];
     int sp6C[3];
@@ -2047,71 +2046,71 @@ void fn_803BA1A4(int* p, void* u_q)
     int sp34, acc, tmp, ap;
     int allpassCoef, lpfCoef, sp20, sp18, sp14;
     int sp10, spC, sp8;
-    AXFX_BUFFERUPDATE* uu = (AXFX_BUFFERUPDATE*)u_q;
 
-    if (p[0xd]) {
-        p[0xd] &= ~1;
+    if (p->active) {
+        p->active &= ~1;
         return;
     }
-    busParam[0] = (int*)uu->left;
-    busParam[1] = (int*)uu->right;
-    busParam[2] = (int*)uu->surround;
-    if (p[0x12]) {
-        busIn[0] = (int*)((int*)p[0x12])[0];
-        busIn[1] = (int*)((int*)p[0x12])[1];
-        busIn[2] = (int*)((int*)p[0x12])[2];
+    busParam[0] = update->left;
+    busParam[1] = update->right;
+    busParam[2] = update->surround;
+    if (p->busIn) {
+        busIn[0] = p->busIn->left;
+        busIn[1] = p->busIn->right;
+        busIn[2] = p->busIn->surround;
     }
-    if (p[0x13]) {
-        busOut[0] = (int*)((int*)p[0x13])[0];
-        busOut[1] = (int*)((int*)p[0x13])[1];
-        busOut[2] = (int*)((int*)p[0x13])[2];
+    if (p->busOut) {
+        busOut[0] = p->busOut->left;
+        busOut[1] = p->busOut->right;
+        busOut[2] = p->busOut->surround;
     }
-    sp20 = 0x80 - p[0x2a];
-    lpfCoef = p[0x2a];
-    allpassCoef = p[0x2b];
-    sp18 = p[0x24];
-    sp14 = p[0x1c];
+    sp20 = 0x80 - p->lpfCoef;
+    lpfCoef = p->lpfCoef;
+    allpassCoef = p->allpassCoef;
+    sp18 = p->fusedGain;
+    sp14 = p->crosstalk;
     for (i = 0; i < 0x60; i++) {
         for (j = 0; j < 3; j++) {
-            if (p[0x12]) {
-                sp40 = busParam[j][0] + busIn[j][0];
-                busIn[j]++;
+            if (p->busIn) {
+                sp40 = *busParam[j] + *busIn[j]++;
             } else {
-                sp40 = busParam[j][0];
+                sp40 = *busParam[j];
             }
-            earlyLine = (int*)p[j];
-            sp3C = (p[8] * earlyLine[p[3]]) + (p[9] * earlyLine[p[4]]) + (p[0xa] * earlyLine[p[5]]);
-            earlyLine[p[5]] = sp40;
-            if (p[0x10]) {
-                preDelayLine = (int*)p[0xb + j];
-                sp34 = preDelayLine[p[0xe]];
-                preDelayLine[p[0xe]] = sp40;
+            earlyLine = p->earlyLine[j];
+            sp3C = prodf(p->earlyCoef[0], earlyLine[p->earlyPos[0]]) +
+                   prodf(p->earlyCoef[1], earlyLine[p->earlyPos[1]]) +
+                   prodf(p->earlyCoef[2], earlyLine[p->earlyPos[2]]);
+            earlyLine[p->earlyPos[2]] = sp40;
+            if (p->preDelayMaxLength) {
+                preDelayLine = p->preDelayLine[j];
+                sp34 = preDelayLine[p->preDelayPos];
+                preDelayLine[p->preDelayPos] = sp40;
             } else {
                 sp34 = sp40;
             }
             acc = 0;
             for (k = 0; k < 3; k++) {
-                combLine = (int*)p[0x11 + j * 3 + k];
-                tmp = combLine[p[0x1a + k]];
-                combLine[p[0x1a + k]] = sp34 + prodf(tmp, p[0x23 + k]);
+                combLine = p->combLine[j][k];
+                tmp = combLine[p->combPos[k]];
+                combLine[p->combPos[k]] = sp34 + prodf(tmp, p->combCoef[k]);
                 acc += tmp;
             }
             for (k = 0; k < 2; k++) {
-                allpassLine = (int*)p[0x26 + j * 2 + k];
-                tmp = allpassLine[p[0x2c + k]];
+                allpassLine = p->allpassLine[j][k];
+                tmp = allpassLine[p->allpassPos[k]];
                 ap = acc + prodf(tmp, allpassCoef);
-                allpassLine[p[0x2c + k]] = ap;
+                allpassLine[p->allpassPos[k]] = ap;
                 acc = tmp - prodf(ap, allpassCoef);
             }
-            tmp = prodf(sp20, acc) + prodf(lpfCoef, p[0x3f + j]);
-            p[0x3f + j] = tmp;
-            allpassLine = (int*)p[0x32 + j];
-            tmp = allpassLine[p[0x35 + j]];
+            tmp = prodf(sp20, acc) + prodf(lpfCoef, p->lastLpfOut[j]);
+            p->lastLpfOut[j] = tmp;
+            allpassLine = p->lastAllpassLine[j];
+            tmp = allpassLine[p->lastAllpassPos[j]];
             ap = tmp + prodf(tmp, allpassCoef);
-            allpassLine[p[0x35 + j]] = ap;
+            allpassLine[p->lastAllpassPos[j]] = ap;
             sp60[j] = tmp - prodf(ap, allpassCoef);
-            if (++p[0x35 + j] >= p[0x38 + j]) {
-                p[0x35 + j] = 0;
+            if (++p->lastAllpassPos[j] >= p->lastAllpassLength[j]) {
+                p->lastAllpassPos[j] = 0;
             }
             sp60[j] = prodf(sp60[j], sp18);
             sp60[j] += sp3C;
@@ -2122,32 +2121,32 @@ void fn_803BA1A4(int* p, void* u_q)
         sp6C[0] = sp60[0] + prodf(sp10, sp14);
         sp6C[1] = sp60[1] + prodf(spC, sp14);
         sp6C[2] = sp60[2] + prodf(sp8, sp14);
-        *busParam[0]++ = prodf(sp6C[0], p[0x50]);
-        *busParam[1]++ = prodf(sp6C[1], p[0x50]);
-        *busParam[2]++ = prodf(sp6C[2], p[0x50]);
-        if (p[0x13]) {
-            *busOut[0]++ = prodf(sp6C[0], p[0x51]);
-            *busOut[1]++ = prodf(sp6C[1], p[0x51]);
-            *busOut[2]++ = prodf(sp6C[2], p[0x51]);
+        *busParam[0]++ = prodf(sp6C[0], p->outGain);
+        *busParam[1]++ = prodf(sp6C[1], p->outGain);
+        *busParam[2]++ = prodf(sp6C[2], p->outGain);
+        if (p->busOut) {
+            *busOut[0]++ = prodf(sp6C[0], p->sendGain);
+            *busOut[1]++ = prodf(sp6C[1], p->sendGain);
+            *busOut[2]++ = prodf(sp6C[2], p->sendGain);
         }
         for (k = 0; k < 3; k++) {
-            if (++p[3 + k] >= p[6]) {
-                p[3 + k] = 0;
+            if (++p->earlyPos[k] >= p->earlyLength) {
+                p->earlyPos[k] = 0;
             }
         }
-        if (p[0x10]) {
-            if (++p[0xe] >= p[0xf]) {
-                p[0xe] = 0;
+        if (p->preDelayMaxLength) {
+            if (++p->preDelayPos >= p->preDelayLength) {
+                p->preDelayPos = 0;
             }
         }
         for (k = 0; k < 3; k++) {
-            if (++p[0x1a + k] >= p[0x1d + k]) {
-                p[0x1a + k] = 0;
+            if (++p->combPos[k] >= p->combLength[k]) {
+                p->combPos[k] = 0;
             }
         }
         for (k = 0; k < 2; k++) {
-            if (++p[0x2c + k] >= p[0x2e + k]) {
-                p[0x2c + k] = 0;
+            if (++p->allpassPos[k] >= p->allpassLength[k]) {
+                p->allpassPos[k] = 0;
             }
         }
     }
