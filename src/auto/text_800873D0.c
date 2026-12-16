@@ -74,8 +74,7 @@ extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
         local10 = *val;
         local14 = arg->f4;
         fn_800730CC(arg->vt);
-        fn_80301034(*(int *)arg, &localc, &local10, &local14, 0);
-        item->f18 = (int)&localc;
+        item->f18 = fn_80301034(*(int *)arg, &localc, &local10, &local14, 0);
     }
     if (item->f18 == 0)
         return 0;
