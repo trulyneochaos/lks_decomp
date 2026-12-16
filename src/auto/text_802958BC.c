@@ -47,7 +47,7 @@ static inline float u32_to_float(unsigned int v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)(c.d - lbl_8055D108) / lbl_8055D120;
+    return (float)(c.d - lbl_8055D108);
 }
 
 static inline float u32_to_float_x(unsigned int v)
@@ -58,7 +58,7 @@ static inline float u32_to_float_x(unsigned int v)
     } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)(c.d - lbl_8055D110) / lbl_8055D11C;
+    return (float)(c.d - lbl_8055D110);
 }
 
 void fn_802958BC(char* self, Arg* arg)
@@ -76,16 +76,16 @@ void fn_802958BC(char* self, Arg* arg)
     }
 
     f31 = lbl_8055D118 * *(float*)(self + 4);
-    f31 = f31 * (u32_to_float2(arg->f8) / lbl_8055D11C);
+    f31 = f31 * u32_to_float_x(arg->f8);
     f31 = f31 * arg->f30;
 
     f30 = lbl_8055D118 * *(float*)(self + 8);
     f29 = lbl_8055D100 + *(float*)(self + 0xc);
 
     if (arg->f9 > 1) {
-        f29 = f29 + u32_to_float(arg->f9 - 0x3f) / lbl_8055D120;
+        f29 = f29 + u32_to_float(arg->f9 - 0x3f);
     } else {
-        f29 = f29 + u32_to_float(arg->f9 - 0x40) / lbl_8055D120;
+        f29 = f29 + u32_to_float(arg->f9 - 0x40);
     }
 
     f29 = f29 + arg->f34;
@@ -122,8 +122,8 @@ void fn_802958BC(char* self, Arg* arg)
             fn_80299F60(r25, f26);
             fn_80299FA4(r25, *(void**)p);
             fn_80299FDC(r25, *(int*)(p + 4));
-            fn_8029A040(r25, *(float*)(p + 8));
-            fn_80299FFC(r25, f25);
+            fn_80299FFC(r25, *(float*)(p + 8));
+            fn_8029A040(r25, f25);
             for (i = 0; i < 3; i++) {
                 fn_8029A088(r25, i, v4[i]);
             }
