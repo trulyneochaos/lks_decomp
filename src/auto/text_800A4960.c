@@ -49,7 +49,7 @@ typedef struct {
     Vec3 unk3c;       /* 0x3c */
     void *unk4c;      /* 0x4c */
     void *obj;        /* 0x50 */
-    Item *item;       /* 0x54 */
+    Ite *item;        /* 0x54 */
     Mtx in;           /* 0x58 */
 } Slot;
 
