@@ -329,22 +329,26 @@ char *fn_8036D528(char *self, char **objp, int a, int b)
 
 // --- auto/text_8036D528.c
 #pragma push
-#pragma cplusplus on
-static inline bool IsValidObj_8036D528(unsigned mask)
+static inline int isvalidobj_8036D528(unsigned mask)
 {
-    bool r9, r8, r7, r6, r5, r4;
+    int r9, r8, r7, r6, r5, r4;
     if ((mask & 0xFF000000) == 0x80000000 || (mask & 0xFE000000) == 0x7F000000)
-        return true;
-    r9 = r8 = r7 = r6 = r5 = r4 = true;
-    if ((mask & 0xF8000000) == 0x70000000) r9 = false;
-    if (r9 != false) return false;
-    if ((mask & 0xFF000000) == 0x40000000) r8 = false;
-    if (r8 != false) return false;
-    if ((mask & 0xFE000000) == 0x3F000000) r7 = false;
-    if (r7 != false) return false;
-    if ((mask & 0xF8000000) == 0x30000000) r6 = false;
-    if (r6 != false) return false;
-    if ((mask & 0xFFFFC000) == 0x20000000) r5 = false;
-    return r5 == false;
+        return 1;
+    r9 = r8 = r7 = r6 = r5 = r4 = 1;
+    if ((mask & 0xF8000000) == 0x70000000) r9 = 0;
+    r9 = r9 == 0 ? 1 : 0;
+    if (r9 != 0) return 0;
+    if ((mask & 0xFF000000) == 0x40000000) r8 = 0;
+    r8 = r8 == 0 ? 1 : 0;
+    if (r8 != 0) return 0;
+    if ((mask & 0xFE000000) == 0x3F000000) r7 = 0;
+    r7 = r7 == 0 ? 1 : 0;
+    if (r7 != 0) return 0;
+    if ((mask & 0xF8000000) == 0x30000000) r6 = 0;
+    r6 = r6 == 0 ? 1 : 0;
+    if (r6 != 0) return 0;
+    if ((mask & 0xFFFFC000) == 0x20000000) r5 = 0;
+    r5 = r5 == 0 ? 1 : 0;
+    return r5;
 }
 #pragma pop
