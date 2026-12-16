@@ -317,12 +317,12 @@ extern const float lbl_8055ECB4;
 
 static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, unsigned int val)
 {
-    int r5 = 1;
-    int r6 = 1;
-    int r7 = 1;
-    int r8 = 1;
-    int r9 = 1;
     int r10 = 1;
+    int r9 = 1;
+    int r8 = 1;
+    int r7 = 1;
+    int r6 = 1;
+    int r5 = 1;
 
     if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
@@ -358,8 +358,9 @@ chk6:
         goto chk7;
     r5 = 0;
 chk7:
-    if (r5 == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, msg, val);
+    if (r5 != 0)
+        return;
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, msg, val);
 }
 
 
