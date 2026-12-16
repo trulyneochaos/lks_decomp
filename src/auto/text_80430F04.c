@@ -3374,7 +3374,18 @@ void *fn_80431CD0(unsigned char *obj, int owned);
 void *fn_80431CE0(unsigned char *obj);
 extern unsigned int lbl_80554210[];
 extern unsigned int lbl_80554220[];
-unsigned int typecheck(unsigned int *obj, unsigned int *type);
+#pragma push
+#pragma cplusplus on
+static inline unsigned int typecheck(unsigned int *obj, unsigned int *type)
+{
+    unsigned int *p;
+    for (p = obj; p != 0; p = (unsigned int *)*p) {
+        if (p == type)
+            return 1;
+    }
+    return 0;
+}
+#pragma pop
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
@@ -5308,44 +5319,65 @@ int fn_804383AC(int a)
 
 void fn_804395C8(unsigned char *self)
 {
-    int mode = *(int *)self;
-    int i;
+    int mode = ((int *)self)[0];
     const char **tbl;
     unsigned char *a;
     unsigned char *b;
-    int flag;
+    int i;
+    int on;
 
-    if (mode == 0) {
+    switch (mode) {
+    case 0:
         for (i = 0, tbl = lbl_804D2C08; i < 10; i++, tbl++) {
             if (i < 2 || i >= 7) {
-                a = *(unsigned char **)(self + 0x238);
-                a = *(unsigned char **)(a + 0x10);
-                a = *(unsigned char **)a;
-                flag = 0;
-                ((void (*)(void *, const char *, int))(*(void **)(a + 0x3c)))(a, *tbl, 1);
-                if (i == 9)
-                    flag = 1;
-                b = *(unsigned char **)(self + 0x250);
-                b = /* self->250 */
-                    (unsigned char *)((void *(*)(void *, const void *))(*(void **)(b + 0x4c)))(b, (const void *)a);
-                ((void (*)(void *, const char *, int))(*(void **)(b + 0x50)))(b, *tbl, flag);
+                goto body;
             }
+            continue;
+        body:
+            a = *(unsigned char **)(self + 0x238);
+            a = *(unsigned char **)(a + 0x10);
+            a = *(unsigned char **)a;
+            on = 0;
+            ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)a + 0x3c)))(a, *tbl, 1);
+            if (i == 9)
+                on = 1;
+            b = *(unsigned char **)(self + 0x250);
+            b = (unsigned char *)((void *(*)(void *, void *))(*(void **)(*(unsigned char **)b + 0x4c)))(b, a);
+            ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, *tbl, on);
         }
-    } else if (mode == 1) {
+        break;
+    case 1:
         for (i = 0, tbl = lbl_804D2C08; i < 10; i++, tbl++) {
             if (i > 0 && i < 7) {
                 a = *(unsigned char **)(self + 0x238);
                 a = *(unsigned char **)(a + 0x10);
                 a = *(unsigned char **)a;
-                flag = 0;
-                ((void (*)(void *, const char *, int))(*(void **)(a + 0x3c)))(a, *tbl, 1);
+                on = 0;
+                ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)a + 0x3c)))(a, *tbl, 1);
                 if (i == 9)
-                    flag = 1;
+                    on = 1;
                 b = *(unsigned char **)(self + 0x250);
-                b = (unsigned char *)((void *(*)(void *, const void *))(*(void **)(b + 0x4c)))(b, (const void *)a);
-                ((void (*)(void *, const char *, int))(*(void **)(b + 0x50)))(b, *tbl, flag);
+                b = (unsigned char *)((void *(*)(void *, void *))(*(void **)(*(unsigned char **)b + 0x4c)))(b, a);
+                ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, *tbl, on);
             }
         }
+        break;
+    case 2:
+        for (i = 0, tbl = lbl_804D2C08; i < 10; i++, tbl++) {
+            if (i >= 7) {
+                a = *(unsigned char **)(self + 0x238);
+                a = *(unsigned char **)(a + 0x10);
+                a = *(unsigned char **)a;
+                on = 0;
+                ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)a + 0x3c)))(a, *tbl, 1);
+                if (i == 9)
+                    on = 1;
+                b = *(unsigned char **)(self + 0x250);
+                b = (unsigned char *)((void *(*)(void *, void *))(*(void **)(*(unsigned char **)b + 0x4c)))(b, a);
+                ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, *tbl, on);
+            }
+        }
+        break;
     }
 }
 
