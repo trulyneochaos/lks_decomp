@@ -4,7 +4,7 @@
 class SeqObj {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c();
-    virtual void v010(); virtual void v014(void *);
+    virtual void v010(); virtual int v014(void *);
     virtual void v018(); virtual void v01c(void *); virtual void v020(); virtual void v024();
     virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034();
     virtual void v038(char *, int);
