@@ -43,7 +43,7 @@ typedef struct {
     u32 unkc;
 } GrpHead;
 
-extern void PSMTXCopy(const Mtx34_ *src, Mtx34_ *dst);
+extern void PSMTXCopy(const void *src, void *dst);
 extern void PSMTXConcat(const Mtx34_ *a, const Mtx34_ *b, Mtx34_ *o);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(Mtx34_ *m, f32 a, f32 b, f32 c);
 extern void SetScale__Q34nw4r3g3d13WorldMtxManipFfff(WMManip *self, f32 x, f32 y, f32 z);
