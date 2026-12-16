@@ -45,6 +45,7 @@ extern void *dtor_8006C7DC(void *, int);
 extern float lbl_8055E0C8;
 extern float lbl_8055E0CC;
 int lbl_8055B330;
+int lbl_8055B328;
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 void fn_802E8A4C(char *self)
