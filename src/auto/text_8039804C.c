@@ -1061,9 +1061,9 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
     OSAlarmQueue* queue;
     OSAlarm* next;
     long long now;
-    long long diff;
-    long long t;
+    long long dif;
     long long fire2;
+    long long t;
     unsigned long long period;
 
     if (fire == 0)
@@ -1076,17 +1076,17 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
     if (fire - now == 0)
         return;
 
-    period = (unsigned int)__div2i((unsigned int)(fire - now), (unsigned int)((fire - now) >> 32),
-                                   (unsigned int)(now >> 32) + 1, 0);
-    period++;
-    fire2 = now + (long long)period;
+    period = __div2i((unsigned int)(fire - now), (unsigned int)((fire - now) >> 32),
+                     (unsigned int)now, (unsigned int)(now >> 32) + 1);
+    period = period + 1;
+    fire2 = now + (long long)((unsigned long long)(unsigned int)now * (unsigned long long)period + (unsigned long long)period);
     alarm->handler = handler;
     alarm->fire = fire2;
     next = queue->head;
-    if (next != 0 && next->fire < fire2) {
-        do {
-            next = next->next;
-        } while (next != 0 && next->fire < fire2);
+    while (next != 0) {
+        if (next->fire > fire2)
+            break;
+        next = next->next;
     }
     if (next != 0) {
         alarm->prev = next->prev;
@@ -1107,13 +1107,15 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
         }
         queue->tail = alarm;
     }
-    diff = fire2 - __OSGetSystemTime();
-    if (diff < 0) {
+
+    t = __OSGetSystemTime();
+    dif = fire2 - t;
+    if (dif < 0) {
         PPCMtdec(0);
-    } else if (diff > 0x7fffffff) {
+    } else if (dif > 0x7fffffff) {
         PPCMtdec(0x7fffffff);
     } else {
-        PPCMtdec((unsigned int)diff);
+        PPCMtdec((unsigned int)dif);
     }
 }
 
@@ -3190,7 +3192,7 @@ void OSSleepTicks(long long ticks);
 unsigned long __mftb(void);
 #pragma push
 #pragma optimize_for_size on
-unsigned int OSGetTick(void);
+OSTick OSGetTick(void);
 #pragma pop
 long long __OSTimeToSystemTime(long long time);
 
