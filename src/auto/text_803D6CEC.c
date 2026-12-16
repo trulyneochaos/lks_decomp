@@ -591,8 +591,6 @@ extern void (*IsTRKConnected[])(void);
 extern unsigned char gTRKCPUState[];
 extern unsigned char gTRKStepStatus[];
 extern EXIControl Ecb_8050D4D0[];
-extern unsigned int __OSMaskInterrupts(unsigned int);
-extern unsigned int __OSUnmaskInterrupts(unsigned int);
 extern int __OSGetInterruptHandler(int);
 #pragma scheduling off
 void SetExiInterruptMask(int chan, EXIControl *exi);
@@ -645,6 +643,67 @@ extern SI_XYEntry XYNTSC_804C87E0[];
 extern int Packet_8050D590[][8];
 extern int MEMAllocFromExpHeapEx(void *, int, int);
 void UnlockedHandler(int chan, void *context);
+
+extern long long XferTime[4];
+int CompleteTransfer(void)
+{
+    typedef struct { unsigned pad0[13]; unsigned comcsr; unsigned sr; unsigned pad1[17]; unsigned buf[32]; } SIR;
+    volatile SIR *r = (volatile SIR *)0xCD006400;
+    unsigned int sr;
+    int i;
+    unsigned int words;
+    unsigned int inI;
+    unsigned int outI;
+    unsigned int type;
+    unsigned int q;
+    unsigned int r38;
+    r38 = r->buf[1];
+    r->comcsr = (r->comcsr | 0x80000000u) & 0x7FFFFFFFu;
+    if (Si_804C87B8[0] != -1) {
+        ((long long *)0x8050D610)[Si_804C87B8[0]] = __OSGetSystemTime();
+        sr = r->sr;
+        r->sr = (sr & 0x03FFFFFFu) | (Si_804C87B8[1] << 29);
+        words = Si_804C87B8[2] >> 2;
+        inI = 0;
+        if (words) {
+            for (i = 0; i < words; i++)
+                ((unsigned *)Si_804C87B8[3])[i] = r->buf[i];
+            inI = words;
+        }
+        words = Si_804C87B8[2] & 3;
+        if (words) {
+            for (i = 0; i < words; i++)
+                ((unsigned char *)Si_804C87B8[3])[inI * 4 + i] = ((unsigned char *)r->buf)[inI * 4 + i];
+        }
+        inI = (Si_804C87B8[2] & ~3u) + words;
+        outI = 0;
+        while (outI < words) {
+            for (i = 0; i < 8; i++)
+                ((unsigned char *)Si_804C87B8[3])[inI + i] = 0;
+            outI += 8;
+        }
+        while (outI < words) {
+            ((unsigned char *)Si_804C87B8[3])[inI + outI] = 0;
+            outI++;
+        }
+        q = __SIRegs_[0x0d];
+        type = Si_804C87B8[0];
+        r38 = r38 >> ((3 - type) * 8);
+        if (r38 & 0xF) {
+            if (!(Type_804C87D0[type] & 0x100)) {
+                Type_804C87D0[type] = 8;
+            }
+            if (r38 == 0)
+                type = 4;
+        }
+        (void)q;
+        Si_804C87B8[0] = -1;
+        return type;
+    }
+    TypeTime_8050D630[Si_804C87B8[0]] = __OSGetSystemTime();
+    Si_804C87B8[0] = -1;
+    return 0;
+}
 
 void SIInit(void)
 {
@@ -787,26 +846,27 @@ int SITransfer(int chan, void *out, unsigned outLen, void *in, unsigned inLen, v
 extern unsigned int __PADFixBits;
 extern int OSSetWirelessID(int, int);
 extern int OSGetWirelessID(int);
+extern union SIPacketUnion80600 PacketUnion_8050D590;
 void GetTypeCallback(int chan, unsigned int type)
 {
     unsigned int mask;
     int i;
-    int pad;
-    unsigned int padFixBits;
+    unsigned int pad;
+    unsigned int fixBits;
     void (**callbacks)(int, unsigned int);
 
-    Type_804C87D0[chan] = (Type_804C87D0[chan] & ~0x800) | type;
+    Type_804C87D0[chan] = (Type_804C87D0[chan] & 0xFFFFF7FFu) | type;
     type = Type_804C87D0[chan];
     TypeTime_8050D630[chan] = __OSGetSystemTime();
     mask = 0x80000000 >> chan;
-    padFixBits = __PADFixBits;
-    __PADFixBits = padFixBits & ~mask;
-    pad = padFixBits & mask;
+    fixBits = __SIPadFixBits;
+    __SIPadFixBits = fixBits & ~mask;
+    pad = fixBits & mask;
     if (chan != 2 && (type & 0x18000000) == 0x08000000 && (type & 0x80000000) != 0) {
         if (type & 0x04000000) {
             OSSetWirelessID(chan, 0);
             type = Type_804C87D0[chan];
-            callbacks = (void (**)(int, unsigned int))((char *)Packet_8050D590 + 0x1e0) + chan * 4;
+            callbacks = (void (**)(int, unsigned int))((char *)&PacketUnion_8050D590 + 0x1e0) + chan * 4;
             for (i = 0; i < 4; i++) {
                 if (callbacks[i] != 0) {
                     void (*cb)(int, unsigned int) = callbacks[i];
@@ -818,29 +878,31 @@ void GetTypeCallback(int chan, unsigned int type)
         }
         if ((type & 0x01000000) == 0) {
             pad = OSGetWirelessID(chan);
-            if ((type & 0x04000000) == 0) {
-                if ((pad & 0x04000000) == 0) {
-                    pad = (pad & 0x00c0ff00) | 0x00100000;
-                    OSSetWirelessID(chan, (unsigned short)(pad >> 8));
-                    Type_804C87D0[chan] = 0x80;
-                    SITransfer(chan, &Packet_8050D590[58][chan], 3, &Type_804C87D0[chan], 3,
-                               (void *)GetTypeCallback, (long long)((pad & 0x00c0ff00) | 0x4e100000));
-                    return;
-                }
-            }
-            if ((pad & 1) != 0) {
-                pad = (pad & 0x00c0ff00) | 0x00100000;
-                OSSetWirelessID(chan, (unsigned short)(pad >> 8));
+            pad <<= 8;
+            if ((pad & 0x00100000) != 0 && (type & 0x00100000) != 0) {
+                pad = (pad & 0xFFFFFF00u) | 0x00100000;
+                OSSetWirelessID(chan, pad >> 8);
                 Type_804C87D0[chan] = 0x80;
-                SITransfer(chan, &Packet_8050D590[58][chan], 3, &Type_804C87D0[chan], 3,
-                           (void *)GetTypeCallback, (long long)((pad & 0x00c0ff00) | 0x4e100000));
+                SITransfer(chan, (char *)&PacketUnion_8050D590 + 0x1e0 + chan * 0x1e0 + 0x1d0 + chan * 8,
+                           3, &Type_804C87D0[chan], 3,
+                           (void *)GetTypeCallback, (long long)((pad & 0xFFFFFF00u) | 0x4e100000));
+                return;
+            }
+        } else {
+            if ((pad & 0x00100000) != 0 && (pad & 1) == 0) {
+                pad = (pad & 0xFFFFFF00u) | 0x00100000;
+                OSSetWirelessID(chan, pad >> 8);
+                Type_804C87D0[chan] = 0x80;
+                SITransfer(chan, (char *)&PacketUnion_8050D590 + 0x1e0 + chan * 0x1e0 + 0x1d0 + chan * 8,
+                           3, &Type_804C87D0[chan], 3,
+                           (void *)GetTypeCallback, (long long)((pad & 0xFFFFFF00u) | 0x4e100000));
                 return;
             }
         }
     }
     OSSetWirelessID(chan, 0);
     type = Type_804C87D0[chan];
-    callbacks = (void (**)(int, unsigned int))((char *)Packet_8050D590 + 0x1e0) + chan * 4;
+    callbacks = (void (**)(int, unsigned int))((char *)&PacketUnion_8050D590 + 0x1e0) + chan * 4;
     for (i = 0; i < 4; i++) {
         if (callbacks[i] != 0) {
             void (*cb)(int, unsigned int) = callbacks[i];
