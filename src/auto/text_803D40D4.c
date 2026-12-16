@@ -3362,11 +3362,9 @@ typedef struct {
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
 
+#pragma fp_contract off
 double atan(double x)
 {
-    const double *atanhi = lbl_80494FF0;
-    const double *atanlo = lbl_80494FF0 + 4;
-    const double *aT = lbl_80494FF0 + 8;
     double w, s1, s2, z;
     int ix, hx, id;
 
@@ -3376,9 +3374,9 @@ double atan(double x)
         if (ix > 0x7ff00000 || (ix == 0x7ff00000 && (ATAN_LO(x) != 0)))
             return x + x;
         if (hx > 0)
-            return atanhi[3] + atanlo[3];
+            return lbl_80494FF0[3] + lbl_80494FF0[4 + 3];
         else
-            return -atanhi[3] - atanlo[3];
+            return -lbl_80494FF0[3] - lbl_80494FF0[4 + 3];
     }
     if (ix < 0x3fdc0000) {
         if (ix < 0x3e200000) {
@@ -3408,11 +3406,11 @@ double atan(double x)
     }
     z = x * x;
     w = z * z;
-    s1 = z * (aT[0] + w * (aT[2] + w * (aT[4] + w * (aT[6] + w * (aT[8] + w * aT[10])))));
-    s2 = w * (aT[1] + w * (aT[3] + w * (aT[5] + w * (aT[7] + w * aT[9]))));
+    s1 = z * (lbl_80494FF0[8] + w * (lbl_80494FF0[10] + w * (lbl_80494FF0[12] + w * (lbl_80494FF0[14] + w * (lbl_80494FF0[16] + w * lbl_80494FF0[18])))));
+    s2 = w * (lbl_80494FF0[9] + w * (lbl_80494FF0[11] + w * (lbl_80494FF0[13] + w * (lbl_80494FF0[15] + w * lbl_80494FF0[17]))));
     if (id < 0)
         return x - x * (s1 + s2);
-    z = atanhi[id] - ((x * (s1 + s2) - atanlo[id]) - x);
+    z = lbl_80494FF0[id] - ((x * (s1 + s2) - lbl_80494FF0[4 + id]) - x);
     return (hx < 0) ? -z : z;
 }
 #pragma fp_contract off
