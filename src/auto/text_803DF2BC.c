@@ -981,9 +981,12 @@ extern void OSInitThreadQueue(void *);
 extern void IPCiProfQueueReq(void *, int);
 static inline int IpcRespFull_(IpcRespQ_t *q)
 {
+    int n;
     if (q->b < q->a)
-        return (int)(q->b - q->a) < 0;
-    return (q->b - q->a) < 0x10u;
+        n = q->b - q->a;
+    else
+        n = q->b - q->a;
+    return n < 0x10;
 }
 extern void IpcReplyHandler(int, int);
 void IPCiProfAck(void);
@@ -1906,6 +1909,7 @@ void IpcReplyHandler(int intr, int ctx)
     unsigned int *req;
     unsigned int r;
     unsigned int i;
+    unsigned int v;
     r = IPCReadReg(2);
     if (r == 0) {
         return;
@@ -1916,22 +1920,43 @@ void IpcReplyHandler(int intr, int ctx)
     DCInvalidateRange(req, 0x20);
     switch (req[2]) {
     case 3:
-        req[3] = req[3] ? req[3] + 0x80000000 : 0;
+        if (req[3] != 0) {
+            v = req[3] + 0x80000000;
+        } else {
+            v = 0;
+        }
+        req[3] = v;
         if ((int)req[1] > 0) {
             DCInvalidateRange((void *)req[3], req[1]);
         }
         break;
     case 6:
-        req[6] = req[6] ? req[6] + 0x80000000 : 0;
+        if (req[6] != 0) {
+            v = req[6] + 0x80000000;
+        } else {
+            v = 0;
+        }
+        req[6] = v;
         DCInvalidateRange((void *)req[4], req[5]);
         DCInvalidateRange((void *)req[6], req[7]);
         break;
     case 7:
-        req[6] = req[6] ? req[6] + 0x80000000 : 0;
+        if (req[6] != 0) {
+            r = req[6] + 0x80000000;
+        } else {
+            r = 0;
+        }
+        req[6] = r;
         DCInvalidateRange((void *)req[4], (req[4] + req[5]) * 8);
         for (i = 0; i < req[4] + req[5]; i++) {
             unsigned int *e = (unsigned int *)req[6];
-            e[i * 2] = e[i * 2] ? e[i * 2] + 0x80000000 : 0;
+            if (e[i * 2] != 0) {
+                v = e[i * 2] + 0x80000000;
+            } else {
+                v = 0;
+            }
+            e = (unsigned int *)req[6];
+            e[i * 2] = v;
             e = (unsigned int *)req[6];
             DCInvalidateRange((void *)e[i * 2], e[i * 2 + 1]);
         }
