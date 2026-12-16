@@ -7,15 +7,28 @@ typedef struct {
     char *name;
     char *unk8;
     char *unkc;
-    char pad10[8];
-    float f18;
-    char pad1c[0x24];
-    float unk40;
-    char pad44[4];
+    float f10[4];
+    float f20[4];
+    float f30[4];
+    char *unk40;
+    char *unk44;
     float unk48;
     char pad4c[4];
     int unk50;
 } Sub;
+
+typedef struct {
+    char pad0[4];
+    Sub *sub;
+    int *unk8;
+    char *unkc;
+    void *unk10;
+} Out;
+
+typedef struct {
+    int unk0;
+    int unk4;
+} SubRef;
 
 typedef struct {
     char pad0[8];
