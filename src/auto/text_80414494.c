@@ -1,3 +1,8 @@
+typedef struct { short x, y; unsigned short size; unsigned char id, pad; } DpdPoint;
+typedef struct { unsigned char buttons[8]; DpdPoint point[4]; } DpdReport;
+extern float lbl_80550688[5][4];
+extern double sin(double);
+extern double cos(double);
 extern unsigned char _speakerVolume;
 typedef struct WPADCommand__SendData { unsigned int command; unsigned char data[22]; unsigned short len; void *readBuf; unsigned short readLen; unsigned int readAddr; void *info; void (*callback)(int, int); } WPADCommand__SendData;
 typedef struct {
@@ -3552,9 +3557,8 @@ int noFree(void) {
 }
 
 int fn_80416660(int final, int event) {
-    int result;
+    int result = 0;
     int status = WUDGetStatus();
-    result = 0;
     if (!final) {
         if (status == 3) {
             if (WUDIsBusy()) {
