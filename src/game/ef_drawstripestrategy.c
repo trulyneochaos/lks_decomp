@@ -56,7 +56,13 @@ void fn_80361840(char *self, char *info, char *pManager)
     char bufA[12];
     char bufB[12];
 
-    if (!fn_80361840_chk(info))
+    if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
+          ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x1ed, lbl_804904A0 + 0x1a, info);
 
     pm = *(char **)info;
