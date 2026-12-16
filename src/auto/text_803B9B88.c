@@ -2328,6 +2328,86 @@ end:
     return;
 }
 
+void fn_803BBEE4(int index, char *voice)
+{
+    int *p = (int *)((char *)lbl_805581C0 + index * 0x44);
+    unsigned short *levels = (unsigned short *)(p + 9);
+    unsigned short *out = (unsigned short *)(voice + 0x102);
+    unsigned short mask;
+
+    if (!(p[0] & 0xc0000000))
+        return;
+    if (p[0] & 0x80000000) {
+        levels[0] = levels[1];
+        levels[2] = levels[3];
+        levels[4] = levels[5];
+        levels[6] = levels[7];
+        levels[8] = levels[9];
+        levels[10] = levels[11];
+        levels[12] = levels[13];
+        levels[14] = levels[15];
+        p[0] &= 0x7fffffff;
+    }
+    if (p[0] & 0x40000000) {
+        levels[1] = fn_803BA6FC(p[1]);
+        levels[5] = fn_803BA6FC(p[2]);
+        levels[9] = fn_803BA6FC(p[3]);
+        levels[13] = fn_803BA6FC(p[4]);
+        if (p[0] & (1 << 0))
+            levels[3] = fn_803BA6FC(p[5]);
+        else
+            levels[3] = fn_803BA6FC(p[1] + p[5]);
+        if (p[0] & (1 << 1))
+            levels[7] = fn_803BA6FC(p[6]);
+        else
+            levels[7] = fn_803BA6FC(p[2] + p[6]);
+        if (p[0] & (1 << 2))
+            levels[11] = fn_803BA6FC(p[7]);
+        else
+            levels[11] = fn_803BA6FC(p[3] + p[7]);
+        if (p[0] & (1 << 3))
+            levels[15] = fn_803BA6FC(p[8]);
+        else
+            levels[15] = fn_803BA6FC(p[4] + p[8]);
+        p[0] = (p[0] & ~0x40000000) | 0x80000000;
+    }
+    mask = 0;
+    if ((*out++ = levels[0]) != 0)
+        mask |= 0x1;
+    if ((*out++ = (levels[1] - levels[0]) / 18) != 0)
+        mask |= 0x2;
+    if ((*out++ = levels[2]) != 0)
+        mask |= 0x4;
+    if ((*out++ = (levels[3] - levels[2]) / 18) != 0)
+        mask |= 0x8;
+    if ((*out++ = levels[4]) != 0)
+        mask |= 0x10;
+    if ((*out++ = (levels[5] - levels[4]) / 18) != 0)
+        mask |= 0x20;
+    if ((*out++ = levels[6]) != 0)
+        mask |= 0x40;
+    if ((*out++ = (levels[7] - levels[6]) / 18) != 0)
+        mask |= 0x80;
+    if ((*out++ = levels[8]) != 0)
+        mask |= 0x100;
+    if ((*out++ = (levels[9] - levels[8]) / 18) != 0)
+        mask |= 0x200;
+    if ((*out++ = levels[10]) != 0)
+        mask |= 0x400;
+    if ((*out++ = (levels[11] - levels[10]) / 18) != 0)
+        mask |= 0x800;
+    if ((*out++ = levels[12]) != 0)
+        mask |= 0x1000;
+    if ((*out++ = (levels[13] - levels[12]) / 18) != 0)
+        mask |= 0x2000;
+    if ((*out++ = levels[14]) != 0)
+        mask |= 0x4000;
+    if ((*out++ = (levels[15] - levels[14]) / 18) != 0)
+        mask |= 0x8000;
+    *(unsigned short *)(voice + 0x100) = mask;
+    *(int *)(voice + 0x1c) |= 0x3000000;
+}
+
 void fn_803BC320(int i)
 {
     int off = i * 0x44;
