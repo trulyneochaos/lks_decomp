@@ -91,6 +91,7 @@ void fn_8011CFF0(char *self, void *arg)
             dir.y = lbl_8055A460;
             dir.z = lbl_8055A460;
             fn_800EC8F4(found, &dir);
+            eff = self + 0x80;
             c = dir;
             base = fn_801571A4();
             fn_80157ADC(eff, base, lbl_804663A4 + 0xa, &c, 0);
