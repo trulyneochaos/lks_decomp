@@ -390,6 +390,15 @@ struct LytChild {
     unsigned char pad0[0x54];
     unsigned char unk54;
 };
+class VDestruct {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual int v4(void *);
+    virtual int v5(void *, int);
+};
 extern "C" void fn_80442E8C(char *);
 extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_8043FD74(int *);
