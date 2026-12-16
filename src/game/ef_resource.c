@@ -135,6 +135,13 @@ extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const v
 
 // --- auto/text_8037CDDC.c
 #pragma push
+#pragma use_lmw_stmw on
+
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+extern char *fn_8037B220(char *, char *);
+extern void *List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const void *);
 
 #pragma pop
 
@@ -695,7 +702,8 @@ void fn_8037C4F4(int *out, void *list, unsigned int idx, void *arg)
                 fn_8037B4A4(node, idx);
                 goto done;
             }
-            goto done_zero;
+            *out = 0;
+            goto done;
         }
     } else {
         node = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(list, 0);
@@ -704,8 +712,8 @@ void fn_8037C4F4(int *out, void *list, unsigned int idx, void *arg)
 loop:
     while (node != 0) {
         v = (unsigned int)node;
-        ok6 = 1; ok5 = 1; ok4 = 1; ok3 = 1; ok2 = 1; ok1 = 1;
         t = v & 0xff000000;
+        ok6 = 1; ok5 = 1; ok4 = 1; ok3 = 1; ok2 = 1; ok1 = 1;
         if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
             ok6 = 0;
         }
@@ -737,7 +745,6 @@ loop:
         }
         node = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(list, node);
     }
-done_zero:
     *out = 0;
 done:
     return;
