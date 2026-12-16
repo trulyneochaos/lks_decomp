@@ -4,6 +4,22 @@
 extern char lbl_804A8EA0[];
 extern float lbl_8055CED8;
 extern float lbl_8055CEDC;
+
+typedef struct {
+    float a0, a1, a2, a3, a4, a5, a6, a7;
+} Unk74;
+
+typedef struct {
+    void *vtbl;
+    float f4, f8, fc;
+    float f10, f14;
+    int i18, i1c;
+    float f20, f24;
+    int i28, i2c;
+    float f30, f34, f38, f3c, f40, f44, f48, f4c, f50, f54, f58, f5c, f60, f64, f68;
+    Unk74 u[8];
+    Unk74 p[8];
+} SpawnThing;
 void fn_8027943C(char *self)
 {
     float zero = 0.0f;
