@@ -42,7 +42,7 @@ public:
     virtual void w0a0(); virtual void w0a4(); virtual void w0a8(); virtual void w0ac();
     virtual void w0b0(); virtual void w0b4(); virtual void w0b8(); virtual void w0bc();
     virtual void w0c0(); virtual void w0c4(); virtual void w0c8(); virtual void w0cc();
-    virtual int w0d4(); virtual int w0d8();
+    virtual int w0d4(); virtual int w0d8(); virtual int w0dc();
 };
 class Unk800C4238AVt2 : public Unk800C4238AVt {
 public:
