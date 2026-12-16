@@ -3,7 +3,7 @@
 
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
-extern const char *const lbl_80473900[];
+extern const char *lbl_80473900[];
 extern int lbl_80555040;
 extern void (*lbl_805575D8)(void *, void *);
 extern void *lbl_805575DC;
@@ -64,9 +64,9 @@ int fn_801FA288(void *self)
             continue;
         }
         (*(void (**)(void *, float *))(*(char **)obj + 0x18))(obj, d);
-        d[0] = d[0] - cur[0];
-        d[1] = d[1] - cur[1];
-        d[2] = d[2] - cur[2];
+        d[0] = (d[0] - cur[0]);
+        d[1] = (d[1] - cur[1]);
+        d[2] = (d[2] - cur[2]);
         zero = lbl_8055BFC8;
         if (PSVECMag(d) > zero) {
             count++;
