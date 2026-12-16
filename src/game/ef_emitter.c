@@ -248,6 +248,7 @@ unsigned long fn_8036ECD8(char *self)
 extern char lbl_804972A4[];
 extern char lbl_80497281[];
 extern const float lbl_8055EBC4;
+#define lbl_8055EBC4 lbl_8055EBC4
 extern const float lbl_8055EBDC;
 extern float PSVECSquareDistance(const void *, const void *);
 extern float FrSqrt__Q24nw4r4mathFf(float);
