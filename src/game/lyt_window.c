@@ -14,8 +14,22 @@ extern "C" void fn_80382734(void *, int);
 extern "C" void fn_80382A3C(void *, void *);
 extern "C" void fn_803852AC(void *, void *, void *);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" void dtor_8004B298(void *, int);
 #pragma cplusplus reset
 
+#pragma pop
+#pragma push
+#pragma cplusplus on
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" void *mspAllocator__Q34nw4r3lyt6Layout;
+extern "C" void *MEMAllocFromAllocator(void *, unsigned);
+extern "C" void MEMFreeToAllocator(void *, void *);
+extern "C" void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void *);
+extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
+extern "C" void dtor_80388700(void *, int);
+extern "C" void __dl__FPv(void *);
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_8038EBD8.c
