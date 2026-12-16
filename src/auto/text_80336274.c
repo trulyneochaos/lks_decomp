@@ -19,6 +19,22 @@ extern void fn_803339F4(int *, int);
 extern void GXInitTexObjCI(void *, void *, unsigned short, unsigned short, int, int, int, int, unsigned int);
 extern void GXInitTexObj(void *, void *, unsigned short, unsigned short, int, int, int, int);
 extern void GXInitTexObjLOD(void *, int, int, float, float, float, int, int, int);
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkc;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    unsigned char unk30;
+    unsigned char unk31;
+} Obj;
 void fn_80336274(int **self, int *a, int b)
 {
     int tex;
