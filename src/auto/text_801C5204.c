@@ -47,6 +47,9 @@ typedef struct {
     /* 0x320 */ u32 count;
 } Arr801C;
 
+typedef int BOOL;
+extern f32 lbl_8055BB94;
+extern f32 lbl_8055BB74;
 extern char lbl_804D8578[];
 extern u32 jumptable_804A5BB0[];
 int fn_80079CF8();
