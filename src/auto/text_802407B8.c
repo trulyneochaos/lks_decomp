@@ -17,10 +17,10 @@ struct Obj802407B8 {
     u8 qdb[0x67e4];
 };
 
-struct SearchKey802407B8 {
+typedef struct {
     void *vtable;
     int value;
-};
+} SearchKey802407B8;
 
 extern void *memset(void *, int, unsigned long);
 extern void fn_8023E110(void *qdb, int n, void *entry);
