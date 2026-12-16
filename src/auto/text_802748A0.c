@@ -20,9 +20,9 @@ extern void *fn_802734AC(void **p);
 static inline void fn_802748A0_unlock(IntrLock *l) { OSRestoreInterrupts(l->level); }
 int fn_802748A0(char *self)
 {
-  IntrLock lock;
-  IntrLock *lp = &lock;
-  int new_var;
+  volatile int lock;
+  volatile int *lp = &lock;
+  int format;
   int level;
   char *p;
   unsigned int voice;
@@ -30,10 +30,10 @@ int fn_802748A0(char *self)
   unsigned int end;
   int v;
   level = OSDisableInterrupts();
-  lp->level = level;
+  *lp = level;
   if ((*((int *) (self + 0x10))) == 0)
   {
-    OSRestoreInterrupts(lp->level);
+    OSRestoreInterrupts(level);
     return 0;
   }
   p = *((char **) self);
@@ -46,13 +46,13 @@ int fn_802748A0(char *self)
     start = 0;
   }
   voice = (unsigned int) fn_802734AC((void **) GetInstance__Q44nw4r3snd6detail9AxManagerFv());
-  v = 0;
-  new_var = *((int *) (self + 0x14));
+  format = *((int *) (self + 0x14));
   if (voice != 0)
   {
     voice += 0x80000000;
   }
-  switch (new_var)
+  v = 0;
+  switch (format)
   {
     case 3:
       v = (voice * 2) + 2;
@@ -88,16 +88,16 @@ int fn_802748A0(char *self)
 
     default:
       Panic__Q24nw4r2dbFPCciPCce(lbl_80479B70, 0x67, lbl_80479B70 + 0x10);
-      OSRestoreInterrupts(lp->level);
+      OSRestoreInterrupts(*lp);
       return 0;
 
   }
 
   if ((((unsigned int) v) <= start) && (start < end))
   {
-    OSRestoreInterrupts(lp->level);
+    OSRestoreInterrupts(*lp);
     return 1;
   }
-  OSRestoreInterrupts(lp->level);
+  OSRestoreInterrupts(*lp);
   return 0;
 }
