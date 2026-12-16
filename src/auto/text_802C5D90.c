@@ -1,2 +1,45 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef char RunStr[4];
+typedef struct {
+    char pad[0x18];
+    unsigned char state;
+    char pad2[0x17];
+    unsigned char f30;
+    char pad3[8];
+    int field3c;
+    int field40;
+    int field44;
+    int field48;
+    unsigned char field48b;
+    char pad4[3];
+    int field50;
+    int field54;
+    float f5c;
+    float f60;
+    float f64;
+    float f68;
+} Obj5D;
+extern void OSReport(const char *, ...);
+extern int sprintf(char *, const char *, ...);
+extern unsigned char lbl_8055675C;
+extern RunStr lbl_8055675C_r;
+extern void *lbl_80557568;
+extern char lbl_80484138[];
+extern int fn_80081F30(void **);
+extern void fn_80081F90(void **, int);
+extern void *fn_8005631C(void *, int);
+extern int fn_8014D0B8(void *);
+extern int fn_8014D080(void *);
+extern int fn_8020F0E0(int, int);
+extern unsigned long fn_80158654(void);
+extern void fn_8015B5E4(void *, int, int, int);
+extern int fn_8015B618(void *, int, int);
+extern int fn_802B67F0(char *);
+extern void fn_80159A84(void *, int, char *, void *, int);
+extern float fn_801581C4(void);
+extern void fn_8027B454(void *, float);
+extern void fn_80279E34(void *, int);
+extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
+extern int fn_8015B3AC(void *, int);
+extern float lbl_8055DA10, lbl_8055DA28;
