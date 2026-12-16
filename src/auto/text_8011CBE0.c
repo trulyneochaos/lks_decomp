@@ -6,7 +6,7 @@ extern "C" float fn_8011360C();
 extern "C" int fn_8011471C();
 extern "C" int fn_801227F8(void *);
 extern "C" void fn_800AEE70();
-char *fn_800B3CE4();
+char *fn_800B3CE4(char *);
 extern "C" int fn_80115474();
 extern "C" void fn_800EC8F4(void *, void *);
 extern "C" void fn_8011DF48();
