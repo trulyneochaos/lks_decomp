@@ -19,27 +19,42 @@ extern char *lbl_805558F8;
 extern int sprintf(char *, const char *, ...);
 #pragma use_lmw_stmw on
 
-static void assign_res_node_valid(char **pp)
+static inline int ResNode_IsValid(const char *p)
 {
-    char *p;
-    if (*(char **)((char *)*pp + 0x60) == 0) {
-        *pp = 0;
-        return;
-    }
-    p = (char *)*pp + *(int *)((char *)*pp + 0x60);
-    if (((int)p & 3) != 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8, lbl_80554F24, lbl_805558FC);
-    *pp = p;
+    if (p == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
+    return 1;
+}
+static inline void *ResNode_GetPtr(void *p, int ofs)
+{
+    if (((unsigned int)((char *)p + ofs) & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8);
+    return (char *)p + ofs;
+}
+static inline void *ResNode_GetRef(void *p)
+{
+    int ofs;
+    if (p == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_805558F8);
+    ofs = *(int *)((char *)p + 8);
+    return ofs != 0 ? (char *)p + ofs : 0;
+}
+static inline void *ResTNode_GetChild(void *p)
+{
+    int ofs;
+    if (p == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, lbl_80554F24, lbl_805558FC);
+    ofs = *(int *)((char *)p + 0x60);
+    return ofs != 0 ? ResNode_GetPtr(p, ofs) : 0;
 }
 #pragma use_lmw_stmw on
 void fn_8011B178(char *self)
 {
-    int i, j;
     char name[32];
     void *tree;
-    volatile char *sp_c;
     char *entry;
     void *obj;
+    int i, j;
 
     *(unsigned char *)(self + 0xec4) = 0;
     if (*(unsigned char *)(self + 0xb0c) == 0)
@@ -85,7 +100,6 @@ void fn_8011B178(char *self)
             *(int *)(base + 0xccc) = -1;
             if (entry == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_805558F8);
-            sp_c = (char *)entry + *(int *)(entry + 8);
             if (*(int *)(entry + 8) != 0)
                 *(void **)(base + 0xcd0) = entry + *(int *)(entry + 8);
             else
