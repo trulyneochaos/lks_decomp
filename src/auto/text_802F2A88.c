@@ -1,7 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct { unsigned char a; unsigned char b; unsigned char c; } Cmd2;
+typedef struct { unsigned char a; unsigned char b; } Cmd2;
+#pragma push
+#pragma pack(1)
+#pragma pop
 extern int sprintf(char *, const char *, ...);
 extern int fn_802F33DC(void);
 extern char *fn_80158654(void);
@@ -25,8 +28,8 @@ void fn_802F2A88(char *self, char *str, int flag) {
     Cmd2 cmd;
     Cmd2 buf;
     int n;
-    int nl = 0, nt = 0, ns = 0;
-    int cont = 0;
+    int nl, nt, ns;
+    int cont;
     unsigned char ch;
 
     self[0x111] = 0;
@@ -48,10 +51,9 @@ void fn_802F2A88(char *self, char *str, int flag) {
             char *t = fn_8015DFD8(ctx);
             unsigned int cnt = *(unsigned int *)(t + 0x10);
             int i;
-            char *arr = *(char **)(t + 0x14);
             for (i = 0; i < cnt; i++) {
-                if (cmd.a == *(unsigned int *)(arr + i * 0x30)) {
-                    entry = arr + i * 0x30;
+                if (cmd.a == *(unsigned int *)(*(char **)(t + 0x14) + i * 0x30)) {
+                    entry = *(char **)(t + 0x14) + i * 0x30;
                     break;
                 }
             }
@@ -69,6 +71,10 @@ void fn_802F2A88(char *self, char *str, int flag) {
         n = fn_802F3540(self, str + 0x18) + 1;
         *(int *)(self + 0x5c) = n;
         if ((unsigned)n == *(unsigned *)(self + 0x58)) *(unsigned *)(self + 0x5c) = (unsigned)n % 6;
+        cont = 0;
+        nt = 0;
+        nl = 0;
+        ns = 0;
         while ((ch = *str), (signed char)ch != 0) {
             if (fn_801CB49C(ch)) {
                 if (ch == 0xa || ch == 0xd) {
