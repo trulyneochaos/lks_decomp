@@ -21,7 +21,7 @@ extern char lbl_80464944[];
 extern char lbl_80555588[];
 extern int lbl_80557568;
 extern void __destroy_arr(void *p, void *dtor, int size, int n);
-#pragma optimize_for_size on
+#pragma optimize_for_size off
 #pragma use_lmw_stmw on
 int fn_800DA6FC(char *self)
 {
