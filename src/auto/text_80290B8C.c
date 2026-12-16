@@ -38,12 +38,11 @@ extern "C" void fn_80290B8C(char *self)
         Lock() { OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
         ~Lock() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
     };
+    char *end;
 
     {
         Lock lock;
-        if (self[0xc] < 2 || *(unsigned char *)(self + 0xc) >= 2)
-            ;
-        if (*(int *)(self + 0xc) < 2)
+        if ((unsigned)*(int *)(self + 0xc) < 2)
             return;
 
         if (lbl_80557AE8[0] == 0) {
@@ -52,22 +51,23 @@ extern "C" void fn_80290B8C(char *self)
             lbl_80557AE8[0] = 1;
         }
 
+        end = self + 0x10;
         {
             char *node = *(char **)(self + 0x10);
-            char *end = self + 0x10;
 
             while (node != end) {
                 char *sound;
-                char *pos;
+                char *pos = node;
 
                 if (!node)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804AA4BC, 0x1f1, lbl_804AA498);
-                if (!(node = *(char **)(self + 0x10)))
+                node = *(char **)(self + 0x10);
+                if (!node)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804AA45C, 0x23d, lbl_804AA438);
                 sound = node - 0xf0;
                 if (!sound)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804AA48C, 0x193, lbl_804AA468);
-                pos = node;
+                pos = *(char **)(self + 0x10);
                 Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(self + 0xc, &pos);
 
                 {
@@ -97,7 +97,8 @@ extern "C" void fn_80290B8C(char *self)
 
                     if (!node)
                         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA4BC, 0x1f1, lbl_804AA498);
-                    if (!(node = *(char **)slot))
+                    node = *(char **)slot;
+                    if (!node)
                         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA45C, 0x23d, lbl_804AA438);
                     sound = node - 0xf0;
                     if (!sound)
@@ -106,7 +107,7 @@ extern "C" void fn_80290B8C(char *self)
                     Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(slot, &pos);
                     if (!sound)
                         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA3CC, 0x233, lbl_804AA3A8);
-                    pos = self + 0x10;
+                    pos = end;
                     Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(self + 0xc, &pos, sound + 0xf0);
                 }
             }
