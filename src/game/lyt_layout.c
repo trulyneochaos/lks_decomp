@@ -385,7 +385,7 @@ extern "C" bool fn_80384550(Layout_80384550 *self, AnimResource_80384550 *anim, 
         if (shareArr == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x19b, lbl_80492A84 + 0xf3);
         for (j = 0; j < shareNum; j++) {
-            share = ((AnimTransform_80384550b *)self->v8(0))->v4C(shareArr);
+            share = ((AnimTransform_80384550b *)self->v8(0))->v3C(shareArr);
             if (share == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x1a0, lbl_80492A84 + 0x124);
             fn_803812FC(panetree);
