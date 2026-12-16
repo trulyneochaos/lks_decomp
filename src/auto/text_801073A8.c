@@ -18,6 +18,11 @@ struct NoCtor {
     NoCtor() {}
     ~NoCtor() {}
 };
+struct Arr {
+    int newArray(void **self, void *heap);
+    ~Arr() {}
+};
+void *fn_801073A8_test(void);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
