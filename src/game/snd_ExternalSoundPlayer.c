@@ -18,13 +18,13 @@ extern void fn_8027B114(void *, void *);
 extern char lbl_804A9184[];
 extern char lbl_804A9160[];
 
-static inline int ClampPriority(int v)
-{
-    int r = v;
+typedef struct BasicSound BasicSound;
 
-    if (r > 0x7f)
-        r = 0x7f;
-    return r & ~(r >> 31);
+static inline int CmpPriority(int v)
+{
+    if (v > 0x7f)
+        return 0x7f;
+    return v & ~(v >> 31);
 }
 
 #pragma pop
@@ -109,8 +109,12 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047AC88, 0x81, lbl_8047AC88 + 0x1c);
     }
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    prio = ClampPriority(*(int *)((u8 *)sound + 0x48) + *(u8 *)((u8 *)sound + 0x8c));
-    if (*(int *)player == 0) {
+    prio = *(u8 *)((u8 *)sound + 0x8c);
+    prio += *(int *)((u8 *)sound + 0x48);
+    if (prio > 0x7f)
+        prio = 0x7f;
+    prio &= ~(prio >> 31);
+    if (*(int *)((u8 *)player + 0xc) == 0) {
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 0;
     }
@@ -123,13 +127,18 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
         for (; it != end; it = it->next) {
             BasicSound *cur = (BasicSound *)((u8 *)it - 0xf8);
             int p;
-            BasicSound *l;
 
             if (it == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A91B4, 0x23d, lbl_804A9190);
             }
-            p = ClampPriority(*(int *)((u8 *)cur + 0x48) + *(u8 *)((u8 *)cur + 0x8c));
+            p = *(u8 *)((u8 *)cur + 0x8c);
+            p += *(int *)((u8 *)cur + 0x48);
+            if (p > 0x7f)
+                p = 0x7f;
+            p &= ~(p >> 31);
             if (min > p) {
+                BasicSound *l;
+
                 if (it == 0) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A91B4, 0x23d, lbl_804A9190);
                 }
@@ -146,9 +155,16 @@ int fn_8027E704(ExternalSoundPlayer *player, BasicSound *sound)
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return 0;
     }
-    if (prio < ClampPriority(*(int *)((u8 *)lowest + 0x48) + *(u8 *)((u8 *)lowest + 0x8c))) {
-        OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-        return 0;
+    {
+        int lp = *(u8 *)((u8 *)lowest + 0x8c);
+        lp += *(int *)((u8 *)lowest + 0x48);
+        if (lp > 0x7f)
+            lp = 0x7f;
+        lp &= ~(lp >> 31);
+        if (prio < lp) {
+            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+            return 0;
+        }
     }
     lowest->vtbl->unk10(lowest);
     if (*(int *)player < *(int *)((u8 *)player + 0xc)) {
