@@ -18,7 +18,7 @@ static const unsigned char *FindIter(const unsigned char *it, const unsigned cha
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void GXLoadLightObjImm(const void *light, unsigned int id);
 extern char lbl_8048C9C8[];
-extern int lbl_80556C38;
+extern signed char lbl_80556C38;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
