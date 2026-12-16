@@ -21,4 +21,5 @@ typedef struct {
     int field4;
     int field8;
     int fieldc;
+    float field10;
 } Arg;
