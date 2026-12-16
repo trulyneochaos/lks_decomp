@@ -57,12 +57,11 @@ typedef struct {
     short key;
     char pad2[2];
     float f4;
-    char pad8[8];
-    unsigned short f10;
-    char pad12[2];
-    float f14;
-    char pad18[0x38];
-    int f50;
+    char pad8[0x18];
+    float f20;
+    char pad24[0x2c];
+    unsigned short f50;
+    char pad52[2];
     float f54;
 } EntryD;
 
@@ -138,7 +137,7 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, int *status, int *ou
         }
         if (j < 0) {
             fn_802BD7B4(lbl_80557B5C, 0, 0);
-            goto cont;
+            continue;
         }
         e = &self->entries[j];
         r23 = 0;
@@ -153,11 +152,11 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, int *status, int *ou
                 int r2 = fn_802BD854(lbl_80557B5C);
                 if (fn_802BD8C8(lbl_80557B5C, (int)res, r2) == 0) {
                     fn_802BD7B4(lbl_80557B5C, 0, 0);
-                    goto cont;
+                    continue;
                 }
                 if (fn_802BDA9C(lbl_80557B5C, r2, *(int *)e2, f30) == 0) {
                     fn_802BD7B4(lbl_80557B5C, 0, 0);
-                    goto cont;
+                    continue;
                 }
                 e2->f54 = f30;
                 r23 = 1;
@@ -170,7 +169,6 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, int *status, int *ou
                 fn_802BD94C(lbl_80557B5C, (int)res);
             }
         }
-    cont:;
     }
     r = fn_802BDB98(lbl_80557B5C);
     if (r < 0) {
