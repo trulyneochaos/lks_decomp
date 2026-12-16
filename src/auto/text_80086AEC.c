@@ -19,6 +19,10 @@ extern void fn_80308420(void *, void *, void *, void *, int);
 extern void *fn_80073314(void *, void *);
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
 
+struct AnimVT {
+    void *slots[16];
+};
+
 struct AnimEntry {
     char *vtable;
     char *unk4;
