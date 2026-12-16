@@ -20,19 +20,24 @@ extern int fn_800F0494(void *, void *);
 extern void dtor_80068304(void *, int);
 extern char lbl_804D6FBC[];
 #pragma use_lmw_stmw on
+extern int fn_800B3740(int);
+static char *get_obj(char *mgr, int result)
+{
+    return fn_800B3CE4(mgr, result);
+}
 int fn_800F0688(char *self, int *arg)
 {
+    int a;
+    int b;
     int r;
-    char *mgr;
     int result;
+    unsigned short pending;
+    char *e;
+    char *mgr;
     char *obj;
     char *slot;
     char *detail;
     char *it;
-    char *e;
-    int a;
-    int b;
-    unsigned short pending;
     char buf[0x40];
 
     mgr = (char *)fn_800AEE70();
@@ -47,7 +52,7 @@ int fn_800F0688(char *self, int *arg)
     pending = (unsigned short)*(int *)(obj + 0x4ac);
     slot = fn_800B01D4((int)mgr, pending);
     if (slot != 0) {
-        *(char *)(slot + 0x60) += 1;
+        slot[0x60] += 1;
         fn_8011555C(obj);
         return result;
     }
@@ -65,9 +70,9 @@ int fn_800F0688(char *self, int *arg)
         fn_800B3B5C(mgr, *(int *)(obj + 0x18));
         return -1;
     }
-    fn_800E9CB8(detail, a, b, (int)it);
+    fn_800E9CB8(detail, b, a, (int)it);
     *(unsigned short *)(detail + 0x54) = pending;
-    *(char *)(detail + 0x60) += 1;
+    detail[0x60] += 1;
     fn_8011555C(obj);
     fn_800F0440(buf);
     fn_800AE934(buf, pending);
