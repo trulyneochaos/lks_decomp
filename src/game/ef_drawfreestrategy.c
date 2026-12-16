@@ -16,9 +16,9 @@ static inline unsigned int isGLB(unsigned int addr)
 
 static inline void GXPosition3f32(float x, float y, float z)
 {
-    *(volatile float *)0xCC008000 = x;
-    *(volatile float *)0xCC008000 = y;
     *(volatile float *)0xCC008000 = z;
+    *(volatile float *)0xCC008000 = y;
+    *(volatile float *)0xCC008000 = x;
 }
 
 static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
@@ -57,15 +57,11 @@ void fn_80353260(void *self, unsigned int addr, int tex)
     PSMTXMultVec(self, (void *)(addr + 0x24), v3);
     GXBegin(0x80, 0, 4);
     GXPosition3f32(v0[0], v0[1], v0[2]);
-    if (tex != 0)
-        GXTexCoord2u8(0, tex);
+    onebyte(tex, 0);
     GXPosition3f32(v1[0], v1[1], v1[2]);
-    if (tex != 0)
-        GXTexCoord2u8(1, tex);
+    onebyte(tex, 1);
     GXPosition3f32(v2[0], v2[1], v2[2]);
-    if (tex != 0)
-        GXTexCoord2u8(2, tex);
+    onebyte(tex, 2);
     GXPosition3f32(v3[0], v3[1], v3[2]);
-    if (tex != 0)
-        GXTexCoord2u8(3, tex);
+    onebyte(tex, 3);
 }
