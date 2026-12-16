@@ -16,7 +16,7 @@ typedef struct {
 extern int fn_8012EDDC(void);
 extern float fn_80451478(float);
 extern float fn_80451410(float);
-extern void fn_8004BDB4(void *, void *);
+extern void fn_8004BDB4(void *, const void *);
 extern float fn_8007235C(float);
 extern void fn_8008B640(void *);
 extern void fn_8008B69C(void *, void *, int);
