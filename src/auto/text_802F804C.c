@@ -50,10 +50,7 @@ void *fn_802F804C(void *pAllocator, void *resRes, void **ppv, void *pNode, int f
         return 0;
     n = fn_802F84A8(ppv);
     size = fn_80337004(pNode);
-    if (flag != 0)
-        ofs = n * 0x4c;
-    else
-        ofs = 0;
+    ofs = flag ? n * 0x4c : 0;
     size = ofs + size * 2 + 0x34;
     nw4r_ut_CheckPointer((u32)pNode, 0x3de, 0x468);
     *ppv = (void *)size;
