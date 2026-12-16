@@ -65,6 +65,8 @@ public:
     virtual void vf16ak();
     virtual void vf16al();
     virtual void vf16am();
+    virtual void vf16an();
+    virtual void vf16ao();
     virtual void vf13(float, float);
     virtual int vf17();
 };
