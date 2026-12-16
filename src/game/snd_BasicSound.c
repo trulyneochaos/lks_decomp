@@ -326,7 +326,7 @@ typedef struct BasicSoundPlayerA91C {
     float f5c;
 } BasicSoundPlayerA91C;
 
-typedef struct BasicSoundA91C {
+typedef struct BasicSoundA91C_ {
     void **vt;
     int i4;
     int i8;
