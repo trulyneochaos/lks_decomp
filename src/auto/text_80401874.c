@@ -2322,15 +2322,13 @@ int hidh_sec_check_complete_term(unsigned char bdaddr, unsigned char *p_cb)
 
 void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned int lcid, unsigned char *req)
 {
-    unsigned char *base = hh_cb;
     unsigned char *p;
     int i;
     int ok = 1;
 
     if (hh_cb[0x401] >= 4)
         ((void (*)(int, const char *, char *, unsigned int))LogMsg_2)(0x1e0003, lbl_804CB870 + 0x58, bd_addr, psm);
-    for (i = 0; i < 0x10; i++) {
-        p = hh_cb + i * 0x34;
+    for (p = hh_cb, i = 0; i < 0x10; i++, p += 0x34) {
         if (p[0] && memcmp(bd_addr, p + 1, 6) == 0)
             break;
     }
@@ -2341,20 +2339,19 @@ void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned i
     p = hh_cb + i * 0x34;
     if (psm == 0x13) {
         if (*(unsigned short *)(p + 0x14) == 0) {
-            if (base[0x401] >= 2)
+            if (hh_cb[0x401] >= 2)
                 ((void (*)(int, const char *))LogMsg_0)(0x1e0001, lbl_804CB870 + 0x8c);
             ok = 0;
         }
     } else if (psm == 6) {
         if (p[0x10] != 2) {
-            base = hh_cb;
-            if (base[0x401] >= 2)
+            if (hh_cb[0x401] >= 2)
                 ((void (*)(int, const char *, int))LogMsg_1)(0x1e0001, lbl_804CB870 + 0xc0, p[0x10]);
             ok = 0;
         }
     } else {
         if (p[0x10] != 0) {
-            if (base[0x401] >= 2)
+            if (hh_cb[0x401] >= 2)
                 ((void (*)(int, const char *, int))LogMsg_1)(0x1e0001, lbl_804CB870 + 0xf0, p[0x10]);
             ok = 0;
         }
@@ -2369,14 +2366,14 @@ void hidh_l2cif_connect_ind_80401BA0(char *bd_addr, unsigned int psm, unsigned i
         p[0x12] = (unsigned char)psm;
         *(unsigned short *)(p + 0x1a) = 0x100;
         p[0x10] = 6;
-        btm_sec_mx_access_request(p + 1, 0x11, 0, 6, (p[8] & 2) ? 1 : 2, hidh_sec_check_complete_term, 0);
+        btm_sec_mx_access_request(p + 1, 0x11, 0, 6, (*(unsigned short *)(p + 8) >> 15) ? 1 : 2,
+                                  hidh_sec_check_complete_term, 0);
     } else {
         p[0x10] = 3;
         *(unsigned short *)(p + 0x16) = lcid;
         L2CA_ConnectRsp((int)bd_addr, lcid, psm, 0, 0);
         L2CA_ConfigReq(lcid, hh_cb + 0x344);
-        base = hh_cb;
-        if (base[0x401] >= 4)
+        if (hh_cb[0x401] >= 4)
             ((void (*)(int, const char *, unsigned int, unsigned int))LogMsg_2)(0x1e0003, lbl_804CB870 + 0x120, psm, lcid);
     }
 }
@@ -2490,7 +2487,6 @@ void hidh_sec_check_complete_orig(unsigned char *bd_addr, void *p_ref_data, int 
     }
 }
 
-typedef struct { unsigned char pad[0x10]; unsigned char conn_state; unsigned char pad2[5]; unsigned short ctrl_cid; unsigned short intr_cid; unsigned char pad3[2]; unsigned short disc_reason; unsigned char pad4[0x1c]; } HCON;
 extern const char lbl_804CBB60[], lbl_804CBB90[];
 void hidh_l2cif_disconnect_cfm_80402D18(unsigned int cid)
 {
