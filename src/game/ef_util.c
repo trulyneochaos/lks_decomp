@@ -198,7 +198,6 @@ void fn_8037F898(float *out, const float *v)
 
 // --- auto/text_8037E3A0.c
 #pragma push
-#pragma ppc_lfp off
 extern char lbl_804920B8[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 const float lbl_8055ECFC;
@@ -311,8 +310,7 @@ void fn_8037FB6C(float *a, float *out, float x)
 extern const float lbl_8055ECF0[];
 void fn_8037FBE0(float *out, float *mtx)
 {
-    int ok = IsValidPtr(mtx);
-    if (!ok)
+    if (!IsValidPtr(mtx))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x3a3, lbl_804920B8 + 0x1dd, mtx);
     out[0] = mtx[0];
     out[1] = mtx[1];
