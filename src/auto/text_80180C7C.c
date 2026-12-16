@@ -26,8 +26,8 @@ int fn_80180C7C(char *self, int idx, char *src, int n)
     if (idx < 0 || idx >= 4)
         return 0;
     slot = (Slot *)(self + idx * 0x24 + 0x54);
-    ((void (*)(void *, int))slot->vtbl->alloc)(slot, 0);
-    *(void **)(self + idx * 4 + 0xe4) = ((void *(*)(void *, char *, int))slot->vtbl->copyout)(slot, src, n);
+    slot->vtbl->alloc(slot, 0);
+    *(void **)(self + idx * 4 + 0xe4) = slot->vtbl->copyout(slot, src, n);
     memcpy(*(void **)(self + idx * 4 + 0xe4), src, n);
     q = (char *)fn_80073194((char *)slot);
     OSReport(lbl_8046D713 + 0xc6, idx, (int)q >> 10, n >> 10);
