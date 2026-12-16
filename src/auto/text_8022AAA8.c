@@ -24,7 +24,7 @@ static inline int getArgP(int *q, int ok)
     } else {
         char buf[0x40];
         TypeNames t = lbl_804760B0;
-        sprintf(buf, lbl_8049D6D8, t.names[type], t.names[0]);
+        sprintf(buf, lbl_8049D6D8, t.names[type], lbl_804760B0.names[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
