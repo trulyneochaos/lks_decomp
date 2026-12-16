@@ -5,7 +5,15 @@ class V80169194 {
 public:
     virtual void v00();
     virtual void v08(int);
-    virtual void v0C(int);
+    virtual void v14(int);
+};
+class V80169194B {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
     virtual void v14(int);
 };
 #pragma cplusplus reset
