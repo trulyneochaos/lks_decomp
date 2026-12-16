@@ -18,8 +18,8 @@ typedef struct Var {
 
 typedef struct Machine {
     Var *base;
-    Var *end;
     Var *cur;
+    char *sp;
     int unkC;
     int unk10;
     int unk14;
@@ -31,7 +31,7 @@ typedef struct Machine {
 static void push(Machine *this, int n)
 {
     Var *cur = this->cur;
-    if (cur >= this->base + this->unk18 * 8) {
+    if ((char *)cur >= this->sp + this->unk18 * 8) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xc8);
         if (this->unk14 != 0) {
             if (this->unk10 != 0) {
