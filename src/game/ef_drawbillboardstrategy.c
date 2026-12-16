@@ -39,7 +39,7 @@ static inline int ptr_check_8034D5FC(unsigned int p)
         if ((p & 0x7F800000) != 0x7F000000) r10 = 0;
     }
     if (r10 != 0) {
-        if ((p & 0x7E000000) != 0x70000000) r9 = 0;
+        if ((p & 0x78000000) != 0x70000000) r9 = 0;
     }
     if (r9 != 0) {
         if ((p & 0x7F800000) != 0x40000000) r8 = 0;
@@ -48,7 +48,7 @@ static inline int ptr_check_8034D5FC(unsigned int p)
         if ((p & 0x7F000000) != 0x3F000000) r7 = 0;
     }
     if (r7 != 0) {
-        if ((p & 0x7E000000) != 0x30000000) r6 = 0;
+        if ((p & 0x78000000) != 0x30000000) r6 = 0;
     }
     if (r6 != 0) {
         if ((p & 0x3FFFC000) != 0x20000000) r4 = 0;
