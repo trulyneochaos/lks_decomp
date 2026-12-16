@@ -8,7 +8,7 @@
 
 // --- auto/text_8031BC48.c
 #pragma push
-extern void *lbl_80556BF0;
+extern int lbl_80556BF0_v;
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
 extern int* fn_80336DCC(int, int, int);
@@ -23,7 +23,7 @@ int fn_8031BC48(void *self, int a, int b)
     int ok;
 
     buf = *(int *)((char *)self + 0xec);
-    p = fn_80336DCC((int)self, a, (int)&buf);
+    p = (int*)fn_80336DCC((int)self, a, (int)&buf);
     if (p == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
     }
