@@ -32,26 +32,14 @@
 #pragma pop
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-static inline int ptr_check_8034D5FC(unsigned int p)
+static int ptr_check_8034D5FC(unsigned int p)
 {
-    int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r4 = 1;
-    if ((p & 0xFF000000) == 0x80000000) {
-        r10 = 0;
-    }
-    if ((p & 0xFF800000) == 0x7F000000) {
-        r9 = 0;
-    }
-    if (r10 != 0) r9 = 1;
-    if ((p & 0xF8000000) == 0x70000000) r8 = 0;
-    if (r9 != 0) r8 = 1;
-    if ((p & 0xC0000000) == 0x40000000) r7 = 0;
-    if (r8 != 0) r7 = 1;
-    if ((p & 0xFF800000) == 0x3F000000) r6 = 0;
-    if (r7 != 0) r6 = 1;
-    if ((p & 0xF8000000) == 0x30000000) r4 = 0;
-    if (r6 != 0) r4 = 1;
-    if ((p & 0xC000) == 0x2000) r4 = 1;
-    if (r4 == 0) return 0;
+    if ((p & 0xFE000000u) < 0x7F000000u) return 0;
+    if ((p & 0xFE000000u) <= 0x7F000000u) return 1;
+    if ((p & 0xFE000000u) > 0x3F000000u) return 0;
+    if ((p & 0xFE000000u) >= 0x3F000000u) return 1;
+    if ((p & 0xFFFFFE00u) == 0x3F000000u) return 1;
+    if ((p & 0xF8000000u) == 0x30000000u) return 0;
     return 1;
 }
 extern char lbl_8048FA0C[];
@@ -69,6 +57,7 @@ void fn_8034F9E4(void);
 extern void fn_8034D964(char *, char *, unsigned int);
 extern void fn_8034E64C(char *, char *, unsigned int);
 extern void fn_8034F180(char *, char *, unsigned int);
+#pragma opt_propagation off
 void fn_8034D5FC(char *self, char *arg1, unsigned int flags)
 {
     char *sp;
@@ -85,19 +74,20 @@ void fn_8034D5FC(char *self, char *arg1, unsigned int flags)
     }
     switch (*(unsigned char *)(sp + 0xad)) {
     case 0:
-    case 1:
         fn_8034D964(self, arg1, flags);
-        break;
+        return;
     case 2:
-    case 3:
         fn_8034E64C(self, arg1, flags);
-        break;
-    default:
+        return;
+    case 1:
+        fn_8034E64C(self, arg1, flags);
+        return;
+    case 3:
         fn_8034F180(self, arg1, flags);
-        break;
+        return;
     }
+    fn_8034F180(self, arg1, flags);
 }
-
 void fn_8034FBD4(char *self, char *arg1, unsigned int flags, int arg3)
 {
     int m;
