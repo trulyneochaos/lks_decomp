@@ -41,7 +41,6 @@ extern char lbl_804A8D30[];
 extern char lbl_804A8CF8[];
 extern char lbl_804A8C5C[];
 extern char lbl_804A8C38[];
-extern const double lbl_8055CE78;
 extern const float lbl_8055CE74;
 #pragma use_lmw_stmw on
 void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
