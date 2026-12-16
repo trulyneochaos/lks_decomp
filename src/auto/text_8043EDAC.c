@@ -569,6 +569,59 @@ extern "C" void fn_8043F694(char *self, int val)
     }
     memset(self, 0, 4);
 }
+
+extern void *fn_80442E8C(char *self, char *config);
+extern void *fn_80443E00(char *self, char *param, char *snd);
+extern void *fn_80444444(char *self, char *param, char *snd);
+extern void *fn_80445A24(char *self, char *res, char *desc);
+extern void *fn_8043DA4C(char *self, char *config);
+extern "C" char *fn_8043F838(unsigned int key, char *p, char *q)
+{
+    switch (key) {
+    case 0x70696331:
+        {
+            char *m = (char *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0xd4);
+            if (m != 0) {
+                return (char *)fn_80442E8C(m, p);
+            }
+        }
+        return 0;
+    case 0x70616e31:
+        {
+            char *m = (char *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0xec);
+            if (m != 0) {
+                return (char *)fn_80443E00(m, p, q);
+            }
+        }
+        return 0;
+    case 0x776e6431:
+        {
+            char *m = (char *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0x100);
+            if (m != 0) {
+                return (char *)fn_80444444(m, p, q);
+            }
+        }
+        return 0;
+    case 0x626e6431:
+        {
+            char *m = (char *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0x104);
+            if (m != 0) {
+                return (char *)fn_80445A24(m, p, q);
+            }
+        }
+        return 0;
+    case 0x74787431:
+        {
+            char *m = (char *)MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0xd4);
+            if (m != 0) {
+                return (char *)fn_8043DA4C(m, p);
+            }
+        }
+        return 0;
+    }
+    return 0;
+}
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
