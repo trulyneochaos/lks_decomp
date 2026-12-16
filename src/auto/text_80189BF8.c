@@ -11,7 +11,7 @@ static inline float u16_to_float_b(unsigned short v)
 
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - *(const volatile float *)((char *)&lbl_8055B1A8 + 4);
+    return (float)c.d - *(const volatile float *)((const char *)&lbl_8055B1A8 + 4);
 }
 
 extern const float lbl_8055B1B0;
