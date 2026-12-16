@@ -62,19 +62,3 @@ void fn_80336274(int **self, int *a, int b)
     GXInitTexObjLOD((void *)tex, d[4], d[5], *(float *)&mip, *(float *)&wrapT, *(float *)((char *)d + 0x1c),
                     b0, b1, b2);
 }
-typedef struct {
-    int unk0;
-    int unk4;
-    int unk8;
-    int unkc;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    unsigned char unk30;
-    unsigned char unk31;
-} Obj;
