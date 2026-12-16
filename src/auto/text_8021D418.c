@@ -42,7 +42,7 @@ extern void *fn_8014D7F4(void);
 extern int fn_8014D0C4(void *);
 extern void *fn_80207C74(void);
 extern void *fn_8014D0B8(void *);
-extern void *fn_80208F18(void *, int);
+extern void *fn_80208F18(void *, void *);
 extern unsigned int fn_8014CFC0(void *);
 extern void OSReport(const char *, ...);
 extern char lbl_80475950[];
