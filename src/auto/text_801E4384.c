@@ -17,12 +17,8 @@ static inline float getArgF(int* q)
     if (type == 1) {
         return *(float*)(q + 1);
     } else {
-        NameTbl t;
+        NameTbl t = lbl_80473358;
         char buf[0x40];
-        t.n[0] = lbl_80473358.n[0];
-        t.n[1] = lbl_80473358.n[1];
-        t.n[2] = lbl_80473358.n[2];
-        t.n[3] = lbl_80473358.n[3];
         sprintf(buf, lbl_8049D6D8, t.n[type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
