@@ -3,6 +3,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 typedef unsigned int u32;
+typedef unsigned short u16;
 typedef unsigned char u8;
 extern char lbl_8048D120[];
 extern const float lbl_8055E530;
