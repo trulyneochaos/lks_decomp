@@ -44,11 +44,16 @@ void *fn_802F804C(void *pAllocator, void *resRes, void **ppv, void *pNode, int f
     char *pTex;
     void *pInfo[3];
 
-    if (*ppv == 0 || *(int *)pNode == 0)
+    if (*ppv == 0)
+        return 0;
+    if (*(int *)pNode == 0)
         return 0;
     n = fn_802F84A8(ppv);
     size = fn_80337004(pNode);
-    ofs = n * 0x4c;
+    if (flag != 0)
+        ofs = n * 0x4c;
+    else
+        ofs = 0;
     size = ofs + size * 2 + 0x34;
     nw4r_ut_CheckPointer((u32)pNode, 0x3de, 0x468);
     *ppv = (void *)size;
