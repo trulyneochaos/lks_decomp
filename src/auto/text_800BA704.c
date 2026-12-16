@@ -168,8 +168,3 @@ extern "C" int fn_800BA704(char *self) {
     ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(0), 0x11);
     return 1;
 }
-#define VT50(p) (((void **)(*(void ***)(p)))[0x50 / 4])
-#define VT38(p) (((void **)(*(void ***)(p)))[0x38 / 4])
-#define VT44(p) (((void **)(*(void ***)(p)))[0x44 / 4])
-#define VT48(p) (((void **)(*(void ***)(p)))[0x48 / 4])
-#define VT20(p) (((void **)(*(void ***)(p)))[0x20 / 4])
