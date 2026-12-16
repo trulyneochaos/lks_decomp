@@ -25,12 +25,10 @@ static inline void Tbl_rm(Tbl *v, unsigned int val)
     {
         unsigned int *p = &v->data[idx];
         int k = idx;
-        for (;;) {
+        while (k < (int)v->count - 1) {
             *p = p[1];
             p++;
             k++;
-            if (k >= (int)v->count - 1)
-                break;
         }
     }
     v->count = v->count - 1;
