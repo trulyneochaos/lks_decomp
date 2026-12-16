@@ -63,13 +63,31 @@ static inline void push(Machine *this, int ty, int val)
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
     }
-    this->cur--;
-    cur = this->cur;
+    cur = this->cur - 1;
+    this->cur = cur;
     v.type = cur->type;
     v.v.i = cur->v.i;
     cur->type = 0;
-    this->cur[1].type = 0;
+    cur[1].type = 0;
     v.type = ty;
     v.v.i = val;
     push_check(this, &v);
+}
+
+Var *fn_80075238(Machine *this, Var *arg)
+{
+    int ty = arg->type;
+
+    switch (ty) {
+    case 0:
+        push(this, 0, arg->v.i);
+        break;
+    case 1:
+        push(this, 1, arg->v.i);
+        break;
+    case 2:
+        push(this, 2, (int)((char *)this->unk14 + arg->v.i * 4));
+        break;
+    }
+    return (Var *)((char *)this->unk14 + lbl_8045F54C[ty * 4]);
 }
