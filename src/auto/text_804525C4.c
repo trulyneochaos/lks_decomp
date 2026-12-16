@@ -210,17 +210,51 @@ extern float lbl_8055F8C0;
 
 typedef float v4sf __attribute__((vector_size(16)));
 typedef float v2sf __attribute__((vector_size(8)));
+#pragma ppc_ps on
+typedef float v2sft __attribute__((mode(V2SF)));
 float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 {
-    v2sf ax = *(v2sf *)&a->x;
-    v2sf ay = *(v2sf *)&a->y;
-    v2sf bx = *(v2sf *)&b->x;
-    v2sf by = *(v2sf *)&b->y;
-    v2sf dx = ax - bx;
-    v2sf dy = ay - by;
-    ((v2sf *)&a->x)[0] = dx;
-    ((v2sf *)&a->x)[1] = dy;
-    return a->x;
+    Vec3f d;
+    ((v2sft *)&d.x)[0] = ((v2sft *)&a->x)[0] - ((v2sft *)&b->x)[0];
+    ((v2sft *)&d.x)[1] = ((v2sft *)&a->x)[1] - ((v2sft *)&b->x)[1];
+    return d.x;
+}
+extern float fn_80452670(Vec3f *a, LineVec *b, float *out)
+{
+    Vec3f n;
+    Vec3f c;
+    float len;
+    float t1, t2;
+    float num, den, d;
+    float t;
+
+    n.x = a->x - b->p.x;
+    n.y = a->y - b->p.y;
+    n.z = a->z - b->p.z;
+    PSVECNormalize(&n.x, &n.x);
+
+    len = n.x * n.x + n.y * n.y + n.z * n.z;
+    if (len > 0.0f)
+        len = len * FrSqrt__Q24nw4r4mathFf(len);
+
+    c.x = a->x - b->n.x;
+    c.y = a->y - b->n.y;
+    c.z = a->z - b->n.z;
+
+    d = c.x * n.x + c.y * n.y + c.z * n.z;
+    if (d >= 0.0f) {
+        if (out != 0)
+            *out = 0.0f;
+        return c.x * c.x + c.y * c.y + c.z * c.z;
+    }
+    if (d > len) {
+        if (out != 0)
+            *out = 1.0f;
+        return c.x * (c.x - b->n.x) + c.y * (c.y - b->n.y) + c.z * (c.z - b->n.z);
+    }
+    if (out != 0)
+        *out = d / len;
+    return c.x * (c.x - b->n.x * d) + c.y * (c.y - b->n.y * d) + c.z * (c.z - b->n.z * d);
 }
 
 extern float lbl_80557540;
@@ -289,6 +323,33 @@ float fn_80452C38(LineVec *a, LineVec *b, float *outT, Vec3f *outP)
         outP->z = c.z;
     }
     return 1;
+}
+
+float fn_80452DC4(const LineVec4 *a, const LineVec4 *b, float *t1, float *t2)
+{
+    v2sf d0, d1, n0, n1;
+    float c, da, nb, sq, t;
+    d0 = *(const v2sf *)&a->p.x - *(const v2sf *)&b->p.x;
+    d1 = *(const v2sf *)&a->p.z - *(const v2sf *)&b->p.z;
+    n0 = *(const v2sf *)&a->n.x - *(const v2sf *)&b->n.x;
+    n1 = *(const v2sf *)&a->n.z - *(const v2sf *)&b->n.z;
+    c = b->p.w;
+    da = ((const float *)&d0)[0] * ((const float *)&n0)[0] + ((const float *)&d0)[1] * ((const float *)&n0)[1] + ((const float *)&d1)[0] * ((const float *)&n1)[0];
+    nb = ((const float *)&n0)[0] * ((const float *)&n0)[0] + ((const float *)&n0)[1] * ((const float *)&n0)[1] + ((const float *)&n1)[0] * ((const float *)&n1)[0];
+    sq = da * da - c * c * nb;
+    if (sq <= lbl_8055F8B4) {
+        if (sq != lbl_8055F8B4)
+            return 0;
+        if (t1 != 0)
+            *t1 = lbl_8055F8D8 * da;
+        return 1;
+    }
+    t = sq * FrSqrt__Q24nw4r4mathFf(sq);
+    if (t1 != 0)
+        *t1 = lbl_8055F8B0 * (-da - t);
+    if (t2 != 0)
+        *t2 = lbl_8055F8B0 * (-da + t);
+    return 2;
 }
 
 extern float lbl_8055F8B4;
