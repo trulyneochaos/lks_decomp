@@ -9,10 +9,10 @@ struct Slot802407B8 {
     u32 count;
     u32 field4;
     u32 field8;
-    u8 pad[0x12];
+    u8 pad[0x14];
     u16 id;
     u16 state;
-    u8 tail[0x40];
+    u8 pad2[0x3a];
 };
 
 struct Obj802407B8 {
