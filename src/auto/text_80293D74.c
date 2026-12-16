@@ -7,6 +7,12 @@ typedef struct {
     unsigned char unk_0x12b;
     char pad2[0x19c - 0x12b - 1];
 } Obj80293D74;
+
+typedef struct {
+    int level;
+} IntLock80293D74;
+static inline void LockInit80293D74(IntLock80293D74 *l) { l->level = OSDisableInterrupts(); }
+static inline void LockDone80293D74(IntLock80293D74 *l) { OSRestoreInterrupts(l->level); }
 #pragma use_lmw_stmw on
 extern void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
