@@ -19,19 +19,20 @@ extern int fn_80068394(void);
 extern void *fn_8005FE94(int);
 extern int fn_80060470(void);
 extern int fn_8015865C(void);
-extern int fn_80247484(int);
+extern int fn_80247484();
 extern void fn_801B4544(void);
 extern int fn_801B6320(void);
 extern int fn_80072078(void *);
 extern unsigned int __cvt_fp2unsigned(float);
 extern void OSReport();
+#pragma use_lmw_stmw on
+extern int fn_80247484();
+#pragma use_lmw_stmw on
 int fn_802C8E68(char *self)
 {
     int r31 = 0;
     int r30 = -1;
     int r28;
-    int r26;
-    int r29;
     int i;
     float f;
 
@@ -52,14 +53,14 @@ int fn_802C8E68(char *self)
                 }
             }
         } else if (*(int *)(self + 0x3c) == 0x13) {
-            r26 = *(int *)(self + 0x3c);
-            r31 = r26;
+            r30 = *(int *)(self + 0x3c);
+            r31 = r30;
             fn_8015865C();
-            if (fn_80247484(0) != 0) {
+            if (fn_80247484(0)) {
                 r31 = 0;
                 r28 = 1;
                 fn_801B4544();
-                r29 = fn_801B6320();
+                r30 = fn_801B6320();
                 if (*(unsigned char *)(self + 0x42)) {
                     r28 = 0;
                 }
@@ -76,7 +77,7 @@ int fn_802C8E68(char *self)
                 if (fn_800683D8()) {
                     r28 = 0;
                 }
-                if (r29) {
+                if (r30) {
                     r28 = 0;
                 }
                 if (!r28) {
@@ -86,8 +87,8 @@ int fn_802C8E68(char *self)
                     if (fn_80072078(lbl_804D846C)) {
                         f = lbl_8055DA74;
                     }
-                    if (*(unsigned int *)(self + 0x31014) <
-                        __cvt_fp2unsigned(f * lbl_8055DAB4 + lbl_8055DA78)) {
+                    if (__cvt_fp2unsigned(f * lbl_8055DAB4 + lbl_8055DA78) <
+                        *(unsigned int *)(self + 0x31014)) {
                         fn_801B4544();
                         r30 = fn_801B6320();
                     }
@@ -121,16 +122,16 @@ int fn_802C8E68(char *self)
             if (r30 != lbl_805567B8) {
                 r28 = -1;
                 for (i = 0; i < 15; i++) {
-                    if (r30 == *(int *)(lbl_804845F0 + i * 8)) {
+                    if (r30 == lbl_804845F0[i].value) {
                         r28 = i;
                         break;
                     }
                 }
                 OSReport(lbl_80484A78 + 0x74);
-                if ((r28 + 1) % 0x10000 == 0) {
+                if (r28 == -1) {
                     OSReport(lbl_80484A78 + 0xae);
                 } else {
-                    OSReport(lbl_80484A78 + 0xc5, *(char **)(lbl_804845F0 + r28 * 8 + 4));
+                    OSReport(lbl_80484A78 + 0xc5, lbl_804845F0[r28].name);
                 }
                 OSReport(lbl_80484A78 + 0x74);
                 lbl_805567B8 = r30;
