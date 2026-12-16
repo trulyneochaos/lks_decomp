@@ -8,7 +8,7 @@ extern void *lbl_80473058[4];
 extern char lbl_8055BDA0[];
 extern void *lbl_805575D8;
 extern void *lbl_805575DC;
-extern char *lbl_80555040;
+extern const char *lbl_80555040;
 extern void *lbl_804A6480[8];
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
