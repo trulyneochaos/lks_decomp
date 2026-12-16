@@ -17,6 +17,10 @@ typedef struct {
 } Item;
 
 typedef struct {
+    int x, y, z;
+} Ite;
+
+typedef struct {
     char pad0[0xc];
     MtxPtr *unk0c;
     char pad10[0xc];
