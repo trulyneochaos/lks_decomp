@@ -219,7 +219,7 @@ public:
 
 class AnimTransform_80384550 {
 public:
-    virtual void v0();
+    virtual char *v0();
     virtual void v8();
 };
 
