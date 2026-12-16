@@ -43,7 +43,7 @@ typedef struct {
     int m_4;
     unsigned char m_8[0x100];
     int m_108;
-    unsigned char m_10c[0x40];
+    char m_10c[0x40];
     int m_14c;
     unsigned char m_150[4];
     int m_154;
@@ -87,11 +87,11 @@ void fn_8023A028(Obj *self)
         case 1:
             fn_800642F8(fn_800611C0(), 0);
             res = fn_8023A444((char *)self, msg->m_4, (unsigned int *)msg->m_8,
-                              msg->m_108, 0, (char *)&msg->m_10c[0], 0, msg->m_14c);
+                              msg->m_108, 0, (char *)msg->m_10c, 0, msg->m_14c);
             OSLockMutex(&self->m_4aec[0x3c]);
             *(int *)((char *)self + 0x4b40 + self->m_4c40 * 8) = id;
             *(unsigned char *)((char *)self + 0x4b44 + self->m_4c40 * 8) = res;
-            self->m_4c40 += 1;
+            self->m_4c40++;
             OSUnlockMutex(&self->m_4aec[0x3c]);
             fn_800642F8(fn_800611C0(), 1);
             break;
@@ -100,11 +100,11 @@ void fn_8023A028(Obj *self)
             fn_802EE31C(lbl_804D6FBC);
             fn_800642F8(fn_800611C0(), 0);
             res = fn_8023A444((char *)self, msg->m_4, (unsigned int *)msg->m_8,
-                              msg->m_108, 0, (char *)&msg->m_10c[0], 1, msg->m_14c);
+                              msg->m_108, 0, (char *)msg->m_10c, 1, msg->m_14c);
             OSLockMutex(&self->m_4aec[0x3c]);
             *(int *)((char *)self + 0x4b40 + self->m_4c40 * 8) = id;
             *(unsigned char *)((char *)self + 0x4b44 + self->m_4c40 * 8) = res;
-            self->m_4c40 += 1;
+            self->m_4c40++;
             OSUnlockMutex(&self->m_4aec[0x3c]);
             fn_800642F8(fn_800611C0(), 1);
             fn_802EE2D8();
@@ -125,7 +125,7 @@ void fn_8023A028(Obj *self)
             OSLockMutex(&self->m_4aec[0x3c]);
             *(int *)((char *)self + 0x4b40 + self->m_4c40 * 8) = id;
             *(unsigned char *)((char *)self + 0x4b44 + self->m_4c40 * 8) = 1;
-            self->m_4c40 += 1;
+            self->m_4c40++;
             OSUnlockMutex(&self->m_4aec[0x3c]);
             fn_800642F8(fn_800611C0(), 1);
             break;
@@ -139,19 +139,19 @@ void fn_8023A028(Obj *self)
             OSLockMutex(&self->m_4aec[0x3c]);
             *(int *)((char *)self + 0x4b40 + self->m_4c40 * 8) = id;
             *(unsigned char *)((char *)self + 0x4b44 + self->m_4c40 * 8) = res;
-            self->m_4c40 += 1;
+            self->m_4c40++;
             OSUnlockMutex(&self->m_4aec[0x3c]);
             fn_800642F8(fn_800611C0(), 1);
             break;
         }
         case 5:
             fn_800642F8(fn_800611C0(), 0);
-            *msg->m_1a8 = fn_8006E654(lbl_804D6FBC, (char *)msg->m_168, msg->m_1b4,
+            *msg->m_1a8 = fn_8006E654(lbl_804D6FBC, msg->m_168, msg->m_1b4,
                                       msg->m_1a8, 0, 0);
             OSLockMutex(&self->m_4aec[0x3c]);
             *(int *)((char *)self + 0x4b40 + self->m_4c40 * 8) = id;
             *(unsigned char *)((char *)self + 0x4b44 + self->m_4c40 * 8) = *msg->m_1a8 != 0;
-            self->m_4c40 += 1;
+            self->m_4c40++;
             OSUnlockMutex(&self->m_4aec[0x3c]);
             fn_800642F8(fn_800611C0(), 1);
             break;
@@ -159,7 +159,7 @@ void fn_8023A028(Obj *self)
             OSLockMutex(&self->m_4aec[0x3c]);
             *(int *)((char *)self + 0x4b40 + self->m_4c40 * 8) = id;
             *(unsigned char *)((char *)self + 0x4b44 + self->m_4c40 * 8) = 1;
-            self->m_4c40 += 1;
+            self->m_4c40++;
             OSUnlockMutex(&self->m_4aec[0x3c]);
             break;
         case 7: {
