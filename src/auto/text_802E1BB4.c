@@ -15,28 +15,6 @@ int fn_80181F60(char *, int);
 int fn_802B8238(int);
 int fn_802B8358(int);
 void fn_80164D88(int, int, char *, float, int);
-#pragma dont_inline on
-static void init_lbl(char *self)
-{
-    char *obj;
-    char *p;
-
-    obj = fn_80166CB8(*(void **)(self + 4), 0);
-    if (obj != 0) {
-        *(int *)(self + 0xc) = (int)obj;
-        *(unsigned char *)(self + 8) = 1;
-        p = *(char **)(((char *)obj) + 0x10);
-        obj = *(char **)(p + 0x10);
-        *(int *)(self + 0x10) = (*(int (*)(void *, char *, int))(*(int *)obj + 0x3c))(obj, &lbl_804867A0[0], 1);
-        *(int *)(self + 0x14) = (*(int (*)(void *, char *, int))(*(int *)obj + 0x3c))(obj, &lbl_804867A0[6], 1);
-        *(int *)(self + 0x18) = (*(int (*)(void *, char *, int))(*(int *)obj + 0x3c))(obj, &lbl_804867A0[0x16], 1);
-        *(int *)(self + 0x1c) = (*(int (*)(void *, char *, int))(*(int *)obj + 0x3c))(obj, &lbl_804867A0[0x21], 1);
-        *(int *)(self + 0x20) = (*(int (*)(void *, char *, int))(*(int *)obj + 0x3c))(obj, &lbl_804867A0[0x2e], 1);
-        *(int *)(self + 0x24) = (*(int (*)(void *, char *, int))(*(int *)obj + 0x3c))(obj, &lbl_804867A0[0x3a], 1);
-    }
-}
-#pragma dont_inline reset
-
 void fn_802E1BB4(char *self)
 {
     char *p;
