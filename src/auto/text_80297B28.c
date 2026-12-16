@@ -36,7 +36,7 @@ static inline char *popFront(char *list)
     if (node == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
     }
-    node = node - 4;
+    node -= 4;
     if (node == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
     }
