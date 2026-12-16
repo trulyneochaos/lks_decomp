@@ -21,8 +21,8 @@ public:
 typedef struct Vec { float x, y, z; } Vec;
 typedef struct V4 { float x, y, z, w; } V4;
 
-extern char lbl_8046361D[];
-extern const char lbl_805553FA[];
+extern "C" char lbl_8046361D[];
+extern "C" const char lbl_805553FA[];
 extern "C" void *const lbl_80557568;
 extern float lbl_80559488;
 extern float lbl_8055947C;
