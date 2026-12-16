@@ -26,6 +26,12 @@ typedef struct {
     unsigned char field124;
 } Obj8013227C;
 
+typedef struct {
+    char pad0[0x10];
+    void (*field10)(void *);
+    char pad14[0x10];
+} VTable8013227C;
+
 extern char lbl_8049F5B0[];
 extern unsigned char lbl_8055A808;
 extern void fn_8007288C(void *);
