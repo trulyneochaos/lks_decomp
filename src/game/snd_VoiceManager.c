@@ -46,9 +46,7 @@ static inline AutoInterruptLock *LockCtorRet(AutoInterruptLock *l) {
     l->mIntrStatus = OSDisableInterrupts();
     return l;
 }
-static inline int *AddrOf(AutoInterruptLock *l) {
-    return (int *) l;
-}
+
 static inline int LockAndInit(AutoInterruptLock *l) {
     return l->mIntrStatus = OSDisableInterrupts();
 }
