@@ -46,7 +46,7 @@ typedef struct Obj {
     void *(*va0)(struct Obj *);
     void *(*va4)(struct Obj *);
     void *(*va8)(struct Obj *);
-    void *(*vac)(struct Obj *, void *, void *);
+    int (*vac)(struct Obj *, void *, void *);
     void *(*vb0)(struct Obj *);
 } Obj;
 
