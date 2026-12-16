@@ -75,7 +75,7 @@ static inline int IsValidPtrIf05BC0(const void *p)
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
-#pragma cplusplus reset
+#pragma pm
 #pragma pop
 
 // --- auto/text_803060BC.c
