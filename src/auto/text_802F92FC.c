@@ -47,7 +47,7 @@ int fn_802F92FC(void *self, void *resMdl, int idx, int isResult)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x492, lbl_8048869B + 0x725);
         }
         for (i = idx; i < num; i++) {
-            int *node = (int *)fn_80336F78(resMdl, idx);
+            int *node = (int *)fn_80336F78(resMdl, i);
             int name = (int)fn_802F9630(node);
             v = fn_802F96A8(s + 0x2c, &name);
             if (v == -1)
@@ -55,7 +55,7 @@ int fn_802F92FC(void *self, void *resMdl, int idx, int isResult)
             if (v < 0 || v > 0xffff) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x4a0, lbl_8048869B + 0x759, v, 0, 0xffff);
             }
-            *(unsigned short *)(*(char **)(s + 0x14) + idx * 2) = (unsigned short)v;
+            *(unsigned short *)(*(char **)(s + 0x14) + i * 2) = (unsigned short)v;
             found = 1;
         }
     } else if (isResult == 0) {
