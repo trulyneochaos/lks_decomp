@@ -153,6 +153,42 @@ int fn_80293544(void* p, void* out)
     return 1;
 }
 
+extern char lbl_804AA558[];
+extern char lbl_804AA580[];
+extern char lbl_80556588;
+extern char lbl_80556590;
+int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, int idx)
+{
+    unsigned char *hdr;
+    unsigned char *info;
+    unsigned char *data;
+    int i;
+
+    if (*(unsigned int *)(self + 4) == 0)
+        return 0;
+    if (*(unsigned int *)(self + 4) == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x121, lbl_8047E110 + 0x149);
+    if (in == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x122, lbl_8047E110 + 0x2ae);
+    if (out == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x123, lbl_8047E110 + 0x2d9);
+
+    hdr = *(unsigned char **)(self + 8);
+    if (hdr[9] != 0)
+        Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B8, 0x88, lbl_804AA648);
+    info = fn_80298B38(hdr[8], *(unsigned int *)(hdr + 0xc), hdr + 8);
+    if (info[0] != 2)
+        return 1;
+
+    hdr = *(unsigned char **)(self + 8);
+    if (hdr[0x19] != 0)
+        Panic__Q24nw4r2dbFPCciPCce(&lbl_805565A8, 0x88, lbl_804AA5F8);
+    data = fn_80298B38(hdr[0x18], *(unsigned int *)(hdr + 0x1c), hdr + 8);
+    if (idx >= (int)data[3])
+        return 1;
+    return 1;
+}
+
 int fn_802937FC(void *self, unsigned short *out1, unsigned short *out2, int a, int b, int c)
 {
     void *v;
@@ -192,20 +228,18 @@ int fn_802937FC(void *self, unsigned short *out1, unsigned short *out2, int a, i
 
 // --- auto/text_80293580.c
 #pragma push
-struct StrmBlkRef {
+#pragma use_lmw_stmw on
+typedef struct {
     unsigned char dataType;
-    unsigned char pad1;
-    unsigned char pad2;
-    unsigned char pad3;
+    unsigned char pad[3];
     unsigned int dataOffset;
-};
+} StrmBlkRef;
 
-struct StrmBlk {
+typedef struct {
     unsigned char count;
     unsigned char pad[7];
-    struct StrmBlkRef refs[1];
-};
-
+    StrmBlkRef refs[1];
+} StrmBlk;
 #pragma pop
 
 // --- auto/text_802937FC.c
