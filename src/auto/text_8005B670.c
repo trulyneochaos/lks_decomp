@@ -25,7 +25,7 @@ extern int fn_8019E0D0(void *);
 extern int fn_800BFDD4(void);
 extern int fn_8004DB88(void *, unsigned int);
 extern void fn_8019BE18(void *);
-extern void fn_8019E174(void *);
+extern int fn_8019E174(void *);
 extern int fn_8019E1EC(void *);
 extern void *fn_80169180(void);
 extern int fn_802DF870(void *);
@@ -64,14 +64,15 @@ void fn_8005B670(void *self)
     void *args[4];
     int f0 = 1, f1 = 1, f2 = 1, f3 = 1, f4 = 1, f5 = 1;
     int r29;
-    void *v, *o, *g;
+    void *v, *o, *g, *t;
+    char *p;
 
     r29 = ((int *)self)[0x1f08 / 4];
     info = fn_80095E60(self);
     fn_802BC3A8();
     fn_802BCF28();
     v = *(void **)((char *)lbl_80557580 + 0xa04);
-    v = *(void **)v;
+    v = *(void **)((char *)v + 0x0);
     (*(void (**)(void *))(*(char **)v + 0xc))(v);
     root = fn_8017FA20();
     a = fn_801B4544();
@@ -79,12 +80,13 @@ void fn_8005B670(void *self)
     b = fn_8019BAA0();
     args[1] = 0;
     if (r29 == 0) {
-        fn_80181F60((char *)fn_8005FE94(0) + 0x2030 + 3, 8);
+        p = (char *)fn_8005FE94(0);
+        fn_80181F60(p + 0x2030, 8);
         fn_800651A8();
         fn_800683D8();
         fn_800AEE70();
         fn_800B48F0();
-        if (c != 0 && fn_8019E388(c, 0xd4) < 1) {
+        if (c != 0 && (*(int (**)(void *, int))(*(char **)c + 0xd4))(c, 0xd4) < 1) {
             fn_800BF664();
             fn_8005E02C(self);
             fn_8017FFCC(root, 0x78, 1);
@@ -152,19 +154,19 @@ skip:
     fn_8023E494();
     fn_8023E8BC();
     fn_8008FCA8(args);
-    v = (char *)self + 0x1fbc;
+    t = (char *)self + 0x1fbc;
     args[0] = self;
-    args[1] = v;
+    args[1] = t;
     o = (char *)self + 0x1614;
     g = *(void **)((char *)o + 8);
-    g = *(void **)g;
-    (*(void (**)(void *, void *))(*(char **)g + 0xc))(o, args);
+    v = *(void **)g;
+    (*(void (**)(void *, void *))(*(char **)v + 0xc))(o, args);
     o = (char *)self + 0x164c;
     g = *(void **)((char *)o + 8);
-    g = *(void **)g;
-    (*(void (**)(void *, void *))(*(char **)g + 0xc))(o, args);
+    v = *(void **)g;
+    (*(void (**)(void *, void *))(*(char **)v + 0xc))(o, args);
     o = (char *)self + 0x1684;
     g = *(void **)((char *)o + 8);
-    g = *(void **)g;
-    (*(void (**)(void *, void *))(*(char **)g + 0xc))(o, args);
+    v = *(void **)g;
+    (*(void (**)(void *, void *))(*(char **)v + 0xc))(o, args);
 }
