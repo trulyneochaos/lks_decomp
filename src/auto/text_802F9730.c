@@ -1,6 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    unsigned int b0 : 1;
+    unsigned int b1 : 7;
+    unsigned int b2 : 8;
+    unsigned int b3 : 16;
+} PackedAddr;
+
 static inline int IsValidAnmObjChr(void *p)
 {
     unsigned int v = (unsigned int)p;
@@ -17,18 +24,16 @@ static inline int IsValidAnmObjChr(void *p)
         return 1;
     if ((v & 0xFF800000) == 0x7F000000)
         a = 0;
-    if (a == 0 && (v & 0xFF800000) == 0x70000000)
+    if ((v & 0xFF800000) == 0x70000000)
         b = 0;
-    if (b == 0 && (v & 0xFF000000) == 0x40000000)
+    if ((v & 0xFF000000) == 0x40000000)
         c = 0;
-    if (c == 0 && (v & 0xFF800000) == 0x3F000000)
+    if ((v & 0xFF800000) == 0x3F000000)
         d = 0;
-    if (d == 0 && (v & 0xFF800000) == 0x30000000)
+    if ((v & 0xFF800000) == 0x30000000)
         e = 0;
-    if (e == 0 && (v & 0x0003FFFF) == 0x2000)
+    if ((v & 0x0003FFFF) == 0x2000)
         f = 0;
-    if (f == 0 && g == 0)
-        return 0;
     if (a && b && c && d && e && f && g)
         return 0;
     return 0;
