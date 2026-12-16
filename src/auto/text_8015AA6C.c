@@ -19,6 +19,8 @@ extern void fn_8015AEF0(void *, int);
 extern void fn_802A56AC(void *, int);
 extern void fn_802A5D24(char *, int);
 
+#pragma inline auto
+
 static inline void wait_active(char *self, int k)
 {
     int ok = 0;
@@ -64,4 +66,38 @@ static inline void release_slot(char *self, int k)
         *(int *)(self + k * 4 + 0x12e4) = 0;
     }
     fn_802A56AC(self + 0x173c, k);
+}
+
+void fn_8015AA6C(char *self, int unused)
+{
+    int i;
+
+    if (unused != 0) {
+        if (*(u8 *)(self + 0x10b5)) {
+            fn_8015A5E8(self, 0);
+            if (*(u8 *)(self + 0x10b7))
+                fn_8015AEF0(self, 0);
+        }
+        if (!*(u8 *)(self + 0x10b6)) {
+            for (i = 0; i < 3; i++) {
+                wait_active(self, i + 4);
+                release_slot(self, i + 4);
+            }
+            *(u8 *)(self + 0x10b6) = 1;
+            fn_802A5D24(self + 0x173c, 4);
+        }
+    } else if (*(u8 *)(self + 0x10b6)) {
+        if (*(int *)(self + 0x1328)) {
+            fn_800809D8(lbl_804D9398, 0x10, 0);
+            fn_80080820(lbl_804D9398, 0x10);
+            fn_80072A80(self + 0x3c4);
+            *(int *)(self + 0x1328) = 0;
+        }
+        fn_802A5D24(self + 0x173c, 7);
+        *(u8 *)(self + 0x10b6) = 0;
+        for (i = 0; i < 3; i++) {
+            wait_active(self, i + 4);
+            release_slot(self, i + 4);
+        }
+    }
 }
