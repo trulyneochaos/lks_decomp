@@ -37,15 +37,17 @@ extern "C" int fn_80285074(char *self, int arg)
   for (i = 0; i < 16; i++, cur += 4) {
     e = (i > 15) ? 0 : *(char **)(cur + 0x11c);
     if (e == 0) {
-      continue;
+      goto next;
     }
     fn_80286884(e);
     if (fn_80286958(e, arg) < 0) {
       SoundLock lock2;
-      if (!(0 <= i && i < 16)) {
+      if (!(i >= 0 && i < 16)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
       }
-      if ((i > 15 ? 0 : *(char **)(cur + 0x11c)) == 0) {
+      if ((i > 15) ? 0 : *(char **)(cur + 0x11c)) {
+        ;
+      } else {
         goto next;
       }
       fn_80286768(e);
@@ -53,7 +55,6 @@ extern "C" int fn_80285074(char *self, int arg)
       *(char **)(cur + 0x11c) = 0;
     }
   next:
-    ;
     if (*(unsigned char *)(e + 5) != 0) {
       any = 1;
     }
