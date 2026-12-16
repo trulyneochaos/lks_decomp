@@ -4,6 +4,13 @@ typedef struct {
     float x, y, z;
 } Vec3;
 
+static inline void triadjs(register const Vec3 *a, register const Vec3 *b, register Vec3 *dst)
+{
+    dst->x = a->x - b->x;
+    dst->y = a->y - b->y;
+    dst->z = a->z - b->z;
+}
+
 
 
 extern char lbl_80484138[];
@@ -25,79 +32,78 @@ extern int fn_802C44C4(char *);
 extern int fn_80081F30(void *);
 extern void fn_802C708C(char *, float);
 extern float PSVECMag(const void *);
+#pragma push
+#pragma optimize_for_size on
 int fn_802C6D30(char *self)
 {
     int r31 = 2;
+    Vec3 va, vb, vc;
+    char *p;
+    void *obj, *a, *c, *b;
 
     if (*(unsigned char *)(self + 0x30) == 0) {
         if (*(int *)(self + 0x44) == 0) {
             *(int *)(self + 0x44) = 4;
         }
     }
-    if (*(int *)(self + 0x44) == 1) {
-        sprintf(self + 0x20, lbl_80484138 + 0x1ec);
+    if (*(unsigned int *)(self + 0x44) == 1) {
+        sprintf(self + 0x20, lbl_80484138 + 0x1ec, *(int *)(self + 0x40));
         if (*(short *)(self + 0x3c) != lbl_8055AA38) {
-            void *obj;
             obj = fn_80153EB4(fn_8015371C(), *(short *)(self + 0x3c));
-            (*(void (**)(void *, void *))(*(char **)obj + 0x30))(obj, self + 0x7c);
+            (*(void (**)(void *, Vec3 *))(*(char **)obj + 0x30))(obj, &va);
             fn_801B6EC4(self + 0x48, 0);
-            (*(void (**)(void *, char *, int))(*(char **)(self + 0x48) + 0xc))(self + 0x48, self + 0x20, 1);
+            (*(void (**)(void *, char *, int, float))(*(char **)(self + 0x48) + 0xc))(self + 0x48, self + 0x20, 1, lbl_8055DA10);
         } else {
             fn_80159A84(fn_80158654(), 0, self + 0x20, self + 0xdc, 0);
         }
-        if (self + 0xdc != 0) {
-            float f;
-            f = fn_801581C4();
+        p = self + 0xdc;
+        if (p != 0) {
+            float f = fn_801581C4();
             f = *(float *)(self + 0x34) * f;
-            if (*(void **)(self + 0xdc) != 0) {
-                fn_8027B34C(*(void **)(self + 0xdc), 0);
+            if (*(void **)p != 0) {
+                fn_8027B34C(*(void **)p, 0);
                 *(int *)(self + 0x44) = 2;
             } else {
                 *(int *)(self + 0x44) = 4;
             }
         }
-    } else if (*(int *)(self + 0x44) == 2) {
+        goto end;
+    }
+    if (*(unsigned int *)(self + 0x44) == 2) {
         if (*(short *)(self + 0x3c) != lbl_8055AA38) {
-            if (fn_802C44C4(self + 0x48) >= 1) {
-                int v = -1;
-                if (*(void **)(self + 0xd4) != 0) {
-                    if (*(unsigned char *)(*(char **)(self + 0xd4) + 0x21d) == 0) {
-                        v = -1;
-                    } else {
-                        v = *(int *)(*(char **)(self + 0xd4) + 0x22c);
-                    }
-                }
-                if (v > 0) {
-                    *(int *)(self + 0x44) = 4;
-                    goto done;
-                }
-                {
-                    void *a = fn_8015371C();
-                    void *c = fn_80153EB4(a, 1);
-                    void *b = fn_80153EB4(a, *(short *)(self + 0x3c));
-                    Vec3 v1, v2, v3;
-                    (*(void (**)(void *, void *))(*(char **)c + 0x30))(c, &v1);
-                    (*(void (**)(void *, void *))(*(char **)b + 0x30))(b, &v2);
-                    (*(void (**)(void *, void *))(*(char **)(self + 0x48) + 0x18))(self + 0x48, &v2);
-                    v3.x = v1.x - v2.x;
-                    v3.y = v1.y - v2.y;
-                    v3.z = v1.z - v2.z;
-                    if (PSVECMag(&v3) > lbl_8055DA58) {
-                        *(int *)(self + 0x44) = 3;
-                        (*(void (**)(void *, int))(*(char **)(self + 0x48) + 0x1c))(self + 0x48, 5);
-                    }
-                }
-            } else {
+            if ((unsigned int)fn_802C44C4(self + 0x48) < 1) {
                 *(int *)(self + 0x44) = 4;
+                goto end;
+            }
+            if (*(void **)(self + 0xd4) != 0
+                && *(unsigned char *)(*(char **)(self + 0xd4) + 0x21d) != 0
+                && *(int *)(*(char **)(self + 0xd4) + 0x22c) > 0) {
+                *(int *)(self + 0x44) = 4;
+                goto end;
+            }
+            a = fn_8015371C();
+            c = fn_80153EB4(a, 1);
+            b = fn_80153EB4(a, *(short *)(self + 0x3c));
+            (*(void (**)(void *, Vec3 *))(*(char **)c + 0x30))(c, &va);
+            (*(void (**)(void *, Vec3 *))(*(char **)b + 0x30))(b, &vb);
+            (*(void (**)(void *, Vec3 *))(*(char **)(self + 0x48) + 0x18))(self + 0x48, &vb);
+            vc.x = va.x - vb.x;
+            vc.y = va.y - vb.y;
+            vc.z = va.z - vb.z;
+            if (PSVECMag(&vc) > lbl_8055DA58) {
+                *(int *)(self + 0x44) = 3;
+                (*(void (**)(void *, int))(*(char **)(self + 0x48) + 0x1c))(self + 0x48, 5);
             }
         } else {
             if (fn_80081F30(self + 0xdc) == 0) {
                 *(int *)(self + 0x44) = 4;
             }
         }
-    } else if (*(int *)(self + 0x44) == 3) {
+        goto end;
+    }
+    if (*(unsigned int *)(self + 0x44) == 3) {
         if (*(short *)(self + 0x3c) != lbl_8055AA38) {
-            if (fn_802C44C4(self + 0x48) < 1) {
+            if ((unsigned int)fn_802C44C4(self + 0x48) < 1) {
                 *(int *)(self + 0x44) = 4;
             }
         } else {
@@ -106,9 +112,9 @@ int fn_802C6D30(char *self)
             }
         }
     }
-done:
-    if (*(int *)(self + 0x44) == 4) {
-        OSReport(lbl_80484138 + 0x1f6);
+end:
+    if (*(unsigned int *)(self + 0x44) == 4) {
+        OSReport(lbl_80484138 + 0x1f6, lbl_80556760);
         fn_802C708C(self, lbl_8055DA28);
         r31 = 1;
     }
