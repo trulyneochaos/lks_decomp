@@ -16,7 +16,7 @@ typedef struct FhList FhList;
 struct FhList {
     int count;
     FhNode *head;
-    FhNode *tail;
+    FhNode *sentinel;
 };
 typedef struct FhHeap FhHeap;
 struct FhHeap {
