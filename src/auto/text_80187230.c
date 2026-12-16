@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-typedef struct Vec3 { float x, y, z; } Vec3 __attribute__((aligned(8)));
+typedef struct Vec3 { float x, y, z; } Vec3;
 
 extern void fn_8018AA28(void *self, Vec3 *out, Vec3 *a, Vec3 *b, float f1, float f2, float f3);
 extern void PSVECNormalize(const Vec3 *src, Vec3 *dst);
