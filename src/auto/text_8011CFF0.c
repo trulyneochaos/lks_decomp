@@ -75,12 +75,7 @@ void fn_8011CFF0(char *self, void *arg)
             id = 0;
         if ((unsigned char)id != 0x20) continue;
         fn_800EC8F4(o, &dir);
-        {
-            v2sf_pair a = *(v2sf_pair *)&pos;
-            v2sf_pair b0 = *(v2sf_pair *)&dir;
-            *(v2sf_pair *)&d = a - b0;
-            d.z = pos.z - dir.z;
-        }
+        vsub(&d, &pos, &dir);
         if (PSVECMag(&d) < lbl_8055A460) {
             found = o;
             foundFlag = 1;
