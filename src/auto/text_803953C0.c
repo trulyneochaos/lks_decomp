@@ -6,9 +6,9 @@ extern int lbl_804F0CBC[];
 typedef struct { unsigned int field0; unsigned int *data; unsigned int count; } Tbl;
 extern char lbl_804F0BA8[];
 typedef struct Vec {
-    unsigned int count;
+    int count;
     unsigned int *data;
-    unsigned int cap;
+    int cap;
 } Vec;
 static inline void vec_remove_hi(Vec *v, unsigned int val)
 {
@@ -110,8 +110,41 @@ found2:
 extern int lbl_804F0CBC[];
 void fn_803955B4(unsigned int v)
 {
-    vec_remove_hi((Vec *)lbl_804F0C2C, v);
-    vec_remove_hi((Vec *)lbl_804F0CBC, v);
+    Vec *t = (Vec *)lbl_804F0C2C;
+    int idx = -1;
+    unsigned int *q = t->data;
+    int i;
+    for (i = 0; i < (int)t->count; i++, q++) {
+        if (*q == v) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx >= 0 && (unsigned int)idx < t->count) {
+        q = &t->data[idx];
+        for (i = idx; i < (int)t->count - 1; i++) {
+            *q = *(q + 1);
+            q++;
+        }
+        t->count = t->count - 1;
+    }
+    t = (Vec *)lbl_804F0CBC;
+    idx = -1;
+    q = t->data;
+    for (i = 0; i < (int)t->count; i++, q++) {
+        if (*q == v) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx >= 0 && (unsigned int)idx < t->count) {
+        q = &t->data[idx];
+        for (i = idx; i < (int)t->count - 1; i++) {
+            *q = *(q + 1);
+            q++;
+        }
+        t->count = t->count - 1;
+    }
 }
 
 void fn_803958A0(unsigned int v)
