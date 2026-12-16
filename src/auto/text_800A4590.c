@@ -25,7 +25,7 @@ extern float lbl_80559260;
 extern float lbl_80559264;
 extern float lbl_8055925C;
 
-extern void fn_800A43F8(Ent **out, Ent *cand, int n);
+extern int fn_800A43F8(Ent **out, Ent *cand, int n);
 extern int fn_800A44EC(Ent *a, Ent *b);
 extern float PSVECMag(Vec3 *);
 extern void PSVECCrossProduct(const Vec3 *, const Vec3 *, Vec3 *);
