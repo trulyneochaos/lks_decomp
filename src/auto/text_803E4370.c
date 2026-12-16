@@ -1615,24 +1615,6 @@ int fn_803E4B24(int *path, int *block, int async, int priv)
     }
 }
 
-static inline void nandAbsPathInl(char *absPath, const char *path)
-{
-    int len;
-
-    if (strlen(path) == 0) {
-        strcpy(absPath, "");
-    } else if (path[0] != '/') {
-        nandConvertPath(absPath, s_currentDir_804C8A40, path);
-    } else {
-        strcpy(absPath, path);
-        len = strlen(absPath);
-        if (len != 0) {
-            if ((absPath[len - 1] == '/') && (len - 1 != 0)) {
-                absPath[len - 1] = '\0';
-            }
-        }
-    }
-}
 extern int fn_803E4B24(int *, int *, int, int);
 int fn_803E4DB8(int *info)
 {
