@@ -1,3 +1,4 @@
+extern int SCGetErrorCode(void);
 extern unsigned char _speakerVolume;
 extern char lbl_805573B8[4];
 extern char lbl_805573C0[4];
@@ -1814,6 +1815,91 @@ void CloseCallbackFromReloadError(void)
     FinishFromReload();
 }
 
+int ParseConfBuf(void *bufp, void *sizep)
+{
+    unsigned int pad;
+    unsigned int i;
+    unsigned char *cur;
+    unsigned char *buf = bufp;
+    unsigned int size = (unsigned int)sizep;
+    NameAndID_804C8CF0 *e = NameAndIDTbl_804C8CF0;
+    unsigned int off;
+    unsigned char *tbl;
+    unsigned int count;
+    unsigned char *end;
+    unsigned char *p;
+    NameAndID_804C8CF0 *limit;
+    int ok;
+    struct {
+        unsigned int pad[7];
+        unsigned int next;
+    } item;
+
+    if (size < 0xc || size > 0x4000)
+        goto fail;
+    ItemIDMaxPlus1_80558354 = 0x24;
+    end = buf + size - 4;
+    if (memcmp(buf, lbl_805573B8, 4) != 0)
+        goto fail;
+    if (memcmp(end, lbl_805573C0, 4) != 0)
+        goto fail;
+    if (size < 0x4000) {
+        pad = 0x4000 - size;
+        memset(end, 0, pad);
+        end += pad;
+        memcpy(end, lbl_805573C0, 4);
+    }
+    if (buf + 6 > end) {
+        ok = 0;
+    } else {
+        count = (buf[4] << 8) | buf[5];
+        ok = 1;
+    }
+    if (!ok)
+        goto fail;
+    tbl = buf + 6;
+    off = (tbl + count * 2 + 2) - buf;
+    cur = tbl;
+    for (i = 0; i < count; i++) {
+        if (off > size)
+            goto fail;
+        if ((unsigned int)(cur - buf) > size)
+            goto fail;
+        if (off != *(unsigned short *)cur)
+            goto fail;
+        if (UnpackItem(buf + off, &item) == 0)
+            goto fail;
+        off += item.next;
+        cur += 2;
+    }
+    if (off > size)
+        goto fail;
+    if (off != *(unsigned short *)(tbl + i * 2))
+        goto fail;
+    p = end - 0x46;
+    if (buf + off > p)
+        goto fail;
+    memset(p, 0, end - p);
+    end -= 2;
+    limit = e + ItemIDMaxPlus1_80558354;
+    for (; e < limit && e->name != 0; e++) {
+        unsigned int len = strlen(e->name);
+        for (i = 0, cur = tbl; i < count; i++, cur += 2) {
+            unsigned char *q = buf + *(unsigned short *)cur;
+            if (len == (*q & 0x1f) + 1 && memcmp((void *)e->name, q + 1, len) == 0) {
+                ((unsigned short *)end)[-e->id] = (unsigned short)(tbl + i * 2 - buf);
+                break;
+            }
+        }
+    }
+    ItemNumTotal_80558350 = count;
+    ItemIDOffsetTblOffset_80558358 = end - buf;
+    ItemRestSize_8055834C = p - (buf + off);
+    return 0;
+fail:
+    return 2;
+}
+
 int UnpackItem(void *packedItem, void *itemp)
 {
     struct {
@@ -1929,6 +2015,62 @@ void DeleteItemByID(unsigned int id)
     DirtyFlag_8055835D = 1;
     ItemNumTotal_80558350--;
     *(unsigned short *)(buf + 4) = ItemNumTotal_80558350;
+}
+
+extern void *memmove(void *, const void *, unsigned long);
+int CreateItemByID(unsigned int id, unsigned int type, void *data, unsigned int length)
+{
+    unsigned char *buf = ConfBuf_805103A0;
+    NameAndID_804C8CF0 *e;
+    unsigned char *p;
+    unsigned char *q;
+    unsigned int len;
+    unsigned int n;
+    unsigned int sz;
+    unsigned int last;
+    unsigned int sz2;
+    unsigned int off;
+    unsigned int i;
+
+    if (id >= ItemIDMaxPlus1_80558354)
+        goto fail;
+    if (data == 0)
+        goto fail;
+    if (ItemNumTotal_80558350 >= 0xffff)
+        goto fail;
+    if (ItemIDOffsetTblOffset_80558358 == 0)
+        goto fail;
+    switch (type) {
+    case 0x40: sz = 1; break;
+    case 0x60: sz = 2; break;
+    case 0x80: sz = 4; break;
+    case 0xa0: sz = 8; break;
+    case 0xc0: sz = 2; break;
+    case 0xe0: sz = 4; break;
+    default: goto fail;
+    }
+    if (length == 0)
+        goto fail;
+    if (length > 0x100)
+        length = 0x20;
+    n = 0;
+    for (e = NameAndIDTbl_804C8CF0; e->name != 0; e++) {
+        if (e->id == id) {
+            n = strlen(e->name);
+            if (n > 0x20)
+                goto fail;
+            break;
+        }
+    }
+    if (e->name == 0)
+        goto fail;
+    if (ItemRestSize_8055834C < n + sz + 2 + length)
+        goto fail;
+    last = ItemNumTotal_80558350 * 2;
+    off = ((unsigned short *)buf)[(6 >> 1) + 0];
+    return 0;
+fail:
+    return 0;
 }
 
 #pragma pop
