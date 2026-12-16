@@ -1598,7 +1598,7 @@ void cbForUnrecoveredError(unsigned int intType)
         *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
         CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
         OSRestoreInterrupts(level);
-        DVDLowStopMotor(0, 0, cbForStateGoToRetry);
+        DVDLowStopMotor(0, 0, (void (*)(void))cbForStateGoToRetry);
     } else {
         level = OSDisableInterrupts();
         if (CommandInfoCounter_80557E80 >= 5) {
