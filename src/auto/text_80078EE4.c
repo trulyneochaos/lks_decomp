@@ -30,7 +30,7 @@ typedef struct {
 } Ctrl;
 
 extern char *fn_8042B8D8(int chan, char *a, int n);
-extern void fn_804293EC(int a);
+extern void *fn_804293EC(int a);
 extern int WPADGetLatestIndexInBuf(void);
 extern void fn_80078C58(void *slot, f32 *v);
 
