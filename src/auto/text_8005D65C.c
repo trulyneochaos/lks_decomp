@@ -185,3 +185,4 @@ typedef struct OSAlarm
 extern long long OSGetTime(void);
 extern void OSCreateAlarm(void *);
 extern void OSSetPeriodicAlarm(void *, void *, int, unsigned int, unsigned int);
+extern int fn_80073194(void *);
