@@ -3,6 +3,16 @@
 
 // --- auto/text_8038E8D4.c
 #pragma push
+#pragma cplusplus on
+extern "C" char lbl_804B20F4[];
+extern "C" void fn_803885C8(void *);
+extern "C" void fn_80166378();
+extern "C" void fn_803C7660(int, int, int);
+extern "C" void __ct__Q44nw4r3lyt6detail11TexCoordAryFv(void *);
+extern "C" void fn_80382734(void *, int);
+extern "C" void fn_80382A3C(void *, void *);
+extern "C" void fn_803852AC(void *, void *, void *);
+#pragma cplusplus reset
 
 #pragma pop
 
