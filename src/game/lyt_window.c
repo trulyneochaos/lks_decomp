@@ -15,6 +15,11 @@ extern "C" void fn_80382A3C(void *, void *);
 extern "C" void fn_803852AC(void *, void *, void *);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void dtor_8004B298(void *, int);
+extern "C" char lbl_804A263A[];
+extern "C" char lbl_804A2626[];
+extern "C" void *mspAllocator__Q34nw4r3lyt6Layout;
+extern "C" void *MEMAllocFromAllocator(void *, unsigned);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus reset
 
 #pragma pop
