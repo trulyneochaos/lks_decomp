@@ -19,14 +19,20 @@ extern const float lbl_8055BFC8;
 
 static void fmt801FAE94(char *buf, int idx)
 {
-    char *names[4];
-    int i;
+    NameTbl_801FAE94 tbl = lbl_80473900;
 
-    names[0] = *(char **)&lbl_80473900.s[0];
-    names[1] = *(char **)&lbl_80473900.s[1];
-    names[2] = *(char **)&lbl_80473900.s[2];
-    names[3] = *(char **)&lbl_80473900.s[3];
-    sprintf(buf, lbl_8049D6D8, names[idx]);
+    sprintf(buf, lbl_8049D6D8, tbl.s[idx]);
+    if (lbl_805575D8 != 0)
+        lbl_805575D8(lbl_805575DC, buf);
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+}
+
+static void fmt801FAE94b(char *buf, int idx)
+{
+    NameTbl_801FAE94 tbl = *(const NameTbl_801FAE94 *)&lbl_80473900;
+
+    sprintf(buf, lbl_8049D6D8, tbl.s[idx]);
     if (lbl_805575D8 != 0)
         lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
