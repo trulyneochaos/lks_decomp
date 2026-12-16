@@ -4,6 +4,8 @@
 // (GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii).
 #pragma cplusplus on
 #include "DecoPoco/CPackInfo.hpp"
+#pragma push
+#pragma name_mangling off
 class CDPMenuKingdomPlanDataBase
 {
 public:
@@ -181,22 +183,20 @@ int CDPMenuKingdomPlanDataBase::GetKingsomPlanElementNameType(int index, int typ
 #pragma name_mangling off
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma push
-#pragma name_mangling off
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
 {
-	int elemNum = 0;
-	int elemIndex = 0;
+	unsigned int elemNum = 0;
+	unsigned int elemIndex = 0;
 
 	for (;;) {
-		int count = mValCount;
+		unsigned int count = (unsigned int)mValCount;
 		if (!(elemIndex < count)) break;
 		if (!(elemNum < (unsigned int)index)) {
 			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
 			elemIndex = 0;
 		}
 		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
-			if ((unsigned int)elemNum == (unsigned int)index) {
+			if (elemNum == (unsigned int)index) {
 				return (int)fn_8029EFA4(elemIndex, mElemText);
 			}
 			elemNum++;
