@@ -29,5 +29,62 @@ extern char lbl_80498B30[];
 extern char lbl_80498B14[];
 extern char lbl_80498B08[];
 extern char lbl_80555154[];
+static inline float u16_to_float(unsigned short v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v;
+    return (float)(c.d - lbl_80558B08);
+}
 extern float fn_800850CC(char *self);
 #pragma pop
+
+float fn_800850CC(char *self)
+{
+    void *obj = *(void **)(self + 0x18);
+    void *res;
+
+    if (obj == 0) return lbl_80558B10;
+    switch (*(int *)(self + 0x10)) {
+    case 0:
+        obj = *(void **)(self + 0x18);
+        if (obj == 0) obj = 0;
+        res = *(void **)((char *)obj + 0x2c);
+        if (res == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50, lbl_80498C44, lbl_80555140);
+        return (unsigned short)*(unsigned short *)((char *)res + 0x20);
+    case 1:
+        obj = *(void **)(self + 0x18);
+        if (obj == 0) obj = 0;
+        res = *(void **)((char *)obj + 0x2c);
+        if (res == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, lbl_8055514C);
+        return (unsigned short)*(unsigned short *)((char *)res + 0x30);
+    case 2:
+        obj = *(void **)(self + 0x18);
+        if (obj == 0) obj = 0;
+        res = *(void **)((char *)obj + 0x2c);
+        if (res == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
+        return (unsigned short)*(unsigned short *)((char *)res + 0x20);
+    case 3:
+        obj = *(void **)(self + 0x18);
+        if (obj == 0) obj = 0;
+        res = *(void **)((char *)obj + 0x2c);
+        if (res == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, lbl_80555144);
+        return (unsigned short)*(unsigned short *)((char *)res + 0x20);
+    case 4:
+        obj = *(void **)(self + 0x18);
+        if (obj == 0) obj = 0;
+        res = *(void **)((char *)obj + 0x2c);
+        if (res == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80498BF4, 0x27, lbl_80498BD8, lbl_80498BCC, lbl_80555148);
+        return (unsigned short)*(unsigned short *)((char *)res + 0x20);
+    case 5:
+        obj = *(void **)(self + 0x18);
+        if (obj == 0) obj = 0;
+        res = *(void **)((char *)obj + 0x2c);
+        if (res == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80498B30, 0xa7, lbl_80498B14, lbl_80498B08, lbl_80555154);
+        return (unsigned short)*(unsigned short *)((char *)res + 0x24);
+    }
+    return lbl_80558B10;
+}
