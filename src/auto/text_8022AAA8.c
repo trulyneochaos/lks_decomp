@@ -34,8 +34,6 @@ static inline int getArgP(int *q, int ok)
     }
 }
 
-static const volatile TypeNames* const tblPtr = &lbl_804760B0;
-
 static inline float getArgF(Result *q, int ok)
 {
     int type = q->type;
@@ -43,7 +41,7 @@ static inline float getArgF(Result *q, int ok)
         return q->value.f;
     } else {
         char buf[0x40];
-        TypeNames t = *tblPtr;
+        TypeNames t = lbl_804760B0;
         sprintf(buf, lbl_8049D6D8, t.names[type], t.names[0]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
