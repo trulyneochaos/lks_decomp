@@ -18,3 +18,20 @@ extern void fn_800730CC(void *);
 extern void fn_80308420(void *, void *, void *, void *, int);
 extern void *fn_80073314(void *, void *);
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+
+struct AnimEntry {
+    char *vtable;
+    char *unk4;
+    char *unk8;
+    unsigned short unkc;
+    unsigned short unke;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    float unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    void *unk34;
+};
