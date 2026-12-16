@@ -267,17 +267,18 @@ static inline void VEC3AddPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 
 static inline float VEC3DotPS(const Vec3f *a, const Vec3f *b)
 {
-    v4f_ps va = *(const v4f_ps *)a;
-    v4f_ps vb = *(const v4f_ps *)b;
-    v4f_ps p = va * vb;
-    return ((float *)&p)[0] + ((float *)&p)[1] + ((float *)&p)[2];
+    float s = a->x * b->x;
+    float t = a->y * b->y;
+    float u = a->z * b->z;
+    return (s + t) + u;
 }
 
 static inline float VEC3LenSqrPS(const Vec3f *a)
 {
-    v4f_ps va = *(const v4f_ps *)a;
-    v4f_ps p = va * va;
-    return ((float *)&p)[0] + ((float *)&p)[1] + ((float *)&p)[2];
+    float s = a->x * a->x;
+    float t = a->y * a->y;
+    float u = a->z * a->z;
+    return (s + t) + u;
 }
 
 float fn_80452670(Vec3f *a, LineVec *b, float *out)
@@ -529,57 +530,52 @@ int fn_80453200(void *a, void *b)
 int IntersectAABB_Ex__Q34nw4r4math7FRUSTUMCFPCQ34nw4r4math4AABB(void *pthis, float *aabb)
 {
     float *b = (float *)((char *)pthis + 0x78);
-    float hi[3], lo[3];
+    Vec3f hi, lo;
     float *pl;
-    float *p;
-    float dot, d0, d1, d2;
+    float *pl2;
+    float dot;
     int i;
-    int n;
 
     if (aabb[0] > b[3] || b[0] > aabb[3] || aabb[1] > b[4] || b[1] > aabb[4] ||
         aabb[2] > b[5] || b[2] > aabb[5]) {
-        n = 0;
-    } else {
-        n = 1;
-    }
-    if (n == 0)
         return 0;
-    p = (float *)((char *)pthis + 0x90);
-    for (i = 0; i < 6; i++, p += 4) {
-        pl = p;
+    }
+    pl = b + 6;
+    pl2 = b + 6;
+    for (i = 0; i < 6; i++) {
         if (pl[0] >= lbl_8055F8B4) {
-            hi[0] = aabb[0];
-            lo[0] = aabb[3];
+            hi.x = aabb[0];
+            lo.x = aabb[3];
         } else {
-            hi[0] = aabb[3];
-            lo[0] = aabb[0];
+            hi.x = aabb[3];
+            lo.x = aabb[0];
         }
         if (pl[1] >= lbl_8055F8B4) {
-            hi[1] = aabb[1];
-            lo[1] = aabb[4];
+            hi.y = aabb[1];
+            lo.y = aabb[4];
         } else {
-            hi[1] = aabb[4];
-            lo[1] = aabb[1];
+            hi.y = aabb[4];
+            lo.y = aabb[1];
         }
         if (pl[2] >= lbl_8055F8B4) {
-            hi[2] = aabb[2];
-            lo[2] = aabb[5];
+            hi.z = aabb[2];
+            lo.z = aabb[5];
         } else {
-            hi[2] = aabb[5];
-            lo[2] = aabb[2];
+            hi.z = aabb[5];
+            lo.z = aabb[2];
         }
-        d0 = pl[0] * hi[0];
-        d0 += pl[1] * hi[1];
-        d0 += pl[2] * hi[2];
-        dot = pl[3] + d0;
+        dot = __fmadds(pl2[1], hi.y, pl2[0] * hi.x);
+        dot = __fmadds(pl2[2], hi.z, dot);
+        dot = pl2[3] + dot;
         if (dot > lbl_8055F8B4)
             return 0;
-        d1 = pl[0] * lo[0];
-        d1 += pl[1] * lo[1];
-        d2 = pl[2] * lo[2];
-        dot = pl[3] + (d1 + d2);
+        dot = __fmadds(pl2[1], lo.y, pl2[0] * lo.x);
+        dot = __fmadds(pl2[2], lo.z, dot);
+        dot = pl2[3] + dot;
         if (dot > lbl_8055F8B4)
             return 2;
+        pl += 4;
+        pl2 += 4;
     }
     return 1;
 }
