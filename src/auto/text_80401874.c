@@ -2490,6 +2490,7 @@ void hidh_sec_check_complete_orig(unsigned char *bd_addr, void *p_ref_data, int 
     }
 }
 
+typedef struct { unsigned char pad[0x10]; unsigned char conn_state; unsigned char pad2[5]; unsigned short ctrl_cid; unsigned short intr_cid; unsigned char pad3[2]; unsigned short disc_reason; unsigned char pad4[0x1c]; } HCON;
 extern const char lbl_804CBB60[], lbl_804CBB90[];
 void hidh_l2cif_disconnect_cfm_80402D18(unsigned int cid)
 {
