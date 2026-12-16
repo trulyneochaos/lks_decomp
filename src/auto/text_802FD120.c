@@ -7,9 +7,9 @@ struct Unk802FD120 {
     virtual void unk0C();
     virtual void unk10();
     virtual void unk14();
-    virtual void unk18();
+    virtual int unk18();
     virtual void unk1C();
-    virtual const char *unk20();
+    virtual void unk20();
 };
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
