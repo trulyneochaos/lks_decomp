@@ -27,17 +27,19 @@ extern void fn_802A5D24(char *, int);
 #pragma inline_depth 4
 static inline void wait_active(char *self, int k)
 {
-    char *base = self + k * 0x24 - 0x90;
+    char *base = self + k * 0x24 + 0x164;
     char *act = self + k * 4;
     int ok;
 
     for (;;) {
-        ok = 0;
-        if (*(int *)(base + 0x1f4) == 1) {
+        int t1 = *(int *)(base + 0x28);
+        int ok = 0;
+
+        if (t1 == 1) {
             if (*(int *)(act + 0x1308) == 0)
                 ok = 1;
-        } else if (*(int *)(base + 0x1f4) == 3) {
-            if (*(int *)*(void **)(base + 0x1fc) == 0)
+        } else if (t1 == 3) {
+            if (*(int *)*(void **)(base + 0x30) == 0)
                 ok = 1;
         }
         if (!ok)
