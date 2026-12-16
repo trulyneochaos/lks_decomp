@@ -19,7 +19,7 @@ struct AutoInterruptLock {
     ~AutoInterruptLock() { OSRestoreInterrupts(mIntrStatus); }
 };
 
-int fn_8029537C(char *self)
+extern "C" int fn_8029537C(char *self)
 {
     char *voice;
     int a;
@@ -27,10 +27,8 @@ int fn_8029537C(char *self)
     int c;
     int i;
     int j;
-    AutoInterruptLock lock;
     char *q;
     int k;
-    int ok;
     int idx;
     int range;
     int off;
@@ -43,7 +41,7 @@ int fn_8029537C(char *self)
     c = 0;
     if (fn_8029670C(self, &a, &b, &c) == 0)
         return 0;
-    j = *(int *)(self + 0xf0) / *(int *)(self + 0x104);
+    j = *(unsigned int *)(self + 0xf0) / *(unsigned int *)(self + 0x104);
     *(int *)(self + 0x138) = *(int *)(self + 0x100);
     *(int *)(self + 0x160) = *(int *)(self + 0xfc) - 1;
     *(int *)(self + 0x15c) = j;
@@ -77,28 +75,25 @@ int fn_8029537C(char *self)
         *(int *)(self + 0x144) = idx;
     }
     *(int *)(self + 0x150) = *(int *)(self + 0x144);
-    lock.mIntrStatus = OSDisableInterrupts();
-    ok = 1;
-    if (*(unsigned char *)(self + 0x12b) == 0) {
-        ok = 0;
-        for (i = 0; i < *(int *)(self + 0x82c); i++) {
-            if (fn_802928F4(*(void **)(self + 0x820)) != 0) {
-                ok = 1;
-                break;
+    {
+        int state = OSDisableInterrupts();
+        if (*(unsigned char *)(self + 0x12b) == 0) {
+            for (i = 0; i < *(int *)(self + 0x82c); i++) {
+                if (fn_802928F4(*(void **)(self + 0x820)) != 0)
+                    goto success;
+                q = self + 0x834;
+                for (k = 0; k < i; k++) {
+                    fn_802929EC(*(void **)(self + 0x820), *(unsigned int *)(q));
+                    *(int *)(q) = 0;
+                    q += 0x34;
+                }
             }
-            q = self + 0x834;
-            for (k = 0; k < i; k++) {
-                fn_802929EC(*(void **)(self + 0x820), *(unsigned int *)(q));
-                *(int *)(q) = 0;
-                q += 0x34;
-            }
+            OSRestoreInterrupts(state);
+            return 0;
         }
+    success:
+        *(unsigned char *)(self + 0x12b) = 1;
+        OSRestoreInterrupts(state);
     }
-    if (ok == 0) {
-        OSRestoreInterrupts(lock.mIntrStatus);
-        return 0;
-    }
-    *(unsigned char *)(self + 0x12b) = 1;
-    OSRestoreInterrupts(lock.mIntrStatus);
     return 1;
 }
