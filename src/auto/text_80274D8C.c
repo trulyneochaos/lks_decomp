@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 extern char lbl_80479B70[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
@@ -10,15 +11,15 @@ extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern unsigned int fn_802734AC(void **p);
 void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
 {
-    volatile int lock;
+    volatile int lock0, lock1, lock2, lock3;
     char *p;
     unsigned int a;
     unsigned int b;
     unsigned int u;
 
-    lock = OSDisableInterrupts();
+    lock0 = OSDisableInterrupts();
     if (*(char **)self == 0) {
-        OSRestoreInterrupts(lock);
+        OSRestoreInterrupts(lock0);
         return;
     }
     u = fn_802734AC((void **)GetInstance__Q44nw4r3snd6detail9AxManagerFv());
@@ -43,11 +44,9 @@ void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
     if (a2 != 0)
         a2 += 0x80000000;
     switch (*(int *)(self + 0x14)) {
-    case 1: {
-        unsigned int t = a3 - 1;
-        b = (t & 0xf) + (t >> 4) * 0xe + 2 + a2 * 2;
+    case 1:
+        b = (a3 - 1) % 0xe + 2 + a2 * 2;
         break;
-    }
     case 2:
         b = a2 + a3 - 1;
         break;
@@ -58,40 +57,40 @@ void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479B70, 0x13e, lbl_80479B70 + 0x10);
         break;
     }
-    lock = OSDisableInterrupts();
+    lock1 = OSDisableInterrupts();
     p = *(char **)self;
     if (p == 0) {
-        OSRestoreInterrupts(lock);
+        OSRestoreInterrupts(lock1);
     } else {
         *(unsigned short *)(p + 0x9a) = a >> 16;
         *(unsigned short *)(*(char **)self + 0x9c) = a;
         p = *(char **)self;
-        if ((*(unsigned int *)(p + 0x1c) & 0x1000) == 0)
+        if ((*(unsigned int *)(p + 0x1c) & 0x400) == 0)
             *(unsigned int *)(p + 0x1c) |= 0x1000;
-        OSRestoreInterrupts(lock);
+        OSRestoreInterrupts(lock1);
     }
-    lock = OSDisableInterrupts();
+    lock2 = OSDisableInterrupts();
     p = *(char **)self;
     if (p == 0) {
-        OSRestoreInterrupts(lock);
+        OSRestoreInterrupts(lock2);
     } else {
         *(unsigned short *)(p + 0x9e) = b >> 16;
         *(unsigned short *)(*(char **)self + 0xa0) = b;
         p = *(char **)self;
-        if ((*(unsigned int *)(p + 0x1c) & 0x1000) == 0)
+        if ((*(unsigned int *)(p + 0x1c) & 0x400) == 0)
             *(unsigned int *)(p + 0x1c) |= 0x2000;
-        OSRestoreInterrupts(lock);
+        OSRestoreInterrupts(lock2);
     }
-    lock = OSDisableInterrupts();
+    lock3 = OSDisableInterrupts();
     p = *(char **)self;
     if (p == 0) {
-        OSRestoreInterrupts(lock);
+        OSRestoreInterrupts(lock3);
     } else {
         *(unsigned short *)(p + 0x96) = 0;
         p = *(char **)self;
-        if ((*(unsigned int *)(p + 0x1c) & 0x1000) == 0)
+        if ((*(unsigned int *)(p + 0x1c) & 0x400) == 0)
             *(unsigned int *)(p + 0x1c) |= 0x800;
-        OSRestoreInterrupts(lock);
+        OSRestoreInterrupts(lock3);
     }
-    OSRestoreInterrupts(lock);
+    OSRestoreInterrupts(lock0);
 }
