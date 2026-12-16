@@ -435,8 +435,7 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
                 x = *(float *)(b + 0x44);
             else
                 x = GetFontWidth__Q34nw4r2ut10CharWriterCFv(b);
-            w = (float)n;
-            x = w * x;
+            x = (float)n * x;
             z = (*(float *)(b + 0x2c) - args[2]) / x;
             t = (float)((int)z + 1);
             *(float *)(b + 0x2c) = args[2] + x * t;
@@ -448,6 +447,7 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
             float f2 = out[1];
             float f6 = out[0];
             float f4 = out[2];
+            float f0 = e;
             float f1 = f4 - f6;
             float f3 = e - f2;
             out[0] = __fsel(f1, f6, f4);
@@ -468,4 +468,8 @@ int fn_80454060(void)
 {
     return 0x0;
 }
-
+typedef struct {
+    unsigned char pad[0x43];
+    unsigned char flag;
+    float fsz;
+} TextFontState;
