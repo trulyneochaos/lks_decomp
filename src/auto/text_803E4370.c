@@ -1587,6 +1587,52 @@ void nandShutdownCallback(int result, int *done)
     *done = 1;
 }
 
+void fn_803E4E44(int result, void* block);
+extern int ISFS_ReadDir(const char *path, int a, int *out);
+int fn_803E4B24(int *path, int *block, int async, int priv)
+{
+    if (async) {
+        char *abs = (char *)block + 0x34;
+        nandGenerateAbsPath(abs, (char *)path);
+        if (priv == 0 && nandIsPrivatePath(abs))
+            return -102;
+        return ISFS_ReadDirAsync(abs, 0, block + 0xc, (void (*)(int, void *))fn_803E4E44, block);
+    } else {
+        int cnt = 0;
+        char abs[0x40] = {0};
+        int rc;
+        unsigned long level;
+        nandGenerateAbsPath(abs, (char *)path);
+        if (priv == 0 && nandIsPrivatePath(abs))
+            return -102;
+        rc = ISFS_ReadDir(abs, 0, &cnt);
+        if (rc == 0) {
+            level = OSDisableInterrupts();
+            strcpy(s_currentDir_804C8A40, abs);
+            OSRestoreInterrupts(level);
+        }
+        return rc;
+    }
+}
+
+static inline void nandAbsPathInl(char *absPath, const char *path)
+{
+    int len;
+
+    if (strlen(path) == 0) {
+        strcpy(absPath, "");
+    } else if (path[0] != '/') {
+        nandConvertPath(absPath, s_currentDir_804C8A40, path);
+    } else {
+        strcpy(absPath, path);
+        len = strlen(absPath);
+        if (len != 0) {
+            if ((absPath[len - 1] == '/') && (len - 1 != 0)) {
+                absPath[len - 1] = '\0';
+            }
+        }
+    }
+}
 extern int fn_803E4B24(int *, int *, int, int);
 int fn_803E4DB8(int *info)
 {
