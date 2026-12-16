@@ -1043,6 +1043,47 @@ int InquiryCallback(int result, unsigned int *params)
     return 0;
 }
 
+void ReportOSInfo_80398860(void)
+{
+    char *str = (char *)0x804B2308;
+    unsigned int type;
+    unsigned int a;
+    unsigned int b;
+
+    OSReport(str + 0x48);
+    OSReport(str + 0x58, str + 0x70, str + 0x7c);
+    OSReport(str + 0x88);
+    type = OSGetConsoleType();
+    switch ((type & 0xF0000000u) >> 28) {
+    case 0:
+        switch (type) {
+        case 0x11: OSReport(str + 0x98); break;
+        case 0x12: OSReport(str + 0xb0); break;
+        case 0x20: OSReport(str + 0xcc); break;
+        default: OSReport(str + 0xe0); break;
+        }
+        break;
+    case 1:
+        OSReport(str + 0xe0);
+        break;
+    case 2:
+        OSReport(str + 0xe0);
+        break;
+    default:
+        OSReport(str + 0x118);
+        break;
+    }
+    a = *(unsigned int *)0xC0003140;
+    b = *(unsigned int *)0xC0003144;
+    OSReport(str + 0x180, (a >> 16) & 0xFF, (a >> 8) & 0xFF, a & 0xFF);
+    {
+        unsigned int r4 = ((b >> 20) & 0xF) + ((b >> 24) & 0xF) * 10;
+        unsigned int r5 = ((b >> 8) & 0xF) + ((b >> 12) & 0xF) * 10;
+        unsigned int r6 = ((b >> 16) & 0xF) + ((b >> 20) & 0xF) * 10;
+        OSReport(str + 0x19c, (r4 + 0x7d0) & 0xFFFF, r5 & 0xFF, r6 & 0xFF, r4 & 0xFF, (b >> 12) & 0xF);
+    }
+}
+
 void __OSDBIntegrator(void)
 {
     unsigned int *p = (unsigned int *)0x40;
@@ -2235,6 +2276,62 @@ void OSPanic(const char* file, int line, const char* msg, ...)
     PPCHalt();
 }
 
+OSErrorHandler OSSetErrorHandler(unsigned short error, OSErrorHandler handler)
+{
+    OSErrorHandler old;
+    unsigned int enabled;
+    unsigned int msr;
+    unsigned int fpscr;
+    unsigned char *ctx;
+
+    enabled = OSDisableInterrupts();
+    old = __OSErrorTable[error];
+    __OSErrorTable[error] = handler;
+    if (error == 16) {
+        msr = PPCMfmsr();
+        PPCMtmsr(msr | 0x2000);
+        fpscr = PPCMffpscr();
+        if (handler != 0) {
+            ctx = *(unsigned char **)0x800000DC;
+            do {
+                *(unsigned int *)(ctx + 0x19C) |= 0x900;
+                if ((*(unsigned short *)(ctx + 0x1A2) & 1) == 0) {
+                    *(unsigned short *)(ctx + 0x1A2) |= 1;
+                    {
+                        int i;
+                        for (i = 0; i < 16; i++) {
+                            *(int *)(ctx + 0x90 + i * 8) = -1;
+                            *(int *)(ctx + 0x90 + i * 8 + 4) = -1;
+                            *(int *)(ctx + 0x1C8 + i * 8 + 4) = -1;
+                            *(int *)(ctx + 0x1C8 + i * 8) = -1;
+                        }
+                    }
+                }
+                *(unsigned int *)(ctx + 0x194) = 4;
+                *(unsigned int *)(ctx + 0x194) =
+                    (*(unsigned int *)(ctx + 0x194) | (__OSFpscrEnableBits & 0xF8)) & 0xFFFF8FFE;
+                ctx = *(unsigned char **)(ctx + 0x2FC);
+            } while (ctx != 0);
+            msr |= 0x900;
+            fpscr = (fpscr | (__OSFpscrEnableBits & 0xF8)) & 0xFFFF8FFE;
+        } else {
+            ctx = *(unsigned char **)0x800000DC;
+            do {
+                *(unsigned int *)(ctx + 0x19C) &= ~0x900;
+                *(unsigned int *)(ctx + 0x194) =
+                    (*(unsigned int *)(ctx + 0x194) & ~0xE) & 0xFFFF8FFE;
+                ctx = *(unsigned char **)(ctx + 0x2FC);
+            } while (ctx != 0);
+            msr &= ~0x900;
+            fpscr = (fpscr & ~0xE) & 0xFFFF8FFE;
+        }
+        PPCMtfpscr(fpscr);
+        PPCMtmsr(msr);
+    }
+    OSRestoreInterrupts(enabled);
+    return old;
+}
+
 extern void* memset(void*, int, unsigned long);
 extern unsigned long strlen(const char*);
 extern char* strcpy(char*, const char*);
@@ -2614,6 +2711,18 @@ unsigned short OSSetFontEncode(unsigned short encode)
 }
 
 typedef struct OSFontHeader OSFontHeader;
+typedef struct {
+    unsigned char pad0[0x10];
+    unsigned short ascent;
+    unsigned short descent;
+    unsigned short width;
+    unsigned short leading;
+    unsigned short cellWidth;
+    unsigned short cellHeight;
+    unsigned int sheetSize;
+    unsigned int sheetImage;
+    unsigned char pad1[0x4];
+} OSFontRead;
 extern unsigned short* FontDataAnsi_80557D9C;
 extern unsigned short* FontDataSjis_80557D98;
 unsigned int ReadFont(void* font, int sjis);
@@ -2795,14 +2904,14 @@ char* OSGetFontTexel(const char* string, void* image, int pos, int stride, int* 
     unsigned short enc = FontEncode;
     unsigned char* font;
     unsigned int index;
-    unsigned char* table;
     const char* next;
-    int cell, col, col2;
-    int cellWidth, cellHeight, sheetWidth, sheetHeight, sheetSize, sheetRowSize;
-    int bpp, line;
-    int x, y, r, w;
+    int cell, row, col;
+    int cellWidth, cellHeight, sheetWidth, sheetHeight;
+    int bpp, lineSize, sheetSize;
+    int x, y;
     int i, j;
-    unsigned char t;
+    unsigned char *dst, *src;
+    int t;
 
     if (enc == 0xffff) {
         switch (*(int*)0x800000CC) {
@@ -2824,27 +2933,28 @@ char* OSGetFontTexel(const char* string, void* image, int pos, int stride, int* 
     cellHeight = *(unsigned short*)(font + 0x12);
     sheetHeight = *(unsigned short*)(font + 0x1a);
     sheetWidth = *(unsigned short*)(font + 0x1c);
-    cell = index / (sheetHeight * sheetWidth);
     sheetSize = *(unsigned int*)(font + 0x14);
-    col2 = index - cell * (sheetHeight * sheetWidth);
-    col = col2 / sheetHeight;
-    r = col2 - col * sheetHeight;
     bpp = *(unsigned short*)(font + 0x1e);
-    bpp = (bpp + 2) / 2;
-    bpp = 1 << bpp;
-    sheetRowSize = sheetWidth * bpp / 8;
-    table = font + *(unsigned int*)(font + 0x24) + cell * sheetSize;
+    bpp = (bpp & 3) + ((bpp >> 2) << 1);
+    bpp >>= 1;
+    cell = index / (sheetHeight * sheetWidth);
+    col = index - cell * (sheetHeight * sheetWidth);
+    row = col / sheetHeight;
+    col = col - row * sheetHeight;
+    lineSize = (sheetWidth * bpp) / 8;
     x = pos / stride;
     y = pos - x * stride;
-    i = 0;
-    while (i < cellHeight) {
-        line = r * cellHeight + i;
+    src = font + 0x2c + *(unsigned int*)(font + 0x24) + cell * sheetSize + row * cellHeight * lineSize;
+    for (i = 0; i < cellHeight; i++) {
         for (j = 0; j < cellWidth; j++) {
-            unsigned char* dstLine = (unsigned char*)image + x * (stride / 8) + (y * cellWidth + j) * bpp / 8 + (col * cellHeight + i) * sheetRowSize;
-            unsigned char* srcLine = table + line * sheetRowSize + col * cellWidth * bpp / 8;
-            dstLine[0] = 0xf0 | (srcLine[j * bpp / 8] & 0xf);
+            dst = (unsigned char*)image + y * (bpp / 8) + x * lineSize + i * (cellWidth / 8) + j * bpp / 8;
+            t = src[i * lineSize + col * (cellWidth * bpp / 8) + j * bpp / 8];
+            if (j != 0) {
+                *dst = (*dst & 0xf0) | (t & 0xf);
+            } else {
+                *dst = (*dst & 0xf0) | (t & 0xf);
+            }
         }
-        i++;
     }
     if (widthOut)
         *widthOut = font[*(unsigned short*)(font + 0x22) + index];
