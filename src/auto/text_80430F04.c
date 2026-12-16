@@ -3521,11 +3521,13 @@ extern "C" void fn_80431E08(unsigned char *self, char *arg)
         lbl_80553FF0[0] = lbl_80553FF0[0] + 1;
         (*(void (**)(unsigned char *, unsigned int *))(*(unsigned char **)obj + 0x60))(obj, info);
         (*(void (**)(unsigned int *))(*(unsigned int **)info + 0xc))(info);
-        if (typecheck(info, lbl_80554210)) {
+        info = typecheck(info, lbl_80554210) ? info : 0;
+        if (info != 0) {
             (*(void (**)(unsigned char *, int))(*(unsigned char **)obj + 0x50))(obj, 1);
             (*(void (**)(unsigned int *))(*(unsigned int **)info + 0xc))(info);
         }
-        if (typecheck(info, lbl_80554220)) {
+        info = typecheck(info, lbl_80554220) ? info : 0;
+        if (info != 0) {
             (*(void (**)(unsigned char *, int))(*(unsigned char **)obj + 0x50))(obj, 1);
             (*(void (**)(unsigned char *, unsigned char *))(*(unsigned char **)self + 0x20))(self, obj);
         }
@@ -6226,7 +6228,23 @@ void *fn_80433BFC(int id)
 #pragma global_optimizer reset
 #pragma pop
 
-static void doItem804395C8(unsigned char *self, const char *name, int idx);
+static inline void doItem804395C8(unsigned char *self, const char *name, int idx)
+{
+    unsigned char *a;
+    unsigned char *b;
+    int on;
+
+    on = 0;
+    a = *(unsigned char **)(self + 0x238);
+    a = *(unsigned char **)(a + 0x10);
+    a = *(unsigned char **)a;
+    ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)a + 0x3c)))(a, name, 1);
+    if (idx == 9)
+        on = 1;
+    b = *(unsigned char **)(self + 0x250);
+    b = (unsigned char *)((void *(*)(void *, void *))(*(void **)(*(unsigned char **)b + 0x4c)))(b, a);
+    ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, name, on);
+}
 
 // --- auto/text_8042C858.c
 typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
