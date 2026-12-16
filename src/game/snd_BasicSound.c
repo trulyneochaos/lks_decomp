@@ -309,8 +309,7 @@ typedef struct SoundParamA91C {
     float lpf;
     int priority;
 } SoundParamA91C;
-#pragma pop
-#pragma push
+
 typedef struct BasicSoundPlayerA91C {
     char pad0[0x30];
     float f30;
