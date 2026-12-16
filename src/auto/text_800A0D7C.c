@@ -5,10 +5,11 @@ typedef struct { int pad; V v; } A;
 typedef struct { int pad; A *a; A *b; char c, d; float len; } B;
 extern float PSVECMag(V *);
 
+#pragma ppc_ps on
+typedef float v2sf __attribute__((mode(V2SF)));
 static inline void PSVECSubtract(V *a, V *b, V *out)
 {
-    out->x = a->x - b->x;
-    out->y = a->y - b->y;
+    *(v2sf *)out = *(const v2sf *)a - *(const v2sf *)b;
     out->z = a->z - b->z;
 }
 
@@ -19,12 +20,14 @@ void fn_800A0D7C(B *self, A *a, A *b, char c, char d)
 {
     V v;
     f32x2 *pv = (f32x2 *)&v;
+    f32x2 *pa = (f32x2 *)&a->v;
+    f32x2 *pb = (f32x2 *)&b->v;
 
     self->a = a;
     self->b = b;
     self->c = c;
     self->d = d;
-    pv[0] = *(f32x2 *)&a->v.x - *(f32x2 *)&b->v.x;
-    pv[1] = *(f32x2 *)&a->v.z - *(f32x2 *)&b->v.z;
+    pv[0] = pa[0] - pb[0];
+    pv[1] = pa[1] - pb[1];
     self->len = PSVECMag(&v);
 }
