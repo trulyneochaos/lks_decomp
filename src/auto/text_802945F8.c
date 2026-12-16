@@ -34,31 +34,13 @@ struct AutoInterruptLock {
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-extern char *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_80299C8C(void *);
-extern void fn_8029252C(char *, void *);
-extern void fn_80298090(char *, void *);
-extern void fn_802929EC(void *, u32);
-extern void fn_80299908(void *);
-extern int fn_802805DC(void *);
-extern char lbl_8047E4CC[];
-extern char lbl_804AA7D0[];
-extern char lbl_804AA7AC[];
-extern char lbl_804AA770[];
-extern char lbl_804AA74C[];
-extern char lbl_804AA7A0[];
-extern char lbl_804AA77C[];
-void fn_802945F8(char *self)
+
+extern "C" void *fn_80298090(char *, void *);
+
+extern "C" void fn_802945F8(char *self)
 {
     int i;
     char *p;
-    int level;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     for (i = 0, p = self; i < 8; i++, p += 0x38) {
@@ -76,21 +58,21 @@ void fn_802945F8(char *self)
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     fn_80298090(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x170);
     {
-        volatile int dummy1;
-        int level2 = OSDisableInterrupts();
-        (void)dummy1;
+        AutoInterruptLock lock;
         while (*(void **)(self + 0x190) != 0) {
-            void *node = *(void **)(self + 0x198);
+            char *node = *(char **)(self + 0x198);
             if (node == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804AA770, 0x23d, lbl_804AA74C);
             }
-            if ((u32)node - 0x2c == 0) {
+            if (node - 0xc == (char *)0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804AA7A0, 0x193, lbl_804AA77C);
             }
-            fn_80298090(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), (void *)((u32)node - 0x2c));
+            node -= 0xc;
+            if (node == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA7D0, 0x1fb, lbl_804AA7AC);
+            }
+            fn_80298090(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), node);
         }
-        OSRestoreInterrupts(level2);
-        (void)&level;
     }
     for (i = 0; i < *(int *)(self + 0x82c); i++) {
         char *e = self + i * 0x34;
@@ -99,15 +81,16 @@ void fn_802945F8(char *self)
         }
         *(void **)(e + 0x834) = 0;
     }
-    level = OSDisableInterrupts();
-    for (i = 0; i < *(int *)(self + 0x828); i++) {
-        char *e = self + 0xb74 + i * 0x38;
-        if (*(u8 *)(e) != 0 && *(void **)(e + 4) != 0) {
-            fn_80299908(*(void **)(e + 4));
+    {
+        AutoInterruptLock lock;
+        for (i = 0; i < *(int *)(self + 0x828); i++) {
+            char *e = self + 0xb74 + i * 0x38;
+            if (*(u8 *)(e) != 0 && *(void **)(e + 4) != 0) {
+                fn_80299908(*(void **)(e + 4));
+            }
+            *(void **)(e + 4) = 0;
         }
-        *(void **)(e + 4) = 0;
     }
-    OSRestoreInterrupts(level);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (*(void **)(self + 0x824) != 0) {
         (*(void (**)(void *))((*(char ***)(self + 0x824))[2] + 0))(*(char **)(self + 0x824));
