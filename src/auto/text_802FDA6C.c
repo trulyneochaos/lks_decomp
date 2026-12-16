@@ -25,7 +25,8 @@ struct Inst_802FDA6C {
     }
     Inst_802FDA6C(void *alloc, ResHandle_802FDA6C *h, void *p1, void *p2, void *p3, void *p4)
     {
-        fn_802FDF0C(this, alloc, h, p1, p2, p3, p4);
+        ResHandle_802FDA6C t = *h;
+        fn_802FDF0C(this, alloc, &t, p1, p2, p3, p4);
     }
 };
 #pragma cplusplus reset
@@ -72,7 +73,7 @@ extern "C" void *fn_802FDA6C(void *alloc, unsigned long *size, ResHandle_802FDA6
     PTRCHK_DA6C(mem, 0x46e, 0x365);
     if ((unsigned long)mem & 3)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x46f, lbl_804896EB + 0x397, mem);
-    new (mem) Inst_802FDA6C(alloc, *res, a ? mem + 0x38 : 0, b ? mem + o1 : 0, c ? mem + o2 : 0, d ? mem + o3 : 0);
+    new (mem) Inst_802FDA6C(alloc, a ? mem + 0x38 : 0, b ? mem + o1 : 0, c ? mem + o2 : 0, d ? mem + o3 : 0, *res);
     return mem;
 }
 #pragma cplusplus reset
