@@ -3,6 +3,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { float x, y, z, w; } Vec4 __attribute__((aligned(8)));
+static inline void vec4Add(Vec4 *a, const Vec4 *b) { a->x += b->x; a->y += b->y; a->z += b->z; }
 typedef struct {
     Vec4 pos;
     Vec4 unk10;
