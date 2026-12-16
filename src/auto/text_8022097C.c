@@ -12,6 +12,6 @@ extern char* lbl_80555040;
 extern void (*lbl_805575D8)(void*, const char*);
 extern void* lbl_805575DC;
 extern char* fn_80158654(void);
-extern int fn_8015B618(char*);
-extern int fn_8015B678(char*);
+extern int fn_8015B618(int);
+extern int fn_8015B678(int);
 extern void fn_80159A84(char*, int, int, int);
