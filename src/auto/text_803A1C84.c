@@ -1677,7 +1677,7 @@ void* OSSetIdleFunction(void* param_1, void* param_2, void* param_3, void* param
     extern char IdleThread[0x300];
         extern void OSCancelThread(void*);
     extern int OSCreateThread();
-    extern void OSResumeThread();
+    extern int OSResumeThread(char *);
 
 if (param_1 != 0) {
         if (*(unsigned short*)(IdleThread + 0x2c8) == 0) {
