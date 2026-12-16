@@ -110,7 +110,7 @@ int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 }
 #pragma inline off
 #pragma optimize_for_size on
-int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
+extern "C" int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
 	return fn_8029F028(mListName);
 }
