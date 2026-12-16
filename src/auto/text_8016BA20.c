@@ -4,7 +4,7 @@
 typedef struct { char pad[0x2c]; float v[3]; } Vec3;
 typedef struct { char pad[0xbb]; unsigned char flags : 7; unsigned char active : 1; } FlagObj;
 typedef struct {
-    int pad[0xf];
+    int pad[0x10];
     FlagObj *p3c; /* 0x3c */
     FlagObj *p40; /* 0x40 */
     FlagObj *p44; /* 0x44 */
