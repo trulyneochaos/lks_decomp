@@ -75,24 +75,22 @@ typedef struct {
 
 void *fn_802BDD24(Container *self, int x, void *p, void *b, int *status, int *out)
 {
-    char msg[16];
+    char msg[0x100];
     Vec3_802BDD24 v1;
     Vec3_802BDD24 v2;
     Node *a;
     Node *c;
     int idx;
-    float best;
     float f31;
     float f30;
     int r23;
     int i;
     int j;
     EntryD *e;
-    void *heap;
-    int k;
+    EntryD *e2;
     void *res;
     int r;
-    EntryD *e2;
+    int k;
 
     if (x == 0) {
         return 0;
@@ -124,62 +122,62 @@ void *fn_802BDD24(Container *self, int x, void *p, void *b, int *status, int *ou
     fn_800728C0(msg);
     fn_800728E4(msg, lbl_80557B60, 0x4000, 2);
     fn_80073114(msg, 0x10);
-    fn_802BD76C(msg);
+    fn_802BD76C(msg + 0x24);
     fn_802BD7B4(lbl_80557B5C, (int)msg, 0x10);
     res = (void *)fn_802BD854(lbl_80557B5C);
     fn_802BDA9C(lbl_80557B5C, (int)res, *(int *)a, lbl_8055D948);
-    best = lbl_8055D940;
-    while (1) {
+    f31 = lbl_8055D940;
+    do {
         idx = fn_802BDB98(lbl_80557B5C);
         j = fn_802BDC30(lbl_80557B5C, idx);
-        if (j == *(int *)c) {
-            continue;
-        }
-        if (j < 0) {
-            fn_802BD7B4(lbl_80557B5C, 0, 0);
-            continue;
-        }
-        e = &self->entries[j];
-        r23 = 0;
-        for (i = 0; i < e->f50; i++) {
-            e2 = &self->entries[*(int *)((char *)e + 0x10 + i * 4)];
-            f30 = e->f54 + e2->f54;
-            if (f30 < e2->f54) {
-                fn_802BDA0C(lbl_80557B5C, *(int *)e2);
-                e2->f54 = best;
-            }
-            if (e2->f54 == best) {
-                int r2 = fn_802BD854(lbl_80557B5C);
-                if (fn_802BD8C8(lbl_80557B5C, (int)res, r2) == 0) {
-                    fn_802BD7B4(lbl_80557B5C, 0, 0);
-                    continue;
-                }
-                if (fn_802BDA9C(lbl_80557B5C, r2, *(int *)e2, f30) == 0) {
-                    fn_802BD7B4(lbl_80557B5C, 0, 0);
-                    continue;
-                }
-                e2->f54 = f30;
-                r23 = 1;
-            }
-        }
-        if (*(unsigned short *)((char *)lbl_80557B5C + 0xaa8) != 0) {
-            if (r23 != 0 || *(int *)e == *(int *)c) {
-                fn_802BD94C(lbl_80557B5C, (int)res);
+        if (j != *(int *)c) {
+            if (j < 0) {
+                fn_802BD7B4(lbl_80557B5C, 0, 0);
             } else {
-                fn_802BD94C(lbl_80557B5C, (int)res);
+                e = &self->entries[j];
+                r23 = 0;
+                for (i = 0; i < e->f50; i++) {
+                    e2 = &self->entries[*(int *)((char *)e + 0x10 + i * 4)];
+                    f30 = e->f54 + e2->f30;
+                    if (f30 < e2->f54) {
+                        fn_802BDA0C(lbl_80557B5C, *(int *)e2);
+                        e2->f54 = f31;
+                    }
+                    if (*(float *)((char *)e2 + 0x54) == f31) {
+                        k = fn_802BD854(lbl_80557B5C);
+                        if (fn_802BD8C8(lbl_80557B5C, (int)res, k) == 0) {
+                            fn_802BD7B4(lbl_80557B5C, 0, 0);
+                            break;
+                        }
+                        if (fn_802BDA9C(lbl_80557B5C, k, *(int *)e2, f30) == 0) {
+                            fn_802BD7B4(lbl_80557B5C, 0, 0);
+                            break;
+                        }
+                        e2->f54 = f30;
+                        r23 = 1;
+                    }
+                }
+                if (*(unsigned short *)((char *)lbl_80557B5C + 0xaa8) != 0) {
+                    if (r23 == 0 && *(int *)e != *(int *)c) {
+                        continue;
+                    }
+                    fn_802BD94C(lbl_80557B5C, (int)res);
+                }
             }
         }
-    }
+    } while (*(int *)a != *(int *)c);
     r = fn_802BDB98(lbl_80557B5C);
-    if (r < 0) {
-        OSReport(lbl_80483B88 + 0x143, *(unsigned short *)((char *)lbl_80557B5C + 0xaa8));
-        *status = 5;
-    } else {
+    if (r >= 0) {
         res = (void *)fn_802BDC78(lbl_80557B5C, x, b, out);
         if (res == 0) {
             OSReport(lbl_80483B88 + 0x129);
             *status = 4;
         }
+    } else
+        res = 0;
+    if (*(int *)a != *(int *)c) {
+        OSReport(lbl_80483B88 + 0x143, *(unsigned short *)((char *)lbl_80557B5C + 0xaa8));
+        *status = 5;
     }
     fn_80072A80(msg);
     dtor_800728BC(msg, -1);
