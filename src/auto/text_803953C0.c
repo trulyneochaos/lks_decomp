@@ -10,6 +10,26 @@ typedef struct Vec {
     unsigned int *data;
     int cap;
 } Vec;
+#pragma global_optimizer off
+static inline void vec_rm(Vec *v, unsigned int val)
+{
+    int n = v->count;
+    int idx = -1;
+    int i;
+    for (i = 0; i < n; i++) {
+        if (v->data[i] == val) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx >= 0 && (unsigned int)idx < (unsigned int)n) {
+        for (i = idx; i < n - 1; i++) {
+            v->data[i] = v->data[i + 1];
+        }
+        v->count = n - 1;
+    }
+}
+#pragma global_optimizer reset
 static inline void vec_remove_hi(Vec *v, unsigned int val)
 {
     int idx = -1;
