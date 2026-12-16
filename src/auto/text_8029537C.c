@@ -41,7 +41,6 @@ extern "C" int fn_8029537C(char *self)
     c = 0;
     if (fn_8029670C(self, &a, &b, &c) == 0)
         return 0;
-    voice = *(char **)(self + 0x820);
     j = *(int *)(self + 0xf0) / *(int *)(self + 0x104);
     *(int *)(self + 0x138) = *(int *)(self + 0x100);
     *(int *)(self + 0x160) = *(int *)(self + 0xfc) - 1;
