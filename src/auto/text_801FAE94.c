@@ -47,7 +47,7 @@ int fn_801FAE94(int *self)
     obj = fn_800B3CE4(fn_800AEE70(), v);
     if (obj == 0) {
         OSReport(lbl_80473910 + 0xc0, v);
-        return 0;
+        obj = 0;
     }
     if (self[2] == 1) {
         a = *(float *)((char *)self + 0xc);
