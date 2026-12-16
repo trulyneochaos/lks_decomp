@@ -114,4 +114,3 @@ short fn_80185D10(int *self, float *p, char *q, int a, char **out)
     *out = bestp;
     return *(short *)(bestp + 0x14);
 }
-#pragma use_lmw_stmw on
