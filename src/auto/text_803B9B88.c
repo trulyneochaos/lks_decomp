@@ -1979,7 +1979,7 @@ int fn_803B9E74(int *p)
     return 1;
 }
 
-extern unsigned int fn_803BA41C(int *p);
+extern unsigned int fn_803BA41C(int *);
 
 unsigned int fn_803B9FF4(int *p)
 {
