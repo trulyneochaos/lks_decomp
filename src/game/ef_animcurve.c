@@ -393,7 +393,7 @@ void fn_8036AEBC(unsigned char *key, float *dst, int key2, unsigned short *out)
         fn_8036A9E0(a, key2, &out16);
         p = (float *)((char *)b + maxval * out16 * 4);
     }
-    for (i = 1; i < n; i <<= 1) {
+    for (i = 1; i < n; i = (short)i << 1) {
         if (flags & i) {
             *dst++ = *p++;
         }
