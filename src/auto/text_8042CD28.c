@@ -3039,10 +3039,13 @@ int ARCChangeDir(unsigned char* p)
 }
 
 typedef struct ARCStrHandle {
-    unsigned char *archiveStart;
-    unsigned char *dirTable;
-    unsigned char *dirStringTable;
+    unsigned int *archiveStart;
+    unsigned int *dirTable;
+    unsigned int *dirStringTable;
     unsigned int entryNum;
+    unsigned int *fileTable;
+    unsigned int *fileStringTable;
+    unsigned int fileLengthTable;
 } ARCStrHandle;
 
 int ARCIsSameStr(const char *lhs, const char *rhs)
