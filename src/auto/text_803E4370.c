@@ -1608,7 +1608,7 @@ static inline void nandAbsPathInl(char *absPath, const char *path)
         }
     }
 }
-#pragma always_inline reset
+#pragma always_inline off
 int fn_803E4B24(int *path, int *block, int async, int priv)
 {
     if (async) {
