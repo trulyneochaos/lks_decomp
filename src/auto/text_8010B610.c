@@ -18,10 +18,6 @@ static inline void *mk2(struct Pt *d, int sx, int sy)
 {
     return fn_8009EF80(d, (float)sx * 0.5f, (float)sy * 0.5f);
 }
-static inline unsigned int avg(const short *a, int i, int j)
-{
-    return (unsigned int)(a[i] + a[j]);
-}
 #pragma optimize_for_size off
 extern double lbl_8055A250;
 extern float lbl_8055A248;
