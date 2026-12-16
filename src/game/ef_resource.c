@@ -70,8 +70,7 @@ static inline int fn_8037BA6C_ptrok(unsigned int v)
 {
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
 
-    if ((v & 0xff000000u) == 0x80000000u) ok6 = 0;
-    if ((v & 0xff800000u) == 0x7f000000u) ok6 = 0;
+    if ((v & 0xff000000u) == 0x80000000u || (v & 0xff800000u) == 0x7f000000u) ok6 = 0;
     if (ok6) goto c3;
     if ((v & 0xf8000000u) == 0x70000000u) goto c3;
     ok5 = 0;
@@ -956,19 +955,19 @@ c7:
                 for (q = p; *(unsigned int *)q != 0; q++)
                     ;
                 found = (void *)fn_8037B220((char *)self, rec);
-                if (found == 0) {
-                    q = (char *)List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, found);
-                    while (q != 0) {
-                        if (fn_8037B220(q, rec) != 0) break;
-                        q = (char *)List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, q);
-                    }
-                    if (q == 0) {
-                        total++;
-                        if (node != 0)
-                            Warning__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x2a7, lbl_80491CA8 + 0x39a, *(void **)node, rec);
-                        else
-                            Warning__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x2ab, lbl_80491CA8 + 0x3bc, rec);
-                    }
+                if (found != 0)
+                    continue;
+                q = (char *)List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, 0);
+                while (q != 0) {
+                    if (fn_8037B220(q, rec) != 0) break;
+                    q = (char *)List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, q);
+                }
+                if (q == 0) {
+                    total++;
+                    if (node != 0)
+                        Warning__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x2a7, lbl_80491CA8 + 0x39a, *(void **)node, rec);
+                    else
+                        Warning__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x2ab, lbl_80491CA8 + 0x3bc, rec);
                 }
             }
             return (void *)total;
