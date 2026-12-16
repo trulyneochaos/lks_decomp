@@ -58,7 +58,7 @@ typedef struct {
     Vec3 unk8;        /* 0x08 */
     Vec3 unkc;        /* 0x0c */
     float unk10;      /* 0x10 */
-    Item *item;       /* 0x14 */
+    Ite *item;        /* 0x14 */
 } Result;
 
 extern char lbl_804972A4[];
