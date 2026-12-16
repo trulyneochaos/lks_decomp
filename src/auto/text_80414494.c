@@ -194,6 +194,7 @@ typedef struct WPADCmdQueue_8041x {
     u32_8041 cmdlen;
 } WPADCmdQueue_8041x;
 typedef struct WPADMEMGameInfo_8041x {
+    long long calendarTimeTick;
     u16_8041 gameTitle[17];
     char gameId[4];
     u8_8041 gameType;
@@ -3088,41 +3089,41 @@ int sdpu_is_base_uuid(const unsigned char *arg0)
 
 unsigned char sdpu_compare_uuid_arrays(const void *p_uuid1, unsigned len1, const void *p_uuid2, unsigned len2)
 {
-    unsigned char *p_uuid1b = (unsigned char *)p_uuid1;
-    unsigned char *p_uuid2b = (unsigned char *)p_uuid2;
+    unsigned char *pu1 = (unsigned char *)p_uuid1;
+    unsigned char *pu2 = (unsigned char *)p_uuid2;
     unsigned char base[16], tmp[16];
 
     if (len1 == len2) {
         if (len1 == 2) {
-            return p_uuid1b[0] == p_uuid2b[0] && p_uuid1b[1] == p_uuid2b[1];
+            return pu1[0] == pu2[0] && pu1[1] == pu2[1];
         }
         if (len1 == 4) {
-            return p_uuid1b[0] == p_uuid2b[0] && p_uuid1b[1] == p_uuid2b[1] && p_uuid1b[2] == p_uuid2b[2] && p_uuid1b[3] == p_uuid2b[3];
+            return pu1[0] == pu2[0] && pu1[1] == pu2[1] && pu1[2] == pu2[2] && pu1[3] == pu2[3];
         }
-        return memcmp(p_uuid1b, p_uuid2b, len1) == 0;
+        return memcmp(pu1, pu2, len1) == 0;
     }
     if (len1 > len2) {
         if (len1 == 4) {
-            return p_uuid1b[0] == 0 && p_uuid1b[1] == 0 && p_uuid1b[2] == p_uuid2b[0] && p_uuid1b[3] == p_uuid2b[1];
+            return pu1[0] == 0 && pu1[1] == 0 && pu1[2] == pu2[0] && pu1[3] == pu2[1];
         }
-        memcpy(tmp, p_uuid1b, 16);
+        memcpy(tmp, pu1, 16);
         memcpy(base, sdp_base_uuid, 16);
         if (len2 == 4) {
-            memcpy(base, p_uuid2b, len2);
+            memcpy(base, pu2, len2);
         } else {
-            memcpy(base + 2, p_uuid2b, len2);
+            memcpy(base + 2, pu2, len2);
         }
         return memcmp(tmp, base, 16) == 0;
     }
     if (len1 == 4) {
-        return p_uuid2b[0] == 0 && p_uuid2b[1] == 0 && p_uuid2b[2] == p_uuid1b[0] && p_uuid2b[3] == p_uuid1b[1];
+        return pu2[0] == 0 && pu2[1] == 0 && pu2[2] == pu1[0] && pu2[3] == pu1[1];
     }
-    memcpy(base, p_uuid2b, 16);
+    memcpy(base, pu2, 16);
     memcpy(tmp, sdp_base_uuid, 16);
     if (len1 == 4) {
-        memcpy(tmp, p_uuid1b, len1);
+        memcpy(tmp, pu1, len1);
     } else {
-        memcpy(tmp + 2, p_uuid1b, len1);
+        memcpy(tmp + 2, pu1, len1);
     }
     return memcmp(tmp, base, 16) == 0;
 }
