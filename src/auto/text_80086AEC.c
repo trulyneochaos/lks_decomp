@@ -32,9 +32,7 @@ static inline void *resPtr_get(void *p)
 {
     if (p == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
-    if (*(int *)((char *)p + 0x18) != 0)
-        return (char *)p + *(int *)((char *)p + 0x18);
-    return 0;
+    return (char *)p + *(int *)((char *)p + 0x18);
 }
 
 struct AnimVT {
