@@ -1545,6 +1545,7 @@ int reserveFileDescriptor(void)
 extern int s_message_8050FF00[64];
 extern unsigned char lbl_804C8C18[];
 extern void asyncRoutine(int, void *);
+#define ASYNC_MSG ((char *)s_message_8050FF00)
 extern void *s_callback_80558340;
 extern int s_stage_80558344;
 extern int vsnprintf(char *, unsigned long, const char *, void *);
@@ -1569,6 +1570,94 @@ int NANDLoggingAddMessageAsync(NANDLoggingCallback callback, const char *format,
     if (r != 0)
         return 1;
     return 0;
+}
+
+extern int atoi(const char *);
+extern int snprintf(char *, unsigned long, const char *, ...);
+extern void OSTicksToCalendarTime(long long, void *);
+extern unsigned char lbl_804C8C34[];
+void asyncRoutine(int result, void *arg)
+{
+    char *msg = (char *)s_message_8050FF00;
+    int stage = ++s_stage_80558344;
+
+    if (stage == 2) {
+        if (result >= 0) {
+            s_fd = result;
+            if (ISFS_SeekAsync(result, (void *)0, 0, asyncRoutine, 0) != 0 && s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(0);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    } else if (stage == 3) {
+        if (result == 0) {
+            if (ISFS_ReadAsync(s_fd, msg + 0x100, (void *)0x100, asyncRoutine, 0) != 0 && s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(0);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    } else if (stage == 4) {
+        if (result == 0x100) {
+            if (ISFS_SeekAsync(s_fd, (void *)0, 0, asyncRoutine, 0) != 0 && s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(0);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    } else if (stage == 5) {
+        if (result == 0) {
+            long long t;
+            int len;
+            char buf[0x40];
+            struct { int sec, min, hour, mday, mon, year; int pad[4]; } cal;
+            msg[0x100 + 0xff] = 0;
+            result = atoi(msg + 0x100);
+            memset(msg + 0x200, 0x20, 0xfe);
+            t = OSGetTime();
+            OSTicksToCalendarTime(t, &cal);
+            strncpy(buf, nandGetHomeDir() + 7, 0x11);
+            buf[0x8] = '-';
+            buf[0x11] = 0;
+            len = snprintf(msg + 0x200, 0x100, (const char *)lbl_804C8C34, result % 63 + 1, cal.year, cal.mon + 1, cal.mday, cal.hour, cal.min, cal.sec, buf, msg);
+            if (len < 0x100)
+                msg[0x200 + len] = 0x20;
+            msg[0x200 + 0xfe] = 0xd;
+            msg[0x200 + 0xff] = 0xa;
+            if (ISFS_WriteAsync(s_fd, msg + 0x200, (void *)0x100, asyncRoutine, 0) != 0 && s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(0);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    } else if (stage == 6) {
+        if (result == 0x100) {
+            int v = atoi(msg + 0x100);
+            if (ISFS_SeekAsync(s_fd, (void *)(v << 8), 0, asyncRoutine, 0) != 0 && s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(0);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    } else if (stage == 7) {
+        if (result == (atoi(msg + 0x100) << 8)) {
+            if (ISFS_WriteAsync(s_fd, msg + 0x200, (void *)0x100, asyncRoutine, 0) != 0 && s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(0);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    } else if (stage == 8) {
+        if (result == 0x100) {
+            if (ISFS_CloseAsync((void *)s_fd, asyncRoutine, 0) != 0 && s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(0);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    } else if (stage == 9) {
+        if (result == 0) {
+            s_fd = -0xff;
+            if (s_callback_80558340)
+                ((void (*)(int))s_callback_80558340)(1);
+        } else if (s_callback_80558340) {
+            ((void (*)(int))s_callback_80558340)(0);
+        }
+    }
 }
 
 extern unsigned char Initialized_8055835E;
