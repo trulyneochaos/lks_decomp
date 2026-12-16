@@ -2689,6 +2689,8 @@ void btm_sec_abort_access_req(unsigned int id)
 }
 
 extern const char lbl_804CAE7C[];
+extern const char lbl_804CAEB4[];
+extern const char lbl_804CABA4[];
 void btm_sec_rmt_name_request_complete(unsigned char *bd_addr, unsigned char *bd_name, unsigned char status)
 {
     unsigned char *p_dev_rec;
