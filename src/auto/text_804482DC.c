@@ -486,7 +486,7 @@ void fn_80449A6C(unsigned char *a, unsigned char *b)
 {
     unsigned char c[4];
     unsigned char d[4];
-    unsigned char *p = (unsigned char *)lbl_80554228;
+    unsigned char *p;
 
     if (lbl_80554228[0] == 0) {
         *(void **)(p + 0x10) = 0;
