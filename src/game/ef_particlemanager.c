@@ -391,6 +391,13 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
     c[3] = (unsigned char)((k3 * c[3] + 0x80) >> 16);
 }
 
+static inline void fn_803770D4_vsub(const float *a, const float *b, float *out)
+{
+    out[0] = a[0] - b[0];
+    out[1] = a[1] - b[1];
+    out[2] = a[2] - b[2];
+}
+
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
