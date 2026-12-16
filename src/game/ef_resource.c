@@ -57,6 +57,28 @@ extern int strcmp(const char *, const char *);
 
 // --- auto/text_8037BA6C.c
 #pragma push
+#pragma use_lmw_stmw on
+
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+extern int strncmp(const char *, const char *, unsigned long);
+extern void *memset(void *, int, unsigned long);
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+extern char *fn_8037AFC0(char *, unsigned int);
+
+static inline int fn_8037BA6C_ptrok(unsigned int v)
+{
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+
+    if (((v + 0x80000000u) & 0xff000000u) == 0 || (v & 0xff800000u) == 0x7f000000u) ok6 = 0;
+    if (ok6 && ((v & 0xff800000u) + 0x7f000000u) == 0) ok5 = 0;
+    if (ok5 && ((v & 0xf8000000u) + 0x70000000u) == 0) ok4 = 0;
+    if (ok4 && ((v + 0x40000000u) & 0xff000000u) == 0) ok3 = 0;
+    if (ok3 && ((v & 0xff800000u) + 0x3f000000u) == 0) ok2 = 0;
+    if (ok2 && ((v & 0xf8000000u) + 0x30000000u) == 0) ok1 = 0;
+    if (ok1 && ((v & 0xffffc000u) + 0x20000000u) == 0) return 1;
+    return 0;
+}
 
 #pragma pop
 
@@ -749,5 +771,87 @@ loop:
 done:
     return;
 }
+
+void *fn_8037CDDC(void *self, unsigned int id, void *node)
+{
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    unsigned int x;
+
+    x = id & 0xFF000000;
+    if ((x + 0x80000000u) != 0) {
+        if (((id & 0xFF800000) + 0x7F000000u) != 0)
+            ok6 = 0;
+    }
+    if (!ok6) {
+        if (((id & 0xF8000000) + 0x70000000u) != 0)
+            ok5 = 0;
+    }
+    if (!ok5) {
+        if ((x + 0x40000000u) != 0)
+            ok4 = 0;
+    }
+    if (!ok4) {
+        if (((id & 0xFF800000) + 0x3F000000u) != 0)
+            ok3 = 0;
+    }
+    if (!ok3) {
+        if (((id & 0xF8000000) + 0x30000000u) != 0)
+            ok2 = 0;
+    }
+    if (!ok2) {
+        if (((id & 0xFFFFC000) + 0x20000000u) != 0)
+            ok1 = 0;
+    }
+    if (!ok1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x28c, lbl_80491CA8 + 0x325, id);
+
+    {
+        char *base = (char *)self + *(unsigned int *)self;
+        char *data = base + *(unsigned int *)((char *)self + 0xc) + 0x20;
+        int total = 0;
+
+        if (*(int *)((char *)self + 0x18) != 0) {
+            unsigned int i;
+            char *p = data;
+
+            for (i = 0; i < *(unsigned short *)(base + 0x14); i++) {
+                char *rec = p;
+                char *q;
+                void *found;
+
+                p += *(unsigned short *)rec;
+                q = p;
+                while (1) {
+                    unsigned int b0 = (unsigned char)q[0];
+                    unsigned int b1 = (unsigned char)q[1];
+                    unsigned int b2 = (unsigned char)q[2];
+                    unsigned int b3 = (unsigned char)q[3];
+                    unsigned int v = (b0 << 24) + (b1 << 16) + (b2 << 8) + b3;
+                    if (v == 0) break;
+                    q++;
+                }
+                found = (void *)fn_8037B220((char *)self, rec);
+                if (found != 0) goto next;
+                q = (char *)List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, found);
+                while (q != 0) {
+                    if (fn_8037B220(q, rec) != 0) break;
+                    q = (char *)List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self, q);
+                }
+                if (q == 0) {
+                    total++;
+                    if (node != 0)
+                        Warning__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x2a7, lbl_80491CA8 + 0x39a, *(void **)node, rec);
+                    else
+                        Warning__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x2ab, lbl_80491CA8 + 0x3bc, rec);
+                }
+            next:
+                continue;
+            }
+            return (void *)total;
+        }
+        return 0;
+    }
+}
+
 #pragma pop
 
