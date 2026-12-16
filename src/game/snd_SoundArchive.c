@@ -175,6 +175,69 @@ void fn_8028A30C(void *self, int a, char *b, int c)
 #pragma push
 #pragma use_lmw_stmw on
 void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern char lbl_8047CED8[];
+
+int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
+{
+    char buf1[0x140];
+    char buf2[0x100];
+    unsigned int info1[4];
+    FileInfo8028 *info2;
+    const char *path;
+    int len;
+    int baseLen;
+    int total;
+    void (*fn)(char *, int, int, const char *, int, int);
+
+    if (fn_8028B970(*(void **)(self + 4), a, info1) != 0) {
+        return 0;
+    }
+    path = (const char *)info1[2];
+    if (path != 0) {
+        if (path[0] == '/') {
+            fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
+            fn(self, a, b, path, 0, info1[0]);
+        } else {
+            len = strlen(path);
+            baseLen = strlen(self + 8);
+            if ((unsigned int)(len + baseLen) >= 0x100) {
+                Warning__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x15d, lbl_8047CED8 + 0x40, self + 8, path);
+                return 0;
+            }
+            strncpy(buf1, self + 8, baseLen + 1);
+            strncat(buf1, path, len + 1);
+            fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
+            fn(self, a, b, buf1, 0, info1[0]);
+        }
+        return 0;
+    }
+    if (fn_8028BAFC(*(void **)(self + 4), c, 0, info1 + 1) != 0) {
+        return 0;
+    }
+    if (fn_8028B170(*(void **)(self + 4), (const char *)info1[1], &info2) != 0) {
+        return 0;
+    }
+    if (fn_8028B30C(*(void **)(self + 4), info1[1], info1[2], buf2) != 0) {
+        return 0;
+    }
+    total = info2->size + info1[4];
+    if (info2->path[0] == '/') {
+        fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
+        fn(self, a, b, info2->path, total, info1[4]);
+    } else {
+        len = strlen(info2->path);
+        baseLen = strlen(self + 8);
+        if ((unsigned int)(len + baseLen) >= 0x100) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x15d, lbl_8047CED8 + 0x40, self + 8, info2->path);
+            return 0;
+        }
+        strncpy(buf2, self + 8, baseLen + 1);
+        strncat(buf2, info2->path, len + 1);
+        fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
+        fn(self, a, b, buf2, total, info1[4]);
+    }
+    return 0;
+}
 
 #pragma pop
 
