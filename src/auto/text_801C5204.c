@@ -90,12 +90,9 @@ void fn_801C5204(Obj801C *self)
     flag = 0;
     switch (self->f_e60) {
     case 0: flag = 1; break;
-    case 1: break;
-    case 2: break;
     case 3: flag = 1; break;
     case 4: flag = 1; break;
     case 5: flag = 1; break;
-    case 6: break;
     case 7: flag = 1; break;
     case 8: flag = 1; break;
     case 9: flag = 1; break;
