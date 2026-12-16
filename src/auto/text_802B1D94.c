@@ -37,14 +37,29 @@ extern ArgSource *lbl_80557B38;
 static ArgName *FindName(s16 id)
 {
     ArgTable *t = lbl_80557B30;
-    int i;
+    unsigned short n = t->count;
+    int i = 0;
+    ArgEntry *e;
+    ArgName *r = 0;
 
-    for (i = 0; i < (int) (unsigned) t->count; i++) {
-        if (t->entries[i].key == id) {
-            return &t->entries[i].name;
+    for (e = t->entries; i < n; i++, e++) {
+        if (e->key == id) {
+            r = &e->name;
+            break;
         }
     }
-    return 0;
+    return r;
+}
+
+static inline void vec3Add(const ArgSource *a, const ArgSource *b, ArgSource *dst)
+{
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        dst->x = a->x + b->x;
+        dst->y = a->y + b->y;
+        dst->z = a->z + b->z;
+    }
 }
 
 void fn_802B1D94(int obj, s16 id, ArgSource *src, void *out1, void *out2, Handle *h)
