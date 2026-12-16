@@ -3,6 +3,7 @@
 
 typedef struct { float v[3]; } V3;
 typedef V3 Vec3;
+typedef struct { float v[3]; } Vec;
 typedef struct { char pad[0x2c]; float v[3]; char p2[0x8f]; unsigned char b0; } FlagObj;
 typedef struct { int x, y; } Pair;
 typedef struct {
@@ -35,82 +36,102 @@ typedef struct {
 extern char *fn_80169180(void);
 extern void fn_802E2CF4(void *);
 extern float lbl_8055AD98;
-void fn_8016BA20(Self *self, char *arg)
+void fn_8016BA20(char *self, char *arg)
 {
     int i;
     int j;
-    Vec3 *p;
-    Vec3 *slots[3];
+    char *p;
+    char *slots[3];
+    float v0, v1, v2;
+    float f0, f1, f2;
 
     for (i = 0; i < 5; i++)
-        (&self->cntA)[i] = *(int *)(arg + i * 4);
+        *(int *)(self + 0x60 + i * 4) = *(int *)(arg + i * 4);
     for (i = 0; i < 0x19; i++) {
-        *(int *)((char *)self + 0x74 + i * 8) = *(int *)(arg + 0x14 + i * 8);
-        *(int *)((char *)self + 0x78 + i * 8) = *(int *)(arg + 0x18 + i * 8);
+        *(int *)(self + 0x70 + i * 8 + 4) = *(int *)(arg + 0x10 + i * 8 + 4);
+        *(int *)(self + 0x70 + i * 8 + 8) = *(int *)(arg + 0x10 + i * 8 + 8);
     }
-    *(int *)((char *)self + 0x13c) = *(int *)(arg + 0xdc);
-    if (*(int *)((char *)self + 0xc) != 0) {
-        if (*(int *)((char *)self + 0x13c) != *(int *)((char *)self + 0x140) && *(unsigned char *)((char *)self + 0x178) != 0) {
-            *(unsigned char *)((char *)self + 0x178) = 0;
-            *(int *)((char *)self + 0x144) = 0x3c;
+    *(int *)(self + 0x13c) = *(int *)(arg + 0xdc);
+    if (*(int *)(self + 0xc) != 0) {
+        if (*(int *)(self + 0x13c) != *(int *)(self + 0x140) && *(unsigned char *)(self + 0x178) != 0) {
+            *(unsigned char *)(self + 0x178) = 0;
+            *(int *)(self + 0x144) = 0x3c;
             fn_802E2CF4(fn_80169180() + 0x6a24);
         }
-        *(int *)((char *)self + 0x140) = *(int *)((char *)self + 0x13c);
-        slots[0] = self->slots[0];
-        slots[1] = self->slots[1];
-        slots[2] = self->slots[2];
+        *(int *)(self + 0x140) = *(int *)(self + 0x13c);
+        slots[0] = *(char **)(self + 0x4c);
+        slots[1] = *(char **)(self + 0x50);
+        slots[2] = *(char **)(self + 0x54);
         j = 0;
-        if (self->cntC > 0) {
+        if (*(int *)(self + 0x68) > 0) {
             p = slots[j];
             j++;
-            self->p40->v[0] = p->v[0];
-            self->p40->v[1] = p->v[1];
-            self->p40->v[2] = p->v[2];
-            self->p40->b0 = 1;
+            f2 = *(float *)(p + 0x2c);
+            f1 = *(float *)(p + 0x30);
+            f0 = *(float *)(p + 0x34);
+            v0 = f2;
+            v1 = f1;
+            v2 = f0;
+            *(float *)(*(char **)(self + 0x40) + 0x2c) = v0;
+            *(float *)(*(char **)(self + 0x40) + 0x30) = v1;
+            *(float *)(*(char **)(self + 0x40) + 0x34) = v2;
+            *(unsigned char *)(*(char **)(self + 0x40) + 0xbb) |= 1;
         } else {
-            self->p40->b0 = 0;
+            *(unsigned char *)(*(char **)(self + 0x40) + 0xbb) &= 0xfe;
         }
-        if (self->cntD > 0) {
+        if (*(int *)(self + 0x6c) > 0) {
             p = slots[j];
             j++;
-            self->p44->v[0] = p->v[0];
-            self->p44->v[1] = p->v[1];
-            self->p44->v[2] = p->v[2];
-            self->p44->b0 = 1;
+            f2 = *(float *)(p + 0x2c);
+            f1 = *(float *)(p + 0x30);
+            f0 = *(float *)(p + 0x34);
+            v0 = f2;
+            v1 = f1;
+            v2 = f0;
+            *(float *)(*(char **)(self + 0x44) + 0x2c) = v0;
+            *(float *)(*(char **)(self + 0x44) + 0x30) = v1;
+            *(float *)(*(char **)(self + 0x44) + 0x34) = v2;
+            *(unsigned char *)(*(char **)(self + 0x44) + 0xbb) |= 1;
         } else {
-            self->p44->b0 = 0;
+            *(unsigned char *)(*(char **)(self + 0x44) + 0xbb) &= 0xfe;
         }
-        if (self->cntE > 0) {
+        if (*(int *)(self + 0x70) > 0) {
             p = slots[j];
-            self->p48->v[0] = p->v[0];
-            self->p48->v[1] = p->v[1];
-            self->p48->v[2] = p->v[2];
-            self->p48->b0 = 1;
+            f2 = *(float *)(p + 0x2c);
+            f1 = *(float *)(p + 0x30);
+            f0 = *(float *)(p + 0x34);
+            v0 = f2;
+            v1 = f1;
+            v2 = f0;
+            *(float *)(*(char **)(self + 0x48) + 0x2c) = v0;
+            *(float *)(*(char **)(self + 0x48) + 0x30) = v1;
+            *(float *)(*(char **)(self + 0x48) + 0x34) = v2;
+            *(unsigned char *)(*(char **)(self + 0x48) + 0xbb) |= 1;
         } else {
-            self->p48->b0 = 0;
+            *(unsigned char *)(*(char **)(self + 0x48) + 0xbb) &= 0xfe;
         }
-        if (self->cntA > 0) {
-            self->p3c->b0 = 1;
+        if (*(int *)(self + 0x60) > 0) {
+            *(unsigned char *)(*(char **)(self + 0x3c) + 0xbb) |= 1;
         } else {
-            self->p3c->b0 = 0;
-            self->p40->b0 = 0;
-            self->p44->b0 = 0;
-            self->p48->b0 = 0;
+            *(unsigned char *)(*(char **)(self + 0x3c) + 0xbb) &= 0xfe;
+            *(unsigned char *)(*(char **)(self + 0x40) + 0xbb) &= 0xfe;
+            *(unsigned char *)(*(char **)(self + 0x44) + 0xbb) &= 0xfe;
+            *(unsigned char *)(*(char **)(self + 0x48) + 0xbb) &= 0xfe;
         }
-        if (*(int *)((char *)self + 0x150) != self->cntC) {
-            *(int *)((char *)self + 0x154) = self->cntC - *(int *)((char *)self + 0x150);
-            *(float *)((char *)self + 0x158) = lbl_8055AD98;
-            *(int *)((char *)self + 0x150) = self->cntC;
+        if (*(int *)(self + 0x150) != *(int *)(self + 0x68)) {
+            *(int *)(self + 0x154) = *(int *)(self + 0x68) - *(int *)(self + 0x150);
+            *(float *)(self + 0x158) = lbl_8055AD98;
+            *(int *)(self + 0x150) = *(int *)(self + 0x68);
         }
-        if (*(int *)((char *)self + 0x15c) != self->cntD) {
-            *(int *)((char *)self + 0x160) = self->cntD - *(int *)((char *)self + 0x15c);
-            *(float *)((char *)self + 0x164) = lbl_8055AD98;
-            *(int *)((char *)self + 0x15c) = self->cntD;
+        if (*(int *)(self + 0x15c) != *(int *)(self + 0x6c)) {
+            *(int *)(self + 0x160) = *(int *)(self + 0x6c) - *(int *)(self + 0x15c);
+            *(float *)(self + 0x164) = lbl_8055AD98;
+            *(int *)(self + 0x15c) = *(int *)(self + 0x6c);
         }
-        if (*(int *)((char *)self + 0x168) != self->cntE) {
-            *(int *)((char *)self + 0x16c) = self->cntE - *(int *)((char *)self + 0x168);
-            *(float *)((char *)self + 0x170) = lbl_8055AD98;
-            *(int *)((char *)self + 0x168) = self->cntE;
+        if (*(int *)(self + 0x168) != *(int *)(self + 0x70)) {
+            *(int *)(self + 0x16c) = *(int *)(self + 0x70) - *(int *)(self + 0x168);
+            *(float *)(self + 0x170) = lbl_8055AD98;
+            *(int *)(self + 0x168) = *(int *)(self + 0x70);
         }
     }
 }
