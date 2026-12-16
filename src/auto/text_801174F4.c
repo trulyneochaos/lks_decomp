@@ -41,13 +41,32 @@ extern void *fn_800733DC(unsigned long size, void *heap);
 extern void qsort(void *, unsigned long, unsigned long, int (*)(const void *, const void *));
 extern int fn_8011785C(struct NodeInv *, struct NodeInv *);
 
-static struct NodeInv *getNode(struct SelfInv *self, int idx)
+static struct NodeInv *lbl_80117458(struct PanicArg *p)
+{
+    if (p != 0 && p->m0 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+    }
+    return (struct NodeInv *)p;
+}
+
+static int lbl_801174B8(struct PanicArg *p)
+{
+    if (p != 0 && p->m0 == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+    }
+    if (p == 0) {
+        return 0;
+    }
+    return p->mc;
+}
+
+static void *getNode(struct SelfInv *self, int idx)
 {
     struct NodeInv *n = self->nodes[idx];
     if (n->p == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
     }
-    return n->p ? (struct NodeInv *)n->p : 0;
+    return n->p ? n->p : 0;
 }
 
 void fn_801174F4(struct SelfInv *self, int idx, void *arg, unsigned char flag)
