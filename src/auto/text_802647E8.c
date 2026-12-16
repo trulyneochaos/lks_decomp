@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 #pragma cplusplus on
 struct Vec2647 { float x, y, z; };
+struct VecWords2647 { unsigned int data[3]; };
 struct Actor2647 {
     virtual void slot0();
     virtual void slot1();
@@ -201,7 +202,7 @@ extern "C" int fn_802647E8(Actor2647 *self, int type, Vec2647 *target, float val
 {
     if (type == 0xffff)
         return -1;
-    double request[10];
+    double request[11];
     Vec2647 pos, delta, origin;
     fn_8012E2D8(request);
     Vec2647 *offset = &delta;
