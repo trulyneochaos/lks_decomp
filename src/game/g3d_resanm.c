@@ -48,7 +48,9 @@ static inline int getResName(unsigned int p)
     if (r8 == 0) return 0;
     if ((p & 0xffffc000u) != 0xe0000000u) r7 = 0;
     if (r7 == 0) return 0;
-    return r6 && r5;
+    if (r6 == 0) return 0;
+    if (r5 == 0) return 0;
+    return 1;
 }
 static float calcKeyFrame(struct KeyFrameAnmData *pData, float frame);
 float fn_80328434(struct KeyFrameAnmData *pData, float frame)
