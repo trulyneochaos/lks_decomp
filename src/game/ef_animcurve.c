@@ -244,6 +244,7 @@ static inline int fn_8036AEBC_IsValid(unsigned int p)
 extern unsigned char lbl_804B0A90[];
 extern unsigned char lbl_804B0B90[];
 extern void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e);
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 void fn_8036A9E0(int key, int key2, unsigned short *out)
@@ -372,12 +373,11 @@ void fn_8036A9E0(int key, int key2, unsigned short *out)
 #pragma pop
 void fn_8036AEBC(unsigned char *key, float *dst, int key2, unsigned short *out)
 {
-    extern char lbl_80490758[];
     unsigned char flags;
     unsigned char maxval;
     int a, b, c, d, e;
     unsigned char n;
-    unsigned int i;
+    int i;
     unsigned short out16;
     float *p;
 
@@ -393,9 +393,10 @@ void fn_8036AEBC(unsigned char *key, float *dst, int key2, unsigned short *out)
         fn_8036A9E0(a, key2, &out16);
         p = (float *)((char *)b + maxval * out16 * 4);
     }
-    for (i = 1; (int)i < (int)n; i <<= 1) {
-        if (flags & i)
+    for (i = 1; i < n; i <<= 1) {
+        if (flags & i) {
             *dst++ = *p++;
+        }
     }
 }
 
