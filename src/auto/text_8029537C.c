@@ -68,8 +68,7 @@ extern "C" int fn_8029537C(char *self)
     if (*(unsigned char *)(self + 0x126) != 0) {
         *(int *)(self + 0x144) = *(int *)(self + 0xfc);
     } else {
-        idx = (j - 1);
-        idx = idx + 1;
+        idx = (j - 1) + 1;
         range = *(int *)(self + 0x160) - *(int *)(self + 0x15c) + 1;
         off = idx - a;
         idx = off % range + a;
