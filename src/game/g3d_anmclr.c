@@ -320,7 +320,7 @@ void fn_802FB0F0(void *self, void *arg1, void *arg2, void *arg3, void *arg4)
     if (*(void **)&arg2 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, *(void **)&arg2);
     *(float *)((char *)self + 0x18) = lbl_8055E380;
-    *(float *)((char *)self + 0x1c) = 0.0f;
+    *(float *)((char *)self + 0x1c) = lbl_8055E384;
     *(float *)((char *)self + 0x20) = lbl_8055E380;
     *(float *)((char *)self + 0x24) =
         (float)((double)(u32)*(unsigned short *)((char *)arg2 + 0x20) - lbl_8055E388);
