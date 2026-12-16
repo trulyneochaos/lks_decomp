@@ -25,7 +25,7 @@ extern void *fn_800EC870(void *, int);
 
 static inline void argErr(int type)
 {
-    char buf[0x60];
+    char buf[0x40];
     MNames4 names;
     names = lbl_80473900;
     sprintf(buf, lbl_8049D6D8, names.p[type], names.p[1]);
@@ -58,8 +58,6 @@ int fn_801F9410(MArg *args, int n)
 {
     void *handle;
     int *a1;
-    int v;
-    int i;
 
     if (n <= 0 && n >= 4) {
         return 0;
@@ -68,40 +66,19 @@ int fn_801F9410(MArg *args, int n)
     if (handle == 0) {
         return 0;
     }
-    v = 0;
-    if (args[2].kind == 0) {
-        v = *(int *)&args[2].field4;
-    } else {
-        argErr(args[2].kind);
-    }
-    a1 = (int *)((char *)handle + (int)fn_800EC870(handle, v) * 8);
+    a1 = (int *)((char *)handle + (int)fn_800EC870(handle, getArgI(&args[2], 0)) * 8);
     if (a1 == 0) {
         return 0;
     }
     switch (a1[0]) {
     case 0:
-        if (args[0].kind == 0) {
-            a1[1] = *(int *)&args[0].field4;
-        } else {
-            argErr(args[0].kind);
-            a1[1] = 0;
-        }
+        a1[1] = getArgI(&args[0], 0);
         break;
     case 1:
-        if (args[0].kind == 1) {
-            *(float *)&a1[1] = args[0].value;
-        } else {
-            argErr(args[0].kind);
-            *(float *)&a1[1] = lbl_8055BFC8;
-        }
+        *(float *)&a1[1] = getArgF(&args[0], 1);
         break;
     case 2:
-        if (args[0].kind == 2) {
-            a1[1] = *(int *)&args[0].field4;
-        } else {
-            argErr(args[0].kind);
-            a1[1] = 0;
-        }
+        a1[1] = getArgI(&args[0], 2);
         break;
     }
     return 1;
