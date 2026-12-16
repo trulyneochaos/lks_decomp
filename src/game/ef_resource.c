@@ -72,7 +72,7 @@ static inline int nw4rDbCheckPtr(const void *ptr)
     if ((v & 0xff000000u) == 0x40000000u) return 1;
     if ((v & 0xff800000u) == 0x3f000000u) return 1;
     if ((v & 0xf8000000u) == 0x30000000u) return 1;
-    if ((v & 0x20000000u) == 0x20000000u) return 1;
+    if ((v & 0xffffc000u) == 0x20000000u) return 1;
     return 0;
 }
 
