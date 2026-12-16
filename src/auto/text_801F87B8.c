@@ -19,12 +19,9 @@ extern void fn_800EC7B0(int*, float, int);
 static inline void argErr(int type)
 {
     char buf[0x40];
-    const char* tbl[4];
-    tbl[0] = lbl_80473900.n[0];
-    tbl[1] = lbl_80473900.n[1];
-    tbl[2] = lbl_80473900.n[2];
-    tbl[3] = lbl_80473900.n[3];
-    sprintf(buf, lbl_8049D6D8, tbl[type]);
+    const NameTbl* tp = &lbl_80473900;
+    NameTbl t = *tp;
+    sprintf(buf, lbl_8049D6D8, t.n[type]);
     if (lbl_805575D8 != 0) {
         lbl_805575D8(lbl_805575DC, buf);
     }
