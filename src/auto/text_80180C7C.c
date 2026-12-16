@@ -18,6 +18,7 @@ typedef struct Slot {
     Vtbl *vtbl;
 } Slot;
 #pragma use_lmw_stmw on
+#pragma cplusplus on
 
 int fn_80180C7C(char *self, int idx, char *src, int n)
 {
