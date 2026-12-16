@@ -112,6 +112,14 @@ extern const char lbl_80491CA8[];
 
 // --- auto/text_8037C4F4.c
 #pragma push
+#pragma optimization_level 4
+#pragma peephole off
+#pragma use_lmw_stmw on
+
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80491CA8[];
+extern char *fn_8037B4A4(char *, unsigned int);
+extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const void *);
 
 #pragma pop
 
@@ -645,3 +653,94 @@ fail:
     Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x97, lbl_80491CA8 + 0x10, self);
     return *(unsigned short *)((char *)self + *(unsigned int *)self + 4);
 }
+
+#pragma push
+#pragma optimization_level 4
+#pragma peephole off
+#pragma use_lmw_stmw on
+extern char *fn_8037B4A4(char *, unsigned int);
+extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const void *);
+void fn_8037C4F4(int *out, void *list, unsigned int idx, void *arg)
+{
+    char *node = (char *)arg;
+    unsigned int v = (unsigned int)node;
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    unsigned int t;
+    if (arg != 0) {
+        t = v & 0xff000000;
+        if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
+            ok6 = 0;
+        }
+        if (!ok6 && (t = v & 0xf8000000) == 0x70000000u) {
+            ok5 = 0;
+        }
+        if (!ok5 && (t = v & 0xff000000) == 0x40000000u) {
+            ok4 = 0;
+        }
+        if (!ok4 && (t = v & 0xff800000) == 0x3f000000u) {
+            ok3 = 0;
+        }
+        if (!ok3 && (t = v & 0xf8000000) == 0x30000000u) {
+            ok2 = 0;
+        }
+        if (!ok2 && (t = v & 0xffffc000) == 0x20000000u) {
+            ok1 = 0;
+        }
+        if (!ok1)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x97, lbl_80491CA8 + 0x10, node);
+        {
+            char *p = node + *(unsigned int *)node;
+            unsigned short count = *(unsigned short *)(p + 4);
+            if (idx < count) {
+                fn_8037B4A4(node, idx);
+                goto done;
+            }
+            goto done_zero;
+        }
+    } else {
+        node = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(list, 0);
+        goto loop;
+    }
+loop:
+    while (node != 0) {
+        v = (unsigned int)node;
+        ok6 = 1; ok5 = 1; ok4 = 1; ok3 = 1; ok2 = 1; ok1 = 1;
+        t = v & 0xff000000;
+        if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
+            ok6 = 0;
+        }
+        if (!ok6 && (t = v & 0xf8000000) == 0x70000000u) {
+            ok5 = 0;
+        }
+        if (!ok5 && (t = v & 0xff000000) == 0x40000000u) {
+            ok4 = 0;
+        }
+        if (!ok4 && (t = v & 0xff800000) == 0x3f000000u) {
+            ok3 = 0;
+        }
+        if (!ok3 && (t = v & 0xf8000000) == 0x30000000u) {
+            ok2 = 0;
+        }
+        if (!ok2 && (t = v & 0xffffc000) == 0x20000000u) {
+            ok1 = 0;
+        }
+        if (!ok1)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x97, lbl_80491CA8 + 0x10, node);
+        {
+            char *p = node + *(unsigned int *)node;
+            unsigned short count = *(unsigned short *)(p + 4);
+            if (idx < count) {
+                fn_8037B4A4(node, idx);
+                goto done;
+            }
+            idx -= count;
+        }
+        node = (char *)List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(list, node);
+    }
+done_zero:
+    *out = 0;
+done:
+    return;
+}
+#pragma pop
+
