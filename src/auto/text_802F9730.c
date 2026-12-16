@@ -13,54 +13,42 @@ static inline int IsValidAnmObjChr(void *p)
     unsigned int v = (unsigned int)p;
     int a, b, c, d, e, f, g;
 
-    a = 1; /* 0x80000000 prefix: reject below */
-    b = 1;
-    c = 1;
-    d = 1;
-    e = 1;
-    f = 1;
-    g = 1;
+    a = 1; /* 0x80000000 prefix: accept early */
+    b = 1; /* not 0x7Fxxxxxx  */
+    c = 1; /* not 0x70xxxxxx  */
+    d = 1; /* not 0x40xxxxxx  */
+    e = 1; /* not 0x3Fxxxxxx  */
+    f = 1; /* not 0x30xxxxxx  */
+    g = 1; /* not 0x2000 low  */
     if ((v & 0xFF000000) == 0x80000000)
         return 1;
     if ((v & 0xFF800000) == 0x7F000000)
-        a = 0;
-    if (g == 0)
-        return 0;
-    if (g == 0)
-        return 0;
-    if (g == 0)
-        return 0;
-    if ((v & 0xFF800000) == 0x70000000)
         b = 0;
-    if (g == 0)
-        return 0;
-    if ((v & 0xFF000000) == 0x40000000)
-        c = 0;
-    if (g == 0)
-        return 0;
-    if ((v & 0xFF800000) == 0x3F000000)
-        d = 0;
-    if (g == 0)
-        return 0;
-    if ((v & 0xFF800000) == 0x30000000)
-        e = 0;
-    if (g == 0)
-        return 0;
-    if ((v & 0x0003FFFF) == 0x2000)
-        f = 0;
-    if (g == 0)
-        return 0;
     if (a == 0)
         return 0;
+    if ((v & 0xFF800000) == 0x70000000)
+        c = 0;
     if (b == 0)
         return 0;
+    if ((v & 0xFF000000) == 0x40000000)
+        d = 0;
     if (c == 0)
         return 0;
+    if ((v & 0xFF800000) == 0x3F000000)
+        e = 0;
     if (d == 0)
         return 0;
+    if ((v & 0xFF800000) == 0x30000000)
+        f = 0;
     if (e == 0)
         return 0;
+    if ((v & 0x0003FFFF) == 0x2000)
+        g = 0;
     if (f == 0)
+        return 0;
+    if (g == 0)
+        return 0;
+    if (g == 0)
         return 0;
     return 0;
 }
