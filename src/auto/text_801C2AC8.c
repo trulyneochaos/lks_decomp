@@ -27,8 +27,8 @@ static inline int check(void *ptr, const char *file, int line, const char *msg)
     d = f;
     e = f;
     g = f;
-    if ((unsigned int)((self & 0x7f800000) + 0x80000000) != 0) {
-        if ((unsigned int)((self & 0x7f000000) + 0x7f000000) != 0) g = 0;
+    if ((unsigned int)((self & 0xff000000) + 0x80000000) != 0) {
+        if ((unsigned int)((self & 0xff800000) + 0x7f000000) != 0) g = 0;
     }
     if (g != 0) {
         if ((unsigned int)((self & 0x7e000000) + 0x70000000) != 0) f = 0;
