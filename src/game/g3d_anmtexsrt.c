@@ -303,7 +303,7 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 
 // --- auto/text_803063C0.c
 #pragma push
-
+extern char lbl_8048A4CF[];
 #pragma pop
 
 // --- auto/text_803066F8.c
