@@ -25,21 +25,21 @@ typedef float v2sf __attribute__((mode(V2SF)));
 typedef struct { v2sf xy; float z; } __attribute__((aligned(8))) VPadPsa;
 static inline void vadd(void *outp, const void *a, const void *b)
 {
-    Vec3 *out = (Vec3 *)outp;
-    ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] + ((const v2sf4 *)b)[0];
-    out->z = ((const Vec3 *)a)->z + ((const Vec3 *)b)->z;
+    VPadPsa *o = (VPadPsa *)outp;
+    o->xy = ((const VPadPsa *)a)->xy + ((const VPadPsa *)b)->xy;
+    o->z = ((const Vec3 *)a)->z + ((const Vec3 *)b)->z;
 }
 static inline void vsub(void *outp, const void *a, const void *b)
 {
-    Vec3 *out = (Vec3 *)outp;
-    ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] - ((const v2sf4 *)b)[0];
-    out->z = ((const Vec3 *)a)->z - ((const Vec3 *)b)->z;
+    VPadPsa *o = (VPadPsa *)outp;
+    o->xy = ((const VPadPsa *)a)->xy - ((const VPadPsa *)b)->xy;
+    o->z = ((const Vec3 *)a)->z - ((const Vec3 *)b)->z;
 }
-static inline void vscale(Vec3 *v, float s)
+static inline void vscale(void *v, float s)
 {
-    v->x *= s;
-    v->y *= s;
-    v->z *= s;
+    VPadPsa *p = (VPadPsa *)v;
+    p->xy = p->xy * s;
+    p->z *= s;
 }
 
 void fn_8011B6C8(char *self)
