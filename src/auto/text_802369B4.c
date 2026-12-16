@@ -45,9 +45,9 @@ int fn_802369B4(char *self, int a, int b)
     strcpy(buf, name);
     fn_802333CC(fn_802322A0(), buf, -1, a - 1);
     if (*(float *)(self + 0x1c) > lbl_8055C924) {
-        if (!IsValidPtrIf(self + 0x19b0))
+        if (IsValidPtrSet(self + 0x19b0))
             Panic__Q24nw4r2dbFPCciPCce(lbl_804996AF, 0xd4, lbl_8049967C, self + 0x19b0);
-        if (!IsValidPtrIf(buf))
+        if (IsValidPtrSet(buf))
             Panic__Q24nw4r2dbFPCciPCce(lbl_8049966B, 0xd5, lbl_80499639, buf);
         fn_80457D48(self + 0x19b0, buf, strlen(buf));
         f = lbl_8055C960 + *(float *)(self + 0x1c);
