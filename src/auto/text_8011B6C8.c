@@ -42,6 +42,14 @@ static inline void vscale(void *v, float s)
     p->z *= s;
 }
 
+void t_test_ps(VPadPsa *o, const VPadPsa *a, float s)
+{
+    o->xy = a->xy;
+    o->z = a->z;
+    t2:
+    o->xy = a->xy * s;
+}
+
 void fn_8011B6C8(char *self)
 {
     Vec3 v1, v2, v3;
@@ -76,36 +84,34 @@ void fn_8011B6C8(char *self)
         *(float *)(self + 0xc24) = lbl_8055A338;
     }
 next:
+    vadd(&v1, self + 0xb40, self + 0xb64);
+    vadd(&v2, self + 0xb58, self + 0xb64);
+    vadd(&v3, self + 0xb4c, self + 0xb64);
+    f = lbl_8055A39C;
+    vscale(&v1, f);
+    vscale(&v2, f);
+    vscale(&v3, f);
 
-    v1.x = *(float *)(self + 0xb40) + *(float *)(self + 0xb64);
-    v1.y = *(float *)(self + 0xb44) + *(float *)(self + 0xb68);
-    v1.z = *(float *)(self + 0xb48) + *(float *)(self + 0xb6c);
-    v2.x = *(float *)(self + 0xb58) + *(float *)(self + 0xb64);
-    v2.y = *(float *)(self + 0xb5c) + *(float *)(self + 0xb68);
-    v2.z = *(float *)(self + 0xb60) + *(float *)(self + 0xb6c);
-    v3.x = *(float *)(self + 0xb4c) + *(float *)(self + 0xb64);
-    v3.y = *(float *)(self + 0xb50) + *(float *)(self + 0xb68);
-    v3.z = *(float *)(self + 0xb54) + *(float *)(self + 0xb6c);
-    w.x = v1.x * lbl_8055A39C;
-    w.y = v1.y * lbl_8055A39C;
-    w.z = v1.z * lbl_8055A39C;
-    v2.x = v1.x * lbl_8055A39C;
-    v2.x = v2.x + 0;
-    v2.x = *(float *)(self + 0xb58) + *(float *)(self + 0xb64);
-    w.w = lbl_8055A360;
-    v3 = v3;
-    (void)v2; (void)v3;
-    out.w = lbl_8055A360;
+    mode = 0xff;
+    if (*(void **)(self + 0xaf0) != 0 && fn_801011B8(*(void **)(self + 0xaf0)) != 0) {
+        mode = *(unsigned char *)((char *)fn_801011B8(*(void **)(self + 0xaf0)) + 0xd);
+    }
+    if (mode != 4) {
+        f = lbl_8055A338 - *(float *)(self + 0xc24);
+        vscale(&v1, *(float *)(self + 0xc24));
+        vscale(&v2, f);
+        vscale(&v3, f);
+        vadd(&out, &v1, &v2);
+        vadd(&out, &out, &v3);
+    }
     out.y = lbl_8055A3B4;
     out.z = ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
+    out.w = lbl_8055A360;
+    w.w = lbl_8055A360;
+    w.x = v1.x; w.y = v1.y; w.z = v1.z;
 
-    v1.x = *(float *)(self + 0xb40) - *(float *)(self + 0xb4c);
-    v1.y = *(float *)(self + 0xb44) - *(float *)(self + 0xb50);
-    v1.z = *(float *)(self + 0xb48) - *(float *)(self + 0xb54);
-    v2.x = *(float *)(self + 0xb40) - *(float *)(self + 0xb58);
-    v2.y = *(float *)(self + 0xb44) - *(float *)(self + 0xb5c);
-    v2.z = *(float *)(self + 0xb48) - *(float *)(self + 0xb60);
-
+    vsub(&v1, self + 0xb40, self + 0xb4c);
+    vsub(&v2, self + 0xb40, self + 0xb58);
     out.x = (PSVECMag(&v1) + lbl_8055A398) * *(float *)(self + 0xc24);
     out.z = (PSVECMag(&v2) + lbl_8055A398) * *(float *)(self + 0xc24);
 
