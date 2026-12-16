@@ -18,12 +18,16 @@ typedef struct {
 } Sub;
 
 typedef struct {
-    int unk0;
+    char pad0[4];
     Sub *sub;
-    int *unk8;
-    char *unkc;
-    void *unk10;
-    char pad14[0x2a8];
+    void *unk8;
+    void *unkc;
+    char *unk10;
+    void *unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    char pad24[0x298];
     char *unk2bc;
     char *unk2c0;
 } Out;
