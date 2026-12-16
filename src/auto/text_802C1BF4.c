@@ -2,8 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern long long OSCheckStopwatch(void *p);
 extern unsigned long long __div2i(unsigned long long, unsigned int, unsigned int, unsigned int);
-extern long long fn_802322A0(void);
-extern long long fn_802322A0(void);
+extern void *fn_802322A0(void);
 extern unsigned char *fn_80059AB4(void);
 typedef struct CPUTime { unsigned int a, b; float c, d; unsigned char e; char pad[3]; float f; unsigned int g; } CPUTime;
 extern CPUTime *fn_8005E180(void);
@@ -31,20 +30,20 @@ void fn_802C1BF4(char *self)
     unsigned char idx;
     int obj;
     char st[0x48];
-    long long per;
+    CPUTime *ct;
+    unsigned char *mgr;
 
-    fn_802322A0();
-    per = 1000;
-    t1 = OSCheckStopwatch(self + 0x10) / (*(volatile unsigned int *)0x800000F8 >> 2) / per;
+    mgr = (unsigned char *)fn_802322A0();
+    t1 = OSCheckStopwatch(self + 0x10) / (*(volatile unsigned int *)0x800000F8 >> 2) / 1000;
     fn_80059AB4();
-    fn_8005E180();
+    ct = fn_8005E180();
     a = 0;
     b = 0;
     fn_80099774((void *)0, &a, &b);
     fn_802322A0();
-    fn_802345F8((void *)0, 0, a);
+    fn_802345F8(mgr, 0, a);
     fn_802322A0();
-    fn_802345F8((void *)0, 1, b);
+    fn_802345F8(mgr, 1, b);
     idx = *(unsigned char *)(self + 0x47);
     fn_80079DF0(lbl_804D8578, idx, st);
     fn_802C1A2C(self);
@@ -57,23 +56,24 @@ void fn_802C1BF4(char *self)
             }
         }
     } else {
-        fn_80232BEC((void *)0, 0x145c, -1);
+        fn_80232BEC(mgr, 0x145c, -1);
     }
     t2 = 0;
     if (t2 - t1 >= 0x1388 && *(unsigned char *)(self + 0x42) == 0 && *(unsigned char *)(self + 0x48) == 0) {
         *(unsigned char *)(self + 0x48) = 1;
-        fn_80232BEC((void *)0, 0x145f, -1);
+        fn_80232BEC(mgr, 0x145f, -1);
     }
     t2 = (long long)*(unsigned char *)(self + 0x43) * 0x1388 - 0x1388;
     if (t1 == t2) {
         OSReport(lbl_80483E60 + 0x105);
         if (*(unsigned char *)(self + 0x42) == 0) {
-            fn_80232BEC((void *)0, 0x1460, -1);
+            fn_80232BEC(mgr, 0x1460, -1);
         } else {
-            fn_80232BEC((void *)0, 0x1464, -1);
+            fn_80232BEC(mgr, 0x1464, -1);
         }
     }
     fn_802C18AC(self);
+    *(int *)(self + 0x4c);
     *(int *)(self + 0xcc) += 1;
     if (*(int *)(self + 0xcc) == 0x78) {
         *(int *)(self + 0xcc) += 1;
