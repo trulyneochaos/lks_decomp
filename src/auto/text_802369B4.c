@@ -27,18 +27,23 @@ static inline int IsValidPtrIf(const void *p)
            ((v & 0xFFFFC000) == 0xE0000000);
 }
 
+static inline int IsValidPtrSet(const void *p)
+{
+    return !IsValidPtrIf(p);
+}
+
 int fn_802369B4(char *self, int a, int b)
 {
     char buf[0x100];
     char *p;
-    int n;
+    char *name;
     float f;
+    int n = 0;
 
-    n = 0;
     p = fn_802803C0() + 0x2ec;
-    fn_80342710(p, a - 1);
-    strcpy(buf, p);
-    fn_802333CC((void *)fn_802322A0(), buf, -1, a - 1);
+    name = fn_80342710(p, a - 1);
+    strcpy(buf, name);
+    fn_802333CC(fn_802322A0(), buf, -1, a - 1);
     if (*(float *)(self + 0x1c) > lbl_8055C924) {
         if (!IsValidPtrIf(self + 0x19b0))
             Panic__Q24nw4r2dbFPCciPCce(lbl_804996AF, 0xd4, lbl_8049967C, self + 0x19b0);
@@ -47,7 +52,8 @@ int fn_802369B4(char *self, int a, int b)
         fn_80457D48(self + 0x19b0, buf, strlen(buf));
         f = lbl_8055C960 + *(float *)(self + 0x1c);
         n = (u32)(f / *(float *)(self + 0x1c));
-        return n;
+        if (n != 0) {
+        }
     }
     return n;
 }
