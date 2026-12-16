@@ -19,6 +19,20 @@
 // --- auto/text_803129BC.c
 #pragma push
 
+static inline int nw4rDbCheckPtrG3D(const void *ptr)
+{
+    unsigned int v = (unsigned int)ptr;
+
+    if (((v & 0xff000000u) + 0x80000000u) == 0) return 1;
+    if (((v & 0xff800000u) + 0x7f000000u) == 0) return 1;
+    if (((v & 0xf8000000u) + 0x70000000u) == 0) return 1;
+    if (((v & 0xff000000u) + 0x40000000u) == 0) return 1;
+    if (((v & 0xff800000u) + 0x3f000000u) == 0) return 1;
+    if (((v & 0xf8000000u) + 0x30000000u) == 0) return 1;
+    if (((v & 0xffffc000u) + 0x20000000u) == 0) return 1;
+    return 0;
+}
+
 #pragma pop
 
 // --- auto/text_80312D50.c
@@ -244,6 +258,91 @@ void fn_80312E84(unsigned int *self, unsigned char *unk, unsigned int count, int
         last = attr;
         unk += 12;
     }
+}
+
+void fn_80313034(unsigned int **outp, void **sec, void *posMtx, void *a)
+{
+    DrawEntry *out;
+    int i;
+    void *mdl;
+    int curable;
+    int n;
+    int ok;
+    float f = lbl_8055E440;
+
+    if (sec[0] != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556B4C);
+    mdl = (void *)((char *)sec[0] + 0x4c);
+    if ((unsigned int)mdl & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
+    if (mdl == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556B48);
+
+    curable = *(int *)((char *)mdl + 0x1c);
+    out = (DrawEntry *)fn_80327108();
+
+    for (i = 0; i < 0x200; i++) {
+        unsigned int id;
+        void *model;
+        void *mat;
+        unsigned char *u = (unsigned char *)sec;
+
+        if (u[0] != 4)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x1d3, lbl_8048B7D0 + 0xc8);
+        id = (u[5] << 8) | u[6];
+        model = (void *)fn_80336EEC(mdl, id);
+        if (a != 0) {
+            if (*(unsigned int *)((char *)a + 4) != 0) {
+                if (model == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+                ok = (*(unsigned char *)((char *)model + 0x4c) & 1) != 0;
+            } else {
+                if (model == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, &lbl_80554F24, &lbl_80556B54);
+                ok = ((*(unsigned int *)((char *)model + 0x14) >> 8) & 1) != 0;
+            }
+        } else {
+            if (model == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80497270, 0xa5, lbl_80497250);
+            ok = ((*(unsigned int *)((char *)model + 0x14) >> 8) & 1) != 0;
+        }
+        if (!ok)
+            goto next;
+        mat = (void *)fn_80337DA0(mdl, (u[3] << 8) | u[4]);
+        if (mat == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+        if (*(unsigned int *)((char *)a + 4) != 0)
+            ok = *(unsigned char *)((char *)mat + (model != 0 ? *(unsigned int *)((char *)model + 0xc) : 0)) != 0;
+        else
+            ok = (*(unsigned char *)((char *)mat + 0x4c) & 1) != 0;
+        if (!ok)
+            goto next;
+        out->cmd = (u[3] << 8) | u[4];
+        if (a != 0) {
+            out->idx = id;
+            out->w4 = (u[1] << 8) | u[2];
+            if (model == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
+            if (*(unsigned int *)((char *)model + 0x10) < (unsigned int)curable)
+                out->w0 = *(float *)((char *)posMtx + 0x2c + *(unsigned int *)((char *)model + 0x10) * 0x30);
+            else
+                out->w0 = f;
+            out->unka = u[7];
+        } else {
+            out->w0 = f;
+            out->w4 = id;
+            out->idx = 0;
+            out->unka = 0;
+        }
+    next:
+        out = (DrawEntry *)((char *)out + 0xc);
+        sec = sec + 1;
+    }
+    if (i < 0x200) {
+    } else {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x1ef, lbl_8048B7D0 + 0xf9);
+    }
+    *outp = (unsigned int *)out;
 }
 
 extern void LCQueueWait(unsigned long);
