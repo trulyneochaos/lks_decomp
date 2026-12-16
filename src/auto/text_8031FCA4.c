@@ -25,3 +25,63 @@ typedef struct ScnObj {
     void *mpChild[1];
     unsigned int mChildCount;
 } ScnObj;
+
+static inline void checkCallback(ScnObj *self, int timing, unsigned int param, void *pInfo)
+{
+    void *cb = self->mpFuncObjExec;
+    if (cb != 0 && (self->mCallbackExecOpMask & 1) && (self->mCallbackTiming & timing)) {
+        ((void (*)(void *, int, ScnObj *, unsigned int, void *))(*(void **)(*(char **)cb + 0xc)))(cb, timing, self, param, pInfo);
+    }
+}
+
+extern void fn_8031FB58(ScnObj *self, void *a, void *b);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void PSMTXConcat(float *a, float *b, float *c);
+extern char lbl_8048C6C0[];
+void fn_8031FCA4(ScnObj *self, unsigned int task, unsigned int param, void *pInfo)
+{
+    unsigned int p = param;
+    unsigned int i;
+
+    switch (task) {
+    case 1:
+        fn_8031FB58(self, (void *)param, pInfo);
+        break;
+    case 2:
+        ((void (*)(ScnObj *, void *, unsigned int *))(*(void **)((char *)self->vtbl + 0x30)))(self, pInfo, &p);
+        break;
+    case 3:
+        PSMTXConcat((float *)pInfo, &self->mtxLocal[0], &self->mtxWorld[0]);
+        break;
+    case 4:
+        for (i = 0; i < self->mChildCount; i++) {
+            ScnObj *c = (ScnObj *)self->mpChild[i];
+            ((void (*)(ScnObj *, unsigned int, unsigned int, void *))(*(void **)((char *)c->vtbl + 0xc)))(c, task, param, pInfo);
+        }
+        break;
+    case 5:
+        for (i = 0; i < self->mChildCount; i++) {
+            ScnObj *c = (ScnObj *)self->mpChild[i];
+            ((void (*)(ScnObj *, unsigned int, unsigned int, void *))(*(void **)((char *)c->vtbl + 0xc)))(c, 2, param, pInfo);
+        }
+        break;
+    case 8:
+        for (i = 0; i < self->mChildCount; i++) {
+            ScnObj *c = (ScnObj *)self->mpChild[i];
+            ((void (*)(ScnObj *, unsigned int, unsigned int, void *))(*(void **)((char *)c->vtbl + 0xc)))(c, 1, param, pInfo);
+        }
+        break;
+    case 0x10000:
+        if (self->dummy[0] == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C6C0, 0x311, lbl_8048C6C0 + 0xf);
+        }
+        self->dummy[0] = param;
+        break;
+    case 0x10001:
+        self->dummy[0] = 0;
+        break;
+    case 0x10003:
+        ((void (*)(ScnObj *, void *))(*(void **)((char *)self->vtbl + 0x3c)))(self, pInfo);
+        break;
+    }
+}
