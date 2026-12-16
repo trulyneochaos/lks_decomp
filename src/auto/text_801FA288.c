@@ -23,14 +23,15 @@ static inline float fn_801FA288_get(int type, float val)
         ret = val;
     } else {
         {
-            int lang = *(volatile int *)&lbl_805575D8;
-            int idx = type;
-            if (lang != 0) {
-                sprintf(buf, (char *)lbl_8049D6D8, lbl_80473900[idx]);
-                ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
-            } else {
-                sprintf(buf, (char *)lbl_8049D6D8, lbl_80473900[idx]);
-            }
+            const char *tab[4];
+            tab[0] = lbl_80473900[0];
+            tab[1] = lbl_80473900[1];
+            tab[2] = lbl_80473900[2];
+            tab[3] = lbl_80473900[3];
+            sprintf(buf, (char *)lbl_8049D6D8, tab[type]);
+        }
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf);
         }
         OSReport((char *)lbl_8049D6C8, buf);
         OSReport((char *)lbl_80555040);
