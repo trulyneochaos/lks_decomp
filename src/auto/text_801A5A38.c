@@ -34,17 +34,15 @@ extern int lbl_8055DB18;
 void fn_801A5A38(char *self)
 {
     void *obj, *res, *scene;
-    float f;
     float tmp[3];
     char buf[0x20];
     char name[0x30];
     int i, st;
 
-    fn_80169180();
-    scene = fn_80190C38(self);
+    scene = fn_80190C38(fn_80169180());
     fn_80198F30();
     fn_8005631C(self, 1);
-    obj = fn_80166CB8(*(void **)(self + 0x78), (int)lbl_8055DB18);
+    obj = fn_80166CB8(*(void **)(self + 0x78), lbl_8055DB18);
     if (obj != 0) {
         if (fn_801659F0(obj, 2) >= lbl_8055B6B8) {
             fn_801649F8(obj, lbl_80470BB0 + 0x14);
