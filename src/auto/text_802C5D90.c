@@ -30,7 +30,7 @@ extern RunStr lbl_8055675C_r;
 extern void *lbl_80557568;
 extern char lbl_80484138[];
 extern int fn_80081F30(void **);
-extern void fn_80081F90(void **, int);
+extern void fn_80081F90(void **, float);
 extern void *fn_8005631C(void *, int);
 extern int fn_8014D0B8(void *);
 extern int fn_8014D080(void *);
