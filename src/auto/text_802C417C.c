@@ -3,9 +3,9 @@
 
 typedef struct {
     int vt;
-    char pad4[0x0c];
-    char sub[0x10];
+    char pad4[0xc];
     char name[0x10];
+    char pad20[0x1c];
     int flags3c;
     float f40;
     char pad44[0x1c];
