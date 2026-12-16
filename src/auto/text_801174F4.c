@@ -3,11 +3,12 @@
 
 struct NodeInv {
     void *p;
-    char pad[2];
+    unsigned char pad0[4];
     unsigned char field5;
     unsigned char flag6;
-    char pad1[6];
-    int field_c;
+    float f8;
+    float field_c;
+    float f10;
 };
 
 struct SelfInv {
@@ -39,4 +40,64 @@ static struct NodeInv *getNode(struct SelfInv *self, int idx)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
     }
     return n->p ? (struct NodeInv *)n->p : 0;
+}
+
+void fn_801174F4(struct SelfInv *self, int idx, void *arg, unsigned char flag)
+{
+    int id;
+    int i;
+    int found;
+    struct NodeInv *n;
+    struct NodeInv **arr;
+    struct NodeInv *s;
+
+    id = fn_8007A5D0(self->unk540, arg);
+    n = self->nodes[idx];
+    if (n != 0) {
+        n->flag6 = 1;
+        n->field5 = flag;
+        if (id == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+        }
+        if ((void *)getNode(self, idx) != (void *)0) {
+            n->p = (void *)id;
+        }
+    } else {
+        if (id == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
+        }
+        s = (struct NodeInv *)id;
+        found = 0;
+        for (i = 0; i < 0x20; i++) {
+            if (self->sorted[i] == 0) {
+                continue;
+            }
+            if (((struct NodeInv *)getNode(self, i))->field_c == s->field_c) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found) {
+            s = (struct NodeInv *)fn_800733DC(0x44, self->unk820);
+            if (s != 0) {
+                s->p = 0;
+                self->nodes[idx] = s;
+                if (s != 0) {
+                    s->flag6 = 0;
+                    s->field_c = 0;
+                    *(float *)((char *)s + 0x10) = lbl_8055A29C;
+                    *(float *)((char *)s + 0xc) = lbl_8055A29C;
+                    *(float *)((char *)s + 0x8) = lbl_8055A29C;
+                    s->field5 = 1;
+                    s->flag6 = 1;
+                    s->field5 = flag;
+                    s->p = (void *)id;
+                }
+                arr = self->sorted;
+                arr[self->count_a40] = s;
+                self->count_a40++;
+                qsort(self->sorted, 0x20, 4, (int (*)(const void *, const void *))fn_8011785C);
+            }
+        }
+    }
 }
