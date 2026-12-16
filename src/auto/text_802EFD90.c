@@ -33,6 +33,11 @@ extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXBegin(int, int, int);
 
+static char *read_tbl_entry(int idx)
+{
+    return *(char **)((char *)lbl_80487A24 + idx * 8);
+}
+
 void fn_802EFD90(char *self)
 {
     unsigned short h, w;
@@ -71,15 +76,17 @@ void fn_802EFD90(char *self)
         for (i = 0; i < count; i++) {
             color = *(unsigned int *)(self + 0x90);
             alpha = *(unsigned int *)(self + 0xa4);
-            kcolor2[0] = color;
-            kcolor2[1] = color;
-            kcolor2[2] = color;
-            kcolor2[3] = alpha;
             kcolor1[0] = color;
             kcolor1[1] = color;
             kcolor1[2] = color;
             kcolor1[3] = alpha;
-            GXSetTevKColor(0, kcolor1);
+            color = *(unsigned int *)(self + 0x90);
+            alpha = *(unsigned int *)(self + 0xa4);
+            kcolor2[0] = color;
+            kcolor2[1] = color;
+            kcolor2[2] = color;
+            kcolor2[3] = alpha;
+            (void)GXSetTevKColor(0, kcolor2);
             fn_80096650(pos, lbl_8055E234, lbl_8055E234, lbl_8055E238, lbl_8055E238);
             fn_80096650(tex, lbl_8055E234, lbl_8055E234,
                         (float)h + *(float *)(p + i * 0xc + 4),
@@ -95,7 +102,7 @@ void fn_802EFD90(char *self)
             GXSetVtxAttrFmt(7, 11, 1, 5, 0);
             GXSetTevKAlphaSel(0, 28);
             z = lbl_8055E240;
-            GXBegin(0x80, 7, 4);
+            GXBegin(128, 7, 4);
             fn_802EEBB0(pos[0], pos[1], z);
             GXFIFO = ca;
             fn_802EEBC4(tex[0], tex[1]);
