@@ -254,6 +254,7 @@ extern const char lbl_804CB8B4[];
 extern int L2CA_DisconnectReq(void *);
 extern char lbl_804CB870[];
 extern void btm_sec_mx_access_request(unsigned char *, unsigned short, int, int, int, void *, void *);
+int hidh_sec_check_complete_term(unsigned char, unsigned char *);
 extern const char lbl_804CBD00[], lbl_804CBD34[];
 extern unsigned char *l2cu_find_rcb_by_psm(int);
 extern const char lbl_804CBFB0[], lbl_804CBFD0[];
@@ -2380,6 +2381,51 @@ int hidh_proc_repage_timeout(int *p_tle)
     (*(void (**)(int, int, int, int))(hh_cb + 0x340))(
         (unsigned char)(((S402F60_ *)hh_cb)[((int *)((char *)p_tle + 0x10))[0] & 0xff].x1[1]), 2, 0, 0);
     return 0;
+}
+
+void hidh_sec_check_complete_orig(unsigned char *bd_addr, void *p_ref_data, int res)
+{
+    unsigned char *p_hcon = (unsigned char *)hh_cb + ((unsigned char *)p_ref_data - hh_cb);
+    int idx = ((unsigned char *)p_ref_data - hh_cb) / 0x34;
+    char *msg = lbl_804CB870;
+
+    if (!res && p_hcon[0x10] == 6) {
+        if (hh_cb[0x401] >= 4)
+            ((void (*)(int, const char *))LogMsg_0)(0x1e0003, msg + 0x180);
+        *(unsigned short *)(p_hcon + 0x1a) = 0;
+        if (!(*(unsigned short *)(p_hcon + 0x16) = L2CA_ConnectReq(0x13, p_hcon + 0x14))) {
+            if (hh_cb[0x401] >= 2)
+                ((void (*)(int, const char *))LogMsg_0)(0x1e0001, msg + 0x1a0);
+            if (hh_cb[0x401] >= 4)
+                ((void (*)(int, const char *))LogMsg_0)(0x1e0003, msg + 0x44);
+            if (*(unsigned short *)(p_hcon + 0x14) == 0 && *(unsigned short *)(p_hcon + 0x16) == 0) {
+                p_hcon[0x10] = 0;
+            } else {
+                p_hcon[0x10] = 5;
+                if (*(unsigned short *)(p_hcon + 0x16) != 0)
+                    L2CA_DisconnectReq((void *)*(unsigned short *)(p_hcon + 0x16));
+                if (*(unsigned short *)(p_hcon + 0x14) != 0)
+                    L2CA_DisconnectReq((void *)*(unsigned short *)(p_hcon + 0x14));
+            }
+            (*(void (**)(int, int, int, int))(hh_cb + 0x340))(idx, 1, 0x200, 0);
+            return;
+        }
+        p_hcon[0x10] = 2;
+    }
+    if (res && p_hcon[0x10] == 6) {
+        *(unsigned short *)(p_hcon + 0x1a) = 0xf;
+        if (hh_cb[0x401] >= 4)
+            ((void (*)(int, const char *))LogMsg_0)(0x1e0003, msg + 0x44);
+        if (*(unsigned short *)(p_hcon + 0x14) == 0 && *(unsigned short *)(p_hcon + 0x16) == 0) {
+            p_hcon[0x10] = 0;
+        } else {
+            p_hcon[0x10] = 5;
+            if (*(unsigned short *)(p_hcon + 0x16) != 0)
+                L2CA_DisconnectReq((void *)*(unsigned short *)(p_hcon + 0x16));
+            if (*(unsigned short *)(p_hcon + 0x14) != 0)
+                L2CA_DisconnectReq((void *)*(unsigned short *)(p_hcon + 0x14));
+        }
+    }
 }
 
 extern const char lbl_804CBB60[], lbl_804CBB90[];
