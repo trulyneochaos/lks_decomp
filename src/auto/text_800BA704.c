@@ -21,6 +21,11 @@ typedef struct Obj800BA704 {
 } Obj800BA704;
 #pragma cplusplus on
 typedef unsigned char u8;
+#define VT50(p) (((void **)(*(void ***)(p)))[0x50 / 4])
+#define VT38(p) (((void **)(*(void ***)(p)))[0x38 / 4])
+#define VT44(p) (((void **)(*(void ***)(p)))[0x44 / 4])
+#define VT48(p) (((void **)(*(void ***)(p)))[0x48 / 4])
+#define VT20(p) (((void **)(*(void ***)(p)))[0x20 / 4])
 typedef unsigned short u16;
 
 extern char *fn_80059AB4(void);
