@@ -41,14 +41,29 @@ static inline void vscale(void *v, float s)
     p->xy = p->xy * s;
     p->z *= s;
 }
+static inline void vcopy(void *outp, const void *a)
+{
+    VPadPsa *o = (VPadPsa *)outp;
+    const VPadPsa *s = (const VPadPsa *)a;
+    o->xy = s->xy;
+    o->z = ((const Vec3 *)a)->z;
+}
+static inline void vsum3(void *outp, void *a, void *b, void *c, float s1, float s2, float s3)
+{
+    Vec3 t1, t2, t3;
+    vscale(&t1, s1);
+    vscale(&t2, s2);
+    vscale(&t3, s3);
+    vadd(&t1, &t1, &t2);
+    vadd(outp, &t1, &t3);
+}
 
 
 
 void fn_8011B6C8(char *self)
 {
     Vec3 v1, v2, v3;
-    Vec4 w;
-    Vec4 out;
+    Vec4 w, out;
     char *o;
     float f;
     unsigned char mode;
