@@ -106,7 +106,7 @@ extern "C" void fn_80388504(void *, char *, int);
 extern "C" char *GetTexMapAry__Q34nw4r3lyt8MaterialFv(char *);
 extern "C" char *GetTexCoordGenAry__Q34nw4r3lyt8MaterialFv(char *);
 extern "C" void SetSize__Q44nw4r3lyt6detail11TexCoordAryFUc(void *, unsigned char);
-void fn_80389A88(char *self, char *src)
+extern "C" void fn_80389A88(char *self, char *src)
 {
     char *mat;
     unsigned int idx;
