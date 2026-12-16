@@ -100,11 +100,8 @@ void fn_80080CA8(char *self, char *p)
         sc = fn_8027F524(base + 0x234);
         ((void (*)(void *, void *))((void **)(*(void **)(p + 0x20)))[3])(p, (void *)sa);
         fn_8027FBE4(base + 0xc);
-        ((void (*)(void *, void *))((void **)(*(void **)(p + 0x20)))[3])(p, (void *)sb);
-        fn_8027F550(base + 0x1a4, (float *)sb);
-        ((void (*)(void *, void *))((void **)(*(void **)(p + 0x20)))[3])(p, (void *)sc);
-        fn_8027F550(base + 0x234, (float *)sc);
-        fn_8027F550(base + 0xc, (float *)sa);
+        { void *r = ((void *(*)(void *, void *))((void **)(*(void **)(p + 0x20)))[3])(p, (void *)sb); fn_8027F550(base + 0x1a4, r); }
+        { void *r = ((void *(*)(void *, void *))((void **)(*(void **)(p + 0x20)))[3])(p, (void *)sc); fn_8027F550(base + 0x234, r); }
         if (*(int *)(self + 0x2c) != 0) {
             *(char **)(*(char **)(self + 0x30)) = base + 0xc;
             if (!(*(unsigned int *)(self + 0x2c) <= 1))
