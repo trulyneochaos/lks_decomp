@@ -6,6 +6,7 @@ typedef struct Vec4 { float x, y, z, w; } Vec4;
 extern unsigned char lbl_80557039;
 extern float lbl_80557678;
 extern float lbl_804D9980[];
+extern float lbl_80554F9C;
 
 extern void *fn_80064C80(void *p, int a);
 extern void *fn_80090FAC(void);
