@@ -36,14 +36,18 @@ extern void *fn_801571A4(void);
 extern void fn_80157AA0(void *, void *, char *, int, void *);
 extern void dtor_80083214(void *, int);
 extern char lbl_80475E6B[];
+typedef struct {
+    int x, y, z;
+} V3;
 void fn_802232E8(char *self)
 {
     void *obj;
     void *mgr;
-    int i;
     float a, b;
     char *s1;
     char *s2;
+    unsigned char *p;
+    int v;
 
     obj = fn_80166CB8(*(void **)(self + 0x78), 0x12);
     mgr = fn_8019BAA0();
@@ -56,18 +60,17 @@ void fn_802232E8(char *self)
             fn_8005EF80();
             *(unsigned char *)(self + 0x8a) = 0;
         } else {
-            switch (*(unsigned char *)(self + 0x7e)) {
-            case 0:
-                fn_80164D88(obj, 3, lbl_8055C6D8, 1, 1);
-                break;
-            case 1:
+            if (*(unsigned char *)(self + 0x7e) == 1) {
                 fn_80164BD8(obj, 0, s1);
+                v = 0;
                 fn_80164D88(obj, 0, lbl_8055C6D8, 1, 1);
-                break;
-            case 2:
+            } else if (*(unsigned char *)(self + 0x7e) == 2) {
                 fn_80164BD8(obj, 0, s2);
-                break;
-            case 3:
+                v = 0;
+            } else if (*(unsigned char *)(self + 0x7e) == 0) {
+                fn_80164D88(obj, 3, lbl_8055C6D8, 1, 1);
+                v = 0;
+            } else if (*(unsigned char *)(self + 0x7e) == 3) {
                 fn_802236CC(self);
                 *(int *)(self + 0x10) = 0;
                 goto end;
@@ -90,8 +93,9 @@ void fn_802232E8(char *self)
             }
         } else if (*(unsigned char *)(self + 0x7e) == 0) {
             if (fn_80164EB8(obj, 3) != 0) {
-                fn_8004CCE0(self + 0x20, lbl_8055C6C4, lbl_8055C6C4, lbl_8055C6C4);
-                fn_8029FA08(self, 0x12, 0, s2, 0, 3, self + 0x2c, lbl_8055C6D8);
+                fn_8029FA08(self, 0x12, 0, s2, 0, 3,
+                            fn_8004CCE0(self + 0x20, lbl_8055C6C4, lbl_8055C6C4, lbl_8055C6C4),
+                            lbl_8055C6D8);
                 *(int *)(self + 0x10) = 3;
             }
         }
@@ -104,23 +108,21 @@ void fn_802232E8(char *self)
         goto end;
     fn_8004AF20(self + 0x50);
     if (*(unsigned char *)(self + 0x7f) == 1) {
-        void *q;
         fn_80059AB4();
-        q = (void *)fn_80095E60();
-        fn_80058F20(q, self + 0x50);
+        p = (unsigned char *)fn_80095E60();
+        fn_80058F20(p, self + 0x50);
         fn_8004AF20(self + 0x44);
-        fn_80058E8C(q, self + 0x44);
+        fn_80058E8C(p, self + 0x44);
         fn_8009897C(self + 0x38, self + 0x44, self + 0x50);
         fn_801AA290(self + 0x38, self + 0x38);
         fn_801AA2EC(self + 0x38, lbl_8055C6EC);
         fn_80192B14(self + 0x50, self + 0x38);
         *(float *)(self + 0x54) = *(float *)(self + 0x54) - lbl_8055C6F0;
     } else {
-        void *p;
         fn_80198F30();
-        p = fn_80056288();
+        p = (unsigned char *)fn_80056288();
         if (p != 0) {
-            (*(void (**)(void *, void *))(*(int *)p + 0x18))(p, self + 0x50);
+            (*(void (**)(unsigned char *, char *))(*(int *)p + 0x18))(p, self + 0x50);
             *(int *)(self + 0x14) = *(int *)(self + 0x50);
             *(int *)(self + 0x18) = *(int *)(self + 0x54);
             *(int *)(self + 0x1c) = *(int *)(self + 0x58);
