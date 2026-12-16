@@ -28,12 +28,12 @@ void fn_802E1BB4(char *self)
             *(unsigned char *)(self + 8) = 1;
             p = *(char **)(obj + 0x10);
             obj = *(char **)(p + 0x10);
-            *(int *)(self + 0x10) = (*(int (**)(char *, char *, int))(*(char **)obj + 0x3c))(obj, &lbl_804867A0[0], 1);
-            *(int *)(self + 0x14) = (*(int (**)(char *, char *, int))(*(char **)obj + 0x3c))(obj, &lbl_804867A0[6], 1);
-            *(int *)(self + 0x18) = (*(int (**)(char *, char *, int))(*(char **)obj + 0x3c))(obj, &lbl_804867A0[0x16], 1);
-            *(int *)(self + 0x1c) = (*(int (**)(char *, char *, int))(*(char **)obj + 0x3c))(obj, &lbl_804867A0[0x21], 1);
-            *(int *)(self + 0x20) = (*(int (**)(char *, char *, int))(*(char **)obj + 0x3c))(obj, &lbl_804867A0[0x2e], 1);
-            *(int *)(self + 0x24) = (*(int (**)(char *, char *, int))(*(char **)obj + 0x3c))(obj, &lbl_804867A0[0x3a], 1);
+            *(int *)(self + 0x10) = ((int (*)(char *, char *, int))((void **)*(void **)obj)[0x3c / 4])(obj, &lbl_804867A0[0], 1);
+            *(int *)(self + 0x14) = ((int (*)(char *, char *, int))((void **)*(void **)obj)[0x3c / 4])(obj, &lbl_804867A0[6], 1);
+            *(int *)(self + 0x18) = ((int (*)(char *, char *, int))((void **)*(void **)obj)[0x3c / 4])(obj, &lbl_804867A0[0x16], 1);
+            *(int *)(self + 0x1c) = ((int (*)(char *, char *, int))((void **)*(void **)obj)[0x3c / 4])(obj, &lbl_804867A0[0x21], 1);
+            *(int *)(self + 0x20) = ((int (*)(char *, char *, int))((void **)*(void **)obj)[0x3c / 4])(obj, &lbl_804867A0[0x2e], 1);
+            *(int *)(self + 0x24) = ((int (*)(char *, char *, int))((void **)*(void **)obj)[0x3c / 4])(obj, &lbl_804867A0[0x3a], 1);
         }
     }
     if (*(unsigned char *)(self + 8) == 0) {
