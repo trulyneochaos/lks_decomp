@@ -670,6 +670,7 @@ typedef struct OSSramControl {
     int sync;
 } OSSramControl;
 
+
 extern OSSramControl Scb_804F10A0;
 int UnlockSram(int, int);
 int OSDisableInterrupts(void);
@@ -1487,6 +1488,73 @@ void __OSInitSram(void)
         UnlockSram(1, 0x14);
     } else {
         UnlockSram(0, 0x14);
+    }
+}
+
+int UnlockSram(int commit, int offset)
+{
+    unsigned char* p;
+    unsigned short* c16;
+    int i;
+
+    if (commit == 0) {
+        if ((Scb_804F10A0.offset & 3) > 2) {
+            Scb_804F10A0.offset &= ~3;
+        }
+        if (Scb_804F10A0.offset == 0) {
+            memset(&Scb_804F10A0, 0, 0x14);
+            Scb_804F10A0.sram.settings.checksum = 0xffff;
+        } else if (Scb_804F10A0.offset == 1) {
+            Scb_804F10A0.sram.settings.wireless = Scb_804F10A0.sram.settings.offset;
+        } else {
+            Scb_804F10A0.sram.settings.offset = Scb_804F10A0.sram.settings.wireless;
+        }
+        c16 = &Scb_804F10A0.sram.settings.offset;
+        p = (unsigned char*)c16;
+        p -= 2;
+        for (i = 0; i < 4; i++) {
+            c16[i] = ~(p[2 * i] + p[2 * i + 1]);
+        }
+        if (offset == 0) {
+            Scb_804F10A0.sram.settings.checksum = ~Scb_804F10A0.sram.settings.checksum;
+        }
+        Scb_804F10A0.sync = 0;
+        Scb_804F10A0.locked = 0;
+        Scb_804F10A0.offset = offset;
+        return 1;
+    } else {
+        int result;
+        int err;
+
+        if (offset != 0 && Scb_804F10A0.offset < (unsigned int)offset) {
+            Scb_804F10A0.offset = offset;
+        }
+        if (Scb_804F10A0.offset <= 0x14 &&
+            !((Scb_804F10A0.sram.settings.offset & 0xffe) == 0x5000 ||
+              Scb_804F10A0.sram.settings.offset == 0xc000)) {
+            Scb_804F10A0.sram.settings.offset = 0;
+        }
+        err = !EXILock(0, 1, WriteSramCallback);
+        if (err) {
+            result = 0;
+        } else if (!EXISelect(0, 1, 3)) {
+            EXIUnlock(0);
+            result = 0;
+        } else {
+            unsigned cmd = 0xa0000000 | (Scb_804F10A0.offset * 64 + 0x100);
+            int err2 = !EXIImm(0, &cmd, 4, 1, 0);
+            err2 |= !EXISync(0);
+            err2 |= !EXIImmEx(0, (unsigned char*)&Scb_804F10A0 + Scb_804F10A0.offset,
+                              64 - Scb_804F10A0.offset, 1);
+            err2 |= !EXIDeselect(0);
+            EXIUnlock(0);
+            result = !err2;
+        }
+        Scb_804F10A0.sync = result;
+        if (result) {
+            Scb_804F10A0.offset = 64;
+        }
+        return result;
     }
 }
 
