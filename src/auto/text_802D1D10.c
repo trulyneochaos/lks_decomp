@@ -1,2 +1,41 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
+typedef struct { float x, y, z; } Vec3;
+typedef struct {
+    char pad[12];
+    unsigned id;
+    int state;
+    int unk14;
+    char menu[0x60];
+    void *handle;
+    unsigned items[64];
+    int unk17c;
+    char pad180[0x108];
+    int unk288;
+    Vec3 positions[50];
+    float unk4e4;
+} Menu;
+extern char lbl_804D8578[], lbl_804859F3[], lbl_804AD0C8[];
+extern float lbl_8055DB1C;
+extern void OSReport(const char *, ...);
+extern int fn_80166CB8();
+extern int fn_80168024();
+extern int fn_802D1C60();
+extern int fn_80271B5C();
+extern int fn_80079CF8();
+extern int fn_8019DF38();
+extern int fn_800AEE70();
+extern int fn_800B6C44();
+extern void *fn_8019BAA0();
+extern int fn_80191284();
+extern int fn_80059AB4();
+extern int fn_8005EF44();
+extern int fn_8019C0B4();
+extern int fn_802D1A88();
+extern int fn_8019E5D0();
+extern void *fn_8008FB58();
+extern int fn_802D19A0();
+extern int fn_802D19A8();
+extern int fn_80198F30();
+extern void *fn_8005631C();
+extern int fn_802D1CBC();
 // split_file divides it into the game's real files (file_status shows its range).
