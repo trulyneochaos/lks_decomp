@@ -14,17 +14,18 @@ static inline void emit(Entry *e, float v) {
     }
 }
 
-void fn_80123300(float *src, Entry *e) {
-    emit(&e[0], src[0]);
-    emit(&e[1], src[1]);
-    emit(&e[2], src[2]);
-    emit(&e[3], src[3]);
-    emit(&e[4], src[4]);
-    emit(&e[5], src[5]);
-    emit(&e[6], src[6]);
-    emit(&e[7], src[7]);
-    emit(&e[8], src[8]);
-    emit(&e[9], src[9]);
-    emit(&e[10], src[10]);
-    emit(&e[11], src[11]);
+int fn_80123300(float *src, Entry *e)
+{
+  emit(&e[0], src[0]);
+  emit(&e[1], src[1]);
+  emit(&e[2], src[2]);
+  emit(&e[3], src[3]);
+  emit(&e[4], src[4]);
+  emit(&e[5], src[5]);
+  emit(&e[6], src[6]);
+  emit(&e[7], src[7]);
+  emit(&e[8], src[8]);
+  emit(&e[9], src[9]);
+  emit(&e[10], src[10]);
+  emit(&e[11], src[11]);
 }
