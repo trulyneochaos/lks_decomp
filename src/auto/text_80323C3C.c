@@ -16,6 +16,14 @@ typedef struct {
     char pad[3];
     TexEntry e[8];
 } TexCache;
+static inline int fn_80323C3C_same(unsigned int *t, unsigned int *s, int n)
+{
+    int k;
+    for (k = 0; k < n; k++)
+        if (t[k] != s[k])
+            return 0;
+    return 1;
+}
 #pragma use_lmw_stmw on
 
 void fn_80323C3C(int *param_1)
