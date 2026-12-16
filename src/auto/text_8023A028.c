@@ -51,11 +51,11 @@ typedef struct {
     float m_15c;
     float m_160;
     float m_164;
-    unsigned char m_168[0x40];
+    char m_168[0x40];
     unsigned char **m_1a8;
     int *m_1ac;
     int *m_1b0;
-    unsigned char m_1b4[0x40];
+    char m_1b4[0x40];
     int m_cnt;
 } Msg2;
 
