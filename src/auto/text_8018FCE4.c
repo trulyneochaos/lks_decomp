@@ -28,7 +28,7 @@ extern void fn_800F7C90(void *);
 extern void fn_800F74D8(void *);
 extern unsigned int fn_800FA060(void);
 extern void fn_800F77FC(void *);
-extern void fn_80158654(void);
+extern void fn_80158654(int, int);
 extern void fn_8015A194(void);
 extern char *fn_80059AB4(void);
 extern void fn_80090738(void *, int);
