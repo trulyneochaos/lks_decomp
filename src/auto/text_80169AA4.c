@@ -8,7 +8,7 @@ void fn_80236590(void *p, int flag);
 struct V1 { virtual void v0(); virtual void v1(); virtual void v5(int); virtual void v3(int); virtual void v4(); virtual void v2(); };
 struct V2 { virtual void v0(); virtual void v1(); virtual void v5(int); virtual void v3(int); virtual void v4(); virtual void v2(); };
 struct V3 { virtual void v0(); virtual void v1(); virtual void v5(int); virtual void v3(int); virtual void v4(); virtual void v2(); };
-struct Big { V1 v1; int pad1[39]; V2 v2; int pad2[15]; V3 v3; int pad3[0x1a3e]; V3 v4; };
+struct Big { V1 v1; int pad1[39]; V2 v2; int pad2[15]; V3 v3; int pad3[0x1a50]; V3 v4; };
 #pragma cplusplus reset
 
 #pragma cplusplus on
