@@ -267,19 +267,20 @@ extern char lbl_804DFA18[];
 extern char lbl_804DFA08[];
 void fn_8027C79C(char *self)
 {
-    int (*fp)(void *, int);
+    int (*fp)(void *, int, void *);
     char *p;
     void (**vt)(void *, void *);
+    char *base;
 
     if (*(void **)(self + 0xec) != 0) {
         fn_80299C8C(*(void **)(self + 0xec));
         fn_80299908(*(void **)(self + 0xec));
-        fp = *(int (**)(void *, int))(self + 0xdc);
+        fp = *(int (**)(void *, int, void *))(self + 0xdc);
         *(void **)(self + 0xec) = 0;
         *(char *)(self + 0x35) = 0;
         *(char *)(self + 0x36) = 0;
         if (fp != 0) {
-            fp(self, 0);
+            fp(self, 0, *(void **)(self + 0xe0));
         }
         p = *(char **)(self + 0xe4);
         if (p != 0) {
@@ -289,23 +290,25 @@ void fn_8027C79C(char *self)
         if (*(unsigned char *)(self + 0x37) != 0) {
             *(char *)(self + 0x37) = 0;
             if (lbl_80557AB8 == 0) {
-                *(volatile int *)(lbl_804DFA18 + 8) = 0;
-                *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
-                *(volatile int *)(lbl_804DFA18 + 0) = 0;
-                *(volatile int *)(lbl_804DFA18 + 4) = 0;
-                *(volatile char **)(lbl_804DFA18 + 8) = lbl_804DFA18 + 8;
-                *(volatile char **)(lbl_804DFA18 + 0xc) = lbl_804DFA18 + 8;
-                lbl_804DFA18[0x10] = 0;
-                *(volatile int *)(lbl_804DFA18 + 0x14) = 0;
-                __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
-                *(unsigned char *)lbl_80557AB8 = 1;
+                base = lbl_804DFA18;
+                *(volatile int *)(base + 8) = 0;
+                *(volatile int *)(base + 0xc) = 0;
+                *(volatile int *)(base + 0x0) = 0;
+                *(volatile int *)(base + 4) = 0;
+                *(volatile char **)(base + 8) = base + 8;
+                *(volatile char **)(base + 0xc) = base + 8;
+                base[0x10] = 0;
+                *(volatile int *)(base + 0x14) = 0;
+                __register_global_object(base, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
+                lbl_80557AB8 = 1;
             }
+            base = lbl_804DFA18;
             if (self == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
             }
-            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DFA18 + 4, self + 0xf4);
+            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(base + 4, self + 0xf4);
             if (self != 0) {
-                FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, self);
+                FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(base, self);
             }
         }
     }
@@ -356,6 +359,7 @@ extern void FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(void *, void *);
 void fn_8027C924(char *self, int kind, char *unit)
 {
     int flag;
+    char *base;
 
     if (unit == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047A358, 0x219, lbl_8047A358 + 0x65);
@@ -390,6 +394,51 @@ void fn_8027C924(char *self, int kind, char *unit)
     *(char *)(unit + 0x36) = 0;
     *(char *)(unit + 0x37) = 0;
     if (lbl_80557AB8 == 0) {
+        base = lbl_804DFA18;
+        *(volatile int *)(base + 8) = 0;
+        *(volatile int *)(base + 0xc) = 0;
+        *(volatile int *)(base + 0) = 0;
+        *(volatile int *)(base + 4) = 0;
+        *(volatile char **)(base + 8) = base + 8;
+        *(volatile char **)(base + 0xc) = base + 8;
+        base[0x10] = 0;
+        *(volatile int *)(base + 0x14) = 0;
+        __register_global_object(base, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, base);
+        lbl_80557AB8 = 1;
+    }
+    base = lbl_804DFA18;
+    if (unit == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
+    }
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(base + 4, unit + 0xf4);
+    if (unit != 0) {
+        FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(base, unit);
+    }
+}
+
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void **, void *);
+extern int fn_8028063C(void *);
+extern void fn_8027DE54(void);
+extern void fn_803C7660(int, int, int);
+extern int fn_8029BF08(void *, int, int, int, void *, void *);
+extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
+void fn_8027C924(char *, int, char *);
+void fn_8027BD0C(char *, int, int);
+void fn_8027CACC(int a, int b, int priority, int c, int d)
+{
+    char *node;
+    int valid;
+
+    valid = 0;
+    node = 0;
+    if (priority >= 0 && priority <= 0xff) {
+        valid = 1;
+    }
+    if (!valid) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047A358, 0x254, lbl_8047A358 + 0x89, priority, 0, 0xff);
+    }
+    if (lbl_80557AB8 == 0) {
         *(volatile int *)(lbl_804DFA18 + 8) = 0;
         *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
         *(volatile int *)(lbl_804DFA18 + 0) = 0;
@@ -399,20 +448,84 @@ void fn_8027C924(char *self, int kind, char *unit)
         lbl_804DFA18[0x10] = 0;
         *(volatile int *)(lbl_804DFA18 + 0x14) = 0;
         __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
-        *(unsigned char *)lbl_80557AB8 = 1;
+        lbl_80557AB8 = 1;
     }
-    if (unit == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
+    node = (char *)fn_8028063C(lbl_804DFA18);
+    if (node != 0) {
+        fn_8027DE54();
+        Init__Q44nw4r3snd6detail8LfoParamFv(node + 0x1c);
+        *(int *)(node + 0x2c) = 0;
+        *(float *)(node + 0x30) = lbl_8055CEF0;
+        *(char *)(node + 0x35) = 0;
+        *(char *)(node + 0x36) = 0;
+        *(char *)(node + 0x37) = 0;
+        *(char *)(node + 0xbc) = 0;
+        *(char *)(node + 0xbd) = 0;
+        *(short *)(node + 0xbe) = 0;
+        *(short *)(node + 0xc0) = 0;
+        *(int *)(node + 0xec) = 0;
+        *(int *)(node + 0xf4) = 0;
+        *(int *)(node + 0xf8) = 0;
+    } else {
+        fn_803C7660(0, 0, 0);
     }
-    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DFA18 + 4, unit + 0xf4);
-    if (unit != 0) {
-        FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, unit);
+    {
+        void *itp = lbl_804DFA18 + 8;
+        if (node == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
+        }
+        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(lbl_804DFA18 + 4, &itp, node + 0xf4);
     }
+    if (node == 0) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047A358, 0x259, lbl_8047A358 + 0xcb);
+        return;
+    }
+    *(char *)(node + 0x37) = 1;
+    if (fn_8029BF08(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), a, b, priority, (void *)fn_8027C924, node) == 0) {
+        if (lbl_80557AB8 == 0) {
+            *(volatile int *)(lbl_804DFA18 + 8) = 0;
+            *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
+            *(volatile int *)(lbl_804DFA18 + 0) = 0;
+            *(volatile int *)(lbl_804DFA18 + 4) = 0;
+            *(volatile char **)(lbl_804DFA18 + 8) = lbl_804DFA18 + 8;
+            *(volatile char **)(lbl_804DFA18 + 0xc) = lbl_804DFA18 + 8;
+            lbl_804DFA18[0x10] = 0;
+            *(volatile int *)(lbl_804DFA18 + 0x14) = 0;
+            __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
+            lbl_80557AB8 = 1;
+        }
+        if (node == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F24, 0x233, lbl_804A8F00);
+        }
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DFA18 + 4, node + 0xf4);
+        if (node != 0) {
+            FreeImpl__Q44nw4r3snd6detail8PoolImplFPv(lbl_804DFA18, node);
+        }
+        return;
+    }
+    *(int *)(node + 0xec) = 0;
+    fn_8027BD0C(node, c, d);
 }
 
 #pragma pop
 
 // --- auto/text_8027CACC.c
 #pragma push
-
+extern void __register_global_object(void *, void *, void *, void *);
+extern void __dt__Q44nw4r3snd6detail14ChannelManagerFv(void *, int);
+extern char lbl_804DFA18[];
+extern char lbl_804DFA08[];
+static inline void InitChannelManager(void)
+{
+    *(volatile int *)(lbl_804DFA18 + 8) = 0;
+    *(volatile int *)(lbl_804DFA18 + 0xc) = 0;
+    *(volatile int *)(lbl_804DFA18 + 0) = 0;
+    *(volatile int *)(lbl_804DFA18 + 4) = 0;
+    *(volatile char **)(lbl_804DFA18 + 8) = lbl_804DFA18 + 8;
+    *(volatile char **)(lbl_804DFA18 + 0xc) = lbl_804DFA18 + 8;
+    lbl_804DFA18[0x10] = 0;
+    *(volatile int *)(lbl_804DFA18 + 0x14) = 0;
+    __register_global_object(lbl_804DFA18, (void *)__dt__Q44nw4r3snd6detail14ChannelManagerFv, lbl_804DFA08, lbl_804DFA18);
+    lbl_80557AB8 = 1;
+}
 #pragma pop
