@@ -27,9 +27,11 @@ typedef struct Node2 {
 typedef struct Wrap Wrap;
 struct Wrap {
     void *vtable;
-    int count;
     Node *head;
-    Node *tail;
+    union {
+        Node *tail;
+        int taili;
+    };
 };
 extern void *memset(void *dst, int val, unsigned long n);
 
