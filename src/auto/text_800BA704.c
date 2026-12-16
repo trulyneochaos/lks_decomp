@@ -19,3 +19,4 @@ typedef struct Obj800BA704 {
     char pad24[0x10];
     void *sub;
 } Obj800BA704;
+#pragma cplusplus on
