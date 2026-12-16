@@ -981,7 +981,7 @@ extern void OSInitThreadQueue(void *);
 extern void IPCiProfQueueReq(void *, int);
 static inline int IpcRespFull_(IpcRespQ_t *q)
 {
-    unsigned n;
+    int n;
     if (q->b < q->a)
         n = q->b - q->a;
     else
@@ -1986,6 +1986,59 @@ int IPCCltReInit(void)
         IPCSetBufferLo(end);
     }
     return result;
+}
+
+int __ios_Ipc2(void *request, int (*callback)(int, void *))
+{
+    IpcReq2_t *req = (IpcReq2_t *)request;
+    int async = (int)callback;
+    int ret;
+    int intr;
+    IpcRespQ_t *q = &__responses_8050FCA0;
+
+    if (req == 0) {
+        ret = -4;
+    } else {
+        if (async == 0)
+            OSInitThreadQueue(req->thr);
+        DCFlushRange(req, 0x20);
+        intr = OSDisableInterrupts();
+        ret = 0;
+        if (IpcRespFull_(q)) {
+            ret = -8;
+        } else {
+            q->arr[q->pad] = (IpcReq_t *)req;
+            q->pad = (q->pad + 1) & 0xf;
+            q->b++;
+            IPCiProfQueueReq(req, req->fd);
+        }
+        if (ret != 0) {
+            OSRestoreInterrupts(intr);
+            if (async != 0)
+                iosFree(hid_8055727C, req);
+        } else {
+            if (__mailboxAck_80557278 > 0 && !IpcRespEmpty_(q)) {
+                IpcReq_t *r = q->arr[q->idx];
+                if (r != 0) {
+                    if (r->ack)
+                        __mailboxAck_80557278--;
+                    IPCWriteReg(0, (unsigned)r + 0x80000000);
+                    __mailboxAck_80557278--;
+                    q->a++;
+                    q->idx = (q->idx + 1) & 0xf;
+                    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
+                }
+            }
+            if (async == 0)
+                OSSleepThread(req->thr);
+            OSRestoreInterrupts(intr);
+            if (async == 0)
+                ret = req->ret;
+        }
+    }
+    if (req != 0 && async == 0)
+        iosFree(hid_8055727C, req);
+    return ret;
 }
 
 int IOS_OpenAsync(const char *path, int mode, int (*callback)(int, void *), void *context)
