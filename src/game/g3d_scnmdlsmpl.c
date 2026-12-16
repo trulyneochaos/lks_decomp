@@ -524,6 +524,29 @@ char *fn_8031E620(char *p) { return *(char **)(p + 0xf8) + *(unsigned char *)(p 
 
 char *fn_8031E644(char *p) { char *q = *(char **)(p + 0xfc); if (q) return q + *(unsigned char *)(p + 0x105) * ((*(unsigned short *)(p + 0x106) * 0x24 + 0x1f) & ~0x1f); return 0; }
 
+#pragma push
+#pragma cplusplus off
+extern char lbl_804983EC[], lbl_804983D2[], lbl_804AEDC8[], lbl_804AEDA8[];
+extern int lbl_80556C0C, lbl_80556C04;
+extern char lbl_804AEE58[];
+void fn_8031ED80(void *, void *);
+void *fn_80336D04(char **, const char *);
+void DCInvalidateRange(void *, unsigned int);
+void fn_8031F384(void *, int, float *);
+
+static inline char *GetModelInfo(char **model)
+{
+    char *info;
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983EC, 0x72, lbl_804983D2, &lbl_805550CF, &lbl_80556C0C);
+    info = *model + 0x4c;
+    if ((unsigned int)info & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
+    if (!info)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AEDC8, 0x39, lbl_804AEDA8, lbl_8049845C, &lbl_80556C04);
+    return info;
+}
+#pragma pop
 int fn_8031E678(char* p)
 {
     if (*(int*)(p + 0x100) != 0) {
