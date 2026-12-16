@@ -10,37 +10,39 @@ extern int sprintf(char *, const char *, ...);
 extern int OSReport(const char *, ...);
 extern void fn_801813B0(void *, void *);
 extern void fn_803435A8(char *, const void *);
+struct N { const char *n[4]; };
+extern const struct N lbl_804734A0;
+extern char lbl_804E6F14[];
+extern void (*lbl_805575D8)(void *, const char *);
+extern void *lbl_805575DC;
+extern const char *lbl_80555040;
+extern char lbl_8049D6D8[];
 int fn_801E96FC(unsigned char *p, int count)
 {
-    const char *names[4];
-    char buf[0x28];
+    struct V3 { int x, y, z; } t, u;
+    char buf[0x48];
     int i;
-    unsigned char *v;
-
-    names[0] = "x";
-    names[1] = "y";
-    names[2] = "z";
-    names[3] = "w";
 
     if (count < 4) {
         return 1;
     }
-    v = p;
-    if (*(int *)v == 0) {
-        i = *(int *)(v + 4);
+    if (*(int *)p == 0) {
+        i = *(int *)(p + 4);
     } else {
-        sprintf(buf, "Illegal substitution from '%s' t",
-                names[*(int *)v]);
-        if (sprintf) {
-            OSReport("tfsVMStack:%s\n", buf);
+        struct N names = lbl_804734A0;
+        sprintf(buf, lbl_8049D6D8, names.n[*(int *)p]);
+        if (lbl_805575D8) {
+            lbl_805575D8(lbl_805575DC, buf);
         }
-        OSReport("Illegal substitution from ");
+        OSReport("tfsVMStack:%s\n", buf);
+        OSReport(lbl_80555040);
         i = 0;
     }
-    if (i > 3) {
+    if ((unsigned int)i > 3) {
         return 1;
     }
-    fn_801813B0(p + 8, buf);
-    fn_803435A8(buf, "whatever");
+    fn_801813B0(p + 8, &t);
+    u = t;
+    fn_803435A8(lbl_804E6F14 + i * 0x8c, &u);
     return 1;
 }
