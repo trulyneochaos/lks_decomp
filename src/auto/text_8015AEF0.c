@@ -89,7 +89,8 @@ void fn_8015AEF0(char *self, int unused)
                 fn_8015AA6C(self, 0);
             if (*(u8 *)(self + 0x10b7))
                 fn_8015AEF0(self, 0);
-        } else {
+        }
+        if (!*(u8 *)(self + 0x10b7)) {
             for (i = 0; i < 6; i++) {
                 wait_active2(self, i);
                 release_slot2(self, i);
