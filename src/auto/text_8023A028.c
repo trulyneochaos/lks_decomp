@@ -26,9 +26,9 @@ typedef struct {
     int m_328;
     char m_32c[0xa0];
     int m_3cc;
-    char m_3d0[0x3c74];
-    int m_4c40;
+    char m_3d0[0x3d80];
     int m_4c44;
+    int m_4c40;
 } Obj;
 
 typedef struct {
