@@ -181,15 +181,13 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
 {
     char buf1[0x140];
     char buf2[0x100];
-    unsigned int info1[3];
-    unsigned int info3[2];
+    unsigned int info1[5];
     FileInfo8028 *info2;
     char *resolved;
     const char *path;
     int len;
     int baseLen;
     int total;
-    void (*fn)(char *, int, int, const char *, int, int);
 
     if (fn_8028B970(*(void **)(self + 4), a, info1) != 0) {
         return 0;
@@ -209,20 +207,19 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
             strncat(buf1, path, len + 1);
             resolved = buf1;
         }
-        fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
-        fn(self, a, b, resolved, 0, info1[0]);
+        ((void (*)(char *, int, int, const char *, int, int))(*(void ***)self)[7])(self, a, b, resolved, 0, info1[0]);
         return 0;
     }
-    if (fn_8028BAFC(*(void **)(self + 4), c, 0, info3) != 0) {
+    if (fn_8028BAFC(*(void **)(self + 4), c, 0, info1 + 1) != 0) {
         return 0;
     }
-    if (fn_8028B170(*(void **)(self + 4), (const char *)info3[0], &info2) != 0) {
+    if (fn_8028B170(*(void **)(self + 4), (const char *)info1[1], &info2) != 0) {
         return 0;
     }
-    if (fn_8028B30C(*(void **)(self + 4), info3[0], info3[1], buf1) != 0) {
+    if (fn_8028B30C(*(void **)(self + 4), info1[1], info1[2], buf2) != 0) {
         return 0;
     }
-    total = info2->size + info2->offset;
+    total = info2->size + info1[4];
     if (info2->path[0] == '/') {
         resolved = info2->path;
     } else {
@@ -236,8 +233,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
         strncat(buf2, info2->path, len + 1);
         resolved = buf2;
     }
-    fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
-    fn(self, a, b, resolved, total, info2->offset);
+    ((void (*)(char *, int, int, const char *, int, int))(*(void ***)self)[7])(self, a, b, resolved, total, info1[4]);
     return 0;
 }
 
