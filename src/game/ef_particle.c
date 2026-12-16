@@ -15,10 +15,9 @@
 #pragma push
 
 typedef struct {
-    unsigned char unk_00[0xc8];
-    void *unk_c8;
-    unsigned char unk_cc[24];
-    signed char unk_99;
+    unsigned char unk_00[0x98];
+    signed char unk_98;
+    unsigned char unk_99;
     unsigned char unk_9a[0x42];
     unsigned short unk_dc;
     unsigned char unk_de[0x2f];
