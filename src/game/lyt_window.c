@@ -5,6 +5,7 @@
 #pragma push
 #pragma cplusplus on
 extern "C" char lbl_804B20F4[];
+extern "C" char lbl_8049376C[];
 extern "C" void fn_803885C8(void *);
 extern "C" void fn_80166378();
 extern "C" void fn_803C7660(int, int, int);
