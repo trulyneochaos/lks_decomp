@@ -458,7 +458,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 void fn_803031C4(char *self, int tag, char *file, char *what)
 {
-    int i;
+    int i = 0;
     if (!IsValidPtrAT(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x185, lbl_80489DFF + 0x12, (const char *)self);
     switch (tag) {
@@ -530,14 +530,15 @@ void fn_80304378(unsigned char *self, float f)
 {
     unsigned long v = (unsigned long)self;
     float fv = f;
-    int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-        ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-        ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-        ((v & 0xFFFFC000) == 0xE0000000);
-    if (!valid) {
+    int ok;
+    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+          ((v & 0xFFFFC000) == 0xE0000000))) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x265, lbl_80489DFF + 0x12, (const char *)self);
     }
-    if (!(fv - fv == 0.0f)) {
+    ok = (__fpclassifyf(fv) > 2) && (__fpclassifyf(fv) != 1);
+    if (!ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x266, lbl_80489DFF + 0x297, 0);
     }
     fn_802F89E0((float *)(self + 0x18), fv);
