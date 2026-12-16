@@ -42,6 +42,10 @@ extern double lbl_8055D080;
 extern float lbl_8055D098;
 extern float lbl_8055D09C;
 extern float lbl_8055D090;
+static inline float lerp(float c0, float c1, float t, float a, float b)
+{
+    return (c1 * a - c0 * t) / (b - t) + (c0 * b - c0 * t) / (b - t);
+}
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern float PSVECDotProduct(const Vec *, const Vec *);
 static inline void PSVECSubtract3(const Vec *a, const Vec *b, Vec *o)
@@ -301,17 +305,17 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
     zero = lbl_8055D050;
     if (!(f4 >= zero && f4 <= lbl_8055D070)) {
         Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x187, lbl_8047C948 + 0x1a5,
-                                   0.0, 1.94635, f4);
+                                   lbl_8055D078, lbl_8055D080, f4);
     }
     t1 = lbl_8055D098 + f4;
     t2 = -f4;
-    t3 = lbl_8055D04C + f4 - f4;
+    t3 = lbl_8055D088 - f4;
     if (a < t1) {
         if (t1 == lbl_8055D098) {
             r = lbl_8055D09C;
         } else {
             float d = lbl_8055D098 - t1;
-            r = (a * lbl_8055D04C - t1 * zero) / d + (t1 * lbl_8055D098 - lbl_8055D04C * 0.0f) / d;
+            r = (a * lbl_8055D04C - t1 * zero) / d + (t1 * lbl_8055D090 - lbl_8055D04C * 0.0f) / d;
         }
     } else if (a < t2) {
         r = lbl_8055D0A4;
@@ -322,11 +326,13 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
             float d = t2 - f4;
             r = (a * lbl_8055D0AC - t2 * lbl_8055D04C) / d + (t2 * lbl_8055D0A4 - t2 * lbl_8055D04C) / d;
         }
-    } else if (a < lbl_8055D088 - f4) {
+    } else if (a < t3) {
         r = lbl_8055D04C;
+    } else if (t3 == lbl_8055D088) {
+        r = lbl_8055D0A8;
     } else {
-        float d = lbl_8055D088 - f4;
-        r = (a * lbl_8055D04C - (lbl_8055D088 - f4) * zero) / d;
+        float d = lbl_8055D088 - t3;
+        r = (a * lbl_8055D04C - t3 * zero) / d + (t3 * lbl_8055D0A8 - lbl_8055D04C * 0.0f) / d;
     }
     *out = (r * f3) * b;
     *out2 = zero;
