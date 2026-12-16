@@ -328,13 +328,28 @@ extern char lbl_804B0E78[];
 extern char lbl_804B0E44[];
 extern unsigned short fn_8037D650(void *list, void **out, unsigned short max);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-static inline int fn_8036F350_IsValid(unsigned int addr)
+static inline void fn_8036F350_check(unsigned int addr, int line, const char *msg,
+                                     unsigned int val, char *file)
 {
     int ok = 0;
 
-    if ((addr & 0xFF000000u) != 0x80000000u)
-        ok = 0;
-    return ok;
+    if ((addr & 0xFF000000u) == 0x80000000u)
+        ok = 1;
+    if (!ok && (addr & 0xFF800000u) == 0x7F000000u)
+        ok = 1;
+    if (!ok && (addr & 0xF8000000u) == 0x70000000u)
+        ok = 1;
+    if (!ok && (addr & 0xFF000000u) == 0x40000000u)
+        ok = 1;
+    if (!ok && (addr & 0xFF800000u) == 0x3F000000u)
+        ok = 1;
+    if (!ok && (addr & 0xF8000000u) == 0x30000000u)
+        ok = 1;
+    if (!ok && (addr & 0xFFFFC000u) == 0x20000000u)
+        ok = 1;
+
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(file, line, msg, val);
 }
 #pragma pop
 
