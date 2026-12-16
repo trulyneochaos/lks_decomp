@@ -3017,9 +3017,9 @@ int ARCConvertPathToEntrynum(void *p, const char *path)
     unsigned int *entry;
     unsigned int nameEnd;
     unsigned int anchor;
+    unsigned int delimited;
 
-loop:
-    while (1) {
+    for (;;) {
         if (*path == '\0') {
             return it;
         }
@@ -3058,7 +3058,27 @@ loop:
         entry = &nodes[anchor * 3];
         if ((*entry & 0xff000000) != 0) {
             if (ARCIsSameStr(path, (const char *)((char *)h[2] + (*entry & 0xffffff))) != 0) {
-                goto descend;
+                delimited = (*(char *)nameEnd == '\0') ? 0 : 1;
+                if (delimited == 0) {
+                    return anchor;
+                }
+                path = (const char *)(nameEnd - (unsigned int)path) + (unsigned int)path + 1;
+                it = anchor;
+                anchor = it + 1;
+                while (anchor < nodes[it * 3 + 2]) {
+                    entry = &nodes[anchor * 3];
+                    if ((*entry & 0xff000000) != 0) {
+                        if (ARCIsSameStr(path, (const char *)((char *)h[2] + (*entry & 0xffffff))) != 0) {
+                            break;
+                        }
+                    }
+                    if ((*entry & 0xff000000) != 0) {
+                        anchor = entry[2];
+                    } else {
+                        anchor++;
+                    }
+                }
+                continue;
             }
         }
         if ((*entry & 0xff000000) != 0) {
@@ -3068,17 +3088,6 @@ loop:
         }
     }
     return -1;
-
-descend:
-    {
-        unsigned int delimited = (*(char *)nameEnd == '\0') ? 0 : 1;
-        if (delimited == 0) {
-            return anchor;
-        }
-        path = (const char *)((nameEnd - (unsigned int)path) + (unsigned int)path + 1);
-        it = anchor;
-    }
-    goto loop;
 }
 
 int ARCGetStartAddrInMem(unsigned int* p)
@@ -3407,7 +3416,8 @@ void __THPDecompressiMCURow640x480(void) {
 void __THPDecompressiMCURowNxN(void) {
     u8 i;
     u32 base;
-    void **buf = (void **)__THPMCUBuffer_80553EA0;
+    u32 offset = 0;
+    void **buf;
     void **lc = (void **)__THPLCWork672_80553FE0;
     u16 yPixelSize;
     u16 half;
@@ -3417,7 +3427,8 @@ void __THPDecompressiMCURowNxN(void) {
     half = yPixelSize / 2;
 
     for (i = 0; i < __THPInfo->yPixelSize; i++) {
-        __THPHuffDecodeDCTCompY(__THPInfo, (s16 *)__THPMCUBuffer_80553EA0);
+        buf = (void **)((u8 *)__THPMCUBuffer_80553EA0 + offset);
+        __THPHuffDecodeDCTCompY(__THPInfo, (s16 *)buf[0]);
         __THPHuffDecodeDCTCompY(__THPInfo, (s16 *)buf[1]);
         __THPHuffDecodeDCTCompY(__THPInfo, (s16 *)buf[2]);
         __THPHuffDecodeDCTCompY(__THPInfo, (s16 *)buf[3]);
@@ -3428,7 +3439,7 @@ void __THPDecompressiMCURowNxN(void) {
         Gbase_805584C0 = lc[0];
         Gwid_805584A0 = yPixelSize;
         Gq_80558480 = __THPInfo->quantTabs[__THPInfo->components[0].quantizationTableSelector];
-        __THPInverseDCTNoYPos((s16 *)__THPMCUBuffer_80553EA0, base);
+        __THPInverseDCTNoYPos((s16 *)buf[0], base);
         __THPInverseDCTNoYPos((s16 *)buf[1], base + 8);
         __THPInverseDCTY8((short *)buf[2], base);
         __THPInverseDCTY8((short *)buf[3], base + 8);
@@ -3455,7 +3466,7 @@ void __THPDecompressiMCURowNxN(void) {
                 }
             }
         }
-        buf += 6;
+        offset += 24;
     }
 
     LCStoreData(__THPInfo->dLC[0], lc[0], yPixelSize * 8);
@@ -3976,6 +3987,24 @@ static unsigned int myStrncpy(char *dst, const char *src, unsigned int maxlen)
         *dst++ = *src++;
     }
     return maxlen - i;
+}
+
+unsigned int fn_8042D320(unsigned int *h, int entrynum, char *string, unsigned int maxlen)
+{
+    unsigned int *nodes = (unsigned int *)h[1];
+    const char *name;
+    unsigned int written;
+
+    if (entrynum == 0) {
+        return 0;
+    }
+    name = (const char *)h[4] + (nodes[entrynum * 3] & 0xffffff);
+    written = fn_8042D320(h, nodes[entrynum * 3 + 1], string, maxlen);
+    if (written == maxlen) {
+        return written;
+    }
+    string[written++] = '/';
+    return written + myStrncpy(string + written, name, maxlen - written);
 }
 
 
