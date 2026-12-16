@@ -3132,6 +3132,7 @@ typedef struct _THPFileInfo {
     u8* dLC[3];
 } THPFileInfo;
 extern THPFileInfo* __THPInfo;
+typedef struct { s16 b[6][64]; } THPMcuBuf;
 
 int ARCCloseDir(void)
 {
@@ -3307,25 +3308,26 @@ void __THPDecompressiMCURow640x480(void) {
 void __THPDecompressiMCURow512x448(void) {
     u8 i;
     u32 base;
-    THPFileInfo *volatile *pinfo = &__THPInfo;
+    s16 *buf;
+    s16 *dc;
 
     LCQueueWait(3);
 
-    for (i = 0; i < (*pinfo)->yPixelSize; i++) {
-        s16 *buf = (s16 *)((u8 *)__THPMCUBuffer_80553EA0 + i * 256);
-        s16 *dc = (s16 *)((u8 *)__THPLCWork512_80553EB8 + i * 0);
+    for (i = 0; i < __THPInfo->yPixelSize; i++) {
+        buf = (s16 *)((u8 *)__THPMCUBuffer_80553EA0 + i * 256);
+        dc = (s16 *)__THPLCWork512_80553EB8;
 
-        __THPHuffDecodeDCTCompY(*pinfo, buf);
-        __THPHuffDecodeDCTCompY(*pinfo, buf + 64);
-        __THPHuffDecodeDCTCompY(*pinfo, buf + 128);
-        __THPHuffDecodeDCTCompY(*pinfo, buf + 192);
-        __THPHuffDecodeDCTCompU(*pinfo, buf + 256);
-        __THPHuffDecodeDCTCompV(*pinfo, buf + 320);
+        __THPHuffDecodeDCTCompY(__THPInfo, buf);
+        __THPHuffDecodeDCTCompY(__THPInfo, buf + 64);
+        __THPHuffDecodeDCTCompY(__THPInfo, buf + 128);
+        __THPHuffDecodeDCTCompY(__THPInfo, buf + 192);
+        __THPHuffDecodeDCTCompU(__THPInfo, buf + 256);
+        __THPHuffDecodeDCTCompV(__THPInfo, buf + 320);
 
         base = i * 16;
         Gwid_805584A0 = 512;
         Gbase_805584C0 = dc;
-        Gq_80558480 = (*pinfo)->quantTabs[(*pinfo)->components[0].quantizationTableSelector];
+        Gq_80558480 = __THPInfo->quantTabs[__THPInfo->components[0].quantizationTableSelector];
         __THPInverseDCTNoYPos(buf, base);
         __THPInverseDCTNoYPos(buf + 64, base + 8);
         __THPInverseDCTY8(buf + 128, base);
@@ -3333,34 +3335,34 @@ void __THPDecompressiMCURow512x448(void) {
 
         Gwid_805584A0 = 512;
         Gbase_805584C0 = dc + 0x200;
-        Gq_80558480 = (*pinfo)->quantTabs[(*pinfo)->components[1].quantizationTableSelector];
+        Gq_80558480 = __THPInfo->quantTabs[__THPInfo->components[1].quantizationTableSelector];
         __THPInverseDCTNoYPos(buf + 256, base / 2);
         Gbase_805584C0 = dc + 0x1000;
-        Gq_80558480 = (*pinfo)->quantTabs[(*pinfo)->components[2].quantizationTableSelector];
+        Gq_80558480 = __THPInfo->quantTabs[__THPInfo->components[2].quantizationTableSelector];
         __THPInverseDCTNoYPos(buf + 320, base / 2);
 
-        if ((*pinfo)->validHuffmanTabs != 0) {
-            if (--(*pinfo)->currMCU == 0) {
-                (*pinfo)->currMCU = (*pinfo)->nMCU;
-                (*pinfo)->cnt = ((*pinfo)->cnt + 6) & ~7;
-                (*pinfo)->cnt++;
-                if ((*pinfo)->cnt > 0x21) {
-                    (*pinfo)->cnt = 0x21;
-                    (*pinfo)->components[0].predDC = 0;
-                    (*pinfo)->components[1].predDC = 0;
-                    (*pinfo)->components[2].predDC = 0;
+        if (__THPInfo->validHuffmanTabs != 0) {
+            if (--__THPInfo->currMCU == 0) {
+                __THPInfo->currMCU = __THPInfo->nMCU;
+                __THPInfo->cnt = (__THPInfo->cnt + 6) & ~7;
+                __THPInfo->cnt++;
+                if (__THPInfo->cnt > 0x21) {
+                    __THPInfo->cnt = 0x21;
+                    __THPInfo->components[0].predDC = 0;
+                    __THPInfo->components[1].predDC = 0;
+                    __THPInfo->components[2].predDC = 0;
                 }
             }
         }
     }
 
-    LCStoreData((*pinfo)->dLC[0], (void *)__THPLCWork512_80553EB8, 0x2000);
-    LCStoreData((*pinfo)->dLC[1], (u8 *)__THPLCWork512_80553EB8 + 0x2000, 0x800);
-    LCStoreData((*pinfo)->dLC[2], (u8 *)__THPLCWork512_80553EB8 + 0x2200, 0x800);
+    LCStoreData(__THPInfo->dLC[0], dc, 0x2000);
+    LCStoreData(__THPInfo->dLC[1], dc + 0x1000, 0x800);
+    LCStoreData(__THPInfo->dLC[2], dc + 0x1100, 0x800);
 
-    (*pinfo)->dLC[0] += 0x2000;
-    (*pinfo)->dLC[1] += 0x800;
-    (*pinfo)->dLC[2] += 0x800;
+    __THPInfo->dLC[0] += 0x2000;
+    __THPInfo->dLC[1] += 0x800;
+    __THPInfo->dLC[2] += 0x800;
 }
 
 int THPInit(void)
