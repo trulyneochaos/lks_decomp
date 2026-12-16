@@ -20,24 +20,16 @@ extern "C" float lbl_8055CFFC;
 extern "C" float lbl_8055D008;
 #pragma cplusplus reset
 
-#pragma cplusplus on
-extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-extern "C" void OSLockMutex(void *);
-extern "C" void OSUnlockMutex(void *);
-extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern "C" void fn_80286AD8(char *, int);
-extern "C" void fn_80287304(char *);
-extern "C" int fn_80285074(char *, int);
-extern "C" void fn_8029252C(char *, char *);
-extern "C" char *fn_8027CF48(void);
-extern "C" void fn_8027D0E8(char *, char *);
-extern "C" void fn_80286768(void *);
-extern "C" char lbl_8047C130[];
-extern "C" double lbl_8055D000;
-extern "C" float lbl_8055CFF8;
-extern "C" float lbl_8055CFFC;
-extern "C" float lbl_8055D008;
-#pragma cplusplus reset
+static inline float u32_to_float(unsigned int v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v ^ 0x80000000;
+    return (float)(c.d - lbl_8055D000);
+}
 void fn_80285678(char *self)
 {
     int i;
@@ -53,11 +45,18 @@ void fn_80285678(char *self)
     for (i = 0; i < 0x300; i++) {
         if (*(int *)(self + 0xf8) != 0) {
             *(int *)(self + 0xf8) = *(int *)(self + 0xf8) - 1;
+            *(int *)(self + 0x17c) = *(int *)(self + 0x17c) + 1;
         } else {
-            f1 = *(float *)(self + 0xf0) * (float)(*(unsigned char *)(self + 0x106) * *(unsigned short *)(self + 0x108)) / lbl_8055D008;
-            f2 = lbl_8055CFF8 / f1;
+            f1 = *(float *)(self + 0xf0) * u32_to_float(*(unsigned char *)(self + 0x106) * *(unsigned short *)(self + 0x108)) / lbl_8055D008;
+            if (f1 > lbl_8055CFFC) {
+                f2 = lbl_8055CFF8 / f1;
+            } else {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x369, lbl_8047C130 + 0x1ed);
+            }
             *(float *)(self + 0xfc) = *(float *)(self + 0xfc) - f2;
-            if (fn_80285074(self, 0) != 0) {
+            if (fn_80285074(self, 0) == 0) {
+                *(int *)(self + 0x17c) = *(int *)(self + 0x17c) + 1;
+            } else {
                 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
                 if (*(unsigned char *)(self + 0xe9) != 0) {
                     char *p = self;
@@ -105,9 +104,8 @@ void fn_80285678(char *self)
                     }
                 }
                 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-                return;
+                break;
             }
         }
-        *(int *)(self + 0x17c) = *(int *)(self + 0x17c) + 1;
     }
 }
