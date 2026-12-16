@@ -5,6 +5,26 @@ extern int lbl_804F0C2C[];
 extern int lbl_804F0CBC[];
 typedef struct { unsigned int field0; unsigned int *data; unsigned int count; } Tbl;
 extern char lbl_804F0BA8[];
+#pragma global_optimizer off
+static inline void Tbl_rm(Tbl *v, unsigned int val)
+{
+    unsigned int n = v->count;
+    unsigned int i;
+    int idx = -1;
+    for (i = 0; i < n; i++) {
+        if (v->data[i] == val) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx >= 0 && (unsigned int)idx < n) {
+        for (i = idx; i < v->count - 1; i++) {
+            v->data[i] = v->data[i + 1];
+        }
+        v->count = v->count - 1;
+    }
+}
+#pragma global_optimizer reset
 typedef struct Vec {
     int count;
     unsigned int *data;
@@ -130,40 +150,46 @@ found2:
 extern int lbl_804F0CBC[];
 void fn_803955B4(unsigned int v)
 {
-    Vec *t = (Vec *)lbl_804F0C2C;
-    int idx = -1;
+    Tbl *t = (Tbl *)lbl_804F0C2C;
+    unsigned int n = t->count;
+    int idx;
     unsigned int *q = t->data;
-    int i;
-    for (i = 0; i < (int)t->count; i++, q++) {
-        if (*q == v) {
-            idx = i;
-            break;
-        }
-    }
-    if (idx >= 0 && (unsigned int)idx < t->count) {
-        q = &t->data[idx];
-        for (i = idx; i < (int)t->count - 1; i++) {
-            *q = *(q + 1);
+    for (idx = 0; idx < n; idx++) {
+        if (*q != v) {
             q++;
+        } else {
+            goto f1;
         }
-        t->count = t->count - 1;
     }
-    t = (Vec *)lbl_804F0CBC;
     idx = -1;
-    q = t->data;
-    for (i = 0; i < (int)t->count; i++, q++) {
-        if (*q == v) {
-            idx = i;
-            break;
-        }
-    }
-    if (idx >= 0 && (unsigned int)idx < t->count) {
-        q = &t->data[idx];
-        for (i = idx; i < (int)t->count - 1; i++) {
+f1:
+    if (idx >= 0 && (unsigned int)idx < n) {
+        q = &((Tbl *)lbl_804F0C2C)->data[idx];
+        for (; idx < ((Tbl *)lbl_804F0C2C)->count - 1; idx++) {
             *q = *(q + 1);
             q++;
         }
-        t->count = t->count - 1;
+        ((Tbl *)lbl_804F0C2C)->count = ((Tbl *)lbl_804F0C2C)->count - 1;
+    }
+    t = (Tbl *)lbl_804F0CBC;
+    n = t->count;
+    q = t->data;
+    for (idx = 0; idx < n; idx++) {
+        if (*q != v) {
+            q++;
+        } else {
+            goto f2;
+        }
+    }
+    idx = -1;
+f2:
+    if ((unsigned int)idx < n) {
+        q = &((Tbl *)lbl_804F0CBC)->data[idx];
+        for (; idx < ((Tbl *)lbl_804F0CBC)->count - 1; idx++) {
+            *q = *(q + 1);
+            q++;
+        }
+        ((Tbl *)lbl_804F0CBC)->count = ((Tbl *)lbl_804F0CBC)->count - 1;
     }
 }
 
