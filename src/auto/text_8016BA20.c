@@ -4,18 +4,19 @@
 typedef struct { char pad[0x2c]; float v[3]; } Vec3;
 typedef struct { char pad[0xbb]; unsigned char flags : 7; unsigned char active : 1; } FlagObj;
 typedef struct {
-    int pad[0x18];
-    int cntA;   /* 0x60 */
-    int cntB;   /* 0x64 */
-    int cntC;   /* 0x68 */
-    int cntD;   /* 0x6c */
-    int cntE;   /* 0x70 */
-    int pad2[2];
+    int pad[0xf];
     FlagObj *p3c; /* 0x3c */
     FlagObj *p40; /* 0x40 */
     FlagObj *p44; /* 0x44 */
     FlagObj *p48; /* 0x48 */
     Vec3 *slots[3]; /* 0x4c..0x57 */
+    int fill;
+    int pad2[1];
+    int cntA;   /* 0x60 */
+    int cntB;   /* 0x64 */
+    int cntC;   /* 0x68 */
+    int cntD;   /* 0x6c */
+    int cntE;   /* 0x70 */
 } Self;
 
 
