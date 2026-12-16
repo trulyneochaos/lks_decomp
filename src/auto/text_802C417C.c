@@ -1,20 +1,24 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct {
+typedef struct Obj802C417C {
     char pad0[0x20];
     char name[0x20];
-    char pad40[0x24];
-    float f64;
-    float f68;
-    float f6c;
     int flags3c;
+    float f40;
     char pad44[0x1c];
     unsigned char b60;
     unsigned char b61;
-    char pad62[0xe];
+    char pad62[0x2];
+    float f64;
+    float f68;
+    float f6c;
     int unk70;
-    char pad74[0x90];
+    char pad74[0x19];
+    unsigned char b8d;
+    char pad8e[2];
+    int unk90;
+    char pad94[0x70];
     int i104;
     int i108;
     int i10c;
@@ -49,3 +53,85 @@ extern int fn_802C34B4(void *, int, int);
 extern int OSReport(const char *, ...);
 extern char *strstr(const char *, const char *);
 extern int fn_801B6EC4(void *, unsigned char);
+
+int fn_802C417C(Obj802C417C *self)
+{
+    void *o;
+    char buf[0x10];
+    int n;
+
+    if (self->b61) {
+        fn_802C3E4C(&self->unk70, lbl_8055DA28);
+        return 1;
+    }
+    if (self->i104 > 0) {
+        self->i104--;
+        return 2;
+    }
+    o = fn_80153EB4(fn_8015371C(), self->s114);
+    if (lbl_8055DA28 < self->f11c) {
+        fn_80059AB4();
+        fn_80058E8C(fn_80095E60(), buf);
+        if (self->f11c < PSVECSquareDistance((float *)buf, &self->f64)) {
+            return 1;
+        }
+    }
+    if (self->b60) {
+        if ((unsigned int)fn_802C44C4(&self->unk70) < 1) {
+            int flag = 0;
+            if (o != 0 && (self->flags3c & 0x400) != 0 && *((unsigned char *)o + 0x89) != 0) {
+                flag = 1;
+            }
+            if (flag == 0) {
+                return 1;
+            }
+        }
+        fn_802C44DC(self);
+        if (self->s114 != lbl_8055AA38) {
+            if (o == 0) {
+                return 1;
+            }
+            if (((int (*)(void *))(*(void ***)o)[6])(o) == 0) {
+                return 1;
+            }
+            if ((self->flags3c & 0x100) != 0) {
+                if (fn_80090AD4(((char *(*)(void *))(*(void ***)o)[0x84 / 4])(o), self->name) != 0) {
+                    return 1;
+                }
+            }
+        }
+        self->i108++;
+        if (self->i108 == self->i10c) {
+            float g = lbl_8055DA10;
+            if (fn_80072078(lbl_804D846C) != 0) {
+                g = lbl_8055DA14;
+            }
+            ((void (*)(void *, int))(*(void ***)&self->unk70)[7])(&self->unk70, (int)(g * (float)self->i110 + lbl_8055DA18));
+        }
+        if (strlen(self->name) == 0) {
+            return 1;
+        }
+        n = fn_802C34B4(self->name, self->s114, self->i118);
+        if ((unsigned int)n >= 0x15) {
+            OSReport(lbl_80484138 + 0x6e, n, self->name);
+            return 1;
+        }
+        if (strstr(self->name, lbl_80484138 + 0x84) != 0) {
+            OSReport(lbl_80484138 + 0x8a, n, self->name);
+        }
+        if (!fn_801B6EC4(&self->unk70, (unsigned char)n)) {
+            return 1;
+        }
+        ((void (*)(void *, float *))(*(void ***)&self->unk70)[6])(&self->unk70, &self->f64);
+        fn_802C44DC(self);
+        self->b61 = 1;
+        if (fn_802C44C4(&self->unk70) != 0 && (self->flags3c & 1) != 0) {
+            if (o != 0) {
+                ((void (*)(void *, float *))(*(void ***)o)[0x30 / 4])(o, &self->f64);
+            }
+            ((void (*)(void *, float *))(*(void ***)&self->unk70)[6])(&self->unk70, &self->f64);
+        }
+        return 2;
+    }
+    return 1;
+}
