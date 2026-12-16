@@ -16,7 +16,6 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13(float, float);
     virtual void vf14(char *, int);
     virtual int vf15();
     virtual void vf16c();
@@ -49,6 +48,7 @@ public:
     virtual void vf16ad();
     virtual void vf16ae();
     virtual void vf16af();
+    virtual void vf13(float, float);
     virtual void vf16ag();
     virtual void vf16ah();
     virtual void vf16ai();
