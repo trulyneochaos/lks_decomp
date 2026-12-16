@@ -79,8 +79,12 @@ extern int fn_8028D184(void *, void *, void *, void *);
 extern void fn_802927BC(char *, void *, unsigned int, int);
 int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned int a6, void *a7)
 {
-    int info[8];
-    unsigned int n;
+    S8028CBF8_info info1;
+    S8028CBF8_info info2;
+    int info3[8];
+    int n1;
+    int n2;
+    int m;
     unsigned int lim;
 
     if (fn_80291CF8() == 0) {
@@ -101,11 +105,11 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
     if (a4 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
-    n = 0;
-    if (fn_80289F44(a4, info) != 0) {
-        n = info[4];
+    n1 = 0;
+    if (fn_80289F44(a4, &info1) != 0) {
+        n1 = info1.f[4];
     }
-    lim = n * (0x10000 - 0x6000);
+    lim = n1 * (0x10000 - 0x6000);
     if (a6 < lim) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x8d, lbl_8047D2B8 + 0xcf);
     }
@@ -115,24 +119,23 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
     if (a4 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
-    n = 0;
-    if (fn_80289F44(a4, info) != 0) {
-        n = info[4];
+    n2 = 0;
+    if (fn_80289F44(a4, &info2) != 0) {
+        n2 = info2.f[4];
     }
-    if (a6 < n * (0x10000 - 0x6000)) {
-        n = 0;
+    if (a6 < n2 * (0x10000 - 0x6000)) {
+        m = 0;
     } else {
-        n = 0;
-        if (fn_80289F44(a4, info) != 0) {
-            n = info[4];
+        m = 0;
+        if (fn_80289F44(a4, info3) != 0) {
+            m = info3[4];
         }
     }
-    fn_802927BC(self + 0xc4, a7, a6, n);
+    fn_802927BC(self + 0xc4, a7, a6, m);
     if (fn_80291CF8() != 0) {
         *(char **)(self + 0x2c) = self + 0xb8;
-        return 1;
     }
-    return 0;
+    return 1;
 }
 
 void fn_8028CE08(char *self)
@@ -589,9 +592,75 @@ int fn_8028FB44(char *self, char *sound, int fileId, int *a, char **fileStream, 
     return 0;
 }
 
+#pragma optimize_for_size off
+#pragma inline_depth(0)
+void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern int fn_8028BFE0(void *, int, unsigned int, void **, unsigned int);
+extern int __ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(void *, void *);
+extern void *__dt__Q44nw4r3snd6detail18SoundArchiveLoaderFv(void *, int);
+int fn_8028FCE8(int *self, unsigned int id, void *allocatable, unsigned int blockSize)
+{
+    char loader[0x20];
+    void *waveBuffer;
+    int *group;
+    int *info;
+
+    if (self[4] == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x697, lbl_8047D2B8 + 0x2e3);
+    }
+    if (blockSize & 0xf0000000) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x698, lbl_8047D2B8 + 0x82b, blockSize);
+    }
+    if ((self[4] == 0 ? 0 : IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)self[4])) == 0) {
+        return 0;
+    }
+    if (id >= (unsigned int)fn_80289EEC((void *)self[4])) {
+        return 0;
+    }
+    if (self[5] != 0) {
+        if (id < (unsigned int)self[5]) {
+            info = (int *)(self[5] + id * 8);
+            if (info[1] != 0) {
+                return 1;
+            }
+        }
+    }
+    if (allocatable == 0) {
+        return 0;
+    }
+    __ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(loader, (void *)self[4]);
+    group = (int *)fn_8028BFE0(loader, id, (unsigned int)allocatable, &waveBuffer, blockSize);
+    if (group == 0) {
+        __dt__Q44nw4r3snd6detail18SoundArchiveLoaderFv(loader, -1);
+        return 0;
+    }
+    if (self[5] == 0) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x330, lbl_8047D2B8 + 0x3c3);
+    } else if (id >= (unsigned int)self[5]) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x334, lbl_8047D2B8 + 0x418, id);
+    }
+    ((int *)self[5])[id * 2 + 1] = (int)group;
+    info = (int *)(self[5] + id * 8);
+    if (self[5] == 0) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x363, lbl_8047D2B8 + 0x457);
+    } else if (id >= (unsigned int)self[5]) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x367, lbl_8047D2B8 + 0x418, id);
+    }
+    ((int *)self[5])[id * 2 + 2] = (int)waveBuffer;
+    __dt__Q44nw4r3snd6detail18SoundArchiveLoaderFv(loader, -1);
+    return 1;
+}
+
 // --- auto/text_8028FCE8.c
 #pragma push
-
+static int *patchnw4r(int *tbl, unsigned int id, const char *s, int line)
+{
+    if (tbl != 0) {
+        return id < (unsigned int)tbl[0] ? tbl : 0;
+    }
+    Warning__Q24nw4r2dbFPCciPCce(s, line, s + 0x311);
+    return 0;
+}
 #pragma pop
 
 // --- auto/text_8028FF54.c
