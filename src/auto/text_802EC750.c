@@ -7,7 +7,7 @@ extern "C" void fn_802ECE7C(void *);
 extern "C" int fn_8029EF80(void *);
 extern "C" int fn_8029EF90(void *);
 extern "C" void *fn_80166CB8(void *, void *);
-extern "C" unsigned int fn_8016608C(void *, unsigned int, int);
+extern "C" unsigned long long fn_8016608C(void *, unsigned int, int);
 extern "C" void fn_80166BFC(void *, void *, int);
 extern "C" void fn_8006F764(void *, int);
 extern "C" void fn_80068A54(void *);
@@ -53,11 +53,10 @@ extern "C" void fn_802EC750(unsigned char *self)
     char *names[8];
     float v2[2];
     float v1[2];
-    unsigned short col[4];
+    volatile unsigned short col[4];
     void *voice;
     void *font;
-    unsigned int c;
-    unsigned int d;
+    unsigned long long d;
 
     fn_802ECE7C(self);
     if (!fn_8029EF80(self) && *(void **)(self + 0x78) != 0) {
@@ -72,13 +71,12 @@ extern "C" void fn_802EC750(unsigned char *self)
                 fn_80190C40(buf, fn_8006C9F0());
                 SetupGX__Q34nw4r2ut10CharWriterFv(buf);
                 GXSetZMode(0, 7, 0);
-                c = lbl_80556988;
-                d = fn_8016608C(voice, c, 1);
-                col[0] = d >> 16;
-                col[1] = d;
-                col[2] = c >> 16;
-                col[3] = c;
-                fn_802EC9F0(buf, c & 0xff);
+                d = fn_8016608C(voice, lbl_80556988, 1);
+                col[0] = d >> 48;
+                col[1] = d >> 32;
+                col[2] = d >> 16;
+                col[3] = d;
+                fn_802EC9F0(buf, d & 0xff);
                 names[0] = fn_8019B69C(fn_8019BAA0(), 0x1e5);
                 names[1] = fn_8019B69C(fn_8019BAA0(), 0x1e6);
                 names[2] = fn_8019B69C(fn_8019BAA0(), 0x1e7);
