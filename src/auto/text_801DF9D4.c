@@ -8,8 +8,7 @@ public:
     virtual void pad2();
     virtual void pad3();
     virtual void pad4();
-    virtual void pad5();
-    virtual void pad6();
+
     virtual void setRotation(float *);
 };
 #pragma cplusplus off
@@ -28,13 +27,14 @@ float fn_800ECE24(float *, float *, float, float);
 typedef struct Actor Actor;
 struct Actor { void (**vt)(Actor *, float *); };
 
-int fn_801DF9D4(int *self, int arg)
+#pragma cplusplus on
+extern "C" int fn_801DF9D4(int *self, int arg)
 {
     char buf[64];
     float vec[3], pos[3], rot[3];
     float value;
     void **obj;
-    Actor *actor;
+    ActorView *actor;
 
     fn_801813B0(self, vec);
     if (self[6] == 1) {
@@ -53,7 +53,7 @@ int fn_801DF9D4(int *self, int arg)
     fn_800EC8F4(obj, pos);
     fn_800EC924(obj, rot);
     rot[1] = fn_800ECE24(pos, vec, rot[1], value);
-    actor = obj[4];
-    actor->vt[7](actor, rot);
+    actor = (ActorView *)obj[4];
+    actor->setRotation(rot);
     return 1;
 }
