@@ -1,6 +1,23 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+static inline char *findCurrentEntry800B5A60(char *self, char *current)
+{
+    int i;
+    int id = current ? *(int *)(current + 0x288) : 0;
+    char *p = *(char **)(self + 0x77e4);
+    for (i = 0; i < 30; i++, p += 0x6c8) {
+        if (*(int *)(p + 0x288) && id == *(int *)(p + 0x288))
+            return p;
+    }
+    p = *(char **)(self + 0x77e8);
+    if (p && id == *(int *)(p + 0x288))
+        return p;
+    p = *(char **)(self + 0x77ec);
+    if (p && id == *(int *)(p + 0x288))
+        return p;
+    return 0;
+}
 static inline char *findEntry800B5A60(char *self, int key)
 {
     int i;
@@ -71,8 +88,8 @@ extern "C" int fn_800B5A60(char *self)
     b = fn_800EC4AC(p);
     if (a && b) {
         near = 0;
-        (*(void (***)(void *, float *))a)[6](a, v);
-        (*(void (***)(void *, float *))b)[6](b, w);
+        ((Position800B5A60 *)a)->getPosition(v);
+        ((Position800B5A60 *)b)->getPosition(w);
         if (PSVECSquareDistance(v, w) < lbl_805553D4 * lbl_805553D4)
             near = 1;
         if (near == 1 && (*(unsigned int *)(p + 0x214) & 0x80000000))
