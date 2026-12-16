@@ -27,9 +27,10 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
     *(volatile unsigned char *)0xCC008000 = t;
 }
 
-static inline void GXTexCoordU8(unsigned char *p, unsigned char s)
+static inline void onebyte(int tex, unsigned char s)
 {
-    *(volatile unsigned char *)0xCC008000 = s;
+    if (tex != 0)
+        *(volatile unsigned char *)0xCC008000 = s;
 }
 
 
