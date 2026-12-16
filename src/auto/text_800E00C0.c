@@ -44,4 +44,5 @@ extern void fn_80059668(void *, float);
 extern void fn_801ADABC(int, int, int, int);
 extern void *lbl_80557568;
 extern float lbl_80559D68;
-extern char lbl_80464944[];
+typedef struct { char pad[0x188]; char s[4]; } UnkStr80464944;
+extern UnkStr80464944 lbl_80464944;
