@@ -156,6 +156,25 @@ void fn_80305D14(unsigned char *self)
     }
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern "C" int fn_80305E64(unsigned char *self, unsigned char *a, unsigned char *b)
+{
+    bool b5 = true;
+    bool b6 = true;
+    bool b7 = true;
+    bool b8 = true;
+    bool b9 = true;
+    bool b10 = true;
+    if (b10 && ((unsigned long)self & 0xFF000000) != 0x80000000) b10 = false;
+    if (b10 && ((unsigned long)self & 0xFF800000) != 0x81000000) b10 = false;
+    if (!b10 && ((unsigned long)self & 0xF8000000) != 0x90000000) {}
+    return 0;
+}
+#pragma pop
+
 #pragma cplusplus reset
 
 void *fn_803060BC(void *p)
@@ -473,7 +492,7 @@ extern "C" void fn_80307438(unsigned char *self, float v)
 {
     int ok = 0;
     int i;
-    typedef void (*Vfn)(void *);
+    typedef void (*Vfn)(void *, float);
     if (!IsValidPtrIfY(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x130, lbl_8048A4CF + 0x12, self);
     ok = 0;
@@ -486,8 +505,10 @@ extern "C" void fn_80307438(unsigned char *self, float v)
     }
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
         unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
-        if (obj)
-            ((void (*)(unsigned char *, float))(*(Vfn ***)obj)[10])(obj, v);
+        if (obj) {
+            Vfn *vtbl = *(Vfn **)obj;
+            vtbl[10](obj, v);
+        }
     }
 }
 #pragma cplusplus reset
@@ -691,20 +712,6 @@ unsigned short fn_8030887C(int **self)
 }
 
 #pragma optimize_for_size on
-void fn_80308C2C(unsigned char *self, float f)
-{
-    int isvalid;
-    if (!IsValidPtrIf(self))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x26a, lbl_8048A4CF + 0x12, self);
-    isvalid = 0;
-    if (__fpclassifyf(f) > 2 && __fpclassifyf(f) != 1)
-        isvalid = 1;
-    if (!isvalid)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x26b, lbl_8048A4CF + 0x297, f);
-    fn_802F89E0((float *)(self + 0x18), f);
-    if (*(int *)(self + 0x30) != 0)
-        fn_803098DC(self);
-}
 float fn_80308DB4(unsigned char *self)
 {
     if (!IsValidPtrIf(self))
@@ -912,13 +919,13 @@ extern "C" void fn_80309B3C(struct AnmTexSrt_G3dProcArgs *self, int task, unsign
         self->v8();
         break;
     case 8:
-        if (*(char **)((char *)pInfo + 4) == 0) {
+        if (*(void **)((char *)pInfo + 4) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x31f, lbl_8048A4CF + 0x386, self);
-            *(int **)((char *)self + 4) = 0;
+            *(void **)((char *)self + 4) = 0;
         }
         break;
     case 0x10006:
-        if (*(char **)((char *)self + 4) != 0) {
+        if (*(void **)((char *)self + 4) != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x326, lbl_8048A4CF + 0x3a8, self);
             *(void **)((char *)pInfo + 4) = self;
         }
