@@ -745,16 +745,18 @@ extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 #pragma pop
-#define PTRCHK_4D7C(q, line, off) { \
-    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
-    unsigned long hi = (q) & 0xFF000000; \
-    if (hi != 0x80000000 && ((q) & 0xFF800000) != 0x81000000) b10 = 0; \
-    if (!b10 && ((q) & 0xF8000000) != 0x90000000) b9 = 0; \
-    if (!b9 && hi != 0xC0000000) b8 = 0; \
-    if (!b8 && ((q) & 0xFF800000) != 0xC1000000) b7 = 0; \
-    if (!b7 && ((q) & 0xF8000000) != 0xD0000000) b6 = 0; \
-    if (!b6 && ((q) & 0xFFFFC000) != 0xE0000000) b5 = 0; \
-    if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, line, lbl_80489DFF + off, (void *)(q)); }
+static inline void PTRCHK_4D7C(unsigned long q, int line, int off)
+{
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
+    unsigned long hi = q & 0xFF000000;
+    if (hi != 0x80000000 && (q & 0xFF800000) != 0x81000000) b10 = 0;
+    if (!b10 && (q & 0xF8000000) != 0x90000000) b9 = 0;
+    if (!b9 && hi != 0xC0000000) b8 = 0;
+    if (!b8 && (q & 0xFF800000) != 0xC1000000) b7 = 0;
+    if (!b7 && (q & 0xF8000000) != 0xD0000000) b6 = 0;
+    if (!b6 && (q & 0xFFFFC000) != 0xE0000000) b5 = 0;
+    if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, line, lbl_80489DFF + off, (const char *)q);
+}
 
 // --- auto/text_803048C4.c
 #pragma push
