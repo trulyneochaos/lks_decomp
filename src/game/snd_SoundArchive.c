@@ -173,11 +173,7 @@ void fn_8028A30C(void *self, int a, char *b, int c)
 // --- auto/text_80289F7C.c
 #pragma push
 #pragma use_lmw_stmw on
-int fn_8028B970(void *p, unsigned int idx, unsigned int *out);
-int fn_8028BAFC(void *p, unsigned int a, unsigned int b, unsigned int *out);
-int fn_8028B170(void *p, const char *name, FileInfo8028 **fileInfo);
-int fn_8028B30C(void *p, unsigned int i1, unsigned int i2, char *out);
-void Warning__Q24nw4r2dbFPCciPCce(...);
+void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 #pragma pop
 
