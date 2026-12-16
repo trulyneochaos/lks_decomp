@@ -6,6 +6,9 @@ typedef struct {
     void *unk8;
     int unkc;
 } S802DCFB4;
+typedef struct {
+    float x, y, z;
+} P3;
 extern int fn_8012EDDC(void);
 extern float fn_80451478(float);
 extern float fn_80451410(float);
@@ -24,3 +27,44 @@ extern float lbl_8055DEB0;
 extern float lbl_8055DED4;
 extern float lbl_8055DEE0;
 extern float lbl_8055DEE4;
+
+void fn_802DCFB4(void *self, char *c, S802DCFB4 *s, float f1)
+{
+    float f27 = f1;
+    float f30 = *(float *)(c + 4);
+    int i;
+    float f29, f28;
+    float *p;
+    int n = 0;
+    char buf[0x48];
+
+    i = 0;
+    while (i < s->unk4) {
+        p = (float *)(buf + 0x10 + i * 0xc);
+        f29 = *(float *)(c + 0x10) * fn_80451478(lbl_8055DEDC * f30);
+        f28 = *(float *)(c + 0x10) * fn_80451410(lbl_8055DEDC * f30);
+        fn_8004BDB4(p, (char *)s->unkc + i * 0xc);
+        p[0] += f29;
+        p[2] += f28;
+        f30 = fn_8007235C(f30 + *(float *)(c + 8));
+        i++;
+    }
+    f28 = f27 + *(float *)(c + 0xc);
+    while (f28 >= lbl_8055DDC4)
+        f28 -= lbl_8055DDC4;
+    while (f28 < lbl_8055DD68)
+        f28 += lbl_8055DD68;
+    if (f28 < *(float *)(c + 0x34)) {
+        n = 1;
+        *(float *)(c + 0x34) = f28;
+    }
+    fn_8008B640(buf + 8);
+    fn_8008B69C(buf + 8, s->unk8, s->unk4);
+    fn_8004BDB4(c + 0x1c, c + 0x28);
+    fn_802DCDB8(buf + 8, f28, buf + 0x10, c + 0x28);
+    *(float *)(c + 0x14) += lbl_8055DED4 * (lbl_8055DEB0 * (float)(fn_8012EDDC() % 1000));
+    *(float *)(c + 0x18) += lbl_8055DEE0 * (lbl_8055DEB0 * (float)(fn_8012EDDC() % 1000));
+    if (n)
+        fn_802DCBC4(self, c);
+    dtor_8008B650(buf + 8, -1);
+}
