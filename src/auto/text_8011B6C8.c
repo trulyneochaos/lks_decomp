@@ -101,9 +101,9 @@ void fn_8011B6C8(char *self)
         vadd(&v3, self + 0xb4c, dir);
     }
     f = lbl_8055A39C;
-    vscale(&v1, f);
-    vscale(&v2, f);
-    vscale(&v3, f);
+    *(v4f_ps *)&v1 = *(const v4f_ps *)&v1 * f;
+    *(v4f_ps *)&v2 = *(const v4f_ps *)&v2 * f;
+    *(v4f_ps *)&v3 = *(const v4f_ps *)&v3 * f;
 
     if (*(void **)(self + 0xaf0) != 0 && fn_801011B8(*(void **)(self + 0xaf0)) != 0) {
         m = *(unsigned char *)((char *)fn_801011B8(*(void **)(self + 0xaf0)) + 0xd);
