@@ -33,6 +33,20 @@ struct S154B {
     unsigned int cnt;
     struct S154C *tab;
 };
+static inline void *fn_tex(void *p)
+{
+    void *w;
+    if (((unsigned int)p & 3) != 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8049832E, 0x28, lbl_80498308);
+    w = p;
+    return fn_80333878(&w, 0);
+}
+static inline void fn_apply(void *p, void *mtx)
+{
+    void *w;
+    if (((unsigned int)p & 3) != 0) Panic__Q24nw4r2dbFPCciPCce(lbl_804982C2, 0x6b, lbl_8049829C);
+    w = p;
+    fn_803341C0(&w, 0, mtx);
+}
 typedef struct S154 {
     int p0, p4;
     int a;
