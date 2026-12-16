@@ -379,34 +379,27 @@ static inline void fn_803770D4_scale(unsigned char *c, char *self)
 
 static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 {
-    int s0 = (unsigned char)self[0x71];
-    int s1 = (unsigned char)self[0x72];
-    int s2 = (unsigned char)self[0x73];
-    int s3 = (unsigned char)self[0x74];
-    int k0 = ((s0 << 8) + t * ((unsigned char)self[0x6d] - s0)) & 0xffff;
-    int k1 = ((s1 << 8) + t * ((unsigned char)self[0x6e] - s1)) & 0xffff;
-    int k2 = ((s2 << 8) + t * ((unsigned char)self[0x6f] - s2)) & 0xffff;
-    int k3 = ((s3 << 8) + t * ((unsigned char)self[0x70] - s3)) & 0xffff;
+    int c0 = c[0];
+    int c1 = c[1];
+    int c2 = c[2];
+    int c3 = c[3];
+    int k0;
+    int k1;
+    int k2;
+    int k3;
 
-    c[0] = (unsigned char)((k0 * c[0] + 0x80) >> 16);
-    c[1] = (unsigned char)((k1 * c[1] + 0x80) >> 16);
-    c[2] = (unsigned char)((k2 * c[2] + 0x80) >> 16);
-    c[3] = (unsigned char)((k3 * c[3] + 0x80) >> 16);
+    k0 = (((unsigned char)self[0x71] << 8) + t * ((unsigned char)self[0x6d] - (unsigned char)self[0x71])) & 0xffff;
+    k1 = (((unsigned char)self[0x72] << 8) + t * ((unsigned char)self[0x6e] - (unsigned char)self[0x72])) & 0xffff;
+    k2 = (((unsigned char)self[0x73] << 8) + t * ((unsigned char)self[0x6f] - (unsigned char)self[0x73])) & 0xffff;
+    k3 = (((unsigned char)self[0x74] << 8) + t * ((unsigned char)self[0x70] - (unsigned char)self[0x74])) & 0xffff;
+    c[0] = (unsigned char)((k0 * c0 + 0x80) >> 16);
+    c[1] = (unsigned char)((k1 * c1 + 0x80) >> 16);
+    c[2] = (unsigned char)((k2 * c2 + 0x80) >> 16);
+    c[3] = (unsigned char)((k3 * c3 + 0x80) >> 16);
 }
 
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
-static inline void fn_803770D4_vsub1(const float *a, const float *b, float *out)
-{
-    *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)a - *(const fn_803770D4_v2sf *)b;
-}
-#pragma ppc_ps reset
-#pragma ppc_ps on
-static inline void fn_803770D4_vsub(const float *a, const float *b, float *out)
-{
-    fn_803770D4_vsub1(a, b, out);
-    out[2] = a[2] - b[2];
-}
 #pragma ppc_ps reset
 
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
