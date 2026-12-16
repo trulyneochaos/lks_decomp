@@ -118,7 +118,6 @@ void *fn_80086AEC(void *out, int arg, int *params, int type)
         return 0;
     }
     entry->unk14 = *(int *)(arg + 4);
-    if (*(void **)params == 0 || 1) { }
     if (*(int *)(arg + 8) != 0) {
         int c = *(int *)(arg + 8);
         if (fn_80073314((void *)c, *(void **)arg) == 0) {
