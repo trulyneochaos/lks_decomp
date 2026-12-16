@@ -11,6 +11,14 @@ public:
     virtual void *slot0C(void *, void *, void *);
 };
 
+class Object80163950B {
+public:
+    virtual void *slot00();
+    virtual void slot04();
+    virtual void slot08();
+    virtual void *slot0C(void *, void *);
+};
+
 extern "C" char lbl_80468528[];
 extern "C" char lbl_804A24D0[];
 extern "C" float lbl_8055ABB0;
