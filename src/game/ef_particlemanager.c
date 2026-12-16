@@ -400,11 +400,6 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
-static inline void fn_803770D4_vsub(const float *a, const float *b, float *out)
-{
-    *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)a - *(const fn_803770D4_v2sf *)b;
-    out[2] = a[2] - b[2];
-}
 #pragma ppc_ps reset
 
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
