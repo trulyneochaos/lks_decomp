@@ -3,7 +3,7 @@
 
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80458DA4(void *);
+extern "C" void fn_80458DA4(void *, float *, int, int);
 struct CwCopy {
     unsigned char b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, ba, bb, bc, bd, be, bf;
     unsigned char c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, ca, cb, cc, cd, ce, cf;
@@ -876,6 +876,84 @@ extern "C" float fn_80457CCC(SUnk80457CCC* p)
     int n = o != 0 ? o->v34() : 0;
     float f = p->unk28 * (float)n;
     return p->unk54 + f;
+}
+
+#pragma push
+#pragma cplusplus on
+extern void fn_80458DA4(void *);
+extern void fn_80458DA4(void *, float *, int, int);
+void fn_80457D48(void *self, float *rect, int a, int b)
+{
+    *(float *)((char *)self + 0x2c) = lbl_8055F90C;
+    *(float *)((char *)self + 0x30) = lbl_8055F90C;
+    ((void (*)(void *, float *, int, int))fn_80458DA4)((char *)self + 0x68, rect, a, b);
+}
+#pragma pop
+
+extern "C" float fn_80457FEC(unsigned char *p, int a, int b)
+{
+    float rect[4];
+    unsigned char buf[0x68];
+
+    rect[0] = lbl_8055F90C;
+    rect[1] = lbl_8055F90C;
+    rect[2] = lbl_8055F90C;
+    rect[3] = lbl_8055F90C;
+    buf[0x00] = p[0x00];
+    buf[0x01] = p[0x01];
+    buf[0x02] = p[0x02];
+    buf[0x03] = p[0x03];
+    buf[0x04] = p[0x04];
+    buf[0x05] = p[0x05];
+    buf[0x06] = p[0x06];
+    buf[0x07] = p[0x07];
+    buf[0x08] = p[0x08];
+    buf[0x09] = p[0x09];
+    buf[0x0a] = p[0x0a];
+    buf[0x0b] = p[0x0b];
+    buf[0x0c] = p[0x0c];
+    buf[0x0d] = p[0x0d];
+    buf[0x0e] = p[0x0e];
+    buf[0x0f] = p[0x0f];
+    buf[0x10] = p[0x10];
+    buf[0x11] = p[0x11];
+    buf[0x12] = p[0x12];
+    buf[0x13] = p[0x13];
+    buf[0x14] = p[0x14];
+    buf[0x15] = p[0x15];
+    buf[0x16] = p[0x16];
+    buf[0x17] = p[0x17];
+    buf[0x18] = p[0x18];
+    buf[0x19] = p[0x19];
+    buf[0x1a] = p[0x1a];
+    buf[0x1b] = p[0x1b];
+    buf[0x1c] = p[0x1c];
+    buf[0x1d] = p[0x1d];
+    buf[0x1e] = p[0x1e];
+    buf[0x1f] = p[0x1f];
+    *(unsigned int *)(buf + 0x20) = *(unsigned int *)(p + 0x20);
+    *(unsigned int *)(buf + 0x24) = *(unsigned int *)(p + 0x24);
+    *(unsigned int *)(buf + 0x28) = *(unsigned int *)(p + 0x28);
+    *(unsigned int *)(buf + 0x2c) = *(unsigned int *)(p + 0x2c);
+    *(unsigned int *)(buf + 0x30) = *(unsigned int *)(p + 0x30);
+    *(unsigned int *)(buf + 0x34) = *(unsigned int *)(p + 0x34);
+    *(unsigned int *)(buf + 0x38) = *(unsigned int *)(p + 0x38);
+    *(unsigned int *)(buf + 0x3c) = *(unsigned int *)(p + 0x3c);
+    buf[0x40] = p[0x40];
+    buf[0x41] = p[0x41];
+    buf[0x42] = p[0x42];
+    buf[0x43] = p[0x43];
+    *(float *)(buf + 0x44) = *(float *)(p + 0x44);
+    *(unsigned int *)(buf + 0x48) = *(unsigned int *)(p + 0x48);
+    *(float *)(buf + 0x4c) = *(float *)(p + 0x4c);
+    *(float *)(buf + 0x50) = *(float *)(p + 0x50);
+    *(float *)(buf + 0x54) = *(float *)(p + 0x54);
+    *(unsigned int *)(buf + 0x58) = *(unsigned int *)(p + 0x58);
+    *(unsigned int *)(buf + 0x5c) = *(unsigned int *)(p + 0x5c);
+    *(unsigned int *)(buf + 0x60) = *(unsigned int *)(p + 0x60);
+    ((void (*)(void *, float *, int, int))fn_80458DA4)(buf, rect, a, b);
+    __dt__Q34nw4r2ut10CharWriterFv(buf, 0);
+    return rect[3] - rect[1];
 }
 
 #pragma push
