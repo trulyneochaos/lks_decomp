@@ -21,7 +21,7 @@ extern int fn_80079CF8(void *, int, int);
 extern void fn_80272558(void *, int, int);
 extern void fn_800C0668(int);
 extern int fn_8019BAA0(void);
-extern int fn_801A1134(void);
+extern int fn_801A1134();
 extern int fn_80059AB4();
 extern int fn_8019E5D0();
 extern int fn_8008FB58(void *, int);
