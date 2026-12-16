@@ -14,6 +14,10 @@ static void *constructArray(void *array)
 }
 
 #pragma cplusplus on
+struct NoCtor {
+    NoCtor() {}
+    ~NoCtor() {}
+};
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
