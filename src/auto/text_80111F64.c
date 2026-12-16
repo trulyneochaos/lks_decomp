@@ -8,7 +8,8 @@ extern void fn_8031E5E0(void *, int);
 extern void fn_802529F8(void *, int);
 extern void fn_800EB994(void *);
 extern void *fn_80059AB4(void);
-typedef struct { char pad[0x164c]; void *unk164c; void *unk1650; void *unk1654; } Data804; 
+typedef struct { char pad[0x164c]; void *unk164c; void *unk1650; void *unk1654; } Data804;
+typedef struct Obj80111F64 { char pad0[0x38]; char field38; } Obj80111F64;
 extern void *fn_8008FB58(void *, int);
 extern void fn_800E0DAC(void);
 extern void fn_800F18B0(void *, void *);
@@ -27,8 +28,7 @@ extern void fn_8018B8DC(void *);
 void fn_80111F64(char *self, char *arg, int n, void *arg3)
 {
     void *p, *r, *o;
-    unsigned char c;
-    int id;
+    unsigned char c, b;
 
     if (*(int *)(self + 0x668) != 0 && *(unsigned short *)(self + 0x70c) >= 0x1202 &&
         *(unsigned short *)(self + 0x70c) <= 0x1221 && *(unsigned char *)(self + 0x35d) != 0 &&
@@ -36,8 +36,9 @@ void fn_80111F64(char *self, char *arg, int n, void *arg3)
         char *t = (char *)fn_8005FE94(0);
         fn_80181F4C(t + 0x32030, *(unsigned short *)(self + 0x70c), 1);
     }
-    if (*(int *)(self + 0x540) != 0) {
-        o = fn_8007E62C(*(void **)(self + 0x540));
+    o = *(void **)(self + 0x540);
+    if (o != 0) {
+        o = fn_8007E62C(o);
         if (o != 0) {
             fn_8031E5E0(o, 1);
             fn_8031E5E0(o, 2);
@@ -46,24 +47,26 @@ void fn_80111F64(char *self, char *arg, int n, void *arg3)
     }
     fn_802529F8(self, 0xa);
     fn_800EB994(self + 0xc);
-    id = *(int *)(self + 0x564);
-    if (id != 0) {
-        r = fn_8008FB58((char *)fn_80059AB4() + 0x164c, id);
+    r = *(void **)(self + 0x564);
+    if (r != 0) {
+        r = fn_8008FB58((char *)fn_80059AB4() + 0x164c, (int)r);
         if (r != 0) {
-            char *b;
+            Data804 *d;
             fn_800E0DAC();
-            b = (char *)fn_80059AB4() + 0x164c;
-            (*(void (**)(char *))((char *)*(int (**)(void))b + 0x10))(b);
+            d = (Data804 *)fn_80059AB4();
+            (*(void (**)(void *))((char *)d->unk1654 + 0x10))((char *)d + 0x164c);
         }
     }
-    if (*(void **)(self + 0x668) != 0) {
-        fn_800F18B0(*(void **)(self + 0x668), self);
+    r = *(void **)(self + 0x668);
+    if (r != 0) {
+        fn_800F18B0(r, self);
         fn_800F176C(*(void **)(self + 0x668), self);
     }
     if (*(unsigned char *)(self + 0x6ca) != 0) {
         r = fn_800B01D4(fn_800AEE70(), (unsigned short)*(int *)(self + 0x4ac));
         if (r != 0) {
-            c = *(unsigned char *)((char *)r + 0x60) - 1;
+            b = *(unsigned char *)((char *)r + 0x60);
+            c = b - 1;
             *(unsigned char *)((char *)r + 0x60) = c;
             if (c == 0) {
                 if (fn_800E9DB4((char *)fn_800AEE70() + 0x7830, *(int *)(self + 0x4ac)) != 0) {
