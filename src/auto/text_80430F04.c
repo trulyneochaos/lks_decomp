@@ -4425,13 +4425,12 @@ static char **seqSlotList(char *base, int id)
 }
 
 #pragma push
+#pragma peephole off
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
 #pragma sdata_threshold 0
 #pragma sdata_threshold 8
 #pragma sdata_threshold 0
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
 void fn_80433E1C(void)
 {
     int msg = 0;
