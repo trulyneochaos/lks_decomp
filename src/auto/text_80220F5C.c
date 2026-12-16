@@ -4,7 +4,7 @@ typedef struct {
     char* name[4];
 } Tbl80220F5C;
 
-__inline int nz(int x)
+int nz(int x)
 {
     return (x > 0) | (x < 0);
 }
