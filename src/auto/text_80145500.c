@@ -35,3 +35,63 @@ extern "C" void *fn_800651A8(void);
 extern "C" void fn_8006759C(void *a, void *b);
 extern "C" float fn_80451410(float x);
 extern "C" float fn_80451478(float x);
+
+extern "C" int fn_80145500(char *self)
+{
+    switch (*(int *)(self + 0xd4)) {
+    case 0:
+        if (fn_80151144(self + 0x1c) != 0) {
+            VObj80145500 *o = (VObj80145500 *)*(void **)(self + 0x10);
+            ((void (*)(VObj80145500 *, char *, int))(*(void ***)o)[0x7c / 4])(o, lbl_80467527 + 0x86, 0x10);
+            o = (VObj80145500 *)*(void **)(self + 0x10);
+            fn_8014E8E0(lbl_80557800, o->v28());
+            fn_80145BC8(self, (short)fn_8014D1C8(*(void **)(self + 0x10)), 0, 1);
+            *(int *)(self + 0xd4) += 1;
+        }
+        break;
+    case 1: {
+        VObj80145500 *o = (VObj80145500 *)*(void **)(self + 0x10);
+        float pos[3];
+        if (o->v80() == 0)
+            break;
+        o = (VObj80145500 *)*(void **)(self + 0x10);
+        ((void (*)(VObj80145500 *, float *))(*(void ***)o)[0x30 / 4])(o, &pos[1]);
+        pos[0] = pos[1] + lbl_8055A8E8 * fn_80451410(lbl_8055A8E8 * *(float *)(self + 0xe0));
+        pos[2] = pos[3] + lbl_8055A8E8 * fn_80451478(lbl_8055A8E8 * *(float *)(self + 0xe0));
+        fn_8015141C(self + 0x1c, 1, 0);
+        fn_8015141C(self + 0x1c, 4, 0);
+        fn_8014F704(self + 0x1c);
+        fn_80151B38(self + 0x1c, &pos[1], lbl_80467527 + 0x8b, lbl_8055A8EC);
+        o = (VObj80145500 *)*(void **)(self + 0x10);
+        ((void (*)(VObj80145500 *, float, float))(*(void ***)o)[0xa8 / 4])(o, lbl_8055A8D0, lbl_8055A8E4);
+        *(int *)(self + 0xd4) += 1;
+        break;
+    }
+    case 2: {
+        void *e;
+        if (fn_80151144(self + 0x1c) != 0) {
+            VObj80145500 *o = (VObj80145500 *)*(void **)(self + 0x10);
+            if (o->vB0() == 0)
+                break;
+            o = (VObj80145500 *)*(void **)(self + 0x10);
+            e = fn_8014E8E0(lbl_80557800, o->v28());
+            fn_80145BC8(self, (short)fn_8014D1C8(e), 0, 0);
+            fn_8014D614(e, 0, (short)fn_8014D1C8(e));
+            fn_8014D614(e, 1, 0);
+            fn_8006759C(fn_800651A8(), fn_8014D6A0(e));
+            fn_801457A8(self);
+            return 2;
+        }
+        break;
+    }
+    case 3: {
+        VObj80145500 *o = (VObj80145500 *)*(void **)(self + 0x10);
+        if (o->vB0() != 0) {
+            fn_801457A8(self);
+            return 2;
+        }
+        break;
+    }
+    }
+    return 1;
+}
