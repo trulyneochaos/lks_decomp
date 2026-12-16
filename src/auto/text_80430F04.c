@@ -12,6 +12,24 @@ typedef struct {
     unsigned char pad20[0x10];
 } LaytMaterialInfo_8043CEA8;
 
+static inline void itemDo395C8(unsigned char *self, const char *name, int idx)
+{
+    unsigned char *a;
+    unsigned char *b;
+    int on;
+
+    on = 0;
+    a = *(unsigned char **)(self + 0x238);
+    a = *(unsigned char **)(a + 0x10);
+    a = *(unsigned char **)a;
+    ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)a + 0x3c)))(a, name, 1);
+    if (idx == 9)
+        on = 1;
+    b = *(unsigned char **)(self + 0x250);
+    b = (unsigned char *)((void *(*)(void *, void *))(*(void **)(*(unsigned char **)b + 0x4c)))(b, a);
+    ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, name, on);
+}
+
 // --- auto/text_803D0CAC.c
 #pragma push
 typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
