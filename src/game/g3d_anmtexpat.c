@@ -451,7 +451,40 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 
 // --- auto/text_803031C4.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+int fn_803031C4(char *self, int tag, char *file, char *what)
+{
+    int i;
+    if (!IsValidPtrAT(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x185, lbl_80489DFF + 0x12, (const char *)self);
+    switch (tag) {
+    case 1:
+        for (i = 0; i < *(int *)(self + 0x18); i++) {
+            char *obj = *(char **)(*(char **)(self + 0x1c) + i * 4);
+            if (obj == what) {
+                (*(void (**)(char *, int))(*(char **)self + 0x40))(self, i);
+                break;
+            }
+        }
+        if (i >= *(int *)(self + 0x18))
+            Warning__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x19a, lbl_80489DFF + 0x339, file, what);
+        break;
+    case 2:
+        if (*(int *)(self + 4) != 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x1a0, lbl_80489DFF + 0x386, 0);
+        *(int *)(self + 4) = 0;
+        break;
+    case 3:
+        if (*(int *)(self + 4) == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x1a7, lbl_80489DFF + 0x3a8, 0);
+        *(int *)(self + 4) = (int)what;
+        break;
+    }
+}
 #pragma pop
 
 // --- auto/text_803033EC.c
