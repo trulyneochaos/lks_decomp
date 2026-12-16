@@ -3322,8 +3322,6 @@ void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e);
 
 void btm_sec_init(int v);
 
-void btm_sec_dev_reset(void);
-
 void btm_sec_abort_access_req(unsigned int id);
 
 int btm_sec_is_bonding(unsigned int id);
