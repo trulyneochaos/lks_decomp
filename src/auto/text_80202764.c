@@ -18,6 +18,8 @@ extern const float lbl_8055C040;
 #define lbl_8055C040 (*(volatile float *)&lbl_8055C040)
 extern const char *lbl_80473A48[4];
 extern const char lbl_8049D6D8[];
+#ifdef TRY
+#endif
 extern const char lbl_8049D6C8[];
 extern const char *lbl_80555040;
 extern char lbl_805575DC[];
@@ -36,7 +38,6 @@ extern void *fn_8005631C(void *, int);
 #pragma opt_common_subs off
 int fn_80202764(Arg80202764 *self)
 {
-    struct Table { const char *entry[4]; };
     float thr;
     int id;
     char buf[0x40];
@@ -51,8 +52,7 @@ int fn_80202764(Arg80202764 *self)
     if (self->type == 0) {
         id = self->id;
     } else {
-        struct Table tbl = *(const struct Table *)(const void *)lbl_80473A48;
-        sprintf(buf, lbl_8049D6D8, tbl.entry[self->type], ((const char **)lbl_80473A48)[1]);
+        sprintf(buf, lbl_8049D6D8, lbl_80473A48[self->type], lbl_80473A48[1]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
