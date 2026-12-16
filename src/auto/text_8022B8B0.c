@@ -17,7 +17,7 @@ static inline int ptrOk2(unsigned int addr)
 #pragma cplusplus on
 #pragma optimization_level 4
 #pragma optimize_for_size on
-#pragma use_lmw_stmw on
+#pragma use_lmw_stmw off
 extern "C" void *fn_800733DC(unsigned long, void *);
 extern "C" void fn_8007347C(void *, void *);
 extern "C" void fn_803C7660(int, int, int);
