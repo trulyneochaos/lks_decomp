@@ -3369,6 +3369,8 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
     p[0x18] = 1;
 }
 
+void *fn_80431BE0(unsigned char *obj);
+void *fn_80431CD0(unsigned char *obj, int owned);
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
@@ -4448,20 +4450,20 @@ static char **seqSlotList(char *base, int id)
     } while (0)
 void fn_80433E1C(void)
 {
-    int msg = 0;
+    int msg;
     HomeButtonSeq *seq;
+    HomeButtonSeq *next;
     HomeButtonSeqList *list;
-    char *base;
 
-    base = lbl_80554198;
-    OSReceiveMessage(base + 0x14680, &msg, 1);
-    if (msg == 1) {
+    OSReceiveMessage(lbl_80554198 + 0x14680, &msg, 1);
+    if ((unsigned int)msg == 1U) {
         HBMSEQRunAudioFrame();
         fn_8044E66C();
         fn_8044D950();
         if (lbl_80554198 != 0) {
-            for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14334);
-                 seq != 0; seq = seq->next) {
+            seq = (HomeButtonSeq *)(lbl_80554198 + 0x14334);
+            while (seq != 0) {
+                next = seq->next;
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
                     switch (seq->seqId) {
                     case 0x17: case 4: case 0x19:
@@ -4473,9 +4475,11 @@ void fn_80433E1C(void)
                     }
                     seqUnlink80433E1C(seq, list);
                 }
+                seq = next;
             }
-            for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14750);
-                 seq != 0; seq = seq->next) {
+            seq = (HomeButtonSeq *)(lbl_80554198 + 0x14750);
+            while (seq != 0) {
+                next = seq->next;
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
                     switch (seq->seqId) {
                     case 0x17: case 4: case 0x19:
@@ -4487,12 +4491,12 @@ void fn_80433E1C(void)
                     }
                     seqUnlink80433E1C(seq, list);
                 }
+                seq = next;
             }
         }
     }
-    if (msg == 8) {
-        base = lbl_80554198;
-        (void)base;
+    if ((unsigned int)msg == 8U) {
+        OSReceiveMessage(lbl_80554198 + 0x14680, &msg, 1);
     }
 }
 #pragma pop
