@@ -676,7 +676,12 @@ typedef struct { Fn f[16]; } Vt;
 
 // --- auto/text_80307A88.c
 #pragma push
-
+#pragma cplusplus on
+typedef void (*VtxFn)(void *, int);
+struct VtxChild {
+    VtxFn *vt;
+};
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80307CB0.c
