@@ -6,6 +6,7 @@ typedef struct Node8010EEDC Node8010EEDC;
 
 typedef struct Cmd8010EEDC Cmd8010EEDC;
 typedef struct Obj8010EEDC Obj8010EEDC;
+#pragma use_lmw_stmw on
 struct Node8010EEDC {
     int state;               /* 0x0 */
     char pad4[8];            /* 0x4 */
