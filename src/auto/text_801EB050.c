@@ -5,6 +5,9 @@ typedef struct { unsigned short count; Entry e[0xc4]; } Holder;
 typedef struct { char *name[4]; } NameTbl801EB050;
 typedef struct { int a; int b; int c; float d; } Buf801EB050;
 typedef struct { int type; int *p; int type2; int val; char pad[0x18]; int vtype; float vval; } Arg801EB050;
+typedef struct Obj801EB050 Obj801EB050;
+typedef struct { char pad[0x23c]; int (*getType)(Obj801EB050 *); } Vt801EB050;
+struct Obj801EB050 { Vt801EB050 *vt; char pad[0x14]; unsigned int id; };
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char *lbl_80473548[4];
@@ -38,9 +41,9 @@ int fn_801EB050(Arg801EB050 *args)
     int id;
     float best;
     float f;
+    char *obj;
     unsigned short i;
     Entry *e;
-    char *obj;
     int r;
     int *q;
 
