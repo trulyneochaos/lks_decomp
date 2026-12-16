@@ -21,5 +21,4 @@ struct SoundList {
     virtual void reserved3();
     virtual void Remove(void *);
 };
-#pragma cplusplus reset
 #pragma use_lmw_stmw on
