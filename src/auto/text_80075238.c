@@ -62,6 +62,7 @@ static inline Var push(Machine *this, Var v)
     if (*this->unk154 < (this->cur - this->base)) {
         *this->unk154 = (this->cur - this->base);
     }
+    return v;
 }
 
 Var *fn_80075238(Machine *this, Var *arg)
