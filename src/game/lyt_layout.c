@@ -190,7 +190,88 @@ extern "C" void UnbindAllAnimation__Q34nw4r3lyt6LayoutFv(Dispatch803844F0 *self)
 
 // --- auto/text_80384550.c
 #pragma push
+#pragma cplusplus on
+struct AnimLinkNode_80384550 { AnimLinkNode_80384550 *prev; AnimLinkNode_80384550 *next; };
 
+class AnimTransformBasic_80384550 {
+public:
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10(void *, unsigned short);
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C(AnimLinkNode_80384550 *);
+    virtual void v40();
+    virtual void v44(void *, int, int);
+};
+
+class AnimTransform_80384550 {
+public:
+    virtual void v0();
+    virtual void v8();
+};
+
+class Layout_80384550 {
+public:
+    virtual AnimTransformBasic_80384550 *CreateAnimTransform();
+    virtual void v4();
+    virtual Layout_80384550 *v8(void *, int);
+};
+
+struct AnimPlayLink_80384550 {
+    AnimPlayLink_80384550 *prev;
+    AnimPlayLink_80384550 *next;
+    void *anim;
+};
+
+class ResourceAccessor_80384550 {
+public:
+    virtual void v0();
+    virtual void v4();
+    virtual AnimLinkNode_80384550 *v8(void *);
+};
+
+struct AnimGroup_80384550 {
+    unsigned char pad[0x14];
+};
+
+struct AnimResource_80384550 {
+    void *p0;
+    void *p4;
+    void *p8;
+    void *pC;
+    unsigned short mGroupNum_unused;
+};
+
+extern "C" {
+void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
+unsigned short GetGroupNum__Q34nw4r3lyt12AnimResourceCFv(AnimResource_80384550 *);
+bool IsDescendingBind__Q34nw4r3lyt12AnimResourceCFv(AnimResource_80384550 *);
+void *GetGroupArray__Q34nw4r3lyt12AnimResourceCFv(AnimResource_80384550 *);
+unsigned short GetAnimationShareInfoNum__Q34nw4r3lyt12AnimResourceCFv(AnimResource_80384550 *);
+void *GetAnimationShareInfoArray__Q34nw4r3lyt12AnimResourceCFv(AnimResource_80384550 *);
+AnimLinkNode_80384550 *fn_80383838(ResourceAccessor_80384550 *, void *);
+short fn_80381618(AnimResource_80384550 *, AnimLinkNode_80384550 *, bool);
+void fn_8038E7E4(AnimLinkNode_80384550 *, AnimTransformBasic_80384550 *, bool, int);
+void fn_803812FC(void *);
+void Init__Q44nw4r3lyt6detail12AnimPaneTreeFv(void *);
+void fn_803816D4(void *, void *, AnimResource_80384550 *);
+bool fn_80383BBC(ResourceAccessor_80384550 *, unsigned short, void *, bool, void *);
+void fn_80381970(void *, Layout_80384550 *, void *, void *);
+}
+extern char lbl_80492A84[];
+extern char lbl_804B129C[];
+extern char lbl_804B1278[];
 #pragma pop
 
 // --- auto/text_803848D4.c
