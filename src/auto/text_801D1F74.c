@@ -58,7 +58,8 @@ int fn_801D1F74(Obj_1F74 *self, int unused)
     if (self->y18 == 0) {
         a = self->y1c;
     } else {
-        sprintf(buf1, lbl_8049D6D8, lbl_80473058[self->y18]);
+        char *(*names)[4] = &lbl_80473058;
+        sprintf(buf1, lbl_8049D6D8, (*names)[self->y18]);
         if (lbl_805575D8 != 0)
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf1);
         OSReport(lbl_8049D6C8, buf1);
