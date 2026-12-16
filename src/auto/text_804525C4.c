@@ -267,14 +267,6 @@ static inline void VEC3AddPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
     *(v4f_ps *)out = r;
 }
 
-static inline float VEC3DotPS(const Vec3f *a, const Vec3f *b)
-{
-    float s = a->x * b->x;
-    float t = a->y * b->y;
-    float u = a->z * b->z;
-    return (s + t) + u;
-}
-
 static inline float VEC3LenSqrPS(const Vec3f *a)
 {
     float s = a->x * a->x;
@@ -283,11 +275,19 @@ static inline float VEC3LenSqrPS(const Vec3f *a)
     return (s + t) + u;
 }
 
+static inline float VEC3DotPS(const Vec3f *a, const Vec3f *b)
+{
+    v4f_ps va = *(const v4f_ps *)a;
+    v4f_ps vb = *(const v4f_ps *)b;
+    v4f_ps p = va * vb;
+    return ((float *)&p)[0] + ((float *)&p)[1] + ((float *)&p)[2];
+}
+
 static inline void VEC3ScaleSubPS(Vec3f *out, const Vec3f *c, const Vec3f *n, float d)
 {
-    out->x = c->x - n->x * d;
-    out->y = c->y - n->y * d;
-    out->z = c->z - n->z * d;
+    v4f_ps vc = *(const v4f_ps *)c;
+    v4f_ps vn = *(const v4f_ps *)n;
+    *(v4f_ps *)out = vc - vn * d;
 }
 
 float fn_80452670(Vec3f *a, LineVec *b, float *out)
