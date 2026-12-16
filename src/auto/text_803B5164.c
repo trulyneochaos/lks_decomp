@@ -2076,6 +2076,7 @@ void AXSetVoicePriority(int* p, int idx)
 }
 
 extern unsigned int __AXAuxADspWrite;
+extern char __clearAuxA_b[];
 extern unsigned int __AXAuxBDspWrite;
 extern unsigned int __AXAuxADspRead;
 extern unsigned int __AXAuxBDspRead;
