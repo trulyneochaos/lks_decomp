@@ -63,7 +63,17 @@ typedef struct {
     unsigned short f50;
     char pad52[2];
     float f54;
+    char pad58[0x08];
 } EntryD;
+
+typedef struct {
+    char pad0[0xaa0];
+    unsigned short cap;
+    char padaa2[2];
+    int unkaa4;
+    unsigned short count;
+    char pad[0x100];
+} Mgr;
 
 typedef struct {
     char pad0[4];
