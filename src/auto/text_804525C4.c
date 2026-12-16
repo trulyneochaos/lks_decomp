@@ -317,12 +317,10 @@ float fn_80452670(Vec3f *a, LineVec *b, float *out)
         return VEC3LenSqrPS(&t);
     }
     {
-        Vec3f s;
         Vec3f t;
         if (out != 0)
             *out = d / len;
-        VEC3ScalePS(&s, &n, d);
-        VEC3SubPS(&t, &c, &s);
+        VEC3ScaleSubPS(&t, &c, &n, d);
         return VEC3LenSqrPS(&t);
     }
 }
