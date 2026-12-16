@@ -609,6 +609,13 @@ extern void __OSSetInterruptHandler(int, void (*)(int, void *));
 extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
 extern int __OSGetInterruptHandler(int);
+extern void UnlockedHandler(int chan, void *context);
+extern int EXIDeselect(int chan);
+extern int EXISelect(int chan, unsigned int dev, unsigned int freq);
+extern int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback);
+extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
+extern int EXISync(int chan);
+extern int __EXIProbe(int chan);
 #pragma scheduling off
 int EXIAttach(int chan, EXICallback extCallback)
 {
@@ -677,9 +684,9 @@ extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback call
     }
     exi->tcCallback = callback;
     if (callback != 0) {
-        *(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x6800) =
-            (*(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x6800) & 0x7f5) | 8;
-        __OSUnmaskInterrupts(0x20U >> (chan * 3));
+        *(volatile unsigned int *)(0xcd000000 + (unsigned)chan * 0x14 + 0x6800) =
+            (*(volatile unsigned int *)(0xcd000000 + (unsigned)chan * 0x14 + 0x6800) & 0x7f5) | 8;
+        __OSUnmaskInterrupts(0x20U >> ((unsigned)chan * 3));
         exi->state |= 2;
     }
     if (mode != 0) {
@@ -687,11 +694,11 @@ extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback call
         be = 0;
         for (i = 0; i < length; i++)
             be |= ((unsigned char *)buffer)[i] << ((3 - i) << 3);
-        *(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x6810) = be;
+        *(volatile unsigned int *)(0xcd000000 + (unsigned)chan * 0x14 + 0x6810) = be;
         exi->immBuf = buffer;
         exi->immLen = (-(int)mode | (int)mode) < 0 ? length : 0;
     }
-    *(volatile unsigned int *)(EXI_REG_BASE + chan * 0x14 + 0x680c) = (mode << 2) | 1 | ((length - 1) << 4);
+    *(volatile unsigned int *)(0xcd000000 + (unsigned)chan * 0x14 + 0x680c) = (mode << 2) | 1 | ((length - 1) << 4);
     OSRestoreInterrupts(enabled);
     return 1;
 }
@@ -793,7 +800,7 @@ EXICallback EXISetExiCallback(int chan, EXICallback callback)
 #pragma scheduling reset
 #pragma scheduling off
 extern volatile unsigned int __EXIRegs[0x10] : 0xCD006800;
-int __EXIProbe(int chan)
+extern int __EXIProbe(int chan)
 {
     int enabled;
     volatile EXIControl *exi = &Ecb_8050D4D0[chan];
@@ -810,20 +817,20 @@ int __EXIProbe(int chan)
 
     retval = 1;
     enabled = OSDisableInterrupts();
-    regs = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
-    t = regs[0x1a00];
+    regs = (volatile unsigned int *)((volatile char *)__EXIRegs + chan * 0x14);
+    t = regs[0];
     if (!(exi->state & 8)) {
         if (t & 0x1000) {
-            regs[0x1a00] = (t & 0x7f5) | 0x800;
+            regs[0] = (regs[0] & 0x7f5) | 0x800;
             exi->idTime = 0;
-            *(volatile unsigned int *)(0x800030c0 + chan * 4) = 0;
+            *(volatile unsigned int *)((volatile char *)0x80000000 + chan * 4 + 0x30c0) = 0;
             if (t & 0x2000) {
                 time = OSGetTime();
                 idTime = (unsigned int)(time / (*(volatile unsigned int *)0x800000f8 / 4)) / 100 + 1;
-                if (*(volatile int *)(0x800030c0 + chan * 4) == 0) {
-                    *(volatile unsigned int *)(0x800030c0 + chan * 4) = idTime;
+                if (*(volatile int *)((volatile char *)0x80000000 + chan * 4 + 0x30c0) == 0) {
+                    *(volatile unsigned int *)((volatile char *)0x80000000 + chan * 4 + 0x30c0) = idTime;
                 }
-                if (idTime - *(volatile unsigned int *)(0x800030c0 + chan * 4) < 3) {
+                if ((int)(idTime - *(volatile unsigned int *)((volatile char *)0x80000000 + chan * 4 + 0x30c0)) < 3) {
                     retval = 0;
                 }
             } else {
@@ -834,12 +841,14 @@ int __EXIProbe(int chan)
         diskCheck = t;
         if (!(diskCheck & 0x1000)) {
             retval = 0;
-        } else if (diskCheck & 0x2000) {
-            if (!(diskCheck & 0x1000)) {
-                retval = 0;
+        } else {
+            if (diskCheck & 0x2000) {
+                if (!(diskCheck & 0x1000)) {
+                    retval = 0;
+                }
             } else {
                 exi->idTime = 0;
-                *(volatile unsigned int *)(0x800030c0 + chan * 4) = 0;
+                *(volatile unsigned int *)((volatile char *)0x80000000 + chan * 4 + 0x30c0) = 0;
                 retval = 0;
             }
         }
@@ -893,8 +902,8 @@ int EXIDeselect(int chan)
     }
     exi->state &= ~4;
     regs = (volatile unsigned long *)((volatile char *)__EXIRegs + chan * 0x14);
-    t = *regs & 0x405;
-    *regs = t;
+    t = *regs;
+    *regs = t & 0x405;
     if (exi->state & 8) {
         switch (chan) {
         case 0:
@@ -906,9 +915,12 @@ int EXIDeselect(int chan)
         }
     }
     OSRestoreInterrupts(enabled);
-    if (chan == 2 || !(t & 0x80) || !__EXIProbe(chan))
+    if (chan != 2 && (t & 0x80)) {
+        if (!__EXIProbe(chan))
+            return 0;
         return 1;
-    return 0;
+    }
+    return 1;
 }
 
 void TCIntrruptHandler(int interrupt, void *context)
