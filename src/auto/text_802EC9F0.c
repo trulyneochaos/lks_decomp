@@ -22,32 +22,9 @@ static inline int chk(void *p)
     return 0;
 }
 
-int fn_802EC9F0(void *self, int alpha)
+void fn_802EC9F0(void *self, int alpha)
 {
-    unsigned int v = (unsigned int)self;
-    int r = 0;
-    int b1, b2, b3, b4, b5;
-
-    b1 = 1;
-    b2 = 1;
-    b3 = 1;
-    b4 = 1;
-    b5 = 1;
-    if (b1 && ((v & 0xFF000000) == 0x80000000 || (v & 0xFF800000) == 0x81000000))
-        b1 = 0;
-    if (b5 && (v & 0xF8000000) == 0x90000000)
-        b5 = 0;
-    if (b5 && (v & 0xFF000000) == 0xC0000000)
-        b5 = 0;
-    if (b4 && (v & 0xFF800000) == 0xC1000000)
-        b4 = 0;
-    if (b3 && (v & 0xF8000000) == 0xD0000000)
-        b3 = 0;
-    if (b2 && (v & 0xFFFFC000) == 0xE0000000)
-        b2 = 0;
-    if (b1 || b5 || b4 || b3 || b2)
-        r = 1;
-    if (r == 0)
+    if (!ptrOk2((unsigned)self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804ACC2C, 0x70, lbl_804ACBF8, self);
     *(unsigned char *)((char *)self + 0x42) = alpha;
     UpdateVertexColor__Q34nw4r2ut10CharWriterFv(self);
