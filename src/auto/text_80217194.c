@@ -5,6 +5,10 @@ typedef struct
 {
     float x, y, z;
 } Vec3;
+typedef struct
+{
+    float x, y, z;
+} Vec;
 
 extern char lbl_804D8578[];
 extern float lbl_8055C270;
