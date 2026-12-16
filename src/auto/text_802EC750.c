@@ -47,16 +47,15 @@ extern "C" char *strcpy(char *, const char *);
 #pragma optimize_for_size on
 extern "C" void fn_802EC750(unsigned char *self)
 {
-    char text[0x100];
-    unsigned char buf[0xa0];
+    char text[0x200];
+    unsigned char buf[0xa4];
     char tmp[0x40];
-    char *names[8];
-    float v2[2];
-    float v1[2];
-    volatile unsigned short col[4];
+    char *names[7];
+    struct { volatile unsigned short col[4]; float v1[2]; float v2[2]; int pad; } s;
     void *voice;
     void *font;
     unsigned long long d;
+    unsigned int hi, lo;
 
     fn_802ECE7C(self);
     if (!fn_8029EF80(self) && *(void **)(self + 0x78) != 0) {
@@ -72,11 +71,13 @@ extern "C" void fn_802EC750(unsigned char *self)
                 SetupGX__Q34nw4r2ut10CharWriterFv(buf);
                 GXSetZMode(0, 7, 0);
                 d = fn_8016608C(voice, lbl_80556988, 1);
-                col[0] = d >> 48;
-                col[1] = d >> 32;
-                col[2] = d >> 16;
-                col[3] = d;
-                fn_802EC9F0(buf, d & 0xff);
+                hi = d >> 32;
+                lo = d;
+                s.col[3] = lo;
+                s.col[1] = hi;
+                s.col[2] = lo >> 16;
+                s.col[0] = hi >> 16;
+                fn_802EC9F0(buf, lo & 0xff);
                 names[0] = fn_8019B69C(fn_8019BAA0(), 0x1e5);
                 names[1] = fn_8019B69C(fn_8019BAA0(), 0x1e6);
                 names[2] = fn_8019B69C(fn_8019BAA0(), 0x1e7);
@@ -92,10 +93,10 @@ extern "C" void fn_802EC750(unsigned char *self)
                 } else {
                     sprintf(tmp, (char *)lbl_80487548 + 0x1d);
                 }
-                fn_80165C98(v2, voice, tmp);
-                fn_80190E50(v1, fn_80165E6C(voice, tmp));
-                fn_8019E7AC(buf, v1[0], v1[1]);
-                fn_80068ED0(buf, v2[0] - lbl_8055E19C, v2[1] - lbl_8055E198);
+                fn_80165C98(s.v2, voice, tmp);
+                fn_80190E50(s.v1, fn_80165E6C(voice, tmp));
+                fn_8019E7AC(buf, s.v1[0], s.v1[1]);
+                fn_80068ED0(buf, s.v2[0] - lbl_8055E19C, s.v2[1] - lbl_8055E198);
                 fn_80068E30(buf, fn_802ED000(self, fn_802ECFBC(self, text, *(unsigned int *)(self + 0x88) * 3)));
                 fn_800690C8(buf);
                 dtor_8006C7DC(buf, -1);
