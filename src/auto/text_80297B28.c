@@ -1,2 +1,45 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#pragma cplusplus on
+
+extern "C" int OSDisableInterrupts(void);
+extern "C" void OSRestoreInterrupts(int);
+
+struct AutoInterruptLock {
+    int mIntrStatus;
+
+    AutoInterruptLock() : mIntrStatus(OSDisableInterrupts()) {}
+    ~AutoInterruptLock() { OSRestoreInterrupts(mIntrStatus); }
+};
+
+extern "C" char lbl_804AA8D4[];
+extern "C" char lbl_804AA8B0[];
+extern "C" char lbl_804AA904[];
+extern "C" char lbl_804AA8E0[];
+extern "C" char lbl_804AA934[];
+extern "C" char lbl_804AA910[];
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern "C" void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *list, void *it);
+
+static inline char *popFront(char *list)
+{
+    AutoInterruptLock lock;
+    char *node;
+
+    if (*(int *)list == 0) {
+        return 0;
+    }
+    if (*(int *)list == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
+    }
+    char *it = *(char **)(list + 4);
+    if (it == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
+    }
+    node = it - 4;
+    if (node == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
+    }
+    Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(list, &it);
+    return node;
+}
