@@ -76,6 +76,40 @@ public:
 };
 extern "C" void fn_80381314(Tmp *);
 
+#pragma cplusplus on
+extern char lbl_80492A84[];
+extern char lbl_804A263A[];
+extern char lbl_804A2626[];
+extern char lbl_804B1664[];
+extern char lbl_804B1640[];
+extern "C" void fn_803842EC(void *self, void *arg, int b)
+{
+    AnimTransformBasic_803842EC *t;
+
+    if (AnimTransform_803842EC::s_allocator == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x11d, lbl_80492A84 + 0xf);
+    }
+    t = (AnimTransformBasic_803842EC *)((void *(*)(void *, int))MEMAllocFromAllocator)((void *)AnimTransform_803842EC::s_allocator, 0x20);
+    if (t == 0) {
+        ((void (*)(char *, int, char *))Warning__Q24nw4r2dbFPCciPCce)(lbl_804A263A, 0x49, lbl_804A2626);
+    }
+    if (t) {
+        __ct__Q34nw4r3lyt18AnimTransformBasicFv(t);
+    } else {
+        t = (AnimTransformBasic_803842EC *)((void *(*)(int, int, int))fn_803C7660)(0, 0, 0);
+    }
+    if (t != 0) {
+        LinkListNode_803842EC node;
+        LinkListImpl_803842EC *list = (LinkListImpl_803842EC *)((char *)self + 4);
+        Iterator_803842EC it;
+        it.node = &node;
+        list->HeadObject();
+        if (t == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804B1664, 0x233, lbl_804B1640);
+        }
+        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(list, &it, (LinkListNode_803842EC *)((char *)t + 4));
+    }
+}
 extern "C" void CreateAnimTransform__Q34nw4r3lyt6LayoutFPCvPQ34nw4r3lyt16ResourceAccessor(V *self, int a, int b)
 {
     Tmp t;
@@ -184,7 +218,23 @@ extern "C" void Animate__Q34nw4r3lyt6LayoutFUl(void* p) { Dispatch803848D4* o = 
 
 // --- auto/text_80384958.c
 #pragma push
-
+#pragma cplusplus on
+class PaneT80384958 {
+public:
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual bool v20(PaneT80384958 *);
+    virtual void v24();
+};
+extern char lbl_804B16F4[], lbl_804B16D0[], lbl_804B1724[], lbl_804B1700[];
+extern char lbl_80557CE8[];
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void fn_80383958(char *self, char *anim);
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80384BB8.c
