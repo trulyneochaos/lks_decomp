@@ -138,6 +138,40 @@ int fn_80292AE8(void *self, void *out)
     return 1;
 }
 
+#pragma push
+#pragma force_active on
+#pragma use_lmw_stmw on
+#pragma schedule on
+void fn_80292CDC(void *p, void *out)
+{
+    unsigned char *self = (unsigned char *)p;
+    unsigned char *outp = (unsigned char *)out;
+    unsigned char *hdr;
+    unsigned char *info;
+    unsigned char *ref;
+    int i;
+    int count;
+
+    if (*(unsigned int *)self == 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0xda, lbl_8047E110 + 0x149);
+
+    hdr = *(unsigned char **)(self + 4);
+    ref = hdr + 8;
+    if (hdr[0x11] != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B0, 0x88, lbl_804AA620);
+
+    info = fn_80298B38(hdr[0x10], *(unsigned int *)(hdr + 0x14), ref);
+    if (*(int *)0 == 0) { }
+    if (*(int *)0 != 0) { }
+    if (0) { }
+    switch (info[1]) {
+    case 0:
+        ref = info + ((*(int *)8) << 3);
+        break;
+    }
+}
+#pragma pop
+
 int fn_80293054(void **self, void *buffer, unsigned int size)
 {
     char buf[0x40];
