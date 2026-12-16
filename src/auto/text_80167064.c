@@ -1,6 +1,13 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    char pad0[0x100];
+    char buf[0x100];
+    char pad1[0x48];
+    char buf2[0x100];
+    char buf3[0x200];
+} Frame80167064;
 extern char lbl_8046BDD1[];
 extern char lbl_804A27C2[];
 extern char lbl_80468B04[];
