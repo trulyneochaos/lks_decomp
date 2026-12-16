@@ -119,7 +119,6 @@ extern "C" void Unlock__Q34nw4r2ut2LCFv(void);
 extern "C" void DCStoreRange(void *, unsigned int);
 extern "C" void fn_8030E888(char *, char *, int, int, char *, int, char *, int, int);
 extern "C" void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
-static void calcW(char *self);
 static void calcW(char *self)
 {
     unsigned short n;
