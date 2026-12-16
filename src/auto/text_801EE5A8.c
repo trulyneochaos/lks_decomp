@@ -5,6 +5,7 @@ typedef struct { char *s[4]; } NameTbl;
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma frame_pointer on
+#pragma force_frame_pointer on
 extern NameTbl lbl_80473548;
 extern char lbl_8049D6D8[], lbl_8049D6C8[], lbl_80473558[];
 extern char *lbl_80555040;
@@ -73,18 +74,18 @@ int fn_801EE5A8(int *self)
     } else {
         v = fn_800733DC(0x2c, (char *)base + 0x10);
         if (v != 0) {
-            fn_800CD920((void *)self);
+            fn_800CD920(self);
         } else {
             fn_8007347C(v, (char *)base + 0x10);
             fn_803C7660(0, 0, 0);
         }
     }
+    list = v;
     if (v == 0) {
         list = 0;
     } else {
         memcpy(v, rp, 0x2c);
         fn_8008FBA8(base, v);
-        list = v;
     }
     flag = 0;
     if (self[4] == 3 && self[5] != 0)
