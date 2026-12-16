@@ -11,29 +11,10 @@ typedef void (*FnS)(char *, int);
 typedef FnS *FnSPtr;
 typedef void (*FnT)(char *);
 typedef FnT *FnTPtr;
-struct Vtbl {
-    void *d0;
-    void *d4;
-    char *f08(char *, char *, int, int);
-    char *f0c(char *, char *);
-    void f10(void);
-    void f14(char *);
-    void f18(void);
-    void *f1c(char *, char *, int, int);
-    void f20(void);
-    void f24(void);
-    void f28(void);
-    void f2c(void);
-    void f30(void);
-    void f34(void);
-    void f38(void);
-    void f3c(void);
-    void f40(void);
-    void f44(void);
-    void f48(void);
-    void f4c(char *, int);
-    void f50(char *, int);
-};
+typedef void *(*FnV1)(void *, char *, int, int);
+typedef void *(*FnV2)(void *, char *);
+typedef void (*FnV3)(void *);
+typedef void (*FnV4)(void *, int);
 
 #pragma cplusplus on
 extern "C" void fn_800A225C(void);
