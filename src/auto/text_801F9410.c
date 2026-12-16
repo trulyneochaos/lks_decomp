@@ -25,7 +25,7 @@ extern void *fn_800EC870(void *, int);
 
 static void argErr(int type)
 {
-    char buf[0x60];
+    char buf[0x150];
     MNames4 names;
     names = lbl_80473900;
     sprintf(buf, lbl_8049D6D8, names.p[type], names.p[1]);
