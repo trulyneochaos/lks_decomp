@@ -20,10 +20,10 @@ extern float lbl_8055F7D4;
 extern float lbl_8055F7D8;
 extern float lbl_8055F7DC;
 extern double sqrt(double x);
-extern float kp_fs_fstick_min;
-extern float kp_fs_fstick_max;
-extern float kp_cl_stick_min;
-extern float kp_cl_stick_max;
+extern int kp_fs_fstick_min;
+extern int kp_fs_fstick_max;
+extern int kp_cl_stick_min;
+extern int kp_cl_stick_max;
 extern int kp_cl_trigger_min;
 extern int kp_cl_trigger_max;
 extern int kp_stick_clamp_cross;
@@ -3692,6 +3692,80 @@ void clamp_stick_cross(float *self, int x, int y, int min, int max)
             len = (float)sqrt(len);
             self[0] = self[0] / len;
             self[1] = self[1] / len;
+        }
+    }
+}
+
+void read_kpad_stick(unsigned char *self, unsigned char *pad)
+{
+    float *out = (float *)(self + 0x60);
+
+    if (kp_stick_clamp_cross != 0) {
+        if (pad[0x28] == 1 && (unsigned char)(pad[0x36] - 3) <= 2) {
+            if (self[0x51e] != 0) {
+                self[0x51e] = 0;
+                out[0] = Vec2_0_80558438.x;
+                out[1] = Vec2_0_80558438.y;
+                out[4] = lbl_8055F7C0;
+                out[2] = lbl_8055F7C0;
+                out[3] = lbl_8055F7D0;
+                out[5] = lbl_8055F7D4;
+                out[6] = lbl_8055F7C0;
+            }
+            clamp_stick_cross(out, (signed char)pad[0x30], (signed char)pad[0x31],
+                              (int)kp_fs_fstick_min, (int)kp_fs_fstick_max);
+        } else if (pad[0x28] == 2 && (unsigned char)(pad[0x36] - 6) <= 2) {
+            if (self[0x51e] != 0) {
+                unsigned short t;
+                self[0x51e] = 0;
+                t = *(unsigned short *)(self + 0x4d0);
+                out[3] = Vec2_0_80558438.x;
+                out[4] = Vec2_0_80558438.y;
+                out[5] = Vec2_0_80558438.x;
+                out[6] = Vec2_0_80558438.y;
+                out[8] = lbl_8055F7C0;
+                out[7] = lbl_8055F7C0;
+                out[2] = 0.0f;
+                out[1] = 0.0f;
+                out[0] = 0.0f;
+                *(unsigned short *)(self + 0x4d6) = t;
+                *(unsigned short *)(self + 0x4d4) = 0;
+            }
+            clamp_stick_circle(out + 3, (short)*(unsigned short *)(pad + 0x2c),
+                               (short)*(unsigned short *)(pad + 0x2e),
+                               (int)kp_cl_stick_min, (int)kp_cl_stick_max);
+            clamp_stick_circle(out + 5, (short)*(unsigned short *)(pad + 0x30),
+                               (short)*(unsigned short *)(pad + 0x32),
+                               (int)kp_cl_stick_min, (int)kp_cl_stick_max);
+            if ((int)pad[0x34] <= kp_cl_trigger_min)
+                out[7] = lbl_8055F7C0;
+            else if ((int)pad[0x34] >= kp_cl_trigger_max)
+                out[7] = lbl_8055F7D4;
+            else
+                out[7] = (float)(int)(pad[0x34] - kp_cl_trigger_min) /
+                         (float)(int)(kp_cl_trigger_max - kp_cl_trigger_min);
+            if ((int)pad[0x35] <= kp_cl_trigger_min)
+                out[8] = lbl_8055F7C0;
+            else if ((int)pad[0x35] >= kp_cl_trigger_max)
+                out[8] = lbl_8055F7D4;
+            else
+                out[8] = (float)(int)(pad[0x35] - kp_cl_trigger_min) /
+                         (float)(int)(kp_cl_trigger_max - kp_cl_trigger_min);
+        }
+    } else {
+        if (pad[0x28] == 1 && (unsigned char)(pad[0x36] - 3) <= 2) {
+            if (self[0x51e] != 0) {
+                self[0x51e] = 0;
+                out[0] = Vec2_0_80558438.x;
+                out[1] = Vec2_0_80558438.y;
+                out[4] = lbl_8055F7C0;
+                out[2] = lbl_8055F7C0;
+                out[3] = lbl_8055F7D0;
+                out[5] = lbl_8055F7D4;
+                out[6] = lbl_8055F7C0;
+            }
+            clamp_stick_circle(out, (signed char)pad[0x30], (signed char)pad[0x31],
+                               (int)kp_fs_fstick_min, (int)kp_fs_fstick_max);
         }
     }
 }
