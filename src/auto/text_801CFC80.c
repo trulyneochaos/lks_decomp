@@ -34,8 +34,8 @@ extern "C" int fn_801CFC80(char *p, int param_2)
     int i;
     void **lp;
 
-    lp = (void **)lbl_8055797C;
     if (lbl_8055797C == 0) {
+        void **lp = (void **)lbl_8055797C;
         *(unsigned char *)((char *)lp[1] + 0x178) = 0;
         *(int *)((char *)lp[1] + 0x184) = 1;
         *(int *)((char *)lp[1] + 0x188) = 0x3c;
