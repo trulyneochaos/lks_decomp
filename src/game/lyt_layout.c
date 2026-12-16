@@ -264,9 +264,9 @@ struct AnimResource_80384550 {
 
 class AnimTransform_80384550b {
 public:
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
+    virtual void *v0();
+    virtual void *v4();
+    virtual AnimTransformBasic_80384550 *v8();
     virtual void vC();
     virtual void v10(void *, unsigned short);
     virtual void v14();
