@@ -16,7 +16,7 @@ extern int fn_802B5FC0(int self, int id);
 extern void fn_80231C54(K8023F5A0 *k, u16 id);
 extern u16 fn_80231CC0(K8023F5A0 *k);
 extern u16 fn_80231CD8(K8023F5A0 *k);
-extern void fn_8005FE94(int a);
+extern u8 *fn_8005FE94(int a);
 extern void fn_80181F4C(u8 *p, int id, int flag);
 extern int fn_8023F89C(u8 *self, u16 idx);
 extern void fn_80240AE4(u8 *self, u16 id);
