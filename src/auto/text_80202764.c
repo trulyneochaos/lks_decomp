@@ -39,10 +39,6 @@ extern void *fn_8005631C(void *, int);
 #define SQRT(f) nw4r4mathSqrt(f)
 static inline float nw4r4mathSqrt(float f)
 {
-    if (!(f > lbl_8055C00C))
-        Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
-    if (!(f > lbl_8055C00C))
-        return lbl_8055C00C;
     return f * FrSqrt__Q24nw4r4mathFf(f);
 }
 #pragma opt_common_subs off
