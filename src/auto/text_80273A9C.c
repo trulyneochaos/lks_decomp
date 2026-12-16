@@ -42,6 +42,7 @@ extern char lbl_804A8CF8[];
 extern char lbl_804A8C5C[];
 extern char lbl_804A8C38[];
 extern const float lbl_8055CE74;
+extern double lbl_8055CE78;
 #pragma use_lmw_stmw on
 void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
 {
@@ -55,11 +56,10 @@ void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
         fn_80273EDC(self, aux);
     }
     if (self->block[aux].frame < self->block[aux].started) {
-        self->block[aux].cur = self->block[aux].cur;
+        self->block[aux].cur = self->block[aux].target;
     } else {
-        self->block[aux].cur = self->block[aux].cur +
-            (float)self->block[aux].started / (float)self->block[aux].frame *
-            (self->block[aux].target - self->block[aux].cur);
+        self->block[aux].cur = (float)self->block[aux].started / (float)self->block[aux].frame *
+            (self->block[aux].target - self->block[aux].cur) + self->block[aux].cur;
     }
     self->block[aux].target = lbl_8055CE74;
     self->block[aux].frame = 0;
