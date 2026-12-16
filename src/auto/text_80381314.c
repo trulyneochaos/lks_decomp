@@ -104,7 +104,6 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
     p->mpResBlock = 0;
     p->mpTagBlock = 0;
     p->mpResAccessor = 0;
-    SetAnimResource(p, pResAccessor);
 
     {
         const BinaryFileHeader *pFileHeader = (const BinaryFileHeader *)pResAccessor;
