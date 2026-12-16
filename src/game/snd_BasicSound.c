@@ -295,6 +295,7 @@ void fn_8027A8E8(int* s) {
 
 // --- auto/text_8027A91C.c
 #pragma push
+#pragma optimize_for_size on
 typedef struct SoundParamA91C {
     float volume;
     float pitch;
