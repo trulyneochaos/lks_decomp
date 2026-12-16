@@ -33,10 +33,12 @@ static inline void onebyte(int tex, unsigned char s)
         *(volatile unsigned char *)0xCC008000 = s;
 }
 
-static inline void pos3(int tex, unsigned char s, float *v)
+static inline void vtx(float *v, int tex, unsigned char s)
 {
-    if (tex != 0)
-        *(volatile unsigned char *)0xCC008000 = s;
+    *(volatile float *)0xCC008000 = v[0];
+    *(volatile float *)0xCC008000 = v[1];
+    *(volatile float *)0xCC008000 = v[2];
+    onebyte(tex, s);
 }
 
 
