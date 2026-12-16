@@ -6,6 +6,10 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct Obj Obj;
+typedef struct ObjVt {
+    u8 pad0[0x3c]; f32 (*f3c)(Obj*);
+    u8 pad40[0x23c - 0x40]; u32 (*f23c)(Obj*);
+} ObjVt;
 struct Obj { void** vt; u8 pad4[0x654]; u16 v658; };
 typedef struct Act {
     void** vt; u8 pad4[0x20c]; u32 v210; u32 v214; u8 pad218[0x146]; u8 v35c[4];
@@ -49,11 +53,12 @@ static inline u32 fn_80260AD8_hasTarget(u8* p) {
 
 u32 fn_80260AD8(Act* self) {
     u8* p = (u8*)self;
-    Obj* o27 = fn_800B3E98(fn_800AEE70(), *(u32*)(p + 0x214));
-    f32 f30 = *(f32*)(p + 0x6ac) * fn_8023112C(p + 0x360);
     f32 f31;
+    f32 f30;
+    Obj* o27 = fn_800B3E98(fn_800AEE70(), *(u32*)(p + 0x214));
     u8 t0[4], t1[4], t2[4], t3[4];
     Vec3 vec;
+    f30 = *(f32*)(p + 0x6ac) * fn_8023112C(p + 0x360);
     fn_80263D64(t0, p, *(u16*)(p + 0x5de));
     switch ((u8)fn_802315AC(t0)) {
     case 0:
@@ -75,7 +80,7 @@ u32 fn_80260AD8(Act* self) {
                 f31 = fn_80344044(p);
             } else {
                 f31 = *(f32*)(p + 0x650);
-                if (f31 == lbl_8055CB14) f31 = lbl_8055CB54;
+                if (lbl_8055CB14 == f31) f31 = lbl_8055CB54;
             }
             if (fn_80260AD8_hasTarget(p)) {
                 fn_80343FE4(&vec, p);
