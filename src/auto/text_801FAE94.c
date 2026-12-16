@@ -19,9 +19,14 @@ extern const float lbl_8055BFC8;
 
 static void fmt801FAE94(char *buf, int idx)
 {
-    NameTbl_801FAE94 tbl = lbl_80473900;
+    char *names[4];
+    int i;
 
-    sprintf(buf, lbl_8049D6D8, tbl.s[idx]);
+    names[0] = *(char **)&lbl_80473900.s[0];
+    names[1] = *(char **)&lbl_80473900.s[1];
+    names[2] = *(char **)&lbl_80473900.s[2];
+    names[3] = *(char **)&lbl_80473900.s[3];
+    sprintf(buf, lbl_8049D6D8, names[idx]);
     if (lbl_805575D8 != 0)
         lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
@@ -47,21 +52,21 @@ int fn_801FAE94(int *self)
     obj = fn_800B3CE4(fn_800AEE70(), v);
     if (obj == 0) {
         OSReport(lbl_80473910 + 0xc0, v);
-        obj = 0;
-    }
-    if (self[2] == 1) {
-        a = *(float *)((char *)self + 0xc);
     } else {
-        fmt801FAE94(buf2, self[2]);
-        a = 0.0f;
+        if (self[2] == 1) {
+            a = *(float *)((char *)self + 0xc);
+        } else {
+            fmt801FAE94(buf2, self[2]);
+            a = 0.0f;
+        }
+        if (self[4] == 1) {
+            b = *(float *)((char *)self + 0x14);
+        } else {
+            fmt801FAE94(buf3, self[4]);
+            b = lbl_8055BFC8;
+        }
+        *(float *)((char *)obj + 0x65c) = a;
+        *(float *)((char *)obj + 0x660) = b;
     }
-    if (self[4] == 1) {
-        b = *(float *)((char *)self + 0x14);
-    } else {
-        fmt801FAE94(buf3, self[4]);
-        b = lbl_8055BFC8;
-    }
-    *(float *)((char *)obj + 0x65c) = a;
-    *(float *)((char *)obj + 0x660) = b;
     return 1;
 }
