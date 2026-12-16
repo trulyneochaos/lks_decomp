@@ -983,14 +983,6 @@ float fn_8044B590(void *self, unsigned short *str)
 extern int fn_8044B7C8(void*, void*, int, int);
 
 #pragma cplusplus on
-class Text80449F6C {
-public:
-    virtual void unk_0();
-};
-typedef void (Text80449F6C::*Method80449F6C)();
-typedef int (Text80449F6C::*IntMethod80449F6C)(int, float*, unsigned short, void*);
-typedef int (Text80449F6C::*IntMethod2_80449F6C)(int);
-typedef void (Text80449F6C::*VoidMethod80449F6C)(int);
 class Dim80449F6C {
 public:
     virtual void unk_0();
