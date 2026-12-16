@@ -3109,6 +3109,14 @@ const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned fla
     return next;
 }
 
+typedef struct {
+    unsigned short count;
+    struct {
+        unsigned short len;
+        unsigned char data[16];
+    } uuid[16];
+} SdpuUidSeq;
+
 extern const unsigned char sdp_base_uuid[];
 int sdpu_is_base_uuid(const unsigned char *arg0)
 {
@@ -4845,50 +4853,52 @@ void getExtType(int chan, int a2)
     unsigned char *p = _wpdcb[chan];
     unsigned char *ext = *(unsigned char **)(p + 0x974);
     unsigned char *q = p + 0x5ec;
+    unsigned char *dev;
     int t;
 
     if (a2 == 0) {
         DEBUGPrint(lbl_804CF0B8, ext[5], ext[0]);
         _devCmpt_805583EC[chan] = 0;
         _devMode_805583F0[chan] = ext[4];
+        dev = _devType_805583F4 + chan;
         switch (ext[5]) {
         case 0:
-            _devType_805583F4[chan] = 1;
+            *dev = 1;
             break;
         case 1:
-            _devType_805583F4[chan] = 2;
+            *dev = 2;
             break;
         case 2:
             if (__OSInIPL != 0) {
                 _devMode_805583F0[chan] = 2;
-                _devType_805583F4[chan] = 1;
+                *dev = 1;
                 _devCmpt_805583EC[chan] = 1;
             } else {
-                _devType_805583F4[chan] = 0xfb;
+                *dev = 0xfb;
             }
             break;
         default:
-            _devType_805583F4[chan] = 0xfb;
+            *dev = 0xfb;
             break;
         }
-        if (_devType_805583F4[chan] == 2) {
+        if (*dev == 2) {
             if (_devMode_805583F0[chan] < 1 || _devMode_805583F0[chan] > 3) {
-                _devType_805583F4[chan] = 0xfc;
+                *dev = 0xfc;
             }
         }
-        DEBUGPrint(lbl_804CF0D0, _devType_805583F4[chan]);
+        DEBUGPrint(lbl_804CF0D0, *dev);
         DEBUGPrint(lbl_804CF0DC, _devMode_805583F0[chan]);
-        t = _devType_805583F4[chan];
+        t = *dev;
         if ((unsigned char)(t + 5) <= 1) {
-            q[0x2d5] = t;
-            q[0x2d6] = _devMode_805583F0[chan];
+            q[0x8c1] = t;
+            q[0x8c2] = _devMode_805583F0[chan];
             if (*(void (**)(int))(p + 0x8a0) != 0) {
                 (*(void (**)(int))(p + 0x8a0))(chan);
             }
             return;
         }
         if ((unsigned char)(t - 1) <= 1) {
-            q[0x3a1] = 2;
+            q[0x98d] = 2;
             WPADiSendWriteDataCmd(q, 0xaa, 0x4a4f0, (int)abortInitExtension);
             WPADiCreateKey(chan);
             WPADiSendWriteData((WPADCmdQueue_8041 *)q, p + 0x914, 6, 0x4a4f40, (int)abortInitExtension);
@@ -4897,7 +4907,7 @@ void getExtType(int chan, int a2)
             WPADiSendReadData(q, p + 0x934, 0x20, 0x4a4f20, *(int *)(p + 0x8a0));
             return;
         }
-        q[0x3a1] = 3;
+        q[0x98d] = 3;
         WPADiSendWriteDataCmd(q, 0xaa, 0x4a4f0, (int)abortInitExtension);
         WPADiCreateKeyFor3rd(chan);
         WPADiSendWriteData((WPADCmdQueue_8041 *)q, p + 0x914, 6, 0x4a4f40, (int)abortInitExtension);
@@ -4906,8 +4916,8 @@ void getExtType(int chan, int a2)
         WPADiSendReadData(q, p + 0x934, 0x20, 0x4a4f20, *(int *)(p + 0x8a0));
         return;
     }
-    q[0x2d5] = 0xfc;
-    q[0x2d6] = 0;
+    q[0x8c1] = 0xfc;
+    q[0x8c2] = 0;
 }
 
 int getGameInfo(int chan, int a2, int index)
