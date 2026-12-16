@@ -2023,9 +2023,6 @@ int CPGPLinkCheck(void)
 
 #pragma optimize_for_size reset
 extern unsigned char GPFifoReady;
-extern unsigned char GPFifoReady_80558211;
-extern unsigned char CPGPLinked_80558228;
-extern char GPFifo_8050D120[];
 unsigned char __GXIsGPFifoReady(void)
 {
     return GPFifoReady;
