@@ -37,18 +37,24 @@ static inline float tri_area(const struct Vec3 *p, const struct Vec3 *q)
 /* Build the bounding box of two points: two corners and the lengths of two edges. */
 static inline void make_bbox(float *box, const float *p, const float *q)
 {
-    box[0] = p[0];
-    box[1] = p[1];
-    box[2] = p[2];
-    box[3] = q[0];
-    box[4] = q[1];
-    box[5] = q[2];
-    box[0] = box[3] - box[0];
-    box[1] = box[4] - box[1];
-    box[2] = box[5] - box[2];
-    box[3] = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(box[2], box[0]);
-    box[4] = box[1];
-    box[5] = FSqrt(box[1] * box[1] + box[2] * box[2]);
+    float a0 = p[0], a1 = p[1], a2 = p[2];
+    float b0 = q[0], b1 = q[1], b2 = q[2];
+
+    box[0] = a0;
+    box[1] = a1;
+    box[2] = a2;
+    box[3] = b0;
+    box[4] = b1;
+    box[5] = b2;
+    a0 = box[3] - box[0];
+    a1 = box[4] - box[1];
+    a2 = box[5] - box[2];
+    box[0] = a0;
+    box[1] = a1;
+    box[2] = a2;
+    box[3] = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(a2, a0);
+    box[4] = a1;
+    box[5] = FSqrt(a1 * a1 + a2 * a2);
     box[0] = box[3];
     box[3] = box[5];
 }
