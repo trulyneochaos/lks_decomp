@@ -1,4 +1,5 @@
 extern unsigned char _speakerVolume;
+typedef struct WPADCommand__SendData { unsigned int command; unsigned char data[22]; unsigned short len; void *readBuf; unsigned short readLen; unsigned int readAddr; void *info; void (*callback)(int, int); } WPADCommand__SendData;
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -2860,6 +2861,88 @@ void sdpu_build_n_send_error(unsigned char *p_ccb, unsigned short trans_num, uns
     L2CA_DataWrite(*(unsigned short *)(p_ccb + 0x22), p_buf);
 }
 
+unsigned char *sdpu_extract_attr_seq(unsigned char *p, unsigned short param_len, unsigned short *p_seq)
+{
+    unsigned char *p_end;
+    unsigned char gettype, datatype;
+    unsigned short len;
+
+    p_seq[0] = 0;
+    gettype = *p++;
+    datatype = gettype >> 3;
+    if (datatype == 6) {
+        datatype = gettype & 7;
+        switch (datatype) {
+        case 5:
+            len = *p++;
+            break;
+        case 6:
+            len = (unsigned short)((p[0] << 8) + p[1]);
+            p += 2;
+            break;
+        case 7:
+            len = (unsigned short)(((unsigned int)p[0] << 24) + ((unsigned int)p[1] << 16) + ((unsigned int)p[2] << 8) + p[3]);
+            p += 4;
+            break;
+        default:
+            return p;
+        }
+        if (len > param_len)
+            return p;
+        p_end = p + len;
+        for (;;) {
+            gettype = *p++;
+            datatype = gettype >> 3;
+            if (datatype == 1)
+                return p;
+            switch (datatype & 7) {
+            case 0:
+                continue;
+            case 1:
+                p++;
+                break;
+            case 2:
+                p += 2;
+                break;
+            case 3:
+                p += 4;
+                break;
+            case 4:
+                p += 8;
+                break;
+            case 5:
+                p += p[0] + 1;
+                break;
+            case 6:
+                p += ((p[0] << 8) + p[1]) + 2;
+                break;
+            case 7:
+                p += ((p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3]) + 4;
+                break;
+            }
+            switch (datatype & 7) {
+            case 2:
+                p_seq[p_seq[0] + 1] = (unsigned short)((p[-2] << 8) + p[-1]);
+                p_seq[0]++;
+                break;
+            case 4:
+                p_seq[p_seq[0] + 1] = (unsigned short)((p[-4] << 8) + p[-3]);
+                p_seq[0]++;
+                p_seq[p_seq[0] + 1] = (unsigned short)((p[-2] << 8) + p[-1]);
+                p_seq[0]++;
+                break;
+            default:
+                return p;
+            }
+            if (p_seq[0] >= 16)
+                return p;
+            if (p >= p_end)
+                return p;
+        }
+    }
+    return p;
+}
+
 #pragma global_optimizer off
 unsigned char find_uuid_in_seq(unsigned char *p, int size, int a, int b, int depth);
 unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen);
@@ -2890,6 +2973,60 @@ int sdpu_is_base_uuid(const unsigned char *arg0)
         }
     }
     return 1;
+}
+
+unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen)
+{
+    unsigned char *p_uuid1 = (unsigned char *)a;
+    unsigned char *p_uuid2 = (unsigned char *)b;
+    unsigned char base[16], tmp[16];
+
+    if (alen == blen) {
+        if (alen == 2) {
+            if (p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1])
+                return 1;
+            return 0;
+        }
+        if (alen == 4) {
+            if (p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1] && p_uuid1[2] == p_uuid2[2] && p_uuid1[3] == p_uuid2[3])
+                return 1;
+            return 0;
+        }
+        if (memcmp(p_uuid1, p_uuid2, alen) == 0)
+            return 1;
+        return 0;
+    }
+    if (alen > blen) {
+        if (blen == 4) {
+            if (p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1])
+                return 1;
+            return 0;
+        }
+        memcpy(tmp, p_uuid1, 16);
+        memcpy(base, sdp_base_uuid, 16);
+        if (blen == 4)
+            memcpy(base, p_uuid2, blen);
+        else
+            memcpy(base + 2, p_uuid2, blen);
+        if (memcmp(tmp, base, 16) == 0)
+            return 1;
+        return 0;
+    } else {
+        if (alen == 4) {
+            if (p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1])
+                return 1;
+            return 0;
+        }
+        memcpy(base, p_uuid2, 16);
+        memcpy(tmp, sdp_base_uuid, 16);
+        if (alen == 4)
+            memcpy(tmp, p_uuid1, alen);
+        else
+            memcpy(tmp + 2, p_uuid1, alen);
+        if (memcmp(tmp, base, 16) == 0)
+            return 1;
+        return 0;
+    }
 }
 
 #pragma global_optimizer reset
@@ -3648,6 +3785,46 @@ void __infoCallback(int index, int status)
     entry[0x98c] = 0;
 }
 
+int WPADGetInfoAsync(int chan, int pInfo, void (*callback)(int, int))
+{
+    unsigned char* p_wpd = _wpdcb[chan];
+    int level;
+    int status;
+    int setup;
+    int locked;
+
+    level = OSDisableInterrupts();
+    status = *(int *)(p_wpd + 0x8bc);
+    setup = *(int *)(p_wpd + 0x8dc);
+    locked = p_wpd[0x98c];
+    OSRestoreInterrupts(level);
+
+    while (1) {
+        if (status == -1) break;
+        if (!setup) { status = -2; break; }
+        if (!locked) {
+            WPADCommand_8041 cmd;
+            int busy;
+            int folded;
+
+            level = OSDisableInterrupts();
+            p_wpd[0x98c] = 1;
+            *(void **)(p_wpd + 0x988) = callback;
+            OSRestoreInterrupts(level);
+            cmd.command = 0x15;
+            cmd.len = 1;
+            cmd.callback = __infoCallback;
+            busy = WPADiPushCommand_8041(p_wpd + 0x160, cmd);
+            if (busy) { status = 0; break; }
+        }
+        status = -2;
+        break;
+    }
+    if (status != 0 && callback)
+        callback(chan, status);
+    return status;
+}
+
 void WPADControlMotor(int index, int enabled)
 {
     extern unsigned int _rumble;
@@ -4400,6 +4577,41 @@ void __a1_30_data_type(int a, unsigned char *data)
     OSRestoreInterrupts(enabled);
 }
 
+void __a1_31_data_type(int chan, unsigned char *data)
+{
+    unsigned char *cb;
+    unsigned char *p;
+    int i;
+
+    cb = _wpdcb[chan];
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    for (i = 0; i < 6; i++) {
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        p[4] = 0;
+        p[5] = 0;
+        p[6] = 0;
+        p[7] = 0;
+        p += 8;
+    }
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    if (*(unsigned int *)(cb + 0x8b8) <= 1) {
+        p[0x29] = 0;
+    } else {
+        p[0x29] = 0xfc;
+    }
+    p[0x28] = cb[0x8c1];
+    *(int *)(cb + 0x848) = (data[1] >> 7) & 1;
+    *(short *)(p + 2) = (short)(((data[3] << 2) & 0x3fc) | ((data[1] >> 2) & 3)) - *(short *)(cb + 0x874);
+    *(short *)(p + 4) = (short)(((data[4] << 2) & 0x3fc) | ((data[2] >> 1) & 0xc)) - *(short *)(cb + 0x876);
+    *(short *)(p + 6) = (short)(((data[5] << 2) & 0x3fc) | ((data[2] >> 2) & 0x1c)) - *(short *)(cb + 0x878);
+    OSDisableInterrupts();
+    cb[0x8c8] = cb[0x8c8] ^ 1;
+    OSRestoreInterrupts(0);
+}
+
 extern void WPADiDecode(int, void*, unsigned short, unsigned short);
 extern unsigned char checkBuffer_805506D8[];
 extern unsigned char checkInvalidData_804CF0A0[];
@@ -4451,11 +4663,11 @@ void __a1_36_data_type(int chan, unsigned char *data)
     unsigned char *p;
     int i;
 
-    cb = _wpdcb[chan];
     enabled = OSDisableInterrupts();
+    cb = _wpdcb[chan];
     p = cb + 0xa0 + cb[0x8c8] * 0x60;
-    for (i = 0; i < 0x30; i++) {
-        p[i] = 0;
+    for (i = 0; i < 6; i++) {
+        *(unsigned long long *)(cb + 0xa0 + cb[0x8c8] * 0x60 + i * 8) = 0;
     }
     *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
     p[0x29] = 0xfc;
