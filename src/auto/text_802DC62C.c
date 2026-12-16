@@ -4,6 +4,7 @@
 extern int fn_802DC918(void *p, int n);
 extern void *fn_80056614(void *mgr, int id);
 extern int fn_8012EDDC(void);
+extern int fn_80397C58(void *pos, float r);
 extern void fn_802DC92C(void *p, int n);
 extern void fn_802DCCBC(void *p, int n);
 extern void *lbl_80557568;
@@ -14,12 +15,13 @@ extern float lbl_8055DEB8;
 extern float lbl_8055DEA4;
 extern float lbl_8055DD68;
 extern double lbl_8055DEC0;
+extern int fn_80397C58(void *pos, float r);
 void fn_802DC62C(char *self)
 {
     void *obj;
-    int i;
+    unsigned int i;
+    int a, b, c, d;
     float f31, f27, f28, f29, f30;
-    int r22, r21, r20;
 
     if (!fn_802DC918(self, 1))
         return;
@@ -28,7 +30,7 @@ void fn_802DC62C(char *self)
     obj = fn_80056614(lbl_80557568, 1);
     if (obj == 0)
         return;
-    ((void (*)(void *, void *))((void **)(*(void **)obj))[6])(obj, &i);
+    ((void (*)(void *, void *))((void **)(*(void **)obj))[6])(obj, &d);
 
     f31 = lbl_8055DDC4;
     f27 = lbl_8055DEB0;
@@ -37,41 +39,39 @@ void fn_802DC62C(char *self)
     f30 = lbl_8055DEB8;
 
     for (i = 0; i < 3; i++) {
-        r22 = 1;
-        if (1) {
-            unsigned int v = (unsigned int)fn_8012EDDC();
-            v = v % 0x3e8u;
-            (void)v;
+        b = 1;
+        if (*(int *)(self + i * 0x1c + 8) <= 0) {
+        } else {
+            if (fn_80397C58((float *)(*(char **)obj + 0x10), lbl_8055DD68) == 0)
+                b = 0;
         }
-        if (i == 0)
+        if (b == 0)
             continue;
-        r21 = 0;
-        r20 = 0;
         *(char *)(self + i * 0xac + 0x100) = 0;
+        a = 0;
+        c = 0;
         switch (*(int *)(self + i * 0xac + 0x58)) {
         case 0:
-            r21 = 1;
-            r20 = 1;
-            {
-                unsigned int v = (unsigned int)fn_8012EDDC() % 0x3e8u;
-                *(float *)(self + i * 0xac + 0xf8) = f27 * ((float)v - (float)lbl_8055DEC0) + f31;
-            }
+            a = 1;
+            c = 1;
+            *(float *)(self + i * 0xac + 0xf8) = f27 * ((float)((unsigned int)fn_8012EDDC() % 0x3e8u) - (float)lbl_8055DEC0) + f31;
             *(int *)(self + i * 0xac + 0x58) = 1;
             break;
         case 1:
-            r21 = 1;
-            {
-                unsigned int v = (unsigned int)fn_8012EDDC() % 0x3e8u;
-                *(float *)(self + i * 0xac + 0xf8) = f30 * (f28 * (f27 * ((float)v - (float)lbl_8055DEC0) + f29) * *(float *)(self + i * 0xac + 0xfc)) + *(float *)(self + i * 0xac + 0xf8);
-            }
+            *(int *)(self + i * 0xac + 0x58) = 2;
+            a = 1;
+            *(float *)(self + i * 0xac + 0xf8) = f30 * (f28 * (f27 * ((float)((unsigned int)fn_8012EDDC() % 0x3e8u) - (float)lbl_8055DEC0) + f29) * *(float *)(self + i * 0xac + 0xfc)) + *(float *)(self + i * 0xac + 0xf8);
             break;
         case 2:
             *(float *)(self + i * 0xac + 0xf8) = *(float *)(self + i * 0xac + 0xf8) - f31;
+            if (!(*(float *)(self + i * 0xac + 0xf8) > f31)) {
+                *(char *)(self + i * 0xac + 0x100) = 1;
+            }
             break;
         }
-        if (r20)
+        if (c)
             fn_802DC92C(self, i);
-        if (r21)
+        if (a)
             fn_802DCCBC(self, i);
     }
 }
