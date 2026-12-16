@@ -75,7 +75,7 @@ extern "C" int fn_8011F7A8(char *self, char *arg)
             sum.y = scaled.y + *(float *)(self + 0x398);
             sum.z = scaled.z + *(float *)(self + 0x39c);
             pos = sum;
-            p = (Obj *)obj->v24();
+            p = (Obj *)obj->v34();
             obj->v18();
             fn_800651A8();
             fn_80067A50(p, &pos, &sum, arg);
