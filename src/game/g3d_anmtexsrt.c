@@ -567,6 +567,15 @@ extern "C" void fn_80306FE8(char *self)
     }
 }
 
+struct G3dChildF {
+    virtual void unk08() = 0;
+    virtual void unk0C() = 0;
+    virtual void unk10() = 0;
+    virtual void unk14() = 0;
+    virtual void unk18() = 0;
+    virtual void unk1C(float x) = 0;
+};
+
 extern "C" int __fpclassifyf(float);
 extern "C" void fn_80307138(char *self, float x)
 {
