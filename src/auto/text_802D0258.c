@@ -5,8 +5,8 @@ extern char lbl_804ACCF8[];
 extern char lbl_804ACCC4[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern int fn_80069024(void *);
-extern int fn_801CB418(void *);
-extern void fn_80457D48(void *, void *, void *);
+extern int fn_801CB418(void);
+extern int fn_80457D48(void *, void *, int);
 
 static inline void setVal(void *self, float v)
 {
