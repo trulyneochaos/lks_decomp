@@ -371,10 +371,14 @@ static inline void fn_803770D4_scale(unsigned char *c, char *self)
     int c2 = c[2];
     int c3 = c[3];
 
-    c[0] = (unsigned char)((c0 * (unsigned char)self[0x6d] + 0x80) >> 8);
-    c[1] = (unsigned char)((c1 * (unsigned char)self[0x6e] + 0x80) >> 8);
-    c[2] = (unsigned char)((c2 * (unsigned char)self[0x6f] + 0x80) >> 8);
-    c[3] = (unsigned char)((c3 * (unsigned char)self[0x70] + 0x80) >> 8);
+    c0 = (c0 * (unsigned char)self[0x6d] + 0x80) >> 8;
+    c1 = (c1 * (unsigned char)self[0x6e] + 0x80) >> 8;
+    c2 = (c2 * (unsigned char)self[0x6f] + 0x80) >> 8;
+    c3 = (c3 * (unsigned char)self[0x70] + 0x80) >> 8;
+    c[0] = c0;
+    c[1] = c1;
+    c[2] = c2;
+    c[3] = c3;
 }
 
 static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
