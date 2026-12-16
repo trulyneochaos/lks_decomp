@@ -41,10 +41,9 @@ extern "C" void fn_800B0008(char *self) {
             }
         }
         if (found != 1) {
-            Obj800B0008 *o = (Obj800B0008 *)fn_800651A8();
+            char *o = fn_800651A8();
             void *q = fn_802CC968(p);
-            void (*f)(void *, void *) = o->vt->fn;
-            f((char *)o + 0xa4, q);
+            ((Sub800B0008 *)(o + 0xa4))->v3(q);
             fn_802CC6E0(p, 0, 0, 0);
             self[0x128] = 0;
         }
