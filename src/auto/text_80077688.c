@@ -19,12 +19,13 @@ typedef struct Var {
 typedef struct Machine {
     Var *base;
     int unk4;
-    Var *sp;
     Var *cur;
+    Var *sp;
     int unk10;
     int unk14;
-    unsigned char unk18;
-    char pad[0x144 - 0x19];
+    Var *unk18;
+    int unk1C;
+    char pad[0x144 - 0x20];
     unsigned char unk144;
     char pad2[0x154 - 0x145];
     int *unk154;
@@ -34,7 +35,7 @@ static inline Var push(Machine *this, Var v)
 {
     Var t;
 
-    if ((char *)this->cur > (char *)this->base + this->unk18 * 8) {
+    if ((char *)this->cur > (char *)this->base + this->unk18->type * 8) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xdd);
         if (this->unk14 != 0) {
             if (this->unk10 != 0) {
@@ -45,7 +46,8 @@ static inline Var push(Machine *this, Var v)
         exit(1);
     }
     this->cur--;
-    t = *this->cur;
+    t.type = this->cur->type;
+    t.v.i = this->cur->v.i;
     this->cur->type = 0;
     this->cur->v.i = 0;
     if ((char *)this->cur >= (char *)this->sp) {
@@ -58,7 +60,8 @@ static inline Var push(Machine *this, Var v)
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
     }
-    *this->cur = v;
+    this->cur->type = v.type;
+    this->cur->v.i = v.v.i;
     this->cur++;
     if (*this->unk154 < (this->cur - this->base)) {
         *this->unk154 = (this->cur - this->base);
