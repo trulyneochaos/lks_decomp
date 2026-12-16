@@ -77,6 +77,14 @@ static int entry_spb(char **p)
     return *(unsigned short *)(*p + 0x1c);
 }
 
+static void *fn_keep_entry(char **s)
+{
+    entry_field(s);
+    entry_text(s);
+    entry_sp8(s);
+    return (void *)(char *)entry_spb(s);
+}
+
 int fn_800F1E5C(struct F1E5CObj *self, unsigned int arg2, void *heap)
 {
     struct F1E5CObj *e;
