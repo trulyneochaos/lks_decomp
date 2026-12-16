@@ -31,11 +31,13 @@ typedef float v2sf4 __attribute__((ext_vector_type(4)));
 typedef struct __attribute__((aligned(8))) { float x, y, z, w; } Vec4;
 static inline void vsub(Vec *out, const Vec *a, const Vec *b)
 {
-    *(v2sf4 *)out = *(const v2sf4 *)a - *(const v2sf4 *)b;
+    ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] - ((const v2sf4 *)b)[0];
+    out->z = a->z - b->z;
 }
 static inline void vadd(Vec *out, const Vec *a, const Vec *b)
 {
-    *(v2sf4 *)out = *(const v2sf4 *)a + *(const v2sf4 *)b;
+    ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] + ((const v2sf4 *)b)[0];
+    out->z = a->z + b->z;
 }
 
 extern float lbl_8055A710, lbl_8055A714, lbl_8055A718, lbl_8055A71C;
