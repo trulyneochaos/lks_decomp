@@ -27,8 +27,9 @@ static inline int check(u32 p, int line, const char *msg)
         if ((u32)((p & 0x7e000000) + 0x30000000) != 0) y = 0;
     }
     if (y != 0) {
-        if ((u32)((p & 0x3fffc000) + 0x20000000) != 0) x = 0;
+        if ((u32)((p & 0x3fffc000) + 0x20000000) != 0)         x = 0;
     }
+    w = x;
     if (w == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, msg);
     return w;
