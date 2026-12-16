@@ -41,7 +41,7 @@ static inline float nw4r4mathSqrt(float f)
 {
     return f * FrSqrt__Q24nw4r4mathFf(f);
 }
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 int fn_80202764(Arg80202764 *self)
 {
     float thr;
