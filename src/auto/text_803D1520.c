@@ -1,4 +1,5 @@
 extern unsigned char _speakerVolume;
+static const double one_80494D70 = 1.0;
 
 // --- MSL Math/Double_precision/e_log10.c
 #define __HI(x) (*(int *)&(x))
@@ -3390,6 +3391,69 @@ extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned 
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
 
 #pragma fp_contract off
+double __ieee754_log(double x)
+{
+	double hfsq, f, s, z, R, w, t1, t2, dk;
+	int k, hx, i, j;
+	unsigned int lx;
+
+	hx = __HI(x);
+	lx = __LO(x);
+
+	k = 0;
+	if (hx < 0x00100000) {
+		if (((hx & 0x7fffffff) | lx) == 0)
+			return lbl_8055F338 / zero_80558270;
+		if (hx < 0) {
+			errno = 33;
+			return (x - x) / zero_80558270;
+		}
+		k -= 54; x *= lbl_8055F340;
+		hx = __HI(x);
+	}
+	if (hx >= 0x7ff00000) return x + x;
+	k += (hx >> 20) - 1023;
+	hx &= 0x000fffff;
+	i = (hx + 0x95f64) & 0x100000;
+	__HI(x) = hx | (i ^ 0x3ff00000);
+	k += (i >> 20);
+	f = x - 1.0;
+	if ((0x000fffff & (2 + hx)) < 3) {
+		if (f == zero_80558270) {
+			if (k == 0) return zero_80558270;
+			else {
+				dk = (double)k;
+				return lbl_8055F350 * dk + lbl_8055F358 * dk;
+			}
+		}
+		R = f * f * (0.5 - 0.33333333333333333 * f);
+		if (k == 0) return f - R;
+		else {
+			dk = (double)k;
+			return lbl_8055F350 * dk - ((R - lbl_8055F358 * dk) - f);
+		}
+	}
+	dk = (double)k;
+	t1 = x - 1.0;
+	s = t1 / (2.0 + t1);
+	z = s * s;
+	i = hx - 0x6147a;
+	w = z * z;
+	j = 0x6b851 - hx;
+	t2 = w * (lbl_8055F378 + w * (lbl_8055F388 + w * lbl_8055F398));
+	R = z * (lbl_8055F3A0 + w * (lbl_8055F3A8 + w * (lbl_8055F390 + w * lbl_8055F380)));
+	i |= j;
+	R = R + t2;
+	if (i > 0) {
+		hfsq = 0.5 * t1 * t1;
+		if (k == 0) return t1 - (hfsq - s * (hfsq + R));
+		else return lbl_8055F350 * dk - ((hfsq - (s * (hfsq + R) + lbl_8055F358 * dk)) - t1);
+	} else {
+		if (k == 0) return t1 - s * (t1 - R);
+		else return lbl_8055F350 * dk - ((s * (t1 - R) - lbl_8055F358 * dk) - t1);
+	}
+}
+
 double __ieee754_log10(double x)
 {
 	double y, z, t;
