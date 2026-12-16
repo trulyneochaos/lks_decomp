@@ -9,6 +9,10 @@ typedef struct {
 typedef struct {
     float x, y, z;
 } P3;
+typedef struct {
+    char pad[0x10];
+    P3 pts[5];
+} Buf802DCFB4;
 extern int fn_8012EDDC(void);
 extern float fn_80451478(float);
 extern float fn_80451410(float);
