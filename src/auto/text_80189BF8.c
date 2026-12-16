@@ -11,7 +11,7 @@ static inline float u16_to_float_b(unsigned short v)
 
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - *(const volatile float *)&lbl_8055B1A8;
+    return (float)c.d - *(const volatile float *)((char *)&lbl_8055B1A8 + 4);
 }
 
 extern char lbl_804DE700[];
@@ -38,8 +38,10 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
     int m = n + 1;
     int k = n + 2;
     unsigned short i;
+    unsigned short m2 = (unsigned short)(n + 1);
     float step, half;
     float x, y;
+    float px, py;
 
     GXGetVtxDescv(lbl_804DE700);
     GXGetVtxAttrFmtv(7, lbl_804DE7D8);
@@ -57,11 +59,13 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
     *color = g;
     *color = b;
     *color = a;
-    for (i = 0; i < m; i++) {
+    for (i = 0; i < m2; i++) {
         fn_804514D0(&x, &y, lbl_8055B19C * (step * u16_to_float_b(i)));
-        *position = lbl_8055B1A0 * x;
+        px = lbl_8055B1A0 * x;
+        py = lbl_8055B1A0 * y;
+        *position = px;
         *position = lbl_8055B1B8;
-        *position = lbl_8055B1A0 * y;
+        *position = py;
         *color = r;
         *color = g;
         *color = b;
@@ -75,29 +79,33 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
     *color = g;
     *color = b;
     *color = a;
-    for (i = 0; i < m; i++) {
+    for (i = 0; i < m2; i++) {
         fn_804514D0(&x, &y, lbl_8055B19C * (-step * u16_to_float_b(i)));
-        *position = lbl_8055B1A0 * x;
+        px = lbl_8055B1A0 * x;
+        py = lbl_8055B1A0 * y;
+        *position = px;
         *position = lbl_8055B1A0;
-        *position = lbl_8055B1A0 * y;
+        *position = py;
         *color = r;
         *color = g;
         *color = b;
         *color = a;
     }
-    GXBegin(0x98, 7, (unsigned short)(m * 2));
-    for (i = 0; i < m; i++) {
+    GXBegin(0x98, 7, (unsigned short)(m2 * 2));
+    for (i = 0; i < m2; i++) {
         fn_804514D0(&x, &y, lbl_8055B19C * (-step * u16_to_float_b(i)));
-        *position = lbl_8055B1A0 * x;
+        px = lbl_8055B1A0 * x;
+        py = lbl_8055B1A0 * y;
+        *position = px;
         *position = lbl_8055B1A0;
-        *position = lbl_8055B1A0 * y;
+        *position = py;
         *color = r;
         *color = g;
         *color = b;
         *color = a;
-        *position = lbl_8055B1A0 * x;
+        *position = px;
         *position = lbl_8055B1B8;
-        *position = lbl_8055B1A0 * y;
+        *position = py;
         *color = r;
         *color = g;
         *color = b;
