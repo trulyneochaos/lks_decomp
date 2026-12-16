@@ -18,23 +18,26 @@ typedef float v4f_ps __attribute__((ext_vector_type(4)));
 
 static inline void vadd(void *o, const void *a, const void *b)
 {
-    v4f_ps *xo = (v4f_ps *)o;
-    const v4f_ps *xa = (const v4f_ps *)a;
-    const v4f_ps *xb = (const v4f_ps *)b;
+    v2sfps *xo = (v2sfps *)o;
+    const v2sfps *xa = (const v2sfps *)a;
+    const v2sfps *xb = (const v2sfps *)b;
     *xo = *xa + *xb;
+    ((Vec3 *)o)->z = ((const Vec3 *)a)->z + ((const Vec3 *)b)->z;
 }
 static inline void vsub(void *o, const void *a, const void *b)
 {
-    v4f_ps *xo = (v4f_ps *)o;
-    const v4f_ps *xa = (const v4f_ps *)a;
-    const v4f_ps *xb = (const v4f_ps *)b;
+    v2sfps *xo = (v2sfps *)o;
+    const v2sfps *xa = (const v2sfps *)a;
+    const v2sfps *xb = (const v2sfps *)b;
     *xo = *xa - *xb;
+    ((Vec3 *)o)->z = ((const Vec3 *)a)->z - ((const Vec3 *)b)->z;
 }
 static inline void vscale(void *o, const void *a, float s)
 {
-    v4f_ps *xo = (v4f_ps *)o;
-    const v4f_ps *xa = (const v4f_ps *)a;
+    v2sfps *xo = (v2sfps *)o;
+    const v2sfps *xa = (const v2sfps *)a;
     *xo = *xa * s;
+    ((Vec3 *)o)->z = ((const Vec3 *)a)->z * s;
 }
 
 extern void *fn_801011B8(void *o);
@@ -75,12 +78,12 @@ static inline void pg(char *f, int n, char *o, char *self, char *d, char *a2)
 
 void fn_8011A94C(char *self, char *a2)
 {
-    volatile Vec3 t3;
-    volatile Vec4 out;
+    Vec4 t3;
+    Vec4 out;
     int m;
     int i;
     char *o;
-    char buf[128];
+    char buf[120];
     char *entry;
     char *res;
 
@@ -91,8 +94,8 @@ void fn_8011A94C(char *self, char *a2)
     if (m == 4) {
         fn_800651A8();
         o = fn_8009AF9C(self, 2);
-        vadd((void *)&t3, self + 0xb40, self + 0xb4c);
-        vscale((void *)&out, (void *)&t3, lbl_8055A39C);
+        vadd(&t3, self + 0xb40, self + 0xb4c);
+        vscale(&out, &t3, lbl_8055A39C);
         *(float *)(self + 0xbd8) = lbl_8055A360;
         *(float *)(self + 0xbc0) = out.x;
         *(float *)(self + 0xbc4) = out.y;
@@ -101,11 +104,11 @@ void fn_8011A94C(char *self, char *a2)
         *(float *)(self + 0xbe0) = lbl_8055A360;
         *(float *)(self + 0xbdc) =
             ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
-        vsub((void *)&t3, self + 0xb40, self + 0xb4c);
+        vsub(&t3, self + 0xb40, self + 0xb4c);
         *(float *)(self + 0xbf4) = lbl_8055A3BC;
         *(float *)(self + 0xbf0) = PSVECMag((const Vec3 *)&t3) + lbl_8055A3B8;
-        vadd((void *)&t3, self + 0xb58, self + 0xb64);
-        vscale((void *)&out, (void *)&t3, lbl_8055A39C);
+        vadd(&t3, self + 0xb58, self + 0xb64);
+        vscale(&out, &t3, lbl_8055A39C);
         *(float *)(self + 0xbf8) = *(float *)(self + 0xbf0);
         *(float *)(self + 0xbcc) = out.x;
         *(float *)(self + 0xbd0) = out.y;
@@ -115,7 +118,7 @@ void fn_8011A94C(char *self, char *a2)
         *(float *)(self + 0xbec) = lbl_8055A360;
         *(float *)(self + 0xbe8) =
             ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) + 2 - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
-        vsub((void *)&t3, self + 0xb58, self + 0xb64);
+        vsub(&t3, self + 0xb58, self + 0xb64);
         *(float *)(self + 0xc00) = lbl_8055A3BC;
         *(float *)(self + 0xbfc) = PSVECMag((const Vec3 *)&t3) + lbl_8055A3B8;
         *(float *)(self + 0xc04) = *(float *)(self + 0xbfc);
