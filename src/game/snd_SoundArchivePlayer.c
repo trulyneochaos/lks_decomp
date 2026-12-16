@@ -655,14 +655,7 @@ int fn_8028FCE8(int *self, unsigned int id, void *allocatable, unsigned int bloc
 
 // --- auto/text_8028FCE8.c
 #pragma push
-static int *patchnw4r(unsigned int *tbl, unsigned int id, char *s, int line)
-{
-    if (tbl != 0) {
-        return id < (unsigned int)tbl[0] ? (int *)tbl : 0;
-    }
-    Warning__Q24nw4r2dbFPCciPCce(s, line, s + 0x311);
-    return 0;
-}
+
 #pragma pop
 
 // --- auto/text_8028FF54.c
