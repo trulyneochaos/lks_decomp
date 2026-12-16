@@ -481,8 +481,7 @@ extern void GXSetTevAlphaOp(int, int, int, int, int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
-#pragma sdata_threshold 0
-#pragma sdata2_threshold 0
+#pragma sdata_threshold 16
 void fn_80449A6C(unsigned char *a, unsigned char *b)
 {
     unsigned char c[4];
