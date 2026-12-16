@@ -3157,38 +3157,35 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self)
 
 #pragma push
 #pragma cplusplus on
-int fn_8043137C(unsigned char *self, int arg, float a, float b, int flags)
+extern "C" int fn_8043137C(unsigned char *self, int arg, float a, float b, int flags)
 {
     unsigned char *comp = *(unsigned char **)(self + 4);
-    unsigned char *owner = *(unsigned char **)(self + 0x28);
-    void **vtable = *(void ***)comp;
-    void **ownerVtable = *(void ***)owner;
     int result = 0;
 
-    if (((int (*)(unsigned char *))vtable[8])(comp) != 0) {
-        if (((int (*)(unsigned char *, float, float))vtable[0x17])(comp, a, b) != 0) {
-            if (((int (*)(unsigned char *, int))vtable[9])(comp, arg) != 0) {
-                ((void (*)(unsigned char *, float, float))vtable[0xe])(comp, a, b);
-                ((int (*)(unsigned char *))vtable[8])(comp);
-                ((void (*)(unsigned char *, int, int, int))ownerVtable[0xd])(
-                    owner, ((int (*)(unsigned char *, int))vtable[9])(comp, 0), 3, flags);
+    if (((int (*)(unsigned char *))(*(void ***)self)[1])(self) != 0) {
+        if (((int (*)(unsigned char *, float, float))(*(void ***)self)[0x17])(self, a, b) != 0) {
+            if (((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, arg) != 0) {
+                ((void (*)(unsigned char *, float, float))(*(void ***)self)[0xe])(self, a, b);
+                ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
+                ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
+                    self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 3, flags);
             } else {
-                ((void (*)(unsigned char *, int, int))vtable[0xa])(comp, arg, 1);
-                ((void (*)(unsigned char *))vtable[0xb])(comp);
-                ((int (*)(unsigned char *))vtable[8])(comp);
-                ((void (*)(unsigned char *, int, int, int))ownerVtable[0xd])(
-                    owner, ((int (*)(unsigned char *, int))vtable[9])(comp, 0), 1, flags);
+                ((void (*)(unsigned char *, int, int))(*(void ***)self)[0xa])(self, arg, 1);
+                ((void (*)(unsigned char *))(*(void ***)self)[0xb])(self);
+                ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
+                ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
+                    self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 1, flags);
                 result = 1;
             }
         }
     }
     if (result == 0) {
-        if (((int (*)(unsigned char *, int))vtable[9])(comp, arg) != 0) {
-            ((void (*)(unsigned char *, int, int))vtable[0xa])(comp, arg, 0);
-            ((void (*)(unsigned char *))vtable[0xc])(comp);
-            ((int (*)(unsigned char *))vtable[8])(comp);
-            ((void (*)(unsigned char *, int, int, int))ownerVtable[0xd])(
-                owner, ((int (*)(unsigned char *, int))vtable[9])(comp, 0), 2, flags);
+        if (((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, arg) != 0) {
+            ((void (*)(unsigned char *, int, int))(*(void ***)self)[0xa])(self, arg, 0);
+            ((void (*)(unsigned char *))(*(void ***)self)[0xc])(self);
+            ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
+            ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
+                self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 2, flags);
         }
     }
     return result;
@@ -4355,13 +4352,6 @@ static int isPatchedSeqId_80433E1C(int id)
 {
     return id == 0x17 || id == 4 || id == 0x19;
 }
-typedef HomeButtonSeq HomeButtonSeq;
-typedef HomeButtonSeqList HomeButtonSeqList;
-extern int OSReceiveMessage(void *queue, int *msg, int flags);
-extern void HBMSEQRunAudioFrame(void);
-extern void fn_8044E66C(void);
-extern void fn_8044D950(void);
-extern int HBMSEQGetState(void *seq);
 typedef struct SeqSlot { char *seq; char *next; char *prev; } SeqSlot_t;
 static char **seqSlotList(char *base, int id)
 {
@@ -4917,82 +4907,78 @@ void fn_80435E18(unsigned char *self)
 
 extern int fn_80433244(int *self, int arg);
 extern void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
-void fn_80435F48(int *self, int param)
+void fn_80435F48(int *self, Ent80435F48 *param)
 {
     unsigned char *c;
-    void *ctx;
-    void **vt;
-    int *ent;
+    unsigned char *mgr;
+    unsigned char *in;
+    unsigned char *obj;
     unsigned char *f;
     int i;
     int j;
     unsigned int *tbl;
     int idx;
+    int found;
 
     for (i = 0; i < 4; i++) {
-        ent = (int *)(param + i * 0x10);
-        if (*ent != 0) {
-            if (*(int *)(*(unsigned char **)(self + 1) + 0x20) == 0) {
-                ctx = *(void **)((unsigned char *)self + 0x23c + i * 4);
-                ctx = *(void **)((unsigned char *)ctx + 0x10);
-                vt = *(void ***)ctx;
-                ((void (*)(void *, void *, int))vt[15])(*(void **)ctx, lbl_804D22C8[0], 1);
-                c = *(unsigned char **)((unsigned char *)self + 0x23c + i * 4);
-                c = *(unsigned char **)(c + 0x10);
+        if (param->w0 != 0) {
+            mgr = *(unsigned char **)(self + 1);
+            if (*(int *)(mgr + 0x20) == 0) {
+                obj = *(unsigned char **)((unsigned char *)self + 0x23c + i * 4);
+                in = *(unsigned char **)(obj + 0x10);
+                ((void (*)(void *, void *, int))(*(void **)(*(unsigned char **)in + 0x3c)))(in, lbl_804D22C8[0], 1);
+                c = in;
                 c[0xcf] |= 1;
                 tbl = lbl_80495A80;
-                j = 0;
-                do {
-                    if ((int)tbl[0] == i + 0x1f && (int)tbl[1] == 0x11) break;
-                    j++;
-                    tbl += 4;
-                } while (j < 0x25);
-                if (j >= 0x25) {
-                    idx = -1;
-                } else {
-                    idx = j;
+                found = 0;
+                for (j = 0; j < 0x25; j++, tbl += 4) {
+                    if ((int)tbl[0] == i + 0x1f && (int)tbl[1] == 0x11) {
+                        found = 1;
+                        break;
+                    }
                 }
+                if (found)
+                    idx = j;
+                else
+                    idx = -1;
                 f = *(unsigned char **)((unsigned char *)self + 0x2f0 + idx * 4);
                 initFrame__Q210homebutton15FrameControllerFv(f);
                 *(int *)(f + 0x14) = 1;
                 ((unsigned char *)self)[i + 0x80] = 1;
                 fn_80433244(*(int **)((unsigned char *)self + 0x2ac + i * 4), (int)((unsigned char *)self + 0x1ac + i * 0x18));
             } else {
-                ctx = *(void **)((unsigned char *)self + 0x23c + i * 4);
-                ctx = *(void **)((unsigned char *)ctx + 0x10);
-                vt = *(void ***)ctx;
-                ((void (*)(void *, void *, int))vt[15])(*(void **)ctx, lbl_804D22C8[0], 1);
-                c = *(unsigned char **)((unsigned char *)self + 0x23c + i * 4);
-                c = *(unsigned char **)(c + 0x10);
+                obj = *(unsigned char **)((unsigned char *)self + 0x23c + i * 4);
+                in = *(unsigned char **)(obj + 0x10);
+                ((void (*)(void *, void *, int))(*(void **)(*(unsigned char **)in + 0x3c)))(in, lbl_804D22C8[0], 1);
+                c = in;
                 c[0xcf] &= ~1;
                 tbl = lbl_80495A80;
-                j = 0;
-                do {
-                    if ((int)tbl[0] == i + 0x1f && (int)tbl[1] == 0x10) break;
-                    j++;
-                    tbl += 4;
-                } while (j < 0x25);
-                if (j >= 0x25) {
-                    idx = -1;
-                } else {
-                    idx = j;
+                found = 0;
+                for (j = 0; j < 0x25; j++, tbl += 4) {
+                    if ((int)tbl[0] == i + 0x1f && (int)tbl[1] == 0x10) {
+                        found = 1;
+                        break;
+                    }
                 }
+                if (found)
+                    idx = j;
+                else
+                    idx = -1;
                 f = *(unsigned char **)((unsigned char *)self + 0x2f0 + idx * 4);
                 initFrame__Q210homebutton15FrameControllerFv(f);
                 *(int *)(f + 0x14) = 1;
                 ((unsigned char *)self)[i + 0x80] = 0;
             }
         }
+        param++;
     }
     for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            ctx = *(void **)((unsigned char *)self + 0x238);
-            ctx = *(void **)((unsigned char *)ctx + 0x10);
-            vt = *(void ***)ctx;
-            ((void (*)(void *, void *, int))vt[15])(*(void **)ctx, (void *)lbl_804D2D60[i * 4 + j], 1);
-            c = *(unsigned char **)((unsigned char *)self + 0x238);
-            c = *(unsigned char **)(c + 0x10);
-            c[0xcf] &= ~1;
+        tbl = lbl_804D2D60 + i * 4;
+        for (j = 0; j < 4; j++, tbl++) {
+            obj = *(unsigned char **)((unsigned char *)self + 0x238);
+            in = *(unsigned char **)(obj + 0x10);
+            ((void (*)(void *, void *, int))(*(void **)(*(unsigned char **)in + 0x3c)))(in, (void *)*tbl, 1);
+            in[0xcf] &= ~1;
         }
     }
     *(int *)((unsigned char *)self + 0x7c) = 0;
