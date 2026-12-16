@@ -948,6 +948,7 @@ static inline int IsValidPtr3(const void *p)
 #pragma inline_depth off
 extern char lbl_80489DFF[];
 extern char lbl_80498BB4[];
+extern char lbl_80556AA8;
 extern char lbl_80498B98[];
 extern char lbl_80498B88[];
 extern char lbl_804ADDB7[];
