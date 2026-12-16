@@ -270,6 +270,7 @@ int fn_80293508(void* p, void* out)
 #pragma optimize_for_size on
 extern void fn_80292CDC(void* p, void* out);
 static void fn_80292CDC_probe(void);
+static int fn_80293544_alias(void* p, void* out);
 #pragma opt_common_subs off
 int fn_80293544(void* p, void* out)
 {
