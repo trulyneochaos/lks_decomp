@@ -33,6 +33,12 @@ static inline void onebyte(int tex, unsigned char s)
         *(volatile unsigned char *)0xCC008000 = s;
 }
 
+static inline void pos3(int tex, unsigned char s, float *v)
+{
+    if (tex != 0)
+        *(volatile unsigned char *)0xCC008000 = s;
+}
+
 
 #pragma pop
 
