@@ -43,7 +43,7 @@ extern float PSVECSquareDistance(const float *, const float *);
 extern unsigned int fn_802C44C4(void *);
 extern void fn_802C44DC(void *);
 extern int fn_80090AD4(const char *, const char *);
-extern int fn_80072078(const char *);
+extern int fn_80072078(void *);
 extern int strlen(const char *);
 extern int fn_802C34B4(void *, int, int);
 extern int OSReport(const char *, ...);
