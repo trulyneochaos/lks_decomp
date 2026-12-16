@@ -31,8 +31,7 @@ typedef struct Dst {
 
 static inline int fn_802FF8D4_IsValid(unsigned int p)
 {
-  int a, b, c, d, e, f;
-  a = b = c = d = e = f = 1;
+  int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
   if (!((p & 0xFF000000) == 0x80000000 || (p & 0xFF800000) == 0x81000000)) f = 0;
   if (f == 0 && (p & 0xF8000000) != 0x90000000) e = 0;
   if (e == 0 && (p & 0xFF000000) != 0xC0000000) d = 0;
