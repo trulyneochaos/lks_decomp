@@ -241,10 +241,10 @@ static inline int fn_8036AEBC_IsValid(unsigned int p)
     return a;
 }
 #pragma pop
+#pragma push
 extern unsigned char lbl_804B0A90[];
 extern unsigned char lbl_804B0B90[];
 extern void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e);
-#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 void fn_8036A9E0(int key, int key2, unsigned short *out)
