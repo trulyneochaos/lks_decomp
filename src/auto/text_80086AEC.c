@@ -28,6 +28,11 @@ static inline void *resPtr_check(void *p)
     return 0;
 }
 
+static inline int unused_helper(void)
+{
+    return 0;
+}
+
 struct AnimVT {
     void *slots[12];
     void (*fn12)(void *, void *);
