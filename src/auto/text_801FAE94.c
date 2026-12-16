@@ -52,7 +52,14 @@ int fn_801FAE94(int *self)
     if (self[0] == 0) {
         v = self[1];
     } else {
-        fmt801FAE94(buf1, self[0]);
+        NameTbl_801FAE94 tbl = lbl_80473900;
+        int idx = self[0];
+
+        sprintf(buf1, lbl_8049D6D8, tbl.s[idx]);
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf1);
+        OSReport(lbl_8049D6C8, buf1);
+        OSReport(lbl_80555040);
         v = 0;
     }
     obj = fn_800B3CE4(fn_800AEE70(), v);
@@ -62,13 +69,13 @@ int fn_801FAE94(int *self)
         if (self[2] == 1) {
             a = *(float *)((char *)self + 0xc);
         } else {
-            fmt801FAE94(buf2, self[2]);
+            fmt801FAE94b(buf2, self[2]);
             a = 0.0f;
         }
         if (self[4] == 1) {
             b = *(float *)((char *)self + 0x14);
         } else {
-            fmt801FAE94(buf3, self[4]);
+            fmt801FAE94b(buf3, self[4]);
             b = lbl_8055BFC8;
         }
         *(float *)((char *)obj + 0x65c) = a;
