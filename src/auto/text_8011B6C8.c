@@ -26,9 +26,10 @@ typedef float v2sfps __attribute__((mode(V2SF)));
 typedef struct { v2sfps xy; float z; } __attribute__((aligned(8))) VPadPsa;
 static inline void vadd(void *outp, const void *a, const void *b)
 {
-    VPadPsa *o = (VPadPsa *)outp;
-    o->xy = ((const VPadPsa *)a)->xy + ((const VPadPsa *)b)->xy;
-    o->z = ((const Vec3 *)a)->z + ((const Vec3 *)b)->z;
+    v4f_ps va = *(const v4f_ps *)a;
+    v4f_ps vb = *(const v4f_ps *)b;
+    v4f_ps r = va + vb;
+    *(v4f_ps *)outp = r;
 }
 static inline void vsub(void *outp, const void *a, const void *b)
 {
