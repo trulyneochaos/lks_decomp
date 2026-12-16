@@ -53,7 +53,7 @@ extern "C" void *fn_80389808(char *self, char *res, int *blk)
     *(int *)(self + 0xdc) = *(int *)(res + 0x50);
     *(int *)(self + 0xe0) = *(int *)(res + 0x54);
     *(int *)(self + 0xe4) = *(int *)(res + 0x58);
-    if (n != 0 && self[0xe8] != 0)
+    if (n != 0 && *(unsigned char *)(self + 0xe8) != 0)
         fn_80382A3C(self + 0xe8, res + 0x60);
     p = (char *)blk[2] + blk[3 + *(unsigned short *)(res + 0x5c)];
     obj = (char *)MEMAllocFromAllocator(*(void **)&mspAllocator__Q34nw4r3lyt6Layout, 0x5c);
@@ -86,6 +86,71 @@ extern "C" void *fn_803899B0(void *self, int flag)
     }
     return self;
 }
+#pragma pop
+
+// --- auto/text_80389A88.c
+#pragma push
+#pragma cplusplus on
+extern "C" char lbl_8049323C[];
+extern "C" char lbl_804A26B4[];
+extern "C" char lbl_804A2681[];
+extern "C" char lbl_804B1AB8[];
+extern "C" char lbl_804B1A84[];
+extern "C" float lbl_8055EDB0;
+extern "C" void *memcpy(void *, const void *, unsigned long);
+extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" void fn_80386CD0(char *, int);
+extern "C" void fn_80386DF4(char *, int);
+extern "C" void fn_80388504(void *, char *, int);
+extern "C" char *GetTexMapAry__Q34nw4r3lyt8MaterialFv(char *);
+extern "C" char *GetTexCoordGenAry__Q34nw4r3lyt8MaterialFv(char *);
+extern "C" void SetSize__Q44nw4r3lyt6detail11TexCoordAryFUc(void *, unsigned char);
+void fn_80389A88(char *self, char *src)
+{
+    char *mat;
+    unsigned int idx;
+
+    mat = *(char **)(self + 0x28);
+    idx = *(unsigned int *)(mat + 0x3c) >> 28;
+    if (idx >= (*(unsigned int *)(mat + 0x38) >> 28)) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8049323C, 0x9d, lbl_8049323C + 0x78,
+                                     idx, *(unsigned int *)(mat + 0x38) >> 28);
+    } else {
+        fn_80386CD0(mat, idx + 1);
+        mat = *(char **)(self + 0x28);
+        if (idx >= (*(unsigned int *)(mat + 0x3c) >> 28)) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A26B4, 0x88, lbl_804A2681);
+        }
+        memcpy(GetTexMapAry__Q34nw4r3lyt8MaterialFv(mat) + idx * 0x1c, src, 0x1c);
+        fn_80386DF4(*(char **)(self + 0x28), *(unsigned int *)(*(char **)(self + 0x28) + 0x3c) >> 28);
+        {
+            unsigned char tmp[4];
+            tmp[0] = 1;
+            tmp[1] = 4;
+            tmp[2] = 0x3c;
+            tmp[3] = 0;
+            mat = *(char **)(self + 0x28);
+            if (idx >= ((*(unsigned int *)(mat + 0x3c) >> 20) & 0xf)) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804B1AB8, 0xae, lbl_804B1A84);
+            }
+            memcpy(GetTexCoordGenAry__Q34nw4r3lyt8MaterialFv(mat) + idx * 4, tmp, 4);
+            SetSize__Q44nw4r3lyt6detail11TexCoordAryFUc(self + 0xe8,
+                                                       *(unsigned int *)(*(char **)(self + 0x28) + 0x3c) >> 28);
+        }
+    }
+    {
+        float zero = lbl_8055EDB0;
+        int v = (*(float *)(self + 0x4c) == zero && *(float *)(self + 0x50) == zero);
+        if (v && (*(unsigned int *)(*(char **)(self + 0x28) + 0x3c) >> 28) == 1) {
+            float r[2];
+            fn_80388504(r, *(char **)(self + 0x28), 0);
+            *(float *)(self + 0x4c) = r[0];
+            *(float *)(self + 0x50) = r[1];
+        }
+    }
+}
+
 #pragma pop
 
 // --- auto/text_80389A88.c
