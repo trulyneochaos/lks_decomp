@@ -47,7 +47,7 @@ void fn_80380B20(unsigned char *self, unsigned int group, unsigned char *out)
                 }
             }
             break;
-        case 'RL':
+        case 0x524C:
             {
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
