@@ -165,7 +165,6 @@ extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetFog(int, float, float, float, float, void*);
 typedef struct { unsigned char r, g, b, a; } GXColor;
-typedef struct { unsigned char r, g, b, a; } GXCol2;
 
 typedef struct {
     unsigned short f_0;      /* 0x0 */
@@ -188,6 +187,7 @@ void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
     unsigned char t;
     char* p1;
     char* p2x;
+    unsigned int col;
 
     GXSetClipMode(info->f_0 >> 3 & 1);
     GXSetNumTevStages(info->f_5);
@@ -238,18 +238,10 @@ void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
     GXSetBlendMode(info->f_8[0x50], info->f_8[0x51], info->f_8[0x52], info->f_8[0x53]);
     GXSetZMode(info->f_0 & 1, info->f_8[0x68], info->f_0 >> 1 & 1);
     if (info->f_0 & 0x1000) {
-        GXCol col;
-        col.r = p2[0x84];
-        col.g = p2[0x85];
-        col.b = p2[0x86];
-        col.a = p2[0x87];
+        col = (p2[0x84] << 24) | (p2[0x85] << 16) | (p2[0x86] << 8) | p2[0x87];
         GXSetFog(p2[0x70], *(float*)(p2 + 0x74), *(float*)(p2 + 0x78), *(float*)(p2 + 0x7c), *(float*)(p2 + 0x80), &col);
     } else {
-        GXCol col;
-        col.r = 0;
-        col.g = 0;
-        col.b = 0;
-        col.a = 0;
+        col = 0;
         GXSetFog(0, lbl_8055EB14, lbl_8055EB18, lbl_8055EB14, lbl_8055EB18, &col);
     }
 }
