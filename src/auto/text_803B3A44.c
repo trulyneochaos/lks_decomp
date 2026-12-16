@@ -1731,6 +1731,113 @@ void __VISetRGBModeImm(void)
     WaitMicroTime(2);
 }
 
+extern unsigned char __wd0_80557160;
+extern unsigned char __wd1_80557161;
+extern unsigned char __wd2_80557162;
+extern unsigned char __gp1_80557163;
+extern unsigned char __gp2_80557164;
+extern unsigned char __gp3_80557165;
+extern unsigned char __gp4_80557166;
+extern unsigned char __cc1_80557167;
+extern unsigned char __cc2_80557168;
+extern unsigned char __cc3_80557169;
+extern unsigned char __cc4_8055716A;
+extern unsigned char VIZeroACPType[];
+extern unsigned char gammaSet_804C2060[];
+extern unsigned int __level_8055801C;
+extern int VIGetDTVStatus(void);
+extern void __VISetYUVSEL(unsigned char);
+void fn_803B4CDC(void)
+{
+    unsigned char acp[27], cc[5], gain[3], wd[3], gp[3];
+    unsigned char init[2], mode[2], zero[2], config[2], level[2], enable[2];
+
+    init[0] = 0x6a;
+    init[1] = 1;
+    __VISendI2CData(0xe0, init, 2);
+    WaitMicroTime(2);
+    mode[0] = 0x65;
+    mode[1] = 1;
+    __VISendI2CData(0xe0, mode, 2);
+    WaitMicroTime(2);
+    __VISetYUVSEL((unsigned char)VIGetDTVStatus());
+    zero[0] = 0;
+    zero[1] = 0;
+    __VISendI2CData(0xe0, zero, 2);
+    WaitMicroTime(2);
+    gain[0] = 0x71;
+    gain[1] = 0x8e;
+    gain[2] = 0x8e;
+    __VISendI2CData(0xe0, gain, 3);
+    WaitMicroTime(2);
+    config[0] = 2;
+    config[1] = 7;
+    __VISendI2CData(0xe0, config, 2);
+    WaitMicroTime(2);
+    __wd0_80557160 = 0;
+    __wd1_80557161 = 0;
+    __wd2_80557162 = 0;
+    wd[0] = 5;
+    wd[1] = 0;
+    wd[2] = 0;
+    __VISendI2CData(0xe0, wd, 3);
+    WaitMicroTime(2);
+    if (__gp1_80557163 || __gp2_80557164 || __gp3_80557165 || __gp4_80557166) {
+        __gp1_80557163 = 0;
+        __gp2_80557164 = 0;
+        __gp3_80557165 = 0;
+        __gp4_80557166 = 0;
+        Vdac_Flag_Changed |= 2;
+    }
+    gp[0] = 8;
+    gp[1] = ((__gp2_80557164 & 15) << 4) | (__gp1_80557163 & 15);
+    gp[2] = ((__gp4_80557166 & 7) << 3) | (__gp3_80557165 & 7);
+    __VISendI2CData(0xe0, gp, 3);
+    WaitMicroTime(2);
+    if (__cc1_80557167 || __cc2_80557168 || __cc3_80557169 || __cc4_8055716A) {
+        __cc1_80557167 = 0;
+        __cc2_80557168 = 0;
+        __cc3_80557169 = 0;
+        __cc4_8055716A = 0;
+        Vdac_Flag_Changed |= 4;
+    }
+    cc[0] = 0x7a;
+    cc[1] = __cc1_80557167 & 127;
+    cc[2] = __cc2_80557168 & 127;
+    cc[3] = __cc3_80557169 & 127;
+    cc[4] = __cc4_8055716A & 127;
+    __VISendI2CData(0xe0, cc, 5);
+    WaitMicroTime(2);
+    acp[0] = 0x40;
+    {
+        int i;
+        for (i = 1; i <= 26; ++i)
+            acp[i] = VIZeroACPType[i - 1];
+    }
+    __VISendI2CData(0xe0, acp, 27);
+    WaitMicroTime(2);
+    if (__level_8055801C) {
+        __level_8055801C = 0;
+        Vdac_Flag_Changed |= 0x40;
+    }
+    if (Vdac_Flag_Region_80558028 == 3) {
+        level[0] = 10;
+        level[1] = (__level_8055801C << 1) | 1;
+        __VISendI2CData(0xe0, level, 2);
+        WaitMicroTime(2);
+    } else {
+        level[0] = 10;
+        level[1] = 0;
+        __VISendI2CData(0xe0, level, 2);
+        WaitMicroTime(2);
+    }
+    enable[0] = 3;
+    enable[1] = 1;
+    __VISendI2CData(0xe0, enable, 2);
+    WaitMicroTime(2);
+    __VISetGammaImm(gammaSet_804C2060 + 0x154);
+}
+
 int __PADDisableRecalibration(int disable);
 
 extern unsigned int __AID_Callback;
