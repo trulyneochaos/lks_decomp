@@ -110,4 +110,3 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
     }
     HolderFree8007C450(&h);
 }
-#pragma cplusplus reset
