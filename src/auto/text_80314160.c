@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x; unsigned short u0; unsigned short u1; unsigned short u2; unsigned short u3; } S;
 typedef struct { double d; } D;
+typedef struct { float x; struct { unsigned short u0, u1, u2, u3; } h; } S2;
 
 void fn_80314160(S *a, S *b, S *c, void *v)
 {
