@@ -51,6 +51,43 @@ typedef struct {
     f32 w;
 } V4;
 
+static inline int chk7b(u32 p)
+{
+    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r3;
+    if ((p & 0xFF000000) == 0x80000000) {
+        r9 = 0;
+    }
+    if (!r9) {
+        if ((p & 0xFF800000) == 0x81000000) r9 = 0;
+    }
+    if (r9) {
+        if ((p & 0xF8000000) == 0x90000000) goto skip3; else r8 = 0;
+    }
+    return 0;
+skip3:
+    if (r8) {
+        if ((p & 0xFF000000) == 0xC0000000) goto skip4; else r7 = 0;
+    }
+    return 0;
+skip4:
+    if (r7) {
+        if ((p & 0xFF800000) == 0xC1000000) goto skip5; else r6 = 0;
+    }
+    return 0;
+skip5:
+    if (r6) {
+        if ((p & 0xF8000000) == 0xD0000000) goto skip6; else r5 = 0;
+    }
+    return 0;
+skip6:
+    if (r5) {
+        if ((p & 0xFFFFC000) == 0x20000000) goto skip7; else r4 = 0;
+    }
+    return 0;
+skip7:
+    return r3;
+}
+
 static inline int chk7(u32 p)
 {
     u32 a = p & 0xFF000000;
