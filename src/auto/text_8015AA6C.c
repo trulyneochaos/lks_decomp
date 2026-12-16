@@ -8,6 +8,7 @@
 
 typedef unsigned char u8;
 extern char lbl_804D9398[];
+extern unsigned int lbl_800000F8;
 extern const char lbl_804985B0[], lbl_8049858C[];
 extern void OSSleepTicks(int);
 extern void fn_8007347C(void *, void *);
