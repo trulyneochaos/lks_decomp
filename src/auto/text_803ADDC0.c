@@ -1984,6 +1984,85 @@ int DVDLowGetNoDiscBufferSizes(unsigned int offset, unsigned int *tmdSize, unsig
     return 1;
 }
 
+int DVDLowGetNoDiscOpenPartitionParams(unsigned int offset, void *tmd, unsigned int tmdSize, void *certs, unsigned int certsSize, void *ticket, void *callback)
+{
+    extern unsigned char dvdContexts_804F6E60[];
+    extern unsigned int freeDvdContext_80557F40;
+    extern int requestInProgress_80557F38;
+    extern unsigned int freeCommandBuf_80557F3C;
+    extern unsigned char diCommand_80557F54[];
+    extern unsigned int ioVec_804F6F20[];
+    extern int DiFD;
+    char *strings;
+    unsigned char *base;
+    unsigned char *ctx;
+    unsigned char *pkt;
+    unsigned int i;
+    int r;
+
+    strings = lbl_804C0C48;
+    if (tmd == 0 || certs == 0 || tmdSize == 0 || certsSize == 0 || ticket == 0 || callback == 0) {
+        OSReport(strings + 0x560, strings + 0x604);
+        return 0;
+    }
+    if ((tmdSize & 0x1f) || (certsSize & 0x1f) || (offset & 0x1f) || ((unsigned int)ticket & 0x1f) || ((unsigned int)callback & 0x1f)) {
+        OSReport(strings + 0x628, strings + 0x604);
+        return 0;
+    }
+    *(unsigned char *)&requestInProgress_80557F38 = 1;
+    base = dvdContexts_804F6E60;
+    i = freeDvdContext_80557F40;
+    ctx = base + i * 0x20;
+    if ((unsigned int)(-ctx[8] | ctx[8]) >> 31) {
+        OSReport(strings + 0x240, i);
+        OSReport(strings + 0x278);
+    } else {
+        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+            OSReport(strings + 0x2a8);
+        }
+        *(void **)ctx = (void *)offset;
+        *(unsigned int *)(ctx + 4) = 1;
+        ctx[8] = 1;
+        freeDvdContext_80557F40 = i + 1;
+        if ((int)(i + 1) >= 4) {
+            freeDvdContext_80557F40 = 0;
+        }
+    }
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if ((int)(i + 1) >= 4) {
+        freeCommandBuf_80557F3C = 0;
+    }
+    ctx = base + freeDvdContext_80557F40 * 0x20;
+    pkt = diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20;
+    pkt[0] = 0x90;
+    *(unsigned int *)(pkt + 4) = offset;
+    ioVec_804F6F20[0] = (unsigned int)pkt;
+    ioVec_804F6F20[1] = 0x20;
+    ioVec_804F6F20[2] = (unsigned int)tmd;
+    ioVec_804F6F20[3] = tmdSize;
+    ioVec_804F6F20[4] = (unsigned int)certs;
+    ioVec_804F6F20[5] = certsSize;
+    ioVec_804F6F20[6] = (unsigned int)ticket;
+    ioVec_804F6F20[7] = 0x2a4;
+    ioVec_804F6F20[8] = (unsigned int)callback;
+    ioVec_804F6F20[9] = 0x20;
+    ioVec_804F6F20[10] = 0x20;
+    ioVec_804F6F20[11] = 0x20;
+    ioVec_804F6F20[12] = 0x20;
+    ioVec_804F6F20[13] = 0x20;
+    ioVec_804F6F20[14] = 0x20;
+    ioVec_804F6F20[15] = 0x20;
+    ioVec_804F6F20[16] = 0x80;
+    r = fn_803E217C(DiFD, 0x90, 3, 2, ioVec_804F6F20, doTransactionCallback, ctx);
+    if (r != 0) {
+        OSReport(strings + 0x5d4, r);
+        ctx[8] = 0;
+        return 0;
+    }
+    return 1;
+}
+
 int DVDLowUnencryptedRead(void *dst, unsigned int length, unsigned int offset, void *callback)
 {
     extern unsigned char dvdContexts_804F6E60[];
@@ -2797,7 +2876,7 @@ void __VIInit(unsigned int mode)
     volatile unsigned short *regs;
     unsigned int tvMode;
     unsigned int scan;
-    int i;
+    volatile int i;
     char *timing;
     int field;
 
@@ -2807,7 +2886,7 @@ void __VIInit(unsigned int mode)
     timing = getTiming_803B1028(mode);
     regs = (volatile unsigned short *)0xCC002000;
     regs[1] = 2;
-    for (i = 0; i < 1000; i++) {
+    for (i = 0; i <= 999; i++) {
     }
     regs[1] = 0;
     regs[3] = *(unsigned short *)(timing + 0x1A);
@@ -2859,6 +2938,56 @@ void VIWaitForRetrace(void)
     OSRestoreInterrupts(enabled);
 }
 
+void setFbbRegs(unsigned char *p, unsigned char *a, unsigned char *b, unsigned char *c, unsigned char *d)
+{
+	unsigned int v;
+	unsigned int w;
+	unsigned short y;
+	int field;
+
+	y = *(unsigned short *)(p + 0x16) << 5 >> 5;
+	v = *(unsigned char *)(p + 0x2c) * 0x20 * *(unsigned short *)(p + 0xe) +
+	    ((unsigned int)(*(unsigned char **)(p + 0x20)) + y * 0x20);
+	*(unsigned int *)a = v;
+	*(unsigned int *)b = v;
+	if (*(int *)(p + 0x20)) {
+		*(unsigned int *)b += *(unsigned char *)(p + 0x2c) * 0x20;
+	}
+	field = (*(unsigned short *)(p + 0x6) >> 15) ^ (*(unsigned short *)(p + 0x6) & 1);
+	if (field == 1) {
+		unsigned int t = *(unsigned int *)a;
+		*(unsigned int *)a = *(unsigned int *)b;
+		*(unsigned int *)b = t;
+	}
+	*(unsigned int *)a &= ~3;
+	*(unsigned int *)b &= ~3;
+	if (*(int *)(p + 0x44)) {
+		v = *(unsigned char *)(p + 0x2c) * 0x20 * *(unsigned short *)(p + 0xe) +
+		    ((unsigned int)(*(unsigned char **)(p + 0x48)) + y * 0x20);
+		*(unsigned int *)c = v;
+		*(unsigned int *)d = v;
+		if (!*(int *)(p + 0x20)) {
+			*(unsigned int *)d += *(unsigned char *)(p + 0x2c) * 0x20;
+		}
+		if (field == 1) {
+			unsigned int t = *(unsigned int *)c;
+			*(unsigned int *)c = *(unsigned int *)d;
+			*(unsigned int *)d = t;
+		}
+		*(unsigned int *)c &= ~3;
+		*(unsigned int *)d &= ~3;
+	}
+	w = (*(unsigned int *)a >= 0x10000 || *(unsigned int *)b >= 0x10000 ||
+	     *(unsigned int *)c >= 0x10000 || *(unsigned int *)d >= 0x10000) ? 0 : 1;
+	if (w) {
+		*(unsigned int *)a >>= 5;
+		*(unsigned int *)b >>= 5;
+		*(unsigned int *)c >>= 5;
+		*(unsigned int *)d >>= 5;
+	}
+	(void)y;
+}
+
 extern unsigned int changed;
 extern unsigned int lbl_80557F9C;
 extern unsigned char regs[];
@@ -2894,6 +3023,30 @@ void setHorizontalRegs(unsigned char *p)
 extern char regs_804F7078[];
 extern unsigned int changed_80557F98;
 extern unsigned int lbl_804F707C[1];
+static inline void setFbbRegs_one(unsigned char *p, unsigned char *a, unsigned char *b)
+{
+	unsigned int v;
+	unsigned int n;
+	int field;
+
+	n = *(unsigned char *)(p + 0x2c) << 5;
+	v = n * *(unsigned short *)(p + 0xe) +
+	    ((unsigned int)(*(unsigned char **)(p + 0x20)) +
+	     ((*(unsigned short *)(p + 0x16) << 5 >> 5) << 5));
+	*(unsigned int *)a = v;
+	if (*(int *)(p + 0x20) == 0) {
+		v += n;
+	}
+	*(unsigned int *)b = v;
+	field = (*(unsigned short *)(p + 0x6) >> 15) ^ (*(unsigned short *)(p + 0x6) & 1);
+	if (field == 1) {
+		unsigned int t = *(unsigned int *)a;
+		*(unsigned int *)a = v;
+		*(unsigned int *)b = t;
+	}
+	*(unsigned int *)a &= ~3;
+	*(unsigned int *)b &= ~3;
+}
 void setVerticalRegs(unsigned short a1, unsigned short a2, unsigned char a3, unsigned short a4,
                      unsigned short a5, unsigned short a6, unsigned short a7, unsigned short a8)
 {
