@@ -80,7 +80,7 @@ c3:
     ok4 = 0;
 c4:
     if (ok4) goto c5;
-    if (((v & 0xff800000u) + 0xc1000000u) == 0) goto c5;
+    if ((v & 0xff800000u) == 0x3f000000u) goto c5;
     ok3 = 0;
 c5:
     if (ok3) goto c6;
