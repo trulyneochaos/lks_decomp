@@ -14,6 +14,7 @@ extern float fn_8016C000(float);
 
 extern const float lbl_8055B250;
 extern const float lbl_8055B25C;
+extern const float lbl_8055B260;
 extern const float lbl_8055B290;
 extern const float lbl_8055B294;
 extern const float lbl_8055B298;
