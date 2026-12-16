@@ -82,9 +82,11 @@ int fn_80332980(void *self)
 
     n = fn_80330CC4(self);
     for (i = 0; i < n; i++) {
-        t = fn_80330BD8(self, i);
-        if (!fn_8033A4F8(&t))
-            return 0;
+        {
+            int t2 = fn_80330BD8(self, i);
+            if (!fn_8033A4F8(&t2))
+                return 0;
+        }
     }
 
     n = fn_80331390(self);
