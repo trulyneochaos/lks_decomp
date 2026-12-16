@@ -1,6 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+typedef struct {
+    char *mgr;
+    char *obj;
+    char *slot;
+    char *detail;
+    char *it;
+    int a;
+    int b;
+    int r;
+    char *bp;
+    char buf[0x40];
+} S800F0688;
 #pragma use_lmw_stmw on
 extern void *fn_800AEE70(void);
 extern char *fn_800B3CE4(void *, int);
@@ -32,16 +44,16 @@ int fn_800F0688(char *self, int *arg)
     int r;
     int result;
     unsigned short pending;
-    char *e;
     char *mgr;
     char *obj;
     char *slot;
     char *detail;
     char *it;
+    char *e;
     char buf[0x40];
 
-    mgr = (char *)fn_800AEE70();
     result = fn_800B3740(*arg);
+    mgr = (char *)fn_800AEE70();
     obj = fn_800B3CE4(mgr, result);
     if (obj == 0)
         return -1;
