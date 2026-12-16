@@ -115,12 +115,7 @@ void fn_80381314(AnimResourceRes *p, const void *pResAccessor)
     }
     pFileHeader = (const BinaryFileHeader *)pResAccessor;
 
-    ok = 0;
-    if ((unsigned int)((pFileHeader->version >> 8) & 0xff) == 0 &&
-        (unsigned int)(pFileHeader->version & 0xff) >= 8 &&
-        (unsigned int)(pFileHeader->version & 0xff) <= 10) {
-        ok = 1;
-    }
+    ok = ok_version(pFileHeader);
     if (!ok) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_804B1318, 0x56, lbl_804B12D8, 0, 8);
     }
