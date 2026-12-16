@@ -3836,7 +3836,6 @@ extern void WPADStopSimpleSync(void);
 #pragma opt_common_subs off
 void fn_804382E0(void *alarm, void *context);
 #pragma opt_common_subs reset
-void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
 void fn_804383AC(int a);
 
