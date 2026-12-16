@@ -191,8 +191,23 @@ c6:
     if (((v & 0xffffc000u) + 0x20000000u) == 0) goto c7;
     ok1 = 0;
 c7:
-    if (!ok1) return 0;
-    return 1;
+    if (ok1 == 0) return 0;
+    if (ok1) return 1;
+    return 0;
+}
+
+static inline int fn_8037C788_ptrok2(unsigned int v)
+{
+    int ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+
+    if (((v & 0xff000000u) + 0x80000000u) == 0) return 0;
+    if (((v & 0xff800000u) + 0x7f000000u) == 0) return 0;
+    if (((v & 0xf8000000u) + 0x70000000u) == 0) ok4 = 0;
+    if (ok4 && ((v & 0xff000000u) + 0x40000000u) == 0) ok3 = 0;
+    if (ok3 && ((v & 0xff800000u) + 0x3f000000u) == 0) ok2 = 0;
+    if (ok2 && ((v & 0xf8000000u) + 0x30000000u) == 0) ok1 = 0;
+    if (ok1 && ((v & 0xffffc000u) + 0x20000000u) == 0) ok5 = 0;
+    return ok5;
 }
 
 #pragma pop
