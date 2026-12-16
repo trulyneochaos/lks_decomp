@@ -2,16 +2,16 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_80464944[];
-extern char lbl_80557568[];
+extern void *const lbl_80557568; /* sda21 */
 extern float lbl_80559BA8;
 
-extern void *fn_8005FE94();
+extern void *fn_8005FE94(int);
 extern int fn_80181F60(char *, int);
 extern int fn_80181F7C(char *, int);
 extern void fn_80181F70(char *, int, int);
 extern void *fn_8005631C(void *, int);
-extern void *fn_802BE78C();
-extern int fn_802BF788();
+extern void fn_802BE78C(void);
+extern int fn_802BF788(int, int, int);
 extern int fn_800D938C(void *);
 extern int fn_800D9394(void *, char *);
 extern void fn_800D90E4(void *, char *, int);
@@ -52,3 +52,52 @@ struct Vtbl800DDB4C {
     void (*v13)(void *);
     int (*v14)(void *);
 };
+
+void fn_800DDB4C(char *self)
+{
+    int pad;
+    int arg;
+    void *o;
+    int s;
+    int idx;
+    char buf[0x30];
+    struct Vtbl800DDB4C *vt;
+
+    if (fn_80181F60((char *)fn_8005FE94(0) + 0x32030, 0x15f) == 0) {
+        return;
+    }
+    o = fn_8005631C(lbl_80557568, 4);
+    s = (int)fn_8005631C(lbl_80557568, 0xf);
+    fn_802BE78C();
+    arg = fn_802BF788(0x13, 0, -1);
+    if (o != 0 && s == 0) {
+        return;
+    }
+    idx = (signed char)fn_80181F7C((char *)fn_8005FE94(0) + 0x32030, 0x320);
+    vt = *(struct Vtbl800DDB4C **)(self + 0x4c);
+    if (fn_800D938C(self) != 0) {
+        switch (idx) {
+        case 1:
+            vt->v0A(self + 0x4c, lbl_80464944 + 0x109, 1);
+            fn_80181F70((char *)fn_8005FE94(0) + 0x32030, 0x320, 2);
+            idx = 2;
+            break;
+        case 3:
+            vt->v0A(self + 0x4c, lbl_80464944 + 0x109, 1);
+            fn_80181F70((char *)fn_8005FE94(0) + 0x32030, 0x320, 4);
+            idx = 4;
+            break;
+        case 5:
+            vt->v0A(self + 0x4c, lbl_80464944 + 0x10e, 0);
+            fn_80181F70((char *)fn_8005FE94(0) + 0x32030, 0x320, 6);
+            idx = 6;
+            break;
+        case 7:
+            if (vt->v09(self + 0x4c)) {
+                fn_80181F70((char *)fn_8005FE94(0) + 0x32030, 0x320, 7);
+                idx = 7;
+            }
+            break;
+        }
+    }
+}
