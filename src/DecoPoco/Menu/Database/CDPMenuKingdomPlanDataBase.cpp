@@ -179,6 +179,8 @@ int CDPMenuKingdomPlanDataBase::GetKingsomPlanElementNameType(int index, int typ
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma name_mangling on
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
 {
 	int elemNum = 0;
