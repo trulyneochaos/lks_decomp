@@ -380,10 +380,18 @@ static inline void fn_803770D4_scale(unsigned char *c, char *self)
 
 static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 {
-    int k0 = (((unsigned char)self[0x71] << 8) + t * ((unsigned char)self[0x6d] - (unsigned char)self[0x71])) & 0xffff;
-    int k1 = (((unsigned char)self[0x72] << 8) + t * ((unsigned char)self[0x6e] - (unsigned char)self[0x72])) & 0xffff;
-    int k2 = (((unsigned char)self[0x73] << 8) + t * ((unsigned char)self[0x6f] - (unsigned char)self[0x73])) & 0xffff;
-    int k3 = (((unsigned char)self[0x74] << 8) + t * ((unsigned char)self[0x70] - (unsigned char)self[0x74])) & 0xffff;
+    int s0 = (unsigned char)self[0x71];
+    int s1 = (unsigned char)self[0x72];
+    int s2 = (unsigned char)self[0x73];
+    int s3 = (unsigned char)self[0x74];
+    int d0 = (unsigned char)self[0x6d] - s0;
+    int d1 = (unsigned char)self[0x6e] - s1;
+    int d2 = (unsigned char)self[0x6f] - s2;
+    int d3 = (unsigned char)self[0x70] - s3;
+    int k0 = ((s0 << 8) + t * d0) & 0xffff;
+    int k1 = ((s1 << 8) + t * d1) & 0xffff;
+    int k2 = ((s2 << 8) + t * d2) & 0xffff;
+    int k3 = ((s3 << 8) + t * d3) & 0xffff;
 
     c[0] = (unsigned char)((k0 * c[0] + 0x80) >> 16);
     c[1] = (unsigned char)((k1 * c[1] + 0x80) >> 16);
@@ -422,7 +430,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
             float mag;
 
             PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
-            PSVECSubtract(v, (const float *)(self + 0x7c), v);
+            fn_803770D4_vsub(v, (const float *)(self + 0x7c), v);
             mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
                 fn_803770D4_scale(mb, self);
