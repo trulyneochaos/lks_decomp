@@ -489,14 +489,14 @@ void fn_80449A6C(unsigned char *a, unsigned char *b)
     unsigned char d[4];
 
     if (lbl_80554228[0] == 0) {
-        *(void **)((char *)lbl_80554228 + 0x10) = 0;
-        __register_global_object((char *)lbl_80554228 + 0x10, fn_8043DB50, (char *)lbl_80554228 + 4);
+        *(void **)(lbl_80554228 + 0x10) = 0;
+        __register_global_object(lbl_80554228 + 0x10, fn_8043DB50, lbl_80554228 + 4);
         lbl_80554228[0] = 1;
     }
-    c[0] = ((unsigned char *)lbl_80554228)[0x10];
-    c[1] = ((unsigned char *)lbl_80554228)[0x11];
-    c[2] = ((unsigned char *)lbl_80554228)[0x12];
-    c[3] = ((unsigned char *)lbl_80554228)[0x13];
+    c[0] = lbl_80554228[0x10];
+    c[1] = lbl_80554228[0x11];
+    c[2] = lbl_80554228[0x12];
+    c[3] = lbl_80554228[0x13];
     GXSetFog(0, lbl_80495E68, lbl_80495E68, lbl_80495E68, lbl_80495E68, c);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetZTexture(0, 0x11, 0);
