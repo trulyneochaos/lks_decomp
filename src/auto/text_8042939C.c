@@ -11,16 +11,7 @@ extern const float lbl_8055F7CC;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
 
-static __attribute__((always_inline)) inline float clamp_acc(float v, float limit)
-{
-    if (v < lbl_8055F7C0) {
-        limit = -limit;
-        if (v < limit) return limit;
-    } else {
-        if (v > limit) return limit;
-    }
-    return v;
-}
+
 extern int WPADRead(int chan, void *buf);
 extern int WPADControlDpd(int chan, int cmd, void (*cb)(int, int));
 extern unsigned char lbl_804D1ACC[];
