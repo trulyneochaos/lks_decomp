@@ -3440,66 +3440,62 @@ extern float kp_err_first_inpr;
 extern float kp_err_dist_max;
 int select_2obj_first(char *self)
 {
-    float best, nx, ny, len, r, vwx, vwy, vw2x, rx, ry, d;
-    char *a, *b, *end;
-    char *p1, *p2;
+    struct E { int x, y, z; };
+    float one, best, zero, ny, nx, len, r, d, rx, ry, spin;
+    volatile float v[2];
+    char *a, *b, *p1, *p2;
 
     best = kp_err_first_inpr;
+    zero = lbl_8055F7C0;
+    one = lbl_8055F7D4;
     a = self + 0xc4;
-    end = self + 0xe8;
-    for (; a < end; a += 0xc) {
+    do {
         if (*(signed char *)(a + 8) != 0)
-            continue;
-        for (b = a + 0xc; b <= end; b += 0xc) {
+            goto next_a;
+        b = a + 0xc;
+        do {
             if (*(signed char *)(b + 8) != 0)
-                continue;
+                goto next_b;
             nx = *(float *)(b + 0) - *(float *)(a + 0);
             ny = *(float *)(b + 4) - *(float *)(a + 4);
-            len = sqrt(nx * nx + ny * ny);
-            vwx = *(float *)(self + 0xb0);
-            vwy = *(float *)(self + 0xb4);
-            r = lbl_8055F7D4 / len;
-            nx = nx * r;
-            ny = ny * r;
-            rx = vwx * nx + vwy * ny;
-            ry = vwy * nx - vwx * ny;
-            vw2x = *(float *)(self + 0x510) * r;
-            if (vw2x < *(float *)(self + 0x514))
-                continue;
-            if (!(vw2x <= *(float *)(self + 0x514)))
-                continue;
-            if (vw2x == kp_err_dist_max)
-                continue;
+            len = (float)sqrt(nx * nx + ny * ny);
+            r = one / len;
+            nx *= r;
+            ny *= r;
+            rx = *(float *)(self + 0xb0) * nx + *(float *)(self + 0xb4) * ny;
+            ry = *(float *)(self + 0xb4) * nx - *(float *)(self + 0xb0) * ny;
+            spin = *(float *)(self + 0x510) * r;
+            v[0] = rx;
+            v[1] = ry;
+            if (spin <= *(float *)(self + 0x514))
+                goto next_b;
+            if (spin >= kp_err_dist_max)
+                goto next_b;
             d = *(float *)(self + 0x4b8) * rx + *(float *)(self + 0x4bc) * ry;
-            if (d < lbl_8055F7C0) {
+            if (d < zero) {
                 d = -d;
-                if (d > best)
-                    continue;
-            } else if (d > best) {
-                continue;
+                if (d > best) {
+                    best = d;
+                    p1 = b;
+                    p2 = a;
+                }
+            } else {
+                if (d > best) {
+                    best = d;
+                    p1 = a;
+                    p2 = b;
+                }
             }
-            best = d;
-            p1 = b;
-            p2 = a;
-        }
-    }
+        next_b:
+            b += 0xc;
+        } while (b <= self + 0xe8);
+    next_a:
+        a += 0xc;
+    } while (a < self + 0xe8);
     if (best == kp_err_first_inpr)
         return 0;
-    {
-        unsigned int *dst = (unsigned int *)(self + 0xf4);
-        unsigned int *src = (unsigned int *)p1;
-        unsigned int v0 = src[0];
-        unsigned int v1 = src[1];
-        dst[0] = v0;
-        dst[1] = v1;
-        dst[2] = src[2];
-        src = (unsigned int *)p2;
-        v0 = src[0];
-        v1 = src[1];
-        dst[3] = v0;
-        dst[4] = v1;
-        dst[5] = src[2];
-    }
+    *(struct E *)(self + 0xf4) = *(struct E *)p1;
+    *(struct E *)(self + 0x100) = *(struct E *)p2;
     return 2;
 }
 
@@ -3706,14 +3702,15 @@ void clamp_stick_cross(float *self, int x, int y, int min, int max)
 void read_kpad_stick(unsigned char *self, unsigned char *pad)
 {
     float *out = (float *)(self + 0x60);
-    void (*p)(float *, int, int, int, int) = clamp_stick_cross;
+    float *st = (float *)self;
+    void (*p)(float *, int, int, int, int);
+    unsigned int a0, a1, a2;
+    float x0, x1, x2;
 
     if (kp_stick_clamp_cross != 0) {
         p = clamp_stick_circle;
         if (pad[0x28] == 1 && (unsigned char)(pad[0x36] + 0xfd) <= 2) {
             if (self[0x51e] != 0) {
-                unsigned int a0, a1;
-                float x0, x1, x2;
                 self[0x51e] = 0;
                 x0 = lbl_8055F7C0;
                 x1 = lbl_8055F7D0;
@@ -3733,20 +3730,23 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
               kp_fs_fstick_min_805574F4, kp_fs_fstick_max_805574F8);
         } else if (pad[0x28] == 2 && (unsigned char)(pad[0x36] + 0xfa) <= 2) {
             if (self[0x51e] != 0) {
-                unsigned short t;
+                a0 = *(unsigned int *)&lbl_8055F7C0;
+                x0 = lbl_8055F7C0;
                 self[0x51e] = 0;
-                t = *(unsigned short *)(self + 0x4d0);
-                *(unsigned int *)(out + 3) = *(unsigned int *)&Vec2_0_80558438;
+                x1 = lbl_8055F7D0;
+                a2 = *(unsigned short *)(self + 0x4d0);
+                *(unsigned int *)(out + 3) = a0;
                 *(unsigned int *)(out + 4) = *(unsigned int *)&lbl_8055843C;
-                *(unsigned int *)(out + 5) = *(unsigned int *)&Vec2_0_80558438;
+                *(unsigned int *)(out + 5) = a0;
                 *(unsigned int *)(out + 6) = *(unsigned int *)&lbl_8055843C;
-                out[8] = lbl_8055F7C0;
-                out[7] = lbl_8055F7C0;
-                out[2] = 0.0f;
-                out[1] = 0.0f;
-                out[0] = 0.0f;
-                *(unsigned short *)(self + 0x4d6) = t;
+                out[8] = x0;
+                out[7] = x0;
+                *(unsigned int *)(out + 0) = 0;
+                *(unsigned int *)(out + 1) = 0;
+                *(unsigned int *)(out + 2) = 0;
+                *(unsigned short *)(self + 0x4d6) = a2;
                 *(unsigned short *)(self + 0x4d4) = 0;
+                (void)x1;
             }
             p(out + 3, (short)*(unsigned short *)(pad + 0x2c),
               (short)*(unsigned short *)(pad + 0x2e),
@@ -3773,8 +3773,6 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
         p = clamp_stick_circle;
         if (pad[0x28] == 1 && (unsigned char)(pad[0x36] + 0xfd) <= 2) {
             if (self[0x51e] != 0) {
-                unsigned int a0, a1;
-                float x0, x1, x2;
                 self[0x51e] = 0;
                 x0 = lbl_8055F7C0;
                 x1 = lbl_8055F7D0;
@@ -3793,6 +3791,7 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
               kp_fs_fstick_min_805574F4, kp_fs_fstick_max_805574F8);
         }
     }
+    (void)st;
 }
 
 #pragma fp_contract reset
