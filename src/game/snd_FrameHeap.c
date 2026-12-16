@@ -57,15 +57,16 @@ static inline void Fh_destroyHeap(FhHeap *heap)
     FhSection *section;
     FhBlock *block;
     FhNode *it;
-    FhList *list;
 
     if (heap->handle == 0)
         return;
     if (heap->list.head == 0)
         goto done;
-    if ((list = &heap->list) != 0)
-        ;
-    while (heap->list.head != 0) {
+    if (heap->list.count == 0) {
+        goto loop;
+    }
+    for (;;) {
+    loop:
         if (heap->list.head == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A92A4, 0x1fb, lbl_804A9280);
         section = (FhSection *)heap->list.head;
@@ -91,6 +92,8 @@ static inline void Fh_destroyHeap(FhHeap *heap)
         if (section == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
         Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(&heap->list, section);
+        if (heap->list.head == 0)
+            break;
     }
 done:
     MEMFreeToFrmHeap(heap->handle, 3);
