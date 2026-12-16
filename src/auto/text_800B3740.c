@@ -11,12 +11,13 @@ typedef struct E800B3740 {
 
 typedef struct Ctx800B3740 {
     unsigned short w0;
-    char pad[0x12];
+    char pad[0x10];
     unsigned short w12;
-    char pad2[0x14];
+    char pad2[0x18 - 0x14];
     int f14;
     char pad3[0x20 - 0x18];
     unsigned char f20;
+    char pad4[0x34 - 0x21];
 } Ctx800B3740;
 
 extern void *fn_8015371C(void);
