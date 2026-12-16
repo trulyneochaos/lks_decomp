@@ -51,7 +51,7 @@ extern char lbl_8048E7F0[];
 
 // --- auto/text_80339BB4.c
 #pragma push
-
+extern unsigned char lbl_804AFCB8[];
 #pragma pop
 
 // --- auto/text_80339DBC.c
@@ -177,15 +177,14 @@ extern char lbl_804990C8[];
 extern char lbl_80556D60;
 extern int lbl_8048E790[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-int fn_80339A2C(unsigned int* self, int idx, unsigned int* a, unsigned int* b, unsigned int* c, unsigned int* d)
+int fn_80339A2C(unsigned int* self, int idx, unsigned int* a, unsigned int* b, unsigned int* c)
 {
-    unsigned char *q;
     unsigned char *p;
     unsigned int h;
     int t;
-    unsigned int s;
-    unsigned int pv1;
-    unsigned int pv2;
+    unsigned int ax;
+    unsigned int bx;
+    unsigned int sx;
 
     if (*self == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804990E2, 0x25, lbl_804990C8, &lbl_80555274, &lbl_80556D60);
@@ -194,25 +193,29 @@ int fn_80339A2C(unsigned int* self, int idx, unsigned int* a, unsigned int* b, u
     if (*self == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804990E2, 0x25, lbl_804990C8, &lbl_80555274, &lbl_80556D60);
     t = (int)((unsigned)idx + ((unsigned)idx >> 31));
-    q = (unsigned char *)(*self + (t >> 1) * 0x30) + 0x8a;
-    if (q[2] == 0)
+    p = (unsigned char *)(*self + (t >> 1) * 0x30) + 0x89;
+    if (p[1] == 0)
         return 0;
-    p = q + 1;
-    pv1 = ((p[2] << 16) | (p[0] << 24)) | (p[1] << 8);
-    pv2 = p[3];
-    h = pv1 | pv2;
+    h = (p[2] << 24) | (p[3] << 16);
+    h |= p[4] << 8;
+    h |= p[5];
     if (idx & 1) {
-        if (a != 0)
-            *a = (h >> 14) & 7;
-        if (b != 0)
-            *b = lbl_8048E790[(h >> 15) & 7];
-        s = (h >> 13) & 1;
-        if (s == 0)
-            s = 0xff;
-        if (c != 0)
-            *c = s;
-        return 1;
+        ax = (h >> 14) & 7;
+        bx = lbl_8048E790[(h >> 15) & 7];
+        sx = (h >> 13) & 1;
+    } else {
+        ax = (h >> 10) & 7;
+        bx = lbl_8048E790[(h >> 11) & 7];
+        sx = (h >> 9) & 1;
     }
+    if (a != 0)
+        *a = ax;
+    if (b != 0)
+        *b = bx;
+    if (sx == 0)
+        sx = 0xff;
+    if (c != 0)
+        *c = sx;
     return 1;
 }
 
