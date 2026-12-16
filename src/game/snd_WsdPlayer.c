@@ -50,14 +50,14 @@ void fn_8029E01C(char *p, char v) { p[0xec] = v; }
 // --- auto/text_8029EB88.c
 #pragma push
 extern char lbl_80481960[];
-extern int GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-extern void OSLockMutex(int);
-extern void OSUnlockMutex(int);
+extern int GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+extern void OSLockMutex();
+extern void OSUnlockMutex();
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8027CDA8(int);
-void fn_8029EB88(int dropChannel, int priority, int *player)
+#pragma inline off
+void fn_8029EB88(int *dropChannel, int priority, int *player)
 {
-    int *p;
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     if (dropChannel == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80481960, 0x27e, lbl_80481960 + 0x76);
@@ -65,14 +65,13 @@ void fn_8029EB88(int dropChannel, int priority, int *player)
     if (player == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80481960, 0x27f, lbl_80481960 + 0xa2);
     }
-    if ((unsigned int)dropChannel != (unsigned int)*(int *)((char *)player + 0x130)) {
+    if ((unsigned int)dropChannel != (unsigned int)player[0x4c]) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80481960, 0x280, lbl_80481960 + 0xc9);
     }
-    p = player;
     if (priority == 2) {
-        fn_8027CDA8(dropChannel);
+        fn_8027CDA8((int)dropChannel);
     }
-    p[0x4c] = 0;
+    player[0x4c] = 0;
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
-#pragma pop
+#pragma inline reset
