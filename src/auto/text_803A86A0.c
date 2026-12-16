@@ -1553,7 +1553,6 @@ void cbForStateDownRotation(unsigned int);
 extern unsigned int OSGetTick(void);
 extern void DVDLowStopMotor(int, int, void (*)(void));
 extern void cbForStateGoToRetry(void);
-int cbForStateGoToRetry_pad;
 extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned int);
 void cbForStoreErrorCode3(void)
 {
