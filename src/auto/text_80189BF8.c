@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern const double lbl_8055B1A8;
 
+#pragma fp_contract off
+
 static inline float u16_to_float_b(unsigned short v)
 {
     union {
