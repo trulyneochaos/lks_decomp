@@ -7,6 +7,7 @@ typedef struct {
     int type;
     float value;
     void *ptr;
+    int pad;
 } MArg;
 
 typedef struct {
