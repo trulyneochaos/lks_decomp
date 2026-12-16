@@ -1023,6 +1023,99 @@ void EXIInit(void)
     }
     OSRegisterVersion(__EXIVersion);
 }
+
+#pragma scheduling off
+int EXIGetID(int chan, unsigned int dev, unsigned int *id)
+{
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    unsigned int probeTime;
+    int enabled;
+    int error;
+
+    if (chan == 0 && dev == 2) {
+        if (IDSerialPort1_80558280) {
+            *id = IDSerialPort1_80558280;
+            return 1;
+        }
+    }
+    if (chan < 2 && dev == 0) {
+        if (!__EXIProbe(chan)) {
+            return 0;
+        }
+        probeTime = *(volatile unsigned int *)((volatile char *)0x80000000 + chan * 4 + 0x30c0);
+        if (exi->idTime == probeTime) {
+            *id = exi->id;
+            return exi->id;
+        }
+        enabled = OSDisableInterrupts();
+        if (!(exi->state & 8)) {
+            if (!__EXIProbe(chan)) {
+                OSRestoreInterrupts(enabled);
+                error = 0;
+            } else {
+                *(volatile unsigned int *)(0xcd000000 + chan * 0x14 + 0x6800) =
+                    (*(volatile unsigned int *)(0xcd000000 + chan * 0x14 + 0x6800) & 0x7f5) | 2;
+                exi->idTime = 0;
+                __OSUnmaskInterrupts(0x10U >> (chan * 3));
+                exi->state |= 8;
+                OSRestoreInterrupts(enabled);
+                error = 1;
+            }
+            if (error) {
+                enabled = OSDisableInterrupts();
+                error = !EXILock(chan, dev, !dev ? (EXICallback)UnlockedHandler : 0);
+                if (!error) {
+                    error = !EXISelect(chan, dev, 0);
+                    if (error) {
+                        error = 0;
+                        error |= !EXIImm(chan, &probeTime, 2, 1, 0);
+                        error |= !EXISync(chan);
+                        error |= !EXIImm(chan, id, 4, 0, 0);
+                        error |= !EXISync(chan);
+                        error |= !EXIDeselect(chan);
+                        enabled = OSDisableInterrupts();
+                        if (!(exi->state & 16)) {
+                            OSRestoreInterrupts(enabled);
+                        } else {
+                            exi->state &= ~16;
+                            SetExiInterruptMask(chan, (EXIControl *)exi);
+                            EXIUnlock(chan);
+                        }
+                        OSRestoreInterrupts(enabled);
+                    }
+                    OSRestoreInterrupts(enabled);
+                } else {
+                    OSRestoreInterrupts(enabled);
+                }
+            }
+            if (chan < 2 && dev == 0) {
+                enabled = OSDisableInterrupts();
+                if (!(exi->state & 8)) {
+                    OSRestoreInterrupts(enabled);
+                } else if ((exi->state & 16) && exi->extCallback) {
+                    OSRestoreInterrupts(enabled);
+                } else {
+                    exi->state &= ~8;
+                    __OSMaskInterrupts(0x50U >> (chan * 3));
+                }
+                OSRestoreInterrupts(enabled);
+            }
+            probeTime = *(volatile unsigned int *)((volatile char *)0x80000000 + chan * 4 + 0x30c0);
+            error |= (probeTime != exi->idTime) ? 1 : 0;
+            if (!error) {
+                exi->id = *id;
+                exi->idTime = probeTime;
+            }
+            OSRestoreInterrupts(enabled);
+            if (error) {
+                return 0;
+            }
+            return exi->id;
+        }
+    }
+    return 0;
+}
+#pragma scheduling reset
 #pragma opt_propagation reset
 #pragma scheduling reset
 int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback)
