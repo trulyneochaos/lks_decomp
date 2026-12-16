@@ -317,12 +317,12 @@ extern const float lbl_8055ECB4;
 
 static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, unsigned int val)
 {
-    int r10 = 1;
-    int r9 = 1;
-    int r8 = 1;
-    int r7 = 1;
-    int r6 = 1;
     int r5 = 1;
+    int r6 = 1;
+    int r7 = 1;
+    int r8 = 1;
+    int r9 = 1;
+    int r10 = 1;
     register unsigned char *p = (unsigned char *)a;
     unsigned int k;
 
