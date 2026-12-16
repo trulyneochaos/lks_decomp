@@ -10,7 +10,7 @@ extern char lbl_805579E0;
 extern float lbl_8055C0E0;
 extern float lbl_8055C0E4;
 extern float lbl_8055C0E8;
-extern int *lbl_804A6B78;
+extern int lbl_804A6B78[];
 
 void *fn_8004CCE0(void *p, float a, float b, float c);
 
