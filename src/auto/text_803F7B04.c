@@ -3427,7 +3427,7 @@ void btu_hcif_connection_comp_evt(unsigned char *p)
     buf[1] = p[7];
     buf[0] = p[8];
     if (p[9] == 1) {
-        btm_sec_connected(buf, id, kind);
+        btm_sec_connected(buf, id, kind, p[10]);
         l2c_link_hci_conn_comp(kind, id, buf);
         return;
     }
