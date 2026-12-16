@@ -35,7 +35,6 @@ void *fn_801F84B0(S *s, int mode)
     T4 names;
     void *h;
     int ok;
-    int mode2 = mode;
 
     switch (mode) {
     case 2:
