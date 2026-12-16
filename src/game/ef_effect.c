@@ -13,9 +13,9 @@ extern "C" float lbl_8055EBB0;
 static inline int isvalidobj_8036C230(void *obj)
 {
     unsigned mask = (unsigned long)obj;
-    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFFFFFC00) == 0x7F000000) ||
-           ((mask & 0xFFFFF800) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000) ||
-           ((mask & 0xFFFFFC00) == 0x3F000000) || ((mask & 0xFFFFF800) == 0x30000000) ||
+    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000) ||
+           ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000) ||
+           ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000) ||
            ((mask & 0xFFFFC000) == 0x20000000);
 }
 extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
