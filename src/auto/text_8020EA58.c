@@ -47,11 +47,8 @@ int fn_8020EA58(Parser *p, u8 *s)
         if (c != 0xd) {
             if (c == 0xa)
                 return 1;
-            five[0] = lbl_80474980[0];
-            five[1] = lbl_80474980[1];
-            five[2] = lbl_80474980[2];
-            five[3] = lbl_80474980[3];
-            five[4] = lbl_80474980[4];
+            for (i = 0; i < 5; i++)
+                five[i] = lbl_80474980[i];
             for (i = 0; i < 5; i++) {
                 if (c == *five[i]) {
                     found = 1;
