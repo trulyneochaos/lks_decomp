@@ -3,8 +3,8 @@
 #pragma cplusplus on
 typedef unsigned int u32;
 void *fn_8018FCD0(void);
-int fn_801904A8(char *);
-int fn_8019050C(char *);
+int fn_801904A8(void *);
+int fn_8019050C(void *);
 int fn_8019002C(void *);
 int fn_801904BC(void *);
 void fn_80095E60(void);
