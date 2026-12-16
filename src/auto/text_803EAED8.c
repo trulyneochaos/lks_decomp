@@ -1576,7 +1576,7 @@ void LogMsg(const char *a, ...)
     va_list ap;
     va_start(ap, a);
     vsprintf(lbl_80542F20, a, ap);
-    sprintf(lbl_80542F20, "Nintendo", lbl_80542F20);
+    sprintf(lbl_80542F20, lbl_80557418, lbl_80542F20);
     OSReport(lbl_80542F20);
 }
 
@@ -1647,6 +1647,128 @@ void btu_task_init(void) {
     btu_init_core();
     BTE_InitStack();
     bta_sys_init();
+}
+
+extern void btm_acl_timeout(P80544C58 *);
+extern void bta_sys_timer_update(void);
+extern void *GKI_freebuf(void *);
+extern void btm_discovery_timeout(void);
+extern void btm_inq_rmt_name_failed(void);
+extern void *btm_route_sco_data(void *);
+extern void l2c_process_timeout(void *);
+extern void rfcomm_process_timeout(unsigned char *);
+extern void sdp_conn_timeout(unsigned char *);
+extern void l2c_rcv_acl_data(void *);
+extern void l2c_link_segments_xmitted(void *);
+extern void btu_hcif_process_event(void *);
+extern void btm_dev_timeout(void *);
+extern void btu_hcif_cmd_timeout(void);
+extern void hidh_proc_repage_timeout(void *);
+extern void bta_sys_event(void *);
+void btu_task_msg_handler(void)
+{
+    unsigned short events;
+    int idle = 0;
+    unsigned char *timer;
+    unsigned int type;
+    unsigned char j;
+    int *msg;
+    unsigned char i;
+    unsigned char *entry;
+    int handled;
+    unsigned char *slot;
+    int found;
+    void (*callback)(void *);
+
+    OSGetTime();
+    _btu_g_count++;
+    GKI_disable();
+    if (execute_btu) {
+        execute_btu = 0;
+        btu_count = 1;
+    } else {
+        btu_count++;
+        GKI_enable();
+        return;
+    }
+    GKI_enable();
+    events = 5;
+    if ((unsigned)_btu_g_count > _btu_last_timer_tick + 500U) {
+        _btu_last_timer_tick = _btu_g_count;
+        events |= 0x30;
+    }
+    while (!idle) {
+        idle = 1;
+        if (events & 1) {
+            while ((msg = GKI_read_mbox(0)) != 0) {
+                idle = 0;
+                type = *(unsigned short *)msg & 0xff00;
+                switch (type) {
+                case 0x1100: l2c_rcv_acl_data(msg); break;
+                case 0x1900: l2c_link_segments_xmitted(msg); break;
+                case 0x1200: btm_route_sco_data(msg); break;
+                case 0x1000:
+                    btu_hcif_process_event(msg);
+                    GKI_freebuf(msg);
+                    break;
+                case 0x1600: ((void (*)(void *))btu_hcif_send_cmd)(msg); break;
+                default:
+                    for (i = 0, handled = 0; !handled && i < 6; i++) {
+                        entry = btu_cb + i * 8;
+                        callback = *(void (**)(void *))(entry + 0x14);
+                        if (callback && type == *(unsigned short *)(entry + 0x10) && callback) {
+                            callback(msg);
+                            handled = 1;
+                        }
+                    }
+                    if (!handled)
+                        GKI_freebuf(msg);
+                }
+            }
+        }
+        if (events & 0x10) {
+            GKI_update_timer_list((LHead *)(btu_cb + 0x40), 1);
+            events &= ~0x10;
+            while ((timer = *(unsigned char **)(btu_cb + 0x40)) && !((LNode *)timer)->count) {
+                idle = 0;
+                GKI_remove_from_timer_list(btu_cb + 0x40, (int)timer);
+                switch (*(unsigned short *)(timer + 0x14)) {
+                case 1: btm_dev_timeout(timer); break;
+                case 9: btm_acl_timeout((P80544C58 *)timer); break;
+                case 2: case 3: case 4: l2c_process_timeout(timer); break;
+                case 5: sdp_conn_timeout(*(unsigned char **)(timer + 0x10)); break;
+                case 10: btm_inq_rmt_name_failed(); break;
+                case 8: btm_discovery_timeout(); break;
+                case 11: case 12: rfcomm_process_timeout(timer); break;
+                case 60: btu_hcif_cmd_timeout(); break;
+                case 66: hidh_proc_repage_timeout(timer); break;
+                case 22: (*(void (**)(void *))(timer + 0x10))(timer); break;
+                default:
+                    for (j = 0, found = 0; !found && j < 2; j++) {
+                        slot = btu_cb + j * 8;
+                        callback = *(void (**)(void *))(slot + 4);
+                        if (callback && *(unsigned char **)slot == timer) {
+                            callback(timer);
+                            found = 1;
+                        }
+                    }
+                }
+            }
+        }
+        if (events & 4) {
+            while ((msg = GKI_read_mbox(2)) != 0) {
+                idle = 0;
+                bta_sys_event(msg);
+            }
+        }
+        if (events & 0x20) {
+            events &= ~0x20;
+            bta_sys_timer_update();
+        }
+        if (events & 0x8000)
+            break;
+    }
+    execute_btu = 1;
 }
 
 #pragma push
