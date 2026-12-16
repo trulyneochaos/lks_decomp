@@ -2,6 +2,15 @@
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 extern char lbl_804904A0[];
+void Panic__Q24nw4r2dbFPCciPCce(char*, int, char*, ...);
+void fn_80350020();
+void fn_803501EC();
+void fn_803502A8();
+void fn_80364230();
+void CalcAhead_NoDesign__Q34nw4r2ef16DrawStrategyImplFPQ34nw4r4math4VEC3PQ44nw4r2ef16DrawStrategyImpl12AheadContextPQ34nw4r2ef8Particle();
+void fn_80364B2C();
+void fn_80365094();
+void fn_8036460C();
 
 // --- auto/text_8035FD34.c
 #pragma push
