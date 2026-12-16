@@ -158,6 +158,65 @@ extern unsigned char GPFifoReady;
 void GXCPInterruptHandler(short, void*);
 extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
+typedef struct AXFX_BUS {
+    int* left;
+    int* right;
+    int* surround;
+} AXFX_BUS;
+
+typedef struct AXFX_BUFFERUPDATE {
+    int* left;
+    int* right;
+    int* surround;
+} AXFX_BUFFERUPDATE;
+
+typedef struct AXFX_REVERBHI_EXP {
+    float* earlyLine[3];
+    unsigned int earlyPos[3];
+    unsigned int earlyLength;
+    unsigned int earlyMaxLength;
+    float earlyCoef[3];
+
+    float* preDelayLine[3];
+    unsigned int preDelayPos;
+    unsigned int preDelayLength;
+    unsigned int preDelayMaxLength;
+
+    float* combLine[3][3];
+    unsigned int combPos[3];
+    unsigned int combLength[3];
+    unsigned int combMaxLength[3];
+    float combCoef[3];
+
+    float* allpassLine[3][2];
+    unsigned int allpassPos[2];
+    unsigned int allpassLength[2];
+    unsigned int allpassMaxLength[2];
+
+    float* lastAllpassLine[3];
+    unsigned int lastAllpassPos[3];
+    unsigned int lastAllpassLength[3];
+    unsigned int lastAllpassMaxLength[3];
+
+    float allpassCoef;
+    float lastLpfOut[3];
+    float lpfCoef;
+    unsigned int active;
+    unsigned int earlyMode;
+    float preDelayTimeMax;
+    float preDelayTime;
+    unsigned int fusedMode;
+    float fusedTime;
+    float coloration;
+    float damping;
+    float crosstalk;
+    float earlyGain;
+    float fusedGain;
+    AXFX_BUS* busIn;
+    AXFX_BUS* busOut;
+    float outGain;
+    float sendGain;
+} AXFX_REVERBHI_EXP;
 typedef struct {
     int f00;
     int f04;
