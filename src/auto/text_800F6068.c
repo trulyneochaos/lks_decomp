@@ -20,6 +20,15 @@ extern char *strstr(const char *, const char *);
 extern unsigned int strlen(const char *);
 extern int atoi(const char *);
 void OSReport(const char *, ...);
+typedef struct {
+    short id;
+    int a;
+    void *src;
+    char *dst;
+    unsigned char flag;
+    int f2;
+    int f3;
+} Ent;
 extern char lbl_804655A0[];
 extern int lbl_8049C0F8[];
 #pragma use_lmw_stmw on
