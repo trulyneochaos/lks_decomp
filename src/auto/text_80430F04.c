@@ -3374,6 +3374,7 @@ void *fn_80431CD0(unsigned char *obj, int owned);
 void *fn_80431CE0(unsigned char *obj);
 extern unsigned int lbl_80554210[];
 extern unsigned int lbl_80554220[];
+unsigned int typecheck(unsigned int *obj, unsigned int *type);
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
