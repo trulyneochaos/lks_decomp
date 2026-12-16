@@ -1032,6 +1032,13 @@ void DecrementerExceptionHandler(unsigned char, void*);
 void OSRegisterShutdownFunction(void*);
 long long __OSGetSystemTime(void);
 void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler);
+void OSSetCurrentContext(void*);
+void OSLoadContext(unsigned int*);
+void OSClearContext(void*);
+int OSDisableScheduler(void);
+int OSEnableScheduler(void);
+void __OSReschedule(void);
+void PPCMtdec(unsigned int value);
 void __OSInitAlarm(void)
 {
     if (__OSGetExceptionHandler(8) != DecrementerExceptionHandler) {
@@ -1053,26 +1060,33 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
 {
     OSAlarmQueue* queue;
     OSAlarm* next;
-    long long time;
-    long long dif;
-    unsigned long long base;
+    long long now;
+    long long diff;
+    long long t;
+    long long fire2;
+    unsigned long long period;
 
-    if ((unsigned int)fire == 0)
+    if (fire == 0)
         return;
 
     queue = &AlarmQueue_80557D58;
-    time = __OSGetSystemTime();
-
-    if (__OSGetSystemTime() == time)
+    now = __OSGetSystemTime();
+    if (now == 0)
+        return;
+    if (fire - now == 0)
         return;
 
-    base = __OSGetSystemTime();
-    alarm->fire = __div2i((unsigned int)(fire - base), (unsigned int)((fire - base) >> 32),
-                          (unsigned int)((base >> 32) - (base >> 32)), 0);
+    period = (unsigned int)__div2i((unsigned int)(fire - now), (unsigned int)((fire - now) >> 32),
+                                   (unsigned int)(now >> 32) + 1, 0);
+    period++;
+    fire2 = now + (long long)period;
     alarm->handler = handler;
+    alarm->fire = fire2;
     next = queue->head;
-    while (next != 0 && next->fire < alarm->fire) {
-        next = next->next;
+    if (next != 0 && next->fire < fire2) {
+        do {
+            next = next->next;
+        } while (next != 0 && next->fire < fire2);
     }
     if (next != 0) {
         alarm->prev = next->prev;
@@ -1093,14 +1107,13 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
         }
         queue->tail = alarm;
     }
-
-    dif = alarm->fire - __OSGetSystemTime();
-    if (dif < 0) {
+    diff = fire2 - __OSGetSystemTime();
+    if (diff < 0) {
         PPCMtdec(0);
-    } else if (dif > 0x7fffffff) {
+    } else if (diff > 0x7fffffff) {
         PPCMtdec(0x7fffffff);
     } else {
-        PPCMtdec((unsigned int)dif);
+        PPCMtdec((unsigned int)diff);
     }
 }
 
@@ -1941,6 +1954,58 @@ void OSInitContext(unsigned char* ctx, unsigned int srr0, unsigned int gpr1)
     OSClearContext(ctx);
 }
 
+void OSDumpContext(OSContext *ctx)
+{
+    int i;
+    OSContext *current;
+    int enabled;
+    int sp;
+    void *t;
+
+    OSReport("------------------------------------\n");
+    for (i = 0; i < 16; i++) {
+        OSReport("%s%2d:%08x %2d:%08x%s", (i < 10) ? " " : "", i, ctx->gpr[i],
+                 i + 16, ctx->gpr[i + 16], (i & 3) == 3 ? "\n" : "");
+    }
+    OSReport("lr :%08x  sr :%08x\n", ctx->lr, ctx->srr0);
+    OSReport("ctr:%08x  xer:%08x\n", ctx->ctr, ctx->xer);
+    OSReport("\n fpu :\n");
+    for (i = 0; i < 4; i++) {
+        OSReport("%2d:%08x%08x %2d:%08x%08x %s\n", i * 2,
+                 __cvt_fp2unsigned(ctx->psf[i * 4]), __cvt_fp2unsigned(ctx->psf[i * 4 + 1]),
+                 i * 2 + 1,
+                 __cvt_fp2unsigned(ctx->psf[i * 4 + 2]), __cvt_fp2unsigned(ctx->psf[i * 4 + 3]),
+                 (i & 1) ? "\n" : "");
+    }
+    OSReport("\n");
+    if (ctx->mode & 1) {
+        enabled = OSDisableInterrupts();
+        current = *(OSContext **)0x800000D8;
+        sp = (int)&sp;
+        *(OSContext **)0x800000D8 = (OSContext *)&sp;
+        OSSetCurrentContext((OSContext *)&sp);
+        OSReport("fpr :\n");
+        for (i = 0; i < 8; i++)
+            OSReport("%2d:%08x%08x %2d:%08x%08x %s\n", i * 2,
+                     __cvt_fp2unsigned(ctx->fpr[i * 4]), __cvt_fp2unsigned(ctx->fpr[i * 4 + 1]),
+                     i * 2 + 1,
+                     __cvt_fp2unsigned(ctx->fpr[i * 4 + 2]), __cvt_fp2unsigned(ctx->fpr[i * 4 + 3]),
+                     (i & 1) ? "\n" : "");
+        OSReport("\n");
+        *(OSContext **)0x800000D8 = current;
+        OSSetCurrentContext(current);
+        OSRestoreInterrupts(enabled);
+    }
+    OSReport("gqr :\n");
+    for (i = 0; i < 4; i++)
+        OSReport("%2d:%08x %2d:%08x %s\n", i * 2, ctx->gqr[i * 2],
+                 i * 2 + 1, ctx->gqr[i * 2 + 1], (i & 1) ? "\n" : "");
+    OSReport("\n");
+    for (t = (void *)ctx->gpr[1]; t && t != (void *)-1; t = *(void **)t) {
+        OSReport("%d:%08x\n", i++, t);
+    }
+}
+
 void __OSContextInit(void)
 {
     __OSSetExceptionHandler(7, (OSExceptionHandlerFn)OSSwitchFPUContext);
@@ -2527,31 +2592,22 @@ unsigned char* ParseStringW(int type, unsigned char* src, void* out1, void* out2
 
 void ExpandFontSheet(unsigned char* sheet, unsigned char* dst, unsigned char* table)
 {
-    unsigned short fmt = *(unsigned short*)(sheet + 0x18);
     unsigned char* tt = (unsigned char*)table;
+    int i, n;
 
-    if (fmt == 0) {
-        int count = (*(int*)(sheet + 0x28) < 0 ? *(int*)(sheet + 0x28) + 1 : *(int*)(sheet + 0x28)) >> 1;
-        unsigned char* src = sheet + count - 1;
-        int i;
-
-        for (i = count - 1; i >= 0; i--, src--) {
-            unsigned char c = src[0];
-            dst[i * 2] = (unsigned char)((tt[(c >> 6) & 3] & 0xF0) | (tt[(c >> 4) & 3] >> 4));
-            dst[i * 2 + 1] = (unsigned char)((tt[(c >> 2) & 3] & 0xF0) | (tt[c & 3] >> 4));
+    if (*(unsigned short*)(sheet + 0x18) == 0) {
+        n = ((int)*(unsigned int*)(sheet + 0x28)) / 2;
+        for (i = n - 1; i >= 0; i--) {
+            dst[i * 2] = (unsigned char)((tt[(sheet[i] >> 6) & 3] << 4) | (tt[(sheet[i] >> 4) & 3] >> 4));
+            dst[i * 2 + 1] = (unsigned char)(((tt[(sheet[i] >> 2) & 3] & 0xF) << 4) | (tt[sheet[i] & 3] & 0xF));
         }
-    } else if (fmt == 2) {
-        int sig = *(int*)(sheet + 0x28);
-        int count = (sig + (sig < 0 ? 3 : 0)) >> 2;
-        unsigned char* src = sheet + count - 1;
-        int i;
-
-        for (i = count - 1; i >= 0; i--, src--) {
-            unsigned char c = src[0];
-            dst[i * 4] = tt[(c >> 6) & 3];
-            dst[i * 4 + 1] = tt[(c >> 4) & 3];
-            dst[i * 4 + 2] = tt[(c >> 2) & 3];
-            dst[i * 4 + 3] = tt[c & 3];
+    } else if (*(unsigned short*)(sheet + 0x18) == 2) {
+        n = ((int)*(unsigned int*)(sheet + 0x28)) / 4;
+        for (i = n - 1; i >= 0; i--) {
+            dst[i * 4 + 0] = tt[(sheet[i] >> 6) & 3];
+            dst[i * 4 + 1] = tt[(sheet[i] >> 4) & 3];
+            dst[i * 4 + 2] = tt[(sheet[i] >> 2) & 3];
+            dst[i * 4 + 3] = tt[sheet[i] & 3];
         }
     }
     DCStoreRange(dst, *(int*)(sheet + 0x28));
