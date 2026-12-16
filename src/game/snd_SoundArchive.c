@@ -225,22 +225,6 @@ int fn_8028B30C(void *p, unsigned int i1, unsigned int i2, char *out);
 void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047CED8[];
 
-static const char *fn_80289F7C_resolve(char *self, const char *path, char *buf, int *plen)
-{
-    int len;
-    int baseLen;
-
-    len = strlen(path);
-    baseLen = strlen(self + 8);
-    *plen = len;
-    if ((unsigned int)(len + baseLen) >= 0x100) {
-        Warning__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x15d, lbl_8047CED8 + 0x40, self + 8, path);
-        return 0;
-    }
-    strncpy(buf, self + 8, baseLen + 1);
-    strncat(buf, path, len + 1);
-    return buf;
-}
 #pragma pop
 
 // --- auto/text_8028A1DC.c
