@@ -39,12 +39,14 @@ char *fn_80057530(char *self, int id)
     short a;
     short b;
     float pos[3];
+    const char *mgr;
 
     fn_80207C74();
     arg = fn_80209088(self, id);
-    if ((obj = fn_8005631C(lbl_80557568, id)) != 0) {
+    mgr = lbl_80557568;
+    if ((obj = fn_8005631C(mgr, id)) != 0) {
         OSReport(lbl_8045C666 + 0x2d0, id);
-    } else if (arg != 0 && (obj = fn_80056290(lbl_80557568, id)) != 0) {
+    } else if (arg != 0 && (obj = fn_80056290(mgr, id)) != 0) {
         child = *(char **)(obj + 0x10);
         fn_8014CE74(child);
         *(int *)(*(char **)(obj + 0x3bc)) = id;
