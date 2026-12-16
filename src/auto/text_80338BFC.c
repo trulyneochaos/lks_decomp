@@ -21,22 +21,26 @@ static inline int *GetData(int **self)
     return *self;
 }
 
-void fn_80338BFC(int **self)
+#pragma push
+#pragma optimization_level 3
+void fn_80338BFC(int *const *self)
 {
     int table;
     int *p = *self;
-    int *q;
 
-    if (p == 0) {
+    if (!p) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556D54);
     }
-    if (*(short *)((char *)*self + 0x48) < 0) {
+    p = *self;
+    if (*(short *)((char *)p + 0x48) < 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048E478, 0x321, lbl_8048E478 + 0x29c);
     }
-    if (*self == 0) {
+    p = *self;
+    if (!p) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556D54);
     }
-    q = *self;
+    p = *self;
     table = fn_80338898((int *)self);
-    fn_803370CC(&table, *(short *)((char *)q + 0x48));
+    fn_803370CC(&table, *(short *)((char *)p + 0x48));
 }
+#pragma pop
