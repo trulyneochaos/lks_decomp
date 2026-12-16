@@ -13,6 +13,7 @@ extern "C" void __ct__Q44nw4r3lyt6detail11TexCoordAryFv(void *);
 extern "C" void fn_80382734(void *, int);
 extern "C" void fn_80382A3C(void *, void *);
 extern "C" void fn_803852AC(void *, void *, void *);
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus reset
 
 #pragma pop
