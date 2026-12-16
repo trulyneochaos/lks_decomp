@@ -30,6 +30,6 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXBegin(int, int, int);
-extern unsigned char *lbl_80557568;
+extern unsigned char lbl_80557568[];
 extern float lbl_8055E034, lbl_8055E038, lbl_8055E03C, lbl_8055E040;
 extern unsigned char lbl_8055E030, lbl_8055E031, lbl_8055E032, lbl_8055E033;
