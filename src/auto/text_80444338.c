@@ -37,6 +37,7 @@ extern "C" float lbl_80495E10[];
 extern "C" void fn_80442E8C(char *);
 extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_8043FD74(int *);
+extern "C" void memset(void *, int, int);
 extern "C" void *fn_8044A0CC(void);
 extern "C" void fn_8044A160(void *, void *);
 extern "C" int fn_80443DB0(void *);
