@@ -27,6 +27,25 @@ extern char lbl_804AA648[];
 extern char lbl_805565B8;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
+typedef struct {
+    unsigned char format;
+    unsigned char loopFlag;
+    unsigned char numChannels;
+    unsigned char sampleRate24;
+    unsigned short sampleRate;
+    unsigned short blockHeaderOffset;
+    unsigned int loopStart;
+    unsigned int loopEnd;
+    unsigned int dataOffset;
+    unsigned int numBlocks;
+    unsigned int blockSize;
+    unsigned int blockSamples;
+    unsigned int lastBlockSize;
+    unsigned int lastBlockSamples;
+    unsigned int lastBlockPaddedSize;
+    unsigned int adpcmDataInterval;
+    unsigned int adpcmDataSize;
+} StrmDataInfo;
 #pragma pop
 
 // --- auto/text_802933C8.c
