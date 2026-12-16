@@ -135,6 +135,24 @@ typedef struct WPADInfo_8041 {
     unsigned char protocol;
     unsigned char firmware;
 } WPADInfo_8041;
+typedef struct WPADControlBlock_8041 {
+    unsigned char pad1[0x160];
+    signed char head;
+    signed char tail;
+    unsigned char pad2[2];
+    unsigned char *queue;
+    int count;
+    unsigned char pad3[0x8b8 - 0x16c];
+    unsigned int dataFormat;
+    unsigned int pad4;
+    int status;
+    unsigned char pad5[0x8d0 - 0x8c0];
+    unsigned int pad6[3];
+    int setup;
+    unsigned char pad7[0x988 - 0x8e0];
+    void (*infoCallback)(int, int);
+    unsigned char infoLocked;
+} WPADControlBlock_8041;
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
 extern unsigned char _dev_handle_index[];
