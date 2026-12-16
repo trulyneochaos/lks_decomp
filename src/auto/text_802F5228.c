@@ -9,13 +9,14 @@ extern char lbl_804ADC68[];
 
 static inline int okp(u32 p)
 {
-    int ok = ((p & 0xFF000000) != 0x80000000)
-        && ((p & 0xFF800000) != 0x81000000)
-        && ((p & 0xF8000000) != 0x90000000)
-        && ((p & 0xFF000000) != 0xC0000000)
-        && ((p & 0xF8000000) != 0xD0000000)
-        && ((p & 0xFFFFC000) != 0xE0000000);
-    return ok;
+    u32 a = p & 0xFF000000;
+    u32 b = p & 0xFF800000;
+    u32 c = p & 0xF8000000;
+    u32 d = p & 0xFFFFC000;
+
+    return (a != 0x80000000) && (a != 0xC0000000) && (b != 0x81000000)
+        && (b != 0xC1000000) && (c != 0x90000000) && (c != 0xD0000000)
+        && (d != 0xE0000000);
 }
 
 void *fn_802F5228(u8 *self, u32 a, u32 b, void *c, u32 d, void *e, u32 f, void *g)
