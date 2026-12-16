@@ -203,17 +203,14 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
     if (flags & 0x4)
         step |= 0x10;
 
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < count; i++, unk += 8) {
         int mtx;
         int attr;
         int model;
         unsigned int n;
         int cur;
-        union {
-            int i;
-            unsigned char *p;
-        } u;
-        u.p = unk;
+        int ok;
+
         if (unk[0] != 4)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x150, lbl_8048B7D0 + 0xc8);
         model = fn_80336EEC(self, (unk[5] << 8) | unk[6]);
@@ -221,14 +218,14 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
         if (*(unsigned int *)((char *)unk + 4) != 0) {
             if (model == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
-            if ((((unsigned char *)((char *)model + 0x4c))[0] & 1) == 0)
-                goto next;
+            ok = (*(unsigned char *)((char *)model + 0x4c) & 1) != 0;
         } else {
             if (model == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, &lbl_80554F24, &lbl_80556B54);
-            if (!(((*(unsigned int *)((char *)model + 0x14) >> 8) & 1)))
-                goto next;
+            ok = ((*(unsigned int *)((char *)model + 0x14) >> 8) & 1) != 0;
         }
+        if (!ok)
+            goto next;
         if (attr == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B5C);
         if (*(unsigned int *)((char *)attr + 0x34) & 0x2)
@@ -249,8 +246,7 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
         n = fn_80311B34(&buf[4], &buf[3], &buf[2]);
         fn_80314BE0(&buf[6], &buf[5], 0, 0, 0, cur, n);
     next:
-        unk += 8;
-        if (unk[0] != 1)
+        if (unk[8] != 1)
             break;
     }
 }
