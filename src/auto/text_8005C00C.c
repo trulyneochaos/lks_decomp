@@ -10,6 +10,13 @@ typedef struct {
     float x, y, z;
 } V3f;
 
+static inline void V3add(register const V3f *a, register const V3f *b, register V3f *dst)
+{
+    dst->x = a->x + b->x;
+    dst->y = a->y + b->y;
+    dst->z = a->z + b->z;
+}
+
 extern void *fn_80158654(void);
 extern void *fn_80095E60(void *a);
 extern void fn_802C762C(void *a);
@@ -49,28 +56,34 @@ extern void fn_8015D634(void *self, int arg, float f);
 extern void fn_8015D658(void *self, int arg, float f);
 extern void fn_8015D67C(void *self, int arg, float f);
 extern int fn_8015B384(void *self);
+extern void PSVECAdd(const void *a, const void *b, void *out);
 void fn_8005C00C(void *arg0)
 {
     void *r31;
     void *r15;
     void *r29;
-    char **vt;
     int r28;
     int r27;
     V3 v38;
     V3 v44;
     V3 v8;
     V3 v2c;
+    V3 v20;
     V3 v14;
+    int dummy;
     float t;
+    float f31;
+    float f30;
+    void *o;
 
+    r31 = lbl_80557568;
     r15 = fn_80158654();
     r29 = fn_80095E60(arg0);
     fn_802C762C((char *)arg0 + 0x28f8);
-    vt = *(char ***)(*(char **)((char *)lbl_80557580 + 0xa04) + 0x14);
-    ((void (*)(void))vt[6])();
+    o = *(void **)((char *)lbl_80557580 + 0xa04);
+    ((void (*)(void))(*(char ***)o)[7])();
 
-    r31 = fn_80056288(lbl_80557568);
+    r31 = fn_80056288(r31);
     if (r31 == 0)
         return;
 
@@ -84,7 +97,7 @@ void fn_8005C00C(void *arg0)
         fn_8015D46C(r15, f);
     }
 
-    r28 = (signed char)fn_80181F7C((char *)(fn_8005FE94(0) + 0x32030 + 0x2030), 0x2b);
+    r28 = (signed char)fn_80181F7C((char *)fn_8005FE94(0) + 0x32030 + 0x2030, 0x2b);
     r27 = 0;
     if (fn_801B4544() != 0) {
         if (fn_8015F788(r15) != 0) {
@@ -102,16 +115,16 @@ void fn_8005C00C(void *arg0)
     }
 
     fn_80058F20(r29, &v2c);
-    fn_80058E8C(r29);
+    dummy = fn_80058E8C(r29);
 
     if (r28 == 1) {
-        vt = *(char ***)r31;
-        ((void (*)(void *, void *))vt[6])(r31, &v14);
+        o = *(void **)r31;
+        ((void (*)(void *, void *))(*(char ***)o)[6])(r31, &v14);
         fn_8015DDBC(r15, &v44, &v14, &v2c, r27);
     } else if (r28 == 2) {
-        fn_8004BDB4(&v44, &v2c);
+        fn_8004BDB4(&v44, &v20);
     } else {
-        fn_80059BA8(&v8, &v8, &v2c);
+        fn_80059BA8(&v8, &v20, &v2c);
         v8.z = lbl_80558774;
         t = PSVECMag(&v8);
         if (t < lbl_805587B4) {
@@ -120,23 +133,23 @@ void fn_8005C00C(void *arg0)
         }
         PSVECNormalize(&v8, &v8);
         fn_8004BDB4(&v38, &v44);
-        v38.x = v38.x + v8.x;
-        v38.y = v38.y + v8.y;
-        v38.z = v38.z + v8.z;
+        PSVECAdd(&v38, &v8, &v38);
         v44 = v38;
     }
 
     fn_8015D6A0(r15, r27, &v44);
     fn_8015DD14(r15, r27);
 
+    f31 = lbl_805587B8;
+    f30 = lbl_805587BC;
     if (fn_8015B37C(r15) != 0) {
         fn_8015D634(r15, 0xf, lbl_805587C0);
-        fn_8015D658(r15, 0xf, lbl_805587B8);
-        fn_8015D67C(r15, 0xf, lbl_805587BC);
+        fn_8015D658(r15, 0xf, f31);
+        fn_8015D67C(r15, 0xf, f30);
     }
     if (fn_8015B384(r15) != 0) {
         fn_8015D634(r15, 0x10, lbl_805587C0);
-        fn_8015D658(r15, 0x10, lbl_805587B8);
-        fn_8015D67C(r15, 0x10, lbl_805587BC);
+        fn_8015D658(r15, 0x10, f31);
+        fn_8015D67C(r15, 0x10, f30);
     }
 }
