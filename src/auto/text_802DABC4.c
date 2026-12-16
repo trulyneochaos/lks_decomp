@@ -16,10 +16,14 @@ typedef float v2sf __attribute__((mode(V2SF)));
 
 typedef float f32x2 __attribute__((vector_size(8)));
 
-static inline void vsub3(v2sf *o, const v2sf *a, const v2sf *b)
+static inline void vsub3(float *o, const float *a, const float *b)
 {
-    o[0] = a[0] - b[0];
-    o[1] = a[1] - b[1];
+    v2sf z = ((const v2sf *)a)[1];
+    v2sf pz = ((const v2sf *)b)[1];
+    v2sf xy = ((const v2sf *)a)[0];
+    v2sf pxy = ((const v2sf *)b)[0];
+    ((v2sf *)o)[0] = xy - pxy;
+    ((v2sf *)o)[1] = z - pz;
 }
 
 static inline void vscale3(float *o, const float *a, float s)
