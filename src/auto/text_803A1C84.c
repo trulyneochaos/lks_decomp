@@ -1598,9 +1598,9 @@ void OSWakeupThread(void* queue)
 void* OSSetIdleFunction(void* param_1, void* param_2, void* param_3, void* param_4)
 {
     extern char IdleThread[0x300];
-    extern void OSCancelThread(void*);
-    extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
-extern void OSResumeThread();
+        extern void OSCancelThread(void*);
+    extern int OSCreateThread();
+    extern void OSResumeThread();
 
 if (param_1 != 0) {
         if (*(unsigned short*)(IdleThread + 0x2c8) == 0) {
