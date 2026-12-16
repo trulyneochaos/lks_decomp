@@ -12,8 +12,7 @@ typedef struct {
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_8047329C[];
-extern const ArgumentTypeNames lbl_80473058[];
-extern float lbl_8049D6E0;
+extern const ArgumentTypeNames *lbl_80473058;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
