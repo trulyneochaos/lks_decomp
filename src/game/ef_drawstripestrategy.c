@@ -165,11 +165,7 @@ void (*fn_80363E9C(void *self, unsigned char **p))()
 
 // --- auto/text_803609AC.c
 #pragma push
-int fn_803609AC_test(char *self, char *info, char *ptcl, char *pManager, float a, float b, float c)
-{
-    fn_803609AC(self, info, ptcl, pManager, a, b, c);
-    return 0;
-}
+
 #pragma pop
 
 // --- auto/text_803613B4.c
