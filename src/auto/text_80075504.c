@@ -14,6 +14,10 @@ typedef struct Var {
         float f;
         char *s;
         int i1;
+        struct {
+            int a;
+            int b;
+        } ss;
     } v;
 } Var;
 
@@ -32,11 +36,11 @@ typedef struct Machine {
 Var *fn_80075504(Machine *this, Var *arg)
 {
     Var val;
-    Var res;
     Var none;
-    Var *cur;
+    Var res;
+    Var *top;
     float f;
-    if (this->cur <= this->base + this->unk18 * 2) {
+    if (*(char **)((char *)this + 8) <= (char *)(*(int *)((char *)this + 0) + (*(int *)(*(int *)((char *)this + 0x18) + 8) << 3))) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xdd);
         if (this->unk14 != 0) {
             if (this->unk10 != 0) {
@@ -46,12 +50,22 @@ Var *fn_80075504(Machine *this, Var *arg)
             }
         }
     }
-    *(Var **)((char *)this + 8) -= 1;
-    val = *(Var *)*(Var **)((char *)this + 8);
-    **(int **)((char *)this + 8) = 0;
-    *(int *)(*(int *)((char *)this + 8) + 4) = 0;
-    *(int *)((char *)this + 8) -= 8;
-    val = *(Var *)*(Var **)((char *)this + 8);
+    {
+        int *p = (int *)(*(int *)((char *)this + 8) - 8);
+        *(int *)((char *)this + 8) = (int)p;
+        val.type = p[0];
+        val.v.i1 = p[1];
+        *(int *)(*(int *)((char *)this + 8)) = 0;
+        *(int *)(*(int *)((char *)this + 8) + 4) = 0;
+    }
+    {
+        int *p = (int *)(*(int *)((char *)this + 8) - 8);
+        *(int *)((char *)this + 8) = (int)p;
+        val.type = p[0];
+        val.v.i1 = p[1];
+        *(int *)(*(int *)((char *)this + 8)) = 0;
+        *(int *)(*(int *)((char *)this + 8) + 4) = 0;
+    }
     none.type = 0;
     none.v.i = 0;
     res = none;
@@ -59,8 +73,8 @@ Var *fn_80075504(Machine *this, Var *arg)
     case 0:
         res.type = 0;
         res.v.i = val.v.i + res.v.i;
-        cur = this->cur;
-        if (cur >= this->base + this->unk18 * 2) {
+        top = this->cur;
+        if (top >= this->base + (this->unk18 << 1)) {
             OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xc8);
             if (this->unk14 != 0) {
                 if (this->unk10 != 0) {
@@ -70,20 +84,19 @@ Var *fn_80075504(Machine *this, Var *arg)
                 }
             }
         }
-        cur->type = 0;
-        cur->v.i = res.v.i;
-        this->cur = cur + 1;
-        cur = this->cur;
-        if (*this->unk154 < cur - this->base) {
-            *this->unk154 = cur - this->base;
+        top->type = 0;
+        top->v.i = res.v.i;
+        this->cur = top + 1;
+        if (*this->unk154 < this->cur - this->base) {
+            *this->unk154 = this->cur - this->base;
         }
         break;
     case 1:
         f = val.v.f + res.v.f;
         res.type = 1;
         res.v.f = f;
-        cur = this->cur;
-        if (cur >= this->base + this->unk18 * 2) {
+        top = this->cur;
+        if (top >= this->base + (this->unk18 << 1)) {
             OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xc8);
             if (this->unk14 != 0) {
                 if (this->unk10 != 0) {
@@ -93,15 +106,14 @@ Var *fn_80075504(Machine *this, Var *arg)
                 }
             }
         }
-        cur->type = 1;
-        cur->v.f = f;
-        this->cur = cur + 1;
-        cur = this->cur;
-        if (*this->unk154 < cur - this->base) {
-            *this->unk154 = cur - this->base;
+        top->type = 1;
+        top->v.f = f;
+        this->cur = top + 1;
+        if (*this->unk154 < this->cur - this->base) {
+            *this->unk154 = this->cur - this->base;
         }
         break;
-    default:
+    case 2:
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0x12f);
         if (this->unk14 != 0) {
             if (this->unk10 != 0) {
