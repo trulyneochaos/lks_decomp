@@ -42,8 +42,9 @@ void fn_8029F5B4(char *self, char *str, char *arg, float w, float h)
         virtual void Reserved() = 0;
         virtual void Reserved2() = 0;
         virtual void Reserved3() = 0;
-        virtual void SetPos(float, float) = 0;
         virtual void Reserved4() = 0;
+        virtual void SetPos(float, float) = 0;
+        virtual void Reserved5() = 0;
         virtual void Draw() = 0;
     };
     unsigned int a;
