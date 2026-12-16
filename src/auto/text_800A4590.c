@@ -25,6 +25,16 @@ typedef struct {
     unsigned int f54, f58, f5c, f60;
 } Ent800A4590;
 
+typedef struct {
+    Vec3 center;    /* 0x0 */
+    char padc[0xc];
+    Vec4 nx;        /* 0xc */
+    Vec4 nx2;       /* 0x2c */
+    Vec3 n;         /* 0x38 */
+    Vec3 tmp;       /* 0x44 */
+    unsigned int f54, f58, f5c, f60;
+} Ent2;
+
 extern Vec3 lbl_804D9990;
 extern float lbl_80559260;
 extern float lbl_80559264;
