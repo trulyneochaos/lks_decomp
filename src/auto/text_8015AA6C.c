@@ -22,7 +22,7 @@ extern void fn_802A5D24(char *, int);
 
 #pragma inline auto
 
-static inline void wait_active(char *self, int k)
+__inline__ static void wait_active(char *self, int k)
 {
     int ok = 0;
 
