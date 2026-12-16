@@ -267,6 +267,12 @@ public:
     virtual void vf22(void *);
     virtual int getValue();
 };
+class GuiComponentBase8043_fake {
+};
+class GuiComponentVt8043 {
+public:
+    virtual int vf0();
+};
 class GuiManager8043 {
 public:
     virtual void vf0();
@@ -3154,6 +3160,46 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self)
         node = *(char**)(node);
     }
 }
+
+#pragma push
+#pragma cplusplus on
+int fn_8043137C(unsigned char *self, int arg, float a, float b, int flags)
+{
+    unsigned char *comp = *(unsigned char **)(self + 4);
+    unsigned char *owner = *(unsigned char **)(self + 0x28);
+    void **vtable = *(void ***)comp;
+    void **ownerVtable = *(void ***)owner;
+    int result = 0;
+
+    if (((int (*)(unsigned char *))vtable[8])(comp) != 0) {
+        if (((int (*)(unsigned char *, float, float))vtable[0x17])(comp, a, b) != 0) {
+            if (((int (*)(unsigned char *, int))vtable[9])(comp, arg) != 0) {
+                ((void (*)(unsigned char *, float, float))vtable[0xe])(comp, a, b);
+                ((int (*)(unsigned char *))vtable[8])(comp);
+                ((void (*)(unsigned char *, int, int, int))ownerVtable[0xd])(
+                    owner, ((int (*)(unsigned char *, int))vtable[9])(comp, 0), 3, flags);
+            } else {
+                ((void (*)(unsigned char *, int, int))vtable[0xa])(comp, arg, 1);
+                ((void (*)(unsigned char *))vtable[0xb])(comp);
+                ((int (*)(unsigned char *))vtable[8])(comp);
+                ((void (*)(unsigned char *, int, int, int))ownerVtable[0xd])(
+                    owner, ((int (*)(unsigned char *, int))vtable[9])(comp, 0), 1, flags);
+                result = 1;
+            }
+        }
+    }
+    if (result == 0) {
+        if (((int (*)(unsigned char *, int))vtable[9])(comp, arg) != 0) {
+            ((void (*)(unsigned char *, int, int))vtable[0xa])(comp, arg, 0);
+            ((void (*)(unsigned char *))vtable[0xc])(comp);
+            ((int (*)(unsigned char *))vtable[8])(comp);
+            ((void (*)(unsigned char *, int, int, int))ownerVtable[0xd])(
+                owner, ((int (*)(unsigned char *, int))vtable[9])(comp, 0), 2, flags);
+        }
+    }
+    return result;
+}
+#pragma pop
 
 int isVisible__Q310homebutton3gui9ComponentFv(void)
 {
