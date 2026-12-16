@@ -13,7 +13,7 @@ public:
     virtual void v9() = 0; virtual void v10() = 0; virtual void v11() = 0; virtual void v12() = 0;
     virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0; virtual void v16() = 0;
     virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
-    virtual int v20() = 0;
+    virtual void *v20() = 0;
 };
 extern "C" void *lbl_80557568;
 extern "C" char *fn_80056288(void *);
