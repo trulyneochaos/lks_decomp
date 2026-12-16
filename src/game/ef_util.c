@@ -234,20 +234,10 @@ typedef unsigned long u32;
 static inline int IsValidPtr(const void *p)
 {
     u32 v = (u32)p;
-    int valid = (v & 0xFF000000) == 0x80000000;
-    if (!valid)
-        valid = (v & 0xFF800000) == 0x81000000;
-    if (!valid)
-        valid = (v & 0xF8000000) == 0x90000000;
-    if (!valid)
-        valid = (v & 0xFF000000) == 0xC0000000;
-    if (!valid)
-        valid = (v & 0xFF800000) == 0xC1000000;
-    if (!valid)
-        valid = (v & 0xF8000000) == 0xD0000000;
-    if (!valid)
-        valid = (v & 0xFFFFC000) == 0xE0000000;
-    return valid;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
 }
 extern float sSinCosTbl__Q24nw4r4math[][4];
 
