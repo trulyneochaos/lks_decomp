@@ -135,7 +135,35 @@ void fn_8036460C();
 
 // --- auto/text_80364230.c
 #pragma push
+extern float lbl_8055EB50;
+extern float FrSqrt__Q24nw4r4mathFf(float);
+typedef struct Vec3x { float x, y, z; } Vec3x;
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf_80364230 __attribute__((mode(V2SF)));
+static inline void fn_80364230_vsub(float *out, const float *a, const float *b)
+{
+    ((v2sf_80364230 *)out)[0] = ((const v2sf_80364230 *)a)[0] - ((const v2sf_80364230 *)b)[0];
+    ((v2sf_80364230 *)out)[1] = ((const v2sf_80364230 *)a)[1] - ((const v2sf_80364230 *)b)[1];
+}
+static inline int fn_80364230_norm(float *v)
+{
+    float len;
+    int ok = 0;
+    float r;
 
+    len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (len >= lbl_8055EB50) {
+        r = FrSqrt__Q24nw4r4mathFf(len);
+        v[0] *= r;
+        v[1] *= r;
+        v[2] *= r;
+        ok = 1;
+    }
+    return ok;
+}
+#pragma pop
 #pragma pop
 
 // --- auto/text_8036460C.c
