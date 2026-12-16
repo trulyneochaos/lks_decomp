@@ -33,6 +33,7 @@ extern float lbl_8055C788, lbl_8055C78C;
 
 #pragma push
 #pragma paired on
+typedef float f32x2 __attribute__((vector_size(8)));
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
 
@@ -43,22 +44,17 @@ static inline void vec3sub(float *dst, const float *a, const float *b)
 }
 #pragma pop
 
-static inline float vecMag(float *v)
-{
-    float m = PSVECMag(v);
-    return m;
-}
-
 void fn_80226450(char *self, char *arg)
 {
     char *mgr;
     char *h;
     char *sm;
     void *hdl;
-    V4 rect;
+    float rect[4];
     V3 pos;
     V4 r2;
-    V3 d, a, b;
+    float d[3];
+    V3 a, b;
     float *p;
     int i, best;
     float f31;
@@ -73,7 +69,7 @@ void fn_80226450(char *self, char *arg)
     fn_80058C04(h, 0);
     fn_80310564(&hdl, lbl_8055C74C, lbl_8055C720, lbl_8055C750, lbl_8055C738);
     sm = fn_80056288();
-    (*(void (**)(char *, void *))(*(char **)sm + 0x18))(sm, &rect);
+    (*(void (**)(char *, float *)) (*(char **)sm + 0x18))(sm, rect);
     if (!lbl_80557A18) {
         lbl_804DF618[0] = lbl_8055C758;
         lbl_804DF618[1] = lbl_8055C75C;
@@ -99,18 +95,16 @@ void fn_80226450(char *self, char *arg)
     best = -1;
     p = lbl_804DF618;
     for (i = 0; i < 6; i++) {
-        d.x = p[0] - rect.x;
-        d.y = p[1] - rect.y;
-        d.z = p[2] - rect.z;
-        if (PSVECMag(&d) < f31) {
+        vec3sub(d, p, rect);
+        if (PSVECMag(d) < f31) {
             best = i;
-            f31 = PSVECMag(&d);
+            f31 = PSVECMag(d);
         }
         p += 3;
     }
-    a.x = rect.x;
-    a.y = rect.y;
-    a.z = rect.z;
+    a.x = rect[0];
+    a.y = rect[1];
+    a.z = rect[2];
     b.x = lbl_8055C700;
     b.y = lbl_8055C720;
     b.z = lbl_8055C700;
@@ -123,9 +117,9 @@ void fn_80226450(char *self, char *arg)
     a.y = lbl_8055C720;
     a.z = lbl_8055C700;
     r2.w = 0.0f;
-    r2.x = rect.x + lbl_8055C720 * p[0];
-    r2.y = rect.y + lbl_8055C720 * p[1];
-    r2.z = rect.z + lbl_8055C720 * p[2];
+    r2.x = rect[0] + lbl_8055C720 * p[0];
+    r2.y = rect[1] + lbl_8055C720 * p[1];
+    r2.z = rect[2] + lbl_8055C720 * p[2];
     fn_803101A0(&hdl, &r2);
     fn_80227034(&pos, self, arg);
     fn_803106FC(*(void **)(h + 0x9c),
