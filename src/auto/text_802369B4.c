@@ -29,7 +29,11 @@ static inline int IsValidPtrIf(const void *p)
 
 static inline int IsValidPtrSet(const void *p)
 {
-    return !IsValidPtrIf(p);
+    unsigned int v = (unsigned int)p;
+    return ((v & 0xFF000000) == 0x80000000u) != 0 || ((v & 0xFF800000) == 0x81000000u) != 0 ||
+           ((v & 0xF8000000) == 0x90000000u) != 0 || ((v & 0xFF000000) == 0xC0000000u) != 0 ||
+           ((v & 0xFF800000) == 0xC1000000u) != 0 || ((v & 0xF8000000) == 0xD0000000u) != 0 ||
+           ((v & 0xFFFFC000) == 0xE0000000u) != 0;
 }
 
 int fn_802369B4(char *self, int a, int b)
@@ -52,8 +56,6 @@ int fn_802369B4(char *self, int a, int b)
         fn_80457D48(self + 0x19b0, buf, strlen(buf));
         f = lbl_8055C960 + *(float *)(self + 0x1c);
         n = (u32)(f / *(float *)(self + 0x1c));
-        if (n != 0) {
-        }
     }
     return n;
 }
