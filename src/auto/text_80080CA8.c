@@ -18,6 +18,11 @@ typedef struct {
     float c8;
 } Unk2b8;
 
+typedef struct {
+    char pad[0x1a4];
+    char pad2[0x1a4];
+} Unk1a4;
+
 extern char lbl_804D9080[];
 extern char lbl_80460198[];
 extern void fn_8027F6B4(char *, float *);
