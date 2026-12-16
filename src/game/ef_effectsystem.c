@@ -3,7 +3,11 @@
 
 // --- auto/text_8036D8A0.c
 #pragma push
-
+extern char lbl_80490E88[];
+extern void Panic__Q24nw4r2dbFPCciPCce();
+extern void *__construct_new_array(void *, void *, void *, int, int);
+extern void fn_803C7660(int, int, int);
+extern void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *, unsigned short);
 #pragma pop
 
 // --- auto/text_8036DAE8.c
