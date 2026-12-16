@@ -25,7 +25,7 @@ extern "C" void __dt__9CPackFileFv(CPackFile *, int);
 struct Fn8009AC98Locals
 {
   char pack[0x14];
-  int entry[8];
+  int entry[12];
 };
 #pragma cplusplus on
 #pragma optimize_for_size on
