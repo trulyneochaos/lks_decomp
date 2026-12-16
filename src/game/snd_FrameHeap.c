@@ -81,8 +81,6 @@ static inline void Fh_destroyHeap(FhHeap *heap)
                         block->callback((char *)block + 0xc, block->size, block->callbackArg);
                     it = it->next;
                 }
-                if (section != 0)
-                    __dt__Q44nw4r2ut6detail12LinkListImplFv(&section->blocks, 0);
             }
             if (section == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
