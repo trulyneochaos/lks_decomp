@@ -2,7 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
     void *vtable;
-    char pad[0x10];
+    char pad[0xc];
+    void *field10;
     void *field14;
     void *field18;
     void *field1c;
