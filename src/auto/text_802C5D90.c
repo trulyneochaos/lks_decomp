@@ -15,7 +15,7 @@ typedef struct {
     char pad4[3];
     int field50;
     int field54;
-    char pad5c[8];
+    char pad5c[4];
     float f5c;
     float f60;
     float f64;
@@ -89,7 +89,7 @@ int fn_802C5D90(Obj5D *self)
             }
             fn_80159A84((void *)fn_80158654(), n & 0xff, buf, &self->field3c, 0);
             if (fn_80081F30((void **)&self->field3c) != 0) {
-                fn_80279E34(*(void **)&self->field3c, 0);
+                fn_80081F90((void **)&self->field3c, fn_801581C4());
             }
             self->state = self->state + 1;
         }
