@@ -12,25 +12,22 @@ typedef struct {
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
+typedef float f32x2 __attribute__((mode(V2SF)));
 #pragma pop
-
-typedef float f32x2 __attribute__((vector_size(8)));
 
 static inline void vsub3(float *o, const float *a, const float *b)
 {
-    v2sf z = ((const v2sf *)a)[1];
-    v2sf pz = ((const v2sf *)b)[1];
-    v2sf xy = ((const v2sf *)a)[0];
-    v2sf pxy = ((const v2sf *)b)[0];
-    ((v2sf *)o)[0] = xy - pxy;
-    ((v2sf *)o)[1] = z - pz;
+    ((v2sf *)o)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
+    ((v2sf *)o)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
 
 static inline void vscale3(float *o, const float *a, float s)
 {
-    f32x2 sa = (f32x2)(v2sf)s;
-    *(f32x2 *)o = *(const f32x2 *)a * sa;
-    ((v2sf *)o)[1] = ((const v2sf *)a)[1] * s;
+    v2sf sa = (v2sf)s;
+    f32x2 t = *(const f32x2 *)a * sa;
+    ((v2sf *)o)[0] = ((v2sf *)a)[0];
+    ((v2sf *)o)[1] = ((v2sf *)a)[1];
+    *(f32x2 *)o = t;
 }
 
 #pragma use_lmw_stmw on
@@ -60,7 +57,6 @@ void fn_802DABC4(Poll802DABC4 *self)
     float tmp[4];
     float dx[4];
     float off[4];
-    float d[4];
     float mag, ang, len;
     float r1, r2, r3, r4, r5, r6, r7;
 
@@ -72,8 +68,8 @@ void fn_802DABC4(Poll802DABC4 *self)
     fn_80058F20(v, off);
     fn_80058E8C(v, dx);
 
-    vsub3(d, dx, off);
-    mag = PSVECMag(d);
+    vsub3(tmp, dx, off);
+    mag = PSVECMag(tmp);
     ang = fn_80059244(v);
     fn_80059234(v);
     len = mag * (float)tan((double)(lbl_8055DD08 * ang / lbl_8055DD0C));
