@@ -3,6 +3,8 @@
 
 #include "thp_types_8042CD28.h"
 
+#pragma optimize_for_size on
+
 typedef struct {
     /* 0x000 */ void *vtable;
     /* 0x004 */ char unk004[0x08];
@@ -60,10 +62,9 @@ void fn_801C78F8();
 
 void fn_801C5204(Obj801C *self)
 {
-    int a, b, c;
+    BOOL a, b, c;
     int flag;
     u8 col;
-    u8 color[5];
     f32 f1, f2;
     char *p;
 
@@ -112,26 +113,22 @@ void fn_801C5204(Obj801C *self)
                         self->f_0d1 = 1;
                     }
                 }
-            } else {
-                if (c != 0) {
-                    self->f_0d0 = 0;
-                    if (self->f_fac != 0) {
-                        self->f_fa8 = self->f_fa8 + 1;
-                        self->f_fac = 0;
-                        self->f_fb0 = self->f_0c;
-                    }
+            } else if (c != 0) {
+                if (self->f_fac != 0) {
+                    self->f_fa8 = self->f_fa8 + 1;
+                    self->f_fac = 0;
+                    self->f_fb0 = self->f_0c;
                 }
+                self->f_0d0 = 0;
             }
         }
-    } else {
-        if (c != 0) {
-            self->f_0d0 = 0;
-            if (self->f_fac != 0) {
-                self->f_fa8 = self->f_fa8 + 1;
-                self->f_fac = 0;
-                self->f_fb0 = self->f_0c;
-            }
+    } else if (c != 0) {
+        if (self->f_fac != 0) {
+            self->f_fa8 = self->f_fa8 + 1;
+            self->f_fac = 0;
+            self->f_fb0 = self->f_0c;
         }
+        self->f_0d0 = 0;
     }
 
     if (self->f_0c0 == 1) {
@@ -159,25 +156,27 @@ void fn_801C5204(Obj801C *self)
     }
 
     if (flag != 0) {
+        Ent801C e;
         fn_80068F8C(&self->unk010[0]);
         f2 = fn_80068F94();
         fn_80068F8C(&self->unk010[0]);
         f1 = fn_80068F94();
-        color[0] = 3;
-        color[1] = 9;
-        color[2] = 1;
-        color[3] = 0x15;
-        color[4] = 0x15;
-        f2 = f2 + 1.0f - 2.0f;
+        e.b[0] = 3;
+        e.b[1] = 9;
+        e.b[2] = 1;
+        e.b[3] = 0x15;
+        e.b[4] = 0x15;
+        e.f1 = f2 + lbl_8055BB94 - lbl_8055BB74;
+        e.f2 = f1;
         if (self->f_3fc != 0 && self->f_3fc[0] != 0 && self->f_3f8 < 0x32) {
             char *dst = (char *)self + self->f_3f8 * 16;
-            dst[0xd8] = color[0];
-            dst[0xd9] = color[1];
-            dst[0xda] = color[2];
-            dst[0xdb] = color[3];
-            dst[0xdc] = color[4];
-            *(f32 *)(dst + 0xe0) = f2;
-            *(f32 *)(dst + 0xe4) = f1;
+            dst[0xd8] = e.b[0];
+            dst[0xd9] = e.b[1];
+            dst[0xda] = e.b[2];
+            dst[0xdb] = e.b[3];
+            dst[0xdc] = e.b[4];
+            *(f32 *)(dst + 0xe0) = e.f1;
+            *(f32 *)(dst + 0xe4) = e.f2;
             self->f_3f8 = self->f_3f8 + 1;
         }
     }
