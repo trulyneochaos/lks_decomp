@@ -23,6 +23,8 @@ extern void OSReport(const char *, ...);
 extern void *fn_80122A28(void *, int, int);
 extern void *fn_800EC870(void *, int);
 
+#pragma push
+#pragma always_inline
 static inline void argErr(int type)
 {
     char buf[0x60];
