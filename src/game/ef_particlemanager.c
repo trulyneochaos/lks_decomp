@@ -317,8 +317,8 @@ typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
 typedef struct fn_803770D4_Vec3 { float x, y, z; } fn_803770D4_Vec3;
 static inline void fn_803770D4_sub(fn_803770D4_Vec3 *out, const fn_803770D4_Vec3 *a, const fn_803770D4_Vec3 *b)
 {
-    *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)a - *(const fn_803770D4_v2sf *)b;
-    out->z = a->z - b->z;
+    ((fn_803770D4_v2sf *)out)[0] = ((const fn_803770D4_v2sf *)a)[0] - ((const fn_803770D4_v2sf *)b)[0];
+    ((fn_803770D4_v2sf *)out)[1] = ((const fn_803770D4_v2sf *)a)[1] - ((const fn_803770D4_v2sf *)b)[1];
 }
 extern float PSVECMag(const float *v);
 extern char lbl_804F0B38[];
@@ -441,8 +441,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
     unsigned char *mc = (unsigned char *)c;
-    float v[3];
-    fn_803770D4_v2sf *pv = (fn_803770D4_v2sf *)v;
+    fn_803770D4_Vec3 v;
 
     fn_803770D4_check(a, 0x333, lbl_80491764 + 0x475, a);
     fn_803770D4_check(b, 0x334, lbl_80491764 + 0x4a6, b);
@@ -459,10 +458,10 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
         } else {
             float mag;
 
-            PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
-            pv[0] = pv[0] - ((const fn_803770D4_v2sf *)(self + 0x7c))[0];
-            pv[1] = pv[1] - ((const fn_803770D4_v2sf *)(self + 0x84))[1];
-            mag = PSVECMag(v);
+            PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), &v.x);
+            fn_803770D4_sub2(&((fn_803770D4_v2sf *)&v.x)[0], &v.x, (const float *)(self + 0x7c));
+            fn_803770D4_sub1(&((fn_803770D4_v2sf *)&v.x)[1], &v.x, (const float *)(self + 0x7c));
+            mag = PSVECMag(&v.x);
             if (mag > *(float *)(self + 0x78)) {
                 fn_803770D4_scale(mb, self);
                 fn_803770D4_scale(mc, self);
