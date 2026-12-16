@@ -16,6 +16,7 @@ extern unsigned char lbl_804D1ACC[];
 extern float lbl_8055F820;
 extern float lbl_8055F824;
 void fn_8042C6A8(int index, int result);
+typedef struct { unsigned char b[0x38]; } WpRec;
 extern float lbl_8055F7D0;
 extern float lbl_8055F7D4;
 extern float lbl_8055F7D8;
@@ -3880,6 +3881,108 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
     (void)st;
 }
 
+#pragma fp_contract off
+void fn_8042C004(void)
+{
+    unsigned char *p;
+    int i, j;
+    float zero, ang, one, b, a, len, t;
+    int big;
+
+    WPADInit();
+    memset(lbl_80552988, 0, 0x14e0);
+    kp_err_dist_max = lbl_8055F7D4 + (float)WPADGetDpdSensitivity();
+    big = 0x9c40;
+    zero = lbl_8055F7C0;
+    one = lbl_8055F7D4;
+    ang = lbl_8055F814;
+    p = lbl_80552988;
+    for (i = 0; i < 4; i++, p += 0x538) {
+        unsigned char *q;
+        a = lbl_8055F7D4;
+        b = lbl_8055F7DC;
+        p[0x520] = 1;
+        p[0x521] = 0;
+        p[0x5c] = 0xfd;
+        p[0x5f] = 0;
+        *(float *)(p + 0xa4) = lbl_805574AC;
+        *(int *)(p + 0xa8) = lbl_805574B0;
+        *(int *)(p + 0xac) = lbl_805574B4;
+        *(int *)(p + 0xb0) = lbl_805574B8;
+        *(int *)(p + 0xb4) = lbl_805574BC;
+        *(int *)(p + 0xb8) = lbl_80558428;
+        *(int *)(p + 0xbc) = lbl_8055842C;
+        len = sqrt(a * a + b * b);
+        t = *(float *)(p + 0xb8);
+        if (t < zero)
+            a += t;
+        else
+            a -= t;
+        t = *(float *)(p + 0xbc);
+        if (t < zero)
+            b += t;
+        else
+            b -= t;
+        a = (a < b) ? a : b;
+        lbl_80553E68[0] = one;
+        lbl_80553E68[1] = zero;
+        lbl_80553E68[2] = zero;
+        lbl_80553E68[3] = zero;
+        *(float *)(p + 0xc0) = len / a;
+        *(float *)(p + 0x9c) = zero;
+        *(float *)(p + 0x94) = zero;
+        *(float *)(p + 0x8c) = zero;
+        *(float *)(p + 0x84) = zero;
+        *(float *)(p + 0xa0) = one;
+        *(float *)(p + 0x98) = one;
+        *(float *)(p + 0x90) = one;
+        *(float *)(p + 0x88) = one;
+        *(int *)(p + 0x534) = 0;
+        *(int *)(p + 0x530) = 0;
+        *(int *)(p + 0x52c) = 0;
+        *(int *)(p + 0x528) = 0;
+        *(short *)(p + 0x4d0) = big;
+        *(short *)(p + 0x4d2) = 0;
+        *(short *)(p + 0x4cc) = 0;
+        *(short *)(p + 0x4ce) = big;
+        *(short *)(p + 0x4d4) = 0;
+        *(short *)(p + 0x4d6) = big;
+        p[0x524] = 1;
+        p[0x525] = 1;
+        p[0x526] = 0;
+        lbl_80553E68[4] = zero;
+        lbl_80553E68[5] = cos(ang * lbl_80557514);
+        lbl_80553E68[6] = -sin(ang * lbl_80557514);
+        lbl_80553E68[7] = zero;
+        lbl_80553E68[8] = zero;
+        lbl_80553E68[9] = sin(ang * lbl_80557514);
+        lbl_80553E68[10] = cos(ang * lbl_80557514);
+        lbl_80553E68[11] = zero;
+        q = p;
+        for (j = 0; j < 16; j++, q += 0x38)
+            q[0x139] = -1;
+    }
+    {
+        float value = lbl_805574C0;
+        int enabled = OSDisableInterrupts();
+        lbl_805574C0 = value;
+        kp_dist_vv1_80558440 = kp_err_dist_min = value / lbl_8055F7CC;
+        OSRestoreInterrupts(enabled);
+    }
+    p = lbl_80552988 + 3 * 0x538;
+    i = 3;
+    if (WPADGetStatus() == 3)
+        while (1) {
+            WPADControlMotor(i, 0);
+            p[0x51d] = 1;
+            p -= 0x538;
+            if (--i < 0)
+                break;
+        }
+    OSRegisterVersion(lbl_805574A8);
+}
+#pragma fp_contract reset
+
 #pragma fp_contract reset
 extern float lbl_805574C0;
 extern float kp_err_dist_min;
@@ -3923,16 +4026,18 @@ void fn_8042C3D0(int i)
     unsigned char *p = lbl_80552988 + i * 0x538;
     int type;
     unsigned char idx;
-    unsigned char *q;
     int mode;
     unsigned char *tbl;
     unsigned int dpd;
+    unsigned char *q;
+    unsigned char *r;
 
     if (WPADProbe(i, &type) != -1) {
         idx = p[0x10e];
         if (idx >= 16)
             idx = 0;
-        q = p + idx * 0x38 + 0x110;
+        r = p + idx * 0x38;
+        q = r + 0x110;
         WPADRead(i, q);
         q[0x36] = WPADGetDataFormat(i);
         p[0x10e] = idx + 1;
@@ -3954,13 +4059,13 @@ void fn_8042C3D0(int i)
             *(float *)(p + 0xbc) = -a;
             d = (float)sqrt(b * b + c * c);
             if (*(float *)(p + 0xb8) < lbl_8055F7C0)
-                b = b + *(float *)(p + 0xb8);
+                b += *(float *)(p + 0xb8);
             else
-                b = b - *(float *)(p + 0xb8);
+                b -= *(float *)(p + 0xb8);
             if (*(float *)(p + 0xbc) < lbl_8055F7C0)
-                c = c + *(float *)(p + 0xbc);
+                c += *(float *)(p + 0xbc);
             else
-                c = c - *(float *)(p + 0xbc);
+                c -= *(float *)(p + 0xbc);
             b = (b < c) ? b : c;
             *(float *)(p + 0xc0) = d / b;
             p[0x524] = 0;
@@ -3973,9 +4078,9 @@ void fn_8042C3D0(int i)
         case 1:
             mode = 2;
             break;
-        case 2:
         case 251:
         case 252:
+        case 2:
             mode = 4;
             break;
         default:
