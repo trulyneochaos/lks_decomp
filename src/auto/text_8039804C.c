@@ -491,7 +491,7 @@ typedef struct OSAlarmQueue {
     OSAlarm* tail;
 } OSAlarmQueue;
 extern OSAlarmQueue AlarmQueue_80557D58;
-void PPCMtdec(unsigned int value);
+void PPCMtdec(unsigned int);
 
 static inline void __setTimer(long long t, long long fire)
 {
