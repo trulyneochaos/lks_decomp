@@ -5,16 +5,17 @@ typedef struct {
 } Vec3;
 
 typedef struct Obj80151144 {
-    char pad0[4];
+    char pad0[4];            /* 0x00 */
     void *v4;                /* 0x04 */
-    char pad8[0x74];         /* 0x08..0x7b, payload 0x08..0x10 */
+    unsigned int pos[3];     /* 0x08 */
+    char pad14[0x68];        /* 0x14 */
     char pad7c[0xc];         /* 0x7c */
     int state88;             /* 0x88 */
     char pad8c[8];           /* 0x8c */
-    int cnt94;
-    char pad98[0x10];
-    void *perm;
-    void *vac;
+    int cnt94;               /* 0x94 */
+    char pad98[0x10];        /* 0x98 */
+    void *perm;              /* 0xa8 */
+    void *vac;               /* 0xac */
 } Obj80151144;
 
 typedef struct VT151144 {
@@ -46,48 +47,49 @@ int fn_80151144(Obj80151144 *self)
 {
     int ret = 0;
     void *p;
+    int k;
 
     fn_8014F390(self);
     p = self->vac;
     switch (self->state88) {
     case 1:
-        if (fn_8015254C(self) == 2) {
+        k = fn_8015254C(self);
+        if (k == 2) {
             self->state88 = 4;
             self->cnt94 = fn_80072160(lbl_804D846C, lbl_8055A98C);
-        } else if (fn_8015254C(self) == 3) {
+        } else if (k == 3) {
             float tmp[3];
             void *o = self->v4;
             VT151144 *vt = *(VT151144 **)o;
+            int kk;
             vt->f30(o, tmp);
-            {
-                void *o2 = self->v4;
-                VT151144 *vt2 = *(VT151144 **)o2;
-                int k = vt2->f18(o2);
-                if (fn_8010B864(tmp, self + 1, (void *)k)) {
-                    float stk[3];
-                    fn_80149E58(p);
-                    stk[0] = ((float *)(self + 1))[0];
-                    stk[1] = ((float *)(self + 1))[1];
-                    stk[2] = ((float *)(self + 1))[2];
-                    if (self->v4 != 0) {
-                        void *o3 = self->v4;
-                        VT151144 *vt3 = *(VT151144 **)o3;
-                        vt3->f2c(o3, stk);
-                    }
-                    if (fn_8014A7C0(p) == 1) {
-                        fn_8015288C(p);
-                    }
-                    fn_8014F48C(self);
-                    fn_80152840(self);
-                    ret = 1;
+            o = self->v4;
+            vt = *(VT151144 **)o;
+            kk = vt->f18(o);
+            if (fn_8010B864(tmp, self + 1, (void *)kk)) {
+                float stk[3];
+                fn_80149E58(p);
+                stk[0] = ((float *)(self + 1))[0];
+                stk[1] = ((float *)(self + 1))[1];
+                stk[2] = ((float *)(self + 1))[2];
+                if (self->v4 != 0) {
+                    VT151144 *vt3 = *(VT151144 **)self->v4;
+                    vt3->f2c(self->v4, stk);
                 }
+                if (fn_8014A7C0(p) == 1) {
+                    fn_8015288C(p);
+                }
+                fn_8014F48C(self);
+                fn_80152840(self);
+                ret = 1;
             }
         }
         break;
     case 2:
-        if (fn_80151DB0(self) == 1) {
+        k = fn_80151DB0(self);
+        if (k == 1) {
             ret = 1;
-        } else if (fn_80151DB0(self) == 2) {
+        } else if (k == 2) {
             fn_80151444(self, self + 1);
         }
         break;
