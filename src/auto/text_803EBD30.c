@@ -139,7 +139,10 @@ typedef struct { unsigned char peer_dev[11]; unsigned char conn_state; unsigned 
 typedef struct { BtaDmPeerDev peer[7]; unsigned char count; } BtaDmActiveLink;
 typedef struct { BtaDmActiveLink device_list; void (*sec_cback)(int, void*); } BtaDmCbHdr;
 extern unsigned char bta_security[];
-extern unsigned char bta_dm_compress_cback[];
+extern void bta_dm_compress_cback(int, unsigned int, unsigned int, unsigned char*);
+extern unsigned char* lbl_805573EC;
+extern char lbl_804C9144[];
+extern char lbl_804C9180[];
 extern unsigned char bta_dm_compress_srvcs_tbl[];
 extern BtaDmCfg const lbl_80495448;
 extern void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
@@ -1924,6 +1927,70 @@ void bta_dm_search_cancel_notify(void) {
     (*(void (**)(int, int))bta_dm_search_cb)(4, 0);
 }
 
+extern unsigned short lbl_8055F710, lbl_8055F712;
+extern unsigned short bta_service_id_to_uuid_lkup_tbl[];
+extern int BTM_SecReadDevName(void *key);
+extern int SDP_ServiceSearchAttributeRequest(int a, int b, int c);
+extern void bta_dm_sdp_callback(short);
+void bta_dm_find_services(void *bd_addr)
+{
+    struct {
+        unsigned short len;
+        union {
+            unsigned short uuid16;
+            unsigned int uuid32;
+            unsigned char uuid128[16];
+        } uu;
+    } uuid;
+    unsigned short attr_list[2];
+    char *name;
+    unsigned char *msg;
+    int num_attr = 1;
+
+    attr_list[0] = lbl_8055F710;
+    attr_list[1] = lbl_8055F712;
+    while (bta_dm_search_cb[0x70] < 0x17) {
+        if (*(unsigned int *)(bta_dm_search_cb + 0xc) & (1 << bta_dm_search_cb[0x70])) {
+            void *db = GKI_getbuf(0xfa);
+            *(void **)(bta_dm_search_cb + 0x14) = db;
+            if (db != 0) {
+                unsigned short id = bta_service_id_to_uuid_lkup_tbl[bta_dm_search_cb[0x70]];
+                *(unsigned int *)(bta_dm_search_cb + 0xc) &= ~(1 << bta_dm_search_cb[0x70]);
+                uuid.len = 2;
+                uuid.uu.uuid16 = id;
+                if (id == 0x1200)
+                    num_attr = 2;
+                SDP_InitDiscoveryDb(*(void **)(bta_dm_search_cb + 0x14), 0xfa, 1, &uuid, num_attr, (int)attr_list);
+                if ((unsigned char)SDP_ServiceSearchAttributeRequest((int)bd_addr, *(int *)(bta_dm_search_cb + 0x14), (int)bta_dm_sdp_callback) == 0) {
+                    GKI_freebuf(*(void **)(bta_dm_search_cb + 0x14));
+                    *(void **)(bta_dm_search_cb + 0x14) = 0;
+                    bta_dm_search_cb[0x70] = 0x17;
+                } else {
+                    bta_dm_search_cb[0x70]++;
+                    return;
+                }
+            }
+        }
+        bta_dm_search_cb[0x70]++;
+    }
+    if (bta_dm_search_cb[0x70] >= 0x17) {
+        msg = GKI_getbuf(0x110);
+        if (msg != 0) {
+            *(unsigned short *)msg = 0x208;
+            *(int *)(msg + 0x108) = *(int *)(bta_dm_search_cb + 0x10);
+            bdcpy(msg + 8, bta_dm_search_cb + 0x1a);
+            name = (char *)(bta_dm_search_cb + 0x20);
+            if (*(char *)(bta_dm_search_cb + 0x20) == 0) {
+                char *n = (char *)BTM_SecReadDevName(bta_dm_search_cb + 0x1a);
+                if (n != 0)
+                    name = n;
+            }
+            strncpy(msg + 0xe, name, 0x20);
+            bta_sys_sendmsg(msg);
+        }
+    }
+}
+
 extern int BTM_InqDbNext(int);
 int BTM_IsAclConnectionUp(unsigned char*);
 int BTM_SecAddRmtNameNotifyCallback(unsigned int);
@@ -2038,6 +2105,83 @@ void bta_dm_discover(unsigned char* p)
     }
 }
 
+extern unsigned char* BTM_InqDbFirst(void);
+extern int BTM_IsAclConnectionUp(unsigned char*);
+extern int BTM_SecAddRmtNameNotifyCallback(unsigned int);
+extern void bta_dm_find_services(void*);
+extern void bta_dm_service_search_remname_cback(int, int, void*);
+extern void bta_dm_remname_cback(unsigned char *);
+void bta_dm_inq_cmpl(unsigned char *p)
+{
+    unsigned char a[0x108];
+    unsigned char b[0x100];
+    int flag = 1;
+    int inq;
+    unsigned short *msg;
+    unsigned char *q;
+
+    inq = (int)BTM_InqDbFirst();
+    *(int *)(bta_dm_search_cb + 4) = inq;
+    if (inq != 0) {
+        flag = 0;
+        if (*(int *)(bta_dm_search_cb + 8) != 0) {
+            if ((unsigned char)BTM_IsAclConnectionUp((unsigned char *)(inq + 2)) != 0)
+                bta_dm_search_cb[0x78] = 0;
+            else
+                bta_dm_search_cb[0x78] = 1;
+            q = bta_dm_search_cb;
+            q[0x79] = 0;
+            BTM_SecAddRmtNameNotifyCallback((unsigned int)bta_dm_service_search_remname_cback);
+            q[0x70] = 0;
+            *(int *)(q + 0x10) = 0;
+            *(int *)(q + 0xc) = *(int *)(q + 8);
+            q[0x20] = 0;
+            bdcpy(q + 0x1a, (unsigned char *)(*(int *)(q + 4) + 2));
+            bta_dm_find_services((void *)(*(int *)(q + 4) + 2));
+        } else {
+            flag = 1;
+            while (*(int *)(bta_dm_search_cb + 4) != 0) {
+                inq = *(int *)(bta_dm_search_cb + 4);
+                if (*(unsigned char *)(inq + 0x10) != 0) {
+                    bdcpy(a, (unsigned char *)(inq + 2));
+                    a[6] = 0;
+                    *(int *)(a + 0x100) = 0;
+                    (*(void (**)(int, void *))bta_dm_search_cb)(2, a);
+                } else {
+                    int x = *(unsigned short *)(btm_cb + 0x64c);
+                    if ((unsigned int)x < 0x7530)
+                        bta_sys_start_timer((int)(bta_dm_search_cb + 0x58), 0x205, x + 0x64);
+                    if ((unsigned char)BTM_ReadRemoteDeviceName((unsigned char *)(*(int *)(bta_dm_search_cb + 4) + 2), bta_dm_remname_cback) != 1) {
+                        unsigned char *d;
+                        bta_sys_stop_timer((int)(bta_dm_search_cb + 0x58));
+                        d = (unsigned char *)(*(int *)(bta_dm_search_cb + 4) + 2);
+                        msg = GKI_getbuf(0x110);
+                        if (msg != 0) {
+                            bdcpy((unsigned char *)(msg + 4), d);
+                            ((unsigned char *)msg)[0xe] = 0;
+                            *msg = 0x204;
+                            bta_sys_sendmsg(msg);
+                            flag = 0;
+                            break;
+                        }
+                    }
+                }
+                *(int *)(bta_dm_search_cb + 4) = BTM_InqDbNext(*(int *)(bta_dm_search_cb + 4));
+            }
+        }
+    }
+    if (flag) {
+        *(int *)(bta_dm_search_cb + 8) = 0;
+        msg = GKI_getbuf(0x110);
+        if (msg != 0) {
+            *msg = 0x207;
+            bta_sys_sendmsg(msg);
+        }
+    }
+    b[0] = p[8];
+    (*(void (**)(int, void *))bta_dm_search_cb)(1, b);
+}
+
 #pragma push
 #pragma optimize_for_size off
 #pragma dont_inline on
@@ -2123,15 +2267,12 @@ int bta_dm_pin_cback_803ED404(unsigned char* a, unsigned char* b, unsigned char*
         bta_dm_cb[0xfe] = b[0];
         bta_dm_cb[0xff] = b[1];
         bta_dm_cb[0x100] = b[2];
-        if ((unsigned char)BTM_ReadRemoteDeviceName(a, bta_dm_pinname_cback) != 1) {
-            goto send;
+        if ((unsigned char)BTM_ReadRemoteDeviceName(a, bta_dm_pinname_cback) == 1) {
+            return 1;
         }
-        return 1;
-    }
-    if (appl_trace_level >= 2) {
+    } else if (appl_trace_level >= 2) {
         LogMsg_0(0x501, lbl_804C90C0);
     }
-send:
     bdcpy(buf, a);
     buf[0xfe] = b[0];
     buf[0xff] = b[1];
