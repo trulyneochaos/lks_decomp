@@ -41,7 +41,7 @@ extern void *lbl_80557568;
 extern int fn_8018E73C(int);
 extern int fn_801B42AC(void *, int);
 extern int fn_80050844(void *, int);
-extern int fn_8007F5C0(void *, float *, char *);
+extern int fn_8007F5C0(void *, void *, char *);
 extern int fn_800D7294(char *);
 extern char *fn_800D73FC(char *, char *, void *, int, void *, float, float, float);
 extern int fn_800D718C(char *);
