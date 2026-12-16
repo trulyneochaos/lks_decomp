@@ -76,7 +76,7 @@ static inline int fn_8037BA6C_ptrok(unsigned int v)
     ok5 = 0;
 c3:
     if (ok5) goto c4;
-    if (((v + 0xc0000000u) & 0xff000000u) == 0) goto c4;
+    if ((v & 0xff000000u) == 0x40000000u) goto c4;
     ok4 = 0;
 c4:
     if (ok4) goto c5;
