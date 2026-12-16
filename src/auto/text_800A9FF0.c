@@ -3,7 +3,7 @@
 
 extern void GXLoadPosMtxImm(void*, int);
 extern void GXBegin(int, int, int);
-extern float lbl_8055935C, lbl_80559378, lbl_80559374, lbl_805593B4, lbl_805593B8, lbl_80559350, lbl_80559354;
-extern double lbl_805593A8, lbl_805593A0, lbl_80559368;
+extern float lbl_805593B0, lbl_8055935C, lbl_80559378, lbl_80559374, lbl_805593B4, lbl_805593B8, lbl_80559350, lbl_80559354, lbl_8055937C, lbl_80559380, lbl_80559398;
+extern double lbl_805593A8, lbl_805593A0, lbl_80559368, lbl_80559390, lbl_80559388;
 extern volatile float fifoF : 0xCC008000;
 extern volatile unsigned int fifoI : 0xCC008000;
