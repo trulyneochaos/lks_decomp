@@ -568,6 +568,16 @@ static inline int IsValidPtr22(const void *p)
 }
 #pragma pop
 
+// --- fn_803022BC
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern char lbl_80489DFF[];
+int fn_80301284(unsigned char *self, int matId);
+extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *self, int flag, int b);
+#pragma pop
+
 // --- auto/text_803025E4.c
 #pragma push
 typedef unsigned int uint;
@@ -704,6 +714,51 @@ unsigned short fn_80303FC8(Outer *o)
     }
     return o->p->v;
 }
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+extern char lbl_804ADE48[];
+extern char lbl_804ADE0A[];
+extern char lbl_804ADDFD[];
+extern char lbl_804ADDC8[];
+extern char lbl_804AE290[];
+extern void *lbl_80555138[];
+extern float lbl_8055E3B0, lbl_8055E3B4;
+extern double lbl_8055E3B8;
+extern void fn_8030103C(unsigned char *self, void *arg1, void *arg2, void *arg3);
+void fn_8030402C(unsigned char *self, void *arg1, void *arg2, void *arg3, void *arg4)
+{
+    void *ptr;
+    int num;
+    int ok;
+
+    fn_8030103C(self, arg1, arg2, arg3);
+    if (arg2 == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, &lbl_80556AA8);
+    num = *(int *)((char *)arg2 + 0x38);
+    ok = (num >= 0 && num <= 1);
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADE48, 0x3c, lbl_804ADE0A, (const char *)num, 0, 1);
+    ptr = lbl_80555138[num];
+    if (arg2 == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498BB4, 0x5c, lbl_80498B98, lbl_80498B88, &lbl_80556AA8);
+    *(float *)(self + 0x18) = lbl_8055E3B0;
+    *(float *)(self + 0x1c) = lbl_8055E3B4;
+    *(float *)(self + 0x20) = lbl_8055E3B0;
+    *(float *)(self + 0x24) = (float)((double)(unsigned int)*(unsigned short *)((char *)arg2 + 0x30) - lbl_8055E3B8);
+    *(void **)(self + 0x28) = ptr;
+    if (!IsValidPtrAT(ptr))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDFD, 0x6a, lbl_804ADDC8, (const char *)ptr);
+    *(void **)(self + 0x2c) = arg2;
+    *(void **)self = lbl_804AE290;
+    *(void **)(self + 0x30) = arg4;
+    if (!IsValidPtrAT(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x25a, lbl_80489DFF + 0x12, (const char *)self);
+    if (*(void **)(self + 0x30) != 0)
+        fn_8030502C(self);
+}
+#pragma pop
 
 extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 extern float lbl_80556A68;
