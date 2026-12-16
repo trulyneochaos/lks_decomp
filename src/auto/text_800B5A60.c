@@ -19,7 +19,13 @@ static inline char *findEntry800B5A60(char *self, int id)
     return 0;
 }
 
+extern unsigned int fn_800D3240(void);
 extern char *fn_80395A6C(void);
+static inline int currentId800B5A60(void)
+{
+    char *p = fn_80395A6C();
+    return p ? *(int *)(p + 0x288) : 0;
+}
 extern char lbl_80461E90[];
 extern void OSReport(const char *, ...);
 extern unsigned int fn_800D3240();
@@ -30,7 +36,8 @@ extern float PSVECSquareDistance(float *, float *);
 extern float lbl_805553D4;
 int fn_800B5A60(char *self)
 {
-    int i, id;
+    int i;
+    int id;
     unsigned int count = 0;
     char *p = *(char **)(self + 0x77e4);
     char *current;
@@ -38,7 +45,7 @@ int fn_800B5A60(char *self)
     unsigned int near = 0;
     float v[3], w[3];
 
-    for (i = 0; i < 30; i++, p += 0x6c8) {
+    for (i = 0; i < 30; p += 0x6c8, i++) {
         if (*(int *)(p + 0x288))
             count++;
     }
@@ -51,7 +58,7 @@ int fn_800B5A60(char *self)
         OSReport(lbl_80461E90 + 0x210);
         return 0;
     }
-    if (fn_800D3240(p) == 1) {
+    if (fn_800D3240() == 1) {
         OSReport(lbl_80461E90 + 0x220);
         return 0;
     }
