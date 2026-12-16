@@ -11,8 +11,7 @@ extern const float lbl_8055F7CC;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
 
-#pragma inline on
-static inline float clamp_acc(float v, float limit)
+static __attribute__((always_inline)) inline float clamp_acc(float v, float limit)
 {
     if (v < lbl_8055F7C0) {
         limit = -limit;
