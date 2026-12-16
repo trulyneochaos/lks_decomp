@@ -20,18 +20,6 @@ static inline float i2f(int v)
     }
 }
 
-static inline double u2d(unsigned int v, double c)
-{
-    union {
-        unsigned int w[2];
-        double d;
-    } cvt;
-
-    cvt.w[1] = 0x43300000;
-    cvt.w[0] = v ^ 0x80000000;
-    return cvt.d - c;
-}
-
 void fn_80210FB0(unsigned char *self)
 {
     int n = *(int *)(self + 0x110);
