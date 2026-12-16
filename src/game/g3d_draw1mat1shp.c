@@ -52,9 +52,9 @@ typedef struct
     u32 texCoordGen; // 0x20
     u32 misc;        // 0x24
     u32 texSrt;      // 0x28
-    u32 vtxPosTable; // 0x2c
-    u32 vtxNrmTable; // 0x30
-    u32 vtxClrTable; // 0x34
+    void **vtxPosTable; // 0x2c
+    void **vtxNrmTable; // 0x30
+    void **vtxClrTable; // 0x34
 } Draw1Mat1ShpSwap;
 
 enum Draw1Mat1ShpCtrl {
