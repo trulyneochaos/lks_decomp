@@ -3603,11 +3603,11 @@ void __ClearControlBlock(int chan)
     *(long long *)(p + 0x908) = __OSGetSystemTime();
     p[0x910] = 0;
     p[0x8c9] = 0;
-    *(int *)(p + 0x97c) = 0;
     *(int *)(p + 0x8c4) = 0;
     *(int *)(p + 0x974) = 0;
     *(int *)(p + 0x978) = 0;
     *(short *)(p + 0x980) = 0;
+    *(int *)(p + 0x97c) = 0;
     p[0x8c3] = 0xff;
     *(int *)(p + 0x8d8) = 0;
     *(int *)(p + 0x8dc) = 0;
@@ -4794,6 +4794,14 @@ void WPADiClearQueue(unsigned char *p)
 extern unsigned char retryCnt_805583E8[];
 extern char lbl_804CF0B8[];
 extern unsigned char _retryCnt_805583E8[];
+extern unsigned char _devCmpt_805583EC[];
+extern unsigned char _devMode_805583F0[];
+extern unsigned char _devType_805583F4[];
+extern unsigned char __OSInIPL[];
+extern void WPADiCreateKey(int);
+extern void WPADiCreateKeyFor3rd(int);
+extern const char lbl_804CF0D0[];
+extern const char lbl_804CF0DC[];
 extern unsigned char wpdcb_base[];
 unsigned char _retryCnt_805583E8[4];
 void abortInitExtension(int chan, int result)
