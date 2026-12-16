@@ -73,9 +73,8 @@ void fn_803508E4(const VecT *p1, const VecT *p2, const VecT *p3, int tex)
 
 // --- auto/text_80350A70.c
 #pragma push
-#pragma push
-#undef lbl_8048FB4C
-#define lbl_8048FB4C lbl_8048FB4C_RENAMED
+extern char lbl_8048FB4C[];
+extern char lbl_80556EA0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8035CBD4(float *, void *, float *, void *);
 extern void fn_80350E64();
