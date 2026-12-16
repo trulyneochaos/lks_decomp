@@ -3038,6 +3038,24 @@ int ARCChangeDir(unsigned char* p)
     return r;
 }
 
+typedef struct ARCStrHandle {
+    unsigned char *archiveStart;
+    unsigned char *dirTable;
+    unsigned char *dirStringTable;
+    unsigned int entryNum;
+} ARCStrHandle;
+
+int ARCIsSameStr(const char *lhs, const char *rhs)
+{
+    while (*rhs != '\0') {
+        if (tolower(*lhs++) != tolower(*rhs++))
+            return 0;
+    }
+    if (*lhs == '/' || *lhs == '\0')
+        return 1;
+    return 0;
+}
+
 int ARCOpenDir(unsigned char *p, int a2, int *out)
 {
   long new_var;
