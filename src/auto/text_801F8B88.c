@@ -7,8 +7,17 @@ typedef struct {
     int type;
     float value;
     void *ptr;
-    int pad;
 } MArg;
+
+typedef struct {
+    int type;
+    int pad2;
+    int pad3;
+    void *ptr;
+    int type2;
+    float value2;
+    void *ptr2;
+} MArg5;
 
 typedef struct {
     void *p[4];
