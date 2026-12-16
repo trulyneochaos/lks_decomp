@@ -39,8 +39,10 @@ static inline int FadeIsEnd(FadeBlk *b)
 
 static inline void FadeInc(FadeBlk *b)
 {
-    if (!FadeIsEnd(b)) {
-        b->pos++;
+    if (!(b->pos >= b->total)) {
+        if (!FadeIsEnd(b)) {
+            b->pos++;
+        }
     }
 }
 
@@ -54,21 +56,19 @@ static inline float FadeLerp(FadeBlk *b)
 
 void fn_802730D8(FadeSelf *self)
 {
+    char *p = (char *)self;
     int i;
-    float hi = lbl_8055CE74;
-    float lo = lbl_8055CE70;
-    float scale = lbl_8055CE80;
     for (i = 0; i < 3; i++) {
         int changed = 0;
-        FadeBlk *b = &self->b[i];
-        FadeBlk *a = &self->a[i];
-        if (b->pos < b->total) {
+        FadeBlk *b = (FadeBlk *)(p + 0x84);
+        FadeBlk *a = (FadeBlk *)(p + 0x54);
+        if (b->total > b->pos) {
             if (b->pos < b->total) {
                 b->pos++;
-                changed = 1;
             }
+            changed = 1;
         }
-        if (a->pos < a->total) {
+        if (a->total > a->pos) {
             if (a->pos < a->total) {
                 a->pos++;
             }
@@ -80,38 +80,30 @@ void fn_802730D8(FadeSelf *self)
         if (changed) {
             float v = lbl_8055CE74;
             float t;
+            int n;
             t = FadeLerp(b);
-            if (t > hi) t = hi; else if (t < lo) t = lo;
+            if (t > lbl_8055CE74) t = lbl_8055CE74; else if (t < lbl_8055CE70) t = lbl_8055CE70;
             v *= t;
             t = FadeLerp(a);
-            if (t > hi) t = hi; else if (t < lo) t = lo;
+            if (t > lbl_8055CE74) t = lbl_8055CE74; else if (t < lbl_8055CE70) t = lbl_8055CE70;
             v *= t;
-            {
-                unsigned short n = (int)(scale * v);
-                switch (i) {
-                case 0: fn_803B700C(n); break;
-                case 1: fn_803B7014(n); break;
-                case 2: fn_803B701C(n); break;
-                }
+            n = (int)(lbl_8055CE80 * v);
+            switch (i) {
+            case 0: fn_803B700C((unsigned short)n); break;
+            case 1: fn_803B7014((unsigned short)n); break;
+            case 2: fn_803B701C((unsigned short)n); break;
             }
         }
+        p += 0x10;
     }
-    if (self->pos28 < self->total24) {
+    if (self->total24 > self->pos28) {
         if (self->pos28 < self->total24) {
             self->pos28++;
         }
         fn_8029C898(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), 8);
     }
-    if (self->b3c.pos < self->b3c.total) {
-        if (self->b3c.pos < self->b3c.total) {
-            self->b3c.pos++;
-        }
-    }
-    if (self->b2c.pos < self->b2c.total) {
-        if (self->b2c.pos < self->b2c.total) {
-            self->b2c.pos++;
-        }
-    }
+    FadeInc(&self->b3c);
+    FadeInc(&self->b2c);
     {
         float v = FadeLerp(&self->b2c) * FadeLerp(&self->b3c);
         if (v > lbl_8055CE74) v = lbl_8055CE74; else if (v < lbl_8055CE70) v = lbl_8055CE70;
