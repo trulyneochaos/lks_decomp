@@ -17,6 +17,8 @@ static inline int check(void *ptr, const char *file, int line, const char *msg)
     unsigned int self = (unsigned int)ptr;
     int a, b, c, d, e, f, g;
 
+    if (ptr == 0)
+        return 0;
     f = 1;
     a = f;
     b = f;
