@@ -35,6 +35,10 @@ static void fn_8010079C_a(char *p, char *q)
     ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
 }
 
+static void call104(char *p, u16 id)
+{
+    ((void (*)(char *, u16, int))(*(int **)p)[0x104 / 4])(p, id, 0);
+}
 struct VT {
     char pad[0x104];
     void (*f104)(char *, u16, int);
