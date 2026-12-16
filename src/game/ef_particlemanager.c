@@ -323,8 +323,6 @@ static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, 
     int r7 = 1;
     int r6 = 1;
     int r5 = 1;
-    register unsigned char *p = (unsigned char *)a;
-    unsigned int k;
 
     if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
@@ -384,14 +382,10 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
     int s1 = (unsigned char)self[0x72];
     int s2 = (unsigned char)self[0x73];
     int s3 = (unsigned char)self[0x74];
-    int d0 = (unsigned char)self[0x6d] - s0;
-    int d1 = (unsigned char)self[0x6e] - s1;
-    int d2 = (unsigned char)self[0x6f] - s2;
-    int d3 = (unsigned char)self[0x70] - s3;
-    int k0 = ((s0 << 8) + t * d0) & 0xffff;
-    int k1 = ((s1 << 8) + t * d1) & 0xffff;
-    int k2 = ((s2 << 8) + t * d2) & 0xffff;
-    int k3 = ((s3 << 8) + t * d3) & 0xffff;
+    int k0 = ((s0 << 8) + t * ((unsigned char)self[0x6d] - s0)) & 0xffff;
+    int k1 = ((s1 << 8) + t * ((unsigned char)self[0x6e] - s1)) & 0xffff;
+    int k2 = ((s2 << 8) + t * ((unsigned char)self[0x6f] - s2)) & 0xffff;
+    int k3 = ((s3 << 8) + t * ((unsigned char)self[0x70] - s3)) & 0xffff;
 
     c[0] = (unsigned char)((k0 * c[0] + 0x80) >> 16);
     c[1] = (unsigned char)((k1 * c[1] + 0x80) >> 16);
@@ -401,9 +395,15 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
-static inline void fn_803770D4_vsub(const float *a, const float *b, float *out)
+static inline void fn_803770D4_vsub1(const float *a, const float *b, float *out)
 {
     *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)a - *(const fn_803770D4_v2sf *)b;
+}
+#pragma ppc_ps reset
+#pragma ppc_ps on
+static inline void fn_803770D4_vsub(const float *a, const float *b, float *out)
+{
+    fn_803770D4_vsub1(a, b, out);
     out[2] = a[2] - b[2];
 }
 #pragma ppc_ps reset
