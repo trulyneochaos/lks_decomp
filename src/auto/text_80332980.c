@@ -16,7 +16,7 @@ extern char lbl_80556CBC;
 extern char lbl_80498C30[];
 extern char lbl_80498C14[];
 extern char lbl_80498C08[];
-extern char lbl_80556CC0[];
+extern char lbl_80556CC0;
 extern char lbl_80498BB4[];
 extern char lbl_80498B98[];
 extern char lbl_80498B88[];
