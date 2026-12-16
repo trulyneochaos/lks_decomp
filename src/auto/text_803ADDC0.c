@@ -1765,34 +1765,37 @@ int DVDLowOpenPartition(unsigned int offset, void *ticket, unsigned int certsSiz
     extern unsigned char diCommand_80557F54[];
     extern unsigned int ioVec_804F6F20[];
     extern int DiFD;
-    extern char lbl_804C0C48[];
+    char *strings = lbl_804C0C48;
+    unsigned char *base;
     unsigned char *ctx;
+    unsigned char *pkt;
     unsigned int i;
     int r;
 
     if (ticket != 0 && ((unsigned int)ticket & 0x1f) != 0) {
-        OSReport(lbl_804C0C48 + 0x360);
+        OSReport(strings + 0x360);
         return 0;
     }
     if (tmd != 0 && ((unsigned int)tmd & 0x1f) != 0) {
-        OSReport(lbl_804C0C48 + 0x398);
+        OSReport(strings + 0x398);
         return 0;
     }
     if (callback != 0 && ((unsigned int)callback & 0x1f) != 0) {
-        OSReport(lbl_804C0C48 + 0x398);
+        OSReport(strings + 0x398);
         return 0;
     }
-    *(unsigned char *)&requestInProgress_80557F38 = 1;
+    requestInProgress_80557F38 = 1;
+    base = dvdContexts_804F6E60;
     i = freeDvdContext_80557F40;
-    ctx = dvdContexts_804F6E60 + i * 0x20;
+    ctx = base + i * 0x20;
     if ((unsigned int)(-ctx[8] | ctx[8]) >> 31) {
-        OSReport(lbl_804C0C48 + 0x240, i);
-        OSReport(lbl_804C0C48 + 0x278);
+        OSReport(strings + 0x240, i);
+        OSReport(strings + 0x278);
     } else {
         if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
-            OSReport(lbl_804C0C48 + 0x2a8);
+            OSReport(strings + 0x2a8);
         }
-        *(void **)ctx = (void *)certs;
+        *(unsigned int *)ctx = (unsigned int)certs;
         *(unsigned int *)(ctx + 4) = 1;
         ctx[8] = 1;
         freeDvdContext_80557F40 = i + 1;
@@ -1800,13 +1803,14 @@ int DVDLowOpenPartition(unsigned int offset, void *ticket, unsigned int certsSiz
             freeDvdContext_80557F40 = 0;
         }
     }
-    ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
-    freeCommandBuf_80557F3C++;
-    if ((int)freeCommandBuf_80557F3C >= 4) {
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if ((int)(i + 1) >= 4) {
         freeCommandBuf_80557F3C = 0;
     }
-    diCommand_80557F54[freeCommandBuf_80557F3C * 0x20] = 0x8b;
-    ioVec_804F6F20[0] = (unsigned int)(diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20);
+    pkt = diCommand_80557F54 + i * 0x20;
+    pkt[0] = 0x8b;
+    ioVec_804F6F20[0] = (unsigned int)pkt;
     ioVec_804F6F20[1] = 0x20;
     ioVec_804F6F20[2] = ticket == 0 ? 0 : 0x2a4;
     ioVec_804F6F20[3] = certsSize;
@@ -1814,16 +1818,19 @@ int DVDLowOpenPartition(unsigned int offset, void *ticket, unsigned int certsSiz
     ioVec_804F6F20[5] = 0x49e4;
     ioVec_804F6F20[6] = callback == 0 ? 0 : (unsigned int)callback;
     ioVec_804F6F20[7] = 0x20;
-    r = fn_803E217C(DiFD, 0x8b, 3, 2, ioVec_804F6F20, doTransactionCallback, ctx);
+    r = fn_803E217C(DiFD, 0x8b, 3, 2, ioVec_804F6F20, doTransactionCallback,
+                    base + freeDvdContext_80557F40 * 0x20);
     if (r != 0) {
-        OSReport(lbl_804C0C48 + 0x3d0, r);
-        ctx[8] = 0;
+        OSReport(strings + 0x3d0, r);
+        base[freeDvdContext_80557F40 * 0x20 + 8] = 0;
         return 0;
     }
     return 1;
 }
 
-int DVDLowOpenPartitionWithTmdAndTicketView(const unsigned int offset, const void *ticket, const unsigned int tmdSize, const void *tmd, const unsigned int certsSize, const void *certs, void *callback)
+int DVDLowOpenPartitionWithTmdAndTicketView(unsigned int offset, void *ticket, unsigned int tmdSize,
+                                             void *tmd, unsigned int certsSize, void *certs,
+                                             void *callback)
 {
     extern unsigned char dvdContexts_804F6E60[];
     extern unsigned int freeDvdContext_80557F40;
@@ -1834,9 +1841,8 @@ int DVDLowOpenPartitionWithTmdAndTicketView(const unsigned int offset, const voi
     extern int DiFD;
     extern char lbl_804C0C48[];
     char *strings;
-    unsigned char *base;
-    unsigned char *ctx;
     unsigned char *packet;
+    unsigned char *ctx;
     unsigned int i;
     int r;
 
@@ -1861,33 +1867,32 @@ int DVDLowOpenPartitionWithTmdAndTicketView(const unsigned int offset, const voi
         return 0;
     }
     *(unsigned char *)&requestInProgress_80557F38 = 1;
-    base = dvdContexts_804F6E60;
     i = freeDvdContext_80557F40;
-    ctx = base + i * 0x20;
-    if ((unsigned char)!ctx[8] == 1) {
+    if (((unsigned int)(-dvdContexts_804F6E60[i * 0x20 + 8] | dvdContexts_804F6E60[i * 0x20 + 8]) >> 31) == 1) {
         OSReport(strings + 0x240, i);
         OSReport(strings + 0x278);
     } else {
-        if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
+        if (*(unsigned int *)(dvdContexts_804F6E60 + i * 0x20 + 0xc) != 0xFEEBDAED) {
             OSReport(strings + 0x2a8);
         }
-        *(void **)ctx = (void *)offset;
-        *(unsigned int *)(ctx + 4) = 1;
-        ctx[8] = 1;
+        *(void **)(dvdContexts_804F6E60 + i * 0x20) = (void *)offset;
+        *(unsigned int *)(dvdContexts_804F6E60 + i * 0x20 + 4) = 1;
+        dvdContexts_804F6E60[i * 0x20 + 8] = 1;
         freeDvdContext_80557F40 = i + 1;
         if ((int)(i + 1) >= 4) {
             freeDvdContext_80557F40 = 0;
         }
     }
-    if (++freeCommandBuf_80557F3C >= 4) {
+    i = freeCommandBuf_80557F3C;
+    freeCommandBuf_80557F3C = i + 1;
+    if ((int)(i + 1) >= 4) {
         freeCommandBuf_80557F3C = 0;
     }
     ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
-    i = freeCommandBuf_80557F3C;
-    packet = diCommand_80557F54 + i * 0x20;
+    packet = diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20;
     packet[0] = 0x94;
     *(unsigned int *)(packet + 4) = offset;
-    ioVec_804F6F20[0] = (unsigned int)packet;
+    ioVec_804F6F20[0] = (unsigned int)(diCommand_80557F54 + freeCommandBuf_80557F3C * 0x20);
     ioVec_804F6F20[1] = 0x20;
     ioVec_804F6F20[2] = (unsigned int)ticket;
     ioVec_804F6F20[3] = 0xd8;
@@ -1920,13 +1925,12 @@ int DVDLowGetNoDiscBufferSizes(unsigned int offset, unsigned int *tmdSize, unsig
     extern unsigned int ioVec_804F6F20[];
     extern int DiFD;
     extern char lbl_804C0C48[];
+    char *strings = lbl_804C0C48;
     unsigned char *ctx;
-    unsigned char *packet;
-    char *strings;
+    unsigned char *pkt;
     unsigned int i;
     int r;
 
-    strings = lbl_804C0C48;
     if (tmdSize == 0) {
         OSReport(strings + 0x560, strings + 0x544);
         return 0;
@@ -1942,14 +1946,14 @@ int DVDLowGetNoDiscBufferSizes(unsigned int offset, unsigned int *tmdSize, unsig
     *(unsigned char *)&requestInProgress_80557F38 = 1;
     i = freeDvdContext_80557F40;
     ctx = dvdContexts_804F6E60 + i * 0x20;
-    if ((unsigned int)(-ctx[8] | ctx[8]) >> 31) {
+    if ((unsigned int)(-ctx[8] | ctx[8]) >> 31 == 1) {
         OSReport(strings + 0x240, i);
         OSReport(strings + 0x278);
     } else {
         if (*(unsigned int *)(ctx + 0xc) != 0xFEEBDAED) {
             OSReport(strings + 0x2a8);
         }
-        *(void **)ctx = callback;
+        *(unsigned int *)ctx = (unsigned int)callback;
         *(unsigned int *)(ctx + 4) = 1;
         ctx[8] = 1;
         freeDvdContext_80557F40 = i + 1;
@@ -1958,20 +1962,19 @@ int DVDLowGetNoDiscBufferSizes(unsigned int offset, unsigned int *tmdSize, unsig
         }
     }
     i = freeCommandBuf_80557F3C;
+    ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
     freeCommandBuf_80557F3C = i + 1;
     if ((int)(i + 1) >= 4) {
         freeCommandBuf_80557F3C = 0;
     }
-    ctx = dvdContexts_804F6E60 + freeDvdContext_80557F40 * 0x20;
-    i = freeCommandBuf_80557F3C;
-    packet = diCommand_80557F54 + i * 0x20;
-    packet[0] = 0x92;
-    ioVec_804F6F20[0] = (unsigned int)packet;
-    ioVec_804F6F20[1] = 0x20;
+    pkt = diCommand_80557F54 + i * 0x20;
+    pkt[0] = 0x92;
+    ioVec_804F6F20[0] = (unsigned int)pkt;
     ioVec_804F6F20[2] = (unsigned int)tmdSize;
-    ioVec_804F6F20[3] = 4;
     ioVec_804F6F20[4] = (unsigned int)certsSize;
+    ioVec_804F6F20[1] = 0x20;
     ioVec_804F6F20[5] = 4;
+    ioVec_804F6F20[3] = 4;
     r = fn_803E217C(DiFD, 0x92, 1, 2, ioVec_804F6F20, doTransactionCallback, ctx);
     if (r != 0) {
         OSReport(strings + 0x5d4, r);
@@ -2787,7 +2790,6 @@ char *getTiming_803B1028(unsigned int id) {
     }
 }
 
-extern unsigned int lbl_800000CC;
 extern unsigned int lbl_80557FD8;
 extern char *getTiming_803B1028(unsigned int id);
 void __VIInit(unsigned int mode)
@@ -2799,9 +2801,9 @@ void __VIInit(unsigned int mode)
     char *timing;
     int field;
 
-    tvMode = mode >> 2;
     scan = mode & 3;
-    lbl_800000CC = tvMode;
+    tvMode = mode >> 2;
+    *(volatile unsigned int *)0x800000CC = tvMode;
     timing = getTiming_803B1028(mode);
     regs = (volatile unsigned short *)0xCC002000;
     regs[1] = 2;
@@ -2809,7 +2811,7 @@ void __VIInit(unsigned int mode)
     }
     regs[1] = 0;
     regs[3] = *(unsigned short *)(timing + 0x1A);
-    regs[2] = *(unsigned char *)(timing + 0x1C) | (*(unsigned char *)(timing + 0x1D) << 8);
+    regs[2] = *(unsigned char *)(timing + 0x1D) << 8 | *(unsigned char *)(timing + 0x1E);
     regs[5] = *(unsigned char *)(timing + 0x1C) | (*(unsigned char *)(timing + 0x1F) << 7);
     regs[4] = *(unsigned short *)(timing + 0x20) << 1;
     if (lbl_80557FD8 == 0) {
@@ -3220,7 +3222,7 @@ unsigned char VIGetDTVStatus(void)
     return status & 1;
 }
 
-void __VIDisplayPositionToXY(unsigned int a, unsigned int b, short *x, short *y)
+void __VIDisplayPositionToXY(unsigned int hcount, unsigned int vcount, short *x, short *y)
 {
     unsigned int pos;
     int vmode;
@@ -3228,66 +3230,65 @@ void __VIDisplayPositionToXY(unsigned int a, unsigned int b, short *x, short *y)
     unsigned int xfb;
     unsigned int xof;
 
-    pos = ((b - 1) * 2) + ((a - 1) / *(unsigned short *)(CurrTiming_80557FD4 + 0x1A));
+    pos = ((vcount - 1) * 2) + ((hcount - 1) / *(unsigned short *)(CurrTiming_80557FD4 + 0x1A));
     vmode = *(int *)(HorVer_804F70F0 + 0x24);
     if (vmode == 0) {
+        if (pos < *(unsigned short *)(CurrTiming_80557FD4 + 0x18)) {
+            xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+            xof = *(unsigned short *)(CurrTiming_80557FD4 + 4);
+            if (pos < xof + xfb * 3) {
+                *x = -1;
+                goto final;
+            }
+            if (pos >= *(unsigned short *)(CurrTiming_80557FD4 + 0x18) - *(unsigned short *)(CurrTiming_80557FD4 + 8)) {
+                *x = -1;
+                goto final;
+            }
+            *x = (pos - xfb - xof) >> 1;
+            goto final;
+        }
+        pos -= *(unsigned short *)(CurrTiming_80557FD4 + 0x18);
+        xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+        xof = *(unsigned short *)(CurrTiming_80557FD4 + 6);
+        if (pos < xof + xfb * 3) {
+            *x = -1;
+            goto final;
+        }
+        if (pos >= *(unsigned short *)(CurrTiming_80557FD4 + 0x18) - *(unsigned short *)(CurrTiming_80557FD4 + 0xa)) {
+            *x = -1;
+            goto final;
+        }
+        *x = ((pos - xfb - xof) >> 1) + 1;
+        goto final;
+    }
+    if ((unsigned int)vmode == 1) {
         vctr = *(unsigned short *)(CurrTiming_80557FD4 + 0x18);
         if (pos < vctr) {
             xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
             xof = *(unsigned short *)(CurrTiming_80557FD4 + 4);
             if (pos < xof + xfb * 3) {
-                *(short *)x = -1;
+                *x = -1;
                 goto final;
             }
             if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 8)) {
-                *(short *)x = -1;
+                *x = -1;
                 goto final;
             }
-            *(short *)x = (pos - xfb - xof) >> 1;
+            *x = ((pos - xfb - xof) >> 1) + 1;
             goto final;
         }
         pos -= vctr;
         xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
         xof = *(unsigned short *)(CurrTiming_80557FD4 + 6);
         if (pos < xof + xfb * 3) {
-            *(short *)x = -1;
+            *x = -1;
             goto final;
         }
         if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 0xa)) {
-            *(short *)x = -1;
+            *x = -1;
             goto final;
         }
-        *(short *)x = ((pos - xfb - xof) >> 1) + 1;
-        goto final;
-    }
-    if ((unsigned int)vmode == 1) {
-        vctr = *(unsigned short *)(CurrTiming_80557FD4 + 0x18);
-        if (pos >= vctr) {
-            pos -= vctr;
-            xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
-            xof = *(unsigned short *)(CurrTiming_80557FD4 + 6);
-            if (pos < xof + xfb * 3) {
-                *(short *)x = -1;
-                goto final;
-            }
-            if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 0xa)) {
-                *(short *)x = -1;
-                goto final;
-            }
-            *(short *)x = (pos - xfb - xof) >> 1;
-            goto final;
-        }
-        xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
-        xof = *(unsigned short *)(CurrTiming_80557FD4 + 4);
-        if (pos < xof + xfb * 3) {
-            *(short *)x = -1;
-            goto final;
-        }
-        if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 8)) {
-            *(short *)x = -1;
-            goto final;
-        }
-        *(short *)x = ((pos - xfb - xof) >> 1) + 1;
+        *x = (pos - xfb - xof) >> 1;
         goto final;
     }
     if ((unsigned int)vmode == 2) {
@@ -3296,31 +3297,31 @@ void __VIDisplayPositionToXY(unsigned int a, unsigned int b, short *x, short *y)
             xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
             xof = *(unsigned short *)(CurrTiming_80557FD4 + 4);
             if (pos < xof + xfb * 3) {
-                *(short *)x = -1;
+                *x = -1;
                 goto final;
             }
             if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 8)) {
-                *(short *)x = -1;
+                *x = -1;
                 goto final;
             }
-            *(short *)x = (pos - xfb - xof) >> 1;
+            *x = (pos - xfb - xof) >> 1;
             goto final;
         }
         pos -= vctr;
         xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
         xof = *(unsigned short *)(CurrTiming_80557FD4 + 6);
         if (pos < xof + xfb * 3) {
-            *(short *)x = -1;
+            *x = -1;
             goto final;
         }
         if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 0xa)) {
-            *(short *)x = -1;
+            *x = -1;
             goto final;
         }
-        *(short *)x = ((pos - xfb - xof) >> 1) + 1;
+        *x = ((pos - xfb - xof) >> 1) + 1;
     }
 final:
-    *(short *)y = a - 1;
+    *y = hcount - 1;
 }
 
 int SCGetScreenSaverMode(void);
