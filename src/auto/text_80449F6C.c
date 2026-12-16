@@ -998,7 +998,6 @@ public:
     virtual void unk_30();
     virtual int height();
 };
-typedef int (Dim80449F6C::*DimMethod80449F6C)();
 #pragma cplusplus reset
 int fn_8044BBA4(void *a, float *b, int c, int d)
 {
