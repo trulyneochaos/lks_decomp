@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-#pragma dont_inline on
+
 typedef unsigned char u8;
 
 typedef struct VObj800CD9D0 VObj800CD9D0;
@@ -33,8 +33,7 @@ int fn_800CD9D0(char *self)
 {
     VObj800CD9D0 *obj;
     char *p;
-    void *node;
-    char buf[0x28];
+    char buf[0x2300];
 
     obj = (VObj800CD9D0 *)fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
     if (obj == 0) {
