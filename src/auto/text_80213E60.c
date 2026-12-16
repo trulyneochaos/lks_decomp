@@ -49,6 +49,7 @@ void fn_80213E60(char *self)
     a = fn_80191284(self + 0x1278);
     fn_80169180();
     fn_80212492(fn_80190C38(), 1);
+    /* */
     state = (int *)(self + 0x1270);
     switch (*state) {
     case 0:
