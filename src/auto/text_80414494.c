@@ -143,6 +143,7 @@ typedef struct WPADControlBlock_8041 {
     unsigned char *queue;
     int count;
     unsigned char pad3[0x8b8 - 0x16c];
+    unsigned char pad3b[0x98c - 0x8b8];
     unsigned int dataFormat;
     unsigned int pad4;
     int status;
@@ -2980,80 +2981,74 @@ unsigned char *sdpu_extract_attr_seq(unsigned char *p, unsigned short param_len,
     unsigned char *p_end;
     unsigned char gettype, datatype;
     unsigned short len;
+    unsigned short i;
+    unsigned int j;
 
     p_seq[0] = 0;
-    gettype = *p++;
+    gettype = *p;
     datatype = gettype >> 3;
     if (datatype == 6) {
-        datatype = gettype & 7;
-        switch (datatype) {
+        switch (gettype & 7) {
         case 5:
-            len = *p++;
-            break;
-        case 6:
-            len = (unsigned short)((p[0] << 8) + p[1]);
+            len = p[1];
             p += 2;
             break;
+        case 6:
+            len = (unsigned short)((p[1] << 8) + p[2]);
+            p += 3;
+            break;
         case 7:
-            len = (unsigned short)(((unsigned int)p[0] << 24) + ((unsigned int)p[1] << 16) + ((unsigned int)p[2] << 8) + p[3]);
-            p += 4;
+            len = (unsigned short)(((unsigned int)p[1] << 24) + ((unsigned int)p[2] << 16) + (p[3] << 8) + p[4]);
+            p += 5;
             break;
         default:
+            p++;
             return p;
         }
-        if (len > param_len)
+        if (len > param_len) {
             return p;
+        }
         p_end = p + len;
-        for (;;) {
+        i = 0;
+        do {
             gettype = *p++;
             datatype = gettype >> 3;
-            if (datatype == 1)
+            if (datatype == 1) {
                 return p;
-            switch (datatype & 7) {
-            case 0:
+            }
+            if (datatype == 0) {
+                i++;
                 continue;
-            case 1:
-                p++;
-                break;
-            case 2:
+            }
+            if (datatype == 2) {
+                p_seq[i + 1] = (unsigned short)((p[0] << 8) + p[1]);
                 p += 2;
-                break;
-            case 3:
+                i++;
+            } else if (datatype == 4) {
+                p_seq[i + 1] = (unsigned short)((p[0] << 8) + p[1]);
+                p_seq[i + 2] = (unsigned short)((p[2] << 8) + p[3]);
                 p += 4;
-                break;
-            case 4:
-                p += 8;
-                break;
-            case 5:
-                p += p[0] + 1;
-                break;
-            case 6:
-                p += ((p[0] << 8) + p[1]) + 2;
-                break;
-            case 7:
-                p += ((p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3]) + 4;
-                break;
-            }
-            switch (datatype & 7) {
-            case 2:
-                p_seq[p_seq[0] + 1] = (unsigned short)((p[-2] << 8) + p[-1]);
-                p_seq[0]++;
-                break;
-            case 4:
-                p_seq[p_seq[0] + 1] = (unsigned short)((p[-4] << 8) + p[-3]);
-                p_seq[0]++;
-                p_seq[p_seq[0] + 1] = (unsigned short)((p[-2] << 8) + p[-1]);
-                p_seq[0]++;
-                break;
-            default:
+                i += 2;
+            } else if (datatype == 5) {
+                j = (p[0] << 8) + p[1];
+                p += j + 2;
+            } else if (datatype == 6) {
+                j = (p[0] << 8) + p[1];
+                p += j + 2;
+            } else if (datatype == 7) {
+                j = ((unsigned int)p[0] << 24) + ((unsigned int)p[1] << 16) + (p[2] << 8) + p[3];
+                p += j + 4;
+            } else {
                 return p;
             }
-            if (p_seq[0] >= 16)
+            p_seq[0] = i;
+            if (i >= 16) {
                 return p;
-            if (p >= p_end)
-                return p;
-        }
+            }
+        } while (p < p_end);
+        return p;
     }
+    p++;
     return p;
 }
 
@@ -3106,25 +3101,27 @@ unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void 
     }
     if (alen > blen) {
         if (alen == 4) {
-            return p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1];
+            return p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1];
         }
         memcpy(tmp, p_uuid1, 16);
         memcpy(base, sdp_base_uuid, 16);
-        if (blen == 4)
+        if (blen == 4) {
             memcpy(base, p_uuid2, blen);
-        else
+        } else {
             memcpy(base + 2, p_uuid2, blen);
+        }
         return memcmp(tmp, base, 16) == 0;
     }
-    if (blen == 4) {
-        return p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1];
+    if (alen == 4) {
+        return p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1];
     }
     memcpy(base, p_uuid2, 16);
     memcpy(tmp, sdp_base_uuid, 16);
-    if (alen == 4)
+    if (alen == 4) {
         memcpy(tmp, p_uuid1, alen);
-    else
+    } else {
         memcpy(tmp + 2, p_uuid1, alen);
+    }
     return memcmp(tmp, base, 16) == 0;
 }
 
@@ -4709,6 +4706,34 @@ void __a1_31_data_type(int chan, unsigned char *data)
     OSDisableInterrupts();
     cb[0x8c8] = cb[0x8c8] ^ 1;
     OSRestoreInterrupts(0);
+}
+
+void __a1_33_data_type(int chan, unsigned char *data)
+{
+    unsigned char *cb = _wpdcb[chan];
+    unsigned char *status;
+    int i;
+    int x, y, z;
+
+    status = cb + 0xa0 + cb[0x8c8] * 0x60;
+    for (i = 0; i < 48; i++)
+        status[i] = 0;
+    *(unsigned short *)status = (unsigned short)(((data[1] << 8) | data[2]) & 0x9f1f);
+    if (*(unsigned int *)(cb + 0x8b8) <= 2)
+        status[0x29] = 0;
+    else
+        status[0x29] = (signed char)-4;
+    status[0x28] = cb[0x8c1];
+    *(unsigned int *)(cb + 0x848) = (data[1] >> 7) & 1;
+    x = (((data[3] << 2) & 0x1fc) | ((data[1] >> 6) & 3)) - *(short *)(cb + 0x874);
+    y = (((data[4] << 2) & 0x1fc) | ((data[2] >> 1) & 3)) - *(short *)(cb + 0x876);
+    z = (((data[5] << 2) & 0x1fc) | ((data[2] >> 4) & 3)) - *(short *)(cb + 0x878);
+    *(short *)(status + 2) = (short)x;
+    *(short *)(status + 4) = (short)y;
+    *(short *)(status + 6) = (short)z;
+    __parse_dpd_data(cb[0x8cb], data + 6, status, 0xc);
+    OSRestoreInterrupts(OSDisableInterrupts());
+    cb[0x8c8] = (unsigned char)(cb[0x8c8] == 0);
 }
 
 extern void WPADiDecode(int, void*, unsigned short, unsigned short);
