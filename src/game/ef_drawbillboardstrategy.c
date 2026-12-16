@@ -73,16 +73,23 @@ void fn_8034D5FC(char *self, char *arg1, unsigned int flags)
 {
     char *sp;
 
-    ptr_check_8034D5FC(flags);
-    ptr_check_8034D5FC(*(unsigned int *)(self + 0x24));
+    if (!ptr_check_8034D5FC(flags)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FA0C, 0x1f6, lbl_8048FA0C + 0x1d, flags);
+    }
+    if (!ptr_check_8034D5FC(*(unsigned int *)(self + 0x24))) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FA0C, 0x1f7, lbl_8048FA0C + 0x4e, *(unsigned int *)(self + 0x24));
+    }
     sp = (char *)(*(int *)(self + 0x24) + 0x9c);
-    ptr_check_8034D5FC((unsigned int)sp);
+    if (!ptr_check_8034D5FC((unsigned int)sp)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FA0C, 0x1fa, lbl_8048FA0C + 0x8a, sp);
+    }
     switch (*(unsigned char *)(sp + 0xad)) {
     case 0:
     case 1:
         fn_8034D964(self, arg1, flags);
         break;
     case 2:
+    case 3:
         fn_8034E64C(self, arg1, flags);
         break;
     default:
