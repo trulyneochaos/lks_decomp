@@ -7,7 +7,7 @@ typedef struct Obj {
     void (*v00)(struct Obj *);
     void (*v04)(struct Obj *);
     void (*v08)(struct Obj *);
-    void (*v0c)(struct Obj *);
+    void *(*v0c)(struct Obj *, int, int, int);
     void (*v10)(struct Obj *);
     void (*v14)(struct Obj *);
     void (*v18)(struct Obj *, Vec3 *);
