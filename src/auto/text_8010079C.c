@@ -22,10 +22,9 @@ extern void fn_800A570C(void *);
 extern void fn_8009A864(void *);
 static void fn_8010079C_b(char *p)
 {
-    char *q;
     unsigned int i;
-    q = p + 0x364;
-    for (i = 0; i < 8; i++, q += 0xc4) {
+    char *q;
+    for (i = 0, q = p + 0x364; i < 8; i++, q += 0xc4) {
         fn_8012A2FC(q);
         ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
     }
