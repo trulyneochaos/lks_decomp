@@ -29,11 +29,11 @@ int fn_8020EA58(Parser *p, u8 *s)
     int i;
     int found;
     char *five[5];
-    char *a0, *a1, *a2;
+    char *a0;
     u8 *q;
     s8 c;
 
-    if (p->ptr == s)
+    if (s == p->ptr)
         return 0;
     p->ptr = s;
     n = ((s[0] >> 7) & 1) + 1;
