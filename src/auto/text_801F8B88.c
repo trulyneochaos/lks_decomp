@@ -11,17 +11,6 @@ typedef struct {
 } MArg;
 
 typedef struct {
-    int type;
-    float value;
-} MArg2;
-
-typedef struct {
-    int type;
-    float value;
-    int pad;
-} MArg3;
-
-typedef struct {
     void *p[4];
 } MNames4;
 
