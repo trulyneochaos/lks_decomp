@@ -34,9 +34,6 @@ extern float lbl_8055C790, lbl_8055C7F0, lbl_8055C7F4, lbl_8055C7F8;
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
-#pragma push
-#pragma paired on
-#pragma ppc_ps on
 #pragma pop
 void fn_802272FC(char *self, int arg1, char *arg2, float *arg3, float *arg4, float *arg5)
 {
