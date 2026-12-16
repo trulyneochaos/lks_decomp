@@ -4768,8 +4768,7 @@ int fn_804346C0(char *self)
 void fn_804347E8(void)
 {
     OSRegisterVersion(lbl_804D2268);
-    fn_80434D60();
-    fn_804357A8();
+    fn_804357A8(fn_80434D60());
 }
 
 void fn_80434818(void *p)
