@@ -8,7 +8,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 float fn_80329F60();
 float fn_80329F6C();
 float fn_80329FC0();
-void fn_80329EAC();
+void fn_80329EAC(unsigned short *, float *);
 unsigned short fn_80329EB8();
 float fn_802F7C8C();
 float fn_80329ECC();
@@ -22,7 +22,7 @@ float fn_803291D4(char *base, Track *track, int constant, float frame)
     unsigned short count, index;
     float span, delta, size, a, b, c, d, start, end;
     volatile unsigned char converted;
-    int time, initial;
+    int time;
 
     if (constant) return track->value;
     curve = (Curve *)(track->offset + (unsigned int)base);
@@ -52,15 +52,14 @@ float fn_803291D4(char *base, Track *track, int constant, float frame)
     if (fn_80329F60(&last) <= frame) return fn_80329F6C(&last, curve);
     delta = frame - fn_80329F60(&first);
     count = curve->count;
-    fn_80329EAC(&count, &size);
+    fn_80329E9C(&count, &size);
     index = fn_80329EB8(curve->scale * (delta * size));
     if (index > curve->count - 1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, 0x11c, lbl_8048D120 + 0xa5, (double)index, (double)(curve->count - 1));
     key = &curve->keys[index];
     converted = (unsigned char)frame;
-    initial = converted;
     time = converted;
-    if (initial < key->frame) {
+    if (time < key->frame) {
         do { --key; } while (time < key->frame);
     } else {
         do { ++key; } while (key->frame <= time);
