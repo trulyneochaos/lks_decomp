@@ -29,7 +29,7 @@ extern char lbl_804D8578[];
 extern char lbl_804A4FF8[];
 extern float lbl_8055B6B8, lbl_8055B6B0, lbl_8055B6B4, lbl_8055B6A8, lbl_8055B6AC, lbl_8055B69C, lbl_8055B6A0, lbl_8055B6A4, lbl_8055B6BC;
 extern float lbl_8055B688;
-extern float lbl_8055DB18;
+extern int lbl_8055DB18;
 #pragma use_lmw_stmw on
 void fn_801A5A38(char *self)
 {
