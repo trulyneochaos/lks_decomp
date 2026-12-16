@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" {
 extern void fn_80086348(void *);
@@ -56,78 +57,66 @@ extern "C" int fn_8007E320(char *self, void *list, char *entry)
     p0 = (int *)(buf + 4);
     if (fn_803323DC(list)) {
         for (i = 0; i < fn_80331390(list); i++) {
-            int t;
-            t = fn_803312A4(list, i);
             p1 = x1;
             q1 = &z1;
-            p1[1] = t;
-            *q1 = t;
-            p1[0] = t;
-            fn_8007F79C(self, p1, (int *)buf, *q1);
+            p1[1] = fn_803312A4(list, i);
+            *q1 = p1[1];
+            p1[0] = p1[1];
+            fn_8007F79C(self, p1, (int *)buf, p1[0]);
         }
     }
     v2 = fn_8007C188(self);
     fn_80087C28(self + 0xf8, *(int *)(entry + 0xc), &v2, *(int *)(entry + 0x2c));
     if (fn_80332580(list)) {
         for (i = 0; i < fn_80331B68(list); i++) {
-            int t;
-            t = fn_80331A80(list, i);
             p2 = x2;
             q2 = &z2;
-            p2[1] = t;
-            *q2 = t;
-            p2[0] = t;
-            fn_8007FA84(self, p2, (int *)buf, *q2);
+            p2[1] = fn_80331A80(list, i);
+            *q2 = p2[1];
+            p2[0] = p2[1];
+            fn_8007FA84(self, p2, (int *)buf, p2[0]);
         }
     }
     v3 = fn_8007C188(self);
     fn_80087EA0(self + 0x118, *(int *)(entry + 0xc), &v3, *(int *)(entry + 0x2c));
     if (fn_8033260C(list)) {
         for (i = 0; i < fn_80331E54(list); i++) {
-            int t;
-            t = fn_80331D68(list, i);
             p3 = x3;
             q3 = &z3;
-            p3[1] = t;
-            *q3 = t;
-            p3[0] = t;
-            fn_8007FABC(self, p3, (int *)buf, *q3);
+            p3[1] = fn_80331D68(list, i);
+            *q3 = p3[1];
+            p3[0] = p3[1];
+            fn_8007FABC(self, p3, (int *)buf, p3[0]);
         }
     }
     if (fn_803324F4(list)) {
         for (i = 0; i < fn_80331880(list); i++) {
-            int t;
-            t = fn_80331794(list, i);
             p4 = x4;
             q4 = &z4;
-            p4[1] = t;
-            *q4 = t;
-            p4[0] = t;
-            fn_80086DB4(self + 0xc8, buf, p4, *q4);
+            p4[1] = fn_80331794(list, i);
+            *q4 = p4[1];
+            p4[0] = p4[1];
+            fn_80086DB4(self + 0xc8, buf, p4, p4[0]);
         }
     }
     if (fn_80332468(list)) {
         for (i = 0; i < fn_80331594(list); i++) {
-            int t;
-            t = fn_803314A8(list, i);
             p5 = x5;
             q5 = &z5;
-            p5[1] = t;
-            *q5 = t;
-            p5[0] = t;
-            fn_800870AC(self + 0xd8, buf, p5, *q5);
+            p5[1] = fn_803314A8(list, i);
+            *q5 = p5[1];
+            p5[0] = p5[1];
+            fn_800870AC(self + 0xd8, buf, p5, p5[0]);
         }
     }
     if (fn_80332698(list)) {
         for (i = 0; i < fn_80332054(list); i++) {
-            int t;
-            t = fn_80331F6C(list, i);
             p6 = x6;
             q6 = &z6;
-            p6[1] = t;
-            *q6 = t;
-            p6[0] = t;
-            fn_800873A0(self + 0xe8, buf, p6, *q6);
+            p6[1] = fn_80331F6C(list, i);
+            *q6 = p6[1];
+            p6[0] = p6[1];
+            fn_800873A0(self + 0xe8, buf, p6, p6[0]);
         }
     }
     return 1;
