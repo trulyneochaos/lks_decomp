@@ -105,4 +105,3 @@ void fn_8017FA5C(char *self, char *heap, void *a, void *b)
     *(char *)(self + 0x38c) = 0;
     *(char *)(self + 0x3f0) = 0;
 }
-#pragma use_lmw_stmw on
