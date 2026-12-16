@@ -181,21 +181,13 @@ extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const v
 static inline int fn_8037CAAC_ptrok_i(unsigned int id)
 {
     unsigned int v = id;
-    unsigned int t;
-
-    t = v & 0xff000000u;
-    if ((t + 0x80000000u) == 0 || (t = v & 0xff800000u, (t + 0x7f000000u) == 0))
-        return 1;
-    if ((t = v & 0xf8000000u, (t + 0x70000000u) == 0))
-        return 1;
-    if ((t = v & 0xff000000u, (t + 0x40000000u) == 0))
-        return 1;
-    if ((t = v & 0xff800000u, (t + 0x3f000000u) == 0))
-        return 1;
-    if ((t = v & 0xf8000000u, (t + 0x30000000u) == 0))
-        return 1;
-    if ((t = v & 0xffffc000u, (t + 0x20000000u) == 0))
-        return 1;
+    if (((v & 0xff000000u) + 0x80000000u) == 0) return 1;
+    if (((v & 0xff800000u) + 0x7f000000u) == 0) return 1;
+    if (((v & 0xf8000000u) + 0x70000000u) == 0) return 1;
+    if (((v & 0xff000000u) + 0x40000000u) == 0) return 1;
+    if (((v & 0xff800000u) + 0x3f000000u) == 0) return 1;
+    if (((v & 0xf8000000u) + 0x30000000u) == 0) return 1;
+    if (((v & 0xffffc000u) + 0x20000000u) == 0) return 1;
     return 0;
 }
 
@@ -865,6 +857,83 @@ loop:
 done:
     return;
 }
+
+#pragma push
+extern int fn_8037B650(char *);
+char *fn_8037C788(char *self, char *fhd)
+{
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    unsigned int v = (unsigned int)fhd;
+    unsigned int t;
+    char *bhd;
+
+    t = v & 0xff000000;
+    if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
+        ok6 = 0;
+    }
+    if (!ok6 && (t = v & 0xf8000000) == 0x70000000u) {
+        ok5 = 0;
+    }
+    if (!ok5 && (v + 0x40000000u) <= 0x40000000u) {
+        ok4 = 0;
+    }
+    if (!ok4 && (t = v & 0xff800000) == 0x3f000000u) {
+        ok3 = 0;
+    }
+    if (!ok3 && (t = v & 0xf8000000) == 0x30000000u) {
+        ok2 = 0;
+    }
+    if (!ok2 && (t = v & 0xffffc000) == 0x20000000u) {
+        ok1 = 0;
+    }
+    if (!ok1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x23a, lbl_80491CA8 + 0x7f, fhd);
+
+    if (strncmp(fhd, lbl_80491CA8 + 0x1ae, 4) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x242, lbl_80491CA8 + 0x2ae, fhd);
+
+    if (!((unsigned char)fhd[4] == 0xfe && (unsigned char)fhd[5] == 0xff))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x243, lbl_80491CA8 + 0xf5, fhd);
+
+    if (*(unsigned short *)(fhd + 6) != 10)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x244, lbl_80491CA8 + 0x142, fhd);
+
+    bhd = fhd + *(unsigned short *)(fhd + 0xc);
+    if (strncmp(bhd, lbl_80491CA8 + 0x1ae, 4) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x24c, lbl_80491CA8 + 0x2ec, fhd);
+
+    memset(bhd + 0x10, 0, 8);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x10, bhd + 8);
+
+    ok6 = 1; ok5 = 1; ok4 = 1; ok3 = 1; ok2 = 1; ok1 = 1;
+    v = (unsigned int)(bhd + 8);
+    t = v & 0xff000000;
+    if (t == 0x80000000u || (t = v & 0xff800000) == 0x7f000000u) {
+        ok6 = 0;
+    }
+    if (!ok6 && (t = v & 0xf8000000) == 0x70000000u) {
+        ok5 = 0;
+    }
+    if (!ok5 && (t = v & 0xff000000) == 0x40000000u) {
+        ok4 = 0;
+    }
+    if (!ok4 && (t = v & 0xff800000) == 0x3f000000u) {
+        ok3 = 0;
+    }
+    if (!ok3 && (t = v & 0xf8000000) == 0x30000000u) {
+        ok2 = 0;
+    }
+    if (!ok2 && (t = v & 0xffffc000) == 0x20000000u) {
+        ok1 = 0;
+    }
+    if (!ok1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0xa5, lbl_80491CA8 + 0x10, bhd + 8);
+
+    *(int *)(self + 0x1c) += *(unsigned short *)(bhd + 8 + *(unsigned int *)(bhd + 8) + 4);
+    fn_8037B650(bhd + 8);
+    return bhd + 8;
+}
+#pragma pop
 
 #pragma use_lmw_stmw on
 int fn_8037CAAC(char *self, unsigned int id, void *node)
