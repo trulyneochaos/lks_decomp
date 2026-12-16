@@ -29,6 +29,7 @@ extern int fn_80073314(char *, char *);
 extern void OSReport(const char *, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern float lbl_80558B00;
+extern void *__alloca(unsigned int);
 extern char lbl_80498AF0[];
 extern char lbl_80555140[];
 extern char lbl_80460BE4[];
@@ -43,9 +44,9 @@ void *fn_800864FC(void *list, Arg *a, Arg *b, int mode)
     Entry *e;
     char *res;
     int r;
-    int v[3];
     int w;
-    int *p;
+    int v[3];
+    int copy;
 
     if (b->field0 == 0)
         return 0;
@@ -60,7 +61,7 @@ void *fn_800864FC(void *list, Arg *a, Arg *b, int mode)
         e->field1c = 0;
         e->field14 = 0;
         e->field20 = lbl_80558B00;
-        e->field34 = &w;
+        __alloca(0);
         e->field10 = (void *)mode;
     }
     if (e == 0) {
@@ -68,19 +69,28 @@ void *fn_800864FC(void *list, Arg *a, Arg *b, int mode)
         return 0;
     }
 
-    if (e->field10 == 0) {
-        v[2] = a->field4;
-        v[1] = b->field0;
+    if (e->field10 != 0) {
+        goto check;
+    } else {
+        int x = a->field4;
+        int y = b->field0;
+        v[2] = x;
+        v[1] = y;
         res = fn_800730CC((void *)a->field0);
-        r = (int)fn_802F804C(res, &v[1], &v[2], &v[0], 0);
+        r = (int)fn_802F804C(res, &v[0], &v[1], &v[2], 0);
         e->field18 = (void *)r;
+check:
         w = a->field4;
-        if (e->field18 == 0) {
-            return 0;
+        if (!((volatile Entry*)e)->field18) {
+            r = 0;
+        } else {
+            copy = w;
+            r = ((int (*)(void *, void *))(*(void ***)e->field18)[0x30 / 4])(e->field18, &copy);
         }
-        if (((int (*)(void *, void *))(*(void ***)e->field18)[0x30 / 4])(e->field18, &w) == 0) {
+        if (!r) {
             OSReport(lbl_80460BE4 + 0x9c, lbl_80498A30);
-            return 0;
+            e = 0;
+            goto done;
         }
     }
     if (b->field0 == 0)
@@ -114,5 +124,6 @@ void *fn_800864FC(void *list, Arg *a, Arg *b, int mode)
     e->fieldc = (short)a->fieldc;
     e->field20 = a->field10 * lbl_80555158;
     List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(list, e);
+done:
     return e;
 }
