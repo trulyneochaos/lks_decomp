@@ -86,6 +86,7 @@ static int fn_8028CBF8_cnt(void *a4)
     }
     return n;
 }
+#pragma use_lmw_stmw on
 int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned int a6, void *a7)
 {
     S8028CBF8_info info1;
