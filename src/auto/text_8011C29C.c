@@ -66,7 +66,7 @@ void fn_8011C29C(char *self, char *p)
         e = 0;
     } else if (r1 < 4) {
         r3 = fn_8014D0B8(*(int *)(*(int *)(self + 0x10) + 0x10));
-        g = fn_80207C74();
+        fn_80207C74();
         g = fn_80208F20(r0);
         if (g != 0) {
             e = *(unsigned char *)(g + r1 + 0x4c);
