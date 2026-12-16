@@ -84,3 +84,5 @@ int fn_80187230(char *self, Vec3 *a, Vec3 *b)
     }
     return r;
 }
+#pragma push
+#pragma align_natural off
