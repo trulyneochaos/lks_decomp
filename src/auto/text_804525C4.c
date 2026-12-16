@@ -246,8 +246,10 @@ static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 {
     v2sf_ps xy = ((const v2sf_ps *)a)[0];
     v2sf_ps pxy = ((const v2sf_ps *)b)[0];
+    v2sf_ps z = ((const v2sf_ps *)a)[1];
+    v2sf_ps pz = ((const v2sf_ps *)b)[1];
     ((v2sf_ps *)out)[0] = xy - pxy;
-    ((v2sf_ps *)out)[1] = ((const v2sf_ps *)a)[1] - ((const v2sf_ps *)b)[1];
+    ((v2sf_ps *)out)[1] = z - pz;
 }
 
 static inline void VEC3ScalePS(Vec3f *out, const Vec3f *in, float s)
@@ -533,7 +535,7 @@ int IntersectAABB_Ex__Q34nw4r4math7FRUSTUMCFPCQ34nw4r4math4AABB(void *pthis, flo
     Vec3f hi, lo;
     float *pl;
     float *pl2;
-    float dot;
+    float dot, d, e;
     int i;
 
     if (aabb[0] > b[3] || b[0] > aabb[3] || aabb[1] > b[4] || b[1] > aabb[4] ||
@@ -564,13 +566,15 @@ int IntersectAABB_Ex__Q34nw4r4math7FRUSTUMCFPCQ34nw4r4math4AABB(void *pthis, flo
             hi.z = aabb[5];
             lo.z = aabb[2];
         }
-        dot = __fmadds(pl2[1], hi.y, pl2[0] * hi.x);
-        dot = __fmadds(pl2[2], hi.z, dot);
+        d = pl2[1] * hi.y;
+        e = pl2[2];
+        dot = __fmadds(e, hi.z, d);
         dot = pl2[3] + dot;
         if (dot > lbl_8055F8B4)
             return 0;
-        dot = __fmadds(pl2[1], lo.y, pl2[0] * lo.x);
-        dot = __fmadds(pl2[2], lo.z, dot);
+        d = pl2[1] * lo.y;
+        e = pl2[2];
+        dot = __fmadds(e, lo.z, d);
         dot = pl2[3] + dot;
         if (dot > lbl_8055F8B4)
             return 2;
