@@ -18,7 +18,7 @@ static inline int isvalidobj_8036C230(void *obj)
            ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000) ||
            ((mask & 0xFFFFC000) == 0x20000000);
 }
-void *fn_8036C230(char *self, void *obj, void *arg, int a)
+extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
 {
     char *et;
     if (!isvalidobj_8036C230(obj)) {
