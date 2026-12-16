@@ -62,7 +62,7 @@ extern "C" void *fn_8016D5B0(void *self)
         goto end;
     }
     ((T6D5B0 *)lbl_80557850)->unk28 = 0xc000;
-    ((T6D5B0 *)lbl_80557850)->unk24 = ((int (*)(void *, int))((T6D5B0Self *)self)->vt[3])(self, ((T6D5B0 *)lbl_80557850)->unk28) ;
+    ((T6D5B0 *)lbl_80557850)->unk24 = ((Allocator6D5B0 *)self)->allocate(((T6D5B0 *)lbl_80557850)->unk28) ;
     ((void (*)(void *, int, int, int))fn_800728E4)(lbl_80557850, ((T6D5B0 *)lbl_80557850)->unk24, ((T6D5B0 *)lbl_80557850)->unk28, 2);
     q = fn_8007342C(0x90, self);
     ((T6D5B0 *)lbl_80557850)->unk30 = (int *)q;
