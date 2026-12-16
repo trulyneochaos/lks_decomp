@@ -3012,6 +3012,7 @@ void sdpu_build_n_send_error(unsigned char *p_ccb, unsigned short trans_num, uns
     L2CA_DataWrite(*(unsigned short *)(p_ccb + 0x22), p_buf);
 }
 
+typedef struct { unsigned short start; unsigned short end; } TATT_ENT_8041;
 unsigned char *sdpu_extract_attr_seq(unsigned char *p, unsigned short param_len, unsigned short *p_seq)
 {
     unsigned char *p_end;
@@ -3602,11 +3603,11 @@ void __ClearControlBlock(int chan)
     *(long long *)(p + 0x908) = __OSGetSystemTime();
     p[0x910] = 0;
     p[0x8c9] = 0;
+    *(int *)(p + 0x97c) = 0;
     *(int *)(p + 0x8c4) = 0;
     *(int *)(p + 0x974) = 0;
     *(int *)(p + 0x978) = 0;
     *(short *)(p + 0x980) = 0;
-    *(int *)(p + 0x97c) = 0;
     p[0x8c3] = 0xff;
     *(int *)(p + 0x8d8) = 0;
     *(int *)(p + 0x8dc) = 0;
@@ -3650,13 +3651,13 @@ void __ClearControlBlock(int chan)
     memset(*(void **)(p + 0x5f0), 0, *(int *)(p + 0x5f4) * 0x30);
     OSRestoreInterrupts(enabled);
 
-    _extCnt[chan] = 0;
-    _rumbleCnt[chan] = 0;
     _wmb[chan].used = 0;
     _wmb[chan].p_buf = 0;
     _wmb[chan].len = 0;
     _wmb[chan].addr = 0;
     _wmb[chan].callback = 0;
+    _extCnt[chan] = 0;
+    _rumbleCnt[chan] = 0;
 }
 
 void WPADInit(void)
@@ -4940,26 +4941,19 @@ void __a1_30_data_type(int a, unsigned char *data)
     int enabled;
     unsigned char *cb;
     unsigned char *p;
-    int i;
+    int i, j;
 
     enabled = OSDisableInterrupts();
     cb = _wpdcb[(unsigned char)a];
     p = cb + 0xa0 + cb[0x8c8] * 0x60;
-    for (i = 0; i < 0x30; i += 8) {
-        p[i] = 0;
-        p[i+1] = 0;
-        p[i+2] = 0;
-        p[i+3] = 0;
-        p[i+4] = 0;
-        p[i+5] = 0;
-        p[i+6] = 0;
-        p[i+7] = 0;
-    }
-    *p = ((unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f));
+    for (i = 0; i < 6; i++)
+        for (j = 0; j < 8; j++)
+            p[i * 8 + j] = 0;
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
     if (*(unsigned int *)(cb + 0x8b8) == 0) {
         p[0x29] = 0;
     } else {
-        p[0x29] = 0xfc;
+        p[0x29] = -4;
     }
     p[0x28] = cb[0x8c1];
     *(unsigned int *)(cb + 0x848) = data[1] >> 7 & 1;
