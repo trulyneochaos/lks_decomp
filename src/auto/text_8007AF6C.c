@@ -12,7 +12,6 @@ extern char TYPE_NAME__Q34nw4r3g3d6ScnMdl[];
 extern char lbl_80497F78[], lbl_80497F58[], lbl_80497FE8[], lbl_80497FC0[];
 extern char lbl_80497FB0[], lbl_80497F88[];
 extern char lbl_80554F0C, lbl_80555070;
-extern unsigned char lbl_80555068;
 static inline void *AssertObj(void *p)
 {
     if (!p)
