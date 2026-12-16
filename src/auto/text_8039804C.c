@@ -1340,7 +1340,7 @@ void* OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align)
 }
 
 extern void* memcpy(void*, const void*, unsigned long);
-extern void __AIClockInit(int);
+extern int __AIClockInit(int);
 extern unsigned char DSPInitCode_804B2708[];
 typedef unsigned int OSTick;
 extern OSTick OSGetTick(void);
@@ -2450,6 +2450,38 @@ unsigned char* ParseStringW(int type, unsigned char* src, void* out1, void* out2
     return src;
 }
 
+void ExpandFontSheet(unsigned char* sheet, unsigned char* dst, unsigned char* table)
+{
+    unsigned short fmt = *(unsigned short*)(sheet + 0x18);
+    unsigned char* tt = (unsigned char*)table;
+
+    if (fmt == 0) {
+        int count = (*(int*)(sheet + 0x28) < 0 ? *(int*)(sheet + 0x28) + 1 : *(int*)(sheet + 0x28)) >> 1;
+        unsigned char* src = sheet + count - 1;
+        int i;
+
+        for (i = count - 1; i >= 0; i--, src--) {
+            unsigned char c = src[0];
+            dst[i * 2] = (unsigned char)((tt[(c >> 6) & 3] & 0xF0) | (tt[(c >> 4) & 3] >> 4));
+            dst[i * 2 + 1] = (unsigned char)((tt[(c >> 2) & 3] & 0xF0) | (tt[c & 3] >> 4));
+        }
+    } else if (fmt == 2) {
+        int sig = *(int*)(sheet + 0x28);
+        int count = (sig + (sig < 0 ? 3 : 0)) >> 2;
+        unsigned char* src = sheet + count - 1;
+        int i;
+
+        for (i = count - 1; i >= 0; i--, src--) {
+            unsigned char c = src[0];
+            dst[i * 4] = tt[(c >> 6) & 3];
+            dst[i * 4 + 1] = tt[(c >> 4) & 3];
+            dst[i * 4 + 2] = tt[(c >> 2) & 3];
+            dst[i * 4 + 3] = tt[c & 3];
+        }
+    }
+    DCStoreRange(dst, *(int*)(sheet + 0x28));
+}
+
 void ExpandFontSheet(unsigned char*, unsigned char*, unsigned char*);
 int OSInitFont(void* buf)
 {
@@ -2657,6 +2689,82 @@ void __OSInterruptInit(void)
     if (SetInterruptMask((~(old | local) & 0x1D10) >> 4, mask) == 0)
         OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
+}
+
+unsigned int SetInterruptMask(unsigned int mask, unsigned int newMask)
+{
+    unsigned int v;
+
+    switch (__cntlzw(mask)) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        v = 0;
+        if (!(newMask & 0x80000000)) v |= 0x1;
+        if (!(newMask & 0x40000000)) v |= 0x2;
+        if (!(newMask & 0x20000000)) v |= 0x4;
+        if (!(newMask & 0x10000000)) v |= 0x8;
+        if (!(newMask & 0x08000000)) v |= 0x10;
+        *(volatile unsigned short*)0xCC00401C = v;
+        return 0;
+    case 5:
+    case 6:
+    case 7:
+        v = *(volatile unsigned short*)0xCC00500A & ~0x1140;
+        if (!(newMask & 0x08000000)) v |= 0x10;
+        if (!(newMask & 0x04000000)) v |= 0x40;
+        if (!(newMask & 0x02000000)) v |= 0x100;
+        *(volatile unsigned short*)0xCC00500A = v;
+        return 0;
+    case 8:
+        v = *(volatile unsigned int*)0xCD006C00 & ~0x2C000020;
+        if (!(newMask & 0x01000000)) v |= 4;
+        *(volatile unsigned int*)0xCD006C00 = v;
+        return 0;
+    case 9:
+        v = *(volatile unsigned int*)0xCD006800 & ~0x3E00000E;
+        if (!(newMask & 0x00800000)) v |= 1;
+        if (!(newMask & 0x00400000)) v |= 4;
+        if (!(newMask & 0x00200000)) v |= 0x400;
+        *(volatile unsigned int*)0xCD006800 = v;
+        return 0;
+    case 10:
+        v = *(volatile unsigned int*)0xCD006814 & ~0x3E00000E;
+        if (!(newMask & 0x00100000)) v |= 1;
+        if (!(newMask & 0x00080000)) v |= 4;
+        if (!(newMask & 0x00040000)) v |= 0x400;
+        *(volatile unsigned int*)0xCD006814 = v;
+        return 0;
+    case 11:
+        v = *(volatile unsigned int*)0xCD006828 & ~0xF;
+        if (!(newMask & 0x00020000)) v |= 1;
+        if (!(newMask & 0x00010000)) v |= 4;
+        *(volatile unsigned int*)0xCD006828 = v;
+        return 0;
+    case 12:
+    case 13:
+    case 14:
+        v = 0xF0;
+        if (!(newMask & 0x00008000)) v |= 0x800;
+        if (!(newMask & 0x00000080)) v |= 8;
+        if (!(newMask & 0x00000040)) v |= 4;
+        if (!(newMask & 0x00000020)) v |= 2;
+        if (!(newMask & 0x00000010)) v |= 1;
+        if (!(newMask & 0x00000100)) v |= 0x100;
+        if (!(newMask & 0x00000200)) v |= 0x1000;
+        if (!(newMask & 0x00000400)) v |= 0x200;
+        if (!(newMask & 0x00000800)) v |= 0x400;
+        if (!(newMask & 0x00001000)) v |= 0x2000;
+        if (!(newMask & 0x00002000)) v |= 0x4000;
+        *(volatile unsigned int*)0xCC003004 = v;
+        return 0;
+    case 15:
+    case 16:
+        break;
+    }
+    return 1;
 }
 
 unsigned int __OSMaskInterrupts(unsigned int mask)
