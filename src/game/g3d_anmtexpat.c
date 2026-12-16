@@ -971,7 +971,28 @@ extern void fn_802F92A8(void *out, void *arg);
 
 // --- auto/text_80304D7C.c
 #pragma push
-
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+extern void fn_8032E69C(float *p, void *obj, int idx, float f);
+extern char lbl_80498BB4[];
+extern char lbl_80498B98[];
+extern char lbl_80498B88[];
+extern char lbl_804ADDB7[];
+extern char lbl_804ADD9D[];
+extern char lbl_804ADD8C[];
+extern char lbl_804ADD54[];
+extern char lbl_80497136[];
+extern char lbl_8049711C[];
+extern char lbl_80556AA8;
+extern char lbl_80556A40;
+extern char lbl_80556A98;
+extern char lbl_80554F0C;
+extern char lbl_80556AAC;
+extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, int, int);
+extern unsigned short fn_80303FC8(void *);
+extern int fn_80337CD8(void *);
+extern int fn_80337B2C(void *, void **);
+extern void fn_802F92A8(void *out, void *arg);
 #pragma pop
 
 // --- auto/text_8030502C.c
