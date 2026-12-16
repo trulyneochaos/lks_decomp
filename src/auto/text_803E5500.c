@@ -1276,7 +1276,7 @@ int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
 extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
 int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
 
-int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block);
+int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, void* block);
 
 #pragma inline off
 int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
