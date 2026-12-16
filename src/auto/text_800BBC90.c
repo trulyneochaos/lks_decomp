@@ -152,16 +152,17 @@ extern "C" int fn_800BBC90(char *self)
 {
     Camera935E0 *camera;
     void *q;
-    unsigned char b70, b78;
+    float v44[3];
+    unsigned char b78;
+    unsigned char b70;
     int n74;
+    unsigned char out;
     unsigned char t21, t20;
     int t24;
-    unsigned char out;
-    int r44[3];
     float v20[3];
     float v2c[8];
     float v14[3];
-    float v44[3];
+    int r44[3];
     camera = (Camera935E0 *)fn_8005631C(lbl_80557568, *(int *)(self + 0x2c));
     if (camera == 0) {
         OSReport(lbl_8046361D + 0x10e, *(int *)(self + 0x2c));
