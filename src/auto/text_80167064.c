@@ -134,10 +134,3 @@ void fn_80167064(char *self, char *arg, void *arg2)
     }
     return;
 }
-typedef struct {
-    char pad0[0x100];
-    char buf[0x100];
-    char pad1[0x48];
-    char buf2[0x100];
-    char buf3[0x200];
-} Frame80167064;
