@@ -25,6 +25,7 @@ typedef struct Joint_s {
 void *memcpy(void *, const void *, unsigned long);
 
 extern void PSMTXScale(void *, float, float, float);
+extern float lbl_8055ED94;
 extern void PSMTXRotRad(void *, int, float);
 extern void PSMTXConcat(void *, void *, void *);
 extern void PSMTXTransApply(void *, void *, float, float, float);
