@@ -4,18 +4,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-typedef struct {
+struct Obj;
+typedef struct Vtbl {
     u8 pad0[0x1c];
     u32 (*unk1c)();
+    u8 pad2[0x14];
+    u32 (*unk34)(struct Obj*, int, u32);
 } Vtbl;
 
-typedef struct {
+typedef struct Obj {
     Vtbl* vtbl;
 } Obj;
-
-typedef struct {
-    u8 pad0[0x34];
-    u32 (*unk34)(Obj*, int, u32);
-} Vtbl2;
-
-struct Vtbl3;
