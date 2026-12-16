@@ -270,6 +270,26 @@ static inline int IsValidPtrC(const void *p)
            (v & 0xFFFFC000) == 0x20000000;
 }
 #pragma pop
+// --- auto/text_802FB0F0.c
+#pragma push
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_80488FE7[];
+extern void fn_802FA284(void *a, void *b, void *c, void *d);
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+static inline int IsValidPtrZ(const void *p)
+{
+    u32 v = (u32)p;
+    return (v & 0xFF000000) == 0x80000000 || (v & 0xFF800000) == 0x7F000000 ||
+           (v & 0xF8000000) == 0x70000000 || (v & 0xF0000000) == 0x40000000 ||
+           (v & 0xFF800000) == 0x3F000000 || (v & 0xF8000000) == 0x30000000 ||
+           (v & 0xFFFFC000) == 0x20000000;
+}
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma pop
 
 void fn_802FB0F0(void *self, void *arg1, void *arg2, void *arg3, void *arg4)
 {
