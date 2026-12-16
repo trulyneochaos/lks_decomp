@@ -3,6 +3,8 @@
 typedef struct { float x; unsigned short u0; unsigned short u1; unsigned short u2; unsigned short u3; } S;
 typedef struct { double d; } D;
 typedef struct { float x; struct { unsigned short u0, u1, u2, u3; } h; } S2;
+typedef struct { short h[5]; } H10;
+typedef struct { float x; short h[5]; } SH;
 
 void fn_80314160(S *a, S *b, S *c, void *v)
 {
