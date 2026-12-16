@@ -66,7 +66,7 @@ extern int Remove__Q34nw4r3g3d8ScnGroupFUl(void *self, unsigned int idx);
 // --- auto/text_8031C01C.c
 #pragma push
 #pragma optimize_for_size on
-extern void *lbl_80556BF0;
+extern int lbl_80556BF0;
 extern int Insert__Q34nw4r3g3d8ScnGroupFUlPQ34nw4r3g3d6ScnObj(void *self, unsigned int idx, unsigned int *obj);
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
