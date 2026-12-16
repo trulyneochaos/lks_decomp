@@ -331,6 +331,7 @@ void __AXAuxInit(void);
 void __AXClInit(void);
 void __AXOutInit(int);
 extern char lbl_804FA520[];
+#define __AXSetPBDefault(...) __AXSetPBDefault(__VA_ARGS__)
 extern void __AXSyncPBs(unsigned int baseCycles);
 extern void __AXServiceVPB(void* vpb);
 extern void __AXPrintStudio(void);
