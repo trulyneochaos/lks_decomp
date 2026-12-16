@@ -291,6 +291,20 @@ static inline int IsValidPtrZ(const void *p)
     return 1;
 }
 
+static inline int IsValidChk(const void *p)
+{
+    u32 v = (u32)p;
+    int r = 1;
+    if (((v & 0xFF000000) + 0x80000000) != 0) r = 0;
+    if (((v & 0xFF800000) + 0x7F000000) != 0) r = 0;
+    if (((v & 0xF8000000) + 0x70000000) != 0) r = 0;
+    if (((v & 0xF0000000) + 0x40000000) != 0) r = 0;
+    if (((v & 0xFF800000) + 0x3F000000) != 0) r = 0;
+    if (((v & 0xF8000000) + 0x30000000) != 0) r = 0;
+    if (((v & 0xFFFFC000) + 0x20000000) != 0) r = 0;
+    return r;
+}
+
 void *fn_802FB0F0_dummy(void);
 #pragma pop
 #pragma push
