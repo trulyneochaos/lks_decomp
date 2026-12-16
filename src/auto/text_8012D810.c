@@ -28,13 +28,14 @@ typedef struct Self8012D810 {
 } Self8012D810;
 
 typedef float v2sf4 __attribute__((ext_vector_type(4)));
+typedef struct __attribute__((aligned(8))) { float x, y, z, w; } Vec4;
 static inline void vsub(Vec *out, const Vec *a, const Vec *b)
 {
-    ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] - ((const v2sf4 *)b)[0];
+    *(v2sf4 *)out = *(const v2sf4 *)a - *(const v2sf4 *)b;
 }
 static inline void vadd(Vec *out, const Vec *a, const Vec *b)
 {
-    ((v2sf4 *)out)[0] = ((const v2sf4 *)a)[0] + ((const v2sf4 *)b)[0];
+    *(v2sf4 *)out = *(const v2sf4 *)a + *(const v2sf4 *)b;
 }
 
 extern float lbl_8055A710, lbl_8055A714, lbl_8055A718, lbl_8055A71C;
@@ -73,16 +74,15 @@ int fn_8012D810(Self8012D810 *self, Other8012D810 *other)
         res = pos;
         break;
     default:
-        ((v2sf *)&dir)[0] = ((const v2sf *)&other->pos)[0] - ((const v2sf *)&self->pos)[0];
-        ((v2sf *)&dir)[1] = ((const v2sf *)&other->pos)[1] - ((const v2sf *)&self->pos)[1];
+        vsub(&dir, &other->pos, &self->pos);
         if (PSVECMag(&dir) < lbl_8055A71C) {
             res = self->pos;
         } else {
             fn_80072780(&dir, &dir);
-            ((v2sf *)&dir)[0] = ((const v2sf *)&dir)[0] * self->unk_0x40;
-            ((v2sf *)&dir)[1] = ((const v2sf *)&dir)[1] * self->unk_0x40;
-            ((v2sf *)&pos)[0] = ((const v2sf *)&self->pos)[0] + ((const v2sf *)&dir)[0];
-            ((v2sf *)&pos)[1] = ((const v2sf *)&self->pos)[1] + ((const v2sf *)&dir)[1];
+            dir.x *= self->unk_0x40;
+            dir.y *= self->unk_0x40;
+            dir.z *= self->unk_0x40;
+            vadd(&pos, &self->pos, &dir);
             res = pos;
         }
         break;
