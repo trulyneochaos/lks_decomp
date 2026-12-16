@@ -33,7 +33,7 @@ extern void *fn_80056614(void *, s16);
 extern void fn_80051518(void *, int);
 extern void fn_8006759C(void *, void *);
 extern void fn_801470B8(void *);
-extern void fn_80105D74(void *, int);
+extern void fn_80105D74(void *, s16);
 int fn_80146C18(char *self) {
     char *r27 = fn_800651A8();
     void *r31 = lbl_80557800;
