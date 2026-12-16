@@ -45,7 +45,7 @@ void fn_8011C29C(char *self, char *p)
     }
     fn_800B6494(fn_800AEE70(), p, self);
     v = *(int *)(self + 0x10);
-    r3 = fn_80114B00();
+    r0 = fn_8014D0B8(*(int *)(v + 0x10));
     r1 = fn_8011360C(p);
     a = fn_8020CF34();
     fn_80207C74();
