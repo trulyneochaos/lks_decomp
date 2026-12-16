@@ -33,7 +33,8 @@ extern void fn_8019C0B4();
 extern void fn_802192D0();
 extern void fn_80165BF0();
 extern void OSReport();
-extern char *sprintf();
+extern char *sprintf(char *, char *, ...);
+extern int fn_8008FB58(void *, ...);
 void fn_80219380(char *self)
 {
     void *obj, *scene;
