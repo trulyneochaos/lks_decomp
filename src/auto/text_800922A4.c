@@ -16,7 +16,7 @@ typedef struct {
 } Buf800922A4;
 
 extern float lbl_80558CE8;
-extern double lbl_80558D18;
+extern const double lbl_80558D18;
 extern float lbl_80558D20;
 extern float lbl_80558D24;
 extern float lbl_80558D28;
@@ -64,14 +64,10 @@ void fn_800922A4(Obj800922A4 *self, void *arg)
             fn_8030FD7C(&buf);
             u = w;
             v = h;
-            fn_80310628(&buf, lbl_80558CE8,
-                        (float)u - lbl_80558D18, lbl_80558CE8,
-                        (float)v - lbl_80558D18, lbl_80558CE8, lbl_80558D20);
+            fn_80310628(&buf, lbl_80558CE8, (float)u - lbl_80558D18, lbl_80558CE8, (float)v - lbl_80558D18, lbl_80558CE8, lbl_80558D20);
             u = h;
             v = w;
-            fn_803106FC(&buf, lbl_80558CE8,
-                        (float)u - lbl_80558D18,
-                        (float)v - lbl_80558D18, lbl_80558CE8);
+            fn_803106FC(&buf, lbl_80558CE8, (float)u - lbl_80558D18, (float)v - lbl_80558D18, lbl_80558CE8);
             fn_80311080(&buf);
             fn_80311150(&buf);
             fn_80311294(&buf);
@@ -92,32 +88,14 @@ void fn_800922A4(Obj800922A4 *self, void *arg)
             GXSetCurrentMtx(0);
             GXBegin(0x80, 7, 4);
             p = (volatile float *)0xCC008000;
-            *p = lbl_80558D24;
-            *p = lbl_80558D24;
-            *p = lbl_80558D28;
-            *p = b;
-            *p = lbl_80558D24;
-            *p = lbl_80558D28;
-            *p = b;
-            *p = a;
-            *p = lbl_80558D28;
-            *p = lbl_80558D24;
-            *p = a;
-            *p = lbl_80558D28;
+            *p = lbl_80558D24; *p = lbl_80558D24; *p = lbl_80558D28; *p = b;
+            *p = lbl_80558D24; *p = lbl_80558D28; *p = b; *p = a;
+            *p = lbl_80558D28; *p = lbl_80558D24; *p = a; *p = lbl_80558D28;
             GXBegin(0x80, 7, 4);
             p = (volatile float *)0xCC008000;
-            *p = lbl_80558D24;
-            *p = lbl_80558D24;
-            *p = lbl_80558D00;
-            *p = b;
-            *p = a;
-            *p = lbl_80558D00;
-            *p = b;
-            *p = lbl_80558D24;
-            *p = lbl_80558D00;
-            *p = lbl_80558D24;
-            *p = a;
-            *p = lbl_80558D00;
+            *p = lbl_80558D24; *p = lbl_80558D24; *p = lbl_80558D00; *p = b;
+            *p = a; *p = lbl_80558D00; *p = b; *p = lbl_80558D24;
+            *p = lbl_80558D00; *p = lbl_80558D24; *p = a; *p = lbl_80558D00;
         }
         w = self->b;
         h = self->a;
@@ -126,14 +104,10 @@ void fn_800922A4(Obj800922A4 *self, void *arg)
         fn_8030FD7C(&buf);
         u = w;
         v = h;
-        fn_80310628(&buf, lbl_80558CE8,
-                    (float)u - lbl_80558D18, lbl_80558CE8,
-                    (float)v - lbl_80558D18, lbl_80558CE8, lbl_80558D20);
+        fn_80310628(&buf, lbl_80558CE8, (float)u - lbl_80558D18, lbl_80558CE8, (float)v - lbl_80558D18, lbl_80558CE8, lbl_80558D20);
         u = h;
         v = w;
-        fn_803106FC(&buf, lbl_80558CE8,
-                    (float)u - lbl_80558D18,
-                    (float)v - lbl_80558D18, lbl_80558CE8);
+        fn_803106FC(&buf, lbl_80558CE8, (float)u - lbl_80558D18, (float)v - lbl_80558D18, lbl_80558CE8);
         fn_80311080(&buf);
         fn_80311150(&buf);
         fn_80311294(&buf);
@@ -154,21 +128,9 @@ void fn_800922A4(Obj800922A4 *self, void *arg)
         GXSetCurrentMtx(0);
         GXBegin(0xb0, 7, 5);
         p = (volatile float *)0xCC008000;
-        *p = lbl_80558D24;
-        *p = lbl_80558D24;
-        *p = lbl_80558D00;
-        *p = b;
-        *p = lbl_80558D24;
-        *p = lbl_80558D00;
-        *p = b;
-        *p = a;
-        *p = lbl_80558D00;
-        *p = lbl_80558D24;
-        *p = a;
-        *p = lbl_80558D00;
-        *p = lbl_80558D24;
-        *p = lbl_80558D24;
-        *p = lbl_80558D00;
+        *p = lbl_80558D24; *p = lbl_80558D24; *p = lbl_80558D00; *p = b; *p = lbl_80558D24;
+        *p = lbl_80558D00; *p = b; *p = a; *p = lbl_80558D00; *p = lbl_80558D24;
+        *p = a; *p = lbl_80558D00; *p = lbl_80558D24; *p = lbl_80558D24; *p = lbl_80558D00;
     }
     GXSetColorUpdate(1);
 }
