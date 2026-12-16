@@ -135,6 +135,8 @@ typedef struct WPADInfo_8041 {
     unsigned char protocol;
     unsigned char firmware;
 } WPADInfo_8041;
+extern void *memset(void *, int, unsigned long);
+extern void *memcpy(void *, const void *, unsigned long);
 typedef struct WPADControlBlock_8041 {
     unsigned char pad1[0x160];
     signed char head;
@@ -3086,43 +3088,44 @@ int sdpu_is_base_uuid(const unsigned char *arg0)
     return 1;
 }
 
-unsigned char sdpu_compare_uuid_arrays(const void *p_uuid1, unsigned len1, const void *p_uuid2, unsigned len2)
+unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen)
 {
-    unsigned char *pu1 = (unsigned char *)p_uuid1;
-    unsigned char *pu2 = (unsigned char *)p_uuid2;
+    unsigned char *a1 = (unsigned char *)a;
+    unsigned char *b1 = (unsigned char *)b;
+    unsigned char *pu1 = a1, *pu2 = b1;
     unsigned char base[16], tmp[16];
 
-    if (len1 == len2) {
-        if (len1 == 2) {
+    if (alen == blen) {
+        if (alen == 2) {
             return pu1[0] == pu2[0] && pu1[1] == pu2[1];
         }
-        if (len1 == 4) {
+        if (alen == 4) {
             return pu1[0] == pu2[0] && pu1[1] == pu2[1] && pu1[2] == pu2[2] && pu1[3] == pu2[3];
         }
-        return memcmp(pu1, pu2, len1) == 0;
+        return memcmp(pu1, pu2, alen) == 0;
     }
-    if (len1 > len2) {
-        if (len1 == 4) {
+    if (alen > blen) {
+        if (alen == 4) {
             return pu1[0] == 0 && pu1[1] == 0 && pu1[2] == pu2[0] && pu1[3] == pu2[1];
         }
         memcpy(tmp, pu1, 16);
         memcpy(base, sdp_base_uuid, 16);
-        if (len2 == 4) {
-            memcpy(base, pu2, len2);
+        if (blen == 4) {
+            memcpy(base, pu2, blen);
         } else {
-            memcpy(base + 2, pu2, len2);
+            memcpy(base + 2, pu2, blen);
         }
         return memcmp(tmp, base, 16) == 0;
     }
-    if (len1 == 4) {
+    if (alen == 4) {
         return pu2[0] == 0 && pu2[1] == 0 && pu2[2] == pu1[0] && pu2[3] == pu1[1];
     }
     memcpy(base, pu2, 16);
     memcpy(tmp, sdp_base_uuid, 16);
-    if (len1 == 4) {
-        memcpy(tmp, pu1, len1);
+    if (alen == 4) {
+        memcpy(tmp, pu1, alen);
     } else {
-        memcpy(tmp + 2, pu1, len1);
+        memcpy(tmp + 2, pu1, alen);
     }
     return memcmp(tmp, base, 16) == 0;
 }
