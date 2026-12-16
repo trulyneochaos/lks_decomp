@@ -3161,33 +3161,30 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self)
 extern "C" int fn_8043137C(unsigned char *self, int arg, float a, float b, int flags)
 {
     int result = 0;
-    int (*fn)(void *, int);
 
-    if (((int (*)(void *))(*(void ***)self)[1])(self) != 0) {
-        if (((int (*)(void *, float, float))(*(void ***)self)[0x17])(self, a, b) != 0) {
-            if (((int (*)(void *, int))(*(void ***)self)[9])(self, arg) != 0) {
-                ((void (*)(void *, float, float))(*(void ***)self)[0xe])(self, a, b);
-                ((int (*)(void *))(*(void ***)self)[8])(self);
-                ((void (*)(void *, int, int, int))(*(void ***)self)[0xd])(
-                    self, ((int (*)(void *, int))(*(void ***)self)[9])(self, 0), 3, flags);
+    if (((int (*)(unsigned char *))(*(void ***)self)[1])(self) != 0) {
+        if (((int (*)(unsigned char *, float, float))(*(void ***)self)[0x17])(self, a, b) != 0) {
+            if (((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, arg) != 0) {
+                ((void (*)(unsigned char *, float, float))(*(void ***)self)[0xe])(self, a, b);
+                ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
+                ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
+                    self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 3, flags);
             } else {
-                ((void (*)(void *, int, int))(*(void ***)self)[0xa])(self, arg, 1);
-                ((void (*)(void *))(*(void ***)self)[0xb])(self);
-                ((int (*)(void *))(*(void ***)self)[8])(self);
-                ((void (*)(void *, int, int, int))(*(void ***)self)[0xd])(
-                    self, ((int (*)(void *, int))(*(void ***)self)[9])(self, 0), 1, flags);
+                ((void (*)(unsigned char *, int, int))(*(void ***)self)[0xa])(self, arg, 1);
+                ((void (*)(unsigned char *))(*(void ***)self)[0xb])(self);
+                ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
+                ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
+                    self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 1, flags);
                 result = 1;
             }
         }
     }
-    if (result == 0) {
-        if (((int (*)(void *, int))(*(void ***)self)[9])(self, arg) != 0) {
-            ((void (*)(void *, int, int))(*(void ***)self)[0xa])(self, arg, 0);
-            ((void (*)(void *))(*(void ***)self)[0xc])(self);
-            ((int (*)(void *))(*(void ***)self)[8])(self);
-            ((void (*)(void *, int, int, int))(*(void ***)self)[0xd])(
-                self, ((int (*)(void *, int))(*(void ***)self)[9])(self, 0), 2, flags);
-        }
+    if (result == 0 && ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, arg) != 0) {
+        ((void (*)(unsigned char *, int, int))(*(void ***)self)[0xa])(self, arg, 0);
+        ((void (*)(unsigned char *))(*(void ***)self)[0xc])(self);
+        ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
+        ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
+            self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 2, flags);
     }
     return result;
 }
@@ -4040,6 +4037,63 @@ void clrBatteryFlag__Q210homebutton10ControllerFv(int* p)
     sBatteryFlag__Q210homebutton10Controller[i] = 0;
 }
 
+extern int WPADIsSpeakerEnabled(int);
+extern int WPADCanSendStreamData(int);
+extern int WPADSendStreamData(int, void *, int);
+extern int WENCGetEncodeData(int *, int, short *, int, unsigned char *);
+void fn_80433330(void)
+{
+    unsigned char *base = (unsigned char *)spInstance__Q210homebutton9RemoteSpk[0];
+    int i;
+
+    if (base == 0)
+        return;
+    for (i = 0; i < 4; i++, base += 0x68) {
+        if (*(int *)(base + 0x50) == 0)
+            continue;
+        if (!WPADIsSpeakerEnabled(i))
+            continue;
+        {
+            int enabled = OSDisableInterrupts();
+            if (WPADCanSendStreamData(i)) {
+                short buf[40];
+                int n, j, count;
+                short *data;
+                int vol;
+
+                data = *(short **)(base + 0x50);
+                count = *(int *)(base + 0x54) >> 1;
+                if (count > 40)
+                    count = 40;
+                if (count <= 0) {
+                    count = 40;
+                } else {
+                    vol = (signed char)base[0x5d];
+                    for (j = 0; j < count; j++)
+                        buf[j] = (short)((int)data[j] * vol / 100);
+                }
+                n = count;
+                for (; n < 40; n++)
+                    buf[n] = 0;
+                WENCGetEncodeData((int *)(base + 0x30), base[0x5c] == 0, buf, 40, base + 0x8c8);
+                WPADSendStreamData(i, base + 0x8c8, 20);
+                base[0x5c] = 0;
+                base[0x5e] = 0;
+                *(unsigned char **)(base + 0x50) += 0x50;
+                *(int *)(base + 0x54) -= 0x50;
+                if (*(int *)(base + 0x54) <= 0) {
+                    *(int *)(base + 0x58) = -1;
+                    *(int *)(base + 0x50) = 0;
+                }
+            } else {
+                if (++base[0x5e] > 0x3c)
+                    *(int *)(base + 0x50) = 0;
+            }
+            OSRestoreInterrupts(enabled);
+        }
+    }
+}
+
 extern char lbl_804CCCC4[];
 extern char *l2cu_find_lcb_by_bd_addr(void *);
 extern char *l2cu_find_lcb_by_handle(unsigned short);
@@ -4365,6 +4419,7 @@ static char **seqSlotList(char *base, int id)
         return (char **)(base + 0x1433c);
     return (char **)(base + 0x14334);
 }
+static void fn_80433E1C_seqpred(void) { }
 #define seqUnlink(p, s) \
     do { \
         HBMSEQSetState(p, 0); \
