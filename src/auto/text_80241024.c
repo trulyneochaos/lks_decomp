@@ -10,6 +10,10 @@ struct Node {
     unsigned short fieldE;
     unsigned short field10;
 };
+typedef struct Node2 {
+    unsigned short pad;
+    unsigned short field2;
+};
 typedef struct Wrap Wrap;
 struct Wrap {
     void *vtable;
@@ -43,49 +47,48 @@ int fn_80241024(char *self)
     base = (char *)fn_8005FE94(0) + 0x32030;
     fn_80241304(&cur, *(Node **)(self + 0x1c48));
     found = 0;
-    i = (int)cur.tail;
-    for (; i != 0; i = (i + 1) % 33) {
-        if (cur.tail->index == 1) {
+    for (i = 0; (Node *)i != cur.tail; i = (i + 1) % 0x21) {
+        if (cur.head[i].index == 1) {
             memset(&s, 0, 0x18);
-            fn_8023E110(self + 0x1c4c, ((unsigned short *)cur.tail)[7], &s);
+            fn_8023E110(self + 0x1c4c, cur.head[i].cur, &s);
             tag = *(unsigned short *)((char *)s.tail + 0xa);
             if (tag >= 0x1fa4 && tag < 0x2198) {
                 fn_80181F70(base, tag - 0x1f00, 0);
             }
-            fn_8017FFCC(fn_8017FA20(), ((unsigned short *)cur.tail)[8], 1);
+            fn_8017FFCC(fn_8017FA20(), cur.head[i].field10, 1);
             found = 1;
             break;
         }
-        if (cur.tail->index == 2) {
+        if (cur.head[i].index == 2) {
             memset(&s, 0, 0x18);
-            fn_8023E110(self + 0x1c4c, ((unsigned short *)cur.tail)[7], &s);
+            fn_8023E110(self + 0x1c4c, cur.head[i].cur, &s);
             fn_8017FA20();
-            fn_8017FFCC(fn_8017FA20(), ((unsigned short *)cur.tail)[8], 1);
+            fn_8017FFCC(fn_8017FA20(), cur.head[i].field10, 1);
             found = 1;
             break;
         }
-        if (cur.tail->index == 4) {
+        if (cur.head[i].index == 4) {
             memset(&s, 0, 0x18);
-            fn_8023E110(self + 0x1c4c, ((unsigned short *)cur.tail)[7], &s);
+            fn_8023E110(self + 0x1c4c, cur.head[i].cur, &s);
             tag = *(unsigned short *)((char *)s.tail + 0xa);
             if (tag >= 0x1fa4 && tag < 0x2198) {
                 fn_80181F70(base, tag - 0x1f00, -2);
             }
-            fn_8017FFCC(fn_8017FA20(), ((unsigned short *)cur.tail)[8], 1);
+            fn_8017FFCC(fn_8017FA20(), cur.head[i].field10, 1);
             found = 1;
             break;
         }
-        if (cur.tail->index == 5) {
-            *(unsigned short *)(self + 0x6852) = ((unsigned short *)cur.tail)[7];
+        if (cur.head[i].index == 5) {
+            *(unsigned short *)(self + 0x6852) = cur.head[i].cur;
             fn_8017FA20();
-            fn_8017FFCC(fn_8017FA20(), ((unsigned short *)cur.tail)[8], 1);
+            fn_8017FFCC(fn_8017FA20(), cur.head[i].field10, 1);
             found = 1;
             break;
         }
     }
     if (found) {
         s.vtable = lbl_804A7C28;
-        s.count = (int)cur.tail;
+        s.tail = (Node *)(int)cur.tail;
         s.head = cur.head;
         fn_80241368(&nxt, *(Node **)(self + 0x1c48), &s);
         cur.tail = nxt.tail;
