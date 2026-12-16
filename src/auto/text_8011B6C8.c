@@ -15,15 +15,14 @@ extern double lbl_8055A348, lbl_8055A3A0, lbl_8055A3A8;
 
 #pragma push
 #pragma paired on
-typedef float v2sf4 __attribute__((ext_vector_type(4)));
+typedef float v4f_ps __attribute__((ext_vector_type(4)));
 #pragma pop
 #pragma push
 #pragma ppc_ps on
 #pragma paired on
-typedef float v2sf __attribute__((mode(V2SF)));
+typedef float v2sfps __attribute__((mode(V2SF)));
 #pragma pop
-typedef struct { v2sf xy; float z; } __attribute__((aligned(8))) VPadPsa;
-typedef float v2sf4x __attribute__((ext_vector_type(2)));
+typedef struct { v2sfps xy; float z; } __attribute__((aligned(8))) VPadPsa;
 static inline void vadd(void *outp, const void *a, const void *b)
 {
     VPadPsa *o = (VPadPsa *)outp;
@@ -49,35 +48,13 @@ static inline void vcopy(void *outp, const void *a)
     o->xy = s->xy;
     o->z = ((const Vec3 *)a)->z;
 }
-static inline void vsum3(void *outp, void *a, void *b, void *c, float s1, float s2, float s3)
-{
-    Vec3 t1, t2, t3;
-    vcopy(&t1, a);
-    vcopy(&t2, b);
-    vcopy(&t3, c);
-    vscale(&t1, s1);
-    vscale(&t2, s2);
-    vscale(&t3, s3);
-    vadd(&t1, &t1, &t2);
-    vadd(outp, &t1, &t3);
-}
 static inline void vmix3(void *outp, void *a, void *b, void *c, float s1, float s2, float s3)
 {
-    VPadPsa *o = (VPadPsa *)outp;
-    VPadPsa x, y, z;
-    vcopy(&x, a);
-    vcopy(&y, b);
-    vcopy(&z, c);
-    x.xy = x.xy * s1;
-    x.z *= s1;
-    y.xy = y.xy * s2;
-    y.z *= s2;
-    z.xy = z.xy * s3;
-    z.z *= s3;
-    o->xy = x.xy + y.xy;
-    o->z = x.z + y.z;
-    o->xy = o->xy + z.xy;
-    o->z = o->z + z.z;
+    v4f_ps va = *(const v4f_ps *)a;
+    v4f_ps vb = *(const v4f_ps *)b;
+    v4f_ps vc = *(const v4f_ps *)c;
+    v4f_ps r = va * s1 + vb * s2 + vc * s3;
+    *(v4f_ps *)outp = r;
 }
 
 
