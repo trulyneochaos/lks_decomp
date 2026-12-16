@@ -70,13 +70,3 @@ void fn_80300CAC(void *selfp)
         fn_80328B28((unsigned int *)&p, *(char **)((char *)selfp + 0x34) + i * 0x34, t);
     }
 }
-typedef struct {
-    char pad0[0xc];
-    float t;
-    char pad1[0x10];
-    char unk20[0x108];
-    unsigned char *p28;
-    unsigned char *p2c;
-    unsigned char *p30;
-    unsigned char *p34;
-} Obj;
