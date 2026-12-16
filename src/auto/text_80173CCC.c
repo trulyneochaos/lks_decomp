@@ -3,6 +3,7 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 typedef struct Vec80173CCC { float x, y, z; } Vec80173CCC;
+typedef struct Out80173CCC { signed char a, b, c, d; } Out80173CCC;
 
 extern int fn_8016FEB0(void *);
 extern void fn_800D7DB4(void *);
@@ -24,6 +25,7 @@ int fn_80173CCC(char *self)
     int type;
     char buf[0x44];
     int local;
+    Vec80173CCC v;
     float x, y, z;
 
     type = fn_8016FEB0(self);
@@ -31,31 +33,31 @@ int fn_80173CCC(char *self)
     local = -1;
     switch (type) {
     case 0:
+        fn_801813B0(self + 8, &v);
         fn_80173ACC(self + 0x20, &local);
-        fn_801813B0(self + 8, buf + 0x3c);
-        fn_8016F998(self + 0x40);
-        fn_800D7E88(buf, buf + 0x3c, &local, x);
+        x = fn_8016F998(self + 0x40);
+        fn_800D7E88(buf, &v, &local, x);
         fn_800D7CC0(buf);
         break;
     case 10:
         fn_800D7D78();
         break;
     case 100:
+        fn_801813B0(self + 8, &v);
         fn_80173ACC(self + 0x20, &local);
-        fn_801813B0(self + 8, buf + 0x3c);
         x = fn_8016F998(self + 0x40);
         y = fn_8016F998(self + 0x48);
-        fn_800D7F0C(buf, buf + 0x3c, &local, y, x);
+        fn_800D7F0C(buf, &v, &local, x, y);
         fn_800D7CC0(buf);
         break;
     case 20:
+        fn_801813B0(self + 8, &v);
         fn_80173ACC(self + 0x20, &local);
-        fn_801813B0(self + 8, buf + 0x3c);
-        x = fn_8016F998(self + 0x40);
-        fn_801813B0(self + 0x48, buf + 0x18);
-        y = fn_8016F998(self + 0x60);
-        z = fn_8016F998(self + 0x68);
-        fn_800D7F7C(buf, y, x, z, buf + 0x18, &local, 1, 2);
+        z = fn_8016F998(self + 0x40);
+        fn_801813B0(self + 0x48, &v);
+        x = fn_8016F998(self + 0x60);
+        y = fn_8016F998(self + 0x68);
+        fn_800D7F7C(buf, x, z, y, &v, &local, 1, 2);
         fn_800D7CC0(buf);
         break;
     case 110:
