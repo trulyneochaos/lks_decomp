@@ -35,6 +35,7 @@ void fn_8029E01C(char *p, char v) { p[0xec] = v; }
 // --- auto/text_8029E190.c
 #pragma push
 extern char lbl_80481960[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma inline off
 #pragma pop
 
