@@ -13,6 +13,17 @@ static inline float u16_to_float(unsigned short v)
     return (float)(c.d - lbl_8055B1A8);
 }
 
+static inline float u16_to_float_v(unsigned short v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v;
+    return (float)(c.d - lbl_8055B1A8);
+}
+
 extern char lbl_804DE700[];
 extern char lbl_804DE7D8[];
 extern const float lbl_8055B190;
