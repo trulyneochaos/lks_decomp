@@ -22,8 +22,7 @@ struct TableEntry2 {
     unsigned char f10;
     unsigned char f11;
     char pad12[2];
-    unsigned char f14;
-    unsigned char f15;
+    short f14;
     unsigned char f16;
     unsigned char f17;
 };
