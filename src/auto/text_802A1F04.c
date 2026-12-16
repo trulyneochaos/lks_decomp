@@ -6,8 +6,10 @@ typedef struct VTbl {
     int (*f18)(void *, char *, int, int);
 } VTbl;
 typedef struct Obj {
-    char pad[4];
+    void *field0;
     VTbl *vtbl;
+    char pad[4];
+    void *fieldc;
 } Obj;
 
 extern void *fn_8010EB68(void);
@@ -40,6 +42,7 @@ extern char lbl_80481C0F[];
 extern void CPackFile__CPackFile_2(void *self, void *arg);
 extern int CPackFile__GetFileFromPack(void *self, const char *name, void *info);
 extern void __dt__9CPackFileFv(void *self, int flag);
+#pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" int fn_802A1F04(char *self)
 {
@@ -67,16 +70,13 @@ extern "C" int fn_802A1F04(char *self)
         fn_800FDB78(b + 4);
         *(unsigned char *)(self + 0x18) = 4;
         break;
-    case 2:
-    case 3:
-        break;
     case 4: {
         char buf[0x40];
+        Obj *o;
         void *obj;
-        char *p;
         fn_8010DA00(buf);
-        p = (char *)fn_8008B3B8();
-        obj = (void *)(*(int (**)(char *, char *, int, int))(*(char **)p + 0x1c))(p, buf, -1, 0x40);
+        o = (Obj *)fn_8008B3B8();
+        obj = (void *)o->vtbl->f18(o, buf, -1, 0x40);
         *(void **)(self + 0x20) = obj;
         if (obj != 0) {
             fn_800A225C(obj);
@@ -93,8 +93,9 @@ extern "C" int fn_802A1F04(char *self)
                 int i;
                 CPackFile__CPackFile_2(pack, (char *)fn_800A224C(self));
                 for (i = 0; i < *(int *)a; i++) {
-                    char *entry = fn_8010A914(a, i);
+                    char *entry;
                     fn_8010D9B8(buf, i);
+                    entry = fn_8010A914(a, i);
                     if (CPackFile__GetFileFromPack(pack, buf, info) != 0)
                         fn_8010D53C(entry, (void *)info[0], info[1]);
                 }
