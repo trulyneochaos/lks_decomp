@@ -20,6 +20,7 @@ extern void fn_801AD60C(void *self);
 extern void fn_801AD874(void *a, void *b);
 extern const float lbl_8055CB14;
 extern const float lbl_8055CB18;
+extern const float lbl_8055CB15;
 void fn_80249904(char *self, char *arg1)
 {
     switch (*(int *)(self + 0x85c)) {
