@@ -31,6 +31,20 @@ extern float lbl_8055C758, lbl_8055C75C, lbl_8055C760, lbl_8055C764, lbl_8055C76
 extern float lbl_8055C770, lbl_8055C774, lbl_8055C778, lbl_8055C77C, lbl_8055C780, lbl_8055C784;
 extern float lbl_8055C788, lbl_8055C78C;
 
+static inline void vec3sub(const float *a, const float *b, float *dst)
+{
+    dst[0] = a[0] - b[0];
+    dst[1] = a[1] - b[1];
+    dst[2] = a[2] - b[2];
+}
+
+static inline void vec3add(const float *a, const float *b, float *dst)
+{
+    dst[0] = a[0] + b[0];
+    dst[1] = a[1] + b[1];
+    dst[2] = a[2] + b[2];
+}
+
 void fn_80226450(char *self, char *arg)
 {
     char *mgr;
@@ -40,9 +54,10 @@ void fn_80226450(char *self, char *arg)
     V4 rect;
     V3 pos;
     V4 r2;
-    V3 v, a, b;
+    V3 d, a, b;
+    float *p;
     int i, best;
-    float f31, m;
+    float f31;
 
     fn_80226CE0(self, arg);
     fn_802269BC(self, arg);
@@ -52,10 +67,7 @@ void fn_80226450(char *self, char *arg)
     hdl = *(void **)(h + 0x9c);
     fn_80058B9C(*(void **)(*(char **)(arg + 0x10c) + 0x9c), *(int *)((char *)hdl + 0x20));
     fn_80058C04(h, 0);
-    {
-        void *q = *(void **)(h + 0x9c);
-        fn_80310564(&q, lbl_8055C74C, lbl_8055C720, lbl_8055C750, lbl_8055C738);
-    }
+    fn_80310564(&hdl, lbl_8055C74C, lbl_8055C720, lbl_8055C750, lbl_8055C738);
     sm = fn_80056288();
     (*(void (**)(char *, void *))(*(char **)sm + 0x18))(sm, &rect);
     if (!lbl_80557A18) {
@@ -81,30 +93,35 @@ void fn_80226450(char *self, char *arg)
     }
     f31 = lbl_8055C78C;
     best = -1;
+    p = lbl_804DF618;
     for (i = 0; i < 6; i++) {
-        v.x = lbl_804DF618[i * 3] - rect.x;
-        v.y = lbl_804DF618[i * 3 + 1] - rect.y;
-        v.z = lbl_804DF618[i * 3 + 2] - rect.z;
-        m = PSVECMag(&v);
-        if (m < f31) {
+        d.x = p[0] - rect.x;
+        d.y = p[1] - rect.y;
+        d.z = p[2] - rect.z;
+        if (PSVECMag(&d) < f31) {
             best = i;
-            f31 = m;
+            f31 = PSVECMag(&d);
         }
+        p += 3;
     }
-    b.x = lbl_8055C700;
-    b.y = lbl_8055C720;
-    b.z = lbl_8055C700;
     a.x = rect.x;
     a.y = rect.y;
     a.z = rect.z;
-    a.x = a.x + lbl_8055C720 * lbl_804DF618[best * 3];
-    a.y = a.y + lbl_8055C720 * lbl_804DF618[best * 3 + 1];
-    a.z = a.z + lbl_8055C720 * lbl_804DF618[best * 3 + 2];
+    b.x = lbl_8055C700;
+    b.y = lbl_8055C720;
+    b.z = lbl_8055C700;
+    p = &lbl_804DF618[best * 3];
+    a.x = a.x + lbl_8055C720 * p[0];
+    a.y = a.y + lbl_8055C720 * p[1];
+    a.z = a.z + lbl_8055C720 * p[2];
     fn_8031004C(&hdl, &a);
+    a.x = lbl_8055C700;
+    a.y = lbl_8055C720;
+    a.z = lbl_8055C700;
     r2.w = 0.0f;
-    r2.x = a.x;
-    r2.y = a.y;
-    r2.z = a.z;
+    r2.x = rect.x + lbl_8055C720 * p[0];
+    r2.y = rect.y + lbl_8055C720 * p[1];
+    r2.z = rect.z + lbl_8055C720 * p[2];
     fn_803101A0(&hdl, &r2);
     fn_80227034(&pos, self, arg);
     fn_803106FC(*(void **)(h + 0x9c),
