@@ -15,8 +15,9 @@ public:
     virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
     virtual char *getPtr() = 0;
 };
+extern "C" void *lbl_80557568;
 extern "C" {
-    extern void *lbl_80557568;
+    extern void *lbl_80557568_dup;
     extern char *fn_80056288(void *);
     extern char *fn_8011E738(char *);
     extern float fn_803D4D3C(float, float, float);
