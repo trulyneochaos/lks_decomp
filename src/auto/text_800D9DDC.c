@@ -38,6 +38,7 @@ extern int fn_80327CC8(void *);
 #pragma optimize_for_size on
 int fn_800D9DDC(unsigned char *self)
 {
+    char buf[0x20];
     void *obj = fn_8005631C(lbl_80557568, 1);
     unsigned n;
     unsigned i;
@@ -50,7 +51,6 @@ int fn_800D9DDC(unsigned char *self)
     if (obj == 0)
         return 1;
     if (self[0x18] == 0) {
-        char buf[0x20];
         void *q;
 
         fn_80244170(buf, fn_80242FC4(), lbl_80464944 + 0x31);
