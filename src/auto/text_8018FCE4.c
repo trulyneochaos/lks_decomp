@@ -13,6 +13,6 @@ struct S8018FCE4 {
     unsigned char field143C;
     unsigned char field143D;
     char pad143E[2];
-    char field1440[0x14];
+    int field1440[5];
     unsigned char field1451;
 };
