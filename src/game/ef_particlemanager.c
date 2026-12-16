@@ -323,42 +323,36 @@ static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, 
     int r7 = 1;
     int r6 = 1;
     int r5 = 1;
+    int ok;
 
-    if ((signed int)((a & 0xFF000000) + 0x80000000u) < 0)
-        goto chk2;
-    r10 = 0;
-chk2:
-    if (r10 != 0)
-        goto chk3;
-    if ((signed int)((a & 0xF8000000) + 0x70000000u) < 0)
-        goto chk3;
+    ok = ((a & 0xFF000000) + 0x80000000u) == 0 || ((a & 0xFF800000) + 0x7F000000u) == 0;
+    if (!ok)
+        r10 = 0;
+    ok = ((a & 0xF8000000) + 0x70000000u) == 0 || ((a & 0xFF000000) + 0x40000000u) == 0;
+    if (ok)
+        goto chk4;
     r9 = 0;
-chk3:
-    if (r9 != 0)
-        goto chk4;
-    if ((signed int)((a & 0xFF000000) + 0x40000000u) < 0)
-        goto chk4;
-    r8 = 0;
 chk4:
-    if (r8 != 0)
+    if (r9 != 0)
         goto chk5;
-    if ((signed int)((a & 0xFF800000) + 0x3F000000u) < 0)
-        goto chk5;
-    r7 = 0;
+    ok = ((a & 0xFF800000) + 0x3F000000u) == 0;
+    if (!ok)
+        r8 = 0;
 chk5:
-    if (r7 != 0)
+    if (r8 != 0)
         goto chk6;
-    if ((signed int)((a & 0xF8000000) + 0x30000000u) < 0)
-        goto chk6;
-    r6 = 0;
+    ok = ((a & 0xF8000000) + 0x30000000u) == 0;
+    if (!ok)
+        r7 = 0;
 chk6:
-    if (r6 != 0)
+    if (r7 != 0)
         goto chk7;
-    if ((signed int)((a & 0xFFFFC000) + 0x20000000u) < 0)
-        goto chk7;
-    r5 = 0;
+    ok = ((a & 0xFFFFC000) + 0x20000000u) == 0;
+    if (!ok)
+        r6 = 0;
 chk7:
-    if (r5 == 0)
+    (void)r5;
+    if (r6 == 0)
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, line, msg, val);
 }
 
