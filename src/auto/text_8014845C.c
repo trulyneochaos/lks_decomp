@@ -4,6 +4,13 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
+#pragma cplusplus on
+struct VObj8014845C {
+    virtual void v0();
+    virtual void v4();
+};
+#pragma cplusplus reset
+
 extern short lbl_8055AA38;
 extern float lbl_8055A928;
 extern float lbl_8055A92C;
@@ -34,18 +41,21 @@ void fn_8014845C(char *self, void *obj, void *arg, void *heap)
     int i;
     void *o;
     void *mo;
+    void *mt;
+    char *p;
+    char *q;
+    char *s;
 
     *(void **)self = &lbl_8049F968;
-    *(short *)(self + 0x4) = 0;
-    *(short *)(self + 0x6) = 0;
-    *(short *)(self + 0x8) = 0;
-    *(short *)(self + 0xa) = 0;
-    *(short *)(self + 0xc) = 0;
-    *(short *)(self + 0xe) = 0;
-    *(short *)(self + 0x10) = 0;
-    *(short *)(self + 0x12) = 0;
-    *(short *)(self + 0x14) = 0;
-    *(short *)(self + 0x16) = 0;
+    p = self + 4;
+    q = self + 0x14;
+    do {
+        *(short *)p = 0;
+        *(short *)(p + 2) = 0;
+        *(short *)(p + 4) = 0;
+        *(short *)(p + 6) = 0;
+        p += 0x10;
+    } while (p < q);
     *(short *)(self + 0x18) = 0;
     *(short *)(self + 0x1a) = 0;
     *(void **)self = &lbl_804A1138;
@@ -62,31 +72,37 @@ void fn_8014845C(char *self, void *obj, void *arg, void *heap)
     if (o != 0) {
         fn_8013227C(o, obj, ((short (*)(void *))(*(void ***)obj)[0x10 / 4])(obj), heap);
     } else {
-        fn_8007347C(o, heap);
+        fn_8007347C(0, heap);
         fn_803C7660(0, 0, 0);
     }
     *(void **)(self + 0x34) = o;
     fn_800728C0(self + 0x33c);
     fn_800728E4(self + 0x33c,
         ((void *(*)(void *, int))(*(void ***)arg)[0xc / 4])(arg, 0x700), 0x700, 2);
-    fn_80073114(self + 0x33c, 0x10);
+    fn_80073114(self + 0x33c, (signed char)0x10);
     fn_802CCA40(self + 0x308);
     fn_802CCCB8(self + 0x308, self + 0x33c);
     fn_802BE320(self + 0x364, self + 0x33c);
-    *(int *)(self + 0x20) = *(int *)(self + 0x20) | -1;
+    *(int *)(self + 0x20) |= -1;
     *(int *)(self + 0x384) = -1;
     *(float *)(self + 0x388) = lbl_8055A928;
-    self[0x38c] = 0;
-    fn_801486DC(self);
-    fn_80149A88(self);
-    mo = *(void **)(self + 0x28);
-    i = ((short (*)(void *))(*(void ***)mo)[0x10 / 4])(mo);
-    fn_80150628(self + 0x5c, i);
-    fn_80152B98(self + 0x2dc, (short)i);
-    for (i = 0; i < (int)lbl_8055A808; i++) {
-        *(int *)(self + 0x3a4 + i * 8) = 0;
+    s = self;
+    *(unsigned char *)(s + 0x38c) = 0;
+    fn_801486DC(s);
+    fn_80149A88(s);
+    mo = *(void **)(s + 0x28);
+    fn_80150628(s + 0x5c, ((short (*)(void *))(*(void ***)mo)[0x10 / 4])(mo));
+    mt = *(void **)(s + 0x28);
+    fn_80152B98(s + 0x2dc, ((short (*)(void *))(*(void ***)mt)[0x10 / 4])(mt));
+    p = s + 0x3a4;
+    q = p + (int)lbl_8055A808 * 8;
+    if (p < q) {
+        do {
+            *(void **)p = 0;
+            p += 8;
+        } while (p < q);
     }
-    *(float *)(self + 0x3a0) = lbl_8055A92C;
-    memset(self + 0x3a4, 0, 4);
-    memset(self + 0x3a8, 0, 4);
+    *(float *)(s + 0x3a0) = lbl_8055A92C;
+    memset(s + 0x3a4, 0, 4);
+    memset(s + 0x3a8, 0, 4);
 }
