@@ -1,8 +1,15 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma optimize_for_size on
+struct Res;
+struct Obj;
+typedef struct ObjVT {
+  char pad[0x88];
+  struct Res *(*get)(struct Obj *, char *, int);
+} ObjVT;
+
 typedef struct Obj {
-  void **vtbl;
+  ObjVT *vtbl;
 } Obj;
 
 typedef struct Color4 {
@@ -43,43 +50,38 @@ extern char lbl_804AE1F8[];
 extern char lbl_804AE242[];
 extern char lbl_804AE222[];
 extern void dtor_802FFB60(void *, int);
-int *fn_802FF8D4(Obj *self, int **out, int arg)
+void fn_802FF8D4(Obj *self, Dst **out, int arg)
 {
   char tmp[16];
-  int *res;
+  Res *res;
   int v;
   float f1, f2;
-  unsigned char b0, b1, b2, b3;
+  Color4 col;
+  Dst *o;
   if (!fn_802FF8D4_IsValid((unsigned int)self))
     Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x5b0, lbl_804896EB + 0xf, self);
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x5b1, lbl_804896EB + 0x441);
   *(int *)(tmp + 0xc) = -1;
-  res = ((int *(*)(Obj *, char *, int))(*(void ***)self)[0x88 / 4])(self, tmp, arg);
-  v = *res;
+  res = ((Res *(*)(Obj *, char *, int))(*(void ***)self)[0x88 / 4])(self, tmp, arg);
+  v = res->id;
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AE1EE, 0x41, lbl_804AE1CE);
-  if (*out) **out = v;
-  f2 = ((float *)res)[2];
-  f1 = ((float *)res)[1];
+  o = *out;
+  if (o) o->id = v;
+  f2 = res->y;
+  f1 = res->x;
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AE218, 0x4b, lbl_804AE1F8);
-  if (*out) {
-    ((float *)*out)[1] = f1;
-    ((float *)*out)[2] = f2;
+  o = *out;
+  if (o) {
+    o->x = f1;
+    o->y = f2;
   }
-  b0 = ((unsigned char *)res)[0xc];
-  b1 = ((unsigned char *)res)[0xd];
-  b2 = ((unsigned char *)res)[0xe];
-  b3 = ((unsigned char *)res)[0xf];
+  col = res->col;
   if (*out == 0)
     Panic__Q24nw4r2dbFPCciPCce(lbl_804AE242, 0x63, lbl_804AE222);
-  if (*out) {
-    ((unsigned char *)*out)[0x14] = b0;
-    ((unsigned char *)*out)[0x15] = b1;
-    ((unsigned char *)*out)[0x16] = b2;
-    ((unsigned char *)*out)[0x17] = b3;
-  }
+  o = *out;
+  if (o) o->col = col;
   dtor_802FFB60(tmp, -1);
-  return res;
 }
