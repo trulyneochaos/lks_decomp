@@ -17,9 +17,14 @@ static inline float getArgF(int* q)
     if (type == 1) {
         return *(float*)(q + 1);
     } else {
-        NameTbl t = lbl_80473358;
+        const NameTbl* tp = &lbl_80473358;
+        const char* t[4];
         char buf[0x40];
-        sprintf(buf, lbl_8049D6D8, t.n[type]);
+        t[0] = tp->n[0];
+        t[1] = tp->n[1];
+        t[2] = tp->n[2];
+        t[3] = tp->n[3];
+        sprintf(buf, lbl_8049D6D8, t[type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
@@ -44,9 +49,11 @@ int fn_801E4384(int* self, int mode)
     if (self[0] == 3 && self[1] != 0) {
         ok = 1;
     }
-    if (ok && *(int*)self[1] == 1) {
-        *(float*)(self[1] + 4) = v;
-        return 1;
+    if (ok) {
+        if (*(int*)self[1] == 1) {
+            *(float*)(self[1] + 4) = v;
+            ok = 1;
+        }
     }
-    return 0;
+    return ok;
 }
