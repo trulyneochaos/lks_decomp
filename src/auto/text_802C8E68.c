@@ -8,7 +8,11 @@ extern float lbl_8055DA74;
 extern float lbl_8055DA78;
 extern float lbl_8055DAB4;
 extern int lbl_805567B8;
-extern unsigned char lbl_804845F0[][8];
+typedef struct {
+    int value;
+    char *name;
+} Entry_802C8E68;
+extern Entry_802C8E68 lbl_804845F0[];
 extern void fn_800651A8(void);
 extern int fn_800683D8(void);
 extern int fn_80068394(void);
@@ -26,7 +30,9 @@ int fn_802C8E68(char *self)
     int r31 = 0;
     int r30 = -1;
     int r28;
+    int r26;
     int r29;
+    int i;
     float f;
 
     if (*(unsigned char *)(self + 0x40)) {
@@ -46,7 +52,8 @@ int fn_802C8E68(char *self)
                 }
             }
         } else if (*(int *)(self + 0x3c) == 0x13) {
-            r31 = 0x13;
+            r26 = *(int *)(self + 0x3c);
+            r31 = r26;
             fn_8015865C();
             if (fn_80247484(0) != 0) {
                 r31 = 0;
@@ -93,7 +100,7 @@ int fn_802C8E68(char *self)
             r30 = fn_801B6320();
             switch (r30) {
             case 0:
-                if (*(unsigned int *)(self + 0x31010) != 0) {
+                if (*(unsigned int *)(self + 0x31010) != 3) {
                     r31 = 0x12;
                 }
                 break;
@@ -112,7 +119,6 @@ int fn_802C8E68(char *self)
             case 13: r31 = 13; break;
             }
             if (r30 != lbl_805567B8) {
-                int i;
                 r28 = -1;
                 for (i = 0; i < 15; i++) {
                     if (r30 == *(int *)(lbl_804845F0 + i * 8)) {
