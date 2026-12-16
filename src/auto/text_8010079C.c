@@ -20,6 +20,16 @@ extern void fn_8012A2FC(void *);
 extern void fn_800F59EC(void *);
 extern void fn_800A570C(void *);
 extern void fn_8009A864(void *);
+static void fn_8010079C_b(char *p)
+{
+    char *q;
+    unsigned int i;
+    q = p + 0x364;
+    for (i = 0; i < 8; i++, q += 0xc4) {
+        fn_8012A2FC(q);
+        ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
+    }
+}
 static void fn_8010079C_a(char *p, char *q)
 {
     fn_8012A2FC(q);
@@ -39,6 +49,8 @@ struct Obj {
 };
 void fn_8010079C(char *p)
 {
+    char *q;
+    unsigned int i;
     fn_800728C0(p + 0x6c);
     *(int *)(p + 0x90) = 0;
     fn_8018B8DC(p + 0x94);
@@ -54,16 +66,15 @@ void fn_8010079C(char *p)
     fn_800FBBA4(p + 0x34c);
     *(unsigned char *)(p + 0xbc) = 0;
     *(float *)(p + 0x984) = lbl_8055A190;
-    {
-        unsigned int i;
-        char *q = p + 0x364;
-        for (i = 0; i < 8; i++, q += 0xc4)
-            fn_8010079C_a(p, q);
+    q = p + 0x364;
+    for (i = 0; i < 8; i++, q += 0xc4) {
+        fn_8012A2FC(q);
+        ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
     }
     fn_800F59EC(p + 0x9b8);
     fn_800A570C(p + 0xa04);
     fn_8009A864(p + 0x988);
     *(int *)(p + 0x9b0) = 0;
     *(unsigned char *)(p + 0xa3) = 1;
-    *(int *)(p + 0xa4c) &= ~1;
+    *(int *)(p + 0xa4c) &= ~2;
 }
