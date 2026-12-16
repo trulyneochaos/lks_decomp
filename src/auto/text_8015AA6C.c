@@ -61,9 +61,9 @@ static inline void release_slot(char *self, int k)
         *(void **)(entry + 0x48c) = 0;
     }
     if (*(char **)(entry + 0x41c)) {
-        if (!(amba + 0x760))
+        if (!(amba + 0x8c4))
             Panic__Q24nw4r2dbFPCciPCce(lbl_804985B0, 0x233, lbl_8049858C);
-        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(entry + 0x41c) + 12, amba + 0x75c);
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(entry + 0x41c) + 12, amba + 0x8c0);
         fn_8007347C(*(void **)(entry + 0x41c), self + 0x1068);
         *(void **)(entry + 0x41c) = 0;
     }
