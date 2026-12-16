@@ -47,7 +47,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 #pragma pop
 extern void fn_802F89E0(float *p, float x);
-extern void fn_8030502C(void *self);
+extern void fn_8030502C(unsigned char *self);
 
 // --- auto/text_803017F8.c
 #pragma push
@@ -526,27 +526,25 @@ extern void fn_8030502C(void *self);
 extern void fn_8032E69C(float *p, void *obj, int idx, float f);
 extern float lbl_80556A68;
 extern "C" int __fpclassifyf(float);
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma inline_depth off
 void fn_80304378(unsigned char *self, float f)
 {
-    unsigned long v = (unsigned long)self;
-    float fv = f;
-    int ok;
-    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-          ((v & 0xFFFFC000) == 0xE0000000))) {
+    int ok = 0;
+    if (!IsValidPtr76(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x265, lbl_80489DFF + 0x12, (const char *)self);
+    if (__fpclassifyf(f) > 2) {
+        if (__fpclassifyf(f) != 1)
+            ok = 1;
     }
-    ok = (__fpclassifyf(fv) > 2) && (__fpclassifyf(fv) != 1);
     if (!ok) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x266, lbl_80489DFF + 0x297, 0);
     }
-    fn_802F89E0((float *)(self + 0x18), fv);
-    if (*(int *)(self + 0x30) != 0) {
+    fn_802F89E0((float *)(self + 0x18), f);
+    if (*(int *)(self + 0x30) != 0)
         fn_8030502C(self);
-    }
 }
-
 float fn_803044EC(unsigned char *p);
 float fn_80304500(unsigned char *self)
 {
