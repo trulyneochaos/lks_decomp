@@ -657,11 +657,21 @@ float fn_803072E4(unsigned char *self)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+struct TexSrtVNode {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8(float);
+};
 extern "C" void fn_80307438(unsigned char *self, float v)
 {
     int ok = 0;
     int i;
-    typedef void (*Vfn)(void *, float);
     if (!IsValidPtrIfY(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x130, lbl_8048A4CF + 0x12, self);
     ok = 0;
@@ -674,10 +684,8 @@ extern "C" void fn_80307438(unsigned char *self, float v)
     }
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
         unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
-        if (obj) {
-            Vfn *vtbl = *(Vfn **)obj;
-            vtbl[10](obj, v);
-        }
+        if (obj)
+            (*(void (**)(unsigned char *, float))((char *)*(void **)obj + 0x28))(obj, v);
     }
 }
 #pragma cplusplus reset
