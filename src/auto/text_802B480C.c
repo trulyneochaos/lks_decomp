@@ -78,7 +78,7 @@ int fn_802B480C(Data802B480C *data, u32 *out, In802B480C *in)
     u16 p0[2];
     u16 x0[2];
     u16 x1[2];
-    u16 t0, t1;
+    u32 t0, t1;
 
     mode = in->unk_0;
     idx = in->unk_2;
