@@ -861,6 +861,14 @@ static inline int IsValidPtrTop2(const void *p)
            ((v & 0xFFFFC000) == 0xE0000000);
 }
 #define IsValidPtrTop IsValidPtrTop2
+static inline int IsValidPtr40(const void *p)
+{
+    unsigned int v = (unsigned int)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80304378.c
