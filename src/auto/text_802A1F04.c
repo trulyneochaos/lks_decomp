@@ -70,6 +70,9 @@ extern "C" unsigned char fn_802A1F04(char *self)
         fn_800FDB78(b + 4);
         *(unsigned char *)(self + 0x18) = 4;
         break;
+    case 2:
+    case 3:
+        break;
     case 4: {
         char buf[0x40];
         Obj *o;
