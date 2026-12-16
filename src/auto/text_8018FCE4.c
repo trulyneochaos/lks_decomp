@@ -47,10 +47,8 @@ extern float lbl_8055B234;
 extern float lbl_8055B238;
 extern double lbl_8055B240;
 extern char lbl_8046E180[];
-static float sub_d(float a, float b) {
-    double da = a;
-    double db = b;
-    return (float)(da - db);
+static double sub_d(double a, double b) {
+    return a - b;
 }
 
 void fn_8018FCE4(struct S8018FCE4 *self) {
