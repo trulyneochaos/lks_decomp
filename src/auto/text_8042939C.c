@@ -20,6 +20,15 @@ extern float lbl_8055F7D4;
 extern float lbl_8055F7D8;
 extern float lbl_8055F7DC;
 extern double sqrt(double x);
+extern float kp_fs_fstick_min;
+extern float kp_fs_fstick_max;
+extern float kp_cl_stick_min;
+extern float kp_cl_stick_max;
+extern int kp_cl_trigger_min;
+extern int kp_cl_trigger_max;
+extern int kp_stick_clamp_cross;
+extern void clamp_stick_circle(float *out, int x, int y, int deadzone, int max);
+extern void clamp_stick_cross(float *self, int x, int y, int min, int max);
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -3100,8 +3109,8 @@ void fn_80429660(int idx, float a, float b)
 void reset_kpad(unsigned char *self)
 {
     float *p = (float *)self;
-    unsigned char *b;
-    int i;
+    unsigned char *b, *end;
+    unsigned int i;
     unsigned short mask;
     unsigned short ct;
     float f5, f6, f2, f0, f1;
@@ -3182,15 +3191,23 @@ void reset_kpad(unsigned char *self)
     *(unsigned short *)(self + 0x4c8) = ct;
     *(unsigned short *)(self + 0x10c) = 0;
 
+    end = self + 0xc4;
     b = self + 0xe8;
-    for (i = 0; i < 10; i++) {
-        *(signed char *)(b + 8) = -1;
+    for (i = 10; i != 0; ) {
+        b--;
+        b[8] = (unsigned char)-1;
         b -= 0xc;
+        b++;
+        i--;
     }
     b = self + 0x100;
-    for (i = 0; i < 3; i++) {
-        *(signed char *)(b + 8) = -1;
+    end = self + 0xf4;
+    for (i = 3; i != 0; ) {
+        b--;
+        b[8] = (unsigned char)-1;
         b -= 0xc;
+        b++;
+        i--;
     }
 
     self[0x10f] = 0;
@@ -3416,7 +3433,7 @@ extern float kp_err_first_inpr;
 extern float kp_err_dist_max;
 int select_2obj_first(char *self)
 {
-    float best, nx, ny, len, r, vwx, vwy, vw2x, vw2y, rx, ry, d;
+    float best, nx, ny, len, r, vwx, vwy, vw2x, rx, ry, d;
     char *a, *b, *end;
     char *p1, *p2;
 
@@ -3434,15 +3451,15 @@ int select_2obj_first(char *self)
             len = sqrt(nx * nx + ny * ny);
             vwx = *(float *)(self + 0xb0);
             vwy = *(float *)(self + 0xb4);
-            vw2x = *(float *)(self + 0x510);
-            vw2y = *(float *)(self + 0x514);
             r = lbl_8055F7D4 / len;
             nx = nx * r;
             ny = ny * r;
-            vw2x = vw2x * r;
             rx = vwx * nx + vwy * ny;
             ry = vwy * nx - vwx * ny;
-            if (vw2x == vw2y)
+            vw2x = *(float *)(self + 0x510) * r;
+            if (vw2x < *(float *)(self + 0x514))
+                continue;
+            if (!(vw2x <= *(float *)(self + 0x514)))
                 continue;
             if (vw2x == kp_err_dist_max)
                 continue;
@@ -3451,9 +3468,8 @@ int select_2obj_first(char *self)
                 d = -d;
                 if (d > best)
                     continue;
-            } else {
-                if (d > best)
-                    continue;
+            } else if (d > best) {
+                continue;
             }
             best = d;
             p1 = b;
@@ -3462,12 +3478,21 @@ int select_2obj_first(char *self)
     }
     if (best == kp_err_first_inpr)
         return 0;
-    *(float *)(self + 0xf4) = *(float *)(p1 + 0);
-    *(float *)(self + 0xf8) = *(float *)(p1 + 4);
-    *(float *)(self + 0xfc) = *(float *)(p1 + 8);
-    *(float *)(self + 0x100) = *(float *)(p2 + 0);
-    *(float *)(self + 0x104) = *(float *)(p2 + 4);
-    *(float *)(self + 0x108) = *(float *)(p2 + 8);
+    {
+        unsigned int *dst = (unsigned int *)(self + 0xf4);
+        unsigned int *src = (unsigned int *)p1;
+        unsigned int v0 = src[0];
+        unsigned int v1 = src[1];
+        dst[0] = v0;
+        dst[1] = v1;
+        dst[2] = src[2];
+        src = (unsigned int *)p2;
+        v0 = src[0];
+        v1 = src[1];
+        dst[3] = v0;
+        dst[4] = v1;
+        dst[5] = src[2];
+    }
     return 2;
 }
 
@@ -3619,6 +3644,55 @@ void clamp_stick_circle(float *out, int x, int y, int deadzone, int max)
         float scale = (len - fmin) / (fmax - fmin) / len;
         out[0] = dx * scale;
         out[1] = dy * scale;
+    }
+}
+
+void clamp_stick_cross(float *self, int x, int y, int min, int max)
+{
+    if (x < 0) {
+        if (-x <= min) {
+            self[0] = lbl_8055F7C0;
+        } else if (-x >= max) {
+            self[0] = lbl_8055F7D4;
+        } else {
+            self[0] = (float)(-(x + min)) / (float)(max - min);
+            self[0] = -self[0];
+        }
+    } else {
+        if (x <= min) {
+            self[0] = lbl_8055F7C0;
+        } else if (x >= max) {
+            self[0] = lbl_8055F7D4;
+        } else {
+            self[0] = (float)(x - min) / (float)(max - min);
+        }
+    }
+    if (y < 0) {
+        if (-y <= min) {
+            self[1] = lbl_8055F7C0;
+        } else if (-y >= max) {
+            self[1] = lbl_8055F7D4;
+        } else {
+            self[1] = (float)(-(y + min)) / (float)(max - min);
+            self[1] = -self[1];
+        }
+    } else {
+        if (y <= min) {
+            self[1] = lbl_8055F7C0;
+        } else if (y >= max) {
+            self[1] = lbl_8055F7D4;
+        } else {
+            self[1] = (float)(y - min) / (float)(max - min);
+        }
+    }
+    {
+        float len;
+        len = self[0] * self[0] + self[1] * self[1];
+        if (len > lbl_8055F7D4) {
+            len = (float)sqrt(len);
+            self[0] = self[0] / len;
+            self[1] = self[1] / len;
+        }
     }
 }
 
