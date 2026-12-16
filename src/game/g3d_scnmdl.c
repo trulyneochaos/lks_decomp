@@ -13,7 +13,7 @@
 
 // --- auto/text_80319F8C.c
 #pragma push
-
+extern char lbl_80556BEC[];
 #pragma pop
 
 // --- auto/text_8031A2D4.c
@@ -89,47 +89,51 @@ extern int fn_80337518(int *, int);
 extern void fn_8033AF60(void *, void *);
 extern void fn_8031E1B4(char *, void *);
 extern void G3dProc8031B1C4(void *, int, int, void *);
-int fn_8031B1C4(int self, void *obj)
+int fn_8031B1C4(int self, struct ScnObj8031B1C4 *obj)
 {
     if (obj == 0)
         return 0;
-    if (*(void **)(self + 0x13c) == obj) {
-        G3dProc8031B1C4(obj, 0x10003, 0, (void *)self);
-        *(void **)(self + 0x13c) = 0;
+    if (*(struct ScnObj8031B1C4 **)(self + 0x13c) == obj) {
+        struct ScnObj8031B1C4 *o = *(struct ScnObj8031B1C4 **)(self + 0x13c);
+        (*(void (**)(struct ScnObj8031B1C4 *, int, int, void *))(*(char **)o + 0xc))(o, 0x10003, 0, (void *)self);
+        *(int *)(self + 0x13c) = 0;
         if ((*(unsigned int *)(self + 0x188) & 1) == 0) {
             *(unsigned int *)(self + 0x148) |= 1;
             return 1;
         }
     }
     if (*(char **)(self + 0x17c) != 0) {
-        unsigned int n = fn_803371E4((int *)(self + 0xec));
+        int counts = *(int *)(self + 0xec);
+        int n = fn_803371E4(&counts);
         unsigned int i;
-        char *p = *(char **)(self + 0x17c);
         for (i = 0; i < n; i++) {
-            void *v = (void *)fn_80337158((int *)(self + 0xec), i);
-            if ((unsigned int)v != *(unsigned int *)(p + i * 4)) {
+            int counts2 = *(int *)(self + 0xec);
+            void *v = (void *)fn_80337158(&counts2, i);
+            if ((unsigned int)v != *(unsigned int *)(*(char **)(self + 0x17c) + i * 4)) {
                 fn_8033AB48(&v, (void *)self);
             }
         }
     }
     if (*(char **)(self + 0x180) != 0) {
-        unsigned int n = fn_803373C4((int *)(self + 0xec));
+        int counts = *(int *)(self + 0xec);
+        int n = fn_803373C4(&counts);
         unsigned int i;
-        char *p = *(char **)(self + 0x180);
         for (i = 0; i < n; i++) {
-            void *v = (void *)fn_80337338((int *)(self + 0xec), i);
-            if ((unsigned int)v != *(unsigned int *)(p + i * 4)) {
+            int counts2 = *(int *)(self + 0xec);
+            void *v = (void *)fn_80337338(&counts2, i);
+            if ((unsigned int)v != *(unsigned int *)(*(char **)(self + 0x180) + i * 4)) {
                 fn_8033AD48(&v, (void *)self);
             }
         }
     }
     if (*(char **)(self + 0x184) != 0) {
-        unsigned int n = fn_803375A4((int *)(self + 0xec));
+        int counts = *(int *)(self + 0xec);
+        int n = fn_803375A4(&counts);
         unsigned int i;
-        char *p = *(char **)(self + 0x184);
         for (i = 0; i < n; i++) {
-            void *v = (void *)fn_80337518((int *)(self + 0xec), i);
-            if ((unsigned int)v != *(unsigned int *)(p + i * 4)) {
+            int counts2 = *(int *)(self + 0xec);
+            void *v = (void *)fn_80337518(&counts2, i);
+            if ((unsigned int)v != *(unsigned int *)(*(char **)(self + 0x184) + i * 4)) {
                 fn_8033AF60(&v, (void *)self);
             }
         }
