@@ -12,17 +12,14 @@ public:
     virtual void vf6(float *);
     virtual void vf7(float *);
     virtual void vf8(float *);
-    virtual void vf12();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf12b();
-    virtual void vf12c();
-    virtual void vf12d();
+    virtual void vf12();
     virtual void vf13(float, float);
     virtual void vf14(char *, int);
     virtual int vf15();
-    virtual void vf16(float, float);
+    virtual void vf16();
     virtual void vf16b();
     virtual void vf16c();
     virtual void vf16d();
@@ -100,7 +97,7 @@ extern "C" int fn_800BBC90(char *self)
     void *q;
     unsigned char b70, b78;
     int n74;
-    unsigned char t21, t29, t20, t28;
+    unsigned char t21, t20;
     int t24;
     unsigned char out;
     int r44[3];
@@ -125,7 +122,6 @@ extern "C" int fn_800BBC90(char *self)
         fn_80099774(q, &b78, &b70);
         t21 = *(unsigned char *)(self + 0x21) + *(unsigned char *)(self + 0x29);
         t20 = *(unsigned char *)(self + 0x20) + *(unsigned char *)(self + 0x28);
-        t24 = *(unsigned char *)(self + 0x24);
         if (t21 >= 0x3c) {
             t21 = t21 - 0x3c;
             t20++;
@@ -134,16 +130,18 @@ extern "C" int fn_800BBC90(char *self)
             t20 = t20 - 0x18;
             t24++;
         }
-        t24 = *(int *)(self + 0x24);
         fn_8009973C(q, &n74, &out);
-        if ((unsigned int)n74 <= t24) {
-            if (b70 <= t20) {
-                if (b78 < t21) {
-                    break;
-                }
-            }
+        if ((unsigned int)n74 > t24) {
+            *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
+            break;
         }
-        *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
+        if (b70 > t20) {
+            *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
+            break;
+        }
+        if (b78 >= t21) {
+            *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
+        }
         break;
     case 2:
         *(unsigned char *)(self + 0x18) = 0xc8;
@@ -172,7 +170,7 @@ extern "C" int fn_800BBC90(char *self)
             v20[1] = ((float *)r44)[1];
             v20[2] = ((float *)r44)[2];
             fn_80157ADC(v2c, fn_801571A4(), lbl_8046361D + 0x167, v20, 0);
-            camera->vf16(lbl_80559488, lbl_805594AC);
+            camera->vf13(lbl_80559488, lbl_805594AC);
             *(unsigned char *)(self + 0x18) = 0xca;
         }
         break;
