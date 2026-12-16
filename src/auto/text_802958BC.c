@@ -50,7 +50,7 @@ static inline float u32_to_float(unsigned int v)
     return (float)(c.d - lbl_8055D108);
 }
 
-static inline float u32_to_float_x(unsigned int v)
+static inline float u32_to_float2(unsigned int v)
 {
     union {
         unsigned int w[2];
