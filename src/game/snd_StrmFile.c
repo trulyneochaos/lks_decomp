@@ -30,7 +30,11 @@ extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 extern int fn_80293054(void **self, void *buffer, unsigned int size);
 #pragma cplusplus on
 struct StrmStream { virtual void v0(); };
+
+struct StrmStream2 { virtual void f(); };
+struct StrmAF { void *a; StrmStream2 *b; };
 #pragma cplusplus reset
+typedef struct StrmAF StrmAF;
 typedef struct StrmStream StrmStream;
 typedef struct {
     unsigned char format;
