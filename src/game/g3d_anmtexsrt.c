@@ -1313,7 +1313,6 @@ static inline int IsValidPtr(const void *p)
 
 #pragma pop
 
-// --- auto/text_803098DC.c
 #pragma push
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
