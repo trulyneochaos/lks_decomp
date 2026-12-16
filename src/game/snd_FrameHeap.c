@@ -69,7 +69,7 @@ static void Fh_destroyHeap(FhHeap *heap)
             if (section == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A9214, 0x233, lbl_804A91F0);
             it = section->blocks.head;
-            while (it != (FhNode *)section->blocks.count) {
+            while (it != section->blocks.sentinel) {
                 block = (FhBlock *)it;
                 if (block == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A91E4, 0x23d, lbl_804A91C0);
