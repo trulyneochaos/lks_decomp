@@ -3061,7 +3061,7 @@ unsigned char *sdpu_extract_uid_seq(unsigned char *p, unsigned size, SdpuUidSeq 
         if (len == 2 || len == 4 || len == 16) {
             seq->uuid[seq->count].len = len;
             for (i = 0; i < (int)len; i++)
-                seq->uuid[seq->count].data[i] = *p++;
+                *((unsigned char*)&seq->uuid[seq->count] + i + 2) = *p++;
             seq->count++;
         } else {
             return 0;
