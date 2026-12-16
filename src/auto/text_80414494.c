@@ -394,26 +394,6 @@ extern void OSClearContext(OSContext *context);
 extern void OSSetCurrentContext(OSContext *context);
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int level);
-static inline int WPADiPushCommand_8041(unsigned char *queue, WPADCommand_8041 cmd)
-{
-    int enabled;
-    signed char curr;
-    enabled = OSDisableInterrupts();
-    curr = (signed char)(queue[1] - queue[0]);
-    if (curr < 0) {
-        curr = (signed char)(curr + *(int *)(queue + 8));
-    }
-    OSRestoreInterrupts(enabled);
-    if (*(int *)(queue + 8) - 1 == curr) {
-        OSRestoreInterrupts(enabled);
-        return 0;
-    }
-    memset(*(unsigned char **)(queue + 4) + queue[1] * 0x30, 0, 0x30);
-    memcpy(*(unsigned char **)(queue + 4) + queue[1] * 0x30, &cmd, 0x30);
-    queue[1] = (signed char)((queue[1] == *(int *)(queue + 8) - 1) ? 0 : queue[1] + 1);
-    OSRestoreInterrupts(enabled);
-    return 1;
-}
 typedef struct {
     char gpr;
     char fpr;
@@ -2980,27 +2960,26 @@ unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void 
     unsigned char *p_uuid1 = (unsigned char *)a;
     unsigned char *p_uuid2 = (unsigned char *)b;
     unsigned char base[16], tmp[16];
+    unsigned char ret = 0;
 
     if (alen == blen) {
         if (alen == 2) {
             if (p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1])
-                return 1;
-            return 0;
+                ret = 1;
+            return ret;
         }
         if (alen == 4) {
             if (p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1] && p_uuid1[2] == p_uuid2[2] && p_uuid1[3] == p_uuid2[3])
-                return 1;
-            return 0;
+                ret = 1;
+            return ret;
         }
-        if (memcmp(p_uuid1, p_uuid2, alen) == 0)
-            return 1;
-        return 0;
+        return memcmp(p_uuid1, p_uuid2, alen) == 0;
     }
     if (alen > blen) {
         if (blen == 4) {
             if (p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1])
-                return 1;
-            return 0;
+                ret = 1;
+            return ret;
         }
         memcpy(tmp, p_uuid1, 16);
         memcpy(base, sdp_base_uuid, 16);
@@ -3008,25 +2987,20 @@ unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void 
             memcpy(base, p_uuid2, blen);
         else
             memcpy(base + 2, p_uuid2, blen);
-        if (memcmp(tmp, base, 16) == 0)
-            return 1;
-        return 0;
-    } else {
-        if (alen == 4) {
-            if (p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1])
-                return 1;
-            return 0;
-        }
-        memcpy(base, p_uuid2, 16);
-        memcpy(tmp, sdp_base_uuid, 16);
-        if (alen == 4)
-            memcpy(tmp, p_uuid1, alen);
-        else
-            memcpy(tmp + 2, p_uuid1, alen);
-        if (memcmp(tmp, base, 16) == 0)
-            return 1;
-        return 0;
+        return memcmp(tmp, base, 16) == 0;
     }
+    if (alen == 4) {
+        if (p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1])
+            ret = 1;
+        return ret;
+    }
+    memcpy(base, p_uuid2, 16);
+    memcpy(tmp, sdp_base_uuid, 16);
+    if (alen == 4)
+        memcpy(tmp, p_uuid1, alen);
+    else
+        memcpy(tmp + 2, p_uuid1, alen);
+    return memcmp(tmp, base, 16) == 0;
 }
 
 #pragma global_optimizer reset
