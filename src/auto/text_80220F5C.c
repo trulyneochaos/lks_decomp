@@ -20,6 +20,17 @@ extern void* lbl_805575DC;
 extern void OSReport(const char* format, ...);
 extern int sprintf(char* str, const char* format, ...);
 extern void* fn_80391814(int, int, int, int, int);
+static void dump_bad(int type, char* buf)
+{
+    Tbl80220F5C tbl = lbl_80475E00;
+    sprintf(buf, lbl_8049D6D8, tbl.name[type]);
+    if (lbl_805575D8 != 0) {
+        lbl_805575D8(lbl_805575DC, buf);
+    }
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+}
+
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 int fn_80220F5C(char* self, int a)
