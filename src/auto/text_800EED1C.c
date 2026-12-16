@@ -9,7 +9,7 @@ extern unsigned short fn_80230F14(void);
 extern int fn_802D27DC(char *p);
 extern int fn_802D2810(char *p);
 extern void fn_802D272C(void *out, unsigned short *p);
-extern const double lbl_80559FE0;
+extern double lbl_80559FE0;
 extern char lbl_804973C0[];
 void fn_800EED1C(char *self, float *arg1)
 {
