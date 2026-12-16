@@ -40,7 +40,7 @@ static inline void vscale(Vec4 *o, const Vec3 *a, float s)
 
 extern void *fn_801011B8(void *o);
 extern void fn_800651A8(void);
-extern void fn_8009AF9C(void *p, int n);
+extern char *fn_8009AF9C(void *p, int n);
 extern int fn_80106DF0(char *p);
 extern float PSVECMag(const Vec3 *v);
 extern void fn_800FC62C(void *p);
