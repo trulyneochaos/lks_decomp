@@ -5,10 +5,15 @@ typedef struct {
     int kind;
     void *field4;
     int type;
-    float value;
-    void *ptr;
-    int pad;
+    union {
+        float value;
+        void *ptr;
+        int ival;
+    } v;
 } MArg;
+
+#define value v.value
+#define ptr v.ptr
 
 typedef struct {
     void *p[4];
