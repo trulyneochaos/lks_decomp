@@ -8,7 +8,6 @@
 
 // --- auto/text_8037B220.c
 #pragma push
-#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
