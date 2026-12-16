@@ -33,9 +33,6 @@ void fn_800F31A4(void *, const unsigned char *);
 void fn_800F34D4(void *, float, float, float, float, float);
 void fn_800F34D0(void *);
 void dtor_80062048(void *, int);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-extern unsigned char lbl_805576EC[4];
 void fn_800DADA0(char *self, unsigned char type)
 {
     float f31;
