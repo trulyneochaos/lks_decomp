@@ -399,21 +399,6 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 }
 
 #pragma push
-#pragma paired on
-typedef struct { float x, y, z, w; } fn_803770D4_Vec4 __attribute__((aligned(8)));
-#pragma push
-#pragma ppc_ps on
-typedef float fn_803770D4_v2sfa __attribute__((mode(V2SF)));
-
-static inline void fn_803770D4_vsub(float *out, const float *a, const float *b)
-{
-    ((fn_803770D4_v2sfa *)out)[0] = ((const fn_803770D4_v2sfa *)a)[0] - ((const fn_803770D4_v2sfa *)b)[0];
-    ((fn_803770D4_v2sfa *)out)[1] = ((const fn_803770D4_v2sfa *)a)[1] - ((const fn_803770D4_v2sfa *)b)[1];
-}
-#pragma pop
-#pragma pop
-
-#pragma push
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
 
