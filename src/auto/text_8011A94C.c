@@ -41,7 +41,7 @@ static inline void vscale(void *o, const void *a, float s)
 
 extern void *fn_801011B8(void *o);
 extern void fn_800651A8(void);
-extern char *fn_8009AF9C(void *p, int n);
+extern char *fn_8009AF9C(char *self, int n);
 extern int fn_80106DF0(char *p);
 extern float PSVECMag(const Vec3 *v);
 extern void fn_800FC62C(void *p);
@@ -80,8 +80,8 @@ void fn_8011A94C(char *self, char *a2)
         m = 0xff;
     if (m == 4) {
         fn_800651A8();
-        o = (char *)fn_8009AF9C((char *)fn_801011B8(*(void **)(self + 0xaf0)) + 0xcdc, 2);
-        vadd(&t3, (const Vec3 *)(self + 0xb40), (const Vec3 *)(self + 0xb4c));
+        o = fn_8009AF9C((char *)fn_801011B8(*(void **)(self + 0xaf0)) + 0xcdc, 2);
+        vadd((Vec4 *)&t3, (const Vec3 *)(self + 0xb40), (const Vec3 *)(self + 0xb4c));
         vscale(&out, &t3, lbl_8055A39C);
         *(float *)(self + 0xbd8) = lbl_8055A360;
         *(float *)(self + 0xbc0) = out.x;
@@ -91,10 +91,10 @@ void fn_8011A94C(char *self, char *a2)
         *(float *)(self + 0xbe0) = lbl_8055A360;
         *(float *)(self + 0xbdc) =
             ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
-        vsub(&t3, (const Vec3 *)(self + 0xb40), (const Vec3 *)(self + 0xb4c));
+        vsub((Vec4 *)&t3, (const Vec3 *)(self + 0xb40), (const Vec3 *)(self + 0xb4c));
         *(float *)(self + 0xbf4) = lbl_8055A3BC;
         *(float *)(self + 0xbf0) = PSVECMag(&t3) + lbl_8055A3B8;
-        vadd(&t3, (const Vec3 *)(self + 0xb58), (const Vec3 *)(self + 0xb64));
+        vadd((Vec4 *)&t3, (const Vec3 *)(self + 0xb58), (const Vec3 *)(self + 0xb64));
         vscale(&out, &t3, lbl_8055A39C);
         *(float *)(self + 0xbf8) = *(float *)(self + 0xbf0);
         *(float *)(self + 0xbcc) = out.x;
@@ -105,7 +105,7 @@ void fn_8011A94C(char *self, char *a2)
         *(float *)(self + 0xbec) = lbl_8055A360;
         *(float *)(self + 0xbe8) =
             ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) + 2 - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
-        vsub(&t3, (const Vec3 *)(self + 0xb58), (const Vec3 *)(self + 0xb64));
+        vsub((Vec4 *)&t3, (const Vec3 *)(self + 0xb58), (const Vec3 *)(self + 0xb64));
         *(float *)(self + 0xc00) = lbl_8055A3BC;
         *(float *)(self + 0xbfc) = PSVECMag(&t3) + lbl_8055A3B8;
         *(float *)(self + 0xc04) = *(float *)(self + 0xbfc);
