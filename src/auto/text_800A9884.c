@@ -23,6 +23,7 @@ extern char lbl_80461A20[];
 extern char lbl_80461A68[];
 extern char lbl_80461A84[];
 extern char lbl_805553B8[];
+extern void __clone__Q29CPackInfo16PackHeaderAccessFv(void *, void *);
 #pragma use_lmw_stmw on
 int fn_800A9884(char *self, char *src, char *name, int (*create)(void *, char *, int))
 {
