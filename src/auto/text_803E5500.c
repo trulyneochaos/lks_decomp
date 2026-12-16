@@ -1278,6 +1278,8 @@ int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
 
 int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, void* block);
 
+int NANDPrivateCreateAsync_(void* a, void* b, void* c, int d, void* block);
+
 #pragma inline off
 int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
 #pragma inline reset
