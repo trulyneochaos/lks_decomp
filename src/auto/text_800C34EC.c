@@ -27,7 +27,7 @@ extern void *lbl_80557568;
 extern char lbl_8046361D[];
 extern float lbl_80559488, lbl_8055948C, lbl_805594BC, lbl_805594C0, lbl_805594C4, lbl_805594C8;
 extern void *fn_8005631C(void *, int);
-extern void fn_8004CCE0(float *, float, float, float);
+extern float *fn_8004CCE0(float *, float, float, float);
 extern void fn_80050034(void *, void *);
 extern void fn_8004BDB4(void *, void *);
 extern void fn_80092BF0(float *, float *, float *, float);
