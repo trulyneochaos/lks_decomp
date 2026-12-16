@@ -42,4 +42,3 @@ extern "C" {
     extern float lbl_80555228;
     extern float lbl_80557644;
 }
-#pragma cplusplus reset
