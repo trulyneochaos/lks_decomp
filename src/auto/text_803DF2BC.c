@@ -981,12 +981,13 @@ extern void OSInitThreadQueue(void *);
 extern void IPCiProfQueueReq(void *, int);
 static inline int IpcRespFull_(IpcRespQ_t *q)
 {
-    int n;
+    unsigned n;
+    unsigned lim = 0x10;
     if (q->b < q->a)
         n = q->b - q->a;
     else
         n = q->b - q->a;
-    return n < 0x10;
+    return (n - lim) >> 31 ? 0 : (n < lim);
 }
 extern void IpcReplyHandler(int, int);
 void IPCiProfAck(void);
@@ -1994,7 +1995,6 @@ int __ios_Ipc2(void *request, int (*callback)(int, void *))
     int async = (int)callback;
     int ret;
     int intr;
-    IpcRespQ_t *q = &__responses_8050FCA0;
 
     if (req == 0) {
         ret = -4;
@@ -2004,12 +2004,12 @@ int __ios_Ipc2(void *request, int (*callback)(int, void *))
         DCFlushRange(req, 0x20);
         intr = OSDisableInterrupts();
         ret = 0;
-        if (IpcRespFull_(q)) {
+        if (IpcRespFull_(&__responses_8050FCA0)) {
             ret = -8;
         } else {
-            q->arr[q->pad] = (IpcReq_t *)req;
-            q->pad = (q->pad + 1) & 0xf;
-            q->b++;
+            __responses_8050FCA0.arr[__responses_8050FCA0.pad] = (IpcReq_t *)req;
+            __responses_8050FCA0.pad = (__responses_8050FCA0.pad + 1) & 0xf;
+            __responses_8050FCA0.b++;
             IPCiProfQueueReq(req, req->fd);
         }
         if (ret != 0) {
@@ -2017,15 +2017,15 @@ int __ios_Ipc2(void *request, int (*callback)(int, void *))
             if (async != 0)
                 iosFree(hid_8055727C, req);
         } else {
-            if (__mailboxAck_80557278 > 0 && !IpcRespEmpty_(q)) {
-                IpcReq_t *r = q->arr[q->idx];
+            if (__mailboxAck_80557278 > 0 && !IpcRespEmpty_(&__responses_8050FCA0)) {
+                IpcReq_t *r = __responses_8050FCA0.arr[__responses_8050FCA0.idx];
                 if (r != 0) {
                     if (r->ack)
                         __mailboxAck_80557278--;
                     IPCWriteReg(0, (unsigned)r + 0x80000000);
                     __mailboxAck_80557278--;
-                    q->a++;
-                    q->idx = (q->idx + 1) & 0xf;
+                    __responses_8050FCA0.a++;
+                    __responses_8050FCA0.idx = (__responses_8050FCA0.idx + 1) & 0xf;
                     IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
                 }
             }
