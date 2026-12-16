@@ -261,6 +261,10 @@ typedef struct G3dObjVt2 { char pad[0x18]; const char* (*GetRefNum)(void* pThis)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma inline_depth off
+extern char lbl_804AE368[];
+extern char lbl_80489DFF[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+void *fn_8030103C(void *self, void *a, void *b);
 static inline int IsValidPtrAFC(const void *p)
 {
     unsigned long v = (unsigned long)p;
@@ -338,8 +342,11 @@ void fn_803022BC(unsigned char *self, int idx)
 	if (b6 == 0) {
 		Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xc8, lbl_80489DFF + 0x12, (const char *)self);
 	}
-	if (!(idx >= 0 && idx <= *(int *)(self + 0x18) - 1)) {
-		Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xc9, lbl_80489DFF + 0x22c, (const char *)idx, 0, *(int *)(self + 0x18) - 1);
+	{
+		int ok = !(idx < 0 || idx > *(int *)(self + 0x18) - 1);
+		if (!ok) {
+			Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xc9, lbl_80489DFF + 0x22c, (const char *)idx, 0, *(int *)(self + 0x18) - 1);
+		}
 	}
 	{
 		void *obj = *(void **)(*(char **)(self + 0x1c) + idx * 4);
@@ -368,24 +375,23 @@ void fn_803022BC(unsigned char *self, int idx)
 		}
 	}
 	w = *(unsigned int *)(self + 0x10);
-	for (i = 0; i < (int)w; i++) {
-		unsigned short val = 0x8000;
+	for (i = 0; i < w; i++) {
+		int cur = 0x8000;
 		for (j = 0; j < *(int *)(self + 0x18); j++) {
 			void *p = *(void **)(*(char **)(self + 0x1c) + j * 4);
 			if (p != 0) {
 				if (fn_80301284(p, i)) {
 					found = 1;
-					val = 0;
+					cur = 0;
 					break;
 				}
 			}
 		}
-		((unsigned short *)(*(char **)(self + 0x14)))[i] = val;
+		((unsigned short *)(*(char **)(self + 0x14)))[i] = cur;
 	}
 	if (!found) {
 		SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 	}
-	return;
 }
 
 #pragma push
