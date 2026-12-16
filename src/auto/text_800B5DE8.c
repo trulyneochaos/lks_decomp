@@ -76,7 +76,7 @@ struct RetValue800B5DE8 {
     virtual void v34();
     virtual void v35();
     virtual void v36();
-    virtual void *get800B5DE8();
+    virtual void *get800B5DE8(int);
 };
 
 extern int lbl_80557648;
