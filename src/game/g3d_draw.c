@@ -209,7 +209,11 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
         int model;
         unsigned int n;
         int cur;
-
+        union {
+            int i;
+            unsigned char *p;
+        } u;
+        u.p = unk;
         if (unk[0] != 4)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x150, lbl_8048B7D0 + 0xc8);
         model = fn_80336EEC(self, (unk[5] << 8) | unk[6]);
@@ -231,6 +235,7 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
             goto next;
 
         mtx = fn_80337BC0(self, (unk[1] << 8) | unk[2]);
+        (void)u;
         if (mtx == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, &lbl_80554F0C, &lbl_80556B40);
         fn_80312284((char *)buf + 0x20, *(unsigned int *)((char *)unk + 4), *(unsigned int *)((char *)mtx + 0xc));
