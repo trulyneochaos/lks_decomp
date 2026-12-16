@@ -46,8 +46,7 @@ extern "C" int fn_8036C574(char *self, unsigned int mask, char *obj)
         || (mask & 0xFFFFC000) == 0x20000000) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x64, lbl_80490CB0 + 0xb7, mask);
     }
-    p = *(char **)(obj + 0xf4);
-    if (p != 0) {
+    if ((p = *(char **)(obj + 0xf4)) != 0) {
         if (*(int *)(p + 0x10) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
         }
@@ -55,8 +54,7 @@ extern "C" int fn_8036C574(char *self, unsigned int mask, char *obj)
             (*(void (**)(void *))(*(char **)(p + 0x1c) + 8))(p);
         }
     }
-    p = *(char **)(obj + 0xf8);
-    if (p != 0) {
+    if ((p = *(char **)(obj + 0xf8)) != 0) {
         if (*(int *)(p + 0x10) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804B0D44, 0x6c, lbl_804B0D20);
         }
@@ -334,21 +332,18 @@ static inline int isvalidobj_8036D528(unsigned mask)
     int r9, r8, r7, r6, r5, r4;
     if ((mask & 0xFF000000) == 0x80000000 || (mask & 0xFE000000) == 0x7F000000)
         return 1;
-    r9 = r8 = r7 = r6 = r5 = r4 = 1;
+    r9 = 1; r8 = 1; r7 = 1; r6 = 1; r5 = 1; r4 = 1;
     if ((mask & 0xF8000000) == 0x70000000) r9 = 0;
-    r9 = r9 == 0 ? 1 : 0;
-    if (r9 != 0) return 0;
+    if (r9 != 0) goto ok;
     if ((mask & 0xFF000000) == 0x40000000) r8 = 0;
-    r8 = r8 == 0 ? 1 : 0;
-    if (r8 != 0) return 0;
+    if (r8 != 0) goto ok;
     if ((mask & 0xFE000000) == 0x3F000000) r7 = 0;
-    r7 = r7 == 0 ? 1 : 0;
-    if (r7 != 0) return 0;
+    if (r7 != 0) goto ok;
     if ((mask & 0xF8000000) == 0x30000000) r6 = 0;
-    r6 = r6 == 0 ? 1 : 0;
-    if (r6 != 0) return 0;
+    if (r6 != 0) goto ok;
     if ((mask & 0xFFFFC000) == 0x20000000) r5 = 0;
-    r5 = r5 == 0 ? 1 : 0;
-    return r5;
+    return r5 == 0;
+ok:
+    return 1;
 }
 #pragma pop
