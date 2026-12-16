@@ -23,6 +23,7 @@ extern int fn_8005FE94(int);
 extern void *fn_801A2F08(int);
 extern int fn_80181F60(void *, int);
 extern int fn_80181F4C(void *, int, int);
+  
 extern void *CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(void *, int, int);
 extern char *CDPMenuKingdomPlanDataBase_GetKingsomPlanElementNameType(void *, int, int);
 extern int CDPMenuKingdomPlanDataBase_GetElemVal(void *, int);
