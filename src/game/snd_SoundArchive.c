@@ -182,22 +182,19 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
     char buf1[0x140];
     char buf2[0x100];
     unsigned int info1[4];
+    unsigned int info3[8];
     FileInfo8028 *info2;
     char *resolved;
     const char *path;
     int len;
     int baseLen;
-    int size;
     int total;
-    int offset;
     void (*fn)(char *, int, int, const char *, int, int);
 
     if (fn_8028B970(*(void **)(self + 4), a, info1) != 0) {
         return 0;
     }
     path = (const char *)info1[2];
-    offset = info1[0];
-    size = 0;
     if (path != 0) {
         if (path[0] == '/') {
             resolved = (char *)path;
@@ -213,20 +210,19 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
             resolved = buf1;
         }
         fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
-        fn(self, a, b, resolved, size, offset);
+        fn(self, a, b, resolved, 0, info1[0]);
         return 0;
     }
-    if (fn_8028BAFC(*(void **)(self + 4), c, 0, info1 + 1) != 0) {
+    if (fn_8028BAFC(*(void **)(self + 4), c, 0, info3) != 0) {
         return 0;
     }
-    if (fn_8028B170(*(void **)(self + 4), (const char *)info1[1], &info2) != 0) {
+    if (fn_8028B170(*(void **)(self + 4), (const char *)info3[0], &info2) != 0) {
         return 0;
     }
-    if (fn_8028B30C(*(void **)(self + 4), info1[1], info1[2], buf2) != 0) {
+    if (fn_8028B30C(*(void **)(self + 4), info3[0], info3[1], buf1) != 0) {
         return 0;
     }
-    offset = info1[4];
-    total = info2->size + offset;
+    total = info2->size + info3[5];
     if (info2->path[0] == '/') {
         resolved = info2->path;
     } else {
@@ -241,7 +237,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
         resolved = buf2;
     }
     fn = *(void (**)(char *, int, int, const char *, int, int))(*(char **)self + 0x1c);
-    fn(self, a, b, resolved, total, offset);
+    fn(self, a, b, resolved, total, info3[5]);
     return 0;
 }
 
