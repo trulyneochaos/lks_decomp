@@ -32,7 +32,7 @@ extern char *lbl_8049D488[];
 void fn_8011C29C(char *self, char *p)
 {
     char *p2;
-    char r0, r1, r2;
+    char r0, r1;
     unsigned int r3;
     int v;
     int a, b, c, d, e, g;
