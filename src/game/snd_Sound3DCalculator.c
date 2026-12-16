@@ -41,6 +41,7 @@ extern double lbl_8055D078;
 extern double lbl_8055D080;
 extern float lbl_8055D098;
 extern float lbl_8055D09C;
+extern float lbl_8055D090;
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern float PSVECDotProduct(const Vec *, const Vec *);
 static inline void PSVECSubtract3(const Vec *a, const Vec *b, Vec *o)
@@ -286,7 +287,9 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
 {
     float a;
     float b;
-    float v;
+    float zero;
+    float t1, t2, t3;
+    float r;
 
     if (pos == 0) {
         Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x179, lbl_8047C948 + 0x99);
@@ -294,14 +297,39 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
     if (out == 0) {
         Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x17a, lbl_8047C948 + 0xc0);
     }
-    fn_80288B14(pos, f1, &a, &b);
-    if (!(f4 >= lbl_8055D050 && f4 <= lbl_8055D070)) {
-        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x187, lbl_8047C948 + 0x1a5, f4);
+    fn_80288B14(pos, f2, &a, &b);
+    zero = lbl_8055D050;
+    if (!(f4 >= zero && f4 <= lbl_8055D070)) {
+        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x187, lbl_8047C948 + 0x1a5,
+                                   0.0, 1.94635, f4);
     }
-    v = -f3;
-    (void)v;
-    *out = f4 * a;
-    *out2 = lbl_8055D050;
+    t1 = lbl_8055D098 + f4;
+    t2 = -f4;
+    t3 = lbl_8055D04C + f4 - f4;
+    if (a < t1) {
+        if (t1 == lbl_8055D098) {
+            r = lbl_8055D09C;
+        } else {
+            float d = lbl_8055D098 - t1;
+            r = (a * lbl_8055D04C - t1 * zero) / d + (t1 * lbl_8055D098 - lbl_8055D04C * 0.0f) / d;
+        }
+    } else if (a < t2) {
+        r = lbl_8055D0A4;
+    } else if (a < f4) {
+        if (t2 == f4) {
+            r = zero;
+        } else {
+            float d = t2 - f4;
+            r = (a * lbl_8055D0AC - t2 * lbl_8055D04C) / d + (t2 * lbl_8055D0A4 - t2 * lbl_8055D04C) / d;
+        }
+    } else if (a < lbl_8055D088 - f4) {
+        r = lbl_8055D04C;
+    } else {
+        float d = lbl_8055D088 - f4;
+        r = (a * lbl_8055D04C - (lbl_8055D088 - f4) * zero) / d;
+    }
+    *out = (r * f3) * b;
+    *out2 = zero;
 }
 
 void fn_80288B14(const V *src, float radius, float *angle, float *dist)
