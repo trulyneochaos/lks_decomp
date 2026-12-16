@@ -274,6 +274,7 @@ void fn_80381970(void *, Layout_80384550 *, void *, void *);
 extern char lbl_80492A84[];
 extern char lbl_804B129C[];
 extern char lbl_804B1278[];
+int dbg_probe_80384550 = sizeof(Layout_80384550);
 #pragma cplusplus reset
 #pragma pop
 
@@ -323,9 +324,12 @@ extern "C" void *fn_80384BB8(int kind, void *arg, void *blk)
         }
         if (obj != 0) {
             fn_803885C8(obj, arg);
-            return obj;
+            obj = obj;
+        } else {
+            fn_803C7660(0, 0, 0);
+            obj = 0;
         }
-        return fn_803C7660(0, 0, 0);
+        return obj;
     }
     case 0x70616e31: {
         int tmp[4];
@@ -339,9 +343,12 @@ extern "C" void *fn_80384BB8(int kind, void *arg, void *blk)
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            return fn_80389808(obj, arg, tmp);
+            obj = fn_80389808(obj, arg, tmp);
+        } else {
+            fn_803C7660(0, 0, 0);
+            obj = 0;
         }
-        return fn_803C7660(0, 0, 0);
+        return obj;
     }
     case 0x74787431: {
         int tmp[4];
@@ -355,9 +362,12 @@ extern "C" void *fn_80384BB8(int kind, void *arg, void *blk)
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            return fn_8038A7A8(obj, arg, tmp);
+            obj = fn_8038A7A8(obj, arg, tmp);
+        } else {
+            fn_803C7660(0, 0, 0);
+            obj = 0;
         }
-        return fn_803C7660(0, 0, 0);
+        return obj;
     }
     case 0x776e6431: {
         int tmp[4];
@@ -371,9 +381,12 @@ extern "C" void *fn_80384BB8(int kind, void *arg, void *blk)
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            return fn_8038E8D4(obj, arg, tmp);
+            obj = fn_8038E8D4(obj, arg, tmp);
+        } else {
+            fn_803C7660(0, 0, 0);
+            obj = 0;
         }
-        return fn_803C7660(0, 0, 0);
+        return obj;
     }
     case 0x626e6431: {
         int tmp[4];
@@ -387,9 +400,12 @@ extern "C" void *fn_80384BB8(int kind, void *arg, void *blk)
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            return fn_803825AC(obj, arg, tmp);
+            obj = fn_803825AC(obj, arg, tmp);
+        } else {
+            fn_803C7660(0, 0, 0);
+            obj = 0;
         }
-        return fn_803C7660(0, 0, 0);
+        return obj;
     }
     }
     Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x23c, lbl_80492A84 + 0x14d);
