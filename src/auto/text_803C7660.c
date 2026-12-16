@@ -11,12 +11,13 @@ extern void OSSetArenaLo(void *);
 extern int OSCreateHeap(void *, void *);
 extern void *OSSetCurrentHeap(void *);
 extern void OSFreeToHeap(int, void *);
-extern void fn_803C7260(void *a, void *b, void *c);
-void fn_803C7660(int a, int b, int c)
+extern void fn_803C7260(void *a);
+#pragma optimization_level 4
+#pragma use_lmw_stmw on
+void fn_803C7660(void)
 {
-    fn_803C7260(&a, (void *)b, (void *)c);
+    fn_803C7260(*(void **)0);
 }
-
 void fn_803C77A4(int *p)
 {
     if (p[0] == 0) {
