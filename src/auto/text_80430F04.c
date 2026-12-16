@@ -4021,6 +4021,7 @@ void fn_80433598(int *p)
 }
 
 extern void fn_80433330(void);
+extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern void *__ct__Q210homebutton9RemoteSpkFPv(unsigned char *, unsigned int *);
 extern void *__dt__Q210homebutton9RemoteSpkFv(unsigned char *, int);
 extern unsigned int OS_BUS_CLOCK;
@@ -4855,6 +4856,7 @@ void fn_80437E80(unsigned char *self, int arg)
     unsigned int *tbl = &lbl_804D2D60[arg * 4];
     int i;
     int idx;
+    unsigned int cmp;
     unsigned int *p;
     unsigned char *c;
     unsigned char *f;
@@ -5018,6 +5020,69 @@ int fn_804383AC(int a)
     if (*(void **)(p + 0x20c) != 0) {
         void *t = *(void **)(p + 0x20c);
         ((void (*)(void))t)();
+    }
+}
+
+extern unsigned int lbl_80495A20[];
+void fn_8043C3BC(unsigned char *self)
+{
+    int i;
+    int j;
+    int idx;
+    unsigned int *mail;
+    unsigned int *t;
+    int n;
+
+    for (i = 0, mail = (unsigned int *)(self + 0x20); i < *(int *)(self + 0xc); i++, mail++) {
+        if (*mail == 0)
+            continue;
+        idx = -1;
+        t = lbl_80495A20;
+        n = *(int *)(self + 0x10);
+        for (j = 0; j < n; j++, t += 2) {
+            if (t[0] == (unsigned int)i && t[1] == 2) {
+                idx = j;
+                break;
+            }
+        }
+        {
+            unsigned char *f = *(unsigned char **)(self + 0x2c0 + idx * 4);
+            initFrame__Q210homebutton15FrameControllerFv(f);
+            *(int *)(f + 0x14) = 1;
+        }
+        *mail = 0;
+    }
+    if (*(int *)(self + 0x20 + *(int *)(self + 0xc) * 4) != 0) {
+        unsigned char *f = *(unsigned char **)(self + 0x448);
+        initFrame__Q210homebutton15FrameControllerFv(f);
+        *(int *)(f + 0x14) = 1;
+        *(int *)(self + 0x20 + (*(int *)(self + 0xc) + 1) * 4) = 0;
+    }
+    if (*(int *)(self + 0x20 + (*(int *)(self + 0xc) + 1) * 4) != 0) {
+        unsigned int a1;
+        unsigned int a2;
+        int idx;
+        if (*(int *)self == 1 && *(int *)(self + 0x1c) == 0) {
+            a1 = 5;
+            a2 = 0x14;
+        } else {
+            a1 = 5;
+            a2 = 3;
+        }
+        idx = -1;
+        t = lbl_80495A80;
+        for (j = 0; j < 0x25; j++, t += 4) {
+            if (t[0] == a1 && t[1] == a2) {
+                idx = j;
+                break;
+            }
+        }
+        {
+            unsigned char *f = *(unsigned char **)(self + 0x2f0 + idx * 4);
+            initFrame__Q210homebutton15FrameControllerFv(f);
+            *(int *)(f + 0x14) = 1;
+        }
+        *(int *)(self + 0x20 + (*(int *)(self + 0xc) + 1) * 4) = 0;
     }
 }
 
