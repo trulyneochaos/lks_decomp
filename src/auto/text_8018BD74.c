@@ -3,16 +3,6 @@
 
 #pragma use_lmw_stmw on
 
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-extern char lbl_80497FB0[], lbl_80497F88[];
-
-static inline void *assert16(void *p)
-{
-    if (((unsigned int)p & 0x1f) != 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497FB0, 0x154, lbl_80497F88);
-    return p;
-}
-
 typedef unsigned char u8;
 extern int fn_80337F2C(void *);
 extern unsigned int fn_80337CD8(void *);
