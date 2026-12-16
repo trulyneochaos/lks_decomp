@@ -157,4 +157,4 @@ void fn_800C0B00(char *self)
     fn_80058B80(o);
 }
 typedef unsigned int u32;
-typedef struct { float x, y, z; } Vec3;
+typedef struct Vec3 { float x, y, z; } Vec3;
