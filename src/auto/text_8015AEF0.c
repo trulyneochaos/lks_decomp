@@ -32,7 +32,7 @@ static inline void wait_active2(char *self, int k)
         if (*(int *)(self + k * 0x24 + 0x188c) == 1) {
             if (*(int *)(self + k * 4 + 0x1308) == 0)
                 ok = 1;
-        } else if (t1 == 3) {
+        } else if (*(int *)(self + k * 0x24 + 0x188c) == 3) {
             if (*(int *)*(void **)(self + k * 0x24 + 0x1894) == 0)
                 ok = 1;
         }
