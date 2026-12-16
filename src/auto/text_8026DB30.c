@@ -11,7 +11,7 @@ extern void *lbl_804786E8[4];
 extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern char *fn_80122A28(void *, int, int);
-extern void *fn_800DF4B0(unsigned long);
+extern char *fn_800DF4B0(unsigned long);
 
 int fn_8026DB30(char *self)
 {
