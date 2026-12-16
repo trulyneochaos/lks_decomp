@@ -406,6 +406,7 @@ extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" double __fsel(double, double, double);
+extern double lbl_8055F8E0;
 extern "C" { static inline float __fsel_f(float a, float b, float c)
 {
     float r;
