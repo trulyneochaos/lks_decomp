@@ -46,7 +46,6 @@ void t_test_ps(VPadPsa *o, const VPadPsa *a, float s)
 {
     o->xy = a->xy;
     o->z = a->z;
-    t2:
     o->xy = a->xy * s;
 }
 
