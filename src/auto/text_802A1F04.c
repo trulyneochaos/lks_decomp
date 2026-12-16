@@ -50,14 +50,19 @@ extern "C" unsigned char fn_802A1F04(char *self)
     unsigned char ret = 2;
     char pad_alloc0[0x30];
     char buf[0x40];
+    void *pp;
+    void *pp2;
+    (void)pp;
+    (void)pp2;
     char pack[0x54];
     int info[2];
+    (void)pad_alloc0;
 
     switch (*(unsigned char *)(self + 0x18)) {
     case 0:
         *(unsigned char *)(self + 0x28) = fn_8014CB7C(c, 1);
         fn_8014CB54(c, 1, 0);
-                    if (fn_800AEE70() != 0) {
+        if (fn_800AEE70() != 0) {
             fn_800AEE70();
             fn_800B8B68();
             fn_80065094();
