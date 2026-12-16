@@ -34,32 +34,30 @@ static inline int getResName(unsigned int p)
 {
     int r10, r9, r8, r7, r6, r5;
     r5 = 1; r6 = 1; r7 = 1; r8 = 1; r9 = 1; r10 = 1;
-    if ((p & 0xff000000u) != 0x80000000u) {
-        if ((p & 0xff800000u) != 0x81000000u) {
-            r10 = 0;
-            if (r10 != 0) return 1;
-            goto fail;
-        }
+    if ((p & 0xff000000u) != 0x80000000u && (p & 0xff800000u) != 0x81000000u) {
+        r10 = 0;
     }
-    if ((p & 0xf8000000u) != 0x90000000u) {
-        if ((p & 0xff000000u) != 0xc0000000u) {
-            r9 = 0;
-            if (r9 != 0) return 1;
-            goto fail;
-        }
+    if (r10 != 0) goto L1;
+    if (r10 == 0) goto fail;
+L1:
+    if ((p & 0xf8000000u) != 0x90000000u && (p & 0xff000000u) != 0xc0000000u) {
+        r9 = 0;
     }
-    if ((p & 0xff800000u) != 0xc1000000u) {
-        if ((p & 0xf8000000u) != 0xd0000000u) {
-            r8 = 0;
-            if (r8 != 0) return 1;
-            goto fail;
-        }
+    if (r9 != 0) goto L2;
+    if (r9 == 0) goto fail;
+L2:
+    if ((p & 0xff800000u) != 0xc1000000u && (p & 0xf8000000u) != 0xd0000000u) {
+        r8 = 0;
     }
+    if (r8 != 0) goto L3;
+    if (r8 == 0) goto fail;
+L3:
     if ((p & 0xffffc000u) != 0xe0000000u) {
         r7 = 0;
-        if (r7 != 0) return 1;
-        goto fail;
     }
+    if (r7 != 0) goto L4;
+    if (r7 == 0) goto fail;
+L4:
     if (r6 != 0) return 1;
 fail:
     return 0;
