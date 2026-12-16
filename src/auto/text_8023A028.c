@@ -35,7 +35,8 @@ typedef struct {
     int m_id;
     unsigned char m_res;
     unsigned char m_pad[3];
-} Entry;
+} Entry2;
+/* unused */
 void fn_8023A028(int *self)
 {
     char *sp = (char *)self;
