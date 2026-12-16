@@ -8,6 +8,14 @@ extern void GXLoadTexObj(void *);
 extern unsigned char lbl_804E1840[0x120];
 extern unsigned char lbl_804E17CC[];
 extern unsigned char lbl_80557C30;
+typedef struct {
+    unsigned int v[8];
+} TexEntry;
+typedef struct {
+    unsigned char flags;
+    char pad[3];
+    TexEntry e[8];
+} TexCache;
 #pragma use_lmw_stmw on
 
 void fn_80323C3C(int *param_1)
