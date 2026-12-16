@@ -27,7 +27,7 @@ extern void GXSetTevColorIn(int, int, int, int, int);
 extern void GXSetTevAlphaIn(int, int, int, int, int);
 extern void GXSetTevColorOp(int, int, int, int, int, int);
 extern void GXSetTevAlphaOp(int, int, int, int, int, int);
-extern void GXSetTevKColor(int, void *);
+extern void *GXSetTevKColor(int, void *);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
@@ -37,14 +37,15 @@ void fn_802EFD90(char *self)
 {
     unsigned short h, w;
     int alloc;
-    unsigned char color;
-    unsigned char alpha;
-    char kcolor[4];
+    unsigned int color;
+    unsigned int alpha;
+    char kcolor1[4];
     char kcolor2[4];
     float pos[4];
     float tex[4];
     int i;
     int count;
+    int idx;
     char *p;
     unsigned int ca;
     float z;
@@ -64,21 +65,21 @@ void fn_802EFD90(char *self)
     GXSetTevColorOp(0, 1, 0, 0, 1, 0);
     GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
     if ((unsigned int)*(int *)(self + 0x84) < 8) {
-        count = *(int *)(self + 0xb0);
-        p = lbl_80487A24[count * 2];
-        count = (int)lbl_80487A24[count * 2 + 1];
+        idx = *(int *)(self + 0xb0);
+        p = *(char **)((char *)lbl_80487A24 + idx * 8);
+        count = *(int *)((char *)lbl_80487A24 + (idx * 8 + 4));
         for (i = 0; i < count; i++) {
-            color = *(unsigned char *)(self + 0x90);
-            alpha = *(unsigned char *)(self + 0xa4);
-            kcolor[0] = color;
-            kcolor[1] = color;
-            kcolor[2] = color;
-            kcolor[3] = alpha;
+            color = *(unsigned int *)(self + 0x90);
+            alpha = *(unsigned int *)(self + 0xa4);
             kcolor2[0] = color;
             kcolor2[1] = color;
             kcolor2[2] = color;
             kcolor2[3] = alpha;
-            GXSetTevKColor(0, kcolor);
+            kcolor1[0] = color;
+            kcolor1[1] = color;
+            kcolor1[2] = color;
+            kcolor1[3] = alpha;
+            GXSetTevKColor(0, kcolor1);
             fn_80096650(pos, lbl_8055E234, lbl_8055E234, lbl_8055E238, lbl_8055E238);
             fn_80096650(tex, lbl_8055E234, lbl_8055E234,
                         (float)h + *(float *)(p + i * 0xc + 4),
