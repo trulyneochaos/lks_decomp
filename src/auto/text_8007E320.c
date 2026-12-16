@@ -29,7 +29,7 @@ extern void fn_800870AC(void *, void *, int *);
 extern unsigned int fn_80331594(void *);
 extern int fn_80332698(void *);
 extern int fn_80331F6C(void *, int);
-extern void fn_800873A0(void *, int *, int *);
+extern void fn_800873A0(void *, void *, int *);
 extern unsigned int fn_80332054(void *);
 }
 #pragma cplusplus on
