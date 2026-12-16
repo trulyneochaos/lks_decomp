@@ -3,6 +3,7 @@
 
 typedef struct {
     int type;
+    void *ptr;
     float value;
 } MArg;
 
