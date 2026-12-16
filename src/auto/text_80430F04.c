@@ -3422,6 +3422,10 @@ static inline void obj_init_maybe(void *obj)
     *(int *)((char *)obj + 0x2c) = 0;
 }
 #pragma pop
+void fn_80431CE0(void *obj)
+{
+    obj_init_maybe(obj);
+}
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
