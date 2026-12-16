@@ -221,6 +221,8 @@ void* dtor_802FABF0(void* p) {
 #pragma use_lmw_stmw on
 #pragma inline_depth off
 extern void *MEMAllocFromAllocator(void *, unsigned int);
+extern int fn_802FB08C(unsigned char *);
+extern int fn_80337CD8(void *);
 extern void fn_802FB0F0(void *, void *, void *, void *, void *);
 void *fn_802FAC30(void *allocator, unsigned int *size, unsigned char *res, void *model, int cache)
 {
