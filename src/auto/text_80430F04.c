@@ -4048,8 +4048,9 @@ void fn_80433330(void)
 
     if (base == 0)
         return;
-    for (i = 0; i < 4; i++, base += 0x68) {
-        if (*(int *)(base + 0x50) == 0)
+    for (i = 0; i < 4; i++) {
+        unsigned char *slot = base + i * 0x68;
+        if (*(int *)(slot + 0x50) == 0)
             continue;
         if (!WPADIsSpeakerEnabled(i))
             continue;
@@ -4062,11 +4063,11 @@ void fn_80433330(void)
                 short *data;
                 int j;
 
-                data = *(short **)(base + 0x50);
-                count = *(int *)(base + 0x54) >> 1;
+                data = *(short **)(slot + 0x50);
+                count = *(int *)(slot + 0x54) >> 1;
                 if (count > 40)
                     count = 40;
-                vol = (signed char)base[0x5d];
+                vol = (signed char)slot[0x5d];
                 if (count > 0) {
                     for (j = 0; j < count; j++)
                         buf[j] = (short)((int)data[j] * vol / 100);
@@ -4076,19 +4077,19 @@ void fn_80433330(void)
                 }
                 for (j = count; j < 40; j++)
                     buf[j] = 0;
-                WENCGetEncodeData((int *)(base + 0x30), base[0x5c] == 0, buf, 40, base + 0x8c8);
-                WPADSendStreamData(i, base + 0x8c8, 20);
-                base[0x5c] = 0;
-                base[0x5e] = 0;
-                *(unsigned char **)(base + 0x50) += 0x50;
-                *(int *)(base + 0x54) -= 0x50;
-                if (*(int *)(base + 0x54) <= 0) {
-                    *(int *)(base + 0x58) = -1;
-                    *(int *)(base + 0x50) = 0;
+                WENCGetEncodeData((int *)(slot + 0x30), slot[0x5c] == 0, buf, 40, slot + 0x8c8);
+                WPADSendStreamData(i, slot + 0x8c8, 20);
+                slot[0x5c] = 0;
+                slot[0x5e] = 0;
+                *(unsigned char **)(slot + 0x50) += 0x50;
+                *(int *)(slot + 0x54) -= 0x50;
+                if (*(int *)(slot + 0x54) <= 0) {
+                    *(int *)(slot + 0x58) = -1;
+                    *(int *)(slot + 0x50) = 0;
                 }
             } else {
-                if (++base[0x5e] > 0x3c)
-                    *(int *)(base + 0x50) = 0;
+                if (++slot[0x5e] > 0x3c)
+                    *(int *)(slot + 0x50) = 0;
             }
             OSRestoreInterrupts(enabled);
         }
@@ -4442,7 +4443,26 @@ void fn_80433E1C(void)
         fn_8044E66C();
         fn_8044D950();
         if (lbl_80554198 != 0) {
-            for (seq = (list = (HomeButtonSeqList *)(lbl_80554198 + 0x14334), (HomeButtonSeq *)(lbl_80554198 + 0x14334));
+            for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14334);
+                 seq != 0; seq = seq->next) {
+                if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
+                    list = (HomeButtonSeqList *)(lbl_80554198 + (isPatchedSeqId_80433E1C(seq->seqId) ? 0x1433c : 0x14334));
+                    HBMSEQSetState(seq, 0);
+                    HBMSEQRemoveSequence(seq);
+                    seq->inUse = 0;
+                    if (seq->prev == 0)
+                        list->head = seq->next;
+                    else
+                        seq->prev->next = seq->next;
+                    if (seq->next == 0)
+                        list->tail = seq->prev;
+                    else
+                        seq->next->prev = seq->prev;
+                    seq->next = 0;
+                    seq->prev = 0;
+                }
+            }
+            for (seq = (HomeButtonSeq *)(lbl_80554198 + 0x14750);
                  seq != 0; seq = seq->next) {
                 if (seq->inUse != 0 && HBMSEQGetState(seq) == 0 && seq->field418 == 0) {
                     list = (HomeButtonSeqList *)(lbl_80554198 + (isPatchedSeqId_80433E1C(seq->seqId) ? 0x1433c : 0x14334));
