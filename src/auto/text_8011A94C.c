@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { float x, y, z; } Vec3;
 typedef struct { float x, y, z, w; } Vec4;
+typedef struct { char pad[0xd8]; char b0[0x10]; char b1[0x10]; } Frame;
 
 #pragma push
 #pragma ppc_ps on
@@ -76,8 +77,8 @@ static inline void pg(char *f, int n, char *o, char *self, char *d, char *a2)
 
 void fn_8011A94C(char *self, char *a2)
 {
-    Vec3 t3;
-    Vec4 out;
+    volatile Vec3 t3;
+    volatile Vec4 out;
     int m;
     int i;
     char *o;
@@ -92,8 +93,8 @@ void fn_8011A94C(char *self, char *a2)
     if (m == 4) {
         fn_800651A8();
         o = fn_8009AF9C(self, 2);
-        vadd((Vec4 *)&t3, (const Vec3 *)(self + 0xb40), (const Vec3 *)(self + 0xb4c));
-        vscale(&out, &t3, lbl_8055A39C);
+        vadd((void *)&t3, self + 0xb40, self + 0xb4c);
+        vscale((void *)&out, (void *)&t3, lbl_8055A39C);
         *(float *)(self + 0xbd8) = lbl_8055A360;
         *(float *)(self + 0xbc0) = out.x;
         *(float *)(self + 0xbc4) = out.y;
@@ -102,11 +103,11 @@ void fn_8011A94C(char *self, char *a2)
         *(float *)(self + 0xbe0) = lbl_8055A360;
         *(float *)(self + 0xbdc) =
             ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
-        vsub((Vec4 *)&t3, (const Vec3 *)(self + 0xb40), (const Vec3 *)(self + 0xb4c));
+        vsub((void *)&t3, self + 0xb40, self + 0xb4c);
         *(float *)(self + 0xbf4) = lbl_8055A3BC;
-        *(float *)(self + 0xbf0) = PSVECMag(&t3) + lbl_8055A3B8;
-        vadd((Vec4 *)&t3, (const Vec3 *)(self + 0xb58), (const Vec3 *)(self + 0xb64));
-        vscale(&out, &t3, lbl_8055A39C);
+        *(float *)(self + 0xbf0) = PSVECMag((const Vec3 *)&t3) + lbl_8055A3B8;
+        vadd((void *)&t3, self + 0xb58, self + 0xb64);
+        vscale((void *)&out, (void *)&t3, lbl_8055A39C);
         *(float *)(self + 0xbf8) = *(float *)(self + 0xbf0);
         *(float *)(self + 0xbcc) = out.x;
         *(float *)(self + 0xbd0) = out.y;
@@ -116,19 +117,12 @@ void fn_8011A94C(char *self, char *a2)
         *(float *)(self + 0xbec) = lbl_8055A360;
         *(float *)(self + 0xbe8) =
             ((float)fn_80106DF0(*(char **)(self + 0xaf0) + 0xc) + 2 - lbl_8055A348) * lbl_8055A3A8 * lbl_8055A3A0;
-        vsub((Vec4 *)&t3, (const Vec3 *)(self + 0xb58), (const Vec3 *)(self + 0xb64));
+        vsub((void *)&t3, self + 0xb58, self + 0xb64);
         *(float *)(self + 0xc00) = lbl_8055A3BC;
-        *(float *)(self + 0xbfc) = PSVECMag(&t3) + lbl_8055A3B8;
+        *(float *)(self + 0xbfc) = PSVECMag((const Vec3 *)&t3) + lbl_8055A3B8;
         *(float *)(self + 0xc04) = *(float *)(self + 0xbfc);
         fn_800FC62C(buf);
-        *(int *)(buf + 0x4) = *(int *)(o + 0x4);
-        *(int *)(buf + 0x0) = *(int *)(o + 0x0);
-        *(int *)(buf + 0x8) = *(int *)(self + 0x820);
-        fn_800FC6B4(buf, 0, *(int *)(self + 0x18));
-        fn_800FC6C8(buf, self + 0xbc0);
-        fn_800FC6E4(buf, self + 0xbd8);
-        fn_800FC700(buf, self + 0xbf0);
-        ((void (*)(char *, char *))(*(void ***)a2)[3])(a2, buf);
+        pg(buf, *(int *)(self + 0x18), o, self, self + 0xbc0, a2);
         for (i = 0; i < 2; i++) {
             sprintf(buf, lbl_804661C8 + 0xda, i + 1);
             fn_801009C0(*(void **)(self + 0xaf0));
