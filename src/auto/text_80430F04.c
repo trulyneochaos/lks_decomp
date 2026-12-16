@@ -4803,6 +4803,9 @@ void fn_80435724(unsigned char *p)
 extern unsigned char WPADGetSpeakerVolume(void);
 extern void WPADSetSpeakerVolume(unsigned int);
 extern void initFrame__Q210homebutton15FrameControllerFv(unsigned char *);
+extern unsigned int lbl_80495A80[];
+extern unsigned int lbl_804D2D60[];
+extern void *lbl_804D22C8[];
 void fn_80435C18(unsigned char *self)
 {
     register unsigned char *base = (unsigned char *)(lbl_804959C0 + 16);
