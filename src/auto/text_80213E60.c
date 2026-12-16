@@ -146,7 +146,10 @@ void fn_80213E60(char *self)
                 fn_80341D68(h);
         }
         break;
+    default:
+        break;
     }
+    fn_801BD27C();
     if (fn_801A6500() != 0) {
         fn_802EE2D8();
         fn_802EE354();
