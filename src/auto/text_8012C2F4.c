@@ -25,10 +25,10 @@ extern void fn_80334964();
 extern void fn_80334A80();
 extern void fn_803349F8();
 extern void fn_80333270();
-extern void OSReport();
+extern int OSReport(const char *, ...);
 extern char lbl_80466AD7[];
 extern char lbl_8049F278[];
-#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_8012C2F4(int a, int b, int c)
 {
     int t1;
@@ -49,7 +49,8 @@ void fn_8012C2F4(int a, int b, int c)
         }
         if (b != 0) {
             t1 = fn_803361E8(b);
-            fn_8012C2A0(&tmp, fn_8007C78C(b));
+            tmp = fn_8007C78C(b);
+            fn_8012C2A0(&tmp, tmp);
             t2 = tmp;
             t3 = fn_8007EC18(b);
         }
