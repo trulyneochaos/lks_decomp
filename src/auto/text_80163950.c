@@ -35,7 +35,10 @@ extern "C" void fn_803C9B60(void *);
 typedef struct {
     char pad[0x14];
     int count;
-    char pad2[0x20];
+    char pad2[4];
+    void *link1c;
+    char pad3[0x14];
+    void *link34;
 } MemObj;
 
 typedef struct {
@@ -61,13 +64,15 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
     *(void **)((char *)self + 0xac) = desc;
     r = (char *)fn_800733DC(0xa4, path);
     if (r != 0) {
-        *(void **)(r + 0x34) = &ml;
+        *(void **)((char *)self + 0x34);
+        *(void **)&ml = self;
         fn_80163C5C(r);
         *(void **)((char *)self + 0xc) = r;
     }
     r = (char *)fn_800733DC(0x20, path);
     if (r != 0) {
-        *(void **)(r + 0x1c) = &ml;
+        *(void **)((char *)self + 0x1c);
+        *(void **)&ml = self;
         fn_80383CC0(r);
     }
     fn_8007347C(r, path);
@@ -87,7 +92,7 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         OSReport(lbl_80468528 + 0xc3, 0x88, lbl_804A24D0, name, out);
         return 0;
     }
-    if (r == 0) {
+    if (((Object80163950B *)r)->slot0C(vt, (void *)0) == 0) {
         OSReport(lbl_80468528 + 0x11f, 0x8c, lbl_804A24D0, name, out);
         return 0;
     }
@@ -96,14 +101,14 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         OSReport(lbl_80468528 + 0x17f, 0x95, lbl_804A24D0, name);
         return 0;
     }
-    for (i = 0; i < ((Obj80163950 *)self)->field14; i++) {
+    for (i = 0; i < *(int *)((char *)self + 0x14); i++) {
         *(void **)((char *)self + 0x18 + i * 4) = 0;
     }
     if (*(void **)((char *)self + 0x48) == 0) {
         OSReport(lbl_80468528 + 0x1d1, 0x9f, lbl_804A24D0, name);
         return 0;
     }
-    for (i = 0; i < ((Obj80163950 *)self)->field14; i++) {
+    for (i = 0; i < *(int *)((char *)self + 0x14); i++) {
         *(float *)((char *)self + 0x48 + i * 4) = lbl_8055ABB0;
     }
     *(void **)((char *)self + 0xa8) = arg2;
