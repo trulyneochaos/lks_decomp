@@ -69,6 +69,6 @@ typedef struct {
 
 typedef struct {
     char pad0[4];
-    Entry *entries;
+    EntryD *entries;
     int count;
 } Container;
