@@ -9,37 +9,21 @@ extern int fn_801CB418(char **);
 extern int fn_80457D48(char **, void *, int);
 typedef struct { char *ptr; } Cursor;
 
+static inline int IsValidPtrSet(const void *p)
+{
+    return !(((int)((unsigned int)p & 0xFF000000) == (int)0x80000000) ||
+             ((int)((unsigned int)p & 0xFF800000) == (int)0x7f000000) ||
+             ((int)((unsigned int)p & 0xF8000000) == (int)0x70000000) ||
+             ((int)((unsigned int)p & 0xFF000000) == (int)0x40000000) ||
+             ((int)((unsigned int)p & 0xFF800000) == (int)0x3f000000) ||
+             ((int)((unsigned int)p & 0xF8000000) == (int)0x30000000) ||
+             ((int)((unsigned int)p & 0xFFFFC000) == (int)0x20000000));
+}
+
 static inline void setVal(void *self, float v)
 {
-    int b6 = 1, b5 = 1, b4 = 1, b3 = 1, b2 = 1, b1 = 1;
-    unsigned int p = (unsigned int)self;
-
-    if (((p & 0xff000000u) + 0x80000000u) == 0) goto L1;
-    if (((p & 0xff800000u) + 0x7f000000u) == 0) goto L1;
-    b6 = 0;
-L1:
-    if (b6 == 0) goto L2;
-    if (((p & 0xf8000000u) + 0x70000000u) == 0) goto L2;
-    b5 = 0;
-L2:
-    if (b5 == 0) goto L3;
-    if (((p & 0xff000000u) + 0x40000000u) == 0) goto L3;
-    b4 = 0;
-L3:
-    if (b4 == 0) goto L4;
-    if (((p & 0xff800000u) + 0x3f000000u) == 0) goto L4;
-    b3 = 0;
-L4:
-    if (b3 == 0) goto L5;
-    if (((p & 0xf8000000u) + 0x30000000u) == 0) goto L5;
-    b2 = 0;
-L5:
-    if (b2 == 0) goto L6;
-    if (((p & 0xffffc000u) + 0x20000000u) == 0) goto L6;
-    b1 = 0;
-L6:
-    if (b1 == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804ACCF8, 0x11e, lbl_804ACCC4, p);
+    if (IsValidPtrSet(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804ACCF8, 0x11e, lbl_804ACCC4, self);
     *(float *)((char *)self + 0x2c) = v;
 }
 
