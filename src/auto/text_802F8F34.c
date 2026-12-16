@@ -53,6 +53,9 @@ static inline int IsValidAnmObjChr(void *p)
         c = 0;
     if (!c)
         return 0;
+    c = 1;
+    if (!c)
+        return 0;
     if ((v & 0xFF800000) == 0x3F000000)
         d = 0;
     if (!d)
@@ -96,7 +99,7 @@ int fn_802F8F34(char *self, char *resMdl)
                                        lbl_80498C44, lbl_80556A04);
         node = (char *)fn_802F925C(self + 0x2c, *(int *)(*(int *)(self + 0x2c) + 0x10));
         if (node != 0) {
-            if (!((u16)i <= *(int *)(node + 4) - 1)) {
+            if ((u16)i > *(int *)(node + 4) - 1) {
                 if (node == 0)
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D,
                                                lbl_80556A40, lbl_80556A00);
