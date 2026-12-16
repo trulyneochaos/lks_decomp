@@ -3351,6 +3351,89 @@ done:
     return result;
 }
 
+int __IntrBlkMsgInt(int fd, int ep, unsigned long len, void *data, int cmd, int cb, int arg, int async)
+{
+    void **vec, **ctx;
+    unsigned char *endpoint;
+    unsigned short *length;
+    int ret, err;
+    char *msg = lbl_804CE658;
+
+    vec = iosAllocAligned(hId_80557478, 96, 32);
+    if (!vec)
+        USB_ERR(msg + 0x154, hId_80557478, 96, vec);
+    endpoint = iosAllocAligned(hId_80557478, 32, 32);
+    if (!endpoint)
+        USB_ERR(msg + 0x154, hId_80557478, 32, endpoint);
+    length = iosAllocAligned(hId_80557478, 32, 32);
+    if (!length)
+        USB_ERR(msg + 0x154, hId_80557478, 32, length);
+    if (!vec || !endpoint || !length) {
+        USB_ERR(msg + 0x2ac);
+        ret = -22;
+        goto cleanup;
+    }
+    *endpoint = ep;
+    *length = len;
+    vec[0] = endpoint;
+    vec[1] = (void *)1;
+    vec[2] = length;
+    vec[3] = (void *)2;
+    vec[4] = data;
+    vec[5] = (void *)len;
+    DCFlushRange(endpoint, 32);
+    DCFlushRange(length, 32);
+    DCFlushRange(vec, 96);
+    if (!async) {
+        ret = IOS_Ioctlv(fd, cmd, 2, 1, (unsigned int *)vec);
+        USB_LOG(msg + 0x2d0, ret);
+        goto cleanup;
+    }
+    ctx = iosAllocAligned(hId_80557478, 128, 32);
+    if (!ctx)
+        USB_ERR(msg + 0x154, hId_80557478, 128, ctx);
+    if (!ctx) {
+        USB_ERR(msg + 0x2f0);
+        ret = -22;
+        goto cleanup;
+    }
+    memset(ctx, 0, 128);
+    ctx[0] = (void *)cb;
+    ctx[2] = (void *)arg;
+    USB_LOG(msg + 0x31c, cb, arg);
+    ctx[13] = (void *)3;
+    ctx[5] = endpoint;
+    ctx[6] = length;
+    ctx[7] = vec;
+    ctx[16] = data;
+    *(unsigned short *)&ctx[17] = len;
+    ret = fn_803E217C(fd, cmd, 2, 1, (unsigned int *)vec, (int (*)(int, void *))_intrBlkCtrlIsoCb, ctx);
+    if (ret >= 0)
+        return ret;
+    if (ctx) {
+        err = iosFree(hId_80557478, ctx);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, ctx, err);
+    }
+cleanup:
+    if (endpoint) {
+        err = iosFree(hId_80557478, endpoint);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, endpoint, err);
+    }
+    if (length) {
+        err = iosFree(hId_80557478, length);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, length, err);
+    }
+    if (vec) {
+        err = iosFree(hId_80557478, vec);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, vec, err);
+    }
+    return ret;
+}
+
 void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f)
 {
     DCInvalidateRange(buf, len);
@@ -3382,6 +3465,17 @@ void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len
 
 extern void DEBUGPrint(const char *fmt, ...);
 extern const char lbl_804CED34[];
+extern unsigned char _scArray[];
+int WUDGetStatus(void);
+int WUDIsBusy(void);
+int WUDCancelSyncDevice(void);
+void *WUDSetHidRecvCallback(void *);
+void WUDSetVisibility(unsigned char, unsigned char);
+extern unsigned char _shutdown_805583C5;
+extern int _startup_805583B8, _recCnt_805583BC, _recFlag_8055748C, __OSIsReturnToIdle;
+extern char lbl_804CED6C[], lbl_804CED9C[], _managerAlarm[];
+void WUDShutdown(int);
+
 int noAlloc(void) {
     DEBUGPrint(lbl_804CED34);
     return 0;
