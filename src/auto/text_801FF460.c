@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { void *p[4]; } T4;
 
-extern int lbl_80473A48[];
+extern T4 *lbl_80473A48;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
@@ -17,9 +17,9 @@ extern int fn_801135FC(void *);
 extern int fn_800E317C(int a, int b, int c, int d);
 int fn_801FF460(int *self)
 {
-    void *p;
+    int *p;
     void *obj;
-    int a, b, c;
+    unsigned int a, b, c;
     char buf0[64];
     char buf1[64];
     char buf2[64];
@@ -36,7 +36,7 @@ int fn_801FF460(int *self)
         OSReport(lbl_80555040);
         p = 0;
     } else {
-        p = (void *)self[1];
+        p = (int *)self[1];
     }
     obj = fn_800B3CE4(fn_800AEE70(), p);
     if (obj == 0) {
@@ -45,20 +45,7 @@ int fn_801FF460(int *self)
     }
     t = self[2];
     if (t == 2) {
-        a = self[3];
-    } else {
-        *(T4 *)names = *(T4 *)lbl_80473A48;
-        sprintf(buf0, lbl_8049D6D8, names[t]);
-        if (lbl_805575D8 != 0) {
-            lbl_805575D8(lbl_805575DC, buf0);
-        }
-        OSReport(lbl_8049D6C8, buf0);
-        OSReport(lbl_80555040);
-        a = 0;
-    }
-    t = self[6];
-    if (t == 2) {
-        b = self[7];
+        t = self[3];
     } else {
         *(T4 *)names = *(T4 *)lbl_80473A48;
         sprintf(buf1, lbl_8049D6D8, names[t]);
@@ -67,11 +54,12 @@ int fn_801FF460(int *self)
         }
         OSReport(lbl_8049D6C8, buf1);
         OSReport(lbl_80555040);
-        b = 0;
+        t = 0;
     }
+    a = t;
     t = self[6];
     if (t == 2) {
-        c = self[7];
+        t = self[7];
     } else {
         *(T4 *)names = *(T4 *)lbl_80473A48;
         sprintf(buf2, lbl_8049D6D8, names[t]);
@@ -80,8 +68,23 @@ int fn_801FF460(int *self)
         }
         OSReport(lbl_8049D6C8, buf2);
         OSReport(lbl_80555040);
-        c = 0;
+        t = 0;
     }
+    b = t;
+    t = self[6];
+    if (t == 2) {
+        t = self[7];
+    } else {
+        *(T4 *)names = *(T4 *)lbl_80473A48;
+        sprintf(buf0, lbl_8049D6D8, names[t]);
+        if (lbl_805575D8 != 0) {
+            lbl_805575D8(lbl_805575DC, buf0);
+        }
+        OSReport(lbl_8049D6C8, buf0);
+        OSReport(lbl_80555040);
+        t = 0;
+    }
+    c = t;
     if (fn_801135FC(obj)) {
         fn_800E317C((int)obj, a, b, c);
     }
