@@ -13,14 +13,14 @@ extern int fn_80166CB8(void *, int);
 extern Vec3f *fn_80165BB0(void *);
 extern int fn_80164F58(char *, void *, const char *);
 
-static inline void clamp_(float *p, float lo)
+static inline void clamp_loc_(float *p, float lo)
 {
-    if (*p > lo) {
-        *p = lo;
-        return;
-    }
-    if (*p < -lo)
-        *p = -lo;
+    float v = *p;
+    if (v > lo)
+        v = lo;
+    else if (v < -lo)
+        v = -lo;
+    *p = v;
 }
 
 void fn_80194BA8(char *self, float f1, float f2)
