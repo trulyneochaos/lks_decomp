@@ -37,66 +37,81 @@ extern const float lbl_8055ED0C;
 void fn_8037D714(float *m, const float *v)
 {
     unsigned int addr = (unsigned int)v;
-    float sx, sy, sz;
-    float x, y, z;
-    float xx, yy, zz, t;
-    float q;
-    int valid = 1;
+    float z, y, x;
+    float q, s;
+    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1, ok7 = 1;
     float len;
-    float s, s2;
+    float s2;
 
-    if (!(((addr & 0xff000000) == 0x80000000) || ((addr & 0xff800000) == 0x81000000)))
-        valid = 0;
-    if (valid && !((addr & 0xf8000000) == 0x90000000))
-        valid = 0;
-    if (valid && !((addr & 0xff000000) == 0xc0000000))
-        valid = 0;
-    if (valid && !((addr & 0xff800000) == 0xc1000000))
-        valid = 0;
-    if (valid && !((addr & 0xf8000000) == 0xd0000000))
-        valid = 0;
-    if (valid && !((addr & 0xffffc000) == 0xe0000000))
-        valid = 0;
-    if (!valid)
+    if ((addr & 0xff000000) == 0x80000000 || (addr & 0xff800000) == 0x81000000)
+        ok7 = 0;
+    if (ok7) ok6 = 0;
+    if (ok7) {
+        if ((addr & 0xff800000) == 0x7f000000)
+            ok7 = 0;
+    }
+    if (ok7) ok5 = 0;
+    if (ok7) {
+        if ((addr & 0xf8000000) == 0x70000000)
+            ok7 = 0;
+    }
+    if (ok7) ok4 = 0;
+    if (ok7) {
+        if ((addr & 0xff000000) == 0x40000000)
+            ok7 = 0;
+    }
+    if (ok7) ok3 = 0;
+    if (ok7) {
+        if ((addr & 0xff800000) == 0x3f000000)
+            ok7 = 0;
+    }
+    if (ok7) ok2 = 0;
+    if (ok7) {
+        if ((addr & 0xf8000000) == 0x30000000)
+            ok7 = 0;
+    }
+    if (ok7) ok1 = 0;
+    if (ok7) {
+        if ((addr & 0xffffc000) == 0x20000000)
+            ok7 = 0;
+    }
+    if (ok7)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x1aa, lbl_804920B8 + 0x53, v);
     len = PSVECMag(v);
     if (!(__fabsf(len - 1.0f) < 1e-05f))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x1ab, lbl_804920B8 + 0x85);
     z = v[2];
     q = 1.0f - z * z;
-    if (q < 0.0f)
+    if (!(q >= 0.0f))
         q = 0.0f;
     if (q <= 0.0f) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
         q = 0.0f;
-        s = 0.0f;
-        s2 = 1.0f;
-        x = 0.0f;
-        y = 0.0f;
+        s2 = 0.0f;
     } else {
         s2 = q * FrSqrt__Q24nw4r4mathFf(q);
-        if (s2 > 4.0f) {
-            s = 1.0f / -s2;
-            s2 = v[1] / s2;
-        } else {
-            s = 0.0f;
-            s2 = 1.0f;
-        }
-        x = v[0] / s;
-        y = v[1] / s;
     }
-    m[0] = 1.0f - 2.0f * s2 * s2;
-    m[1] = 2.0f * s2 * s;
-    m[2] = 2.0f * z * s2;
+    if (q > 4.0f) {
+        x = v[0] / s2;
+        y = v[1] / -s2;
+        s = -1.0f;
+    } else {
+        x = 0.0f;
+        y = 0.0f;
+        s = 1.0f;
+    }
+    m[2] = z * s;
+    m[0] = s;
+    m[1] = y;
     m[3] = 0.0f;
-    m[4] = 2.0f * s2 * s;
-    m[5] = 1.0f - 2.0f * z * z;
-    m[6] = 2.0f * x;
-    m[7] = 0.0f;
-    m[8] = 2.0f * y;
-    m[9] = 2.0f * z;
-    m[10] = 1.0f - 2.0f * x * x;
-    m[11] = q;
+    m[4] = s2;
+    m[5] = y;
+    m[6] = s;
+    m[7] = s;
+    m[8] = s;
+    m[9] = z;
+    m[10] = s2;
+    m[11] = s;
 }
 
 void fn_8037E5F8(float *mtx, float *out)
@@ -120,6 +135,62 @@ void fn_8037E5F8(float *mtx, float *out)
     out[2] = z;
 }
 
+void fn_8037F898(float *out, const float *v)
+{
+    unsigned int addr = (unsigned int)v;
+    float x, y, z;
+    float len, inv;
+
+    {
+        int valid = 1;
+        if (!((addr & 0xFF000000) == 0x80000000 || (addr & 0xFF800000) == 0x81000000))
+            valid = 0;
+        if (valid && !((addr & 0xF8000000) == 0x90000000))
+            valid = 0;
+        if (valid && !((addr & 0xFF000000) == 0xC0000000))
+            valid = 0;
+        if (valid && !((addr & 0xFF800000) == 0xC1000000))
+            valid = 0;
+        if (valid && !((addr & 0xF8000000) == 0xD0000000))
+            valid = 0;
+        if (valid && !((addr & 0xFFFFC000) == 0xE0000000))
+            valid = 0;
+        if (!valid)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x2d8, lbl_804920B8 + 0xd8, v);
+    }
+    {
+        int valid = 1;
+        if (!((addr & 0xFF000000) == 0x80000000 || (addr & 0xFF800000) == 0x81000000))
+            valid = 0;
+        if (valid && !((addr & 0xF8000000) == 0x90000000))
+            valid = 0;
+        if (valid && !((addr & 0xFF000000) == 0xC0000000))
+            valid = 0;
+        if (valid && !((addr & 0xFF800000) == 0xC1000000))
+            valid = 0;
+        if (valid && !((addr & 0xF8000000) == 0xD0000000))
+            valid = 0;
+        if (valid && !((addr & 0xFFFFC000) == 0xE0000000))
+            valid = 0;
+        if (!valid)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x2d9, lbl_804920B8 + 0x1ab, v);
+    }
+
+    x = v[0];
+    y = v[1];
+    z = v[2];
+    len = x * x + y * y + z * z;
+    if (len != 0.0f) {
+        inv = 1.0f / __fsqrt(len);
+        x *= inv;
+        y *= inv;
+        z *= inv;
+    }
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
+}
+
 #pragma pop
 
 // --- auto/text_8037D714.c
@@ -134,11 +205,11 @@ void fn_8037E5F8(float *mtx, float *out)
 
 // --- auto/text_8037E3A0.c
 #pragma push
-extern const float lbl_8055ECFC;
-extern const float lbl_8055ECF8;
-extern const float lbl_8055ED00;
-extern const float lbl_8055ED08;
-extern const float lbl_8055ED10;
+const float lbl_8055ECFC;
+const float lbl_8055ECF8;
+const float lbl_8055ED00;
+const float lbl_8055ED08;
+const float lbl_8055ED10;
 extern float fn_80380150(char *, int);
 extern double fn_803D4D34(float);
 extern double fn_803D4D38(float, float);
@@ -246,9 +317,9 @@ void fn_8037FBE0(float *out, float *mtx)
 {
     if (!IsValidPtr(mtx))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x3a3, lbl_804920B8 + 0x1dd, mtx);
-    out[0] = mtx[0];
-    out[1] = mtx[1];
-    out[2] = mtx[2];
+    *(float *)(out + 0) = mtx[0];
+    *(float *)(out + 1) = mtx[1];
+    *(float *)(out + 2) = mtx[2];
 }
 
 #pragma pop
