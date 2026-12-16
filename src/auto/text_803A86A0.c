@@ -1552,7 +1552,8 @@ extern void DVDLowSetMaximumRotation(int, void (*)(void));
 void cbForStateDownRotation(void);
 extern unsigned int OSGetTick(void);
 extern void DVDLowStopMotor(int, int, void (*)(void));
-extern void cbForStateGoToRetry(void);
+extern void cbForStateGoToRetry(unsigned int intType);
+#define cbForStateGoToRetry ((void (*)())cbForStateGoToRetry)
 extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned int);
 void cbForStoreErrorCode3(void)
 {
@@ -1736,21 +1737,17 @@ void cbForStateCheckID1(unsigned int intType)
         } else {
             valid = 0;
         }
-        if (valid) {
-            return;
-        }
-        if (1) {
-            *(unsigned int *)(executing_80557F10 + 0xc) = 6;
-        }
-        if (1) {
+        if (!valid) {
+            unsigned int cb = executing_80557F10;
+            *(unsigned int *)(cb + 0xc) = 6;
             MotorState_80557EF0 = 1;
-        }
-        if (WaitingForCoverOpen_80557EA4 != 0 || WaitingForCoverClose_80557EA8 != 0) {
-            WaitingForCoverOpen_80557EA4 = 1;
-            OSCreateAlarm((int*)CoverAlarm_804F6A80);
-            OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
-                               (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
-                               (OSAlarmHandler)CoverAlarmHandler);
+            if (WaitingForCoverOpen_80557EA4 || WaitingForCoverClose_80557EA8) {
+                WaitingForCoverOpen_80557EA4 = 1;
+                OSCreateAlarm((int*)CoverAlarm_804F6A80);
+                OSSetPeriodicAlarm((OSAlarm*)CoverAlarm_804F6A80, (long long)OSGetTick(),
+                                   (long long)(((*(volatile unsigned int*)0x800000F8 >> 2) / 1000) * 100),
+                                   (OSAlarmHandler)CoverAlarmHandler);
+            }
         }
     }
 }
@@ -2464,18 +2461,17 @@ void cbForPrepareCoverRegister(void)
             }
             return;
         }
-        if (!(DVDLowGetCoverRegister() & 1)) {
-            return;
-        }
-        WaitingForCoverOpen_80557EA4 = 0;
-        WaitingForCoverClose_80557EA8 = 1;
-        if (MotorState_80557EF0 == 2) {
-            if (executing_80557F10 != 0) {
-                *(int*)(executing_80557F10 + 0xc) = 0xc;
-            }
-        } else {
-            if (executing_80557F10 != 0) {
-                *(int*)(executing_80557F10 + 0xc) = 5;
+        if (DVDLowGetCoverRegister() & 1) {
+            WaitingForCoverOpen_80557EA4 = 0;
+            WaitingForCoverClose_80557EA8 = 1;
+            if (MotorState_80557EF0 == 2) {
+                if (executing_80557F10 != 0) {
+                    *(int*)(executing_80557F10 + 0xc) = 0xc;
+                }
+            } else {
+                if (executing_80557F10 != 0) {
+                    *(int*)(executing_80557F10 + 0xc) = 5;
+                }
             }
         }
         return;
