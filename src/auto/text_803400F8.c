@@ -4,27 +4,27 @@
 #pragma cplusplus on
 static inline int is_heap_ptr(unsigned int v)
 {
-    int b0 = 1, b1 = 1, b2 = 1, b3 = 1, b4 = 1, b5 = 1;
-    if (!(((v & 0xfffffff8) + 0x80000000u == 0) || ((v & 0xfffffff8) + 0x3f000000u == 0)))
-        b0 = 0;
-    if (b0) {
-        if ((v & 0xfffffff8) + 0x7f000000u == 0)
-            b1 = 0;
+    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1;
+    if (!((((v & 0xffffff00) + 0x80000000u) == 0) || (((v & 0xfffffe00) + 0x7f000000u) == 0)))
+        b10 = 0;
+    if (b10) {
+        if ((v & 0xffffffe0) + 0x70000000u == 0)
+            b9 = 0;
     }
-    if (b1) {
-        if ((v & 0xfffffff8) + 0x70000000u == 0)
-            b2 = 0;
+    if (b9) {
+        if ((v & 0xffffff00) + 0x40000000u == 0)
+            b8 = 0;
     }
-    if (b2) {
-        if ((v & 0xfffffff8) + 0x40000000u == 0)
-            b3 = 0;
+    if (b8) {
+        if ((v & 0xfffffe00) + 0x3f000000u == 0)
+            b7 = 0;
     }
-    if (b3) {
-        if ((v & 0xfffffff8) + 0x30000000u == 0)
-            b4 = 0;
+    if (b7) {
+        if ((v & 0xffffffe0) + 0x30000000u == 0)
+            b6 = 0;
     }
-    if (b4) {
-        if ((v & 0xfffff000) + 0x20000000u == 0)
+    if (b6) {
+        if ((v & 0xffffc000) + 0x20000000u == 0)
             b5 = 0;
     }
     return b5;
