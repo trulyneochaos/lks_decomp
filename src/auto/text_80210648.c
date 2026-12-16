@@ -14,19 +14,17 @@ static inline float i2f(int v)
 
     c.w[1] = 0x43300000;
     c.w[0] = (unsigned int)v ^ 0x80000000;
-    return (float)(c.d - lbl_8055C168);
+    return (float)(c.d - 4503599627370496.0);
 }
 
 void fn_80210648(unsigned char *self)
 {
     int n = *(int *)(self + 0x110);
-    unsigned int m;
     float z, a, b, c, d, e, f, g, h;
 
     if (*(int *)(self + 0x114) != n / 2)
         return;
-    m = (unsigned int)n ^ 0x80000000u;
-    z = (float)(*(double *)((unsigned char *)&m + 0) - lbl_8055C168);
+    z = i2f(n);
     a = lbl_8055C158 * (*(float *)(self + 0x24) - *(float *)(self + 0xc)) / z;
     *(float *)(self + 0x84) = lbl_8055C14C;
     *(float *)(self + 0x88) = lbl_8055C14C;
