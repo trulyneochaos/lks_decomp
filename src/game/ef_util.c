@@ -198,6 +198,7 @@ void fn_8037F898(float *out, const float *v)
 
 // --- auto/text_8037E3A0.c
 #pragma push
+#pragma ppc_lfp off
 extern char lbl_804920B8[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 const float lbl_8055ECFC;
