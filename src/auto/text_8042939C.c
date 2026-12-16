@@ -3893,8 +3893,8 @@ void fn_8042C004(void)
     memset(lbl_80552988, 0, 0x14e0);
     kp_err_dist_max = lbl_8055F7D4 + (float)WPADGetDpdSensitivity();
     big = 0x9c40;
-    zero = lbl_8055F7C0;
     one = lbl_8055F7D4;
+    zero = lbl_8055F7C0;
     ang = lbl_8055F814;
     p = lbl_80552988;
     for (i = 0; i < 4; i++, p += 0x538) {
@@ -4030,14 +4030,12 @@ void fn_8042C3D0(int i)
     unsigned char *tbl;
     unsigned int dpd;
     unsigned char *q;
-    unsigned char *r;
 
     if (WPADProbe(i, &type) != -1) {
         idx = p[0x10e];
         if (idx >= 16)
             idx = 0;
-        r = p + idx * 0x38;
-        q = r + 0x110;
+        q = ((WpRec *)(p + 0x110))[idx].b;
         WPADRead(i, q);
         q[0x36] = WPADGetDataFormat(i);
         p[0x10e] = idx + 1;
@@ -4072,14 +4070,14 @@ void fn_8042C3D0(int i)
         }
         switch (type) {
         case 0:
+        case 251:
+        case 252:
         case 255:
             mode = 0;
             break;
         case 1:
             mode = 2;
             break;
-        case 251:
-        case 252:
         case 2:
             mode = 4;
             break;
