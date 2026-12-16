@@ -17,3 +17,4 @@ public:
     virtual void vC();
 };
 #pragma cplusplus reset
+struct VObj8016E198b **unused_8016E198_b;
