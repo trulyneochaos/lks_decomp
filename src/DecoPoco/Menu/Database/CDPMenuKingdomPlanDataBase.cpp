@@ -4,7 +4,8 @@
 // (GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii).
 #pragma cplusplus on
 #include "DecoPoco/CPackInfo.hpp"
-#pragma name_mangling off
+#pragma push
+#pragma name_mangling on
 class CDPMenuKingdomPlanDataBase
 {
 public:
