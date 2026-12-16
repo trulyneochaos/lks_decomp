@@ -19,6 +19,7 @@ extern char lbl_80497250[];
 extern char lbl_8049723F[];
 extern char lbl_80497225[];
 extern char lbl_80554F24[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma pop
 
 // --- auto/text_8031A2D4.c
