@@ -22,7 +22,7 @@ extern void fn_802A564C(void *);
 extern void fn_802A5C28(char *, unsigned int);
 
 #pragma inline_depth 2
-static void wait_active(char *self, int k)
+static inline void wait_active(char *self, int k)
 #pragma inline_depth 0
 {
     int ok = 0;
