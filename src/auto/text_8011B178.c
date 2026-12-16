@@ -22,7 +22,6 @@ extern int sprintf(char *, const char *, ...);
 static void assign_res_node_valid(char **pp)
 {
     char *p;
-    if (*pp == 0) {}
     if (*(char **)((char *)*pp + 0x60) == 0) {
         *pp = 0;
         return;
