@@ -367,10 +367,15 @@ chk7:
 
 static inline void fn_803770D4_scale(unsigned char *c, char *self)
 {
-    c[0] = (unsigned char)((c[0] * (unsigned char)self[0x6d] + 0x80) >> 8);
-    c[1] = (unsigned char)((c[1] * (unsigned char)self[0x6e] + 0x80) >> 8);
-    c[2] = (unsigned char)((c[2] * (unsigned char)self[0x6f] + 0x80) >> 8);
-    c[3] = (unsigned char)((c[3] * (unsigned char)self[0x70] + 0x80) >> 8);
+    unsigned int c0 = c[0];
+    unsigned int c1 = c[1];
+    unsigned int c2 = c[2];
+    unsigned int c3 = c[3];
+
+    c[0] = (unsigned char)((c0 * (unsigned char)self[0x6d] + 0x80) >> 8);
+    c[1] = (unsigned char)((c1 * (unsigned char)self[0x6e] + 0x80) >> 8);
+    c[2] = (unsigned char)((c2 * (unsigned char)self[0x6f] + 0x80) >> 8);
+    c[3] = (unsigned char)((c3 * (unsigned char)self[0x70] + 0x80) >> 8);
 }
 
 static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
@@ -388,22 +393,22 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
     unsigned char *mc = (unsigned char *)c;
     float v[3];
 
-    fn_803770D4_check(a, 0x333, (const char *)0x80491764 + 0x475, a);
-    fn_803770D4_check(b, 0x334, (const char *)0x80491764 + 0x4a6, b);
-    fn_803770D4_check(c, 0x335, (const char *)0x80491764 + 0x4dd, c);
+    fn_803770D4_check(a, 0x333, lbl_80491764 + 0x475, a);
+    fn_803770D4_check(b, 0x334, lbl_80491764 + 0x4a6, b);
+    fn_803770D4_check(c, 0x335, lbl_80491764 + 0x4dd, c);
     switch (*(unsigned char *)(self + 0x6c)) {
-    case 0:
+    case 1:
         fn_803770D4_scale(mb, self);
         fn_803770D4_scale(mc, self);
         break;
-    case 1:
+    case 2:
         if (*(float *)(self + 0x78) < lbl_8055ECB0) {
             fn_803770D4_scale(mb, self);
             fn_803770D4_scale(mc, self);
         } else {
             float mag;
 
-            PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(self + 0xac), v);
+            PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
             PSVECSubtract(v, (const float *)(self + 0x7c), v);
             mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
