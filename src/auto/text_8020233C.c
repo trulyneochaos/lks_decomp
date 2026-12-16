@@ -46,6 +46,7 @@ int fn_8020233C(int *param_1)
     int unk;
     float dist;
     float d;
+    int ok;
 
     if (param_1[0] == 0) {
         val = (char *)param_1[1];
@@ -114,22 +115,21 @@ int fn_8020233C(int *param_1)
             continue;
         dist = PSVECSquareDistance(&pos, &cur);
         if (dist == lbl_8055C00C) {
-            d = lbl_8055C00C;
         } else if (dist < lbl_8055C00C) {
             OSReport(lbl_80498F76);
-            d = lbl_8055C00C;
+            dist = lbl_8055C00C;
         } else if (__fpclassifyf(dist) == 1) {
             OSReport(lbl_80498F60);
-            d = lbl_8055C00C;
+            dist = lbl_8055C00C;
         } else {
             if (dist <= lbl_8055C00C)
                 Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
             if (dist > lbl_8055C00C)
-                d = dist * FrSqrt__Q24nw4r4mathFf(dist);
+                dist = dist * FrSqrt__Q24nw4r4mathFf(dist);
             else
-                d = lbl_8055C00C;
+                dist = lbl_8055C00C;
         }
-        if (d < lbl_8055C040) {
+        if (dist < lbl_8055C040) {
             unk = *(int *)(obj + 0xc);
             fn_8011E0F8(obj);
             fn_8011FFBC(obj, 0x3ee, 0);
