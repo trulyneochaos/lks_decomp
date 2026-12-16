@@ -69,7 +69,7 @@ static void *entry_sp8(char **p)
     return 0;
 }
 
-static unsigned int entry_spc(char **p)
+static int entry_spb(char **p)
 {
     if (*p == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049BE48, 0x2a, lbl_8049BE2C, &lbl_80555750, &lbl_80555738);
