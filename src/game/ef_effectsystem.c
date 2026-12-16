@@ -249,8 +249,8 @@ static inline int is_valid(float *p)
     b2 = ((unsigned int)p & 0x04000000U) ? 1 : 0;
     b1 = ((unsigned int)p & 0x02000000U) ? 1 : 0;
     b0 = ((unsigned int)p & 0x01000000U) ? 1 : 0;
-    if ((b7 != 0 && b6 == 0) || b5 != 0 || b4 != 0 ||
-        (b7 != 0 && b3 == 0) || (b7 != 0 && b2 == 0) || b1 != 0 || (b7 != 0 && b0 == 0)) {
+    if ((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
+        (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) {
         return 0;
     }
     return 1;
