@@ -11,6 +11,7 @@ typedef struct Cam {
     float aspect;
     float near;
     float far;
+    float m[0x14];
 } Cam;
 
 extern char lbl_8048B678[];
@@ -27,3 +28,19 @@ extern void PSVECNormalize(const void *src, void *dst);
 extern void PSVECCrossProduct(const void *a, const void *b, void *out);
 extern float fn_804514D0(float *out, float x);
 
+void fn_803113AC(Cam *c)
+{
+    unsigned int ok;
+
+    if (*(unsigned int *) c == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497333, 0x8f, lbl_8049730C);
+    if (c->flags & 0x1) {
+        if (c->pos[0] != c->tgt[0] || c->pos[1] != c->tgt[1] || c->pos[2] != c->tgt[2])
+            ok = 1;
+        else
+            ok = 0;
+        if (!ok)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048B678, 0x31e, lbl_8048B678 + 0x55, c->pos[0], c->pos[1], c->pos[2]);
+        C_MTXLookAt(c, c->pos, c->up, c->tgt);
+    }
+}
