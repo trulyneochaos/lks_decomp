@@ -1,7 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_80473248[21];
+#pragma use_lmw_stmw on
+typedef struct { int v[21]; } Tbl801D7D78;
+extern Tbl801D7D78 lbl_80473248;
 extern char *lbl_80473058[4];
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
