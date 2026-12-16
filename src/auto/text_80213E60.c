@@ -54,6 +54,7 @@ void fn_80213E60(char *self)
     case 0:
         if (fn_80341F48(h) != 0)
             break;
+        fn_801BD27C();
         b = fn_801AC804();
         fn_801BD27C();
         fn_801AC80C(buf, (void *)fn_801AC7F8());
