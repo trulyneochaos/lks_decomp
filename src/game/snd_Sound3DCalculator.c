@@ -31,6 +31,16 @@ extern float PSVECMag(void *);
 extern void fn_802884C0(void *, float, float, float, float, float, float, void *, void *);
 extern void fn_802888D8(void *, float, float, float, float, void *, void *);
 extern float lbl_8055D050;
+extern void fn_80288B14(const V *, float, float *, float *);
+extern float lbl_8055D0A4;
+extern float lbl_8055D0A8;
+extern float lbl_8055D0AC;
+extern float lbl_8055D088;
+extern float lbl_8055D070;
+extern double lbl_8055D078;
+extern double lbl_8055D080;
+extern float lbl_8055D098;
+extern float lbl_8055D09C;
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern float PSVECDotProduct(const Vec *, const Vec *);
 static inline void PSVECSubtract3(const Vec *a, const Vec *b, Vec *o)
