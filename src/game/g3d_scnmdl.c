@@ -14,6 +14,11 @@
 // --- auto/text_80319F8C.c
 #pragma push
 extern char lbl_80556BEC[];
+extern char lbl_80497270[];
+extern char lbl_80497250[];
+extern char lbl_8049723F[];
+extern char lbl_80497225[];
+extern char lbl_80554F24[];
 #pragma pop
 
 // --- auto/text_8031A2D4.c
@@ -22,6 +27,12 @@ int SetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleFUlUl(int self, int msg, int value
 int GetScnObjOption__Q34nw4r3g3d12ScnMdlSimpleCFUlPUl(int self, int msg, unsigned int *out, int base);
 #pragma global_optimizer off
 #pragma optimize_for_size on
+#pragma push
+void fn_80319F8C(int self, unsigned int task, unsigned int param, void *pInfo)
+{
+}
+#pragma pop
+
 int fn_8031A2D4(int self, int msg, int value)
 {
     int base;
