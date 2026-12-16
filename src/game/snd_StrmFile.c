@@ -27,56 +27,57 @@ extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 extern char lbl_804AA648[];
 extern char lbl_805565B8;
 extern void Panic__Q24nw4r2dbFPCciPCce();
-void fn_80292AE8(void *self, void *out)
+int fn_80292AE8(void *self, void *out)
 {
-    unsigned char *hdr;
     unsigned char *info;
     unsigned char *q;
     int i;
-    unsigned int t;
+    unsigned int n;
+    unsigned int v;
 
     if (*(int *)self == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xb8, lbl_8047E110 + 0x149);
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0xb8, lbl_8047E110 + 0x149);
 
     q = *(unsigned char **)((char *)self + 4) + 8;
-    t = q[9];
-    if (t != 0)
-        Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B8, 0x88, lbl_804AA648);
+    if (q[1] != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B8, 0x88, lbl_804AA648);
 
     info = fn_80298B38(q[0], *(unsigned int *)(q + 4), q);
-    t = *(unsigned short *)(info + 6) & 0x1f;
-    if (t != 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc0, lbl_8047E110 + 0x171);
-    t = *(unsigned int *)(info + 0x18) & 0x1f;
-    if (t != 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc1, lbl_8047E110 + 0x1ca);
-    t = *(unsigned int *)(info + 0x28) & 0x1f;
-    if (t != 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0xc2, lbl_8047E110 + 0x21b);
+    v = *(unsigned short *)(info + 6);
+    if ((v & 0x1f) != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0xc0, lbl_8047E110 + 0x171, v);
+    v = *(unsigned int *)(info + 0x18);
+    if ((v & 0x1f) != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0xc1, lbl_8047E110 + 0x1ca, v);
+    v = *(unsigned int *)(info + 0x28);
+    if ((v & 0x1f) != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0xc2, lbl_8047E110 + 0x21b, v);
 
-    switch (info[0]) {
-    case 0:
-        *(int *)out = 1;
+    v = info[0];
+    switch (v) {
+    case 2:
+        n = 3;
         break;
     case 1:
-        *(int *)out = 2;
+        n = 1;
         break;
-    case 2:
-        *(int *)out = 3;
+    case 0:
+        n = 2;
         break;
     default:
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x14d, lbl_8047E110 + 0x276);
-        *(int *)out = 3;
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x14d, lbl_8047E110 + 0x276, v);
+        n = 3;
         break;
     }
+    *(unsigned int *)out = n;
     ((unsigned char *)out)[4] = info[1] != 0;
     *(int *)((char *)out + 8) = info[2];
-    t = info[3];
-    *(unsigned int *)((char *)out + 0xc) = (t << 16) + *(unsigned short *)(info + 4);
+    *(unsigned int *)((char *)out + 0xc) = (info[3] << 16) + *(unsigned short *)(info + 4);
     *(unsigned short *)((char *)out + 0x10) = *(unsigned short *)(info + 6);
     for (i = 0; i < 0xb; i++) {
         *(int *)((char *)out + 0x14 + i * 4) = *(int *)(info + 8 + i * 4);
     }
+    return 1;
 }
 
 unsigned char fn_802933C8(unsigned char *self)
@@ -191,6 +192,19 @@ int fn_802937FC(void *self, unsigned short *out1, unsigned short *out2, int a, i
 
 // --- auto/text_80293580.c
 #pragma push
+struct StrmBlkRef {
+    unsigned char dataType;
+    unsigned char pad1;
+    unsigned char pad2;
+    unsigned char pad3;
+    unsigned int dataOffset;
+};
+
+struct StrmBlk {
+    unsigned char count;
+    unsigned char pad[7];
+    struct StrmBlkRef refs[1];
+};
 
 #pragma pop
 
