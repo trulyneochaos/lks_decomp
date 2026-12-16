@@ -399,10 +399,8 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
 }
 
 #pragma push
-#pragma paired on
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
-#pragma pop
 
 static inline void fn_803770D4_sub2(fn_803770D4_v2sf *r, const float *a, const float *b)
 {
@@ -419,8 +417,13 @@ static inline void fn_803770D4_sub1(fn_803770D4_v2sf *r, const float *a, const f
 }
 
 #pragma push
+#pragma ppc_ps on
+#pragma inline_max_size 255
+typedef float fn_803770D4_v2sf2 __attribute__((mode(V2SF)));
+#pragma push
 #pragma paired on
 #pragma ppc_ps on
+#pragma inline_depth 1
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
@@ -443,21 +446,32 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
             float mag;
 
             PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
-            {
-            fn_803770D4_v2sf *r = (fn_803770D4_v2sf *)v;
-
-            fn_803770D4_sub2(&r[0], v, (const float *)(self + 0x7c));
-            fn_803770D4_sub1(&r[1], v, (const float *)(self + 0x7c));
-        }
+            ((fn_803770D4_v2sf *)v)[0] = ((fn_803770D4_v2sf *)v)[0] - ((const fn_803770D4_v2sf *)(self + 0x7c))[0];
+            ((fn_803770D4_v2sf *)v)[1] = ((fn_803770D4_v2sf *)(v + 2))[0] - ((const fn_803770D4_v2sf *)(self + 0x84))[0];
             mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
                 fn_803770D4_scale(mb, self);
                 fn_803770D4_scale(mc, self);
             } else {
-                int it = (int)(lbl_8055ECB4 * mag / *(float *)(self + 0x78));
+                int it;
+                unsigned short c0;
+                unsigned short c1;
+                unsigned short c2;
+                unsigned short c3;
 
-                fn_803770D4_lerp(mb, self, it);
-                fn_803770D4_lerp(mc, self, it);
+                it = (int)(lbl_8055ECB4 * mag / *(float *)(self + 0x78));
+                c0 = (unsigned short)((((unsigned char *)self)[113] << 8) + it * ((unsigned char)self[109] - (unsigned char)self[113]));
+                c1 = (unsigned short)((((unsigned char *)self)[114] << 8) + it * ((unsigned char)self[110] - (unsigned char)self[114]));
+                c2 = (unsigned short)((((unsigned char *)self)[115] << 8) + it * ((unsigned char)self[111] - (unsigned char)self[115]));
+                c3 = (unsigned short)((((unsigned char *)self)[116] << 8) + it * ((unsigned char)self[112] - (unsigned char)self[116]));
+                mb[0] = (unsigned char)((mb[0] * c0 + 0x80) >> 16);
+                mb[1] = (unsigned char)((mb[1] * c1 + 0x80) >> 16);
+                mb[2] = (unsigned char)((mb[2] * c2 + 0x80) >> 16);
+                mb[3] = (unsigned char)((mb[3] * c3 + 0x80) >> 16);
+                mc[0] = (unsigned char)((mc[0] * c0 + 0x80) >> 16);
+                mc[1] = (unsigned char)((mc[1] * c1 + 0x80) >> 16);
+                mc[2] = (unsigned char)((mc[2] * c2 + 0x80) >> 16);
+                mc[3] = (unsigned char)((mc[3] * c3 + 0x80) >> 16);
             }
         }
         break;
@@ -465,7 +479,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
         break;
     }
 }
-#pragma ppc_ps reset
+#pragma pop
 // --- auto/text_803770D4.c
 #pragma push
 
