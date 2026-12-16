@@ -26,47 +26,12 @@ extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, i
 
 static inline int IsValidAnmObjChr(void *p)
 {
-    u32 v = (u32)p;
-    int a, b, c, d, e, f, g;
+    u32 a = (u32)p;
 
-    a = 1;
-    b = 1;
-    c = 1;
-    d = 1;
-    e = 1;
-    f = 1;
-    g = 1;
-    if ((v & 0xFF000000) == 0x80000000)
-        return 1;
-    if ((v & 0xFF800000) == 0x7F000000)
-        a = 0;
-    if (!a)
-        return 0;
-    if ((v & 0xFF800000) == 0x70000000)
-        b = 0;
-    if (!b)
-        return 0;
-    if ((v & 0xFF000000) == 0x40000000)
-        c = 0;
-    if (!c)
-        return 0;
-    if ((v & 0xFF800000) == 0x3F000000)
-        d = 0;
-    if (!d)
-        return 0;
-    if ((v & 0xFF800000) == 0x30000000)
-        e = 0;
-    if (!e)
-        return 0;
-    if ((v & 0xFFFFC000) == 0x2000)
-        f = 0;
-    if (!f)
-        return 0;
-    if (!f)
-        return 0;
-    if (!f)
-        return 0;
-    return 0;
+    return ((a & 0xFF000000) == 0x80000000) || ((a & 0xFF800000) == 0x7F000000) ||
+           ((a & 0xFF800000) == 0x70000000) || ((a & 0xFF000000) == 0x40000000) ||
+           ((a & 0xFF800000) == 0x3F000000) || ((a & 0xFF800000) == 0x30000000) ||
+           ((a & 0xFFFFC000) == 0x2000);
 }
 
 #pragma use_lmw_stmw on
