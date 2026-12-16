@@ -11,8 +11,6 @@ extern const double lbl_805592E0;
 extern int fn_800A7B58(const Vec *a, const Vec *b, const Vec *c, const Vec *d, const Vec *e,
                        Vec *p1, Vec *p2, Vec *out1, Vec *out2, int k);
 
-void fn_800A7B58_placeholder(void);
-
 int fn_800A7830(const Vec *a, const Vec *b, const Vec *c, const Vec *d, const Vec *e,
                 Vec *p1, Vec *p2, Vec *out1, Vec *out2)
 {
