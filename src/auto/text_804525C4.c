@@ -237,42 +237,84 @@ float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
         *out = s;
     return s;
 }
-extern float fn_80452670(Vec3f *a, LineVec *b, float *out)
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf_ps __attribute__((mode(V2SF)));
+#pragma pop
+
+static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    ((v2sf_ps *)out)[0] = ((const v2sf_ps *)a)[0] - ((const v2sf_ps *)b)[0];
+    ((v2sf_ps *)out)[1] = ((const v2sf_ps *)a)[1] - ((const v2sf_ps *)b)[1];
+}
+
+static inline void VEC3ScalePS(Vec3f *out, const Vec3f *in, float s)
+{
+    ((v2sf_ps *)out)[0] = ((const v2sf_ps *)in)[0] * s;
+    ((v2sf_ps *)out)[1] = ((const v2sf_ps *)in)[1] * s;
+}
+
+static inline void VEC3AddPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
+{
+    ((v2sf_ps *)out)[0] = ((const v2sf_ps *)a)[0] + ((const v2sf_ps *)b)[0];
+    ((v2sf_ps *)out)[1] = ((const v2sf_ps *)a)[1] + ((const v2sf_ps *)b)[1];
+}
+
+static inline float VEC3DotPS(const Vec3f *a, const Vec3f *b)
+{
+    v2sf_ps ay = ((const v2sf_ps *)&a->y)[0];
+    v2sf_ps by = ((const v2sf_ps *)&b->y)[0];
+    v2sf_ps az = ((const v2sf_ps *)&a->z)[0];
+    v2sf_ps bz = ((const v2sf_ps *)&b->z)[0];
+    float r = ay * by + az * bz;
+    return r + a->x * b->x;
+}
+
+static inline float VEC3LenSqrPS(const Vec3f *a)
+{
+    v2sf_ps xy = ((const v2sf_ps *)&a->x)[0];
+    v2sf_ps z0 = ((const v2sf_ps *)&a->z)[0];
+    float r = xy * xy;
+    r = z0 * z0 + r;
+    return r;
+}
+
+float fn_80452670(Vec3f *a, LineVec *b, float *out)
 {
     Vec3f n;
     Vec3f c;
     float len;
-    float t1, t2;
-    float num, den, d;
-    float t;
+    float d;
 
-    n.x = a->x - b->p.x;
-    n.y = a->y - b->p.y;
-    n.z = a->z - b->p.z;
+    VEC3SubPS(&n, a, &b->p);
     PSVECNormalize(&n.x, &n.x);
-
-    len = n.x * n.x + n.y * n.y + n.z * n.z;
-    if (len > 0.0f)
+    len = VEC3LenSqrPS(&n);
+    if (len > lbl_8055F8B4)
         len = len * FrSqrt__Q24nw4r4mathFf(len);
-
-    c.x = a->x - b->n.x;
-    c.y = a->y - b->n.y;
-    c.z = a->z - b->n.z;
-
-    d = c.x * n.x + c.y * n.y + c.z * n.z;
+    VEC3SubPS(&c, a, &b->n);
+    d = VEC3DotPS(&c, &n);
     if (d >= 0.0f) {
         if (out != 0)
             *out = 0.0f;
-        return c.x * c.x + c.y * c.y + c.z * c.z;
+        return VEC3LenSqrPS(&c);
     }
     if (d > len) {
+        Vec3f t;
         if (out != 0)
-            *out = 1.0f;
-        return c.x * (c.x - b->n.x) + c.y * (c.y - b->n.y) + c.z * (c.z - b->n.z);
+            *out = lbl_8055F8C0;
+        VEC3SubPS(&t, &c, &b->n);
+        return VEC3LenSqrPS(&t);
     }
-    if (out != 0)
-        *out = d / len;
-    return c.x * (c.x - b->n.x * d) + c.y * (c.y - b->n.y * d) + c.z * (c.z - b->n.z * d);
+    {
+        Vec3f s;
+        Vec3f t;
+        if (out != 0)
+            *out = d / len;
+        VEC3ScalePS(&s, &n, d);
+        VEC3SubPS(&t, &c, &s);
+        return VEC3LenSqrPS(&t);
+    }
 }
 
 extern float lbl_80557540;
