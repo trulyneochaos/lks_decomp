@@ -14,25 +14,17 @@ extern void *fn_8007E62C(void *);
 extern void *fn_80337BC0(void *, int);
 extern void *fn_8007C738(void *);
 
-typedef struct {
-    void *p;
-    unsigned char ok;
-} Holder8007C450;
-
-static inline void *HolderGet8007C450(Holder8007C450 *h)
+extern char lbl_80498416[];
+extern char lbl_804983FC[];
+extern char lbl_80554F78[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+static inline int db_assert_check(int cond)
 {
-    return h->p;
-}
-
-static inline int HolderOk8007C450(Holder8007C450 *h)
-{
-    return h->p != 0;
-}
-
-static inline void HolderFree8007C450(Holder8007C450 *h)
-{
-    unsigned int *t = *(unsigned int **)((char *)h->p + 0x144);
-    t[0] |= 0x40;
+    int ok = cond;
+    if (!ok) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_80554F78);
+    }
+    return ok;
 }
 
 void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
@@ -40,26 +32,25 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
     List list;
     int n;
     int x;
-    Holder8007C450 h;
+    Flag f;
 
     if (!fn_8007C0BC())
         return;
-    h.p = fn_8007C188(self);
-    if (!HolderOk8007C450(&h))
+    list.p = fn_8007C188(self);
+    if (list.p == 0)
         return;
-    list.p = h.p;
     n = fn_80337CD8(&list);
     switch (*(int *)(self + 4)) {
     case 0:
     case 1:
-        fn_8007E62C(self);
+        f.mode = fn_8007E62C(self) != 0;
         if (a < 0) {
             int i;
             for (i = 0; i < n; i++) {
-                Holder8007C450 e;
-                fn_80317F38(&e, h.p, i);
-                if (HolderOk8007C450(&e)) {
-                    x = fn_80317904(&e, 0);
+                List r;
+                fn_80317F38(&r, list.p, i);
+                if (r.p != 0) {
+                    x = fn_80317904(&r, 0);
                     if (x != 0) {
                         fn_803349F8(&x, b, c, d);
                         fn_80333270(&x, 0);
@@ -67,10 +58,10 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
                 }
             }
         } else {
-            Holder8007C450 e;
-            fn_80317F38(&e, h.p, a);
-            if (HolderOk8007C450(&e)) {
-                x = fn_80317904(&e, 0);
+            List r;
+            fn_80317F38(&r, list.p, a);
+            if (r.p != 0) {
+                x = fn_80317904(&r, 0);
                 if (x != 0) {
                     fn_803349F8(&x, b, c, d);
                     fn_80333270(&x, 0);
@@ -108,5 +99,4 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
         }
         break;
     }
-    HolderFree8007C450(&h);
 }
