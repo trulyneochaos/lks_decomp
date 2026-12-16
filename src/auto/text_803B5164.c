@@ -273,9 +273,8 @@ typedef struct {
     unsigned short rmtMix[16];
     unsigned short rmtDpop[8];
     unsigned short rmtSrc[5];
-    unsigned short pad2[5];
     unsigned short rmtIIR[18];
-    unsigned short pad3[16];
+    unsigned short pad3[4];
 } AXPB_T;
 typedef struct {
     void* next;
@@ -2801,101 +2800,88 @@ extern void __AXPushCallbackStack(int* node);
 extern void DCInvalidateRange(void*, unsigned int);
 void __AXSyncPBs(unsigned int baseCycles)
 {
-    AXPB_T* vpb;
-    AXPB_T* pb;
-    unsigned long max;
     unsigned long offset;
     int i;
+    AXPB_T* vpb;
+    AXPB_T* pb;
     unsigned int mix;
     unsigned int mix2;
     unsigned int ratio;
+    unsigned int t;
+    unsigned short* sp;
 
     __AXNumVoices = 0;
-    max = __AXMaxVoices;
-    DCInvalidateRange((void*)__AXPB, max * 0x140);
-    DCInvalidateRange((void*)__AXITD, max << 6);
+    DCInvalidateRange((void*)__AXPB, __AXMaxVoices * 0x140);
+    DCInvalidateRange((void*)__AXITD, __AXMaxVoices << 6);
     offset = __AXGetCommandListCycles();
-    offset += max * 0x258;
+    offset += __AXMaxVoices * 0x258;
     offset += baseCycles;
     offset += 0x20;
     for (i = 0x1f; i > 0; i--) {
-        vpb = (AXPB_T*)__AXGetStackHead(i);
-        if (vpb != 0) {
-            do {
-                if (vpb->itdFlag != 1) goto next;
-                {
-                    offset += 0x81;
-                    if (vpb->depop != 0) {
-                        pb = (AXPB_T*)(__AXPB + vpb->index * 0x140);
-                        __AXDepopVoice((void*)pb);
-                    }
-                    if (vpb->state != 1) goto service;
-                    offset += 0x183;
-                    if (vpb->lpfOn != 0) {
-                        offset += 0x135;
-                        if (vpb->biquadOn !=0) offset += 0x400;
-                    }
-                    if (vpb->itdFlag == 1) offset += 0x1b;
-                    ratio = vpb->srcRatio;
-                    if (vpb->srcSelect == 0) {
-                        offset += ((ratio << 9) + 0x8000) >> 16;
-                        offset += 0x619;
-                    } else if (vpb->srcSelect == 1) {
-                        offset += ((ratio << 9) + 0x8000) >> 16;
-                        offset += 0x5ba;
-                    } else {
-                        offset += 0x25d;
-                    }
-                    mix = vpb->mixerCtrl;
-                    offset += __AXMixCycles[mix >> 13 & 0x1f] + __AXMixCycles[mix >> 27 & 0x1f] +
-                              __AXMixCycles[mix >> 8 & 0x1f] + __AXMixCycles[mix >> 18 & 0x1f];
-                    if (vpb->remote == 1) {
-                        offset += 0x265;
-                        if (vpb->rmtMixerCtrl == 1) {
-                            offset += 0x76;
-                        } else if (vpb->rmtMixerCtrl == 2) {
-                            offset += 0x342;
-                        }
-                        mix2 = vpb->rmtMixerCtrl;
- offset += __AXRmtMixCycles[mix2 >> 1 & 3] + __AXRmtMixCycles[mix2 & 3] +
-                                  __AXRmtMixCycles[mix2 >> 5 & 3] + __AXRmtMixCycles[mix2 >> 13 & 3] +
-                                  __AXRmtMixCycles[mix2 >> 3 & 3] + __AXRmtMixCycles[mix2 >> 4 & 3] +
-                                  __AXRmtMixCycles[mix2 >> 14 & 3] + __AXRmtMixCycles[mix2 >> 15 & 3];
-                    }
-                    if (__AXMaxDspCycles < offset) {
-                        __AXServiceVPB((void*)vpb);
-                        goto next;
-                    }
-                    pb = (AXPB_T*)(__AXPB + vpb->index * 0x140);
-                    if (pb->state == 1) {
-                        __AXDepopVoice((void*)pb);
-                    }
-                    vpb->state = 0;
-                    pb->state = 0;
-                    __AXPushCallbackStack((int*)vpb);
-                    goto next;
-                }
-            service:
-                __AXServiceVPB((void*)vpb);
-                vpb->sync = 0;
-            next:
-                vpb = vpb->next;
-            } while (vpb != 0);
-        }
-    }
-    __AXRecDspCycles = offset;
-    vpb = (AXPB_T*)__AXGetStackHead(0);
-    if (vpb != 0) {
-        do {
+        for (vpb = (AXPB_T*)__AXGetStackHead(i); vpb != 0; vpb = vpb->next) {
+            if (vpb->itdFlag != 1) continue;
+            offset += 0x81;
             if (vpb->depop != 0) {
                 pb = (AXPB_T*)(__AXPB + vpb->index * 0x140);
                 __AXDepopVoice((void*)pb);
             }
-            vpb->depop = 0;
+            if (vpb->state != 1) goto service;
+            offset += 0x183;
+            if (vpb->lpfOn != 0) {
+                offset += 0x135;
+                if (vpb->biquadOn != 0) offset += 0x400;
+            }
+            if (vpb->itdFlag == 1) offset += 0x1b;
+            sp = (unsigned short*)&vpb->srcRatio;
+            ratio = (sp[0] << 16) | sp[1];
+            if (vpb->srcSelect == 0) {
+                t = (((ratio << 9) + 0x8000) >> 16) + 0x619;
+            } else if (vpb->srcSelect == 1) {
+                t = (((ratio << 9) + 0x8000) >> 16) + 0x5ba;
+            } else {
+                t = 0x25d;
+            }
+            offset += t;
+            mix = vpb->mixerCtrl;
+            offset += __AXMixCycles[mix >> 13 & 0x1f] + __AXMixCycles[mix >> 27 & 0x1f] +
+                      __AXMixCycles[mix >> 8 & 0x1f] + __AXMixCycles[mix >> 18 & 0x1f];
+            if (vpb->remote == 1) {
+                offset += 0x265;
+                if (vpb->rmtMixerCtrl == 1) {
+                    offset += 0x76;
+                } else if (vpb->rmtMixerCtrl == 2) {
+                    offset += 0x342;
+                }
+                mix2 = vpb->rmtMixerCtrl;
+                offset += __AXRmtMixCycles[mix2 >> 1 & 3] + __AXRmtMixCycles[mix2 & 3] +
+                          __AXRmtMixCycles[mix2 >> 5 & 3] + __AXRmtMixCycles[mix2 >> 13 & 3] +
+                          __AXRmtMixCycles[mix2 >> 3 & 3] + __AXRmtMixCycles[mix2 >> 4 & 3] +
+                          __AXRmtMixCycles[mix2 >> 14 & 3] + __AXRmtMixCycles[mix2 >> 15 & 3];
+            }
+            if (__AXMaxDspCycles < offset) goto service;
             pb = (AXPB_T*)(__AXPB + vpb->index * 0x140);
+            if (pb->state == 1) {
+                __AXDepopVoice((void*)pb);
+            }
+            vpb->state = 0;
             pb->state = 0;
-            vpb = vpb->next;
-        } while (vpb != 0);
+            __AXPushCallbackStack((int*)vpb);
+            continue;
+        service:
+            __AXServiceVPB((void*)vpb);
+            vpb->sync = 0;
+            vpb->depop = 0;
+        }
+    }
+    __AXRecDspCycles = offset;
+    for (vpb = (AXPB_T*)__AXGetStackHead(0); vpb != 0; vpb = vpb->next) {
+        if (vpb->depop != 0) {
+            pb = (AXPB_T*)(__AXPB + vpb->index * 0x140);
+            __AXDepopVoice((void*)pb);
+        }
+        vpb->depop = 0;
+        pb = (AXPB_T*)(__AXPB + vpb->index * 0x140);
+        pb->state = 0;
     }
     DCFlushRange((void*)__AXPB, __AXMaxVoices * 0x140);
     DCFlushRange((void*)__AXITD, __AXMaxVoices << 6);
