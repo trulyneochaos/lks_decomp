@@ -1,16 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_80391A90(void *obj, const float *v);
-static void *lbl_80475E00[4];
-static const char *lbl_8049D6D8;
-static void *lbl_8049D6C8;
-static void *lbl_805575D8;
-static void *lbl_805575DC;
-static void *lbl_80555040;
-static float lbl_8055C6B8;
+typedef struct Name4 { void *n[4]; } Name4;
 extern void *lbl_80475E00[];
 extern float lbl_8055C6B8;
+int sprintf(char *, const char *, ...);
+void OSReport(const char *, ...);
+extern void *lbl_8049D6D8;
+extern void *lbl_8049D6C8;
+extern void *lbl_805575D8;
+extern void *lbl_805575DC;
+extern void *lbl_80555040;
 int fn_8022156C(void *self, int arg)
 {
     void *obj;
