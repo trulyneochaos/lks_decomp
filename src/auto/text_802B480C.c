@@ -61,7 +61,7 @@ extern void fn_802B53D0(void *out, Data802B480C *data, u16 index);
 extern void fn_802B544C(void *out, Data802B480C *data, u16 index);
 extern void fn_802B54C8(void *out, Data802B480C *data, u16 index, u16 mode);
 extern void fn_802B561C(void *out, Data802B480C *data, u16 index, u16 mode);
-extern char lbl_804835C4;
+extern u16 lbl_804835C4;
 
 int fn_802B480C(Data802B480C *data, u32 *out, In802B480C *in)
 {
