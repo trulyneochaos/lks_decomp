@@ -5,29 +5,29 @@ typedef struct { int pad; V v; } A;
 typedef struct { int pad; A *a; A *b; char c, d; float len; } B;
 extern float PSVECMag(V *);
 
-#pragma paired on
-typedef float f32x2 __attribute__((vector_size(8)));
 #pragma push
+#pragma paired on
 #pragma ppc_ps on
-typedef float v2sf __attribute__((mode(V2SF)));
-static inline void PSVECSubtract(V *a, V *b, V *out)
-{
-    *((v2sf *)out) = *((const v2sf *)a) - *((const v2sf *)b);
-    out->z = a->z - b->z;
-}
+typedef float v2sfx __attribute__((mode(V2SF)));
 #pragma pop
+typedef float v2sf __attribute__((vector_size(8)));
+static inline void PSVECSubtract(V *out, const V *a, const V *b)
+{
+    v2sfx xy = ((const v2sfx *)a)[0];
+    v2sfx pxy = ((const v2sfx *)b)[0];
+    v2sfx z = ((const v2sfx *)a)[1];
+    v2sfx pz = ((const v2sfx *)b)[1];
+    ((v2sfx *)out)[0] = xy - pxy;
+    ((v2sfx *)out)[1] = z - pz;
+}
 void fn_800A0D7C(B *self, A *a, A *b, char c, char d)
 {
     V v;
-    f32x2 *pv = (f32x2 *)&v;
-    f32x2 *pa = (f32x2 *)&a->v;
-    f32x2 *pb = (f32x2 *)&b->v;
 
     self->a = a;
     self->b = b;
     self->c = c;
     self->d = d;
-    pv[0] = pa[0] - pb[0];
-    pv[1] = pa[1] - pb[1];
+    PSVECSubtract(&v, &a->v, &b->v);
     self->len = PSVECMag(&v);
 }
