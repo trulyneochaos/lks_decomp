@@ -27,11 +27,11 @@ extern void OSReport(const char* format, ...);
 extern int sprintf(char* str, const char* format, ...);
 extern void* fn_8005631C(void*, int);
 
-int fn_801EC43C(int *p, int count)
+extern "C" int fn_801EC43C(int *p, int count)
 {
   int a;
   int new_var2[2];
-  void *obj;
+  Obj801EC43C *obj;
   char **new_var;
   if (count != 3)
   {
@@ -89,11 +89,10 @@ int fn_801EC43C(int *p, int count)
     OSReport(lbl_80555040);
     new_var2[1] = 0;
   }
-  obj = fn_8005631C(lbl_80557568, a);
+  obj = (Obj801EC43C *)fn_8005631C(lbl_80557568, a);
   if (obj)
   {
-    void (*f)(void *, int, int) = (void (*)(void *, int, int)) (*((void ***) obj))[14];
-    f(obj, new_var2[0], new_var2[1]);
+    obj->fn(new_var2[0], new_var2[1]);
   }
   return 1;
 }
