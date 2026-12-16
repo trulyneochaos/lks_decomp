@@ -274,6 +274,7 @@ void fn_80381970(void *, Layout_80384550 *, void *, void *);
 extern char lbl_80492A84[];
 extern char lbl_804B129C[];
 extern char lbl_804B1278[];
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_803848D4.c
