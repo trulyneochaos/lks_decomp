@@ -16,7 +16,7 @@ extern float *fn_8004CCE0(float *p, float a, float b, float c);
 extern void fn_8004BDB4(void *dst, void *src);
 extern void fn_8004BFF4(void *dst, void *a, void *b);
 extern void fn_80059BA8(void *dst, void *a, void *b);
-extern float fn_8007235C(float x);
+extern double fn_8007235C(float x);
 extern void fn_8008E58C();
 extern void fn_8008D8A4(void *a, void *b, void *c, int d, int e, int f);
 extern void fn_800E7618(void *p);
@@ -46,7 +46,7 @@ int fn_8008E738(char *self, void **list) {
         int sum = idx + lbl_80557648 % a;
         r31 = sum / a;
         if (r31 == 0) {
-            fn_8008E58C(&vb4, g118[1], idx, g + 0x100, 1);
+            fn_8008E58C(&vb4, g118[1], a, idx, g + 0x100, 1);
             f = fn_8007235C(lbl_80558C74 + g118[1]);
             q.x = lbl_80558C00; q.y = f; q.z = lbl_80558C00;
             MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(m120, lbl_80558C00, lbl_80558C78 * f, lbl_80558C00);
@@ -55,7 +55,7 @@ int fn_8008E738(char *self, void **list) {
             fn_80059BA8(&v24, &vb4, &v6c);
             fn_8004BDB4(&v84, &v24);
         } else if (r31 == 1) {
-            fn_8008E58C(&vb4, g118[1], sum, g + 0x100, 2);
+            fn_8008E58C(&vb4, g118[1], a, sum, g + 0x100, 2);
             f = fn_8007235C(lbl_80558C74 + g118[1]);
             q.x = lbl_80558C00; q.y = f; q.z = lbl_80558C00;
             MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(mf0, lbl_80558C00, lbl_80558C78 * f, lbl_80558C00);
