@@ -51,14 +51,67 @@ void *__ct__Q34nw4r2ef12ActivityListFv(void *self)
     return self;
 }
 
+extern char lbl_804B0DF4[];
+extern char lbl_804B0DB8[];
+extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+void fn_8036DB30(char *self, int *obj)
+{
+    char *p;
+    int n;
+
+    if ((unsigned int)obj < 0x80000000 || (unsigned int)obj >= 0xFFFFFFFF) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x67, lbl_80490E88 + 0x76);
+    }
+    p = *(char **)(self + 0x9018) + obj[0x10] * 0x1c;
+    n = *(unsigned short *)(p + 8);
+    if (n >= *(unsigned short *)(p + 0x18)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0DF4, 0x86, lbl_804B0DB8);
+    }
+    List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(p, obj);
+    List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(p + 0xc, obj);
+    obj[3] = 3;
+}
+
+extern void *GetInstance__Q34nw4r2ef8ResourceFv();
+extern void *fn_8037BFE0(int *, int *, int);
+extern int fn_8036DE30(char *, int *, unsigned int, void *);
+int fn_8036DCB0(char *self, unsigned int r4, unsigned int idx, void *arg)
+{
+    int b7, b6, b5, b4, b3, b2, b1, b0;
+
+    b7 = (r4 & 0x80000000);
+    b6 = (r4 & 0x40000000);
+    b5 = (r4 & 0x20000000);
+    b4 = (r4 & 0x10000000);
+    b3 = (r4 & 0x08000000);
+    b2 = (r4 & 0x04000000);
+    b1 = (r4 & 0x02000000);
+    b0 = (r4 & 0x01000000);
+    if ((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
+        (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x71, lbl_80490E88 + 0xab);
+    }
+    if (idx >= *(unsigned int *)(self + 0x9014)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x72, lbl_80490E88 + 0xe0);
+    }
+    return fn_8036DE30(self, (int *)fn_8037BFE0((int *)GetInstance__Q34nw4r2ef8ResourceFv(), (int *)r4, 0), idx, arg);
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 extern void Warning__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg, int val);
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *entry);
+#pragma push
+#pragma use_lmw_stmw on
+extern void Warning__Q24nw4r2dbFPCciPCce();
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv();
+#pragma push
+#pragma use_lmw_stmw on
 int fn_8036DE30(char *self, int *idx, unsigned int val, void *arg)
 {
     void **obj;
-    unsigned int i;
+    unsigned short i;
 
     if (val >= *(unsigned int *)(self + 0x9014)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x7b, lbl_80490E88 + 0xe0);
@@ -74,8 +127,8 @@ int fn_8036DE30(char *self, int *idx, unsigned int val, void *arg)
     if (obj == 0) {
         return 0;
     }
-    if ((*(int (**)(void *, int *, void *, ...))(*(int *)obj + 0x1c))(obj, idx, arg, 0) == 0) {
-        (*(void (**)(int *, void *))((int)*obj + 0x14))((int *)obj, 0);
+    if ((*(int (**)(void *, int *, void *))(*(int *)obj + 0x1c))(obj, idx, arg) == 0) {
+        (*(void (**)(void *, void *))(*(int *)self + 0x14))(self, obj);
         return 0;
     }
     obj[0x10] = (void *)val;
@@ -86,6 +139,94 @@ int fn_8036DE30(char *self, int *idx, unsigned int val, void *arg)
     obj[3] = (void *)2;
     return 1;
 }
+
+int fn_8036DF90(char *self, unsigned int r4)
+{
+    int b7, b6, b5, b4, b3, b2, b1, b0;
+    char *p;
+    int *obj;
+
+    b7 = (r4 & 0x80000000U) ? 1 : 0;
+    b6 = (r4 & 0x40000000U) ? 1 : 0;
+    b5 = (r4 & 0x20000000U) ? 1 : 0;
+    b4 = (r4 & 0x10000000U) ? 1 : 0;
+    b3 = (r4 & 0x08000000U) ? 1 : 0;
+    b2 = (r4 & 0x04000000U) ? 1 : 0;
+    b1 = (r4 & 0x02000000U) ? 1 : 0;
+    b0 = (r4 & 0x01000000U) ? 1 : 0;
+    if ((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
+        (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x9f, lbl_80490E88 + 0x76, r4);
+    }
+    obj = (int *)r4;
+    if ((char *)obj[8] != self) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0xa0, lbl_80490E88 + 0x13f);
+    }
+    if (obj[3] != 1) {
+        return 0;
+    }
+    p = *(char **)(self + 0x9018) + obj[0x10] * 0x1c;
+    *(unsigned short *)(p + 0x18) = *(unsigned short *)(p + 0x18) - 1;
+    (*(void (**)(char *))(*(char **)((char *)obj + 0x1c) + 0xc))(self);
+    obj[3] = 2;
+    if (obj[4] == 0) {
+        (*(void (**)(char *))(*(char **)((char *)obj + 0x1c) + 8))(self);
+    }
+    return 1;
+}
+
+extern char lbl_80490E88[];
+// no prototype: keeps cr1eq cleared for the log level
+extern void Panic__Q24nw4r2dbFPCciPCce();
+int fn_8036E144(void *self, int index)
+{
+    void *entries[0x100];
+    int total = 0;
+    unsigned short count;
+    unsigned short i;
+    char *entry;
+
+    if (*(unsigned short *)(*(char **)((char *)self + 0x9018) + index * 0x1c + 8) >= 0x100) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0xb2, lbl_80490E88 + 0x170);
+    }
+    entry = *(char **)((char *)self + 0x9018) + index * 0x1c;
+    count = fn_8037D650(entry, entries, *(unsigned short *)(entry + 8));
+    for (i = 0; i < count; i++) {
+        int *obj = (int *)entries[i];
+        if (obj[3] == 1) {
+            int b7, b6, b5, b4, b3, b2, b1, b0;
+
+            b7 = ((unsigned int)obj & 0x80000000U) ? 1 : 0;
+            b6 = ((unsigned int)obj & 0x40000000U) ? 1 : 0;
+            b5 = ((unsigned int)obj & 0x20000000U) ? 1 : 0;
+            b4 = ((unsigned int)obj & 0x10000000U) ? 1 : 0;
+            b3 = ((unsigned int)obj & 0x08000000U) ? 1 : 0;
+            b2 = ((unsigned int)obj & 0x04000000U) ? 1 : 0;
+            b1 = ((unsigned int)obj & 0x02000000U) ? 1 : 0;
+            b0 = ((unsigned int)obj & 0x01000000U) ? 1 : 0;
+            if ((b7 == 0 || b6 == 0) && b5 == 0 && b4 == 0 &&
+                (b7 == 0 || b3 == 0) && (b7 == 0 || b2 == 0) && b1 == 0 && (b7 == 0 || b0 == 0)) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x9f, lbl_80490E88 + 0x76, obj);
+            }
+            if ((char *)obj[8] != self) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0xa0, lbl_80490E88 + 0x13f);
+            }
+            if (obj[3] == 1) {
+                char *p = *(char **)((char *)self + 0x9018) + obj[0x10] * 0x1c;
+                *(unsigned short *)(p + 0x18) = *(unsigned short *)(p + 0x18) - 1;
+                (*(void (**)(int *))(*(char **)((char *)obj + 0x1c) + 0xc))(obj);
+                obj[3] = 2;
+                if (obj[4] == 0) {
+                    (*(void (**)(int *))(*(char **)((char *)obj + 0x1c) + 8))(obj);
+                }
+                total += 1;
+            }
+        }
+    }
+    return total;
+}
+#pragma pop
+
 #pragma pop
 
 int fn_8036E374(void *self, int index)
