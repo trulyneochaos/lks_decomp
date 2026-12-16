@@ -61,7 +61,7 @@ extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
     List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x24, et);
     *(unsigned short *)(self + 0x3c) += 1;
     *(int *)(et + 0xc) = 1;
-    *(unsigned short *)(et + 0xe8) += (unsigned short)a;
+    *(unsigned short *)(et + 0xe8) += a;
     return et;
 }
 #pragma pop
