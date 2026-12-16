@@ -31,7 +31,7 @@ static inline float to_float(int v)
     union { unsigned int w[2]; double d; } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)(c.d - lbl_8055C190);
+    return (float)(c.d - *(const volatile double *)&lbl_8055C190);
 }
 
 void fn_80211DC4(char *self)
