@@ -1690,6 +1690,7 @@ int DVDLowFinalize(void)
 {
     extern int DiFD;
     extern unsigned char DVDLowInitCalled_80557F45;
+extern unsigned char dvdContextsInited_80557F44;
     extern int IOS_Close(void *);
 
     if (IOS_Close((void *)DiFD) != 0) {
