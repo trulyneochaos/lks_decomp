@@ -55,6 +55,10 @@ void fn_80361840(char *self, char *info, char *pManager)
     float c;
     char bufA[12];
     char bufB[12];
+    float f1;
+    float f2;
+    float f3;
+    float f4;
     int cnt;
 
     if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
