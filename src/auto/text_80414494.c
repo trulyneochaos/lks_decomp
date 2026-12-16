@@ -275,6 +275,27 @@ typedef struct WPADControlBlock_8041x {
 } WPADControlBlock_8041x;
 extern WPADControlBlock_8041x *_wpdcb_x[];
 extern int WPADiPushCommand_x(WPADCmdQueue_8041x *, WPADCommand_8041x);
+static inline int WPADiPushCommand_8041x(WPADCmdQueue_8041x *queue, WPADCommand_8041x cmd)
+{
+    int enabled;
+    signed char curr;
+
+    enabled = OSDisableInterrupts();
+    curr = (signed char)(queue->tail - queue->head);
+    if (curr < 0) {
+        curr = (signed char)(curr + queue->cmdlen);
+    }
+    OSRestoreInterrupts(enabled);
+    if (queue->cmdlen - 1 == (unsigned int)curr) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    memset((unsigned char *)queue->cmd + queue->tail * 0x30, 0, 0x30);
+    memcpy((unsigned char *)queue->cmd + queue->tail * 0x30, &cmd, 0x30);
+    queue->tail = (signed char)((queue->tail == queue->cmdlen - 1) ? 0 : queue->tail + 1);
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
 extern int IsBusyStream(int);
 extern unsigned char _dev_handle_index[];
 extern const char lbl_804CEF28[];
@@ -3090,42 +3111,41 @@ int sdpu_is_base_uuid(const unsigned char *arg0)
 
 unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen)
 {
-    unsigned char *a1 = (unsigned char *)a;
-    unsigned char *b1 = (unsigned char *)b;
-    unsigned char *pu1 = a1, *pu2 = b1;
+    unsigned char *p_uuid1 = (unsigned char *)a;
+    unsigned char *p_uuid2 = (unsigned char *)b;
     unsigned char base[16], tmp[16];
 
     if (alen == blen) {
         if (alen == 2) {
-            return pu1[0] == pu2[0] && pu1[1] == pu2[1];
+            return p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1];
         }
         if (alen == 4) {
-            return pu1[0] == pu2[0] && pu1[1] == pu2[1] && pu1[2] == pu2[2] && pu1[3] == pu2[3];
+            return p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1] && p_uuid1[2] == p_uuid2[2] && p_uuid1[3] == p_uuid2[3];
         }
-        return memcmp(pu1, pu2, alen) == 0;
+        return memcmp(p_uuid1, p_uuid2, alen) == 0;
     }
     if (alen > blen) {
         if (alen == 4) {
-            return pu1[0] == 0 && pu1[1] == 0 && pu1[2] == pu2[0] && pu1[3] == pu2[1];
+            return p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1];
         }
-        memcpy(tmp, pu1, 16);
+        memcpy(tmp, p_uuid1, 16);
         memcpy(base, sdp_base_uuid, 16);
         if (blen == 4) {
-            memcpy(base, pu2, blen);
+            memcpy(base, p_uuid2, blen);
         } else {
-            memcpy(base + 2, pu2, blen);
+            memcpy(base + 2, p_uuid2, blen);
         }
         return memcmp(tmp, base, 16) == 0;
     }
     if (alen == 4) {
-        return pu2[0] == 0 && pu2[1] == 0 && pu2[2] == pu1[0] && pu2[3] == pu1[1];
+        return p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1];
     }
-    memcpy(base, pu2, 16);
+    memcpy(base, p_uuid2, 16);
     memcpy(tmp, sdp_base_uuid, 16);
     if (alen == 4) {
-        memcpy(tmp, pu1, alen);
+        memcpy(tmp, p_uuid1, alen);
     } else {
-        memcpy(tmp + 2, pu1, alen);
+        memcpy(tmp + 2, p_uuid1, alen);
     }
     return memcmp(tmp, base, 16) == 0;
 }
@@ -3895,31 +3915,53 @@ int WPADGetInfoAsync(int chan, int pInfo, void (*callback)(int, int))
     int locked;
 
     level = OSDisableInterrupts();
-    status = *(int *)(p_wpd + 0x8bc);
     setup = *(int *)(p_wpd + 0x8dc);
+    status = *(int *)(p_wpd + 0x8bc);
     locked = p_wpd[0x98c];
     OSRestoreInterrupts(level);
 
-    while (1) {
-        if (status == -1) break;
-        if (!setup) { status = -2; break; }
-        if (!locked) {
-            WPADCommand_8041 cmd;
-            int busy;
-            int folded;
-
-            level = OSDisableInterrupts();
-            p_wpd[0x98c] = 1;
-            *(void **)(p_wpd + 0x988) = callback;
-            OSRestoreInterrupts(level);
-            cmd.command = 0x15;
-            cmd.len = 1;
-            cmd.callback = __infoCallback;
-            busy = WPADiPushCommand_8041(p_wpd + 0x160, cmd);
-            if (busy) { status = 0; break; }
-        }
+    if (status == -1)
+        return status;
+    if (!setup) {
         status = -2;
-        break;
+    } else if (!locked) {
+        WPADCommand_8041 cmd;
+        int busy;
+        int pushed;
+        signed char curr;
+
+        level = OSDisableInterrupts();
+        p_wpd[0x98c] = 1;
+        *(void **)(p_wpd + 0x988) = callback;
+        OSRestoreInterrupts(level);
+        cmd.command = 0x15;
+        cmd.len = 1;
+        cmd.callback = __infoCallback;
+        busy = 0;
+        level = OSDisableInterrupts();
+        level = OSDisableInterrupts();
+        curr = (signed char)(*(signed char *)(p_wpd + 0x160) - *(signed char *)(p_wpd + 0x161));
+        if (curr < 0) {
+            curr = (signed char)(curr + *(int *)(p_wpd + 0x168));
+        }
+        if ((unsigned int)(*(int *)(p_wpd + 0x168) - 1) == (unsigned int)curr) {
+            OSRestoreInterrupts(level);
+            busy = 0;
+        } else {
+            memset(*(unsigned char **)(p_wpd + 0x164) + *(signed char *)(p_wpd + 0x161) * 0x30, 0, 0x30);
+            memcpy(*(unsigned char **)(p_wpd + 0x164) + *(signed char *)(p_wpd + 0x161) * 0x30, &cmd, 0x30);
+            *(signed char *)(p_wpd + 0x161) = (signed char)((*(signed char *)(p_wpd + 0x161) == *(int *)(p_wpd + 0x168) - 1) ? 0 : *(signed char *)(p_wpd + 0x161) + 1);
+            OSRestoreInterrupts(level);
+            busy = 1;
+        }
+        pushed = busy;
+        if (pushed) {
+            status = 0;
+        } else {
+            status = -2;
+        }
+    } else {
+        status = -2;
     }
     if (status != 0 && callback)
         callback(chan, status);
@@ -4342,11 +4384,11 @@ int WPADSendStreamData(int chan, void *p_data, unsigned short len)
     cmd.callback = 0;
     memcpy(&cmd.data[1], p_data, len);
 
-    OSRestoreInterrupts(OSDisableInterrupts());
     enable = OSDisableInterrupts();
-    curr = *(signed char *)(p_wpd + 0x161) - *(signed char *)(p_wpd + 0x160);
+    OSRestoreInterrupts(OSDisableInterrupts());
+    curr = (signed char)(*(signed char *)(p_wpd + 0x161) - *(signed char *)(p_wpd + 0x160));
     if (curr < 0) {
-        curr += *(int *)(p_wpd + 0x168);
+        curr = (signed char)(curr + *(int *)(p_wpd + 0x168));
     }
     OSRestoreInterrupts(enable);
     if ((unsigned int)(*(int *)(p_wpd + 0x168) - 1) == (unsigned int)curr) {
@@ -4355,14 +4397,18 @@ int WPADSendStreamData(int chan, void *p_data, unsigned short len)
     } else {
         memset(*(unsigned char **)(p_wpd + 0x164) + *(signed char *)(p_wpd + 0x161) * 0x30, 0, 0x30);
         memcpy(*(unsigned char **)(p_wpd + 0x164) + *(signed char *)(p_wpd + 0x161) * 0x30, &cmd, 0x30);
-        tmp = *(signed char *)(p_wpd + 0x161);
-        *(signed char *)(p_wpd + 0x161) = (signed char)((tmp == *(int *)(p_wpd + 0x168) - 1) ? 0 : tmp + 1);
+        curr = *(signed char *)(p_wpd + 0x161);
+        *(signed char *)(p_wpd + 0x161) = (signed char)((curr == *(int *)(p_wpd + 0x168) - 1) ? 0 : curr + 1);
         OSRestoreInterrupts(enable);
         result = 1;
     }
     if (result == 0) {
         return -2;
     }
+
+    enable = OSDisableInterrupts();
+    *(unsigned char *)(p_wpd + 0x8cf) = *(unsigned char *)(p_wpd + 0x8cf) + 1;
+    OSRestoreInterrupts(enable);
     return 0;
 }
 
@@ -4756,29 +4802,36 @@ void __a1_31_data_type(int chan, unsigned char *data)
     OSRestoreInterrupts(0);
 }
 
+void __parse_dpd_data();
 void __a1_33_data_type(int chan, unsigned char *data)
 {
     unsigned char *cb = _wpdcb[chan];
     unsigned char *status;
-    int i;
+    int i, j;
+    signed char h, l;
     int x, y, z;
 
     status = cb + 0xa0 + cb[0x8c8] * 0x60;
-    for (i = 0; i < 48; i++)
-        status[i] = 0;
+    for (i = 0; i < 6; i++)
+        for (j = 0; j < 8; j++)
+            status[i * 8 + j] = 0;
     *(unsigned short *)status = (unsigned short)(((data[1] << 8) | data[2]) & 0x9f1f);
     if (*(unsigned int *)(cb + 0x8b8) <= 2)
-        status[0x29] = 0;
+        h = 0;
     else
-        status[0x29] = (signed char)-4;
+        h = -4;
+    status[0x29] = h;
     status[0x28] = cb[0x8c1];
     *(unsigned int *)(cb + 0x848) = (data[1] >> 7) & 1;
-    x = (((data[3] << 2) & 0x1fc) | ((data[1] >> 6) & 3)) - *(short *)(cb + 0x874);
-    y = (((data[4] << 2) & 0x1fc) | ((data[2] >> 1) & 3)) - *(short *)(cb + 0x876);
-    z = (((data[5] << 2) & 0x1fc) | ((data[2] >> 4) & 3)) - *(short *)(cb + 0x878);
-    *(short *)(status + 2) = (short)x;
-    *(short *)(status + 4) = (short)y;
-    *(short *)(status + 6) = (short)z;
+    l = data[3];
+    x = ((l << 2) & 0x1fc) | ((data[1] >> 6) & 3);
+    *(short *)(status + 2) = (short)((short)x - *(short *)(cb + 0x874));
+    l = data[4];
+    y = ((l << 2) & 0x1fc) | ((data[2] >> 1) & 3);
+    *(short *)(status + 4) = (short)((short)y - *(short *)(cb + 0x876));
+    l = data[5];
+    z = ((l << 2) & 0x1fc) | ((data[2] >> 4) & 3);
+    *(short *)(status + 6) = (short)((short)z - *(short *)(cb + 0x878));
     __parse_dpd_data(cb[0x8cb], data + 6, status, 0xc);
     OSRestoreInterrupts(OSDisableInterrupts());
     cb[0x8c8] = (unsigned char)(cb[0x8c8] == 0);
