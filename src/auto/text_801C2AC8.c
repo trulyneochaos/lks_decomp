@@ -1,6 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern char lbl_804997C6[];
+extern char lbl_80499793[];
+extern char lbl_80499782[];
+extern char lbl_80499747[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
+extern void fn_802CCF64(void *p);
+extern void dtor_802CCFAC(void *p, int flag);
+extern void fn_802D0680(void *p, void *q);
+extern void fn_80068E7C(void *p, void *a, void *b);
+extern void fn_80069088(void *p);
+extern void GXSetScissor(unsigned long, unsigned long, unsigned long, unsigned long);
+
 static inline int check(void *ptr, const char *file, int line, const char *msg)
 {
     unsigned int self = (unsigned int)ptr;
