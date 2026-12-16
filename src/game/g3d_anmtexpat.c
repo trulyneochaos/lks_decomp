@@ -712,8 +712,6 @@ extern float lbl_8055E3B0, lbl_80556A68;
 #pragma push
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-void fn_802F89E0(float *p, float x);
-extern void fn_8030502C(unsigned char *self);
 extern int fn_803012FC(unsigned char *self, int matId);
 #pragma inline_depth off
 typedef unsigned char u8;
