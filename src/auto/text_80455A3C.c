@@ -553,6 +553,7 @@ typedef struct {
 typedef struct {
     Color80455A3C c[4];
 } VertexColor80455A3C;
+struct UtCharWriter80455A3C { unsigned char pad[4]; };
 void __ct__Q34nw4r2ut10CharWriterFv(void *self)
 {
     unsigned char *p = (unsigned char *)self;
