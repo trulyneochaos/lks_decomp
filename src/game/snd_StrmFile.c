@@ -199,9 +199,17 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
     hdr = *(unsigned char **)(self + 8);
     if (hdr[0x19] != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_805565A8, 0x88, lbl_804AA5F8);
-    data = fn_80298B38(hdr[0x18], *(unsigned int *)(hdr + 0x1c), hdr + 8);
-    if (idx >= (int)data[3])
+    blk = (StrmBlk *)fn_80298B38(hdr[0x18], *(unsigned int *)(hdr + 0x1c), hdr + 8);
+    if (idx >= blk->count)
         return 1;
+    ref = (StrmBlkRef *)((unsigned char *)blk + (idx << 3));
+    if (ref->pad3 != 0)
+        return 0;
+    if (ref->pad1 != 0)
+        Panic__Q24nw4r2dbFPCciPCce(&lbl_80556588, 0x88, lbl_804AA558);
+    blk = (StrmBlk *)fn_80298B38(ref->dataType, ref->dataOffset, hdr + 8);
+    if (blk->refs[0].dataOffset != 0)
+        Panic__Q24nw4r2dbFPCciPCce(&lbl_80556590, 0x88, lbl_804AA580);
     return 1;
 }
 
