@@ -37,41 +37,96 @@ extern int fn_800994B4(void);
 #pragma use_lmw_stmw on
 int fn_8023FC5C(Mgr2 *self)
 {
+    u8 *tab;
     int i;
-    int j;
-    int k;
-    int a = 0;
-    int b = 0;
-    u16 *tab;
-    u8 buf[0x30];
+    int a;
+    int b;
+    int c;
+    int n;
+    u16 id;
+    u32 buf[0x10];
 
     OSReport(lbl_80477B08 + 0x1c6);
-    tab = (u16 *)self->unk_0x1f1c;
-    for (i = 0; i < 20; i++) {
-        for (j = 0; j < 4; j++) {
-            u16 *e = &tab[i * 12 + j * 3];
-            if (e[1] == 0) {
-                a++;
-            } else if (e[0] >= 0x3e8) {
-                b++;
-                if (e[1] == 0xff) {
-                    a++;
-                }
+    tab = self->unk_0x1f1c;
+    a = 0;
+    b = 0;
+    c = 0;
+    for (i = 0; i < 75; i++) {
+        u8 *e;
+        e = tab + i * 4;
+        if (*(u16 *)(e + 0x22) == 0) {
+            a++;
+        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+            b++;
+            if (*(u16 *)(e + 0x22) == 0xff) {
+                c++;
+            }
+        }
+        e = tab + i * 4 + 0xc;
+        if (*(u16 *)(e + 0x22) == 0) {
+            a++;
+        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+            b++;
+            if (*(u16 *)(e + 0x22) == 0xff) {
+                c++;
+            }
+        }
+        e = tab + i * 4 + 0x18;
+        if (*(u16 *)(e + 0x22) == 0) {
+            a++;
+        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+            b++;
+            if (*(u16 *)(e + 0x22) == 0xff) {
+                c++;
+            }
+        }
+        e = tab + i * 4 + 0x24;
+        if (*(u16 *)(e + 0x22) == 0) {
+            a++;
+        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+            b++;
+            if (*(u16 *)(e + 0x22) == 0xff) {
+                c++;
             }
         }
     }
     OSReport(lbl_80477B08 + 0x1e2, b);
-    OSReport(lbl_80477B08 + 0x1f8, a);
+    OSReport(lbl_80477B08 + 0x1f8, c);
     if (b >= 0x28) {
-        k = -1;
-    } else if (a != 0) {
         OSReport(lbl_80477B08 + 0x20e);
-        k = -1;
-    } else {
-        k = -1;
     }
-    if (b >= 0x28 || a != 0) {
-        return k;
+    if (c != 0) {
+        OSReport(lbl_80477B08 + 0x226);
     }
-    return k;
+    n = -1;
+    if (b >= 0x28) {
+        return -1;
+    }
+    if (c != 0) {
+        for (i = 0; i < 300; i++) {
+            u8 *e = tab + i * 0xc - 0x24;
+            if (*(u16 *)(e + 0x22) != 0 && *(u16 *)(e + 0x20) >= 0x3e8 && *(u16 *)(e + 0x22) == 0xff) {
+                n = i;
+                break;
+            }
+        }
+    } else if (a != 0) {
+        for (i = 0; i < 30; i++) {
+            if (*(u16 *)(tab + i * 0xc + 0x22) == 0) {
+                n = i;
+                break;
+            }
+        }
+    }
+    if ((u16)(n + 1) == 0xffff) {
+        OSReport(lbl_80477B08 + 0x24c);
+        return 0;
+    }
+    id = (u16)fn_802B5A8C(self->unk_0x67e4);
+    if (id < 0x3e8) {
+        return 0;
+    }
+    fn_802B3458(self->unk_0x1f1c, self->unk_0x1f1c, self->unk_0x1f1c, id - 0x3e8);
+    buf[0] = 0;
+    return id;
 }
