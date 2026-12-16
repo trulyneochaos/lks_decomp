@@ -101,8 +101,8 @@ void fn_802ED540(Frame *self)
             break;
         default:
             if (fn_802ED91C((char *)self + 8) != 0) {
-                st = fn_8012EDDC();
-                fn_80232BEC(fn_802322A0(), st % 3 + self->f18 * 3 + 0x1388, -1);
+                st = fn_8012EDDC() % 3 + self->f18 * 3;
+                fn_80232BEC(fn_802322A0(), st + 0x1388, -1);
                 count = count_entries();
                 fn_802EDA18((char *)self + 8, *(float *)(lbl_804AD958 + count * 0x14 + 0xc));
                 self->state = 0;
