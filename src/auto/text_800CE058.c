@@ -48,3 +48,53 @@ extern "C" void fn_8007E818(void *, void *);
 extern "C" void fn_800E09BC(void *, void *, void *, float);
 extern "C" int fn_800E0AA4(void *, void *);
 extern "C" void fn_8007EA50(void *, void *);
+extern "C" int fn_800CE058(char *self);
+
+extern "C" int fn_800CE058(char *self)
+{
+    int status = 1;
+
+    switch (*(unsigned char *)(self + 0x18)) {
+    case 0:
+        fn_800728C0(self + 0x2080);
+        if (fn_800728E4(self + 0x2080, self + 0x80, 0x2000, 1) == 0) {
+            OSReport(lbl_8046361D + 0x3de, lbl_8046361D + 0xa85, 0x2493,
+                     lbl_805553FA, *(int *)(self + 0x24), *(int *)(self + 0x20));
+            status = 1;
+        } else {
+            V *obj;
+
+            fn_8007A01C(self + 0x7c);
+            obj = fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
+            if (obj == 0) {
+                status = 1;
+            } else {
+                if (fn_800E0AA4(self + 0x28, obj) != 0) {
+                    fn_8007EA50(self + 0x20a4, self + 0x30);
+                }
+                status = 2;
+            }
+        }
+        /* fallthrough */
+    case 1:
+        if (*(int *)(self + 0x20) != 0) {
+            V *obj = fn_8005631C(lbl_80557568, *(int *)(self + 0x20));
+
+            if (obj == 0) {
+                OSReport(lbl_8046361D + 0x3de, lbl_8046361D + 0x9e5, 0x24de,
+                         lbl_805553FA, *(int *)(self + 0x24), *(int *)(self + 0x20));
+                status = 1;
+            } else {
+                if (*(unsigned char *)(self + 0x18) < 0xa) {
+                    obj->v43(lbl_8046361D + 0xb1e);
+                    fn_8007EA50(self + 0x20a4, self + 0x4c);
+                }
+                ((V *)(self + 0x20a4))->v0();
+            }
+        }
+        /* fallthrough */
+    default:
+        break;
+    }
+    return status;
+}
