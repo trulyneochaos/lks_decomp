@@ -13,7 +13,11 @@
 
 // --- auto/text_80293054.c
 #pragma push
-
+extern char lbl_8047E110[];
+extern char lbl_804AA648[];
+extern char lbl_805565B8;
+extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
+extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 #pragma pop
 
 // --- auto/text_802933C8.c
@@ -194,34 +198,39 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
     if (*(unsigned int *)(self + 4) == 0)
         return 0;
     if (*(unsigned int *)(self + 4) == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x121, lbl_8047E110 + 0x149);
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x121, lbl_8047E110 + 0x149);
     if (in == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x122, lbl_8047E110 + 0x2ae);
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x122, lbl_8047E110 + 0x2ae);
     if (out == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047E110, 0x123, lbl_8047E110 + 0x2d9);
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x123, lbl_8047E110 + 0x2d9);
 
-    hdr = *(unsigned char **)(self + 8);
-    if (hdr[9] != 0)
-        Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B8, 0x88, lbl_804AA648);
-    info = fn_80298B38(hdr[8], *(unsigned int *)(hdr + 0xc), hdr + 8);
-    if (info[0] != 2)
-        return 0;
-
-    hdr = *(unsigned char **)(self + 8);
-    if (hdr[0x19] != 0)
-        Panic__Q24nw4r2dbFPCciPCce(&lbl_805565A8, 0x88, lbl_804AA5F8);
-    blk = (StrmBlk *)fn_80298B38(hdr[0x18], *(unsigned int *)(hdr + 0x1c), hdr + 8);
-    if (idx >= blk->count)
-        return 0;
-
-    ref = (StrmBlkRef *)((unsigned char *)blk + (idx << 3));
-    if (ref->pad1 != 0)
-        Panic__Q24nw4r2dbFPCciPCce(&lbl_80556588, 0x88, lbl_804AA558);
-    if (ref->dataType != 0)
-        Panic__Q24nw4r2dbFPCciPCce(&lbl_80556590, 0x88, lbl_804AA580);
-    info = fn_80298B38(ref->dataType, ref->dataOffset,
-                       *(unsigned char **)(self + 8) + 8);
-    out[0] = ((unsigned short *)info)[0];
+    hdr = *(unsigned char **)(self + 8) + 8;
+    if (hdr[1] != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B8, 0x88, lbl_804AA648);
+    info = fn_80298B38(hdr[0], *(unsigned int *)(hdr + 4), hdr);
+    if (info[0] == 2) {
+        hdr = *(unsigned char **)(self + 8) + 8;
+        if (hdr[0x11] != 0)
+            ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565A8, 0x88, lbl_804AA5F8);
+        info = fn_80298B38(hdr[0x10], *(unsigned int *)(hdr + 0x14), hdr);
+        if (idx < info[0]) {
+            blk = (StrmBlk *)info;
+            ref = (StrmBlkRef *)((unsigned char *)blk + (idx << 3));
+            if (ref->pad1 != 0)
+                ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_80556588, 0x88, lbl_804AA558);
+            if (ref->dataType != 0)
+                ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_80556590, 0x88, lbl_804AA580);
+            info = (unsigned char *)fn_80298B38(ref->dataType, ref->dataOffset,
+                                                 *(unsigned char **)(self + 8) + 8);
+            {
+                unsigned short *p = (unsigned short *)info;
+                unsigned short *q = out;
+                q[0] = p[0]; q[1] = p[1]; q[2] = p[2]; q[3] = p[3]; q[4] = p[4]; q[5] = p[5];
+                q[6] = p[6]; q[7] = p[7]; q[8] = p[8]; q[9] = p[9]; q[10] = p[10]; q[11] = p[11];
+                q[12] = p[13]; q[14] = p[15]; q[16] = p[17]; q[18] = p[19]; q[20] = p[21];
+            }
+        }
+    }
     return 1;
 }
 
