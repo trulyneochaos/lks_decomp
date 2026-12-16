@@ -3385,7 +3385,7 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
 
 void *fn_80431BE0(unsigned char *obj);
 void *fn_80431CD0(unsigned char *obj, int owned);
-void *fn_80431CE0(unsigned char *obj);
+void fn_80431CE0(void *obj);
 extern unsigned int lbl_80553FF0[];
 extern unsigned int lbl_80554210[];
 extern unsigned int lbl_80554220[];
