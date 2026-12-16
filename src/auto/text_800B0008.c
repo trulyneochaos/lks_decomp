@@ -20,7 +20,15 @@ extern int fn_802CC970(void *p);
 extern void *fn_802CC968(void *p);
 extern char *fn_800651A8(void);
 extern void fn_802CC6E0(void *p, int a, int b, int c);
-void fn_800B0008(char *self) {
+#pragma cplusplus on
+struct Pad800B0008 { char pad[0x20]; };
+struct Sub800B0008 : Pad800B0008 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(void *);
+};
+extern "C" void fn_800B0008(char *self) {
     void *p = self + 0x114;
 
     if (p != 0 && fn_802CC970(p) != 0) {
@@ -33,10 +41,10 @@ void fn_800B0008(char *self) {
             }
         }
         if (found != 1) {
-            char *o = fn_800651A8();
+            Obj800B0008 *o = (Obj800B0008 *)fn_800651A8();
             void *q = fn_802CC968(p);
-            void (**vt)(void *, void *) = *(void (***)(void *, void *))(o + 0xc4);
-            vt[5](o + 0xa4, q);
+            void (*f)(void *, void *) = o->vt->fn;
+            f((char *)o + 0xa4, q);
             fn_802CC6E0(p, 0, 0, 0);
             self[0x128] = 0;
         }
