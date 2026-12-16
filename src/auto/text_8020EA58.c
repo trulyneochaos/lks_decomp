@@ -25,28 +25,34 @@ int fn_8020EA58(Parser *p, u8 *s)
     s32 n;
     s32 i;
     s32 found;
+    char *five[5];
     char **t;
     char *cp;
     u8 *q;
+    s8 c;
 
     if (p->ptr == s)
         return 0;
     p->ptr = s;
     n = ((s[0] >> 7) & 1) + 1;
+    found = 0;
     if ((u32)(n - 1) <= 1) {
-        if ((s8)s[0] == 0) {
+        c = (s8)s[0];
+        if (c == 0) {
             p->state = 3;
             return n - 1;
         }
-        if ((s8)s[0] == 0xd)
-            goto check_line;
-        if ((s8)s[0] == 0xa)
-            return 1;
-        t = lbl_80474980;
-        for (i = 0; i < 5; i++) {
-            if ((s8)s[0] == *t[i]) {
-                found = 1;
-                break;
+        if (c != 0xd) {
+            if (c == 0xa)
+                return 1;
+            for (i = 0; i < 5; i++)
+                five[i] = lbl_80474980[i];
+            for (i = 0; i < 5; i++) {
+                cp = five[i];
+                if (c == *cp) {
+                    found = 1;
+                    break;
+                }
             }
         }
     } else {
@@ -85,7 +91,4 @@ int fn_8020EA58(Parser *p, u8 *s)
             p->state = 0;
     }
     return n;
-
-check_line:
-    return 1;
 }
