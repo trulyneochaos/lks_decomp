@@ -18,8 +18,9 @@ struct SoundList {
     virtual void reserved0();
     virtual void reserved1();
     virtual void reserved2();
-    virtual void reserved3();
-      virtual void Remove(void *);
+      virtual void reserved3();
+  virtual void reserved4();
+  virtual void Remove(void *);
 };
 #pragma use_lmw_stmw on
 
