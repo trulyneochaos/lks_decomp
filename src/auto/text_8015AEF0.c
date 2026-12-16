@@ -27,43 +27,52 @@ static inline void wait_active2(char *self, int k)
     int ok = 0;
 
     while (1) {
-        if (*(int *)(self + k * 0x24 + 0x188c) == 1) {
-            if (*(int *)(self + k * 4 + 0x1308) == 0)
+        int t1;
+        int t2;
+
+        OSSleepTicks(lbl_800000F8 / 4 / 0x4000u);
+        t1 = *(int *)(self + k * 0x24 + 0x188c);
+        if (t1 == 1) {
+            t2 = *(int *)(self + k * 4 + 0x1308);
+            if (t2 == 0)
                 ok = 1;
-        } else if (*(int *)(self + k * 0x24 + 0x188c) == 3) {
+        } else if (t1 == 3) {
             if (*(int *)*(void **)(self + k * 0x24 + 0x1894) == 0)
                 ok = 1;
         }
         if (!ok)
-            OSSleepTicks(0x10624DD3u / 0x4000u);
-        else
-            break;
+            continue;
+        break;
     }
 }
 
 static inline void release_slot2(char *self, int k)
 {
-    char *entry = self + k * 0x78 + 0x844;
+    char *slot = self + k * 0x78;
+    char *p;
+    char *p24;
 
-    if (*(void **)(entry - 0x3c4)) {
-        fn_8007347C(*(void **)(entry - 0x3c4), self + 0x1068);
-        *(void **)(entry - 0x3c4) = 0;
+    if (*(void **)(slot + 0x840)) {
+        fn_8007347C(*(void **)(slot + 0x840), self + 0x1068);
+        *(void **)(slot + 0x840) = 0;
     }
-    if (*(void **)(entry - 0x358)) {
-        fn_8007347C(*(void **)(entry - 0x358), self + 0x1068);
-        *(void **)(entry - 0x358) = 0;
+    if (*(void **)(slot + 0x8ac)) {
+        fn_8007347C(*(void **)(slot + 0x8ac), self + 0x1068);
+        *(void **)(slot + 0x8ac) = 0;
     }
-    if (*(char **)(entry - 0x3c8)) {
-        if (!entry)
+    p = *(char **)(slot + 0x83c);
+    if (p) {
+        if (!(self + k * 0x78 + 0x844))
             Panic__Q24nw4r2dbFPCciPCce(lbl_804985B0, 0x233, lbl_8049858C);
-        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(entry - 0x3c8) + 12, entry - 0x364);
-        fn_8007347C(*(void **)(entry - 0x3c8), self + 0x1068);
-        *(void **)(entry - 0x3c8) = 0;
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(p + 12, self + k * 0x78 + 0x8a0);
+        fn_8007347C(*(void **)(slot + 0x83c), self + 0x1068);
+        *(void **)(slot + 0x83c) = 0;
     }
     if (*(int *)(self + k * 4 + 0x1308)) {
         fn_800809D8(lbl_804D9398, (u8)(k + 8), 0);
         fn_80080820(lbl_804D9398, (u8)(k + 8));
-        fn_80072A80(self + k * 0x24 + 0x188c);
+        p24 = self + k * 0x24;
+        fn_80072A80(p24 + 0x188c);
         *(int *)(self + k * 4 + 0x1308) = 0;
     }
     fn_802A56AC(self + 0x173c, k);
