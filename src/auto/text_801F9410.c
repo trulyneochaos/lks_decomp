@@ -14,7 +14,7 @@ typedef struct {
 extern MNames4 lbl_80473900;
 extern char lbl_8049D6C8[];
 extern char lbl_8049D6D8[];
-extern char lbl_80555040[];
+extern const char *lbl_80555040;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern float lbl_8055BFC8;
