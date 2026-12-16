@@ -29,7 +29,6 @@ typedef struct OSThread_803A1C84 {
     struct OSThread_803A1C84 *queuePrev;
     struct OSThread_803A1C84 *field_0x2e8[2];
     struct OSThread_803A1C84 *mutex;
-    int field_0x2f4;
 } OSThread_803A1C84;
 typedef struct { OSThread_803A1C84 *head; OSThread_803A1C84 *tail; } OSThreadQueue_803A1C84;
 
