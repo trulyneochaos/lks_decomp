@@ -3448,7 +3448,7 @@ extern DVDErrorInfo CancelCallback;
 extern void DVDLowClearCoverInterrupt(int);
 extern void DVDLowSetMaximumRotation(int, void (*)(void));
 void cbForStateDownRotation(void);
-extern unsigned int OSGetTick(void);
+extern OSTick OSGetTick(void);
 extern void DVDLowStopMotor(int, int, void (*)(void));
 extern void cbForStateGoToRetry(void);
 void cbForStoreErrorCode3(void);
