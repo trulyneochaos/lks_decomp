@@ -17,7 +17,6 @@ public:
     virtual void vf11();
     virtual void vf12();
     virtual void vf12b();
-    virtual void vf13();
     virtual void vf14(char *, int);
     virtual int vf15();
     virtual void vf16(float, float);
@@ -119,12 +118,10 @@ extern "C" int fn_800BBC90(char *self)
     case 1:
         fn_80059AB4();
         q = fn_8005E180();
-        fn_80099774(q, &b70, &b78);
-        t24 = *(int *)(self + 0x24);
+        fn_80099774(q, &b78, &b70);
         t21 = *(unsigned char *)(self + 0x21);
         t29 = *(unsigned char *)(self + 0x29);
         t20 = *(unsigned char *)(self + 0x20);
-        t24 = *(int *)(self + 0x24);
         t28 = *(unsigned char *)(self + 0x28);
         t21 = t21 + t29;
         t20 = t20 + t28;
@@ -134,6 +131,7 @@ extern "C" int fn_800BBC90(char *self)
         } else {
             t29 = t21;
         }
+        t24 = *(int *)(self + 0x24);
         if (t20 >= 0x18) {
             t28 = t20 - 0x18;
             t24++;
@@ -145,11 +143,11 @@ extern "C" int fn_800BBC90(char *self)
             *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
             break;
         }
-        if (b70 > t28) {
+        if (b78 > t28) {
             *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
             break;
         }
-        if (b78 >= t29) {
+        if (b70 >= t29) {
             *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
         }
         break;
