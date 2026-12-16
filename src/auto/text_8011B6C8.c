@@ -17,6 +17,12 @@ extern double lbl_8055A348, lbl_8055A3A0, lbl_8055A3A8;
 #pragma paired on
 typedef float v2sf4 __attribute__((ext_vector_type(4)));
 #pragma pop
+#pragma push
+#pragma ppc_ps on
+#pragma paired on
+typedef float v2sf __attribute__((mode(V2SF)));
+#pragma pop
+typedef struct { v2sf xy; float z; } __attribute__((aligned(8))) VPadPsa;
 static inline void vadd(void *outp, const void *a, const void *b)
 {
     Vec3 *out = (Vec3 *)outp;
