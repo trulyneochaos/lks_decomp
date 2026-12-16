@@ -124,7 +124,7 @@ void fn_8011C29C(char *self, char *p)
     a = fn_8020DAB0(a, g, b);
     if (a != 0) {
         f = (char *)a;
-        f = fn_8020DA60(a, b);
+        f = fn_8020DA60(a, g);
         if (fn_80230F94(p + 0x360) == 0x3b || fn_80230F94(p + 0x360) == 0xc454) {
             if (fn_80115464(p) == 0x2d && r3 == 0x1e) {
                 f = lbl_8049D488[1];
