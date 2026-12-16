@@ -981,13 +981,9 @@ extern void OSInitThreadQueue(void *);
 extern void IPCiProfQueueReq(void *, int);
 static inline int IpcRespFull_(IpcRespQ_t *q)
 {
-    unsigned n;
-    unsigned lim = 0x10;
     if (q->b < q->a)
-        n = q->b - q->a;
-    else
-        n = q->b - q->a;
-    return (n - lim) >> 31 ? 0 : (n < lim);
+        return (int)(q->b - q->a) < 0;
+    return (q->b - q->a) < 0x10u;
 }
 extern void IpcReplyHandler(int, int);
 void IPCiProfAck(void);
@@ -1900,6 +1896,66 @@ unsigned long strnlen(const char *str, unsigned long maxlen)
         ++end;
     }
     return end - str;
+}
+
+extern void *__relnchRpcSave_80558328;
+extern void IPCiProfReply(void *, int);
+void IpcReplyHandler(int intr, int ctx)
+{
+    OSContext c;
+    unsigned int *req;
+    unsigned int r;
+    unsigned int i;
+    r = IPCReadReg(2);
+    if (r == 0) {
+        return;
+    }
+    req = (unsigned int *)(r + 0x80000000);
+    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 4);
+    *(volatile unsigned *)0xCD000030 = 0x40000000;
+    DCInvalidateRange(req, 0x20);
+    switch (req[2]) {
+    case 3:
+        req[3] = req[3] ? req[3] + 0x80000000 : 0;
+        if ((int)req[1] > 0) {
+            DCInvalidateRange((void *)req[3], req[1]);
+        }
+        break;
+    case 6:
+        req[6] = req[6] ? req[6] + 0x80000000 : 0;
+        DCInvalidateRange((void *)req[4], req[5]);
+        DCInvalidateRange((void *)req[6], req[7]);
+        break;
+    case 7:
+        req[6] = req[6] ? req[6] + 0x80000000 : 0;
+        DCInvalidateRange((void *)req[4], (req[4] + req[5]) * 8);
+        for (i = 0; i < req[4] + req[5]; i++) {
+            unsigned int *e = (unsigned int *)req[6];
+            e[i * 2] = e[i * 2] ? e[i * 2] + 0x80000000 : 0;
+            e = (unsigned int *)req[6];
+            DCInvalidateRange((void *)e[i * 2], e[i * 2 + 1]);
+        }
+        break;
+    }
+    if (__relnchFl_80558320 != 0 && (void *)__relnchRpcSave_80558328 == (void *)req) {
+        int ack = __mailboxAck_80557278;
+        __relnchFl_80558320 = 0;
+        if (ack < 1) {
+            __mailboxAck_80557278 = ack + 1;
+        }
+    }
+    if (req[8] != 0) {
+        OSClearContext(&c);
+        OSSetCurrentContext(&c);
+        ((void (*)(int, int))req[8])(req[1], req[9]);
+        OSClearContext(&c);
+        OSSetCurrentContext((OSContext *)ctx);
+        iosFree(hid_8055727C, req);
+    } else {
+        OSWakeupThread(req + 0xb);
+    }
+    IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 8);
+    IPCiProfReply(req, req[2]);
 }
 
 void IPCInterruptHandler(int intr, void *ctx)
