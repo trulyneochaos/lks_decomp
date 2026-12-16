@@ -17,7 +17,7 @@ extern int strlen(char *);
 extern double fn_803CFDB4(char *);
 extern const char lbl_804680E8[];
 extern const float lbl_8055AA80;
-void fn_8015E858_TMP(char *self)
+void fn_8015E858(char *self)
 {
     char pack[0xc];
     char header[4];
