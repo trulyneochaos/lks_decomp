@@ -31,13 +31,13 @@ extern "C" int fn_80285074(char *self, int arg)
   char *e;
   int any;
 
+  SoundLock lock;
   any = 0;
   cur = self;
-  for (i = 0; i < 16; i++) {
-    SoundLock lock;
+  for (i = 0; i < 16; i++, cur += 4) {
     e = (i > 15) ? 0 : *(char **)(cur + 0x11c);
     if (e == 0) {
-      goto next;
+      continue;
     }
     fn_80286884(e);
     if (fn_80286958(e, arg) < 0) {
@@ -46,17 +46,17 @@ extern "C" int fn_80285074(char *self, int arg)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
       }
       if ((i > 15 ? 0 : *(char **)(cur + 0x11c)) == 0) {
-        goto next;
+        goto unlock_only;
       }
       fn_80286768(e);
       ((SoundList *) *(char **)(self + 0x110))->Remove(e);
       *(char **)(cur + 0x11c) = 0;
+    unlock_only:
+      ;
     }
-  next:
     if (*(unsigned char *)(e + 5) != 0) {
       any = 1;
     }
-    cur += 4;
   }
   if (any) {
     return 0;
