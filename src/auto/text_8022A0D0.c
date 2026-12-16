@@ -32,3 +32,22 @@ static inline int getArgP(int* q, int ok)
         return 0;
     }
 }
+
+int fn_8022A0D0(int* p, int n)
+{
+    int a;
+    float x, y, z, w;
+    if (n != 5) return 0;
+    a = getArgP(p, 0);
+    x = (float)getArgP(p + 2, 0);
+    y = (float)getArgP(p + 4, 0);
+    z = (float)getArgP(p + 6, 0);
+    w = (float)getArgP(p + 8, 0);
+    fn_8017FA20();
+    if (fn_80229710(fn_801811E4(), a) == 0) {
+        OSReport(lbl_804760C0 + 0xd0);
+        return 0;
+    }
+    fn_800F3FE4(x, y, z, w);
+    return 1;
+}
