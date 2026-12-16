@@ -9,21 +9,26 @@ extern char lbl_804F0BA8[];
 static inline void Tbl_rm(Tbl *v, unsigned int val)
 {
     unsigned int n = v->count;
-    unsigned int i;
+    unsigned int *q = v->data;
     int idx = -1;
-    for (i = 0; i < n; i++) {
-        if (v->data[i] == val) {
-            idx = i;
-            break;
+    int i;
+    for (i = 0; i < n; i++, q++) {
+        if (*q != val) {
+            continue;
         }
+        idx = i;
+        break;
     }
     if (idx >= 0 && (unsigned int)idx < n) {
-        for (i = idx; i < v->count - 1; i++) {
-            v->data[i] = v->data[i + 1];
+        q = &v->data[idx];
+        for (i = idx; i < (int)v->count - 1; i++) {
+            *q = *(q + 1);
+            q++;
         }
         v->count = v->count - 1;
     }
 }
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 typedef struct Vec {
     int count;
