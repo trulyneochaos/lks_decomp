@@ -2,6 +2,34 @@ extern unsigned char _speakerVolume;
 extern unsigned char btm_sec_execute_procedure(unsigned char *);
 extern const char lbl_804CAE00[];
 typedef void (*BtmSecCb)(unsigned char *, void *, unsigned char);
+extern unsigned char btm_cb[];
+static inline unsigned char *btm_first_service(unsigned short psm)
+{
+    int i;
+    unsigned char *service;
+    for (i = 0, service = btm_cb + 0x1990; i < 24; i++, service += 0x3c) {
+        if ((service[14] & 0x80) && *(unsigned short *)(service + 12) == psm)
+            return service;
+    }
+    return 0;
+}
+
+static inline unsigned char *btm_next_service(unsigned char *service)
+{
+    unsigned char *p;
+    int i;
+    int found = 0;
+    for (i = 0, p = btm_cb + 0x1990; i < 24; i++, p += 0x3c) {
+        if ((p[14] & 0x80) && *(unsigned short *)(p + 12) == *(unsigned short *)(service + 12)) {
+            if (found)
+                return p;
+            if (service == p)
+                found = 1;
+        }
+    }
+    return 0;
+}
+
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -2609,6 +2637,75 @@ void BTM_SecBond(void *bd_addr, int pin_len, void *p_pin, void *p_cb)
     rc = ((int (*)(void *, int))BTM_DeleteStoredLinkKey)(bda, 0);
     if (rc)
         return;
+}
+
+unsigned char btm_sec_l2cap_access_req(unsigned char *addr, unsigned short psm, unsigned short handle, unsigned char originator, BtmSecCb cb)
+{
+    unsigned char *dev, *service, *p;
+    unsigned char flags, found, status;
+    int i;
+    char *s = lbl_804CA8A8;
+
+    dev = btm_find_dev(addr);
+    if (!dev && !(dev = btm_sec_alloc_dev(addr))) {
+        if (btm_cb[0x27c0] >= 2)
+            ((void (*)(int, char *, int))LogMsg_1)(0xd0001, s + 0x410, psm);
+        if (cb)
+            cb(addr, 0, 3);
+        return 3;
+    }
+    *(unsigned short *)(dev + 0x18) = handle;
+    for (i = 0, service = btm_cb + 0x1990; i < 24; i++, service += 0x3c) {
+        if ((service[14] & 0x80) && *(unsigned short *)(service + 12) == psm)
+            goto check_service;
+    }
+    service = 0;
+check_service:
+    if (!service) {
+        if (btm_cb[0x27c0] >= 2)
+            ((void (*)(int, char *, int))LogMsg_1)(0xd0001, s + 0x448, psm);
+        if (cb)
+            cb(addr, 0, 4);
+        return 4;
+    }
+    if (!originator || (originator && !*(void **)dev))
+        *(void **)dev = service;
+    flags = service[14];
+    found = 0;
+    for (i = 0, p = btm_cb + 0x1990; i < 24; i++, p += 0x3c) {
+        if ((p[14] & 0x80) && *(unsigned short *)(p + 12) == *(unsigned short *)(service + 12)) {
+            if (found)
+                goto check_next;
+            if (service == p)
+                found = 1;
+        }
+    }
+    p = 0;
+check_next:
+    if (p) {
+        if (btm_cb[0x27c0] >= 4)
+            ((void (*)(int, char *, int))LogMsg_1)(0xd0003, s + 0x48c, psm);
+        if (cb)
+            cb(addr, 0, 0);
+        return 0;
+    }
+    *(BtmSecCb *)(dev + 4) = cb;
+    *(void **)(dev + 8) = 0;
+    dev[0x81] = flags;
+    dev[0x80] = originator;
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, char *, int, int, int, int, int))LogMsg_5)(0xd0003, s + 0x4d0, psm, handle, dev[0x7f], dev[0x76], flags);
+    if (!originator && (flags & 1)) {
+        dev[0x76] &= ~1;
+        if (btm_cb[0x27c0] >= 4)
+            ((void (*)(int, char *, int, int, int))LogMsg_3)(0xd0003, s + 0x528, *(int *)(dev + 20), *(int *)(dev + 16), dev[0x76]);
+    }
+    status = btm_sec_execute_procedure(dev);
+    if (status != 1 && cb) {
+        cb(addr, *(void **)(dev + 8), status);
+        *(BtmSecCb *)(dev + 4) = 0;
+    }
+    return status;
 }
 
 void btm_sec_mx_access_request(unsigned char *bd_addr, unsigned short psm, int is_originator, unsigned int mx_proto_id, unsigned int mx_chan_id, BtmSecCb p_callback, void *p_ref_data)
