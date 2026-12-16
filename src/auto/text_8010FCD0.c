@@ -13,10 +13,8 @@ struct CtorEntry {
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
     static void *operator new[](unsigned long size) { return fn_8007342C(size, 0); }
-    CtorEntry();
     ~CtorEntry();
 };
-CtorEntry::CtorEntry() {}
 CtorEntry::~CtorEntry() {}
 
 struct FCD0Node {
