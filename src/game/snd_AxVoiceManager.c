@@ -166,11 +166,6 @@ extern void fn_80276EE8(void *self, int v);
 extern void *AXAcquireVoice(unsigned int prio, void *callback, void *userContext);
 #pragma pop
 
-// --- auto/text_80278358.c
-#pragma push
-extern void AXFreeVoice(void *);
-#pragma pop
-
 // --- auto/text_802784D4.c
 #pragma push
 #pragma use_lmw_stmw on
@@ -179,5 +174,95 @@ extern void AXFreeVoice(void *);
 
 // --- auto/text_802785F8.c
 #pragma push
+#pragma use_lmw_stmw on
+extern char lbl_804DF9DC[], lbl_804DF9D0[];
+extern signed char lbl_80557AA8;
+extern char lbl_804A8DC4[];
+extern char lbl_804A8DA0[];
+extern char lbl_804A8D64[];
+extern char lbl_804A8D40[];
+extern char lbl_804A8D94[];
+extern char lbl_804A8D70[];
+extern void __dt__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
+extern void __register_global_object(void *, void *, void *);
+extern void AXFreeVoice(void *);
 
+void fn_802785F8(char *self)
+{
+    char *voice;
+    char *node;
+    char *iter;
+    int inner;
+    int outer;
+
+    if (self[0x18] == 0)
+        return;
+    while (self[0x18] != 0) {
+        if (*(int *)(self + 0x1c) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DC4, 0x1f1, lbl_804A8DA0);
+        }
+        if (*(int *)(self + 0x1c) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D64, 0x23d, lbl_804A8D40);
+        }
+        voice = *(char **)(self + 0x1c) - 0x40;
+        if (voice == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D94, 0x193, lbl_804A8D70);
+        }
+        if (*(void **)(voice + 0x38) != 0) {
+            ((void (*)(int, void *))*(void **)(voice + 0x38))(1, *(void **)(voice + 0x3c));
+        }
+        if (lbl_80557AA8 == 0) {
+            char *base = lbl_804DF9DC;
+            *(int *)(base + 4) = 0;
+            *(int *)(base + 8) = 0;
+            *(int *)(base + 0x10) = 0;
+            *(int *)(base + 0x14) = 0;
+            *(int *)(base + 0x1c) = 0;
+            *(int *)(base + 0x20) = 0;
+            *(int *)(base + 0) = 0;
+            *(void **)(base + 4) = base + 4;
+            *(void **)(base + 8) = base + 4;
+            *(int *)(base + 0xc) = 0;
+            *(void **)(base + 0x10) = base + 0x10;
+            *(void **)(base + 0x14) = base + 0x10;
+            *(int *)(base + 0x18) = 0;
+            *(void **)(base + 0x1c) = base + 0x1c;
+            *(void **)(base + 0x20) = base + 0x1c;
+            base[0x24] = 0;
+            __register_global_object(base, __dt__Q44nw4r3snd6detail14AxVoiceManagerFv, lbl_804DF9D0);
+            lbl_80557AA8 = 1;
+        }
+        outer = OSDisableInterrupts();
+        if (voice == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0xd4, lbl_80479C00 + 0x5b);
+        }
+        if (*(void **)voice != 0) {
+            AXFreeVoice(*(void **)voice);
+        }
+        if (voice == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0x9a, lbl_80479C00 + 0x81);
+        }
+        fn_802747F4(voice, -1);
+        inner = OSDisableInterrupts();
+        if (voice[0x1d] != 0) {
+            if (voice == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DF9DC + 0x18, voice + 0x40);
+        } else {
+            if (voice == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(lbl_804DF9DC, voice + 0x40);
+        }
+        if (voice == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+        }
+        node = voice + 0x40;
+        iter = voice;
+        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(lbl_804DF9DC + 0xc, &iter, node);
+        OSRestoreInterrupts(inner);
+        OSRestoreInterrupts(outer);
+    }
+}
 #pragma pop
