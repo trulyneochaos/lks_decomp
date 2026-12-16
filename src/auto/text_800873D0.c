@@ -40,7 +40,7 @@ extern char lbl_80555154[];
 extern float lbl_80555158;
 extern float lbl_80558B00;
 extern void *fn_800733DC(int, void *);
-extern void *fn_800730CC(void *);
+extern char *fn_800730CC(void *);
 extern int fn_80301034(int, void *, void *, void *, int);
 extern int fn_80073314(void *, void *);
 extern void OSReport(const char *, ...);
@@ -52,6 +52,7 @@ extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
     int *p;
     NewItem *item;
     void *res;
+    int r;
 
     p = val;
     if (*p == 0 || self == 0)
@@ -71,7 +72,7 @@ extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
         OSReport(lbl_80460BE4 + 0x7c, mode, lbl_80498AD0);
         return 0;
     }
-    if (item->f14 == 0) {
+    if (*(int *)((char *)item + 0x10) == 0) {
         int localc, local10, local14;
         local10 = *val;
         local14 = arg->f4;
