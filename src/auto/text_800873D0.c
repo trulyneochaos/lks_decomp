@@ -30,7 +30,6 @@ struct NewItem {
     void *f4;
 };
 extern char lbl_80460BE4[];
-extern int fn_80301034(void *, void *, void *, void *, int);
 extern char lbl_80498AD0[];
 extern char lbl_80498AF0[];
 extern char lbl_80498B30[];
