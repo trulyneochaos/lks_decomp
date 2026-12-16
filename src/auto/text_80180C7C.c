@@ -30,7 +30,7 @@ int fn_80180C7C(char *self, int idx, char *src, int n)
     *(void **)(self + idx * 4 + 0xe4) = slot->vtbl->copyout(slot, src, n);
     memcpy(*(void **)(self + idx * 4 + 0xe4), src, n);
     q = (char *)fn_80073194((char *)slot);
-    OSReport(lbl_8046D713 + 0xc6, idx, (int)q >> 10, n >> 10);
+    OSReport(lbl_8046D713 + 0xc6, idx, (int)q >> 10, (int)n >> 10);
     return 1;
 }
 #pragma use_lmw_stmw reset
