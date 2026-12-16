@@ -87,6 +87,7 @@ extern float lbl_80495E6C;
 extern int lbl_80554240[];
 #define lbl_80554240 (lbl_80554240[0])
 #pragma sdata_threshold 8
+#pragma sdata2_threshold 0
 void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b);
 void fn_80449164(unsigned char *self, const unsigned char *c);
 #pragma sdata2_threshold 0
