@@ -3435,7 +3435,6 @@ void* btm_read_trusted_mask(void* key) {
 
 void btu_hcif_send_cmd(unsigned char *p)
 {
-    unsigned char *cb;
     unsigned short opcode;
     unsigned char *buf;
 
@@ -3446,10 +3445,9 @@ void btu_hcif_send_cmd(unsigned char *p)
     if (*(unsigned short *)(btu_cb + 0x80) == 0 && btm_cb[0x64e] == 0) {
         *(unsigned short *)(btu_cb + 0x80) = *(unsigned short *)(btu_cb + 0x6c) + 1;
     }
-    cb = btu_cb;
-    while (*(unsigned short *)(cb + 0x80) != 0) {
+    while (*(unsigned short *)(btu_cb + 0x80) != 0) {
         if (p == 0) {
-            p = GKI_dequeue((int *)(cb + 0x64));
+            p = GKI_dequeue((int *)(btu_cb + 0x64));
         }
         if (p == 0) {
             break;
@@ -3465,11 +3463,11 @@ void btu_hcif_send_cmd(unsigned char *p)
                 memcpy(buf + *(unsigned short *)(buf + 4) + 8,
                        p + *(unsigned short *)(p + 4) + 8,
                        *(unsigned short *)(p + 2));
-                GKI_enqueue(cb + 0x70, buf);
-                btu_start_timer(cb + 0x4c, 0x3c, 8);
+                GKI_enqueue(btu_cb + 0x70, buf);
+                btu_start_timer(btu_cb + 0x4c, 0x3c, 8);
             }
         }
-        *(unsigned short *)(cb + 0x80) = *(unsigned short *)(cb + 0x80) - 1;
+        *(unsigned short *)(btu_cb + 0x80) = *(unsigned short *)(btu_cb + 0x80) - 1;
         bte_hcisu_send(p, 0x2000);
         p = 0;
     }
