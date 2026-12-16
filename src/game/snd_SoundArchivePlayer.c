@@ -531,6 +531,7 @@ void fn_8028E2F8(int a, int b, int c, int d, int e)
 #pragma push
 #pragma optimize_for_size off
 #pragma inline_depth(0)
+extern int fn_8028F840_never();
 extern char lbl_804AA0AC[];
 extern char lbl_804AA088[];
 extern char lbl_804AA04C[];
