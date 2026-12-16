@@ -199,10 +199,7 @@ static void fillP(ParamT* first, ParamT* last)
 {
     if (first < last) {
         do {
-            first->f0 = 0.0f;
-            first->f4 = 0.0f;
-            first->a8 = 0;
-            first->ac = 0;
+            *first = *(const ParamT*)&lbl_8055CE70;
             ++first;
         } while (first < last);
     }
