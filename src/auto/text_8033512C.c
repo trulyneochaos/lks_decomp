@@ -28,7 +28,7 @@ static inline float s32_to_float(int v)
 
 static inline float s11_to_float(int v)
 {
-    return (float)((v & 0x400) << 21 >> 21);
+    return (float)((v & 0x7ff) << 21 >> 21);
 }
 
 static inline float s10_to_float(int v)
