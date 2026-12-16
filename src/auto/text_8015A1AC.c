@@ -21,8 +21,7 @@ extern void fn_802A56AC(void *, int);
 extern void fn_802A564C(void *);
 extern void fn_802A5C28(char *, unsigned int);
 
-#pragma inline_depth 2
-static void wait_active(char *self, int k)
+static inline void wait_active(char *self, int k)
 {
     int ok = 0;
 
@@ -39,7 +38,7 @@ static void wait_active(char *self, int k)
     }
 }
 
-static void release_slot(char *self, int k)
+static inline void release_slot(char *self, int k)
 {
     char *entry = self + k * 0x78;
 
