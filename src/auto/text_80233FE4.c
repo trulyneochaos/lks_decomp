@@ -20,7 +20,7 @@ extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long fn_802CC0A0(void);
 extern char *fn_801A2268(void);
 extern int fn_8005FE94(int);
-extern char *fn_801A2F08(int);
+extern void *fn_801A2F08(int);
 extern int fn_80181F60(void *, int);
 extern int fn_80181F4C(void *, int, int);
 extern void *CDPMenuKingdomPlanDataBase_GetKingdomPlanElementValType(void *, int, int);
