@@ -23,6 +23,7 @@ typedef float v2sf4 __attribute__((ext_vector_type(4)));
 typedef float v2sf __attribute__((mode(V2SF)));
 #pragma pop
 typedef struct { v2sf xy; float z; } __attribute__((aligned(8))) VPadPsa;
+typedef float v2sf4x __attribute__((ext_vector_type(2)));
 static inline void vadd(void *outp, const void *a, const void *b)
 {
     VPadPsa *o = (VPadPsa *)outp;
