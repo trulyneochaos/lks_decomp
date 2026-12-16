@@ -52,11 +52,12 @@ extern "C" unsigned char fn_802A1F04(char *self)
     char buf[0x40];
     void *pp;
     void *pp2;
-    (void)pp;
-    (void)pp2;
     char pack[0x54];
+    char pad_alloc1[0x20];
     int info[2];
     (void)pad_alloc0;
+    (void)pp;
+    (void)pp2;
 
     switch (*(unsigned char *)(self + 0x18)) {
     case 0:
