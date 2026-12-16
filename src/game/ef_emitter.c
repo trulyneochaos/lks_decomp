@@ -324,7 +324,18 @@ static inline int IsValidPtr8036EA50(const void *p)
 
 // --- auto/text_8036F350.c
 #pragma push
+extern char lbl_804B0E78[];
+extern char lbl_804B0E44[];
+extern unsigned short fn_8037D650(void *list, void **out, unsigned short max);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+static inline int fn_8036F350_IsValid(unsigned int addr)
+{
+    int ok = 0;
 
+    if ((addr & 0xFF000000u) != 0x80000000u)
+        ok = 0;
+    return ok;
+}
 #pragma pop
 
 // --- auto/text_8036F794.c
@@ -670,11 +681,12 @@ extern void PSMTXIdentity(void *);
 extern void fn_8037E5F8(void *, void *);
 extern void fn_8037D968(void *, void *);
 extern void fn_8037E72C(void *, void *);
-void *fn_803713AC(void *dst, void *src, int scale, int rotate, signed char percent, int pivot)
+extern "C" void *fn_803713AC(void *dst, void *src, int scale, int rotate, int amount, int pivot)
 {
     struct Matrix { float m[12]; };
     float m[12], pos[3], scaled[3], size[3], inv[3];
     float factor;
+    signed char percent = amount;
     if (!((((((((u32)dst & 0xff000000U) == 0x80000000U || ((u32)dst & 0xff800000U) == 0x81000000U) || ((u32)dst & 0xf8000000U) == 0x90000000U) || ((u32)dst & 0xff000000U) == 0xc0000000U) || ((u32)dst & 0xff800000U) == 0xc1000000U) || ((u32)dst & 0xf8000000U) == 0xd0000000U) || ((u32)dst & 0xffffc000U) == 0xe0000000U))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0x459, lbl_8049123C + 0x241, dst);
     if (!((((((((u32)src & 0xff000000U) == 0x80000000U || ((u32)src & 0xff800000U) == 0x81000000U) || ((u32)src & 0xf8000000U) == 0x90000000U) || ((u32)src & 0xff000000U) == 0xc0000000U) || ((u32)src & 0xff800000U) == 0xc1000000U) || ((u32)src & 0xf8000000U) == 0xd0000000U) || ((u32)src & 0xffffc000U) == 0xe0000000U))
