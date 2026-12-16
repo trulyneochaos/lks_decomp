@@ -68,8 +68,7 @@ Var *fn_80075238(Machine *this, Var *arg)
 {
     int ty = arg->type;
 
-    if (ty != 0 && ty != 1 && ty != 2) {
-    } else {
+    if (ty <= 2) {
         Var v;
         v.type = ty;
         v.v.i = arg->v.i;
