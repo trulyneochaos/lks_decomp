@@ -3,6 +3,7 @@
 
 typedef struct { float m[12]; } Mat;
 typedef struct { float x, y, z; } V3;
+typedef struct { float x, y, z, w; } Vec4 __attribute__((aligned(8)));
 #pragma push
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
@@ -21,86 +22,85 @@ extern void fn_801AD874(void *a, void *b);
 extern const float lbl_8055CB14;
 extern const float lbl_8055CB18;
 extern const float lbl_8055CB15;
+#pragma push
+#pragma ppc_ps on
 void fn_80249904(char *self, char *arg1)
 {
-    switch (*(int *)(self + 0x85c)) {
-    case 0: {
-        int i;
-        for (i = 0; i < 2; i++) {
-            char *q = self + i * 0x44;
-            char *e = q + 0x8b8;
-            int idx;
-            if (*(unsigned char *)(q + 0x8be) == 0) {
-                continue;
-            }
-            if (*(char **)(e) == 0) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
-            }
-            idx = *(char **)(e) != 0 ? *(int *)(*(char **)(e) + 0x10) : 0;
-            switch (*(unsigned char *)(q + 0x8bc)) {
-            case 0: {
-                V3 vec;
-                V3 pos;
-                V3 t;
-                Mat out;
-                Mat t2;
-                Mat *dst = (Mat *)(arg1 + idx * 0x30);
+    char *p = self;
+    char *q = self + 0x8c0;
+    int i;
 
-                fn_802B96B8(&vec.x, (const float *)dst);
-                fn_801AD540(&out);
-                fn_801AD760(&out, &vec.x);
-                pos.x = *(float *)(q + 0x8c0) - vec.x;
-                pos.y = *(float *)(q + 0x8c4) - vec.y;
-                pos.z = *(float *)(q + 0x8c8) - vec.z;
-                t.x = lbl_8055CB14;
-                t.y = lbl_8055CB18;
-                t.z = lbl_8055CB14;
-                fn_801AD884(&out, &pos.x, &t.x);
-                fn_801AD60C(&out);
-                fn_801AD874(&t2, &out);
-                *dst = t2;
-                break;
-            }
-            case 1:
-                fn_802B96D4((float *)(arg1 + idx * 0x30), (const float *)(q + 0x8c0));
-                break;
-            }
-        }
-        break;
-    }
-    case 1: {
-        int i;
+    switch (*(int *)(self + 0x85c)) {
+    case 0:
         for (i = 0; i < 2; i++) {
-            char *q = self + i * 0x44;
-            char *e = q + 0x8b8;
-            int idx;
-            if (*(unsigned char *)(q + 0x8be) == 0) {
-                continue;
+            if (*(unsigned char *)(p + 0x8be)) {
+                int idx;
+                if (*(char **)(p + 0x8b8) == 0) {
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
+                }
+                idx = *(char **)(p + 0x8b8) != 0 ? *(int *)(*(char **)(p + 0x8b8) + 0x10) : 0;
+                switch (*(unsigned char *)(p + 0x8bc)) {
+                case 0: {
+                    float pos[4];
+                    V3 vec;
+                    V3 t;
+                    Mat out;
+                    Mat t2;
+                    Mat *dst = (Mat *)(arg1 + idx * 0x30);
+                    v2sf *pvec = (v2sf *)&vec;
+                    v2sf *ppos = (v2sf *)pos;
+
+                    fn_802B96B8(&vec.x, (const float *)dst);
+                    fn_801AD540(&out);
+                    fn_801AD760(&out, &vec.x);
+                    ppos[0] = *(const v2sf *)q - pvec[0];
+                    pos[2] = *(float *)(q + 8) - vec.z;
+                    t.x = lbl_8055CB14;
+                    t.y = lbl_8055CB18;
+                    t.z = lbl_8055CB14;
+                    fn_801AD884(&out, pos, &t.x);
+                    fn_801AD60C(&out);
+                    fn_801AD874(&t2, &out);
+                    *dst = t2;
+                    break;
+                }
+                case 1:
+                    fn_802B96D4((float *)(arg1 + idx * 0x30), (const float *)q);
+                    break;
+                }
             }
-            if (*(char **)(e) == 0) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
-            }
-            idx = *(char **)(e) != 0 ? *(int *)(*(char **)(e) + 0x10) : 0;
-            *(Mat *)(arg1 + idx * 0x30) = *(Mat *)(q + 0x8cc);
+            p += 0x44;
+            q += 0x44;
         }
         break;
-    }
-    case 2: {
-        int i;
+    case 1:
         for (i = 0; i < 2; i++) {
-            char *q = self + i * 0x44;
-            char *e = q + 0x8b8;
-            int idx;
-            if (*(unsigned char *)(q + 0x8be) == 0) {
-                continue;
+            if (*(unsigned char *)(p + 0x8be)) {
+                int idx;
+                if (*(char **)(p + 0x8b8) == 0) {
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
+                }
+                idx = *(char **)(p + 0x8b8) != 0 ? *(int *)(*(char **)(p + 0x8b8) + 0x10) : 0;
+                *(Mat *)(arg1 + idx * 0x30) = *(Mat *)(q + 0xc);
             }
-            if (*(char **)(e) == 0) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
-            }
-            idx = *(char **)(e) != 0 ? *(int *)(*(char **)(e) + 0x10) : 0;
-            *(Mat *)(q + 0x8cc) = *(Mat *)(arg1 + idx * 0x30);
+            p += 0x44;
+            q += 0x44;
         }
         break;
-    }
+    case 2:
+        for (i = 0; i < 2; i++) {
+            if (*(unsigned char *)(p + 0x8be)) {
+                int idx;
+                if (*(char **)(p + 0x8b8) == 0) {
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804984DC, 0x53, lbl_804984BC);
+                }
+                idx = *(char **)(p + 0x8b8) != 0 ? *(int *)(*(char **)(p + 0x8b8) + 0x10) : 0;
+                *(Mat *)(q + 0xc) = *(Mat *)(arg1 + idx * 0x30);
+            }
+            p += 0x44;
+            q += 0x44;
+        }
+        break;
     }
 }
+#pragma pop
