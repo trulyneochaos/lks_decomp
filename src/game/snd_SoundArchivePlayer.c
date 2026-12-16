@@ -81,6 +81,8 @@ extern void fn_802927BC(char *, void *, unsigned int, int);
 int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned int a6, void *a7)
 {
     S8028CBF8_info info1;
+    S8028CBF8_info info2;
+    int info3[8];
     int n1;
     int n2;
     int m;
@@ -118,14 +120,20 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
     if (a4 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
-    n2 = fn_8028CBF8_cnt(a4);
-    if (a6 < (unsigned int)(n2 * (0x10000 - 0x6000))) {
+    n2 = 0;
+    if (fn_80289F44(a4, &info2) != 0) {
+        n2 = info2.f[4];
+    }
+    if (a6 < n2 * (0x10000 - 0x6000)) {
         m = 0;
     } else {
-        m = fn_8028CBF8_cnt(a4);
+        m = 0;
+        if (fn_80289F44(a4, info3) != 0) {
+            m = info3[4];
+        }
     }
     fn_802927BC(self + 0xc4, a7, a6, m);
-    if (1 != 0) {
+    if ((fn_80291CF8() & 1) != 0) {
         *(char **)(self + 0x2c) = self + 0xb8;
         return 1;
     }
