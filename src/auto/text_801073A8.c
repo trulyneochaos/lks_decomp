@@ -18,10 +18,11 @@ struct NoCtor {
     NoCtor() {}
     ~NoCtor() {}
 };
-struct Arr {
-    void *newArray(void **self, void *heap);
-    inline ~Arr() {}
-};
+inline void *keepArr(void **p, void *a)
+{
+    *p = a;
+    return a;
+}
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
