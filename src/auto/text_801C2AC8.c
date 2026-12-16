@@ -35,10 +35,10 @@ static inline int check(void *ptr, const char *file, int line, const char *msg)
         if ((unsigned int)((self & 0x7e000000) + 0x70000000) != 0) f = 0;
     }
     if (f != 0) {
-        if ((unsigned int)((self & 0x7e000000) + 0x40000000) != 0) e = 0;
+        if ((unsigned int)((self & 0x7f800000) + 0x40000000) != 0) e = 0;
     }
     if (e != 0) {
-        if ((unsigned int)((self & 0x7e000000) + 0x3f000000) != 0) d = 0;
+        if ((unsigned int)((self & 0x7f800000) + 0x3f000000) != 0) d = 0;
     }
     if (d != 0) {
         if ((unsigned int)((self & 0x7e000000) + 0x30000000) != 0) c = 0;
