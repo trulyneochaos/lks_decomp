@@ -189,14 +189,13 @@ extern void AXFreeVoice(void *);
 void fn_802785F8(char *self)
 {
     char *voice;
-    char *node;
     char *iter;
     int inner;
     int outer;
 
-    if (self[0x18] == 0)
+    if (*(int *)(self + 0x18) == 0)
         return;
-    while (self[0x18] != 0) {
+    while (*(int *)(self + 0x18) != 0) {
         if (*(int *)(self + 0x1c) == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DC4, 0x1f1, lbl_804A8DA0);
         }
@@ -208,7 +207,7 @@ void fn_802785F8(char *self)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D94, 0x193, lbl_804A8D70);
         }
         if (*(void **)(voice + 0x38) != 0) {
-            ((void (*)(int, void *))*(void **)(voice + 0x38))(1, *(void **)(voice + 0x3c));
+            ((void (*)(char *, int, void *))*(void **)(voice + 0x38))(voice, 1, *(void **)(voice + 0x3c));
         }
         if (lbl_80557AA8 == 0) {
             char *base = lbl_804DF9DC;
@@ -243,7 +242,7 @@ void fn_802785F8(char *self)
         }
         fn_802747F4(voice, -1);
         inner = OSDisableInterrupts();
-        if (voice[0x1d] != 0) {
+        if (*(signed char *)(voice + 0x1d) != 0) {
             if (voice == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
             }
@@ -257,9 +256,8 @@ void fn_802785F8(char *self)
         if (voice == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
         }
-        node = voice + 0x40;
-        iter = voice;
-        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(lbl_804DF9DC + 0xc, &iter, node);
+        *(char **)(self + 0x8) = voice;
+        Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(lbl_804DF9DC + 0xc, self + 8, voice + 0x40);
         OSRestoreInterrupts(inner);
         OSRestoreInterrupts(outer);
     }
