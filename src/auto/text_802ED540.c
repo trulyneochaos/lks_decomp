@@ -61,10 +61,11 @@ static int count_entries(void)
 
 void fn_802ED540(Frame *self)
 {
-    float val;
+    float f;
+    float f2;
     int count;
-    float d;
     int st;
+    unsigned char flag;
     if (self->f14 != check_flag()) {
         count = count_entries();
         fn_802EDA18((char *)self + 8, *(float *)(lbl_804AD958 + count * 0x14 + 0xc));
@@ -75,22 +76,23 @@ void fn_802ED540(Frame *self)
         switch (self->state) {
         case 0:
             if (fn_802ED91C((char *)self + 8) != 0) {
-                val = fn_8007231C();
-                if (*(float *)(lbl_804AD958 + count * 0x14 + 0x10) > val && count >= 2) {
-                    self->state = 1;
+                f = fn_8007231C();
+                if (*(float *)(lbl_804AD958 + count * 0x14 + 0x10) > f && count >= 2) {
+                    count = 1;
+                    self->state = count;
                 }
-                val = fn_8007231C();
-                val = val * 240.0f + 60.0f;
-                fn_802EDA18((char *)self + 8, val);
-                d = fn_8007231C() - *(float *)(lbl_804AD958 + count * 0x14);
-                if (d < 0.0f) {
+                f = fn_8007231C();
+                f = lbl_8055E1C4 * f + lbl_8055E1C0;
+                fn_802EDA18((char *)self + 8, f);
+                f2 = fn_8007231C() - *(float *)(lbl_804AD958 + count * 0x14);
+                if (f2 < lbl_8055E1C8) {
                     self->f18 = 0;
-                } else if (fn_8007231C() - *(float *)(lbl_804AD958 + count * 0x14 + 4) < 0.0f) {
-                    self->f18 = 1;
+                } else if ((f2 = fn_8007231C() - *(float *)(lbl_804AD958 + count * 0x14 + 4)) < lbl_8055E1C8) {
+                    self->f18 = count;
                 } else {
                     self->f18 = 2;
                 }
-                fn_801AF31C(self->f18, val / 30.0f);
+                fn_801AF31C(self->f18, f / lbl_8055E1CC);
             }
             break;
         case 1:
@@ -101,8 +103,7 @@ void fn_802ED540(Frame *self)
         default:
             if (fn_802ED91C((char *)self + 8) != 0) {
                 st = fn_8012EDDC();
-                val = (float)(st % 3 + self->f18 * 3);
-                fn_80232BEC(fn_802322A0(), (int)val + 0x1388, -1);
+                fn_80232BEC(fn_802322A0(), st % 3 + self->f18 * 3 + 0x1388, -1);
                 count = count_entries();
                 fn_802EDA18((char *)self + 8, *(float *)(lbl_804AD958 + count * 0x14 + 0xc));
                 self->state = 0;
