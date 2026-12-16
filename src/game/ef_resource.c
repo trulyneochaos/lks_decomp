@@ -8,6 +8,7 @@
 
 // --- auto/text_8037B220.c
 #pragma push
+#pragma optimize_for_size on
 #pragma use_lmw_stmw on
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
@@ -167,33 +168,63 @@ char *fn_8037B220(char *self, char *name)
 {
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
     unsigned int v = (unsigned int)self;
-    unsigned int t;
     char *base;
     char *node;
     unsigned short count;
     unsigned int i;
 
-    t = v & 0xff000000;
-    if (t == 0x80000000u || (t = v & 0xff800000u) == 0x7f000000u) {
-        ok6 = 0;
-    }
-    if (!ok6)
-        goto after1;
-    if ((v & 0xf8000000u) == 0x70000000u)
-        goto after1;
+    if ((v & 0xff000000u) == 0x80000000u || (v & 0xff800000u) == 0x7f000000u) goto c2;
+    ok6 = 0;
+c2:
+    if (ok6) goto c3;
+    if ((v & 0xf8000000u) == 0x70000000u) goto c3;
     ok5 = 0;
-after1:
-    if (!ok5)
-        goto after2;
-    if ((v & 0xff000000u) == 0x40000000u)
-        goto after2;
+c3:
+    if (ok5) goto c4;
+    if ((v & 0xff000000u) == 0x40000000u) goto c4;
     ok4 = 0;
-after2:
-    (void)ok4; (void)ok3; (void)ok2; (void)ok1; (void)t;
-
-    if (!nw4rDbCheckPtr((void *)self))
+c4:
+    if (ok4) goto c5;
+    if ((v & 0xff800000u) == 0x3f000000u) goto c5;
+    ok3 = 0;
+c5:
+    if (ok3) goto c6;
+    if ((v & 0xf8000000u) == 0x30000000u) goto c6;
+    ok2 = 0;
+c6:
+    if (ok2) goto c7;
+    if ((v & 0xffffc000u) == 0x20000000u) goto c7;
+    ok1 = 0;
+c7:
+    if (!ok1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0xb3, lbl_80491CA8 + 0x10, self);
-    if (!nw4rDbCheckPtr((void *)name))
+
+    ok6 = 1; ok5 = 1; ok4 = 1; ok3 = 1; ok2 = 1; ok1 = 1;
+    v = (unsigned int)name;
+    if ((v & 0xff000000u) == 0x80000000u || (v & 0xff800000u) == 0x7f000000u) goto d2;
+    ok6 = 0;
+d2:
+    if (ok6) goto d3;
+    if ((v & 0xf8000000u) == 0x70000000u) goto d3;
+    ok5 = 0;
+d3:
+    if (ok5) goto d4;
+    if ((v & 0xff000000u) == 0x40000000u) goto d4;
+    ok4 = 0;
+d4:
+    if (ok4) goto d5;
+    if ((v & 0xff800000u) == 0x3f000000u) goto d5;
+    ok3 = 0;
+d5:
+    if (ok3) goto d6;
+    if ((v & 0xf8000000u) == 0x30000000u) goto d6;
+    ok2 = 0;
+d6:
+    if (ok2) goto d7;
+    if ((v & 0xffffc000u) == 0x20000000u) goto d7;
+    ok1 = 0;
+d7:
+    if (!ok1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0xb4, lbl_80491CA8 + 0x46, name);
 
     base = self + *(unsigned int *)self;
