@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct VTbl {
-    char pad[0x18];
+    char pad[0x1c];
     int (*f18)(void *, char *, int, int);
 } VTbl;
 typedef struct Obj {
