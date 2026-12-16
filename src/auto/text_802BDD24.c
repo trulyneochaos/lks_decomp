@@ -47,11 +47,25 @@ typedef struct {
 
 typedef struct {
     char pad0[0x50];
-    unsigned short count;
+    unsigned short f50;
     char pad52[2];
-    float field54;
+    float f54;
     char pad58[8];
 } Entry;
+
+typedef struct {
+    short key;
+    char pad2[2];
+    float f4;
+    char pad8[8];
+    unsigned short f10;
+    char pad12[2];
+    float f14;
+    char pad18[0x38];
+    int f50;
+    float f54;
+    char pad58[8];
+} EntryD;
 
 typedef struct {
     char pad0[4];
