@@ -5,8 +5,7 @@
 typedef struct Vec { float x, y, z; } Vec;
 class IVObj {
 public:
-    virtual void v0() = 0; virtual void v1() = 0; virtual void v2() = 0; virtual void v3() = 0;
-    virtual void v4() = 0; virtual void v5() = 0;
+    virtual void v0() = 0; virtual void v1() = 0;
     virtual void setVector(float *p) = 0;
     virtual void v7() = 0;
     virtual void setVector2(float *p) = 0;
@@ -44,7 +43,7 @@ extern "C" float lbl_80557644;
 #pragma push
 #pragma name_mangling off
 #pragma cplusplus on
-void fn_800B0A28(char *self)
+extern "C" void fn_800B0A28(char *self)
 {
     char *obj;
     char *st;
@@ -54,34 +53,39 @@ void fn_800B0A28(char *self)
     if (obj != 0) {
         ((IVObj *)obj)->setVector((float *)(self + 0x7864));
         ((IVObj *)obj)->setVector2((float *)(self + 0x7870));
-        *(float *)(st + 0x2c) = lbl_804D96A8.x;
-        *(float *)(st + 0x30) = lbl_804D96A8.y;
-        *(float *)(st + 0x34) = lbl_804D96A8.z;
-        *(unsigned int *)(st + 0x10) = (unsigned int)((IVObj *)obj)->v20();
+        *(float *)(st + 0x2c) = *(float *)(obj + 0x3bc);
+        *(float *)(st + 0x30) = *(float *)(obj + 0x3c0);
+        *(float *)(st + 0x34) = *(float *)(obj + 0x3c4);
+        *(unsigned int *)(st + 0x10) = *(unsigned int *)(*(char **)(obj + 0x3bc));
     } else {
-        *(float *)(st + 0x2c) = lbl_805593F0;
-        *(float *)(st + 0x30) = lbl_805593F0;
-        *(float *)(st + 0x34) = lbl_805593F0;
+        float zero = lbl_805593F0;
+        float vec[3];
+        *(float *)(st + 0x2c) = zero;
+        *(float *)(st + 0x30) = zero;
+        *(float *)(st + 0x34) = zero;
+        vec[0] = zero;
+        vec[1] = zero;
+        vec[2] = zero;
         *(unsigned int *)(st + 0x10) = 1;
     }
     *(float *)(st + 0x14) = *(float *)(self + 0x7864);
     *(float *)(st + 0x18) = *(float *)(self + 0x7868);
     *(float *)(st + 0x1c) = *(float *)(self + 0x786c);
     *(float *)(st + 0x20) = *(float *)(self + 0x7870);
-    *(float *)(st + 0x24) = *(float *)(self + 0x7874);
     *(float *)(st + 0x28) = *(float *)(self + 0x7878);
+    *(float *)(st + 0x24) = *(float *)(self + 0x7874);
     *(float *)(st + 0x50) = lbl_805593F0;
     fn_801B4544();
     if (fn_801B6320() != 0) {
         char *p = *(char **)(self + 0x77e8);
         *(float *)(p + 0x668) = *(float *)(p + 0x668) + lbl_805593F8;
-        if (lbl_805593EC < *(float *)(*(char **)(self + 0x77e8) + 0x668)) {
+        if (!(lbl_805593EC < *(float *)(*(char **)(self + 0x77e8) + 0x668))) {
             *(float *)(*(char **)(self + 0x77e8) + 0x668) = lbl_805593EC;
         }
     } else {
         char *p = *(char **)(self + 0x77e8);
         *(float *)(p + 0x668) = *(float *)(p + 0x668) - lbl_805593F8;
-        if (*(float *)(*(char **)(self + 0x77e8) + 0x668) < lbl_805593F0) {
+        if (!(*(float *)(*(char **)(self + 0x77e8) + 0x668) < lbl_805593F0)) {
             *(float *)(*(char **)(self + 0x77e8) + 0x668) = lbl_805593F0;
         }
     }
@@ -100,7 +104,7 @@ void fn_800B0A28(char *self)
     lbl_804D96B4.x = *(float *)(st + 0x2c);
     lbl_804D96B4.y = *(float *)(st + 0x30);
     lbl_804D96B4.z = *(float *)(st + 0x34);
-    fn_8008DBB4(5);
+    fn_8008DBB4((unsigned int)st);
     {
         float t = *(float *)(st + 0x2c) * *(float *)(st + 0x2c) + *(float *)(st + 0x30) * *(float *)(st + 0x30) + *(float *)(st + 0x34) * *(float *)(st + 0x34);
         if (lbl_805593F0 < t) {
