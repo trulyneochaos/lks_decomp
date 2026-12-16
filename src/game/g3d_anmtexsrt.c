@@ -683,9 +683,9 @@ extern "C" void fn_80307438(unsigned char *self, float v)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x131, lbl_8048A4CF + 0x2d5, v);
     }
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        TexSrtVNode *obj = (*(TexSrtVNode ***)(self + 0x1c))[i];
         if (obj)
-            (*(void (**)(unsigned char *, float))((char *)*(void **)obj + 0x28))(obj, v);
+            obj->v8(v);
     }
 }
 #pragma cplusplus reset
