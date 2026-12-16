@@ -32,8 +32,7 @@ extern char *lbl_8049D488[];
 void fn_8011C29C(char *self, char *p)
 {
     char *p2;
-    unsigned char r0;
-    char r1, r2;
+    char r0, r1, r2;
     unsigned int r3;
     int v;
     int a, b, c, d, e, g;
@@ -68,7 +67,7 @@ void fn_8011C29C(char *self, char *p)
     if (r1 < 0) {
         e = 0;
     } else if (r1 < 4) {
-        r3 = fn_8014D0B8(*(int *)(v + 0x10));
+        r3 = fn_8014D0B8(*(int *)(*(int *)(self + 0x10) + 0x10));
         g = fn_80207C74();
         g = fn_80208F20(r0);
         if (g != 0) {
