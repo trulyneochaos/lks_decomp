@@ -10,21 +10,39 @@ extern void fn_803215E0(void *self, int a, int b, int c, int d, int e, int f, in
 static inline int IsValidPtrIf(unsigned int p)
 {
     int a, b, c, d, e, f, g;
-    if (p == 0) return 0;
-    a = 0; b = 1; c = 1; d = 1; e = 1; f = 1; g = 1;
-    if ((p & 0xFF000000) == 0x80000000) { b = 0; }
-    else if ((p & 0xFF800000) == 0x81000000) { b = 0; }
-    else a = 0;
-    if (c && (p & 0xF8000000) == 0x90000000) c = 0;
-    if (d && (p & 0xFF000000) == 0xC0000000) d = 0;
-    if (e && (p & 0xFF800000) == 0xC1000000) e = 0;
-    if (f && (p & 0xF8000000) == 0xD0000000) f = 0;
-    if (g && (p & 0xFFFFC000) == 0xE0000000) g = 0;
-    if (a != 0) return 0;
-    if (b && c && d && e && f && g) {
+
+    f = 1;
+    a = f;
+    b = f;
+    c = f;
+    d = f;
+    e = f;
+    g = f;
+    if ((p & 0x7f800000) + 0x80000000u) {
+        if ((p & 0x7f000000) + 0x7f000000u) g = 0;
+    }
+    if (g != 0) {
+        if ((p & 0x7e000000) + 0x70000000u) f = 0;
+    }
+    if (f != 0) {
+        if ((p & 0x7f800000) + 0x40000000u) e = 0;
+    }
+    if (e != 0) {
+        if ((p & 0x7f000000) + 0x3f000000u) d = 0;
+    }
+    if (d != 0) {
+        if ((p & 0x7e000000) + 0x30000000u) c = 0;
+    }
+    if (c != 0) {
+        if ((p & 0x3fffc000) + 0x20000000u) b = 0;
+    }
+    if (b != 0) {
+        if ((p & 0x0f000000) + 0x80000000u) a = 0;
+    }
+    if (a == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C79C, 0x4a, lbl_8048C79C + 0x10, p);
     }
-    return 1;
+    return a;
 }
 
 #pragma use_lmw_stmw on
