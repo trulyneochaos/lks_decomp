@@ -18,7 +18,6 @@ static inline int ptrOk2(unsigned int addr)
 #pragma optimization_level 4
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 extern "C" void *fn_800733DC(unsigned long, void *);
 extern "C" void fn_8007347C(void *, void *);
 extern "C" void fn_803C7660(int, int, int);
@@ -64,7 +63,7 @@ extern "C" void *fn_8022B8B0(void *arg)
 			return 0;
 		}
 	}
-	lbl_80557A30 = p;
+	lbl_80557A20 = p;
 	fn_8022AED0(p, lbl_8055C850, lbl_8055C850, lbl_8055C850, lbl_8055C850);
 	(*(void (**)(void *))(*(char **)(p + 0x20) + 12))(p + 0x20);
 	fn_801C2008(p + 0x20, p + 0x1010, 0x800);
