@@ -2614,10 +2614,10 @@ void BTM_SecBond(void *bd_addr, int pin_len, void *p_pin, void *p_cb)
 
 unsigned char btm_sec_l2cap_access_req(unsigned char *addr, unsigned short psm, unsigned short handle, unsigned char originator, BtmSecCb cb)
 {
+    char *s = lbl_804CA8A8;
     unsigned char *dev, *service, *p;
     unsigned char flags, found, status;
     int i;
-    char *s = lbl_804CA8A8;
 
     dev = btm_find_dev(addr);
     if (!dev && !(dev = btm_sec_alloc_dev(addr))) {
@@ -3017,6 +3017,7 @@ void btm_sec_connected(unsigned char *addr, unsigned short handle, unsigned char
     extern const char lbl_804CAF4C[];
     unsigned char *p = btm_find_dev(addr);
     unsigned char result;
+    unsigned char *entry;
     int i;
 
     if (btm_cb[0x27c0] >= 4)
@@ -3071,9 +3072,9 @@ void btm_sec_connected(unsigned char *addr, unsigned short handle, unsigned char
         p[0x82] = 0;
         if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1914))
                 (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1914))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
-        for (i = 0; i < 2; i++) {
-            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + i * 4 + 0x1924))
-                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + i * 4 + 0x1924))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
+        for (entry = btm_cb, i = 0; i < 2; i++, entry += 4) {
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(entry + 0x1924))
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(entry + 0x1924))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
         }
         if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))
                 (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))(p + 0x1c, p + 0x22, p + 0x35, 0);
