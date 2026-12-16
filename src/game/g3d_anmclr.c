@@ -388,12 +388,10 @@ void fn_802FC34C(unsigned char *self, int type, void *arg)
 // --- auto/text_802FBE40.c
 #pragma push
 #pragma inline_depth off
-typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long u32;
 static inline int IsValidPtr6(const void *p)
 {
-    u32 v = (u32)p;
+    unsigned long v = (unsigned long)p;
     return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
            ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
            ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
