@@ -226,6 +226,8 @@ void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
 void btsnd_hcic_write_inqscan_type(void*, int);
 int BTM_SetDiscoverability(int, int, int);
 extern char lbl_804CA358[];
+void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b);
+void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data);
 int BTM_SetConnectability(unsigned short, unsigned short, unsigned short);
 void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
 void bta_dm_disable_pm(void);
