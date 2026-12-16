@@ -6,14 +6,10 @@ typedef struct {
 
 typedef float V2SF __attribute__((mode(V2SF)));
 
-static inline void vec_magsq(float *out, const float *v)
+static inline float vec_magsq(const Vec3 *v)
 {
-    V2SF xy = ((const V2SF *)v)[0];
-    V2SF x2 = xy * xy;
-    float z = v[2];
-    float z2 = z * z;
-    V2SF sum = x2 + z2;
-    ((V2SF *)out)[0] = sum + x2;
+    V2SF xy = *(const V2SF *)v;
+    return v->x * v->x + v->y * v->y + v->z * v->z;
 }
 
 typedef struct {
