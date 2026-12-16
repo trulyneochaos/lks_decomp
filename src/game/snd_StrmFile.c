@@ -153,6 +153,10 @@ int fn_80293544(void* p, void* out)
     return 1;
 }
 
+extern char lbl_804AA558[];
+extern char lbl_804AA580[];
+extern char lbl_80556588;
+extern char lbl_80556590;
 typedef struct {
     unsigned char dataType;
     unsigned char pad1;
