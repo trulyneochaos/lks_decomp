@@ -19,7 +19,7 @@ static inline void nw4r_ut_CheckPointer(int a, int line, int off)
     v4 = 1;
     v5 = 1;
     v6 = 1;
-    if (!((a & 0xffffff00) == 0x80000000u || (a & 0xfffffe00) == 0x7f000000u))
+    if (((a & 0xffffff00) + 0x80000000u) != 0 && ((a & 0xfffffe00) + 0x7f000000u) != 0)
         v1 = 0;
     if (v1 != 0 && (a & 0xf0ffffff) != 0x70000000u)
         v2 = 0;
@@ -38,7 +38,7 @@ static inline void nw4r_ut_CheckPointer(int a, int line, int off)
 #pragma use_lmw_stmw on
 void *fn_802F6F2C(void *pAllocator, int pNode, const void **ppv, int a4)
 {
-    int u, w1, w2, w3, r;
+    int u, w1, w3, w2, r;
 
     if (ppv[0] == 0)
         return 0;
@@ -46,29 +46,22 @@ void *fn_802F6F2C(void *pAllocator, int pNode, const void **ppv, int a4)
     w1 = (0x27 + u * 2 + a4 * 4 + 3) & ~3;
     w2 = (w1 + a4 * 4 + 3) & ~3;
     w3 = (w2 + a4 * 4 + 3) & ~3;
-    if (pNode != 0) {
-        nw4r_ut_CheckPointer(pNode, 0x26a, 0x468);
-        ppv[0] = (const void *)w3;
-    } else {
+    if (pNode == 0)
         return 0;
-    }
-    if (pAllocator != 0) {
-        nw4r_ut_CheckPointer((int)pAllocator, 0x273, 0x245);
-        pAllocator = MEMAllocFromAllocator(pAllocator, w3);
-        r = (int)pAllocator;
-        if (r != 0) {
-            nw4r_ut_CheckPointer(r, 0x27d, 0x49c);
-            if ((r & 3) != 0)
-                Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x27e, lbl_8048869B + 0x4ce, r);
-            if (r != 0) {
-                fn_802F730C((void *)(r + 0x24), pAllocator, (void *)r, (void *)(r + w1),
-                            (void *)(r + w2), a4, (void *)(r + w3), u, (void *)pNode);
-            }
-        } else {
-            return 0;
-        }
-    } else {
+    nw4r_ut_CheckPointer(pNode, 0x26a, 0x468);
+    ppv[0] = (const void *)w3;
+    if (pAllocator == 0)
         return 0;
+    nw4r_ut_CheckPointer((int)pAllocator, 0x273, 0x245);
+    r = (int)MEMAllocFromAllocator(pAllocator, w3);
+    if (r == 0)
+        return 0;
+    nw4r_ut_CheckPointer(r, 0x27d, 0x49c);
+    if ((r & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x27e, lbl_8048869B + 0x4ce, r);
+    if (r != 0) {
+        fn_802F730C((void *)(r + 0x24), pAllocator, (void *)r, (void *)(r + w1),
+                    (void *)(r + w2), a4, (void *)(r + w3), u, (void *)pNode);
     }
     fn_803C7660(0, 0, 0);
     return (void *)r;
