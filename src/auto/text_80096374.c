@@ -11,7 +11,7 @@ extern char lbl_804D9940[];
 extern char lbl_804D994C[];
 extern void fn_80096650(float *p, float x, float y, float z, float w);
 extern void fn_80096664(float *dst, float *src);
-extern Vec3 *fn_8004CCE0(Vec3 *p, float a, float b, float c);
+extern void *fn_8004CCE0(void *p, float a, float b, float c);
 extern void fn_80092BD4(int *out, const int *value);
 extern void *dtor_8005CB14(void *self, int deleting);
 extern void fn_80096688(void);
