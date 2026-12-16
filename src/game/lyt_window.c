@@ -41,11 +41,6 @@ extern "C" void __dl__FPv(void *);
 #pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
-extern "C" void *mspAllocator__Q34nw4r3lyt6Layout;
-extern "C" char lbl_804A263A[];
-extern "C" char lbl_804A2626[];
-extern "C" void *MEMAllocFromAllocator(void *, unsigned);
-extern "C" void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" unsigned char *fn_8038EBD8(unsigned count)
