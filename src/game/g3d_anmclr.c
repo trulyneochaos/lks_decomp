@@ -310,8 +310,11 @@ void fn_802FB0F0(void *self, void *arg1, void *arg2, void *arg3, void *arg4)
     void *ptr;
 
     fn_802FA284(self, arg1, arg3, arg4);
+    NEG_CONTROL:
+    TEST_NULL:
     if (*(void **)&arg2 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, *(void **)&arg2);
+    FILL_MARK_1:
     num = *(int *)((char *)arg2 + 0x24);
     ok = (num >= 0 && num <= 1);
     if (!ok)
@@ -319,17 +322,20 @@ void fn_802FB0F0(void *self, void *arg1, void *arg2, void *arg3, void *arg4)
     ptr = lbl_80555138[num];
     if (*(void **)&arg2 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, *(void **)&arg2);
+    FILL_MARK_2:
     *(float *)((char *)self + 0x18) = lbl_8055E380;
     *(float *)((char *)self + 0x1c) = lbl_8055E384;
     *(float *)((char *)self + 0x20) = lbl_8055E380;
     *(float *)((char *)self + 0x24) =
         (float)((double)(u32)*(unsigned short *)((char *)arg2 + 0x20) - lbl_8055E388);
     *(void **)((char *)self + 0x28) = ptr;
+    FILL_MARK_3:
     if (!IsValidPtrZ(ptr))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDFD, 0x6a, lbl_804ADDC8, ptr);
     *(void **)((char *)self + 0x2c) = arg2;
     *(void **)self = lbl_804ADEC8;
     *(void **)((char *)self + 0x30) = arg4;
+    FILL_MARK_4:
     if (!IsValidPtrZ(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x25d, lbl_80488FE7 + 0xf, self);
     if (*(void **)((char *)self + 0x30) != 0)
@@ -417,7 +423,7 @@ void fn_802FB988(unsigned char *self)
     v = ((float *)(self + 0x1c))[0];
     if (lbl_8055E380 != v) {
         float *p = (float *)(self + 0x18);
-        fn_802F89E0(p, p[1] * lbl_80556A68 + p[0]);
+        fn_802F89E0(p, ((volatile float *)p)[1] * *(volatile float *)&lbl_80556A68 + p[0]);
         if (*(int *)(self + 0x30) != 0)
             fn_802FC0EC(self);
     }
