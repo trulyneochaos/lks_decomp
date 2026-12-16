@@ -15,10 +15,9 @@ typedef struct {
 } Obj80223F4C;
 
 typedef struct {
-    int (*start)(void *);
-    int (*destroy)(void *);
     void *list1;
     void *list2;
+    int (*start)(void *);
     void *list3;
     void *list4;
     void (*func14)(void *);
@@ -112,9 +111,9 @@ int fn_80223F4C(unsigned char *self)
         n = *(int *)(self + 0x360);
         *(int *)(self + 0x364) = 0;
         if (n != 0) {
-            ((void (*)(void *))((char *)*(void **)(self + 0x38) + 0x14))(*(void **)(self + 0x38));
+            ((Vtbl80223F4C *)*(void **)(self + 0x38))->func14(*(void **)(self + 0x38));
         }
-        n = ((int (*)(void *))((char *)*(void **)(self + 0x38) + 0xc))(*(void **)(self + 0x38));
+        n = ((Vtbl80223F4C *)*(void **)(self + 0x38))->start(*(void **)(self + 0x38));
         *(int *)(self + 0x360) = n;
         if (!OSCreateThread((void *)(self + 0x48 + n), fn_802242CC, self, (void *)n, 0x1000, 1, 2)) {
             *(int *)(self + 0x364) = 3;
@@ -134,9 +133,9 @@ int fn_80223F4C(unsigned char *self)
         n = *(int *)(self + 0x360);
         *(int *)(self + 0x364) = 0;
         if (n != 0) {
-            ((void (*)(void *))((char *)*(void **)(self + 0x38) + 0x14))(*(void **)(self + 0x38));
+            ((Vtbl80223F4C *)*(void **)(self + 0x38))->func14(*(void **)(self + 0x38));
         }
-        n = ((int (*)(void *))((char *)*(void **)(self + 0x38) + 0xc))(*(void **)(self + 0x38));
+        n = ((Vtbl80223F4C *)*(void **)(self + 0x38))->start(*(void **)(self + 0x38));
         *(int *)(self + 0x360) = n;
         if (!OSCreateThread((void *)(self + 0x48 + n), fn_802242CC, self, (void *)n, 0x1000, 1, 2)) {
             *(int *)(self + 0x364) = 3;
