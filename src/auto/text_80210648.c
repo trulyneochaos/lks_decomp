@@ -15,10 +15,9 @@ static inline float i2f(int v)
     unsigned int w;
 
     c.w[1] = 0x43300000;
-    w = v ^ 0x80000000;
+    w = (unsigned int)v ^ 0x80000000;
     c.w[0] = w;
     f = (float)c.d;
-    c.w[0] = w;
     f = f - (float)lbl_8055C168;
     return f;
 }
