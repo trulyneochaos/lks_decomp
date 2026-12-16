@@ -63,7 +63,7 @@ void *fn_802781B4(char *self, unsigned int prio, void *userContext, void *callba
     AutoInterruptLock nested;
     char *node;
     Node *hf;
-
+    autoinit:
     outer.mIntrStatus = OSDisableInterrupts();
     hf = (Node *)fn_80277DAC(self);
     if (hf == 0) {
@@ -104,6 +104,7 @@ void *fn_802781B4(char *self, unsigned int prio, void *userContext, void *callba
     *(void **)(node + 0x3c) = callback;
     OSRestoreInterrupts(outer.mIntrStatus);
     return node;
+    goto autoinit;
 }
 
 #pragma push
@@ -167,7 +168,7 @@ extern void *AXAcquireVoice(unsigned int prio, void *callback, void *userContext
 
 // --- auto/text_80278358.c
 #pragma push
-void *AXFreeVoice(void *);
+extern void AXFreeVoice(void *);
 #pragma pop
 
 // --- auto/text_802784D4.c
