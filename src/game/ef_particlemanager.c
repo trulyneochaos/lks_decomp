@@ -317,52 +317,44 @@ extern const float lbl_8055ECB4;
 
 static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, unsigned int val)
 {
-    int r10;
-    int r9;
-    int r8;
-    int r7;
-    int r6;
-    int r5;
+    int r10 = 1;
+    int r9 = 1;
+    int r8 = 1;
+    int r7 = 1;
+    int r6 = 1;
+    int r5 = 1;
 
-    r5 = 1;
-    r6 = 1;
-    r7 = 1;
-    r8 = 1;
-    r9 = 1;
-    r10 = 1;
-    if (((a & 0xFF000000) + 0x80000000u) == 0)
-        goto chk2;
-    if (((a & 0xFF800000) + 0x7F000000u) == 0)
+    if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
     r10 = 0;
 chk2:
     if (r10 != 0)
         goto chk3;
-    if (((a & 0xF8000000) + 0x70000000u) == 0)
+    if ((a & 0xF8000000) == 0x90000000u)
         goto chk3;
     r9 = 0;
 chk3:
     if (r9 != 0)
         goto chk4;
-    if ((a & 0xFF000000) == 0xC0000000u)
+    if ((a & 0xFF800000) == 0x40000000u)
         goto chk4;
     r8 = 0;
 chk4:
     if (r8 != 0)
         goto chk5;
-    if ((a & 0xFF800000) == 0xC1000000u)
+    if (((a & 0xFF800000) + 0x3F000000u) == 0)
         goto chk5;
     r7 = 0;
 chk5:
     if (r7 != 0)
         goto chk6;
-    if ((a & 0xF8000000) == 0xD0000000u)
+    if ((a & 0xF8000000) == 0x30000000u)
         goto chk6;
     r6 = 0;
 chk6:
     if (r6 != 0)
         goto chk7;
-    if ((a & 0xFFFFC000) == 0xE0000000u)
+    if (((a & 0xFFFFC000) + 0x20000000u) == 0)
         goto chk7;
     r5 = 0;
 chk7:
