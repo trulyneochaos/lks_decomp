@@ -29,6 +29,7 @@ typedef struct {
 
 typedef struct {
     u32 count;      /* 0x00 */
+    u8 pad4b[2];    /* 0x04 */
     u16 field_6;    /* 0x06 */
     u8 pad4[0x14 - 8];
     f32 x, y, z;    /* 0x14 */
@@ -56,3 +57,77 @@ extern void Panic__Q24nw4r2dbFPCciPCce(u32, const char *file, int line, const ch
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
 extern const f32 lbl_8055CB10;
+
+#pragma fp_contract off
+void fn_802494AC(Self802494AC *self, Mtx34_ **mtxp, int unused, CallbackEntry *cb, u32 flag)
+{
+    Mtx34_ work;
+    GrpHead *w;
+    u32 idx;
+
+    if (self->field_860 != 0) {
+        if (self->unk508 == cb->field_6) {
+            PSMTXCopy(*mtxp, &work);
+            PSMTXConcat(&work, &self->mtx, &work);
+            PSMTXCopy(&work, *mtxp);
+        }
+        return;
+    }
+    w = (GrpHead *)fn_80117BB4(self);
+    if (w->vtable == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(0, lbl_8049719D, 0x38, lbl_8049717D);
+    }
+    idx = cb->field_6;
+    if (w->vtable != 0) {
+        if (idx != w->vtable) return;
+    } else {
+        if (idx != 0) return;
+    }
+    switch (w->p4) {
+    case 0:
+        PSMTXCopy(*mtxp, &work);
+        PSMTXConcat(&work, &self->mtx, &work);
+        PSMTXCopy(&work, *mtxp);
+        break;
+    case 1:
+        PSMTXCopy(&w->unk8, *mtxp);
+        break;
+    case 2:
+        SetScale__Q34nw4r3g3d13WorldMtxManipFfff((WMManip *)mtxp, *(f32 *)&w->unk8, *(f32 *)&w->unkc, *(f32 *)&w->unkc);
+        break;
+    case 3:
+        PSMTXCopy(&w->unk8, *mtxp);
+        SetScale__Q34nw4r3g3d13WorldMtxManipFfff((WMManip *)mtxp, *(f32 *)&w->unk8, *(f32 *)&w->unkc, *(f32 *)&w->unkc);
+        break;
+    case 4:
+        PSMTXCopy(*mtxp, &w->unk8);
+        break;
+    case 5:
+        PSMTXCopy(*mtxp, &work);
+        MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(&work, lbl_8055CB10 * w->unkc, lbl_8055CB10 * w->unk8, lbl_8055CB10 * w->unk8);
+        PSMTXConcat(&work, &work, &work);
+        PSMTXCopy(&work, *mtxp);
+        break;
+    case 6:
+        PSMTXCopy(&w->unk8, &work);
+        fn_80116FE8(&work, self, &work, cb);
+        PSMTXCopy(*mtxp, &work);
+        break;
+    case 7:
+        PSMTXCopy(*mtxp, &work);
+        fn_80116FE8(&work, self, &work, cb);
+        PSMTXCopy(&work, *mtxp);
+        break;
+    case 8:
+        PSMTXCopy(&w->unk8, &work);
+        fn_80116FE8(&work, self, &work, cb);
+        PSMTXCopy(*mtxp, &work);
+        break;
+    case 9:
+        PSMTXCopy(&w->unk8, &work);
+        fn_801170F0(&work, self, &work, cb);
+        PSMTXCopy(&work, *mtxp);
+        break;
+    }
+    cb->field_6 = fn_80117AD0(self);
+}
