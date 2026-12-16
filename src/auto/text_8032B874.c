@@ -12,7 +12,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void PSMTXCopy(const void *src, void *dst);
 static inline int check(u32 p, int line, const char *msg)
 {
-    u32 c = 1, b = 1, a = 1, z = 1, y = 1, x = 1, w = 1;
+    u16 c = 1, b = 1, a = 1, z = 1, y = 1, x = 1, w = 1;
 
     if ((u32)((p & 0xff800000) + 0x80000000) != 0) {
         if ((u32)((p & 0x7f000000) + 0x7f000000) != 0) c = 0;
