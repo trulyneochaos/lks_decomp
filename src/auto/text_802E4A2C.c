@@ -32,6 +32,7 @@ extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXBegin(int, int, int);
 extern void *lbl_80557568;
 extern float lbl_8055E034, lbl_8055E038, lbl_8055E03C, lbl_8055E040;
+extern float lbl_8055E034, lbl_8055E038, lbl_8055E03C, lbl_8055E040;
 extern unsigned char lbl_8055E030, lbl_8055E031, lbl_8055E032, lbl_8055E033;
 
 void fn_802E4A2C(void *param_1, void *param_2)
