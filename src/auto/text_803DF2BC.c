@@ -977,6 +977,7 @@ static inline int IpcRespEmpty_(IpcRespQ_t *q)
 }
 typedef struct IpcReq2_t { int pad0; int ret; int fd; int pad[7]; int ack; int thr[1]; } IpcReq2_t;
 extern void OSSleepThread(void *);
+extern void OSInitThreadQueue(void *);
 extern void IPCiProfQueueReq(void *, int);
 static inline int IpcRespFull_(IpcRespQ_t *q)
 {
