@@ -61,6 +61,7 @@ extern void fn_80139B70(char *self, int i, char *a, char *b, char *c, char *d, c
 extern void *fn_80138E64(void);
 extern void fn_8020EFF4(void *out, int id, int flag);
 extern void fn_8020E99C(void *dst, void *src, int n);
+
 int fn_801387F8(char *self, short arg2, short arg3, int arg4)
 {
     void *entry;
