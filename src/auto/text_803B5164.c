@@ -2211,7 +2211,6 @@ void AXRegisterAuxACallback(unsigned int a, unsigned int b)
     OSRestoreInterrupts(enabled);
 }
 
-extern char __clearAuxB;
 void AXRegisterAuxBCallback(unsigned int a, unsigned int b)
 {
     int enabled = OSDisableInterrupts();
