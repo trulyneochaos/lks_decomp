@@ -4,7 +4,7 @@ extern unsigned char *fn_8005FE94(int);
 extern int fn_80181F60(void *, int);
 extern void *lbl_80557568;
 extern void *fn_80056288(void *);
-extern int fn_8014D68C(void *, int);
+extern unsigned int fn_8014D68C(void *, int);
 extern unsigned long fn_802CC0A0(void);
 extern void fn_802D49EC(void *, void *, int);
 
