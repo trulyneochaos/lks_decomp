@@ -62,8 +62,6 @@ void fn_8011C29C(char *self, char *p)
             r1 = fn_8011360C(p2);
         }
     }
-    r2 = r1;
-    (void)r2;
     if (r1 < 0) {
         e = 0;
     } else if (r1 < 4) {
