@@ -32,9 +32,9 @@ extern "C" float lbl_8055D20C;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void fn_8029F5B4(char *, char *, char *);
+extern "C" void fn_8029F5B4(char *, char *, char *, float, float);
 #pragma cplusplus on
-void fn_8029F5B4(char *self, char *str, char *arg, float w, float h, float d1)
+void fn_8029F5B4(char *self, char *str, char *arg, float w, float h)
 {
     class Component {
     public:
