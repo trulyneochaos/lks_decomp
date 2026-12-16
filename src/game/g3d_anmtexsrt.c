@@ -301,9 +301,13 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 
 #pragma pop
 
-// --- auto/text_803063C0.c
+// --- auto/text_803063063C0.c
 #pragma push
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
 extern char lbl_804AE548[];
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_803066F8.c
@@ -443,10 +447,11 @@ extern "C" int fn_80306B80(unsigned char *self, int matId)
         ((void (*)(unsigned char *, int, int, unsigned int))(*(void ***)anm)[3])(anm, 0x10003, 0, (unsigned int)self);
         *(unsigned char **)(*(char **)(self + 0x1c) + matId * 4) = 0;
         found = 0;
-        for (i = 0; i < *(unsigned int *)(self + 0x10); i++) {
+        i = 0;
+        while (i < *(unsigned int *)(self + 0x10)) {
             n = 0x8000;
             for (j = 0; j < *(int *)(self + 0x18); j++) {
-                char *p = *(char **)(*(char **)(self + 0x1c) + j * 4);
+                unsigned char *p = *(unsigned char **)(*(char **)(self + 0x1c) + j * 4);
                 if (p != 0) {
                     if (fn_80305BC0((int *)p, i) != 0) {
                         found = 1;
@@ -456,6 +461,7 @@ extern "C" int fn_80306B80(unsigned char *self, int matId)
                 }
             }
             ((unsigned short *)(*(void **)(self + 0x14)))[i] = n;
+            i++;
         }
         if (found == 0)
             SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
