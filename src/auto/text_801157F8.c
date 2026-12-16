@@ -26,6 +26,8 @@ extern void dtor_801B6E84(void *, int);
 extern void fn_800ECBAC(void *, int);
 extern unsigned int lbl_8049C6AC[];
 typedef struct {
+    char pad0[0x70];
+    char dtor1[0x6c];
     char name[0x34];
     int id;
     int pad;
@@ -38,13 +40,10 @@ void fn_801157F8(char *self)
     unsigned short tag;
     unsigned long a;
     int ok;
-    int found;
     int i;
-    unsigned int ids[12];
-    unsigned int *p;
+    Ctx ctx;
     char *obj;
     short v;
-    char buf[0x1b8];
 
     fn_800EBDD4(self + 0xc);
     fn_800EBDE8(self + 0xc);
@@ -57,15 +56,15 @@ void fn_801157F8(char *self)
     a = (*(unsigned long (**)(char *))(*(int *)self + 0x23c))(self);
     ok = 0;
     obj = (char *)fn_802A62CC();
-    if ((short)fn_80230F94(self + 0x360) > 0) {
-        tag = fn_802A63AC(a, a);
+    if (fn_80230F94(self + 0x360) != 0) {
+        tag = fn_802A63AC(obj, a);
         if (tag != 0xffff) {
             fn_8017FFCC(fn_8017FA20(), tag, 1);
             ok = 1;
         }
     }
     if (ok == 0) {
-        tag = fn_802A634C(a, a);
+        tag = fn_802A634C(obj, a);
         if (tag != 0xffff) {
             fn_8017FFCC(fn_8017FA20(), tag, 1);
         }
@@ -77,26 +76,23 @@ void fn_801157F8(char *self)
     if (obj != 0) {
         fn_8011F5B0(obj, self);
         tag = fn_80230F94(self + 0x360);
-        p = &lbl_8049C6AC[0];
-        for (i = 0; i < 12; i++) {
-            ids[i] = p[i];
-        }
-        found = 0;
         for (i = 0; i < 5; i++) {
-            if (tag == ids[i * 5]) {
-                found = 1;
+            int *p = (int *)lbl_8049C6AC + i;
+            if (tag == p[0] || tag == p[1] || tag == p[2] || tag == p[3] || tag == p[4]) {
+                ok = 1;
+                break;
             }
         }
-        if (found) {
-            fn_802C3EE0(buf);
+        if (ok) {
+            fn_802C3EE0(&ctx);
             v = (*(short (**)(char *))(*(int *)obj + 0x24))(obj);
-            fn_802C5300(buf, v, fn_80121DB8(obj));
-            fn_802C5340(buf, lbl_8055A29C, lbl_8055A29C, lbl_8055A29C);
-            fn_802C4BBC(buf, 1);
+            fn_802C5300(&ctx, v, fn_80121DB8(obj));
+            fn_802C5340(&ctx, lbl_8055A29C, lbl_8055A29C, lbl_8055A29C);
+            fn_802C4BBC(&ctx, 1);
         }
     }
-    __destroy_arr(buf + 0x168, dtor_8004B794, 4, 1);
-    dtor_801B6E84(buf + 0xdc, 0);
+    __destroy_arr(&ctx.obj, dtor_8004B794, 4, 1);
+    dtor_801B6E84(&ctx, 0);
     fn_800ECBAC(self + 0xc, 1);
 }
 unsigned int lbl_8049C6AC[21] = {
