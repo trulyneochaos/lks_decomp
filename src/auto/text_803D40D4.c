@@ -1,4 +1,7 @@
 extern unsigned char _speakerVolume;
+extern const double lbl_80494FF0[];
+#define ATAN_HI(x) (*(int *)&(x))
+#define ATAN_LO(x) (*(1 + (int *)&(x)))
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
