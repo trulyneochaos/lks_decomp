@@ -29,7 +29,7 @@ extern int fn_8010153C(void *, void *, int);
 extern void OSReport(const char *, ...);
 extern void fn_8014D614(void *, int, int);
 extern void fn_80145C9C(void *, void *, float);
-extern void *fn_80056614(void *, int);
+extern void *fn_80056614(void *, s16);
 extern void fn_80051518(void *, int);
 extern void fn_8006759C(void *, void *);
 extern void fn_801470B8(void *);
