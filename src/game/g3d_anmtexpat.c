@@ -787,20 +787,25 @@ float fn_80304500(unsigned char *self)
 
 extern "C" int __fpclassifyf(float);
 #pragma inline_depth off
-void fn_80304614(unsigned char *self, float f)
+extern "C" void fn_80304614(unsigned char *self, float f)
 {
-    int valid = 1;
     int ok;
+    unsigned int v = (unsigned int)self;
 
-    if ((unsigned int)self < 0x80000000u || (unsigned int)self > 0x8FFFFFFFu)
-        valid = 0;
+    int valid = ((v & 0xFF000000) == 0x80000000) ||
+                ((v & 0xFF800000) == 0x81000000) ||
+                ((v & 0xF8000000) == 0x90000000) ||
+                ((v & 0xFF000000) == 0xC0000000) ||
+                ((v & 0xFF800000) == 0xC1000000) ||
+                ((v & 0xF8000000) == 0xD0000000) ||
+                ((v & 0xFFFFC000) == 0xE0000000);
     if (!valid)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x27b, lbl_80489DFF + 0x12, (const char *)self);
     ok = __fpclassifyf(f) > 2 && __fpclassifyf(f) != 1;
     if (!ok)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x27c, lbl_80489DFF + 0x2d5, 0);
+        ((void (*)(const char *, int, const char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_80489DFF, 0x27c, lbl_80489DFF + 0x2d5, f);
     *(float *)(self + 0x1c) = f;
-    if (lbl_8055E3B0 == f && *(int *)(self + 0x30) != 0)
+    if (0.0f == f && *(int *)(self + 0x30) != 0)
         fn_8030502C(self);
 }
 float fn_803047B0(unsigned char *self)
@@ -820,32 +825,26 @@ float fn_803047B0(unsigned char *self)
     return ((float *)(self + 0x1c))[0];
 }
 
-void fn_8030528C(unsigned char *self, int r30, int r31, int r32)
+void fn_8030528C(unsigned char *self, int cmd, void *arg, int unused)
 {
-    int x = 1;
     unsigned int v = (unsigned int)self;
-    if (((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-        ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-        ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-        ((v & 0xFFFFC000) == 0xE0000000)) {
-        x = 0;
-    }
-    if (x == 0) {
+
+    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+          ((v & 0xFFFFC000) == 0xE0000000)))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x30d, lbl_80489DFF + 0x12, (const char *)self);
+    if (cmd == 8) {
+        (*(void (**)(unsigned char *))(*(unsigned char **)self + 0x24))(self);
+    } else if (cmd == 0x10003) {
+        if (*(void **)(self + 4) != 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x319, lbl_80489DFF + 0x386, 0);
+        *(void **)(self + 4) = 0;
+    } else if (cmd == 0x10002) {
+        if (*(void **)(self + 4) != 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x320, lbl_80489DFF + 0x3a8, 0);
     }
-    if (r30 == 8) {
-        fn_803012FC(self, 8);
-    } else if (r30 == 9 || r30 == 10) {
-        if (r31 == 0) {
-            if (*(void **)(self + 4) != 0)
-                Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x319, lbl_80489DFF + 0x386, 0);
-            *(void **)(self + 4) = 0;
-        } else {
-            if (*(void **)(self + 4) != 0)
-                Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x320, lbl_80489DFF + 0x3a8, 0);
-            *(void **)(self + 4) = (void *)r32;
-        }
-    }
+    *(void **)(self + 4) = arg;
 }
 
 #pragma pop
