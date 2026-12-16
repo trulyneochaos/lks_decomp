@@ -263,10 +263,58 @@ void fn_802FA284(void *a, void *b, void *c, void *d);
 #endif
 #pragma pop
 
-static inline int IsValidPtr7(const void *p)
+void fn_802FB0F0(void *self, void *arg1, void *arg2, void *arg3, void *arg4)
 {
-    u32 v = (u32)p;
-    return 1;
+    extern void fn_802FA284(void *, void *, void *, void *);
+    extern char lbl_80498C30[];
+    extern char lbl_80498C14[];
+    extern char lbl_80498C08[];
+    extern char lbl_80556A4C[];
+    extern char lbl_804ADE48[];
+    extern char lbl_804ADE0A[];
+    extern char lbl_804ADDFD[];
+    extern char lbl_804ADDC8[];
+    extern char lbl_804ADEC8[];
+    extern void *lbl_80555138[];
+    extern float lbl_8055E380;
+    extern double lbl_8055E388;
+    int idx;
+    void *res;
+    union { u32 w[2]; double d; } cv;
+    float f;
+
+    fn_802FA284(self, arg1, arg2, arg3);
+    if (arg2 == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, lbl_80556A4C);
+    idx = *(int *)((char *)arg2 + 0x24);
+    if (idx < 0 || idx > 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADE48, 0x3c, lbl_80498C14, idx, 0, 1);
+    res = lbl_80555138[idx];
+    if (arg2 == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, lbl_80556A4C);
+    cv.w[1] = 0x43300000;
+    cv.w[0] = (u32)*(unsigned short *)((char *)arg2 + 0x20) ^ 0x80000000;
+    f = (float)(cv.d - lbl_8055E388);
+    *(float *)((char *)self + 0x18) = lbl_8055E380;
+    *(float *)((char *)self + 0x1c) = 0.0f;
+    *(float *)((char *)self + 0x20) = lbl_8055E380;
+    *(float *)((char *)self + 0x24) = f;
+    *(void **)((char *)self + 0x28) = res;
+    {
+        u32 v = (u32)res;
+        int a = 1;
+        if ((v & 0xFF000000) == 0x80000000)
+            a = 0;
+        if (a == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDFD, 0x6a, lbl_80488FE7, res);
+    }
+    *(void **)((char *)self + 0x2c) = arg2;
+    *(void **)self = lbl_804ADEC8;
+    *(void **)((char *)self + 0x30) = arg4;
+    if (!IsValidPtr2(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x25d, lbl_80488FE7 + 0xf, self);
+    if (*(void **)((char *)self + 0x30) != 0)
+        fn_802FC0EC(self);
 }
 
 // --- auto/text_802FB43C.c
