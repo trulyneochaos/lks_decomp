@@ -63,7 +63,7 @@ extern "C" int fn_80285074(char *self, int arg)
       any = 1;
     }
   }
-  if (any) {
+  if (any == 0) {
     return 0;
   }
   return 1;
