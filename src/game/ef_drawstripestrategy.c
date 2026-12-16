@@ -12,6 +12,9 @@ void fn_80364B2C();
 void fn_80365094();
 void fn_8036460C();
 
+extern float lbl_8055EB50;
+extern float FrSqrt__Q24nw4r4mathFf(float);
+
 // --- auto/text_8035FD34.c
 #pragma push
 
