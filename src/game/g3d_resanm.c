@@ -30,7 +30,24 @@ struct KeyFrameAnmData {
     float invKeyFrameRange;
     struct KeyFrameData keyFrames[1];
 };
-static const char *getResName(unsigned int p);
+static inline const char *getResName(unsigned int p)
+{
+    unsigned int d = p - 0x80000000;
+    if (d <= 0x00ffffff) return (const char *)p;
+    d = p - 0x81000000;
+    if (d <= 0x01ffffff) return (const char *)p;
+    d = p - 0x90000000;
+    if (d <= 0x0fffffff) return (const char *)p;
+    d = p - 0xc0000000;
+    if (d <= 0x00ffffff) return (const char *)p;
+    d = p - 0xc1000000;
+    if (d <= 0x01ffffff) return (const char *)p;
+    d = p - 0xd0000000;
+    if (d <= 0x0fffffff) return (const char *)p;
+    d = p - 0xe0000000;
+    if (d <= 0x00003fff) return (const char *)p;
+    return 0;
+}
 static float calcKeyFrame(struct KeyFrameAnmData *pData, float frame);
 unsigned int fn_80328720(unsigned int *tbl, float t)
 {
