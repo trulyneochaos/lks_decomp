@@ -39,8 +39,8 @@ static inline u32 fn_80260AD8_hasTarget(u8* p) {
     for (i = 0; i < 0x40; i++) {
         o = fn_800B3E78(fn_800AEE70(), i);
         if (o != 0) {
-            u16 a = ((u32(*)(void*))(*(void***)p)[0x23c / 4])(p);
-            u16 b = ((u32(*)(Obj*))o->vt[0x23c / 4])(o);
+            u16 a = (*(ObjVt**)p)->f23c((Obj*)p);
+            u16 b = ((ObjVt*)o->vt)->f23c(o);
             if (b == a && fn_80231BAC(o->v658) != 0) {
                 found = o;
                 break;
