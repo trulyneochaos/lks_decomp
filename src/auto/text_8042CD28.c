@@ -3008,6 +3008,79 @@ int ARCFastOpen(unsigned int *archive, int index, unsigned int *entry)
     return 1;
 }
 
+int ARCConvertPathToEntrynum(void *p, const char *path)
+{
+    unsigned int *h = (unsigned int *)p;
+    unsigned int *nodes = (unsigned int *)h[1];
+    unsigned int it = h[3];
+    const char *backup_path = path;
+    unsigned int *entry;
+    unsigned int nameEnd;
+    unsigned int anchor;
+
+loop:
+    while (1) {
+        if (*path == '\0') {
+            return it;
+        }
+        if (*path == '/') {
+            it = 0;
+            path++;
+            continue;
+        }
+        if (*path == '.') {
+            if (path[1] == '.') {
+                if (path[2] == '/') {
+                    it = nodes[it * 3 + 1];
+                    path += 3;
+                    continue;
+                }
+                if (path[2] == '\0') {
+                    return nodes[it * 3 + 1];
+                }
+            } else if (path[1] == '/') {
+                path += 2;
+                continue;
+            } else if (path[1] == '\0') {
+                return it;
+            }
+        }
+        break;
+    }
+
+    nameEnd = (unsigned int)path;
+    while (*(char *)nameEnd != '\0' && *(char *)nameEnd != '/') {
+        nameEnd++;
+    }
+
+    anchor = it + 1;
+    while (anchor < nodes[it * 3 + 2]) {
+        entry = &nodes[anchor * 3];
+        if ((*entry & 0xff000000) != 0) {
+            if (ARCIsSameStr(path, (const char *)((char *)h[2] + (*entry & 0xffffff))) != 0) {
+                goto descend;
+            }
+        }
+        if ((*entry & 0xff000000) != 0) {
+            anchor = entry[2];
+        } else {
+            anchor++;
+        }
+    }
+    return -1;
+
+descend:
+    {
+        unsigned int delimited = (*(char *)nameEnd == '\0') ? 0 : 1;
+        if (delimited == 0) {
+            return anchor;
+        }
+        path = (const char *)((nameEnd - (unsigned int)path) + (unsigned int)path + 1);
+        it = anchor;
+    }
+    goto loop;
+}
+
 int ARCGetStartAddrInMem(unsigned int* p)
 {
     return *(int*)*p + p[1];
@@ -3048,6 +3121,13 @@ typedef struct ARCStrHandle {
     unsigned int *fileStringTable;
     unsigned int fileLengthTable;
 } ARCStrHandle;
+
+typedef struct ARCNode {
+    unsigned int flag : 8;
+    unsigned int name : 24;
+    unsigned int offset;
+    unsigned int size;
+} ARCNode;
 
 int ARCIsSameStr(const char *lhs, const char *rhs)
 {
