@@ -168,7 +168,7 @@ int fn_80231BAC(unsigned short);
 unsigned short fn_8023146C(int *);
 float fn_803440F4(Actor2647 *);
 extern float lbl_8055CBAC, lbl_8055CB14;
-void fn_8012E38C(void *, unsigned short, Vec2647 *, int, Vec2647 *, int, int, int, int, int, int, int, int, float, float, float, float, float, float);
+void fn_8012E38C(void *, unsigned short, Vec2647 *, int, Vec2647 *, int, int, int, int, int, unsigned short, unsigned short, int, float, float, float, float, float, float);
 void *fn_800ED600();
 int fn_800F05BC(void *, void *);
 Actor2647 *fn_800B3CE4(void *, int);
@@ -209,9 +209,13 @@ extern "C" int fn_802647E8(Actor2647 *self, int type, Vec2647 *target, float val
     offset->x = target->x - self->pos.x;
     offset->y = target->y - self->pos.y;
     offset->z = target->z - self->pos.z;
-    float angle = (unsigned)self->parent != 0xffffffff && hasLink2647(self) ? fn_803440F4(self) : self->angle;
+    float angle;
+    if (self->parent != -1 && hasLink2647(self))
+        angle = fn_803440F4(self);
+    else
+        angle = self->angle;
     int id = self->id;
-    memcpy(&pos, &self->pos, 12);
+    *(VecWords2647 *)&pos = *(VecWords2647 *)&self->pos;
     fn_8012E38C(request, self->getType(), &pos, type, offset, 3, 0, 0,
                 self->flags, self->value, (unsigned short)-1, (unsigned short)-1, id,
                 lbl_8055CB14, self->scale, value, angle, lbl_8055CBAC, lbl_8055CBAC);
@@ -222,7 +226,7 @@ extern "C" int fn_802647E8(Actor2647 *self, int type, Vec2647 *target, float val
         if (hasLink2647(self))
             getOrigin2647(self, &origin);
         else
-            memcpy(&origin, &self->pos, 12);
+            *(VecWords2647 *)&origin = *(VecWords2647 *)&self->pos;
         obj->pos.x = origin.x;
         obj->pos.y = origin.y;
         obj->pos.z = origin.z;
