@@ -539,6 +539,8 @@ void fn_80449A6C(unsigned char *a, unsigned char *b)
     GXSetVtxDesc(0xb, 1);
     GXSetVtxDesc(0xd, 1);
 }
+#pragma sdata_threshold 8
+#pragma sdata2_threshold 0
 
 #pragma cplusplus on
 extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(void *self, int encoding);
