@@ -5,7 +5,6 @@
 #pragma exceptions on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma optimize_for_size off
 extern "C" int fn_8016FEB0();
 extern "C" void fn_800C0684(int);
 extern "C" void fn_800C1014(void *);
