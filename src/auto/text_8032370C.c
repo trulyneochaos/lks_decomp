@@ -19,6 +19,11 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *m
 extern void GXLoadLightObjImm(const void *light, unsigned int id);
 extern char lbl_8048C9C8[];
 extern signed char lbl_80556C38;
+typedef struct Light8032370C {
+    unsigned char pad[0x2c];
+    unsigned int val;
+    unsigned char pad2[0x10];
+} Light8032370C;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
