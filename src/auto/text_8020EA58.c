@@ -13,6 +13,7 @@ typedef struct Parser {
     u8 pad0[4];
     s32 state;
     s32 sum;
+    s32 pad8;
     u8 *ptr;
     u8 pad18;
     u8 pad19;
