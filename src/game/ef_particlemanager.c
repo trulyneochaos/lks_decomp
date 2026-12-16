@@ -336,13 +336,13 @@ chk2:
 chk3:
     if (r9 != 0)
         goto chk4;
-    if ((a & 0xFF800000) == 0x40000000u)
-        goto chk4;
+    if ((a & 0xFFFFFF00) == 0x40000000u)
+        gchk4:;
     r8 = 0;
 chk4:
     if (r8 != 0)
         goto chk5;
-    if (((a & 0xFF800000) + 0x3F000000u) == 0)
+    if (((a & 0xFFFFFE00) + 0x3F000000u) == 0)
         goto chk5;
     r7 = 0;
 chk5:
