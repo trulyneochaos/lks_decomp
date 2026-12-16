@@ -133,10 +133,9 @@ int fn_80151144(Obj80151144 *self)
         break;
     case 0:
         --self->cnt94;
-        if (p != 0 && fn_80148CFC(p) != 0) {
-            break;
+        if (p == 0 || fn_80148CFC(p) == 0) {
+            self->cnt94 = 0;
         }
-        self->cnt94 = 0;
         break;
     }
     if (ret != 0) {
