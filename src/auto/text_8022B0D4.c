@@ -38,7 +38,7 @@ static inline float s32_to_float(int v)
 
     c.w[1] = 0x43300000;
     c.w[0] = (unsigned int)v ^ 0x80000000u;
-    return c.d - lbl_8055C848;
+    return (float)c.d - 4503599627370496.0;
 }
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
 extern void fn_801AD540(void *);
