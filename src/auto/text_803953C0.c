@@ -28,8 +28,6 @@ static inline void Tbl_rm(Tbl *v, unsigned int val)
         v->count = v->count - 1;
     }
 }
-#pragma global_optimizer reset
-#pragma global_optimizer reset
 typedef struct Vec {
     int count;
     unsigned int *data;
