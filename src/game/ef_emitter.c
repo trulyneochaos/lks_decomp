@@ -202,7 +202,24 @@ float fn_80370708(void *self, const void *p, float f1, float f2, float f3)
 
 // --- auto/text_8036EA50.c
 #pragma push
-
+extern char lbl_8049123C[];
+extern char lbl_804B0EB8[];
+extern char lbl_804B0E84[];
+extern char lbl_804B0D44[];
+extern char lbl_804B0D20[];
+extern char lbl_804B0DF4[];
+extern char lbl_804B0DB8[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *, void *);
+static inline int IsValidPtr8036EA50(const void *p)
+{
+    unsigned int v = (unsigned int)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x7F000000) ||
+           ((v & 0xF8000000) == 0x70000000) || ((v & 0xFF000000) == 0x40000000) ||
+           ((v & 0xFF800000) == 0x3F000000) || ((v & 0xF8000000) == 0x30000000) ||
+           ((v & 0xFFFFC000) == 0x20000000);
+}
 #pragma pop
 
 // --- auto/text_8036ECD8.c
