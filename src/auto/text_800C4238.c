@@ -4,23 +4,25 @@
 class SeqObj {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c();
-    virtual void v010(); virtual int v014(void *);
+    virtual int v010(); virtual int v014(void *);
     virtual void v018(); virtual void v01c(void *); virtual void v020(); virtual void v024();
-    virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034();
-    virtual void v038(char *, int);
-    virtual int v03c();
-    virtual int v040(); virtual int v044(); virtual int v048(); virtual int v04c();
-    virtual int v050(); virtual int v054(); virtual int v058(); virtual int v05c();
-    virtual int v060(); virtual int v064(); virtual int v068(); virtual int v06c();
-    virtual int v070(); virtual int v074(); virtual int v078(); virtual int v07c();
-    virtual int v080(); virtual int v084(); virtual int v088(); virtual int v08c();
-    virtual int v090(); virtual int v094(); virtual int v098(); virtual int v09c();
-    virtual int v0a0(); virtual int v0a4(); virtual int v0a8(); virtual int v0ac();
-    virtual int v0b0(); virtual int v0b4(); virtual int v0b8(); virtual int v0bc();
-    virtual int v0c0(); virtual int v0c4(); virtual int v0c8(); virtual int v0cc();
-    virtual int v0d0(); virtual int v0d4();
-    virtual int v0d8(); virtual int v0dc(); virtual int v0e0(); virtual int v0e4();
-    virtual void v0e8(void *);
+    virtual int v028(); virtual int v02c(); virtual int v030(); virtual int v034();
+    virtual int v038(char *, int);
+    virtual int v03c(); virtual int v040(); virtual int v044(); virtual int v048();
+    virtual int v04c(); virtual int v050(); virtual int v054(); virtual int v058();
+    virtual int v05c(); virtual int v060(); virtual int v064(); virtual int v068();
+    virtual int v06c(); virtual int v070(); virtual int v074(); virtual int v078();
+    virtual int v07c(); virtual int v080(); virtual int v084(); virtual int v088();
+    virtual int v08c(); virtual int v090(); virtual int v094(); virtual int v098();
+    virtual int v09c(); virtual int v0a0(); virtual int v0a4(); virtual int v0a8();
+    virtual int v0ac(); virtual int v0b0(); virtual int v0b4(); virtual int v0b8();
+    virtual int v0bc(); virtual int v0c0(); virtual int v0c4(); virtual int v0c8();
+    virtual int v0cc(); virtual int v0d0(); virtual int v0d4(); virtual int v0d8();
+    virtual int v0dc(); virtual int v0e0(); virtual int v0e4(); virtual int v0e8(void *);
+    virtual int v0ec(); virtual int v0f0(); virtual int v0f4(); virtual int v0f8();
+    virtual int v0fc(); virtual int v100(); virtual int v104(); virtual int v108();
+    virtual int v10c(); virtual int v110(); virtual int v114(); virtual int v118();
+    virtual int v11c(); virtual int v120(); virtual int v124(); virtual int v128();
 };
 #pragma cplusplus reset
 
@@ -98,3 +100,124 @@ extern void fn_80181F4C(void *, int, int);
 extern void fn_800662A0(void);
 extern void fn_800522D8(void *, char *);
 extern void fn_800B14D8(void *, char *);
+
+#pragma cplusplus on
+extern "C" int fn_800C4238(char *self)
+{
+    char *g;
+    SeqObj *seq;
+    void *s;
+    void *b;
+    int km;
+    int params[2];
+    int entries[1];
+    int m, t, u, n;
+    Unk800C4238A *p;
+
+    g = (char *)fn_80059AB4();
+    seq = (SeqObj *)fn_80056288(lbl_80557568);
+    s = fn_80095E60(g);
+    b = fn_800AEE70();
+    if (seq == 0) return 1;
+    if (seq->v0d4() < 1) return 1;
+    fn_8008FDF4(&params[0]);
+    params[0] = 1;
+    params[1] = (int)entries;
+    fn_80059AB4();
+    fn_8008FF40(g + 0x1614, 0x6d, params);
+    if (params[1] != 0) return 1;
+    km = 0;
+    switch (self[0x18]) {
+    case 0:
+        fn_801CBF90(fn_801CBBC4());
+        seq->v038(lbl_8046361D + 0x158, 0x11);
+        *(int *)(self + 0x5c) = *(int *)(g + 0x84);
+        *(unsigned int *)(g + 0x84) = (*(unsigned int *)(g + 0x84) | 0x801f0000) | 8;
+        fn_801AFE24();
+        fn_802B6570(lbl_8046361D + 0x594);
+        self[0x18]++;
+        break;
+    case 1:
+        if (fn_801AFE54() != 0) {
+            km = 1;
+            *(unsigned int *)(g + 0x84) &= ~1;
+            self[0x18]++;
+        }
+        break;
+    case 2: {
+        Unk800C4238B *tmp = (Unk800C4238B *)fn_80053C18(*(short *)(self + 0x28));
+        seq->v014((char *)tmp + 0xc);
+        n = tmp->a; m = tmp->b; t = tmp->c;
+        fn_80058E50(s, &n);
+        fn_80093ADC(g, s, 0);
+        fn_80095B10(g, s, 1);
+        fn_80093AD8(g, s, 1);
+        fn_80059668(s, lbl_805595B8);
+        self[0x18]++;
+        break;
+    }
+    case 3:
+        fn_80058ECC(s, &n);
+        fn_8005B5B4(g, &n);
+        {
+            void *obj = fn_800FFBE0(fn_800651A8() + 4, *(short *)(self + 0x28));
+            *(void **)(self + 0x24) = obj;
+            if (obj != 0) {
+                float v[4];
+                fn_8010153C(obj, &m, 0);
+                v[0] = lbl_80559488;
+                v[2] = lbl_80559488;
+                v[1] = fn_8007235C(*(float *)((char *)&m + 0xc));
+                seq->v014(&m);
+                seq->v01c(v);
+                fn_800BB010(1);
+                fn_800B2F50(b, 2, 1);
+                self[0x18]++;
+            }
+        }
+        break;
+    case 4:
+        fn_8004E700(seq, &n);
+        fn_80093ADC(g, s, 0);
+        fn_80095B10(g, s, 1);
+        fn_80093AD8(g, s, 1);
+        fn_80059668(s, lbl_805595B8);
+        p = (Unk800C4238A *)*(void **)(self + 0x24);
+        if (p != 0 && p->vt->w0d8() != 0) {
+            fn_802A1CCC(self + 0x30, lbl_80559570);
+            self[0x18]++;
+        }
+        break;
+    case 5:
+        if (((SeqObj *)(self + 0x30))->v014(0) == 1) {
+            fn_801AFE18();
+            fn_802B6570(lbl_8046361D + 0x59e);
+            self[0x18]++;
+        }
+        break;
+    case 6:
+        if (fn_801AFE3C() != 0) {
+            self[0x18]++;
+        }
+        break;
+    case 7: {
+        char *p2;
+        *(unsigned int *)(g + 0x84) = *(unsigned int *)(self + 0x5c);
+        p2 = (char *)fn_8005FE94(0) + 0x32030;
+        if (fn_80181F60(p2 + 0xa04, 0xa04) == 0) {
+            fn_80181F4C(p2 + 0xa04, 0xa3c, 1);
+            fn_801CBF90(fn_801CBBC4());
+            return 1;
+        }
+        break;
+    }
+    }
+    if (km != 0) {
+        fn_800651A8();
+        fn_800662A0();
+        fn_800522D8(lbl_80557568, lbl_804D6C54);
+        fn_800B14D8(fn_800AEE70(), lbl_804D6C54);
+    }
+    return 0;
+}
+#pragma cplusplus reset
