@@ -1,9 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static inline char *findEntry800B5A60(char *self, int id)
+static inline char *findEntry800B5A60(char *self, int key)
 {
     int i;
+    int id = key;
     char *p;
     p = *(char **)(self + 0x77e4);
     for (i = 0; i < 30; i++, p += 0x6c8) {
@@ -37,10 +38,8 @@ extern float lbl_805553D4;
 int fn_800B5A60(char *self)
 {
     int i;
-    int id;
     unsigned int count = 0;
     char *p = *(char **)(self + 0x77e4);
-    char *current;
     void *a, *b;
     unsigned int near = 0;
     float v[3], w[3];
@@ -51,9 +50,7 @@ int fn_800B5A60(char *self)
     }
     if (count < 1)
         return 0;
-    current = fn_80395A6C();
-    id = current ? *(int *)(current + 0x288) : 0;
-    p = findEntry800B5A60(self, id);
+    p = findEntry800B5A60(self, currentId800B5A60());
     if (!p) {
         OSReport(lbl_80461E90 + 0x210);
         return 0;
