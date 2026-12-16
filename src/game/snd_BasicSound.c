@@ -382,6 +382,19 @@ typedef struct BasicSoundA91CRet {
     float f24;
 } BasicSoundA91CRet;
 
+typedef struct BasicSoundVTA91C {
+    void (*f0)(void);
+    void (*f4)(void);
+    void (*f8)(void);
+    void (*fc)(void);
+    void (*f10)(void);
+    void (*f14)(void);
+    void (*f18)(void);
+    void (*f1c)(void);
+    void (*f20)(void);
+    void (*f24)(BasicSoundA91CRet *);
+} BasicSoundVTA91C;
+
 extern float fn_802909AC(void *self, int index);
 extern void fn_80279920(void *self, int idx, float v);
 extern void fn_8027980C(void *self, int idx, float v);
