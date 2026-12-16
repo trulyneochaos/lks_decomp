@@ -16,6 +16,22 @@ extern char RunQueue_804F1410[];
 extern void UnsetRun(char *thread);
 extern int SelectThread(int);
 extern int __OSGetEffectivePriority(char *thread);
+typedef struct OSThread_803A1C84 {
+    char *field_0x00[0xb2];
+    unsigned short state;
+    unsigned short attr;
+    int suspend;
+    int priority;
+    int field_0x2d4;
+    void *field_0x2d8;
+    void *queue;
+    struct OSThread_803A1C84 *queueNext;
+    struct OSThread_803A1C84 *queuePrev;
+    struct OSThread_803A1C84 *field_0x2e8[2];
+    struct OSThread_803A1C84 *mutex;
+    int field_0x2f4;
+} OSThread_803A1C84;
+typedef struct { OSThread_803A1C84 *head; OSThread_803A1C84 *tail; } OSThreadQueue_803A1C84;
 
 // OS.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -1169,6 +1185,10 @@ void UnsetRun(char *thread)
     else
         *(char **)(prev + 0x2e0) = next;
     *(char **)(thread + 0x2dc) = 0;
+    if (*(char **)queue == 0) {
+        RunQueueBits_80557DD8 &= ~(1 << (31 - *(int *)(thread + 0x2d0)));
+        RunQueueHint_80557DD4 = 1;
+    }
 }
 
 int __OSGetEffectivePriority(char *thread)
@@ -1330,6 +1350,89 @@ void OSCancelThread(void *thread_)
     __OSUnlockAllMutex(thread);
     OSWakeupThread(thread + 0x2e8);
     if (RunQueueHint_80557DD4 != 0)
+        SelectThread(0);
+    OSRestoreInterrupts(enabled);
+}
+
+extern int SetEffectivePriority(char *, int);
+void OSSuspendThread(void *thread_)
+{
+    char *thread = (char *)thread_;
+    int enabled;
+    int suspend;
+
+    enabled = OSDisableInterrupts();
+    suspend = *(int *)(thread + 0x2cc);
+    *(int *)(thread + 0x2cc) = suspend + 1;
+    if (suspend == 0) {
+        switch (*(unsigned short *)(thread + 0x2c8)) {
+        case 5:
+        case 0:
+            break;
+        case 2:
+        case 3:
+            RunQueueHint_80557DD4 = 1;
+            *(unsigned short *)(thread + 0x2c8) = 1;
+            break;
+        case 1:
+            if (*(int *)(thread + 0x2cc) <= 0)
+                UnsetRun(thread);
+            break;
+        case 4: {
+            char *next = *(char **)(thread + 0x2e0);
+            char *prev = *(char **)(thread + 0x2e4);
+            if (next == 0) {
+                char *q = *(char **)(thread + 0x2dc);
+                *(char **)(q + 4) = prev;
+            } else {
+                *(char **)(next + 0x2e4) = prev;
+            }
+            if (prev == 0) {
+                char *q = *(char **)(thread + 0x2dc);
+                *(char **)q = next;
+            } else {
+                *(char **)(prev + 0x2e0) = next;
+            }
+            *(int *)(thread + 0x2d0) = 0x20;
+            {
+                char *q = *(char **)(thread + 0x2dc);
+                next = *(char **)(q + 4);
+                if (next == 0)
+                    *(char **)q = thread;
+                else
+                    *(char **)(next + 0x2e0) = thread;
+                *(char **)(thread + 0x2e4) = next;
+                *(char **)(thread + 0x2e0) = 0;
+                *(char **)(q + 4) = thread;
+            }
+            *(char **)(thread + 0x2dc) = (char *)RunQueue;
+            {
+                char *owner = *(char **)(thread + 0x2f0);
+                if (owner != 0) {
+                    char *o = *(char **)(owner + 8);
+                    if (*(int *)(o + 0x2cc) <= 0) {
+                        int priority = *(int *)(o + 0x2d4);
+                        char *mutex = *(char **)(o + 0x2f4);
+                        while (mutex != 0) {
+                            char *t = *(char **)mutex;
+                            if (t != 0 && *(int *)(t + 0x2d0) < priority)
+                                priority = *(int *)(t + 0x2d0);
+                            mutex = *(char **)(mutex + 0x10);
+                        }
+                        if (*(int *)(o + 0x2d0) != priority)
+                            if (!SetEffectivePriority(o, priority))
+                                goto select;
+                    }
+                }
+            }
+            break;
+        }
+        default:
+            break;
+        }
+    }
+    if (RunQueueHint_80557DD4 != 0)
+    select:
         SelectThread(0);
     OSRestoreInterrupts(enabled);
 }
