@@ -302,6 +302,82 @@ int fn_80301FBC(unsigned char *self, int idx, unsigned char *obj)
     return ret;
 }
 
+extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *self, int flag, int b);
+void fn_803022BC(unsigned char *self, int idx)
+{
+	unsigned long v = (unsigned long)self;
+	unsigned int w;
+	int i, j;
+	int found = 0;
+	int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1, b11 = 1;
+
+	if ((v & 0xFF000000) != 0x80000000)
+		b10 = 0;
+	if (b10 != 0 && (v & 0xFF800000) != 0x81000000)
+		b11 = 0;
+	if (b11 != 0 && (v & 0xF8000000) != 0x90000000)
+		b10 = 0;
+	if (b10 != 0 && (v & 0xFF000000) != 0xC0000000)
+		b9 = 0;
+	if (b9 != 0 && (v & 0xFF800000) != 0xC1000000)
+		b8 = 0;
+	if (b8 != 0 && (v & 0xF8000000) != 0xD0000000)
+		b7 = 0;
+	if (b7 != 0 && (v & 0xFFFFC000) != 0xE0000000)
+		b6 = 0;
+	if (b6 == 0) {
+		Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xc8, lbl_80489DFF + 0x12, (const char *)self);
+	}
+	if (!(idx >= 0 && idx <= *(int *)(self + 0x18) - 1)) {
+		Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xc9, lbl_80489DFF + 0x22c, (const char *)idx, 0, *(int *)(self + 0x18) - 1);
+	}
+	{
+		void *obj = *(void **)(*(char **)(self + 0x1c) + idx * 4);
+		if (obj != 0) {
+			unsigned long ov = (unsigned long)obj;
+			int c5 = 1, c6 = 1, c7 = 1, c8 = 1, c9 = 1, c10 = 1, c11 = 1;
+			if ((ov & 0xFF000000) != 0x80000000)
+				c10 = 0;
+			if (c10 != 0 && (ov & 0xFF800000) != 0x81000000)
+				c11 = 0;
+			if (c11 != 0 && (ov & 0xF8000000) != 0x90000000)
+				c10 = 0;
+			if (c10 != 0 && (ov & 0xFF000000) != 0xC0000000)
+				c9 = 0;
+			if (c9 != 0 && (ov & 0xFF800000) != 0xC1000000)
+				c8 = 0;
+			if (c8 != 0 && (ov & 0xF8000000) != 0xD0000000)
+				c7 = 0;
+			if (c7 != 0 && (ov & 0xFFFFC000) != 0xE0000000)
+				c6 = 0;
+			if (c6 == 0) {
+				Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xcf, lbl_80489DFF + 0x264, (const char *)obj);
+			}
+			(*(void (**)(void *, int, int, void *))(*(char **)obj + 0xC))(obj, 0x10003, 0, self);
+			*(void **)(*(char **)(self + 0x1c) + idx * 4) = 0;
+		}
+	}
+	w = *(unsigned int *)(self + 0x10);
+	for (i = 0; i < (int)w; i++) {
+		unsigned short val = 0x8000;
+		for (j = 0; j < *(int *)(self + 0x18); j++) {
+			void *p = *(void **)(*(char **)(self + 0x1c) + j * 4);
+			if (p != 0) {
+				if (fn_80301284(p, i)) {
+					found = 1;
+					val = 0;
+					break;
+				}
+			}
+		}
+		((unsigned short *)(*(char **)(self + 0x14)))[i] = val;
+	}
+	if (!found) {
+		SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
+	}
+	return;
+}
+
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -462,7 +538,18 @@ static inline int IsValidPtr76(const void *p)
 
 // --- auto/text_803022BC.c
 #pragma push
-
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma inline_depth off
+typedef unsigned long u32;
+static inline int IsValidPtr22(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_803025E4.c
