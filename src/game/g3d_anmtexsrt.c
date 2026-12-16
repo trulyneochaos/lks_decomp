@@ -892,6 +892,40 @@ struct AnmTexSrtChildW {
 
 #pragma pop
 
+// --- auto/text_803092C4.c
+#pragma push
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_8048A4CF[];
+extern char lbl_804ADDB7[];
+extern char lbl_804ADD9D[];
+extern char lbl_80556A40[];
+extern char lbl_804ADD8C[];
+extern char lbl_804ADD54[];
+extern char lbl_80497136[];
+extern char lbl_8049711C[];
+extern char lbl_80554F0C[];
+extern char lbl_80556ADC[];
+extern char lbl_80556AD0[];
+extern "C" void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *self, int flag, bool b);
+extern "C" int fn_80337CD8(void *);
+extern "C" void *fn_802F92A8(void *self, unsigned int v);
+extern "C" void *fn_80337B2C(unsigned char *self, void *scratch);
+#pragma cplusplus reset
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+static inline int IsValidPtrC(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x7F000000) ||
+           ((v & 0xF8000000) == 0x70000000) || ((v & 0xF0000000) == 0x40000000) ||
+           ((v & 0xFF800000) == 0x3F000000) || ((v & 0xF8000000) == 0x30000000) ||
+           ((v & 0xFFFFC000) == 0x20000000);
+}
+#pragma pop
+
 // --- auto/text_8030887C.c
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
