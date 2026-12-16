@@ -262,6 +262,7 @@ int fn_8036CD64(unsigned char *self)
 
 // --- auto/text_8036CE10.c
 #pragma push
+extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void *, void *);
 
 #pragma pop
 
