@@ -27,6 +27,40 @@ extern char lbl_804AA648[];
 extern char lbl_805565B8;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
+#pragma cplusplus on
+struct UtFileStream {
+    virtual void unk0();
+    virtual void unk1();
+    virtual void unk2();
+    virtual void unk3();
+    virtual void unk4();
+    virtual int Read(void *, unsigned long);
+    virtual void unk6(); virtual void unk7(); virtual void unk8(); virtual void unk9();
+    virtual void unkA(); virtual void unkB(); virtual void unkC(); virtual void unkD();
+    virtual void unkE(); virtual void unkF(); virtual void unk10();
+    virtual void Seek(long, unsigned long);
+};
+struct StrmStreamHandle {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void vA();
+    virtual void vB();
+    virtual void vC();
+    virtual void vD();
+    virtual void vE();
+    virtual void vF();
+    virtual void v10();
+    virtual void Seek(long, unsigned long);
+};
+#pragma cplusplus reset
 typedef struct {
     unsigned char format;
     unsigned char loopFlag;
@@ -123,6 +157,73 @@ int fn_80292AE8(void *self, void *out)
     for (i = 0; i < 0xb; i++) {
         *(int *)((char *)out + 0x14 + i * 4) = *(int *)(info + 8 + i * 4);
     }
+    return 1;
+}
+
+int fn_80293054(void **self, void *buffer, unsigned int size)
+{
+    char buf[0x40];
+    unsigned char *hdr;
+    unsigned char *info;
+    int readSize;
+
+    (**(void (***)(void *, int, int))*self)(*self, 0, 0);
+    if ((**(int (***)(void *, void *, int))*self)(*self, buf, 0x40) != 0x40)
+        return 0;
+
+    if (buf == 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x2a, lbl_8047E110 + 0x11);
+    if ((unsigned int)(*(int *)buf - 0x52530000) > 0x544d)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x33, lbl_8047E110 + 0x3a);
+    if ((unsigned int)(*(int *)buf - 0x52530000) > 0x544d)
+        return 0;
+    if (*(unsigned short *)(buf + 6) < 0x100)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x3b, lbl_8047E110 + 0x6e);
+    if (*(unsigned short *)(buf + 6) < 0x100)
+        return 0;
+    if ((int)*(unsigned short *)(buf + 6) > 0x100)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x41, lbl_8047E110 + 0x6e);
+    if ((int)*(unsigned short *)(buf + 6) > 0x100)
+        return 0;
+
+    if (*(unsigned int *)(buf + 0x18) > size)
+        return 0;
+
+    readSize = *(unsigned int *)(buf + 0x10) + *(unsigned int *)(buf + 0x18);
+    (**(void (***)(void *, int, int))*self)(*self, 0, 0);
+    if ((**(int (***)(void *, void *, int))*self)(*self, buffer, readSize) != readSize)
+        return 0;
+
+    hdr = buffer;
+    if (hdr == 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x61, lbl_8047E110 + 0x11);
+    if (hdr == 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x2a, lbl_8047E110 + 0x11);
+    if ((unsigned int)(*(int *)hdr - 0x52530000) > 0x544d)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x33, lbl_8047E110 + 0x3a);
+    if ((unsigned int)(*(int *)hdr - 0x52530000) > 0x544d)
+        return 0;
+    if (*(unsigned short *)(hdr + 6) < 0x100)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x3b, lbl_8047E110 + 0x6e);
+    if (*(unsigned short *)(hdr + 6) < 0x100)
+        return 0;
+    if ((int)*(unsigned short *)(hdr + 6) > 0x100)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x41, lbl_8047E110 + 0x6e);
+    if ((int)*(unsigned short *)(hdr + 6) > 0x100)
+        return 0;
+
+    self[1] = hdr;
+    hdr = hdr + *(unsigned int *)(hdr + 0x10);
+    self[2] = hdr;
+    if (*(int *)hdr != 0x48454144)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x6a, lbl_8047E110 + 0xc4);
+
+    info = (unsigned char *)self[2] + 8;
+    if (info[1] != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B8, 0x88, lbl_804AA648);
+    hdr = fn_80298B38(info[0], *(unsigned int *)(info + 4), info);
+    if ((*(unsigned int *)(hdr + 0x18) & 0x1f) != 0)
+        ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x71, lbl_8047E110 + 0x119);
     return 1;
 }
 
