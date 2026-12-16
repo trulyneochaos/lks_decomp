@@ -24,8 +24,8 @@ extern void fn_803919C8(void *p, float, float, float);
 static void show(int type, char *buf)
 {
     void *names[4];
-    *(void **)names = *(void **)(lbl_80475E00);
-    sprintf(buf, lbl_8049D6D8, names[type]);
+    *(void **)names = *(void **)lbl_80475E00;
+    sprintf(buf, lbl_8049D6D8, names[type], names[1]);
     if (lbl_805575D8 != 0)
         lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
