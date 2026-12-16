@@ -18,16 +18,22 @@ static inline void *AssertObj(void *p)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, &lbl_80554F0C, &lbl_80555070);
     return p;
 }
+#define VIRT2(o, n, ...) ((void (*)(Obj *, ...))((o)->vtbl[(n)]))((Obj *)(o), __VA_ARGS__)
+#define VIRT(o, off, ...) ((void (*)(Obj *, ...))(*(void **)(*(char **)(o) + (off))))((Obj *)(o), __VA_ARGS__)
+#define PTR(p, off) (*(void **)((char *)(p) + (off)))
 
 #pragma use_lmw_stmw on
 void fn_8007AF6C(Obj *self, int mode, int recurse)
 {
     Obj *env;
-    unsigned int i;
-    void *key;
     List list;
+    unsigned int i, n;
     int ok;
-    unsigned int n;
+    Res r;
+    char *node;
+    unsigned int q;
+    void *x;
+    Obj *c;
 
     env = fn_8007E62C(self);
     if (env == 0)
@@ -35,7 +41,7 @@ void fn_8007AF6C(Obj *self, int mode, int recurse)
     list.p = *(void **)((char *)env + 0xec);
     ok = 0;
     if (list.p) {
-        key = TYPE_NAME__Q34nw4r3g3d6ScnMdl;
+        void *key = TYPE_NAME__Q34nw4r3g3d6ScnMdl;
         if (((int (*)(Obj *, void *))env->vtbl[2])(env, &key) != 0)
             ok = 1;
     }
@@ -43,7 +49,6 @@ void fn_8007AF6C(Obj *self, int mode, int recurse)
     n = fn_80337CD8(&list);
     if (env != 0) {
         for (i = 0; i < n; i++) {
-            Res r;
             fn_80317F38(&r, env, i);
             if (r.p != 0) {
                 switch (mode) {
@@ -61,10 +66,8 @@ void fn_8007AF6C(Obj *self, int mode, int recurse)
         }
     } else {
         for (i = 0; i < n; i++) {
-            char *node = fn_80337C4C(&list, i);
+            node = fn_80337C4C(&list, i);
             if (node != 0) {
-                unsigned int q;
-                void *x;
                 AssertObj(node);
                 q = (unsigned int)(node + 0x1c);
                 if (q & 3)
@@ -90,11 +93,13 @@ void fn_8007AF6C(Obj *self, int mode, int recurse)
             }
         }
     }
-    if (recurse != 0 && *(void **)((char *)self + 0x17c) != 0) {
-        for (i = 0; i < *(unsigned int *)(*(char **)((char *)self + 0x178) + 0xe4); i++) {
-            Obj *c = *(Obj **)(*(char **)((char *)self + 0x17c) + i * 0x14);
-            if (c != 0)
-                ((void (*)(Obj *, int, int))c->vtbl[0x7c / 4])(c, mode, recurse);
+    if (recurse != 0) {
+        if (*(void **)((char *)self + 0x17c) != 0) {
+            for (i = 0; i < *(unsigned int *)(*(char **)((char *)self + 0x178) + 0xe4); i++) {
+                c = *(Obj **)(*(char **)((char *)self + 0x17c) + i * 0x14);
+                if (c != 0)
+                    ((void (*)(Obj *, int, int))c->vtbl[0x7c / 4])(c, mode, recurse);
+            }
         }
     }
 }
