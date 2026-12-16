@@ -21,7 +21,9 @@ extern "C" void fn_80090B8C(void *out, void *a, void *b, void *c);
 #pragma global_optimizer off
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-#pragma scheduling off
+#pragma scheduling on
+#pragma peephole off
+#pragma peephole reset
 extern "C" int fn_801CFC80(char *p, int param_2)
 {
     float v0[3];
