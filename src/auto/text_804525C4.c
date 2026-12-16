@@ -237,12 +237,13 @@ typedef float v2sf_ps __attribute__((mode(V2SF)));
 
 static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 {
+    volatile v2sf_ps *vo = (volatile v2sf_ps *)out;
     v2sf_ps xy = ((const v2sf_ps *)a)[0];
     v2sf_ps bx = ((const v2sf_ps *)b)[0];
     v2sf_ps z = ((const v2sf_ps *)a)[1];
     v2sf_ps bz = ((const v2sf_ps *)b)[1];
-    ((v2sf_ps *)out)[0] = xy - bx;
-    ((v2sf_ps *)out)[1] = z - bz;
+    vo[0] = xy - bx;
+    vo[1] = z - bz;
 }
 
 static inline void VEC3ScalePS(Vec3f *out, const Vec3f *in, float s)
