@@ -25,6 +25,8 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
 {
     *(volatile unsigned char *)0xCC008000 = s;
     *(volatile unsigned char *)0xCC008000 = t;
+    *(volatile unsigned char *)0xCC008000 = t;
+    *(volatile unsigned char *)0xCC008000 = 0xff;
 }
 
 
@@ -34,3 +36,32 @@ static inline void GXTexCoord2u8(unsigned char s, unsigned char t)
 #pragma push
 
 #pragma pop
+
+extern void *PSMTXMultVec(void *mtx, void *src, void *dst);
+extern void GXBegin(int, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern char lbl_8048FD28[];
+void fn_80353260(void *self, unsigned int addr, int tex)
+{
+    float v0[3], v1[3], v2[3], v3[3];
+
+    if (!isGLB(addr))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FD28, 0x51, lbl_8048FD28 + 0x18, addr);
+    PSMTXMultVec(self, (void *)addr, v0);
+    PSMTXMultVec(self, (void *)(addr + 0xc), v1);
+    PSMTXMultVec(self, (void *)(addr + 0x18), v2);
+    PSMTXMultVec(self, (void *)(addr + 0x24), v3);
+    GXBegin(0x80, 0, 4);
+    GXPosition3f32(v0[0], v0[1], v0[2]);
+    if (tex != 0)
+        GXTexCoord2u8(0, tex);
+    GXPosition3f32(v1[0], v1[1], v1[2]);
+    if (tex != 0)
+        GXTexCoord2u8(1, tex);
+    GXPosition3f32(v2[0], v2[1], v2[2]);
+    if (tex != 0)
+        GXTexCoord2u8(2, tex);
+    GXPosition3f32(v3[0], v3[1], v3[2]);
+    if (tex != 0)
+        GXTexCoord2u8(3, tex);
+}
