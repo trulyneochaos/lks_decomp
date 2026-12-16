@@ -20,9 +20,9 @@ typedef struct ScnObj {
     unsigned char mCallbackTiming;
     unsigned char mCallbackDeleteOption;
     unsigned short mCallbackExecOpMask;
-    char pad2[4];
+    char pad2[2];
     void *mpParent;
-    void *mpChild[1];
+    void **mpChild;
     unsigned int mChildCount;
 } ScnObj;
 
@@ -42,32 +42,36 @@ void fn_8031FCA4(ScnObj *self, unsigned int task, unsigned int param, void *pInf
 {
     unsigned int p = param;
     unsigned int i;
+    ScnObj *c;
 
     switch (task) {
     case 1:
-        fn_8031FB58(self, (void *)param, pInfo);
+        checkCallback(self, 1, param, pInfo);
+        ((void (*)(ScnObj *, void *, unsigned int *))(*(void **)((char *)self->vtbl + 0x30)))(self, pInfo, &p);
+        checkCallback(self, 2, p, pInfo);
         break;
     case 2:
-        ((void (*)(ScnObj *, void *, unsigned int *))(*(void **)((char *)self->vtbl + 0x30)))(self, pInfo, &p);
+        PSMTXConcat((float *)pInfo, &self->mtxLocal[0], &self->mtxWorld[0]);
+        checkCallback(self, 2, p, pInfo);
         break;
     case 3:
-        PSMTXConcat((float *)pInfo, &self->mtxLocal[0], &self->mtxWorld[0]);
+        checkCallback(self, 4, p, pInfo);
         break;
     case 4:
         for (i = 0; i < self->mChildCount; i++) {
-            ScnObj *c = (ScnObj *)self->mpChild[i];
+            c = (ScnObj *)self->mpChild[i];
             ((void (*)(ScnObj *, unsigned int, unsigned int, void *))(*(void **)((char *)c->vtbl + 0xc)))(c, task, param, pInfo);
         }
         break;
     case 5:
         for (i = 0; i < self->mChildCount; i++) {
-            ScnObj *c = (ScnObj *)self->mpChild[i];
+            c = (ScnObj *)self->mpChild[i];
             ((void (*)(ScnObj *, unsigned int, unsigned int, void *))(*(void **)((char *)c->vtbl + 0xc)))(c, 2, param, pInfo);
         }
         break;
     case 8:
         for (i = 0; i < self->mChildCount; i++) {
-            ScnObj *c = (ScnObj *)self->mpChild[i];
+            c = (ScnObj *)self->mpChild[i];
             ((void (*)(ScnObj *, unsigned int, unsigned int, void *))(*(void **)((char *)c->vtbl + 0xc)))(c, 1, param, pInfo);
         }
         break;
