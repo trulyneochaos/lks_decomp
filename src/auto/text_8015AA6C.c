@@ -16,7 +16,7 @@ extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(voi
 extern void fn_800809D8(char *, int, int);
 extern void fn_80080820(char *, int);
 extern void fn_80072A80(void *);
-extern void fn_8015A5E8(void *, int);
+extern void fn_8015A5E8(char *, int);
 extern void fn_8015AEF0(void *, int);
 extern void fn_802A56AC(void *, int);
 extern void fn_802A5D24(char *, int);
