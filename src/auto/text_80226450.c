@@ -57,6 +57,14 @@ static int lks_nearest(const float *rect, V3 *d, float *limit)
     }
     return best;
 }
+
+/* x/z axis-aligned offset from the rect to the nearest reference point */
+static void lks_offset(const float *src, float *p, float *out)
+{
+    out[0] = src[0] + lbl_8055C720 * p[0];
+    out[1] = src[1] + lbl_8055C720 * p[1];
+    out[2] = src[2] + lbl_8055C720 * p[2];
+}
 #pragma pop
 
 typedef union {
