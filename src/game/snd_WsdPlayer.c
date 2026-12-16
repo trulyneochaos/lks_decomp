@@ -81,12 +81,12 @@ void fn_8029E190(unsigned char *self)
         self[0xe9] = 0;
     }
     if (self[0xe8] != 0) {
-        unsigned char *p = self;
+        char *p = (char *)self;
         if (self != 0) {
-            p = self + 0xd0;
+            p = (char *)self + 0xd0;
         }
         fn_8027CF48();
-        fn_8027D0E8(p, self + 0xd0);
+        fn_8027D0E8(p, (char *)self + 0xd0);
         self[0xe8] = 0;
     }
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
