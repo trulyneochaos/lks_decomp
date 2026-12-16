@@ -19,18 +19,22 @@ static inline void nw4r_ut_CheckPointer(u32 a, int line, int off)
     v4 = 1;
     v5 = 1;
     v6 = 1;
-    if ((a & 0xff000000u) != 0x80000000u && (a & 0xff800000u) != 0x7f000000u)
+    if ((unsigned int)(a & 0xffffff00u) == 0x80000000u)
+        v1 = 1;
+    else if ((unsigned int)(a & 0xfffffe00u) == 0x7f000000u)
+        v1 = 1;
+    else
         v1 = 0;
-    if ((a & 0xf8000000u) != 0x70000000u)
-        v2 = 0;
-    if ((a & 0xf0000000u) != 0x40000000u)
-        v3 = 0;
-    if ((a & 0xf0000000u) != 0x3f000000u)
-        v4 = 0;
-    if ((a & 0xf8000000u) != 0x30000000u)
-        v5 = 0;
-    if ((a & 0xffffc000u) != 0x20000000u)
-        v6 = 0;
+    if (v1 != 0)
+        v2 = (unsigned int)(a & 0xf8000000u) == 0x70000000u;
+    if (v2 != 0)
+        v3 = (unsigned int)(a & 0xf0000000u) == 0x40000000u;
+    if (v3 != 0)
+        v4 = (unsigned int)(a & 0xf0000000u) == 0x3f000000u;
+    if (v4 != 0)
+        v5 = (unsigned int)(a & 0xf8000000u) == 0x30000000u;
+    if (v5 != 0)
+        v6 = (unsigned int)(a & 0xffffc000u) == 0x20000000u;
     if (v6 != 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, line, lbl_8048869B + off, a);
 }
