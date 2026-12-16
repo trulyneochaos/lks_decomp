@@ -22,7 +22,7 @@ static inline int IsValidPtrIf(unsigned int p)
     if (c && (p & 0xff800000) != 0xc1000000) d = 0;
     if (d && (p & 0xf8000000) != 0xd0000000) e = 0;
     if (e && (p & 0xffffc000) != 0xe0000000) g = 0;
-    if (a && b && c && d && e && g) {
+    if (a & b & c & d & e & g) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C79C, 0x4a, lbl_8048C79C + 0x10, p);
         return 0;
     }
@@ -40,7 +40,7 @@ void *fn_80320520(void *alloc, int a, int b, int c, int d, int e, int f, int g, 
     char *mem;
     char *obj;
 
-    sz = (((b * 4 + 0x28a7) & ~3u) + c * 8 + 3) & ~3u;
+    sz = ((b * 4 + 0x28a7) & ~3u) + c * 8 + 3;
     off2 = (sz + 3) & ~3u;
     off3 = (off2 + c * 0x44 + 3) & ~3u;
     off4 = (off3 + d * 4 + 3) & ~3u;
