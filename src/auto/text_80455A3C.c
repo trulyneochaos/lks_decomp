@@ -882,11 +882,74 @@ extern "C" float fn_80457CCC(SUnk80457CCC* p)
 #pragma cplusplus on
 extern void fn_80458DA4(void *);
 extern void fn_80458DA4(void *, float *, int, int);
-void fn_80457D48(void *self, float *rect, int a, int b)
+extern "C" void *__dt__Q34nw4r2ut10CharWriterFv(void *, int);
+extern "C" float __fsubs_c(float, float);
+extern "C" float fn_80457D48(unsigned char *p, int a, int b)
 {
-    *(float *)((char *)self + 0x2c) = lbl_8055F90C;
-    *(float *)((char *)self + 0x30) = lbl_8055F90C;
-    ((void (*)(void *, float *, int, int))fn_80458DA4)((char *)self + 0x68, rect, a, b);
+    float rect[4];
+    unsigned char buf[0x68];
+
+    buf[0x00] = p[0x00];
+    buf[0x01] = p[0x01];
+    buf[0x1a] = p[0x1a];
+    buf[0x18] = p[0x18];
+    buf[0x1b] = p[0x1b];
+    buf[0x1c] = p[0x1c];
+    buf[0x1d] = p[0x1d];
+    buf[0x1e] = p[0x1e];
+    buf[0x1f] = p[0x1f];
+    buf[0x02] = p[0x02];
+    buf[0x03] = p[0x03];
+    buf[0x04] = p[0x04];
+    buf[0x05] = p[0x05];
+    buf[0x06] = p[0x06];
+    buf[0x07] = p[0x07];
+    *(unsigned int *)(buf + 0x20) = *(unsigned int *)(p + 0x20);
+    *(unsigned int *)(buf + 0x24) = *(unsigned int *)(p + 0x24);
+    *(unsigned int *)(buf + 0x28) = *(unsigned int *)(p + 0x28);
+    *(unsigned int *)(buf + 0x2c) = *(unsigned int *)(p + 0x2c);
+    *(unsigned int *)(buf + 0x30) = *(unsigned int *)(p + 0x30);
+    *(unsigned int *)(buf + 0x34) = *(unsigned int *)(p + 0x34);
+    *(unsigned int *)(buf + 0x38) = *(unsigned int *)(p + 0x38);
+    *(unsigned int *)(buf + 0x3c) = *(unsigned int *)(p + 0x3c);
+    buf[0x40] = p[0x40];
+    buf[0x41] = p[0x41];
+    buf[0x42] = p[0x42];
+    buf[0x43] = p[0x43];
+    buf[0x08] = p[0x08];
+    buf[0x09] = p[0x09];
+    buf[0x0a] = p[0x0a];
+    buf[0x0b] = p[0x0b];
+    buf[0x0c] = p[0x0c];
+    buf[0x0d] = p[0x0d];
+    buf[0x0e] = p[0x0e];
+    buf[0x0f] = p[0x0f];
+    buf[0x10] = p[0x10];
+    buf[0x11] = p[0x11];
+    buf[0x12] = p[0x12];
+    buf[0x13] = p[0x13];
+    buf[0x14] = p[0x14];
+    buf[0x15] = p[0x15];
+    buf[0x16] = p[0x16];
+    buf[0x17] = p[0x17];
+    buf[0x19] = p[0x19];
+    rect[0] = lbl_8055F90C;
+    rect[1] = lbl_8055F90C;
+    rect[2] = lbl_8055F90C;
+    rect[3] = lbl_8055F90C;
+    *(float *)(buf + 0x44) = *(float *)(p + 0x44);
+    *(unsigned int *)(buf + 0x48) = *(unsigned int *)(p + 0x48);
+    *(float *)(buf + 0x4c) = *(float *)(p + 0x4c);
+    *(float *)(buf + 0x50) = *(float *)(p + 0x50);
+    *(float *)(buf + 0x54) = *(float *)(p + 0x54);
+    *(unsigned int *)(buf + 0x58) = *(unsigned int *)(p + 0x58);
+    *(unsigned int *)(buf + 0x5c) = *(unsigned int *)(p + 0x5c);
+    *(unsigned int *)(buf + 0x60) = *(unsigned int *)(p + 0x60);
+    fn_80458DA4(buf, rect, a, b);
+    __dt__Q34nw4r2ut10CharWriterFv(buf, 0);
+    *(float *)(p + 0x2c) = *(float *)(buf + 0x2c);
+    *(float *)(p + 0x30) = *(float *)(buf + 0x30);
+    return rect[2] - rect[0];
 }
 #pragma pop
 
@@ -1114,6 +1177,35 @@ void fn_80458DA4(void *self, float *rect, int a, int b)
 
 #pragma pop
 
+typedef struct { unsigned char r, g, b, a; } UtColor80455A3C;
+struct UtCharWriter80455A3C { unsigned char pad[4]; };
+extern void GXSetFog(int, float, float, float, float, UtColor80455A3C);
+extern void GXSetTevSwapModeTable(int, int, int, int, int);
+extern void GXSetZTexture(int, int, int);
+extern void GXSetNumChans(int);
+extern void GXSetChanCtrl(int, int, int, int, int, int, int);
+extern void GXSetNumTexGens(int);
+extern void GXSetTexCoordGen2(int, int, int, int, int, int);
+extern void GXSetNumIndStages(int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetNumTevStages(int);
+extern void GXSetTevDirect(int);
+extern void GXSetTevSwapMode(int, int, int);
+extern void GXSetTevOrder(int, int, int, int);
+extern void GXSetTevColor(int, UtColor80455A3C);
+extern void GXSetTevColorIn(int, int, int, int, int);
+extern void GXSetTevAlphaIn(int, int, int, int, int);
+extern void GXSetTevColorOp(int, int, int, int, int, int);
+extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void __register_global_object(void *, void *, void *);
+extern char dtor_8004B298[];
+extern char lbl_80554E48[];
+extern unsigned char lbl_805585C0;
+extern unsigned char lbl_805585C4;
+extern float lbl_8055F8E8;
 extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
 #pragma dont_inline on
 void *dtor_8045A084(void *p, int flag)
