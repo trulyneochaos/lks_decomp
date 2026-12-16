@@ -4808,6 +4808,7 @@ extern void initFrame__Q210homebutton15FrameControllerFv(unsigned char *);
 extern unsigned int lbl_80495A80[];
 extern unsigned int lbl_804D2D60[];
 extern void *lbl_804D22C8[];
+typedef struct { unsigned int w0, w4, w8, wc; } Ent80435F48;
 void fn_80435C18(unsigned char *self)
 {
     register unsigned char *base = (unsigned char *)(lbl_804959C0 + 16);
@@ -4912,6 +4913,89 @@ void fn_80435E18(unsigned char *self)
     }
     ((void (*)(int))fn_8043469C)(SCGetSoundMode());
     self[0x97] = 1;
+}
+
+extern int fn_80433244(int *self, int arg);
+extern void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
+void fn_80435F48(int *self, int param)
+{
+    unsigned char *c;
+    void *ctx;
+    void **vt;
+    int *ent;
+    unsigned char *f;
+    int i;
+    int j;
+    unsigned int *tbl;
+    int idx;
+
+    for (i = 0; i < 4; i++) {
+        ent = (int *)(param + i * 0x10);
+        if (*ent != 0) {
+            if (*(int *)(*(unsigned char **)(self + 1) + 0x20) == 0) {
+                ctx = *(void **)((unsigned char *)self + 0x23c + i * 4);
+                ctx = *(void **)((unsigned char *)ctx + 0x10);
+                vt = *(void ***)ctx;
+                ((void (*)(void *, void *, int))vt[15])(*(void **)ctx, lbl_804D22C8[0], 1);
+                c = *(unsigned char **)((unsigned char *)self + 0x23c + i * 4);
+                c = *(unsigned char **)(c + 0x10);
+                c[0xcf] |= 1;
+                tbl = lbl_80495A80;
+                j = 0;
+                do {
+                    if ((int)tbl[0] == i + 0x1f && (int)tbl[1] == 0x11) break;
+                    j++;
+                    tbl += 4;
+                } while (j < 0x25);
+                if (j >= 0x25) {
+                    idx = -1;
+                } else {
+                    idx = j;
+                }
+                f = *(unsigned char **)((unsigned char *)self + 0x2f0 + idx * 4);
+                initFrame__Q210homebutton15FrameControllerFv(f);
+                *(int *)(f + 0x14) = 1;
+                ((unsigned char *)self)[i + 0x80] = 1;
+                fn_80433244(*(int **)((unsigned char *)self + 0x2ac + i * 4), (int)((unsigned char *)self + 0x1ac + i * 0x18));
+            } else {
+                ctx = *(void **)((unsigned char *)self + 0x23c + i * 4);
+                ctx = *(void **)((unsigned char *)ctx + 0x10);
+                vt = *(void ***)ctx;
+                ((void (*)(void *, void *, int))vt[15])(*(void **)ctx, lbl_804D22C8[0], 1);
+                c = *(unsigned char **)((unsigned char *)self + 0x23c + i * 4);
+                c = *(unsigned char **)(c + 0x10);
+                c[0xcf] &= ~1;
+                tbl = lbl_80495A80;
+                j = 0;
+                do {
+                    if ((int)tbl[0] == i + 0x1f && (int)tbl[1] == 0x10) break;
+                    j++;
+                    tbl += 4;
+                } while (j < 0x25);
+                if (j >= 0x25) {
+                    idx = -1;
+                } else {
+                    idx = j;
+                }
+                f = *(unsigned char **)((unsigned char *)self + 0x2f0 + idx * 4);
+                initFrame__Q210homebutton15FrameControllerFv(f);
+                *(int *)(f + 0x14) = 1;
+                ((unsigned char *)self)[i + 0x80] = 0;
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            ctx = *(void **)((unsigned char *)self + 0x238);
+            ctx = *(void **)((unsigned char *)ctx + 0x10);
+            vt = *(void ***)ctx;
+            ((void (*)(void *, void *, int))vt[15])(*(void **)ctx, (void *)lbl_804D2D60[i * 4 + j], 1);
+            c = *(unsigned char **)((unsigned char *)self + 0x238);
+            c = *(unsigned char **)(c + 0x10);
+            c[0xcf] &= ~1;
+        }
+    }
+    *(int *)((unsigned char *)self + 0x7c) = 0;
 }
 
 extern unsigned int lbl_80495A80[];
