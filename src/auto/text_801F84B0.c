@@ -61,6 +61,7 @@ void *fn_801F84B0(S2 *s2, int mode)
     char buf3[0x40];
     T4 names;
     void *h;
+    char pad[0x40];
     int ok;
 
     switch (mode) {
