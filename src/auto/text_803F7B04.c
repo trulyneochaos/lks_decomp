@@ -2770,6 +2770,100 @@ void btm_sec_rmt_name_request_complete(unsigned char *bd_addr, unsigned char *bd
     }
 }
 
+void btm_sec_auth_complete(unsigned short handle, unsigned char *bd_addr)
+{
+    unsigned char *p_dev_rec;
+    unsigned char *p;
+    unsigned char status;
+    unsigned char prev_state;
+    unsigned char cb_flag;
+
+    p_dev_rec = btm_find_dev_by_handle(handle);
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, const char *, unsigned char *, int))LogMsg_2)(0xd0003, lbl_804CAEB4, bd_addr,
+            (p_dev_rec ? p_dev_rec[0x7f] : 0));
+    if (btm_cb[0x197b] != 0) {
+        btm_cb[0x197b] = 0;
+        if (btm_cb[0x27c0] >= 5)
+            ((void (*)(int, const char *, int))LogMsg_1)(0xd0004, lbl_804CABA4, btm_cb[0x1978] == 3);
+        btsnd_hcic_write_auth_enable(btm_cb[0x1978] == 3);
+    }
+    if (btm_cb[0x197c] != 0) {
+        btm_cb[0x197c] = 0;
+        btsnd_hcic_write_pin_type(btm_cb[0x20]);
+    }
+    if (p_dev_rec != 0 && (p_dev_rec[0x81] & 0x40)) {
+        if (btm_cb[0x197d] == 0) {
+            p_dev_rec[0x81] &= ~0x50;
+            cb_flag = btm_cb[0x197e];
+            if (cb_flag != 0) {
+                p = btm_find_dev_by_handle(handle);
+                if (p != 0) {
+                    if ((p[0x81] & 0x40) != 0)
+                        btm_cb[0x197e] = cb_flag;
+                    else {
+                        prev_state = p[0x7f];
+                        if (prev_state != 5) {
+                            p[0x7f] = 5;
+                            if (btsnd_hcic_disconnect(handle, cb_flag) == 0)
+                                p[0x7f] = prev_state;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (p_dev_rec != 0) {
+        if (p_dev_rec[0x7f] == 1) {
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c) != 0) {
+                if (bd_addr != 0)
+                    (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c))(
+                        p_dev_rec + 0x1c, p_dev_rec + 0x22, p_dev_rec + 0x35, bd_addr);
+            }
+        } else {
+            if (handle == 0x0c && (p_dev_rec[0x76] & 6) == 6)
+                bd_addr = 0;
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c) != 0)
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x191c))(
+                    p_dev_rec + 0x1c, p_dev_rec + 0x22, p_dev_rec + 0x35, bd_addr);
+            p_dev_rec[0x7f] = 0;
+            if (p_dev_rec[0x81] & 0x40) {
+                p_dev_rec[0x81] &= ~0x50;
+                btsnd_hcic_disconnect(*(unsigned short *)(p_dev_rec + 0x18), 0x13);
+                return;
+            }
+            if (bd_addr != 0) {
+                if (*(void (**)(unsigned char *, unsigned int, int))(p_dev_rec + 4) != 0) {
+                    if (p_dev_rec[0x80] != 0) {
+                        unsigned char *q = *(unsigned char **)p_dev_rec;
+                        if (q != 0 && *(unsigned int *)q == 3)
+                            *(int *)(q + 4) = 0;
+                    }
+                    (*(void (**)(unsigned char *, unsigned int, int))(p_dev_rec + 4))(
+                        p_dev_rec + 0x1c, *(unsigned int *)(p_dev_rec + 8), 0xa);
+                    *(int *)(p_dev_rec + 4) = 0;
+                }
+                btsnd_hcic_disconnect(*(unsigned short *)(p_dev_rec + 0x18), 0x5);
+                return;
+            }
+            p_dev_rec[0x76] |= 2;
+            status = btm_sec_execute_procedure(p_dev_rec);
+            if (status == 1)
+                return;
+            if (*(void (**)(unsigned char *, unsigned int, int))(p_dev_rec + 4) != 0) {
+                if (p_dev_rec[0x80] != 0) {
+                    unsigned char *q = *(unsigned char **)p_dev_rec;
+                    if (q != 0 && *(unsigned int *)q == 3)
+                        *(int *)(q + 4) = 0;
+                }
+                (*(void (**)(unsigned char *, unsigned int, int))(p_dev_rec + 4))(
+                    p_dev_rec + 0x1c, *(unsigned int *)(p_dev_rec + 8), status);
+                *(int *)(p_dev_rec + 4) = 0;
+            }
+        }
+    }
+}
+
 extern const char lbl_804CAEB4[];
 extern const char lbl_804CABA4[];
 extern char lbl_804CAEE8[];
@@ -2947,33 +3041,62 @@ extern unsigned char *btm_find_dev(void *key);
 extern unsigned char *btm_sec_alloc_dev(void *key);
 extern void btu_start_timer(void *p, short a, int b);
 void btm_sec_pin_code_request_timeout(void);
+static unsigned char btm_sec_dev_in_use(unsigned char *p)
+{
+    if (!p[0x76]) return 0;
+    if (!p[0xfe]) return 0;
+    if (!p[0x186]) return 0;
+    if (!p[0x20e]) return 0;
+    if (!p[0x296]) return 0;
+    if (!p[0x31e]) return 0;
+    if (!p[0x3a6]) return 0;
+    return p[0x42e] != 0;
+}
+
 void btm_sec_pin_code_request(unsigned char *bd_addr)
 {
-    unsigned char *p;
     unsigned char *p_dev_rec;
-    int status;
-    int x;
+    unsigned int status = 0;
+    unsigned int x = 0;
+    char *s = lbl_804CA8A8;
+    unsigned char *c = btm_cb;
 
-    status = 0;
-    x = 0;
-    if (btm_cb[0x27c0] >= 4) {
+    if (c[0x27c0] >= 4)
         ((void (*)(int, char *, int, int, int, int, int, int))LogMsg_6)(
-            0xd0003, lbl_804CA8A8 + 0x7bc,
+            0xd0003, s + 0x7bc,
             bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
-    }
-    if (btm_cb[0x1979] == 0 && btm_cb[0x20] == 1) {
+    if (c[0x1979] == 0 && c[0x20] == 1) {
         if (btm_find_dev(bd_addr) == 0) {
             unsigned char *q = btm_cb + 0x1f30;
-            int i;
-            for (i = 0; i < 2; i++, q += 0x88) {
-                if ((q[0x76] & 1) && (q[0xfe] & 1) && (q[0x186] & 1) && (q[0x20e] & 1)
-                    && (q[0x296] & 1) && (q[0x31e] & 1) && (q[0x3a6] & 1) && (q[0x42e] & 1))
-                    x++;
-            }
+            unsigned int i = 0;
+            do {
+                if (q[0x76] & 0xff) {
+                    if (q[0xfe] & 0xff) {
+                        if (q[0x186] & 0xff) {
+                            if (q[0x20e] & 0xff) {
+                                if (q[0x296] & 0xff) {
+                                    if (q[0x31e] & 0xff) {
+                                        if (q[0x3a6] & 0xff) {
+                                            if (q[0x42e] & 0xff)
+                                                x++;
+                                            else
+                                                break;
+                                        } else break;
+                                    } else break;
+                                } else break;
+                            } else break;
+                        } else break;
+                    } else break;
+                } else break;
+                q += 0x440;
+                i++;
+            } while (i < 2);
         }
-        if (x >= 16)
-            goto reply;
-        btsnd_hcic_pin_code_req_reply(bd_addr, btm_cb[0x21], btm_cb + 0x22);
+        if (x >= 16) {
+            btsnd_hcic_pin_code_neg_reply(bd_addr);
+            return;
+        }
+        btsnd_hcic_pin_code_req_reply(bd_addr, c[0x21], c + 0x22);
         return;
     }
 
@@ -2983,51 +3106,48 @@ void btm_sec_pin_code_request(unsigned char *bd_addr)
         memcpy(btm_cb + 0x1954, bd_addr, 6);
     }
     if (p_dev_rec != 0) {
-        if (memcmp(bd_addr, btm_cb + 0x27b4, 6) == 0) {
-            memcpy(p_dev_rec + 0x22, btm_cb + 0x27ba, 3);
+        if (memcmp(bd_addr, c + 0x27b4, 6) == 0) {
+            memcpy(p_dev_rec + 0x22, c + 0x27ba, 3);
             if (p_dev_rec[0x81] & 0x40) {
-                if (btm_cb[0x27c0] >= 4)
-                    ((void (*)(int, void *))LogMsg_0)(0xd0003, lbl_804CA8A8 + 0x7fc);
-                btsnd_hcic_pin_code_req_reply(bd_addr, btm_cb[0x197f], btm_cb + 0x1980);
+                if (c[0x27c0] >= 4)
+                    ((void (*)(int, void *))LogMsg_0)(0xd0003, s + 0x7fc);
+                btsnd_hcic_pin_code_req_reply(bd_addr, c[0x197f], c + 0x1980);
             } else {
-                unsigned char *g = btm_cb;
-                if (g[0x197b] != 0) {
-                    g[0x197b] = 0;
-                    if (g[0x27c0] >= 5)
-                        ((void (*)(int, char *, int))LogMsg_1)(0xd0004, lbl_804CA8A8 + 0x82c,
-                            *(int *)g == 0);
-                    btsnd_hcic_write_auth_enable(g[0x1978] == 3);
+                if (c[0x197b] != 0) {
+                    c[0x197b] = 0;
+                    if (c[0x27c0] >= 5)
+                        ((void (*)(int, char *, int))LogMsg_1)(0xd0004, s + 0x82c,
+                            c[0x1978] == 3);
+                    btsnd_hcic_write_auth_enable(c[0x1978] == 3);
                 }
-                if (btm_cb[0x1979] == 0 && *(int *)(btm_cb + 0x1910) != 0) {
-                    if (p_dev_rec[0x80] != 0 || (p_dev_rec[0x23] & 0x1f) != 5
-                        || !(p_dev_rec[0x24] & 0x40))
-                        goto done;
-                    memcpy(btm_cb + 0x27b4, bd_addr, 6);
-                    memcpy(btm_cb + 0x27ba, p_dev_rec + 0x22, 3);
-                    *(void **)(btm_cb + 0x194c) = btm_sec_pin_code_request_timeout;
-                    btu_start_timer(btm_cb + 0x193c, 0x16, 0x3c);
-                    (*(void (**)(unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x1910))(
-                        bd_addr, p_dev_rec + 0x22, p_dev_rec + 0x35);
+                if (c[0x1979] == 0 && *(int *)(c + 0x1910) != 0) {
+                    if (p_dev_rec[0x80] == 0 && (p_dev_rec[0x23] & 0x1f) == 5
+                        && (p_dev_rec[0x24] & 0x40)) {
+                        memcpy(c + 0x27b4, bd_addr, 6);
+                        memcpy(c + 0x27ba, p_dev_rec + 0x22, 3);
+                        goto setup_pin;
+                    }
+                    status = 1;
                 }
             }
         } else {
-            memcpy(btm_cb + 0x27b4, bd_addr, 6);
-            memcpy(btm_cb + 0x27ba, p_dev_rec + 0x22, 3);
-            *(void **)(btm_cb + 0x194c) = btm_sec_pin_code_request_timeout;
-            btu_start_timer(btm_cb + 0x193c, 0x16, 0x3c);
-            (*(void (**)(unsigned char *, unsigned char *, unsigned char *))(btm_cb + 0x1910))(
+            memcpy(c + 0x27b4, bd_addr, 6);
+            memcpy(c + 0x27ba, p_dev_rec + 0x22, 3);
+setup_pin:
+            *(void **)(c + 0x194c) = btm_sec_pin_code_request_timeout;
+            btu_start_timer(c + 0x193c, 0x16, 0x3c);
+            (*(void (**)(unsigned char *, unsigned char *, unsigned char *))(c + 0x1910))(
                 bd_addr, p_dev_rec + 0x22, p_dev_rec + 0x35);
         }
+    } else {
+        status = 1;
     }
-done:
-    if (x != 0) {
-        if (btm_cb[0x27c0] >= 2)
-            ((void (*)(int, char *, int, int, void *))LogMsg_3)(0xd0001, lbl_804CA8A8 + 0x85c,
-                btm_cb[0x1979], *(int *)(btm_cb + 0x1910), p_dev_rec);
+    if (status != 0) {
+        if (c[0x27c0] >= 2)
+            ((void (*)(int, char *, int, int, void *))LogMsg_3)(0xd0001, s + 0x85c,
+                c[0x1979], *(int *)(c + 0x1910), p_dev_rec);
+        btsnd_hcic_pin_code_neg_reply(bd_addr);
     }
-reply:
-    btsnd_hcic_pin_code_neg_reply(bd_addr);
-    return;
 }
 
 void btm_sec_update_clock_offset(unsigned int id, unsigned short v) {
