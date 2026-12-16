@@ -18,7 +18,7 @@ static inline void fn_8035B328_vsub(Vec3x *out, const Vec3x *a, const Vec3x *b)
 }
 static inline int fn_8035B328_norm(Vec3x *v)
 {
-    float len = v->x * v->x + v->y * v->y + v->z * v->z;
+    float len = *(float *)&v->y * *(float *)&v->y + *(float *)&v->x * *(float *)&v->x + *(float *)&v->z * *(float *)&v->z;
 
     if (len >= lbl_8055EAD8) {
         float r = FrSqrt__Q24nw4r4mathFf(len);
