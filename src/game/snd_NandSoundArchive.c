@@ -65,10 +65,101 @@ void *fn_802820E4(char *p, int flag)
     }
     return p;
 }
+
+extern int NANDGetCurrentDir(char *);
+static int NANDOpen2(const char *, void *, int);
+extern int fn_80282744(char *);
+extern void fn_8028A43C(char *, char *);
+int fn_80282194(char *self, char *name)
+{
+    unsigned char buf[0x100];
+    char dir[0x40];
+    unsigned char *p;
+    unsigned char *end;
+    int r;
+    char *src;
+    char *s;
+
+    if (self[0x1d8]) {
+        r = NANDClose(self + 0x14c);
+        if (r != 0)
+            Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, r);
+        self[0x1d8] = 0;
+        Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
+    }
+    r = NANDOpen2(name, self + 0x14c, 1);
+    if (r) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x58, lbl_8047BA5C + 0x3a, r);
+        return 0;
+    }
+    self[0x1d8] = 1;
+    r = fn_80282744(self);
+    if (!r) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x61, lbl_8047BA5C + 0x4f);
+        return 0;
+    }
+    p = buf;
+    end = buf + 0x100;
+    if (name[0] != '/' && name[0] != '\\') {
+        if (NANDGetCurrentDir(dir) != 0) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x71, lbl_8047BA5C + 0x63);
+            return 0;
+        }
+        src = dir;
+        p = buf;
+        while (*src != 0) {
+            if (p >= end) {
+                Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x77, lbl_8047BA5C + 0x80);
+                return 0;
+            }
+            *p++ = *src++;
+        }
+        if (p >= end) {
+            Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x7d, lbl_8047BA5C + 0x80);
+            return 0;
+        }
+        *p++ = '/';
+    }
+    while (*name != 0) {
+        if (*name == '/' || *name == '\\') {
+            for (s = name; s > name; s--) {
+                if (p >= end) {
+                    Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x89, lbl_8047BA5C + 0x80);
+                    return 0;
+                }
+                *p++ = *s;
+            }
+            name++;
+        } else {
+            if (p >= end) {
+                Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x89, lbl_8047BA5C + 0x80);
+                return 0;
+            }
+            *p++ = *name;
+            name++;
+        }
+    }
+    if (p >= end) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x92, lbl_8047BA5C + 0x80);
+        return 0;
+    }
+    *p = '\0';
+    fn_8028A43C(self, (char *)buf);
+    return 1;
+}
+
 #pragma pop
 
 // --- auto/text_80282194.c
 #pragma push
+static int check819(unsigned char *p, unsigned char *end, int line)
+{
+    if (p >= end) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, line, lbl_8047BA5C + 0x80);
+        return 0;
+    }
+    return 1;
+}
 
 #pragma pop
 
@@ -88,6 +179,30 @@ void fn_8028243C(unsigned char *self)
 }
 Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
 
+}
+
+int fn_80454BEC(char *, char *, int, int);
+int fn_802824AC(char *self, char *name, unsigned int len, char *name2, char *name3, int offset, unsigned int rewind)
+{
+    if (self[0x1d8] == 0)
+        return 0;
+    if (len < 0x178)
+        return 0;
+    if (name != 0) {
+        fn_80454BEC(name, self + 0x14c, 1, 0);
+        *(char **)self = lbl_804A95B0;
+        *(int *)(self + 0x170) = (int)name2;
+        *(int *)(self + 0x174) = (int)name3;
+        if (self[0x4] != 0) {
+            if (rewind > *(unsigned int *)(self + 0x14))
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x184, lbl_8047BA5C + 0x94);
+            Seek__Q34nw4r2ut14NandFileStreamFlUl(self, *(int *)(self + 0x170), 0);
+        }
+    } else {
+        fn_803C7660(0, 0, 0);
+        return 0;
+    }
+    return 1;
 }
 
 int NANDOpen(const char *, void *);
