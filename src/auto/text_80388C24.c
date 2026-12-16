@@ -8,7 +8,7 @@ typedef struct Joint_s {
     char *next;
     char pad3[0x10];
     float fx, fy, fz;
-    char pad6[4];
+    char pad6[8];
     float rx, ry, rz;
     char pad7[4];
     float sx;
