@@ -28,10 +28,7 @@ extern void dtor_800C9B88(void *p, int flag);
 extern void dtor_800C9C08(void *p, int flag);
 extern void __destroy_arr(void *p, void *dtor, int size, int count);
 
-static inline void namecopy(NameTbl *d, const NameTbl *s)
-{
-    *(volatile NameTbl *)d = *s;
-}
+extern int __builtin_frame_address(int);
 
 int fn_802038F4(Arg *args)
 {
