@@ -53,6 +53,7 @@ extern "C" int fn_801D9C88(Arg *args, Obj *self)
     void *names0[4];
     void *names1[4];
     void *names2[4];
+    char *r;
     if (args[0].type == 1) {
         v0 = args[0].value;
     } else {
@@ -92,9 +93,10 @@ extern "C" int fn_801D9C88(Arg *args, Obj *self)
     vec[0] = v0;
     vec[1] = v1;
     vec[2] = v2;
-    if (fn_80122A28(args, self, 4) == 0) {
+    r = fn_80122A28(args, self, 4);
+    if (r == 0) {
         return 0;
     }
-    (*(VObj **)((char *)args + 0x10))->v14(vec);
+    (*(VObj **)(r + 0x10))->v14(vec);
     return 1;
 }
