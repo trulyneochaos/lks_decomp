@@ -27,7 +27,7 @@ void fn_801B6270(void *);
 void fn_801B6218(void *);
 void fn_801571A4(void);
 void *fn_80056288(void *);
-int fn_8004F18C(void *);
+short fn_8004F18C(void *);
 int fn_80050844(void *, int);
 void fn_8007F5C0(void *, void *, int);
 void fn_80084174(void *, void *);
