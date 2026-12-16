@@ -46,12 +46,11 @@ static inline Var push(Machine *this, Var v)
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
     }
-    p = (Var *)((char *)this->unk8 - 8);
-    this->unk8 = p;
-    t = *p;
-    p->type = 0;
-    p->v.i = 0;
-    if (p >= this->unkC) {
+    this->unk8 = (Var *)((char *)this->unk8 - 8);
+    t = *this->unk8;
+    this->unk8->type = 0;
+    this->unk8->v.i = 0;
+    if ((char *)this->unk8 + 8 >= (char *)this->unkC) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xc8);
         if (this->unk14 != 0) {
             if (this->unk10 != 0) {
@@ -73,20 +72,18 @@ static inline Var push(Machine *this, Var v)
 void fn_80077688(Machine *this, Var *arg)
 {
     Var v;
-    Var t;
-    Var u;
     Var w;
 
     if (this->unk144) {
         fn_80077EB8(this, (char *)this->unk14 + this->unk10 * 4);
     }
-    t = push(this, v);
-    u = push(this, w);
-    if (u.type != 0) {
+    v = push(this, v);
+    v = push(this, v);
+    if (v.type != 0) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0xf1);
     }
-    w = push(this, arg[0]);
-    if (w.type != 3) {
+    v = push(this, arg[0]);
+    if (v.type != 3) {
         OSReport(lbl_8045F69C + 0x78, lbl_8045F69C + 0x10e);
     }
     this->unk8 = (Var *)arg[0].v.i;
