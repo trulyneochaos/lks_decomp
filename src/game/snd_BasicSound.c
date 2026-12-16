@@ -300,6 +300,7 @@ void fn_8027A91C(struct BasicSoundA91C *self)
 
 // --- auto/text_8027A91C.c
 #pragma push
+#pragma push
 typedef struct SoundParamA91C {
     float volume;
     float pitch;
