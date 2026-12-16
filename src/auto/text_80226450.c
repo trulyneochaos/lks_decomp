@@ -31,19 +31,17 @@ extern float lbl_8055C758, lbl_8055C75C, lbl_8055C760, lbl_8055C764, lbl_8055C76
 extern float lbl_8055C770, lbl_8055C774, lbl_8055C778, lbl_8055C77C, lbl_8055C780, lbl_8055C784;
 extern float lbl_8055C788, lbl_8055C78C;
 
-static inline void vec3sub(const float *a, const float *b, float *dst)
-{
-    dst[0] = a[0] - b[0];
-    dst[1] = a[1] - b[1];
-    dst[2] = a[2] - b[2];
-}
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf __attribute__((mode(V2SF)));
 
-static inline void vec3add(const float *a, const float *b, float *dst)
+static inline void vec3sub(float *dst, const float *a, const float *b)
 {
-    dst[0] = a[0] + b[0];
-    dst[1] = a[1] + b[1];
-    dst[2] = a[2] + b[2];
+    ((v2sf *)dst)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
+    ((v2sf *)dst)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
+#pragma pop
 
 void fn_80226450(char *self, char *arg)
 {
