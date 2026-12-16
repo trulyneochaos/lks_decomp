@@ -176,7 +176,19 @@ extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const v
      (int)(((unsigned int)(p) & 0xff000000u) + 0x40000000u) != 0 && \
      (int)(((unsigned int)(p) & 0xff800000u) + 0x3f000000u) != 0 && \
      (int)(((unsigned int)(p) & 0xf8000000u) + 0x30000000u) != 0 && \
-     (int)(((unsigned int)(p) & 0xffffc000u) + 0x20000000u) != 0)
+     (int)(((unsigned int)(p) & 0xffffc000u) + 0x20000000u))
+
+static inline int fn_8037CAAC_ptrok_i(unsigned int id)
+{
+    unsigned int v = id;
+    return ((int)((v & 0xff000000u) + 0x80000000u) != 0 &&
+            (int)((v & 0xff800000u) + 0x7f000000u) != 0 &&
+            (int)((v & 0xf8000000u) + 0x70000000u) != 0 &&
+            (int)((v & 0xff000000u) + 0x40000000u) != 0 &&
+            (int)((v & 0xff800000u) + 0x3f000000u) != 0 &&
+            (int)((v & 0xf8000000u) + 0x30000000u) != 0 &&
+            (int)((v & 0xffffc000u) + 0x20000000u) != 0);
+}
 
 #pragma pop
 
@@ -541,7 +553,7 @@ char *fn_8037BA6C(char *self, char *fhd)
     if (strncmp(fhd, lbl_80491CA8 + 0xb2, 4) != 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x164, lbl_80491CA8 + 0xb7, fhd);
 
-    if (!((unsigned char)fhd[4] == 0xfe && (unsigned char)fhd[5] == 0xff))
+    if ((unsigned char)fhd[4] != 0xfe || (unsigned char)fhd[5] != 0xff)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x165, lbl_80491CA8 + 0xf5, fhd);
 
     if (*(unsigned short *)(fhd + 6) != 10)
@@ -908,33 +920,43 @@ void *fn_8037CDDC(void *self, unsigned int id, void *node)
     unsigned int x;
     unsigned int hi;
 
-    hi = id & 0xFF000000;
-    x = id & 0xFF800000;
-    if ((hi + 0x80000000u) == 0) goto c2;
-    if ((x + 0x7F000000u) == 0) goto c2;
+    if ((hi = id & 0xFF000000, (hi + 0x80000000u) == 0))
+        goto c1;
+    if (((id & 0xFF800000) + 0x7F000000u) == 0)
+        goto c1;
     ok6 = 0;
-c2:
-    if (ok6) goto c3;
-    if (((id & 0xF8000000) + 0x70000000u) == 0) goto c3;
+c1:
+    if (ok6 == 0)
+        goto c2;
+    if (((id & 0xF8000000) + 0x70000000u) == 0)
+        goto c2;
     ok5 = 0;
-c3:
-    if (ok5) goto c4;
-    if ((hi + 0x40000000u) == 0) goto c4;
+c2:
+    if (ok5 == 0)
+        goto c3;
+    if ((hi + 0x40000000u) == 0)
+        goto c3;
     ok4 = 0;
-c4:
-    if (ok4) goto c5;
-    if ((x + 0x3F000000u) == 0) goto c5;
+c3:
+    if (ok4 == 0)
+        goto c4;
+    if (((id & 0xFF800000) + 0x3F000000u) == 0)
+        goto c4;
     ok3 = 0;
-c5:
-    if (ok3) goto c6;
-    if (((id & 0xF8000000) + 0x30000000u) == 0) goto c6;
+c4:
+    if (ok3 == 0)
+        goto c5;
+    if (((id & 0xF8000000) + 0x30000000u) == 0)
+        goto c5;
     ok2 = 0;
-c6:
-    if (ok2) goto c7;
-    if (((id & 0xFFFFC000) + 0x20000000u) == 0) goto c7;
+c5:
+    if (ok2 == 0)
+        goto c6;
+    if (((id & 0xFFFFC000) + 0x20000000u) == 0)
+        goto c6;
     ok1 = 0;
-c7:
-    if (!ok1)
+c6:
+    if (ok1 == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491CA8, 0x28c, lbl_80491CA8 + 0x325, id);
 
     {
@@ -952,8 +974,16 @@ c7:
                 void *found;
 
                 p += *(unsigned short *)rec;
-                for (q = p; *(unsigned int *)q != 0; q++)
-                    ;
+                q = p;
+                while (1) {
+                    unsigned int b0 = (unsigned char)q[0];
+                    unsigned int b1 = (unsigned char)q[1];
+                    unsigned int b2 = (unsigned char)q[2];
+                    unsigned int b3 = (unsigned char)q[3];
+                    unsigned int v = (b0 << 24) + (b1 << 16) + (b2 << 8) + b3;
+                    if (v == 0) break;
+                    q++;
+                }
                 found = (void *)fn_8037B220((char *)self, rec);
                 if (found != 0)
                     continue;
