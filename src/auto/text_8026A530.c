@@ -19,14 +19,10 @@ static inline float getArgF(int type, int ok, float val)
     if (type == ok) {
         return val;
     } else {
-        NameTbl t;
-        const char *s[4];
+        const NameTbl *tp = &lbl_804786E8;
+        NameTbl t = *tp;
         char buf[0x40];
-        s[0] = lbl_804786E8.n[0];
-        s[1] = lbl_804786E8.n[1];
-        s[2] = lbl_804786E8.n[2];
-        s[3] = lbl_804786E8.n[3];
-        sprintf(buf, lbl_8049D6D8, s[type]);
+        sprintf(buf, lbl_8049D6D8, t.n[type]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
