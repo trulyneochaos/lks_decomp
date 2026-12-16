@@ -32,6 +32,8 @@ public:
     virtual void v24(); virtual void v25();
     virtual void v26(int a, int b, int c);
 };
+extern "C" char lbl_804D338C[];
+extern "C" float lbl_80495E10[];
 extern "C" void fn_80442E8C(char *);
 extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_8043FD74(int *);
