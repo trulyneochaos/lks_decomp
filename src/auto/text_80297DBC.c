@@ -29,7 +29,7 @@ static inline int eraseList(char *list)
     int result = 0;
 
     if (*(int *)list == 0) {
-        result = 1;
+        return 1;
     } else {
         if (*(int *)list == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
