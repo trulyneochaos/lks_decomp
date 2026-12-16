@@ -266,33 +266,7 @@ typedef struct {
     unsigned short lpfYn1;
     unsigned short pad4[8];
 } AXPB_T;
-typedef struct {
-    void* p0;
-    void* p4;
-    void* p8;
-    unsigned int pC;
-    void* p10;
-    unsigned int p14;
-    unsigned int index;
-    unsigned int sync;
-    unsigned int depop;
-    void* itdBuffer;
-    unsigned short pad[0xcc / 2];
-    unsigned short state;
-    unsigned short type;
-    unsigned short padA[0x20];
-    unsigned int mixerCtrl;
-    unsigned short padB[0x5c];
-    unsigned short remote;
-    unsigned short rmtMixerCtrl;
-    unsigned short rmtMix[16];
-    unsigned short rmtDpop[8];
-    unsigned short rmtSrc[5];
-    unsigned short padC[8];
-    unsigned short lpfOn;
-    unsigned short lpfYn1;
-    unsigned char padD[0x30];
-} AXVPB_T;
+
 typedef struct { unsigned int pad : 16; unsigned int f0 : 4; unsigned int f1 : 4; unsigned int f2 : 4; unsigned int f3 : 4; } GXW4;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 3; unsigned int f1 : 3; unsigned int f2 : 3; unsigned int f3 : 3; unsigned int rest : 4; } GXW3;
 typedef struct { unsigned int hi : 16; unsigned int f : 4; unsigned int idx : 12; } GXW42;
