@@ -6,6 +6,7 @@ static inline int ptrOk(unsigned int addr)
 }
 static inline int ptrOk2(unsigned int addr)
 {
+
 	return ((addr & 0xff000000) == 0x80000000) || ((addr & 0xff800000) == 0x81000000) ||
 	       ((addr & 0xf8000000) == 0x90000000) || ((addr & 0xff000000) == 0xc0000000) ||
 	       ((addr & 0xff800000) == 0xc1000000) || ((addr & 0xf8000000) == 0xd0000000) ||
