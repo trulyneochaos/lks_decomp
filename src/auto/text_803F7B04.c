@@ -3041,12 +3041,6 @@ extern unsigned char *btm_find_dev(void *key);
 extern unsigned char *btm_sec_alloc_dev(void *key);
 extern void btu_start_timer(void *p, short a, int b);
 void btm_sec_pin_code_request_timeout(void);
-static inline unsigned char btm_sec_dev_in_use(unsigned char *p)
-{
-    return (unsigned char)(p[0x76] && p[0xfe] && p[0x186] && p[0x20e] && p[0x296]
-        && p[0x31e] && p[0x3a6] && p[0x42e]);
-}
-
 void btm_sec_pin_code_request(unsigned char *bd_addr)
 {
     unsigned char *p_dev_rec;
