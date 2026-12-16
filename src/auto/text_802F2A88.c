@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct { unsigned char a, b; } Cmd2;
+typedef struct { unsigned char a; unsigned char b; unsigned char c; } Cmd2;
 extern int sprintf(char *, const char *, ...);
 extern int fn_802F33DC(void);
 extern char *fn_80158654(void);
@@ -22,37 +22,35 @@ void fn_802F2A88(char *self, char *str, int flag) {
     char *entry;
     char *ctx;
     int hasCmd;
-    unsigned char cmd[2];
-    unsigned char buf[2];
+    Cmd2 cmd;
+    Cmd2 buf;
     int n;
     int nl = 0, nt = 0, ns = 0;
     int cont = 0;
     unsigned char ch;
-    char *fmt;
 
     self[0x111] = 0;
     self[0x112] = 0;
     self[0x113] = 0;
     hasCmd = fn_802F33DC();
-    cmd[0] = 0xff;
+    cmd.a = 0xff;
     entry = 0;
     ctx = fn_80158654();
     if (flag) {
-        if (self[4] != 0) {
-            cmd[0] = self[4];
-            cmd[1] = self[5];
+        if (*(unsigned char *)(self + 4) != 0) {
+            cmd.a = self[4];
+            cmd.b = self[5];
         } else if (*(short *)(self + 6) != -1) {
-            fn_8020EFF4(buf, *(short *)(self + 6), 0);
-            cmd[0] = buf[0];
-            cmd[1] = buf[1];
+            fn_8020EFF4(&buf, *(short *)(self + 6), 0);
+            cmd = buf;
         }
-        if (cmd[0] != 0xff && ctx != 0) {
+        if (cmd.a != 0xff && ctx != 0) {
             char *t = fn_8015DFD8(ctx);
             unsigned int cnt = *(unsigned int *)(t + 0x10);
             int i;
             char *arr = *(char **)(t + 0x14);
             for (i = 0; i < cnt; i++) {
-                if (cmd[0] == *(unsigned int *)(arr + i * 0x30)) {
+                if (cmd.a == *(unsigned int *)(arr + i * 0x30)) {
                     entry = arr + i * 0x30;
                     break;
                 }
@@ -97,11 +95,10 @@ void fn_802F2A88(char *self, char *str, int flag) {
         } else {
             self[0x114] = 0;
         }
-        fmt = lbl_80487D00;
-        sprintf(self + 0x10, fmt + 0x26, cmd[0], *(int *)(self + 0x50));
-        sprintf(self + 0x20, fmt + 0x26, cmd[0], *(int *)(self + 0x54));
-        sprintf(self + 0x30, fmt + 0x26, cmd[0], *(int *)(self + 0x58));
-        sprintf(self + 0x40, fmt + 0x26, cmd[0], *(int *)(self + 0x5c));
+        sprintf(self + 0x10, lbl_80487D00 + 0x26, cmd.a, *(int *)(self + 0x50));
+        sprintf(self + 0x20, lbl_80487D00 + 0x26, cmd.a, *(int *)(self + 0x54));
+        sprintf(self + 0x30, lbl_80487D00 + 0x26, cmd.a, *(int *)(self + 0x58));
+        sprintf(self + 0x40, lbl_80487D00 + 0x26, cmd.a, *(int *)(self + 0x5c));
         if (fn_80081F30(self + 8)) fn_80081F44(self + 8, 0);
         if (nl == 0) {
             *(int *)(self + 0x64) = 1;
@@ -122,7 +119,7 @@ void fn_802F2A88(char *self, char *str, int flag) {
                 fn_80159A84(fn_80158654(), (unsigned char)r, self + 0x10, self + 8, 0);
             }
             *(float *)(self + 0xc) = 0.0f;
-            switch (cmd[1]) {
+            switch (cmd.b) {
             case 0: break;
             case 1: *(float *)(self + 0xc) = 1.0f; break;
             case 2: *(float *)(self + 0xc) = 2.0f; break;
@@ -132,13 +129,13 @@ void fn_802F2A88(char *self, char *str, int flag) {
         }
     }
     if (entry != 0 && hasCmd != 0) {
-        if ((cmd[0] >= 0xd && cmd[0] <= 0x16) || cmd[0] == 0x39) {
+        if ((cmd.a >= 0xd && cmd.a <= 0x16) || cmd.a == 0x39) {
             float f = *(float *)(entry + 0x2c);
             self[0x74] = 1;
             *(unsigned long *)(self + 0x78) = OSGetTick();
             *(unsigned long *)(self + 0x7c) = OSGetTick();
             *(float *)(self + 0x80) = *(float *)(self + 0x104) - f;
-            sprintf(self + 0x84, fmt + 0x36, cmd[0]);
+            sprintf(self + 0x84, lbl_80487D00 + 0x36, cmd.a);
         }
     }
 }
