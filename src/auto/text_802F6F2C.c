@@ -19,7 +19,7 @@ static inline void nw4r_ut_CheckPointer(int a, int line, int off)
     v4 = 1;
     v5 = 1;
     v6 = 1;
-    if (((a & 0xffffff00) + 0x80000000u) != 0 && ((a & 0xfffffe00) + 0x7f000000u) != 0)
+    if (!((a & 0xffffff00) == 0x80000000u || (a & 0xfffffe00) == 0x7f000000u))
         v1 = 0;
     if (v1 != 0 && (a & 0xf0ffffff) != 0x70000000u)
         v2 = 0;
