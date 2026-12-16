@@ -61,3 +61,106 @@ extern void OSReport(char *, ...);
 extern int fn_800BC894(void *, int, int);
 extern void fn_800BAD4C(void *, int);
 extern int fn_800BAC14(void *, void *);
+#pragma use_lmw_stmw on
+extern "C" int fn_800BA704(char *self) {
+    Obj800BA704 *o;
+    char buf[0x110];
+    Vec800BA704 pos;
+    Vec800BA704 pos2;
+    Vec800BA704 tmp;
+    char *p;
+    int i, n, r;
+
+    if (*(void **)(self + 0x24) == 0)
+        return 1;
+    if (fn_8008FEC8(fn_80059AB4() + 0x1614, 0x66) != 0)
+        return 1;
+    if (fn_8008FE10(fn_80059AB4() + 0x1614, 0x8f) == 0
+        && fn_8008FE10(fn_80059AB4() + 0x1614, 0x90) == 0)
+        *(u8 *)(self + 0x18) = 1;
+    switch (*(u8 *)(self + 0x18)) {
+    case 0:
+        o = *(Obj800BA704 **)(self + 0x24);
+        r = o->vt->f50(o, 0);
+        if (r != 0) {
+            if (fn_801B42AC((void *)r, fn_8018E73C(5)) == 1) {
+                o->vt->f38(o, fn_8018E73C(6), 0);
+            } else {
+                o->vt->f38(o, fn_8018E73C(5), 0);
+            }
+        } else {
+            o->vt->f38(o, fn_8018E73C(5), 0);
+        }
+        o->vt->f44(o, lbl_80559488);
+        if (fn_80050844(o->ptr, 3) != 0) {
+            fn_8007F5C0(o->ptr + 0xc, &pos.x, lbl_8046361D + 3);
+            o->vt->f20(o, &pos.x, &pos2.x);
+            fn_800D7294(buf);
+            fn_800D73FC(buf, lbl_8046361D + 8, &tmp.x, 3, &pos2.x, lbl_8055948C, lbl_8055948C, lbl_80559490);
+            fn_800D718C(buf);
+            p = (char *)fn_800D725C(0);
+            if (p != 0) {
+                pos2.y = fn_8007235C(pos2.y + lbl_80559494);
+                fn_800D76FC(p, &pos2.x);
+                dtor_8004B678(buf, -1);
+                *(u8 *)(self + 0x18) = 2;
+            }
+        }
+        break;
+    case 1:
+        o = *(Obj800BA704 **)(self + 0x24);
+        if (lbl_80559498 <= o->vt->f48(o)) {
+            *(u8 *)(self + 0x18) = 1;
+        }
+        break;
+    case 2:
+        o = *(Obj800BA704 **)(self + 0x24);
+        r = o->vt->f50(o, 0);
+        if (r != 0 && fn_801B42AC((void *)r, fn_8018E73C(5)) == 1) {
+            o->vt->f38(o, fn_8018E73C(6), 0);
+        }
+        break;
+    }
+    n = 0;
+    for (i = 0; i < *(u16 *)(self + 0x34); i++) {
+        char *sub = *(char **)(self + 0x38 + i * 4);
+        if (sub == 0)
+            continue;
+        p = (char *)fn_8005631C(lbl_80557568, *(int *)(self + 0x38 + i * 4));
+        if (*(int *)(self + 0x38 + i * 4) < 0x18) {
+            if (fn_8004EAE0(p, lbl_8046361D + 0xf) != 0
+                || fn_8004EAE0(p, lbl_8046361D + 0x1c) != 0)
+                continue;
+            if (fn_8014E788(*(void **)(p + 0x10), 1) != 0)
+                continue;
+            fn_800BF500(buf);
+            fn_800BF6A0(buf, 1, fn_8004B504(p));
+            buf[0x24] = 1;
+            fn_800BAC14(fn_80059AB4() + 0x1614, buf);
+            dtor_800BAB54(buf, -1);
+        } else {
+            if (fn_80050578(p) == 1) {
+                if (fn_80056DBC(lbl_80557568, *(int *)(self + 0x38 + i * 4)) != 0)
+                    continue;
+                if (fn_8004DB88(p + 0x344, 0x1000) != 0)
+                    continue;
+                if (fn_8014D68C(*(void **)(p + 0x10), 0) > 0) {
+                    OSReport(lbl_8046361D + 0x25);
+                    continue;
+                }
+            }
+            if (fn_80056E04(lbl_80557568, *(int *)(self + 0x38 + i * 4)) == 0) {
+                if (fn_8014D5C0(p, 0x67) == 0) {
+                    if (fn_8014D5C0(p, 0x8c) != 0)
+                        OSReport(lbl_8046361D + 0x5c);
+                    fn_800BC894(p, 2, 0);
+                    continue;
+                }
+            }
+            fn_800BAD4C(p, 2);
+        }
+    }
+    o = *(Obj800BA704 **)(self + 0x24);
+    o->vt->f38(o, fn_8018E73C(0), 0x11);
+    return 1;
+}
