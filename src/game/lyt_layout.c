@@ -227,7 +227,7 @@ class Layout_80384550 {
 public:
     virtual AnimTransformBasic_80384550 *CreateAnimTransform();
     virtual void v4();
-    virtual void *v8(void *, int);
+    virtual void *v8(int);
 };
 
 struct AnimPlayLink_80384550 {
