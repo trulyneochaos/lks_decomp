@@ -42,7 +42,7 @@ int fn_801DAC64(Entry *e, int a)
       p = *(int *)((char *)e + 0x64);
     } else {
               void *t[4];
-        int *n = (int *)lbl_80473358;
+        int *n = (int *)&lbl_80473358;
         t[0] = (void *)n[0];
         t[1] = (void *)n[1];
         t[2] = (void *)n[2];
