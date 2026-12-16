@@ -37,9 +37,8 @@ static inline void vsub(void *outp, const void *a, const void *b)
 }
 static inline void vscale(void *v, float s)
 {
-    VPadPsa *p = (VPadPsa *)v;
-    p->xy = p->xy * s;
-    p->z *= s;
+    v4f_ps x = *(const v4f_ps *)v;
+    *(v4f_ps *)v = x * s;
 }
 static inline void vcopy(void *outp, const void *a)
 {
