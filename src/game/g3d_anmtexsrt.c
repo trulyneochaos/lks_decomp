@@ -848,10 +848,12 @@ void *fn_80309630(unsigned char *self, unsigned char *out, int idx)
     unsigned long qa = (unsigned long)self;
     unsigned long qb = (unsigned long)out;
     unsigned long v;
+    int max;
     PTRCHK_9630(qa, 0x2e0, 0x12)
     PTRCHK_9630(qb, 0x2e1, 0x475)
-    if (idx > *(int *)(self + 0x10) - 1)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2e2, lbl_8048A4CF + 0x45, idx);
+    max = *(int *)(self + 0x10) - 1;
+    if (idx > max)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2e2, lbl_8048A4CF + 0x45, idx, max);
     v = ((unsigned short *)*(void **)(self + 0x14))[idx];
     if (v & 0xC000) {
         *(int *)out = 0;
