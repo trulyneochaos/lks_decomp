@@ -221,7 +221,6 @@ static int isPtrOk80272834(u32 a)
 }
 
 #pragma inline_depth 0
-#pragma unroll 1
 AxMgr* fn_80272834(AxMgr* self)
 {
     typedef struct { f32 f0, f4; u32 a8, ac; } Param;
