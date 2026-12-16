@@ -24,10 +24,10 @@ typedef struct V4 { float x, y, z, w; } V4;
 extern "C" char lbl_8046361D[];
 extern "C" const char lbl_805553FA[];
 extern "C" void *const lbl_80557568;
-extern float lbl_80559488;
-extern float lbl_8055947C;
-extern float lbl_805595D4;
-extern float lbl_8055971C;
+extern "C" float lbl_80559488;
+extern "C" float lbl_8055947C;
+extern "C" float lbl_805595D4;
+extern "C" float lbl_8055971C;
 
 extern void OSReport(const char *, ...);
 extern void fn_800728C0(void *);
