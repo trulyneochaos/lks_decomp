@@ -15,6 +15,7 @@ extern void GXSetScissor(unsigned long, unsigned long, unsigned long, unsigned l
 
 #pragma use_lmw_stmw on
 
+#pragma optimize_for_size on
 static inline int check(void *ptr, const char *file, int line, const char *msg)
 {
     unsigned int self = (unsigned int)ptr;
