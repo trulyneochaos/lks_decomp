@@ -1634,6 +1634,7 @@ int fn_803E4B24(int *path, int *block, int async, int priv)
     }
 }
 
+#pragma dont_inline on
 extern int fn_803E4B24(int *, int *, int, int);
 int fn_803E4DB8(int *info)
 {
