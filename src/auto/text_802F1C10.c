@@ -36,6 +36,33 @@ extern void *fn_8019BAA0(void);
 extern void *fn_8019B69C(void *, int);
 extern int sprintf(char *, const char *, ...);
 extern void fn_80068E30(void *, void *);
+#pragma cplusplus on
+extern "C" void *fn_80166CB8(void *, void *);
+extern "C" void *fn_80165E6C(void *, void *);
+extern "C" void fn_80190E50(void *, void *);
+extern "C" void fn_80062088(void *, int, int, int, int);
+extern "C" void fn_80165C98(void *, void *, void *);
+extern "C" void fn_8016534C(void *, void *);
+extern "C" void fn_80069040(void *, void *);
+extern "C" void fn_80068FB0(void *, void *);
+extern "C" void dtor_8004B298(void *, int);
+extern "C" int fn_80191284(void *);
+extern "C" void *fn_8019BAA0(void);
+extern "C" void *fn_8019B69C(void *, int);
+extern "C" int sprintf(char *, const char *, ...);
+extern "C" void fn_80068E30(void *, void *);
+#pragma cplusplus on
+extern "C" char lbl_80487B64[];
+extern "C" unsigned char lbl_805569E8[];
+extern "C" unsigned char lbl_8055B5A3[];
+extern "C" unsigned char lbl_8055B5A4[];
+extern "C" unsigned char lbl_8055B5A5[];
+extern "C" unsigned char lbl_8055B5A6[];
+extern "C" unsigned char lbl_8055B5A7[];
+extern "C" unsigned char lbl_8055B5A8[];
+extern "C" unsigned char lbl_8055B598[];
+extern "C" unsigned char lbl_8055B599[];
+extern "C" unsigned char lbl_8055B59A[];
 
 void fn_802F1C10(char *self, void *arg1)
 {
