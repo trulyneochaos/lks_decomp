@@ -982,6 +982,24 @@ static inline int IsValidPtrC(const void *p)
     if (b5 == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, line, lbl_8048A4CF + off, (void *)(q)); }
 #pragma pop
 
+#pragma push
+#pragma cplusplus on
+extern "C" void *MEMAllocFromAllocator(void *, unsigned long);
+extern "C" unsigned short fn_8030887C(int **);
+struct TexSrtHandle { int *data; };
+extern "C" void fn_803088E0(void *, void *, TexSrtHandle, void *, int, void *);
+struct TexSrtInstance {
+    char storage[0x34];
+    static void *operator new(unsigned long, void *ptr) { return ptr; }
+    static void operator delete(void *, void *) {}
+    TexSrtInstance(void *alloc, TexSrtHandle *res, void *bindings, int count, void *cache)
+    {
+        fn_803088E0(this, alloc, *res, bindings, count, cache);
+    }
+};
+#pragma cplusplus reset
+#pragma pop
+
 // --- auto/text_8030887C.c
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
