@@ -25,14 +25,33 @@ extern void *fn_800EC870(void *, int);
 
 static inline void argErr(int type)
 {
-    char buf[0x120];
-    MNames4 names = lbl_80473900;
+    char buf[0x60];
+    MNames4 names;
+    names = lbl_80473900;
     sprintf(buf, lbl_8049D6D8, names.p[type], names.p[1]);
     if (lbl_805575D8 != 0) {
         lbl_805575D8(lbl_805575DC, buf);
     }
     OSReport(lbl_8049D6C8, buf);
     OSReport(lbl_80555040);
+}
+
+static inline int getArgI(MArg *a, int ok)
+{
+    if (a->kind == ok) {
+        return *(int *)&a->field4;
+    }
+    argErr(a->kind);
+    return 0;
+}
+
+static inline float getArgF(MArg *a, int ok)
+{
+    if (a->kind == ok) {
+        return a->value;
+    }
+    argErr(a->kind);
+    return lbl_8055BFC8;
 }
 
 int fn_801F9410(MArg *args, int n)
