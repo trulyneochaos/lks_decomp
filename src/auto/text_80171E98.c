@@ -3,7 +3,7 @@
 #pragma cplusplus on
 extern "C" void OSReport(const char* format, ...);
 extern "C" int sprintf(char* str, const char* format, ...);
-extern "C" char lbl_8046CF70[];
+extern "C" char** lbl_8046CF70;
 extern "C" char lbl_8049D6D8[];
 extern "C" char lbl_8049D6C8[];
 extern "C" char* lbl_80555040;
