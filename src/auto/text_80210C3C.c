@@ -14,7 +14,7 @@ static inline float i2f(int v)
 
     c.w[1] = 0x43300000;
     c.w[0] = (unsigned int)v ^ 0x80000000;
-    return (float)(c.d - lbl_8055C168);
+    return (float)c.d - (float)lbl_8055C168;
 }
 
 void fn_80210C3C(unsigned char *self)
@@ -50,47 +50,77 @@ void fn_80210C3C(unsigned char *self)
         *(float *)(self + 0x108) = *(float *)(self + 0x10c);
         *(float *)(self + 0x104) = *(float *)(self + 0x10c);
     }
-    if (*(int *)(self + 0x114) == *(int *)(self + 0x110) / 2 + 1) {
-        float z = i2f(*(int *)(self + 0x110));
-        float a = *(float *)(self + 0x24) - *(float *)(self + 0xc);
-        float b = *(float *)(self + 0x28) - *(float *)(self + 0x10);
-        float c = *(float *)(self + 0x2c) - *(float *)(self + 0x14);
-        float d = *(float *)(self + 0x30) - *(float *)(self + 0x18);
-        float e = *(float *)(self + 0x34) - *(float *)(self + 0x1c);
-        float f = *(float *)(self + 0x38) - *(float *)(self + 0x20);
-        float g = *(float *)(self + 0x3c) - *(float *)(self + 0x54);
-        float h = *(float *)(self + 0x40) - *(float *)(self + 0x58);
-        float j = *(float *)(self + 0x44) - *(float *)(self + 0x5c);
-        float l = *(float *)(self + 0x48) - *(float *)(self + 0x60);
-        float m = *(float *)(self + 0x4c) - *(float *)(self + 0x64);
-        float o = *(float *)(self + 0x50) - *(float *)(self + 0x68);
-        float q = *(float *)(self + 0x100) - *(float *)(self + 0xfc);
+    {
+        int n2 = *(int *)(self + 0x110);
+        int k2 = *(int *)(self + 0x114);
+        if (k2 == n2 / 2 + 1) {
+            float z = i2f(n2);
+            float d0 = *(float *)(self + 0x24);
+            float e0 = *(float *)(self + 0xc);
+            float d1 = *(float *)(self + 0x28);
+            float e1 = *(float *)(self + 0x10);
+            float d2 = *(float *)(self + 0x2c);
+            float e2 = *(float *)(self + 0x14);
+            float d3 = *(float *)(self + 0x30);
+            float e3 = *(float *)(self + 0x18);
+            float d4 = *(float *)(self + 0x34);
+            float e4 = *(float *)(self + 0x1c);
+            float d5 = *(float *)(self + 0x38);
+            float e5 = *(float *)(self + 0x20);
+            float d6 = *(float *)(self + 0x3c);
+            float e6 = *(float *)(self + 0x54);
+            float d7 = *(float *)(self + 0x40);
+            float e7 = *(float *)(self + 0x58);
+            float d8 = *(float *)(self + 0x44);
+            float e8 = *(float *)(self + 0x5c);
+            float d9 = *(float *)(self + 0x48);
+            float e9 = *(float *)(self + 0x60);
+            float d10 = *(float *)(self + 0x4c);
+            float e10 = *(float *)(self + 0x64);
+            float d11 = *(float *)(self + 0x50);
+            float e11 = *(float *)(self + 0x68);
+            float d12 = *(float *)(self + 0x100);
+            float e12 = *(float *)(self + 0xfc);
+            float r0 = d0 - e0;
+            float r1 = d1 - e1;
+            float r2 = d2 - e2;
+            float r3 = d3 - e3;
+            float r4 = d4 - e4;
+            float r5 = d5 - e5;
+            float r6 = d6 - e6;
+            float r7 = d7 - e7;
+            float r8 = d8 - e8;
+            float r9 = d9 - e9;
+            float r10 = d10 - e10;
+            float r11 = d11 - e11;
+            float r12 = d12 - e12;
 
-        *(float *)(self + 0x6c) = lbl_8055C160 * a / z;
-        *(float *)(self + 0x84) = lbl_8055C14C;
-        *(float *)(self + 0x88) = lbl_8055C14C;
-        *(float *)(self + 0x8c) = lbl_8055C14C;
-        *(float *)(self + 0x90) = lbl_8055C14C;
-        *(float *)(self + 0x7c) = lbl_8055C160 * d / c;
-        *(float *)(self + 0x94) = lbl_8055C14C;
-        *(float *)(self + 0x98) = lbl_8055C14C;
-        *(float *)(self + 0xb4) = lbl_8055C14C;
-        *(float *)(self + 0xb8) = lbl_8055C14C;
-        *(float *)(self + 0xbc) = lbl_8055C14C;
-        *(float *)(self + 0xc0) = lbl_8055C14C;
-        *(float *)(self + 0xc4) = lbl_8055C14C;
-        *(float *)(self + 0xc8) = lbl_8055C14C;
-        *(float *)(self + 0x108) = lbl_8055C14C;
-        *(float *)(self + 0x70) = lbl_8055C160 * b / e;
-        *(float *)(self + 0x78) = lbl_8055C160 * c / f;
-        *(float *)(self + 0x80) = lbl_8055C160 * f / g;
-        *(float *)(self + 0x74) = lbl_8055C160 * e / h;
-        *(float *)(self + 0x9c) = lbl_8055C160 * g / j;
-        *(float *)(self + 0xa0) = lbl_8055C160 * h / l;
-        *(float *)(self + 0xa4) = lbl_8055C160 * j / m;
-        *(float *)(self + 0xac) = lbl_8055C160 * l / o;
-        *(float *)(self + 0xa8) = lbl_8055C160 * m / q;
-        *(float *)(self + 0xb0) = lbl_8055C160 * o / z;
-        *(float *)(self + 0x104) = lbl_8055C160 * q / z;
+            *(float *)(self + 0x6c) = lbl_8055C160 * r0 / z;
+            *(float *)(self + 0x84) = lbl_8055C14C;
+            *(float *)(self + 0x88) = lbl_8055C14C;
+            *(float *)(self + 0x8c) = lbl_8055C14C;
+            *(float *)(self + 0x90) = lbl_8055C14C;
+            *(float *)(self + 0x7c) = lbl_8055C160 * r3 / r2;
+            *(float *)(self + 0x94) = lbl_8055C14C;
+            *(float *)(self + 0x98) = lbl_8055C14C;
+            *(float *)(self + 0xb4) = lbl_8055C14C;
+            *(float *)(self + 0xb8) = lbl_8055C14C;
+            *(float *)(self + 0xbc) = lbl_8055C14C;
+            *(float *)(self + 0xc0) = lbl_8055C14C;
+            *(float *)(self + 0xc4) = lbl_8055C14C;
+            *(float *)(self + 0xc8) = lbl_8055C14C;
+            *(float *)(self + 0x108) = lbl_8055C14C;
+            *(float *)(self + 0x70) = lbl_8055C160 * r1 / r4;
+            *(float *)(self + 0x78) = lbl_8055C160 * r2 / r5;
+            *(float *)(self + 0x80) = lbl_8055C160 * r5 / r6;
+            *(float *)(self + 0x74) = lbl_8055C160 * r4 / r7;
+            *(float *)(self + 0x9c) = lbl_8055C160 * r6 / r8;
+            *(float *)(self + 0xa0) = lbl_8055C160 * r7 / r9;
+            *(float *)(self + 0xa4) = lbl_8055C160 * r8 / r10;
+            *(float *)(self + 0xac) = lbl_8055C160 * r9 / r11;
+            *(float *)(self + 0xa8) = lbl_8055C160 * r10 / r12;
+            *(float *)(self + 0xb0) = lbl_8055C160 * r11 / z;
+            *(float *)(self + 0x104) = lbl_8055C160 * r12 / z;
+        }
     }
 }
