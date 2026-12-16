@@ -137,6 +137,50 @@ void fn_80289F74(void* self) {
     ((void (*)(void *))fn_8028BAFC)(*(char**)((char*)self + 4));
 }
 
+int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
+{
+    char buf1[0x140];
+    char buf2[0x100];
+    unsigned int info1[4];
+    FileInfo8028 *info2;
+    const char *path;
+    int len;
+    int len2;
+    int total;
+
+    if (fn_8028B970(*(void **)(self + 4), a, info1) != 0) {
+        return 0;
+    }
+    path = (const char *)info1[2];
+    if (path != 0) {
+        if (path[0] != '/') {
+            len2 = fn_80289F7C_path_buf(self, path, buf1, &len);
+            if (len2 == 0) {
+                return 0;
+            }
+            path = buf1;
+        }
+        ((void (*)(char *, int, int, const char *, int, int))(*(void ***)self)[7])(self, a, b, path, 0, info1[0]);
+        return 0;
+    }
+    if (fn_8028BAFC(*(void **)(self + 4), c, 0, info1 + 1) != 0) {
+        return 0;
+    }
+    if (fn_8028B170(*(void **)(self + 4), (const char *)info1[1], &info2) != 0) {
+        return 0;
+    }
+    if (fn_8028B30C(*(void **)(self + 4), info1[1], info1[2], buf2) != 0) {
+        return 0;
+    }
+    total = info2->size + info1[4];
+    if (info2->path[0] != '/') {
+        fn_80289F7C_path_buf(self, info2->path, buf2, &len);
+        info2 = (FileInfo8028 *)buf2;
+    }
+    ((void (*)(char *, int, int, const char *, int, int))(*(void ***)self)[7])(self, a, b, (const char *)info2, total, info1[4]);
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 void fn_8028A30C(void *self, int a, char *b, int c)
 {
@@ -181,6 +225,22 @@ int fn_8028B30C(void *p, unsigned int i1, unsigned int i2, char *out);
 void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047CED8[];
 
+static const char *fn_80289F7C_resolve(char *self, const char *path, char *buf, int *plen)
+{
+    int len;
+    int baseLen;
+
+    len = strlen(path);
+    baseLen = strlen(self + 8);
+    *plen = len;
+    if ((unsigned int)(len + baseLen) >= 0x100) {
+        Warning__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x15d, lbl_8047CED8 + 0x40, self + 8, path);
+        return 0;
+    }
+    strncpy(buf, self + 8, baseLen + 1);
+    strncat(buf, path, len + 1);
+    return buf;
+}
 #pragma pop
 
 // --- auto/text_8028A1DC.c
