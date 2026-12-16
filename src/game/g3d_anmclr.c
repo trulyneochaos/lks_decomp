@@ -218,6 +218,50 @@ void* dtor_802FABF0(void* p) {
     return p;
 }
 
+#pragma use_lmw_stmw on
+#pragma inline_depth off
+extern void *MEMAllocFromAllocator(void *, unsigned int);
+extern void fn_802FB0F0(void *, void *, void *, void *, void *);
+void *fn_802FAC30(void *allocator, unsigned int *size, unsigned char *res, void *model, int cache)
+{
+    unsigned int n, count, bytes, total, copy;
+    char *mem, *results, *bindings;
+    if (!*(int *)res || !*(int *)model)
+        return 0;
+    n = fn_802FB08C(res);
+    count = fn_80337CD8(model);
+    bytes = (cache ? n : 0) * 0x5c;
+    total = bytes + count * 2 + 0x34;
+    if (size) {
+        if (!IsValidPtr(size))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x229, lbl_80488FE7 + 0x3c8, size);
+        *size = total;
+    }
+    if (!allocator)
+        return 0;
+    if (!IsValidPtr(allocator))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x232, lbl_80488FE7 + 0x17b, allocator);
+    mem = (char *)MEMAllocFromAllocator(allocator, total);
+    if (!mem)
+        return 0;
+    if (!IsValidPtr(mem))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x23c, lbl_80488FE7 + 0x3fc, mem);
+    results = cache ? mem + 0x34 : 0;
+    bindings = mem + bytes + 0x34;
+    if ((unsigned int)mem & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x240, lbl_80488FE7 + 0x42e, mem);
+    if ((unsigned int)results & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x241, lbl_80488FE7 + 0x4a8, results);
+    if ((unsigned int)bindings & 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x242, lbl_80488FE7 + 0x4f2, bindings);
+    if (mem) {
+        copy = *(unsigned int *)res;
+        ((void (*)(void *, void *, unsigned int *, void *, unsigned int, void *))fn_802FB0F0)(mem, allocator, &copy, bindings, count, results);
+    }
+    return mem;
+}
+
+#pragma cplusplus off
 float fn_802FB5C4(unsigned char *self)
 {
     if (!IsValidPtr(self))
