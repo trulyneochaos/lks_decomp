@@ -28,14 +28,17 @@ extern int fn_800ED160(float *a, float *b, float t);
 extern const float lbl_8055A404;
 extern const float lbl_8055A4F4;
 extern const double lbl_8055A4F8;
-int fn_8011F7A8(char *self, char *arg)
+#pragma cplusplus on
+extern "C" int fn_8011F7A8(char *self, char *arg)
 {
     int i;
     int n;
     int ok;
-    float len;
+    int id;
     float d;
-    void *p;
+    Obj *obj;
+    Obj *o;
+    Obj *p;
     Vec dir;
     Vec scaled;
     Vec sum;
@@ -44,25 +47,23 @@ int fn_8011F7A8(char *self, char *arg)
     if (!fn_802644AC(arg)) {
         return 1;
     }
-    if (*(int *)(arg + 0x18) == *(int *)(self + 0x64c)) {
-        return 1;
-    }
+    id = *(int *)(arg + 0x18);
+    obj = (Obj *)arg;
     ok = 0;
     for (i = 0; i < 3; i++) {
         char *slot = self + 0x64c + i * 4;
-        if (*(int *)(arg + 0x18) == *(int *)slot) {
+        if (id == *(int *)slot) {
             ok = 1;
             break;
         }
         if ((unsigned int)(*(int *)slot + 1) == 0) {
             void *mgr = fn_800AEE70();
-            float angle = lbl_8055A404;
-            float k = lbl_8055A4F4;
-            double bias = lbl_8055A4F8;
-            float t = k * ((float)i - bias) + *(float *)(self + 0x640);
+            float t = lbl_8055A4F4 * ((float)i - lbl_8055A4F8) + *(float *)(self + 0x640);
+            float len;
+            float dd;
 
             fn_800ECDB4((float *)&dir, t);
-            len = ((float (*)(void *))(*(void ***)arg)[0x20])(arg);
+            len = obj->v20();
             scaled.x = dir.x * len;
             scaled.y = dir.y * len;
             scaled.z = dir.z * len;
@@ -70,8 +71,8 @@ int fn_8011F7A8(char *self, char *arg)
             sum.y = scaled.y + *(float *)(self + 0x398);
             sum.z = scaled.z + *(float *)(self + 0x39c);
             pos = sum;
-            p = ((void *(*)(void *))(*(void ***)arg)[0x23])(arg);
-            ((void (*)(void *, void *))(*(void ***)arg)[6])(arg, &sum);
+            p = (Obj *)obj->v24();
+            obj->v18();
             fn_800651A8();
             fn_80067A50(p, &pos, &sum, arg);
             if (*(unsigned char *)((char *)p + 0x50) != 0) {
@@ -79,25 +80,25 @@ int fn_8011F7A8(char *self, char *arg)
             }
             ok = 1;
             for (n = 0; n < 0x5f; n++) {
-                char *o = (char *)fn_800B3E78(mgr, n);
-
-                if (o != 0 && o != arg) {
+                o = (Obj *)fn_800B3E78(mgr, n);
+                if (o != 0 && o != obj) {
                     Vec ov;
 
-                    d = angle + ((float (*)(void *))(*(void ***)arg)[0x20])(arg);
-                    d = d + ((float (*)(void *))(*(void ***)o)[0x20])(o);
-                    ((void (*)(void *, void *))(*(void ***)o)[6])(o, &ov);
-                    if (fn_800ED160((float *)&ov, (float *)&pos, d * d)) {
+                    d = lbl_8055A404 + obj->v20();
+                    dd = d + o->v20();
+                    o->v18();
+                    if (fn_800ED160((float *)&ov, (float *)&pos, dd * dd)) {
                         ok = 0;
                         break;
                     }
                 }
             }
             if (ok) {
-                *(int *)slot = *(int *)(arg + 0x18);
+                *(int *)slot = id;
             }
             break;
         }
     }
     return ok;
 }
+#pragma cplusplus reset
