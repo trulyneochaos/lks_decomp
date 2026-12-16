@@ -10,6 +10,14 @@ typedef struct {
     int sel1;
     void *field14;
 } S;
+typedef struct {
+    int kind;
+    void **field4;
+    int sel0;
+    void *fieldC;
+    int sel1;
+    void *field14;
+} S2;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
