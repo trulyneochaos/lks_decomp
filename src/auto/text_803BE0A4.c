@@ -1111,7 +1111,7 @@ void __OSShutdownDevices(unsigned int);
 extern unsigned char GPFifoReady_80558211;
 extern unsigned char CPGPLinked_80558228;
 extern char GPFifo_8050D120[];
-#define GX_REG(o) (*(volatile unsigned int*)((char*)__cpReg + (o)))
+#define GX_REG(o) (*(volatile unsigned short*)((char*)__cpReg + (o)))
 int OSEnableScheduler(void);
 void __OSRelaunchTitle(void*);
 void __OSReboot(unsigned int, int);
@@ -2030,32 +2030,30 @@ int CPGPLinkCheck(void)
 void GXSetGPFifo(void *fifo)
 {
     int enabled;
-    volatile unsigned int* g;
-    volatile unsigned short* cp;
-    volatile unsigned int* f;
-    volatile unsigned int* cf;
+    unsigned int* g;
+    unsigned int* f;
+    unsigned int* cf;
 
     enabled = OSDisableInterrupts();
-    g = (volatile unsigned int*)__GXData;
-    cp = (volatile unsigned short*)__cpReg;
+    g = __GXData;
     g[2] &= ~1;
-    cp[1] = g[2];
+    GX_REG(2) = g[2];
     g[2] &= ~2;
-    cp[1] = g[2];
+    GX_REG(2) = g[2];
     if (fifo == 0)
     {
         GPFifoReady_80558211 = 0;
         CPGPLinked_80558228 = 0;
         g[2] &= ~8;
-        cp[1] = g[2];
+        GX_REG(2) = g[2];
         GPFifo_8050D120[0x21] = 0;
         GPFifo_8050D120[0x22] = 0;
         OSRestoreInterrupts(enabled);
     }
     else
     {
-        f = (volatile unsigned int*)fifo;
-        cf = (volatile unsigned int*)GPFifo_8050D120;
+        f = (unsigned int*)fifo;
+        cf = (unsigned int*)GPFifo_8050D120;
         cf[0] = f[0];
         cf[1] = f[1];
         cf[2] = f[2];
@@ -2067,45 +2065,46 @@ void GXSetGPFifo(void *fifo)
         cf[8] = f[8];
         GPFifoReady_80558211 = 1;
         GPFifo_8050D120[0x22] = 1;
-        cp[0x10] = cf[0];
-        cp[0x12] = cf[1];
-        cp[0x18] = cf[7];
-        cp[0x1a] = cf[6];
-        cp[0x1c] = cf[5];
-        cp[0x14] = cf[3];
-        cp[0x16] = cf[4];
-        cp[0x11] = (unsigned short)((cf[0] >> 2) & 0x3fff);
-        cp[0x13] = (unsigned short)((cf[1] >> 2) & 0x3fff);
-        cp[0x19] = (unsigned short)((int)cf[7] >> 16);
-        cp[0x1b] = (unsigned short)((cf[6] >> 2) & 0x3fff);
-        cp[0x1d] = (unsigned short)((cf[5] >> 2) & 0x3fff);
-        cp[0x15] = (unsigned short)(cf[3] >> 16);
-        cp[0x17] = (unsigned short)(cf[4] >> 16);
+        GX_REG(0x20) = cf[0];
+        GX_REG(0x24) = cf[1];
+        GX_REG(0x30) = cf[7];
+        GX_REG(0x34) = cf[6];
+        GX_REG(0x38) = cf[5];
+        GX_REG(0x28) = cf[3];
+        GX_REG(0x2c) = cf[4];
+        GX_REG(0x22) = (unsigned short)((cf[0] >> 2) & 0x3fff);
+        GX_REG(0x26) = (unsigned short)((cf[1] >> 2) & 0x3fff);
+        GX_REG(0x32) = (unsigned short)((int)cf[7] >> 16);
+        GX_REG(0x36) = (unsigned short)((cf[6] >> 2) & 0x3fff);
+        GX_REG(0x3a) = (unsigned short)((cf[5] >> 2) & 0x3fff);
+        GX_REG(0x2a) = (unsigned short)(cf[3] >> 16);
+        GX_REG(0x2e) = (unsigned short)(cf[4] >> 16);
         PPCSync();
         if (CPGPLinkCheck())
         {
             CPGPLinked_80558228 = 1;
             GPFifo_8050D120[0x21] = 1;
             g[2] = (g[2] | 4) & ~9;
-            cp[1] = g[2];
+            GX_REG(2) = g[2];
             g[2] = g[2] | 0x10;
-            cp[1] = g[2];
+            GX_REG(2) = g[2];
         }
         else
         {
             CPGPLinked_80558228 = 0;
             GPFifo_8050D120[0x21] = 0;
             g[2] &= ~4;
-            cp[1] = g[2];
+            GX_REG(2) = g[2];
             g[2] &= ~8;
-            cp[1] = g[2];
+            GX_REG(2) = g[2];
         }
+        g = __GXData;
         g[2] &= ~3;
-        cp[1] = g[2];
+        GX_REG(2) = g[2];
         g[4] |= 3;
-        cp[2] = g[4];
+        GX_REG(4) = g[4];
         g[2] |= 1;
-        cp[1] = g[2];
+        GX_REG(2) = g[2];
         OSRestoreInterrupts(enabled);
     }
 }
