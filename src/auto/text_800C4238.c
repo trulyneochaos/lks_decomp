@@ -7,7 +7,7 @@ public:
     virtual int v010(); virtual int v014(void *);
     virtual void v018(); virtual int v01c(void *); virtual void v020(); virtual void v024(void *);
     virtual int v028(); virtual int v02c(); virtual int v030(); virtual int v034();
-    virtual int v038(); virtual int v03c(); virtual void v040(char *, int); virtual int v044();
+    virtual void v040(char *, int); virtual int v038(); virtual int v03c(); virtual int v044();
     virtual int v048();
     virtual int v04c(); virtual int v050(); virtual int v054(); virtual int v058();
     virtual int v05c(); virtual int v060(); virtual int v064(); virtual int v068();
@@ -135,7 +135,7 @@ extern "C" int fn_800C4238(char *self)
     s = fn_80095E60(g);
     b = fn_800AEE70();
     if (seq == 0) return 1;
-    if (seq->v0dc() < 1) return 1;
+    if (seq->v0d4() < 1) return 1;
     fn_8008FDF4(entries);
     entries[0] = 1;
     entries[1] = 0;
@@ -161,8 +161,10 @@ extern "C" int fn_800C4238(char *self)
         }
         break;
     case 2: {
-        Unk800C4238B *tmp = (Unk800C4238B *)fn_80053C18(*(short *)(self + 0x28));
-        seq->v01c((char *)tmp + 0xc);
+        Unk800C4238B *tmp;
+        fn_8020A620();
+        tmp = (Unk800C4238B *)fn_80053C18(*(short *)(self + 0x28));
+        seq->v014((char *)tmp + 0xc);
         n = tmp->a; km = tmp->b;
         fn_80058E50(s, &n);
         fn_80093ADC(g, s, 0);
@@ -184,8 +186,8 @@ extern "C" int fn_800C4238(char *self)
                 v[0] = lbl_80559488;
                 v[2] = lbl_80559488;
                 v[1] = fn_8007235C(*(float *)((char *)&n + 0x10));
-                seq->v01c(&n);
-                seq->v024(v);
+                seq->v014(&n);
+                seq->v01c(v);
                 fn_800BB010(1);
                 fn_800B2F50(b, 2, 1);
                 self[0x18]++;
@@ -199,13 +201,13 @@ extern "C" int fn_800C4238(char *self)
         fn_80093AD8(g, s, 1);
         fn_80059668(s, lbl_805595B8);
         p = (Unk800C4238A *)*(void **)(self + 0x24);
-        if (p != 0 && p->vt->w0dc() != 0) {
+        if (p != 0 && p->vt->w0d8() != 0) {
             fn_802A1CCC(self + 0x30, lbl_80559570);
             self[0x18]++;
         }
         break;
     case 5:
-        if (((SeqObj *)(self + 0x30))->v01c(0) == 1) {
+        if (((SeqObj *)(self + 0x30))->v014(0) == 1) {
             fn_801AFE18();
             fn_802B6570(lbl_8046361D + 0x59e);
             self[0x18]++;
