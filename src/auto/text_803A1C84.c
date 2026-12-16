@@ -1691,8 +1691,6 @@ if (param_1 != 0) {
     return 0;
 }
 
-extern char IdleThread[0x300];
-extern void OSCancelThread(void*);
 unsigned int fn_803A3210(void)
 {
     extern char IdleThread[0x300];
