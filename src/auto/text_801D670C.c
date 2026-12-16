@@ -6,7 +6,7 @@ extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void *lbl_80473058[4];
 extern char lbl_8055BDA0[];
-extern void *lbl_805575D8;
+extern int lbl_805575D8();
 extern void *lbl_805575DC;
 extern char *lbl_80555040;
 extern void *lbl_804A6480[8];
@@ -38,6 +38,7 @@ int fn_801D670C(int *arg0)
     void *found;
     int node;
     char *names[4];
+    char *n0, *n1, *n2, *n3;
     int idx;
     void **vtable;
 
@@ -45,10 +46,14 @@ int fn_801D670C(int *arg0)
         r24 = arg0[1];
     } else {
         idx = arg0[0];
-        names[0] = lbl_80473058[0];
-        names[1] = lbl_80473058[1];
-        names[2] = lbl_80473058[2];
-        names[3] = lbl_80473058[3];
+        n0 = lbl_80473058[0];
+        n1 = lbl_80473058[1];
+        n2 = lbl_80473058[2];
+        n3 = lbl_80473058[3];
+        names[0] = n0;
+        names[1] = n1;
+        names[2] = n2;
+        names[3] = n3;
         sprintf(buf, lbl_8049D6D8, names[idx], "Integer");
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
@@ -61,10 +66,14 @@ int fn_801D670C(int *arg0)
         r26 = arg0[3];
     } else {
         idx = arg0[2];
-        names[0] = lbl_80473058[0];
-        names[1] = lbl_80473058[1];
-        names[2] = lbl_80473058[2];
-        names[3] = lbl_80473058[3];
+        n0 = lbl_80473058[0];
+        n1 = lbl_80473058[1];
+        n2 = lbl_80473058[2];
+        n3 = lbl_80473058[3];
+        names[0] = n0;
+        names[1] = n1;
+        names[2] = n2;
+        names[3] = n3;
         sprintf(buf2, lbl_8049D6D8, names[idx], "Integer");
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf2);
