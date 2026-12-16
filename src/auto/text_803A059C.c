@@ -684,7 +684,7 @@ typedef struct ScbMain {
 
 
 
-extern OSSramControl Scb_804F10A0;
+extern ScbMain Scb_804F10A0;
 int UnlockSram(int, int);
 int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int);
