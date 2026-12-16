@@ -44,15 +44,16 @@ extern "C" float lbl_8055E198;
 extern "C" float lbl_8055E19C;
 extern "C" unsigned int lbl_80556988;
 extern "C" char *strcpy(char *, const char *);
+#pragma optimize_for_size on
 extern "C" void fn_802EC750(unsigned char *self)
 {
-    unsigned short col[4];
-    float v1[2];
-    float v2[2];
-    char *names[8];
-    char tmp[0x40];
-    unsigned char buf[0xa0];
     char text[0x100];
+    unsigned char buf[0xa0];
+    char tmp[0x40];
+    char *names[8];
+    float v2[2];
+    float v1[2];
+    unsigned short col[4];
     void *voice;
     void *font;
     unsigned int c;
@@ -71,7 +72,7 @@ extern "C" void fn_802EC750(unsigned char *self)
                 fn_80190C40(buf, fn_8006C9F0());
                 SetupGX__Q34nw4r2ut10CharWriterFv(buf);
                 GXSetZMode(0, 7, 0);
-                c = *(unsigned int *)lbl_80556988;
+                c = lbl_80556988;
                 d = fn_8016608C(voice, c, 1);
                 col[0] = d >> 16;
                 col[1] = d;
