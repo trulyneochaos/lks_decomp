@@ -30,9 +30,12 @@ public:
 			bool equals(CPackInfo::PackHeaderAccess otherHeader);
 			bool areUnique(CPackInfo::PackHeaderAccess otherHeader);
 			char* GetFileName();
-			int GetFileNameLength();
-			int GetFileSize();
-		};
+				int GetFileNameLength();
+	int GetFileSize();
+	};
+	// The DB units build with #pragma name_mangling off: their member symbols
+	// carry the ROM's raw spellings (GetPackageType__9CPackFileFPc-style names).
+	// This header should expose those raw names next to the class declarations.
 	class PACK_INFO_ACCESS
 		{
 			public:
