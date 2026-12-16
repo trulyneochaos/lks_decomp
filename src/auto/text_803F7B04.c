@@ -2,6 +2,8 @@ extern unsigned char _speakerVolume;
 extern unsigned char btm_sec_execute_procedure(unsigned char *);
 extern const char lbl_804CAE00[];
 typedef void (*BtmSecCb)(unsigned char *, void *, unsigned char);
+#pragma push
+#pragma inline force
 extern unsigned char btm_cb[];
 static inline unsigned char *btm_first_service(unsigned short psm)
 {
@@ -29,6 +31,7 @@ static inline unsigned char *btm_next_service(unsigned char *service)
     }
     return 0;
 }
+#pragma pop
 
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
@@ -3037,6 +3040,93 @@ int btm_sec_is_bonding(unsigned int id)
     if (p != 0 && (p[0x81] & 0x40))
         return 1;
     return 0;
+}
+
+void btm_sec_connected(unsigned char *addr, unsigned short handle, unsigned char status, unsigned char enc)
+{
+    extern const char lbl_804CAF4C[];
+    unsigned char *p = btm_find_dev(addr);
+    unsigned char result;
+    int i;
+
+    if (btm_cb[0x27c0] >= 4)
+        ((void (*)(int, const char *, int, int, int))LogMsg_3)(0xd0003, lbl_804CAF4C, handle, status, enc);
+    if (!p) {
+        if (!status) {
+            if (!(p = btm_sec_alloc_dev(addr)))
+                return;
+        } else return;
+    } else {
+        *(unsigned int *)(p + 12) = (*(unsigned int *)(btm_cb + 0x1974))++;
+        p[0x85] = 1;
+    }
+    if (p[0x81] & 0x40) {
+        if (btm_cb[0x197b]) {
+            btm_cb[0x197b] = 0;
+            if (btm_cb[0x27c0] >= 5)
+                ((void (*)(int, const char *, int))LogMsg_1)(0xd0004, lbl_804CABA4, btm_cb[0x1978] == 3);
+            btsnd_hcic_write_auth_enable(btm_cb[0x1978] == 3);
+        }
+        if (btm_cb[0x197c]) {
+            btm_cb[0x197c] = 0;
+            btsnd_hcic_write_pin_type(btm_cb[0x20]);
+        }
+    }
+    if (status) {
+        if (status == 5 || status == 6 || status == 0xe || status == 0x18 ||
+            status == 0x26 || status == 0x29 || status == 0x25 || status == 0x17 ||
+            status == 0x22 || (p[0x81] & 0x40)) {
+            p[0x81] &= ~0x50;
+            p[0x76] &= ~0x10;
+            if (*(unsigned int *)(btm_cb + 0x194c)) {
+                btu_stop_timer((int)(btm_cb + 0x193c));
+                *(unsigned int *)(btm_cb + 0x194c) = 0;
+                status = 0xe;
+            }
+            if (btm_cb[0x27bf] == 0xe)
+                status = 0xe;
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))(p + 0x1c, p + 0x22, p + 0x35, status);
+        } else if (*(BtmSecCb *)(p + 4)) {
+            if (p[0x80] && *(unsigned int **)p && **(unsigned int **)p == 3)
+                (*(unsigned int **)p)[1] = 0;
+            if (status == 8 || status == 0x1f || status == 4)
+                (*(BtmSecCb *)(p + 4))(p + 0x1c, *(void **)(p + 8), 8);
+            else
+                (*(BtmSecCb *)(p + 4))(p + 0x1c, *(void **)(p + 8), 10);
+        }
+        return;
+    }
+    if ((p[0x81] & 0x40) && p[0x82]) {
+        p[0x82] = 0;
+        if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1914))
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1914))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
+        for (i = 0; i < 2; i++) {
+            if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1924 + i * 4))
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x1924 + i * 4))(p + 0x1c, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
+        }
+        if (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))
+                (*(void (**)(unsigned char *, unsigned char *, unsigned char *, int))(btm_cb + 0x191c))(p + 0x1c, p + 0x22, p + 0x35, 0);
+        p[0x81] &= ~0x50;
+        btsnd_hcic_disconnect(handle, 0x13);
+        return;
+    }
+    *(unsigned short *)(p + 0x18) = handle;
+    p[0x76] &= ~7;
+    if (enc)
+        p[0x76] |= 6;
+    if (btm_cb[0x1978] == 3)
+        p[0x76] |= 2;
+    p[0x84] = 0;
+    if (!(p[0x76] & 8) || p[0x80]) {
+        result = btm_sec_execute_procedure(p);
+        if (result != 1 && *(BtmSecCb *)(p + 4)) {
+            if (p[0x80] && *(unsigned int **)p && **(unsigned int **)p == 3)
+                (*(unsigned int **)p)[1] = 0;
+            (*(BtmSecCb *)(p + 4))(p + 0x1c, *(void **)(p + 8), result);
+            *(BtmSecCb *)(p + 4) = 0;
+        }
+    }
 }
 
 int btm_sec_disconnect(unsigned short id, int arg)
