@@ -12,7 +12,6 @@ extern char *lbl_80474998[6];
 typedef struct Parser {
     u8 pad0[4];
     s32 state;
-    u8 pad8[4];
     s32 sum;
     u8 *ptr;
     u8 pad18;
