@@ -9,17 +9,11 @@ extern void fn_803215E0(void *self, int a, int b, int c, int d, int e, int f, in
 
 static inline int IsValidPtrIf(unsigned int p)
 {
-    int a, b, c, d, e, f, g;
+    int a, b, c, d, e, g;
 
     if (p == 0)
         return 0;
-    f = 1;
-    a = f;
-    b = f;
-    c = f;
-    d = f;
-    e = f;
-    g = f;
+    a = 1; b = 1; c = 1; d = 1; e = 1; g = 1;
     if ((p & 0xff000000) != 0x80000000) {
         if ((p & 0xff800000) != 0x81000000) a = 0;
     }
@@ -51,9 +45,7 @@ void *fn_80320520(void *alloc, int a, int b, int c, int d, int e, int f, int g, 
     off3 = (off2 + c * 0x44 + 3) & ~3u;
     off4 = (off3 + d * 4 + 3) & ~3u;
     total = (off4 + e * 0xc + 3) & ~3u;
-    if (alloc != 0) {
-        IsValidPtrIf((unsigned int)alloc);
-    }
+    IsValidPtrIf((unsigned int)alloc);
     *(unsigned int *)g = total;
     if (alloc == 0) {
         fn_803C7660(0, 0, 0);
