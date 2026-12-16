@@ -15,9 +15,7 @@ typedef struct {
     /* 0x3F8 */ char unk3f8[0x8];
     /* 0x400 */ char unk400[0xa60];
     /* 0xE60 */ u32 f_e60;
-    /* 0xE64 */ char unkE64[0x160];
-    /* 0xFC8 */ u8 f_fc8;
-    /* 0xFCC */ char unkfcc[0x16];
+    /* 0xE64 */ char unkE64[0x144];
     /* 0xFA8 */ u32 f_fa8;
     /* 0xFAC */ u8 f_fac;
     /* 0xFAD */ char unkfad[3];
@@ -29,6 +27,8 @@ typedef struct {
     /* 0xFE9 */ u8 f_fe9;
     /* 0xFEA */ u8 f_fea;
     /* 0xFEB */ u8 f_feb;
+    /* 0xFEC */ char unkfec[0x24];
+    /* 0x1010 */ u8 f_1010;
 } Obj801C;
 
 typedef struct {
