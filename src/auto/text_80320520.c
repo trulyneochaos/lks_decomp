@@ -11,6 +11,8 @@ static inline int IsValidPtrIf(unsigned int p)
 {
     int a, b, c, d, e, f, g;
 
+    if (p == 0)
+        return 0;
     f = 1;
     a = f;
     b = f;
