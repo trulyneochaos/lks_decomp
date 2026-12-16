@@ -290,6 +290,37 @@ static inline int IsValidPtrZ(const void *p)
         return 0;
     return 1;
 }
+
+void *fn_802FB0F0_dummy(void);
+#pragma pop
+#pragma push
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_80488FE7[];
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+static inline int IsValidPtrY(const void *p)
+{
+    u32 v = (u32)p;
+    u32 t = v & 0xFF000000;
+    if (t == 0x80000000) goto ok;
+    t = v & 0xFF800000;
+    if (t == 0x7F000000) goto ok;
+    t = v & 0xF8000000;
+    if (t == 0x70000000) goto ok;
+    t = v & 0xF0000000;
+    if (t == 0x40000000) goto ok;
+    t = v & 0xFF800000;
+    if (t == 0x3F000000) goto ok;
+    t = v & 0xF8000000;
+    if (t == 0x30000000) goto ok;
+    t = v & 0xFFFFC000;
+    if (t == 0x20000000) goto ok;
+    return 0;
+ok:
+    return 1;
+}
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma pop
