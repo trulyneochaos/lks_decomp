@@ -172,6 +172,8 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
     unsigned char *hdr;
     unsigned char *info;
     unsigned char *data;
+    StrmBlk *blk;
+    StrmBlkRef *ref;
     int i;
 
     if (*(unsigned int *)(self + 4) == 0)
