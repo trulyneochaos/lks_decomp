@@ -24,7 +24,7 @@ int fn_8020EA58(Parser *p, u8 *s)
 {
     s32 n;
     s32 i;
-    s32 found = 0;
+    s32 found;
     char **t;
     char *cp;
     u8 *q;
