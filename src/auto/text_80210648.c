@@ -11,10 +11,16 @@ static inline float i2f(int v)
         unsigned int w[2];
         double d;
     } c;
+    float f;
+    unsigned int w;
 
     c.w[1] = 0x43300000;
-    c.w[0] = (unsigned int)v ^ 0x80000000;
-    return (float)c.d - (float)lbl_8055C168;
+    w = v ^ 0x80000000;
+    c.w[0] = w;
+    f = (float)c.d;
+    c.w[0] = w;
+    f = f - (float)lbl_8055C168;
+    return f;
 }
 
 void fn_80210648(unsigned char *self)
