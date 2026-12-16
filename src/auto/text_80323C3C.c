@@ -9,12 +9,10 @@ extern unsigned char lbl_804E1840[0x120];
 extern unsigned char lbl_804E17CC[];
 extern unsigned char lbl_80557C30;
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 
 void fn_80323C3C(int *param_1)
 {
     int i;
-    int k;
     unsigned int *t;
     unsigned int *d;
     int ok0, ok1, ok2;
@@ -62,8 +60,14 @@ void fn_80323C3C(int *param_1)
             }
             lbl_804E1840[0x100] |= (unsigned char)mask;
             d = (unsigned int *)(lbl_804E1840 + i * 0x20);
-            for (k = 0; k < 8; k++)
-                d[k] = t[k];
+            d[0] = t[0];
+            d[1] = t[1];
+            d[2] = t[2];
+            d[3] = t[3];
+            d[4] = t[4];
+            d[5] = t[5];
+            d[6] = t[6];
+            d[7] = t[7];
             GXLoadTexObj(t);
             *(unsigned short *)(lbl_804E17CC + i * 4 + 4) = GXGetTexObjWidth(t);
             *(unsigned short *)(lbl_804E17CC + i * 4 + 6) = GXGetTexObjHeight(t);
