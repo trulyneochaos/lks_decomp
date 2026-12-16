@@ -24,7 +24,7 @@ void fn_802F2A88(char *self, char *str, int flag) {
     char *entry;
     char *ctx;
     int hasCmd;
-    Cmd2 cmd;
+    volatile Cmd2 cmd;
     Cmd2 buf;
     int n;
     int nl, nt, ns;
@@ -74,7 +74,9 @@ void fn_802F2A88(char *self, char *str, int flag) {
         nt = 0;
         nl = 0;
         ns = 0;
-        while ((ch = *str), (signed char)ch != 0) {
+        for (;;) {
+            ch = *str;
+            if ((signed char)ch == 0) break;
             if (fn_801CB49C(ch)) {
                 if (ch == 0xa || ch == 0xd) {
                     nt++;
@@ -125,7 +127,7 @@ void fn_802F2A88(char *self, char *str, int flag) {
             }
             *(float *)(self + 0xc) = 0.0f;
             switch (cmd.b) {
-            case 0: break;
+            case 0: *(float *)(self + 0xc) = 0.0f; break;
             case 1: *(float *)(self + 0xc) = 1.0f; break;
             case 2: *(float *)(self + 0xc) = 2.0f; break;
             }
