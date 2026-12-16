@@ -180,21 +180,21 @@ extern "C" int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CD
 #pragma name_mangling off
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
+int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type)
 {
 	int elemNum = 0;
 	int elemIndex = 0;
 
 	for (;;) {
-		int count = mValCount;
+		int count = *(int*)((char*)self + 0x1c);
 		if (!(elemIndex < count)) break;
 		if (!(elemNum < (unsigned int)index)) {
 			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
 			elemIndex = 0;
 		}
-		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
+		if (*(unsigned int*)fn_8029EFF0(elemIndex, *(char**)((char*)self + 0x18), 0x40) == (unsigned int)type) {
 			if ((unsigned int)elemNum == (unsigned int)index) {
-				return (int)fn_8029EFA4(elemIndex, mElemText);
+				return (int)fn_8029EFA4(elemIndex, *(char**)((char*)self + 0x14));
 			}
 			elemNum++;
 		}
