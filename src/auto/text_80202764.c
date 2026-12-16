@@ -7,6 +7,7 @@ typedef struct {
     int kind;
     int *slot;
 } Arg80202764;
+typedef struct { const char *entry[4]; } Tbl80202764;
 
 extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
