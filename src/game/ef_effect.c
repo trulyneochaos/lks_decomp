@@ -1,6 +1,8 @@
 // ef_effect.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 14 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+#define VCALL_CE10(o, off) ((*(void (**)(void *))(*(char **)((char *)(o) + 0x1c) + (off)))(o))
+
 // --- auto/text_8036C230.c
 #pragma push
 #pragma cplusplus on
@@ -63,8 +65,11 @@ extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
         return 0;
     }
     List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(self + 0x24, et);
-    *(unsigned short *)(self + 0x3c) += 1;
-    *(int *)(et + 0xc) = 1;
+    {
+        unsigned short *cnt = (unsigned short *)(self + 0x3c);
+        *cnt += 1;
+        *(int *)(et + 0xc) = 1;
+    }
     *(unsigned short *)(et + 0xe8) += a;
     return et;
 }
