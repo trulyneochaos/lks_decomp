@@ -18,7 +18,7 @@ struct Obj {
     virtual void v28();
     virtual void v2c();
     virtual void v30();
-    virtual void v34();
+    virtual void *v34();
 };
 #pragma cplusplus reset
 
