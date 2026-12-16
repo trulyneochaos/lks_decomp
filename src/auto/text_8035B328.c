@@ -11,7 +11,7 @@ extern float lbl_8055EAD8;
 
 #pragma ppc_ps on
 typedef float fn_8035B328_v2sf __attribute__((mode(V2SF)));
-static inline void fn_8035B328_vsub(Vec4 *out, const Vec4 *a, const Vec4 *b)
+static inline void fn_8035B328_vsub(Vec3x *out, const Vec3x *a, const Vec3x *b)
 {
     out->x = a->x - b->x;
     out->y = a->y - b->y;
