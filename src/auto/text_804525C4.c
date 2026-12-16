@@ -248,8 +248,7 @@ static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 static inline void VEC3ScalePS(Vec3f *out, const Vec3f *in, float s)
 {
     v4f_ps v = *(const v4f_ps *)in;
-    v4f_ps sv = __builtin_shufflevector(v, v, 4, 4, 4, 4);
-    v4f_ps r = v * sv;
+    v4f_ps r = v * s;
     *(v4f_ps *)out = r;
 }
 
@@ -429,9 +428,13 @@ int fn_80452F18(LineVec *a, LineVec *b, float *outT, float *outP)
     VEC3SubPS(&n, &a->n, &b->n);
     {
         Vec3f r;
-        r = n;
+        r.x = n.x;
+        r.y = n.y;
+        r.z = n.z;
         PSVECNormalize(&r.x, &r.x);
-        n = r;
+        n.x = r.x;
+        n.y = r.y;
+        n.z = r.z;
     }
     {
         int res = fn_80452DC4((const LineVec4 *)&n, (const LineVec4 *)b, &t, &u);
