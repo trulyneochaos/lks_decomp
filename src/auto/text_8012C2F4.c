@@ -4,7 +4,7 @@
 
 extern int fn_8018B9C4();
 extern void fn_8012C574();
-extern void fn_8012C2A0();
+extern int fn_8012C2A0();
 extern void fn_8007EC84();
 extern int fn_80317ED0();
 extern int fn_80317D24();
