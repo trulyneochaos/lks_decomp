@@ -29,7 +29,8 @@ typedef struct {
 
 typedef struct {
     u32 count;      /* 0x00 */
-    u8 pad4[0x14 - 4];
+    u16 field_6;    /* 0x06 */
+    u8 pad4[0x14 - 8];
     f32 x, y, z;    /* 0x14 */
     f32 rx, ry, rz; /* 0x20 */
     u8 flags;       /* 0x2c */
