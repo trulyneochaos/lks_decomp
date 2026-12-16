@@ -35,13 +35,17 @@ typedef struct { OSThread_803A1C84 *head; OSThread_803A1C84 *tail; } OSThreadQue
 
 static inline void fillFPUContext_803A1C84(void* context)
 {
-    unsigned int* p = (unsigned int*)((char*)context + 0x1c8);
+    unsigned int* gpr = (unsigned int*)((char*)context + 0x90);
+    unsigned int* fps = (unsigned int*)((char*)context + 0x1c8);
     int i;
 
-    for (i = 0; i < 32; i++) {
-        p[0] = 0xffffffff;
-        p[1] = 0xffffffff;
-        p += 2;
+    for (i = 0; i < 32; i += 2) {
+        gpr[0] = 0xffffffff;
+        gpr[1] = 0xffffffff;
+        fps[0] = 0xffffffff;
+        fps[1] = 0xffffffff;
+        gpr += 2;
+        fps += 2;
     }
 }
 
