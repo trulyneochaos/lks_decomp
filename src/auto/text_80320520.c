@@ -23,11 +23,11 @@ static inline int IsValidPtrIf(unsigned int p)
     if ((p & 0xff000000) != 0x80000000) {
         if ((p & 0xff800000) != 0x81000000) a = 0;
     }
-    if ((p & 0xf8000000) != 0x90000000) b = 0;
-    if ((p & 0xff000000) != 0xc0000000) c = 0;
-    if ((p & 0xff800000) != 0xc1000000) d = 0;
-    if ((p & 0xf8000000) != 0xd0000000) e = 0;
-    if ((p & 0xffffc000) != 0xe0000000) g = 0;
+    if (a && (p & 0xf8000000) != 0x90000000) b = 0;
+    if (b && (p & 0xff000000) != 0xc0000000) c = 0;
+    if (c && (p & 0xff800000) != 0xc1000000) d = 0;
+    if (d && (p & 0xf8000000) != 0xd0000000) e = 0;
+    if (e && (p & 0xffffc000) != 0xe0000000) g = 0;
     if (a && b && c && d && e && g) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C79C, 0x4a, lbl_8048C79C + 0x10, p);
         return 0;
