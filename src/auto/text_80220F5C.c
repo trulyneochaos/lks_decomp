@@ -4,8 +4,7 @@ typedef struct {
     char* name[4];
 } Tbl80220F5C;
 
-#pragma inline_depth 1
-static int nz(int x)
+static inline int nz(int x)
 {
     return (x > 0) | (x < 0);
 }
