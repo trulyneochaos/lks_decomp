@@ -248,8 +248,143 @@ int fn_8028D114(int unused, void *self)
     }
     return value * 0xa000;
 }
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+extern int fn_8028D6BC(char *, void *, unsigned int *, unsigned int);
+extern unsigned int fn_80280390(void *, void *, unsigned int, int);
+extern unsigned int fn_8028203C(void *, void *, unsigned int);
+extern char lbl_804AA1C0[];
+extern char lbl_804AA198[];
+extern char lbl_804AA140[];
+extern char lbl_804AA118[];
+extern char lbl_804AA180[];
+extern char lbl_804AA158[];
+int fn_8028D184(void *obj, void *arc, void *buf, void *length)
+{
+    char *self = obj;
+    unsigned int size = (unsigned int)length;
+    unsigned int info[8], cur, end, next, i;
+    int ok;
+    if (!arc) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x12b, lbl_8047D2B8 + 0x59);
+    if (!buf) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x12c, lbl_8047D2B8 + 0x7d);
+    if ((unsigned int)buf & 3) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x12d, lbl_8047D2B8 + 0x118, buf);
+    if (size < (unsigned int)fn_8028CFBC((int)self, arc)) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x12e, lbl_8047D2B8 + 0x15f);
+    end = (unsigned int)buf + size;
+    cur = (unsigned int)buf;
+    if (!fn_8028D6BC(self, arc, &cur, end)) return 0;
+    next = (fn_80289EEC(arc) * 8 + 4 + cur + 3) & ~3;
+    if ((int)(next - end) > 0) {
+        ok = 0;
+    } else {
+        S8028E1A4 *player = obj;
+        player->a14 = (S8028E1A4_tbl *)cur;
+        cur = next;
+        player->a14->count = fn_80289EEC(arc);
+        for (i = 0; i < player->a14->count; i++) {
+            player->a14->e[i].a = 0;
+            player->a14->e[i].b = 0;
+        }
+        ok = 1;
+    }
+    if (!ok) return 0;
+    if (fn_80289F44(arc, info)) {
+        {
+            unsigned int count = info[0];
+            unsigned int bytes = count * 0x4c0;
+            void *start = (void *)cur;
+            next = (bytes + cur + 3) & ~3;
+            if ((int)(next - end) > 0) {
+                ok = 0;
+            } else {
+                unsigned int allocated;
+                void *volatile mutex;
+                if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA1C0, 0x43, lbl_804AA198);
+                mutex = self + 0x50;
+                OSLockMutex(mutex);
+                allocated = fn_80280390(self + 0x40, start, bytes, 0x4c0);
+                OSUnlockMutex(mutex);
+                if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x1f4, lbl_8047D2B8 + 0x197);
+                cur = next;
+                ok = 1;
+            }
+            if (!ok) return 0;
+        }
+        {
+            unsigned int count = info[2];
+            unsigned int bytes = count * 0x10c0;
+            void *start = (void *)cur;
+            next = (bytes + cur + 3) & ~3;
+            if ((int)(next - end) > 0) {
+                ok = 0;
+            } else {
+                unsigned int allocated;
+                void *volatile mutex;
+                if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA140, 0x43, lbl_804AA118);
+                mutex = self + 0x78;
+                OSLockMutex(mutex);
+                allocated = fn_80280390(self + 0x68, start, bytes, 0x10c0);
+                OSUnlockMutex(mutex);
+                if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x234, lbl_8047D2B8 + 0x197);
+                cur = next;
+                ok = 1;
+            }
+            if (!ok) return 0;
+        }
+        {
+            unsigned int count = info[5];
+            unsigned int bytes = count * 0x240;
+            void *start = (void *)cur;
+            next = (bytes + cur + 3) & ~3;
+            if ((int)(next - end) > 0) {
+                ok = 0;
+            } else {
+                unsigned int allocated;
+                void *volatile mutex;
+                if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA180, 0x43, lbl_804AA158);
+                mutex = self + 0xa0;
+                OSLockMutex(mutex);
+                allocated = fn_80280390(self + 0x90, start, bytes, 0x240);
+                OSUnlockMutex(mutex);
+                if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x214, lbl_8047D2B8 + 0x197);
+                cur = next;
+                ok = 1;
+            }
+            if (!ok) return 0;
+        }
+        {
+            unsigned int count = info[1];
+            unsigned int bytes = count * 0xf8;
+            void *start = (void *)cur;
+            next = (bytes + cur + 3) & ~3;
+            if ((int)(next - end) > 0) {
+                ok = 0;
+            } else {
+                unsigned int allocated;
+                allocated = fn_8028203C(self + 0xb8, start, bytes);
+                if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x254, lbl_8047D2B8 + 0x1c4);
+                cur = next;
+                ok = 1;
+            }
+            if (!ok) return 0;
+        }
+    }
+    if (cur - (unsigned int)buf != (unsigned int)fn_8028CFBC((int)self, arc)) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x155, lbl_8047D2B8 + 0x1f1);
+    *(void **)(self + 0x10) = arc;
+    *(void **)(self + 0xe0) = buf;
+    *(unsigned int *)(self + 0xe4) = size;
+    return 1;
+}
+
 #pragma pop
 
+#pragma cplusplus on
+struct ArchivePlayerLock {
+    void *mutex;
+    ArchivePlayerLock(void *m) : mutex(m) { OSLockMutex(m); }
+    ~ArchivePlayerLock() { OSUnlockMutex(mutex); }
+};
+#pragma cplusplus off
 // --- auto/text_8028D184.c
 #pragma push
 
