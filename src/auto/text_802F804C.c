@@ -19,7 +19,7 @@ static inline void nw4r_ut_CheckPointer(u32 a, int line, int off)
     v4 = 1;
     v5 = 1;
     v6 = 1;
-    if (!((a & 0xffffff00u) == 0x80000000u || (a & 0xfffffe00u) == 0x7f000000u))
+    if ((a & 0xffffff00u) != 0x80000000u && (a & 0xfffffe00u) != 0x7f000000u)
         v1 = 0;
     if (v1 != 0 && (a & 0xf8000000u) != 0x70000000u)
         v2 = 0;
@@ -44,7 +44,9 @@ void *fn_802F804C(void *pAllocator, void *resRes, void **ppv, void *pNode, int f
     char *pTex;
     void *pInfo[3];
 
-    if (*ppv == 0 || *(int *)pNode == 0)
+    if (*ppv == 0)
+        return 0;
+    if (*(int *)pNode == 0)
         return 0;
     n = fn_802F84A8(ppv);
     size = fn_80337004(pNode);
