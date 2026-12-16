@@ -1639,11 +1639,16 @@ void bta_usb_close_evt(int status)
     }
 }
 
+extern unsigned char btu_count_80557428;
+extern int execute_btu_8055742C;
+extern int _btu_g_count_80558388;
+extern int _btu_last_timer_tick_8055838C;
+
 void btu_task_init(void) {
-    btu_count = 1;
-    execute_btu = 1;
-    _btu_g_count = 0;
-    _btu_last_timer_tick = 0;
+    btu_count_80557428 = 1;
+    execute_btu_8055742C = 1;
+    _btu_g_count_80558388 = 0;
+    _btu_last_timer_tick_8055838C = 0;
     btu_init_core();
     BTE_InitStack();
     bta_sys_init();
@@ -1681,20 +1686,20 @@ void btu_task_msg_handler(void)
     void (*callback)(void *);
 
     OSGetTime();
-    _btu_g_count++;
+    _btu_g_count_80558388++;
     GKI_disable();
-    if (execute_btu) {
-        execute_btu = 0;
-        btu_count = 1;
+    if (execute_btu_8055742C) {
+        execute_btu_8055742C = 0;
+        btu_count_80557428 = 1;
     } else {
-        btu_count++;
+        btu_count_80557428++;
         GKI_enable();
         return;
     }
     GKI_enable();
     events = 5;
-    if ((unsigned)_btu_g_count > _btu_last_timer_tick + 500U) {
-        _btu_last_timer_tick = _btu_g_count;
+    if ((unsigned)_btu_g_count_80558388 > _btu_last_timer_tick_8055838C + 500U) {
+        _btu_last_timer_tick_8055838C = _btu_g_count_80558388;
         events |= 0x30;
     }
     while (!idle) {
@@ -1768,7 +1773,7 @@ void btu_task_msg_handler(void)
         if (events & 0x8000)
             break;
     }
-    execute_btu = 1;
+    execute_btu_8055742C = 1;
 }
 
 #pragma push
