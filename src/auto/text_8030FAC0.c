@@ -21,6 +21,6 @@ extern char lbl_80556B38;
 extern float lbl_8055E404;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void *fn_80336D04(void *, const char *);
-extern int fn_80336F78(void *, int);
+extern void *fn_80336F78(void *, int);
 extern void *fn_80327110(void);
 extern void PSMTXConcat(const void *, const void *, void *);
