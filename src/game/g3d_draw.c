@@ -253,7 +253,7 @@ extern void fn_803127EC();
 extern void fn_80312D50();
 extern void fn_80312E84();
 extern unsigned int fn_80312950();
-extern unsigned int fn_80313034();
+extern void fn_80313034();
 extern void fn_803135E8();
 extern void fn_80313548();
 extern void fn_80313584();
