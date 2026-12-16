@@ -5,7 +5,7 @@
 #pragma optimize_for_size on
 extern char lbl_804D846C[];
 extern char lbl_805576E8;
-extern char lbl_8055766F[];
+extern unsigned char lbl_805576EC[4];
 extern char lbl_804D9A30[];
 extern float lbl_80559CC0;
 extern float lbl_80559CC4;
