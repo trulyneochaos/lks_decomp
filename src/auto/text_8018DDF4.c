@@ -5,10 +5,11 @@ extern void *memcpy(void *, const void *, unsigned int);
 
 typedef struct Slot {
     void *ptrs[8];
-    unsigned char pad[0x60];
 } Slot;
 
-void fn_8018DDF4(Slot *self, int idx);
+typedef struct SlotTable {
+    Slot slots[2];
+} SlotTable;
 
 void fn_8018DDF4(Slot *self, int idx)
 {
