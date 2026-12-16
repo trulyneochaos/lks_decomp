@@ -55,6 +55,7 @@ void fn_80361840(char *self, char *info, char *pManager)
     float c;
     char bufA[12];
     char bufB[12];
+    char docpy[12];
 
     if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
           ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
