@@ -26,7 +26,7 @@ struct StateBF {
     unsigned char pending, index;
     float speed;
 };
-struct ParamsBF { int pad[12], mode, rest[34]; };
+struct ParamsBF { int pad[12], mode, rest[34]; ~ParamsBF() {} };
 struct MoveBF;
 extern "C" void fn_80122004(MoveBF *);
 extern "C" void dtor_80122098(MoveBF *, int);
