@@ -555,6 +555,79 @@ int fn_8031E678(char* p)
     return 0;
 }
 
+char *fn_8031E6AC(char *self, void *allocator, char **model, void *world, void *attr,
+                  void *pos, void *normal, void *tex, unsigned int views, unsigned int count)
+{
+    char *info, *other;
+    float bounds[6];
+    int offset, aligned;
+
+    fn_8031ED80(self, allocator);
+    *(float *)(self + 0xdc) = 1.0f;
+    *(float *)(self + 0xe0) = 1.0f;
+    *(float *)(self + 0xe4) = 1.0f;
+    *(char **)self = lbl_804AEE58;
+    *(void **)(self + 0xec) = *model;
+    *(void **)(self + 0xf0) = world;
+    *(void **)(self + 0xf4) = attr;
+    *(void **)(self + 0xf8) = pos;
+    *(void **)(self + 0xfc) = normal;
+    *(void **)(self + 0x100) = tex;
+    self[0x104] = views;
+    self[0x105] = 0;
+    *(unsigned short *)(self + 0x106) = count;
+    *(int *)(self + 0x108) = 0;
+    *(void **)(self + 0x10c) = fn_80336D04(model, lbl_8048C3AC + 0x21b);
+    *(void **)(self + 0x110) = fn_80336D04(model, lbl_8048C3AC + 0x224);
+    *(void **)(self + 0x114) = fn_80336D04(model, lbl_8048C3AC + 0x22c);
+    *(void **)(self + 0x118) = fn_80336D04(model, lbl_8048C3AC + 0x234);
+    *(int *)(self + 0x11c) = 2;
+    *(int *)(self + 0x120) = 0;
+    self[0x124] = 0;
+    self[0x125] = 0;
+    *(short *)(self + 0x126) = 0;
+    *(int *)(self + 0x128) = 0;
+    *(int *)(self + 0x12c) = 0;
+    *(int *)(self + 0x130) = 0;
+    *(int *)(self + 0x134) = 0;
+    *(int *)(self + 0x138) = 0;
+    aligned = !(*(unsigned *)(self + 0xf8) & 31) && !(*(unsigned *)(self + 0xfc) & 31);
+    if (!aligned)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x3f1, lbl_8048C3AC + 0x23c);
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x3f2, lbl_8048C3AC + 0x297);
+    if (*(void **)(self + 0x114))
+        *(unsigned *)(self + 0xcc) &= ~0x20000000;
+    else
+        *(unsigned *)(self + 0xcc) |= 0x20000000;
+    if (*(void **)(self + 0x118))
+        *(unsigned *)(self + 0xcc) &= ~0x40000000;
+    else
+        *(unsigned *)(self + 0xcc) |= 0x40000000;
+    if (*(void **)(self + 0xf8))
+        DCInvalidateRange(*(void **)(self + 0xf8), views * ((count * 48 + 31) & ~31));
+    if (*(void **)(self + 0xfc))
+        DCInvalidateRange(*(void **)(self + 0xfc), views * ((count * 36 + 31) & ~31));
+    if (*(void **)(self + 0x100))
+        DCInvalidateRange(*(void **)(self + 0x100), views * ((count * 48 + 31) & ~31));
+    if (((unsigned char *)GetModelInfo(model))[0x22]) {
+        info = GetModelInfo(model);
+        other = GetModelInfo(model);
+        bounds[0] = *(float *)(info + 0x28);
+        bounds[1] = *(float *)(info + 0x2c);
+        bounds[2] = *(float *)(info + 0x30);
+        bounds[3] = *(float *)(other + 0x34);
+        bounds[4] = *(float *)(other + 0x38);
+        bounds[5] = *(float *)(other + 0x3c);
+        fn_8031F384(self, 0, bounds);
+    }
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498416, 0x72, lbl_804983FC, &lbl_805550CF, &lbl_80556C08);
+    offset = *(int *)(*model + 0x48);
+    *(char **)(self + 0xe8) = offset ? *model + offset : 0;
+    return self;
+}
+
 #pragma cplusplus on
 extern "C" char lbl_804AEE58[];
 extern "C" void dtor_8031EF68(void *, int);
