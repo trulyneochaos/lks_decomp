@@ -139,7 +139,7 @@ typedef struct { unsigned char peer_dev[11]; unsigned char conn_state; unsigned 
 typedef struct { BtaDmPeerDev peer[7]; unsigned char count; } BtaDmActiveLink;
 typedef struct { BtaDmActiveLink device_list; void (*sec_cback)(int, void*); } BtaDmCbHdr;
 extern unsigned char bta_security[];
-extern void bta_dm_compress_cback(int, unsigned int, unsigned int, unsigned char*);
+extern void bta_dm_compress_cback();
 extern unsigned char* lbl_805573EC;
 extern char lbl_804C9144[];
 extern char lbl_804C9180[];
@@ -2424,6 +2424,66 @@ int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c, int d, un
         q += 9;
     }
     return r;
+}
+
+void bta_dm_compress_cback(int event, unsigned int id, unsigned int app_id, unsigned char *bd_addr)
+{
+    unsigned char i;
+    unsigned char j;
+    unsigned char k;
+    unsigned char *e;
+    unsigned char *s;
+    unsigned char *tbl;
+    unsigned int n;
+    unsigned int m;
+    unsigned int cnt;
+    int found;
+
+    if (event == 0) {
+        tbl = lbl_805573EC;
+        n = tbl[1];
+        for (i = 1; i <= n; i++) {
+            e = tbl + i * 3;
+            if (app_id == e[1] || (e[1] == 0xff && id == e[0] && e[2] == 1)) {
+                found = 0;
+                m = tbl[1];
+                cnt = bta_dm_conn_srvcs[0];
+                for (j = 1; j <= m; j++) {
+                    e = tbl + j * 3;
+                    if (e[2] == 2) {
+                        for (k = 0; k < cnt; k++) {
+                            if (bta_dm_conn_srvcs[k * 9 + 7] == e[0]) found = 1;
+                        }
+                    }
+                }
+                if (!found) {
+                    s = bta_dm_compress_srvcs_tbl + (i - 1) * 9;
+                    s[7] = app_id;
+                    s[6] = id;
+                    bdcpy(s, bd_addr);
+                    s[8] = 1;
+                    if (appl_trace_level >= 4) {
+                        ((void (*)(int, char*, int, int, int))LogMsg_3)(0x503, lbl_804C9144, s[7], s[6], s[8]);
+                    }
+                }
+                return;
+            }
+        }
+    } else if (event == 1) {
+        tbl = lbl_805573EC;
+        n = tbl[1];
+        for (i = 1; i <= n; i++) {
+            e = tbl + i * 3;
+            if (app_id == e[1] || (e[1] == 0xff && id == e[0])) {
+                s = bta_dm_compress_srvcs_tbl + (i - 1) * 9;
+                s[8] = 0;
+                if (appl_trace_level >= 4) {
+                    ((void (*)(int, char*, int, int, int))LogMsg_3)(0x503, lbl_804C9180, s[7], s[6], s[8]);
+                }
+                return;
+            }
+        }
+    }
 }
 
 // lbl_805573E8 declared as a pointer below (it holds a pointer to the rm table)
