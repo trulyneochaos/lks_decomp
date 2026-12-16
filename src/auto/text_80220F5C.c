@@ -11,7 +11,7 @@ int nz(int x)
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern const Tbl80220F5C lbl_80475E00;
+extern Tbl80220F5C lbl_80475E00;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char* lbl_80555040;
