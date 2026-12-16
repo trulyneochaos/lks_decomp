@@ -70,7 +70,7 @@ extern int GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern int OSLockMutex();
 extern int OSUnlockMutex();
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_8027CDA8(int);
+extern int fn_8027CDA8();
 #pragma inline off
 void fn_8029EB88(int *dropChannel, int priority, int *player)
 {
