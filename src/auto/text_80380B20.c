@@ -24,8 +24,8 @@ void fn_80380B20(unsigned char *self, unsigned int group, unsigned char *out)
         unsigned int *m8 = (unsigned int *)(m + 8);
         float frame = *(float *)(self + 0x10);
 
-        switch ((int)type) {
-        case 0x4150:
+        switch (type) {
+        case 'AP':
             {
                 int j;
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
