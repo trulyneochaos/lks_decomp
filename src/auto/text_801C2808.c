@@ -16,14 +16,16 @@ static inline int check(void *ptr, const char *file, int line, const char *msg)
 {
     unsigned int self = (unsigned int)ptr;
     int a, b, c, d, e, f, g;
+    int flag;
 
-    f = 1;
-    a = f;
-    b = f;
-    c = f;
-    d = f;
-    e = f;
-    g = f;
+    flag = 1;
+    a = flag;
+    b = flag;
+    c = flag;
+    d = flag;
+    e = flag;
+    f = flag;
+    g = flag;
     if ((unsigned int)((self & 0x7f800000) + 0x80000000) != 0) {
         if ((unsigned int)((self & 0x7f000000) + 0x7f000000) != 0) g = 0;
     }
@@ -49,4 +51,22 @@ static inline int check(void *ptr, const char *file, int line, const char *msg)
         Panic__Q24nw4r2dbFPCciPCce(file, line, msg, ptr);
     }
     return a;
+}
+
+void fn_801C2808(char *self, void *a, void *b)
+{
+    int tmp;
+
+    fn_802CCF64((char *)&tmp + 0);
+    *(int *)(self + 0x3f8) = 0;
+    *(char **)((char *)&tmp + 0xc) = self + 0xd8;
+    fn_802D0680(&tmp, self + 0x10);
+    check(self + 0x10, lbl_804997C6, 0x97, lbl_80499793);
+    check(&tmp, lbl_80499782, 0x98, lbl_80499747);
+    *(void **)(self + 0x70) = &tmp;
+    fn_80068E7C(self + 0x10, b, a);
+    fn_80069088(self + 0x10);
+    ((void (*)(void *))((void *(*)(void *)) * (void **)(*(char **)(self + 0xac) + 0x14))(self + 0x10));
+    ((void (*)(void *)) * (void **)(*(char **)self + 0x38))(self);
+    dtor_802CCFAC(&tmp, -1);
 }
