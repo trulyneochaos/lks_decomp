@@ -35,6 +35,10 @@ static void fn_8010079C_a(char *p, char *q)
     ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
 }
 
+struct VT {
+    char pad[0x104];
+    void (*f104)(char *, u16, int);
+};
 typedef struct Elem Elem;
 struct Elem {
     struct { char pad[0x30]; void (*f30)(Elem *); } *vt;
@@ -55,7 +59,7 @@ void fn_8010079C(char *p)
     fn_8018B8DC(p + 0x94);
     *(int *)(p + 0x9b4) = 0;
     *(unsigned char *)(p + 0xa0) = 0;
-    ((void (*)(char *, int, int))(*(int **)p)[0x104 / 4])(p, 0xc083, 0);
+    ((void (*)(char *, int, int))(*(int **)p)[0x104 / 4])(p, (u16)0xc083, 0);
     *(unsigned char *)(p + 0xa1) = 0;
     *(unsigned char *)(p + 0xa2) = 0;
     fn_80126708(p + 0xa8);
@@ -64,12 +68,12 @@ void fn_8010079C(char *p)
     *(int *)(p + 0xa4) = 0;
     fn_800FBBA4(p + 0x34c);
     *(unsigned char *)(p + 0xbc) = 0;
-    *(float *)(p + 0x984) = lbl_8055A190;
     q = p + 0x364;
     for (i = 0; i < 8; i++, q += 0xc4) {
         fn_8012A2FC(q);
         ((void (*)(char *))(*(int **)q)[0x30 / 4])(q);
     }
+    *(float *)(p + 0x984) = lbl_8055A190;
     fn_800F59EC(p + 0x9b8);
     fn_800A570C(p + 0xa04);
     fn_8009A864(p + 0x988);
