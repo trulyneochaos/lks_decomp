@@ -155,6 +155,123 @@ typedef struct WPADControlBlock_8041 {
 } WPADControlBlock_8041;
 extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
 extern unsigned char* _wpdcb[];
+typedef signed char s8_8041;
+typedef unsigned char u8_8041;
+typedef signed short s16_8041;
+typedef unsigned short u16_8041;
+typedef signed long s32_8041;
+typedef unsigned long u32_8041;
+typedef s32_8041 (*WCBack_8041)(s32_8041, s32_8041);
+typedef struct WCQuery_8041 { u32_8041 dummy; } WCQuery_8041;
+typedef struct WPADInfo_8041x { int dpd; int speaker; int attach; int home; } WPADInfo_8041x;
+typedef struct DPDObject_8041x { s16_8041 x; s16_8041 y; u8_8041 size; u8_8041 traceId; u16_8041 dummy; } DPDObject_8041x;
+typedef struct WPADVec2_8041x { s16_8041 x; s16_8041 y; } WPADVec2_8041x;
+typedef struct WPADAcc_8041x { WPADVec2_8041x acc1g0; WPADVec2_8041x acc1g1; } WPADAcc_8041x;
+typedef struct WPADConfig_8041x {
+    DPDObject_8041x obj[4];
+    WPADAcc_8041x acc_0g;
+    WPADAcc_8041x acc_1g;
+    u8_8041 motor;
+    u8_8041 volume;
+} WPADConfig_8041x;
+typedef struct WPADExtConfig_8041x { u8_8041 data[0x20]; } WPADExtConfig_8041x;
+typedef struct WPADCommand_8041x {
+    u32_8041 command;
+    u8_8041 data[22];
+    u16_8041 len;
+    void *readBuf;
+    u16_8041 readLen;
+    u32_8041 readAddr;
+    void *info;
+    WCBack_8041 callback;
+} WPADCommand_8041x;
+typedef struct WPADCmdQueue_8041x {
+    s8_8041 head;
+    s8_8041 tail;
+    WPADCommand_8041x *cmd;
+    u32_8041 cmdlen;
+} WPADCmdQueue_8041x;
+typedef struct WPADMEMGameInfo_8041x {
+    u16_8041 gameTitle[17];
+    char gameId[4];
+    u8_8041 gameType;
+    u8_8041 checkSum;
+    u8_8041 reserved[8];
+} WPADMEMGameInfo_8041x;
+typedef struct WPADControlBlock_8041x {
+    WPADMEMGameInfo_8041x gameInfo;
+    s32_8041 gameInfoErr[2];
+    u8_8041 prBuf[96];
+    u8_8041 rxBuf[192];
+    WPADCmdQueue_8041x cmdq;
+    WPADCommand_8041x cmds[24];
+    WPADCmdQueue_8041x extq;
+    WPADCommand_8041x exts[12];
+    WPADInfo_8041x infos;
+    WPADInfo_8041x *infoBuf;
+    WPADConfig_8041x conf;
+    WPADExtConfig_8041x extConf;
+    WCBack_8041 resultCallback;
+    WCBack_8041 extensionCallback;
+    WCBack_8041 connectCallback;
+    WCBack_8041 sampleCallback;
+    void *samplingBufs_ptr;
+    u32_8041 bufLatestIndex;
+    u32_8041 bufLength;
+    u32_8041 dataFormat;
+    s32_8041 status;
+    u8_8041 getStatFlag;
+    u8_8041 devType;
+    u8_8041 devMode;
+    s8_8041 dev_handle;
+    WCBack_8041 reqVolCb;
+    u8_8041 rxBufIndex;
+    u8_8041 reqVolume;
+    u8_8041 dpdDummyObjSize;
+    u8_8041 dpdFormat;
+    u8_8041 dpdCommand;
+    u8_8041 audioStop;
+    u8_8041 audioStopCnt;
+    u8_8041 audioFrames;
+    int rumble;
+    int motor;
+    int used;
+    int setup;
+    int oldFw;
+    u8_8041 threadq[0x10];
+    u8_8041 lastUpdateTime[8];
+    u16_8041 diffCountDpd;
+    u16_8041 hystCountDpd;
+    u16_8041 diffCountAcc;
+    u16_8041 hystCountAcc;
+    u16_8041 diffCountfsAcc;
+    u16_8041 hystCountfsAcc;
+    u8_8041 cmdTimer[8];
+    u8_8041 cmdTimeoutAction;
+    u8_8041 isSetStickOrigin;
+    u16_8041 recalibrateCount;
+    u8_8041 key[16];
+    u8_8041 ft[8];
+    u8_8041 sb[8];
+    u8_8041 readBuf[64];
+    void *readBufPtr;
+    u32_8041 readBaseAddr;
+    s32_8041 readError;
+    u16_8041 readLength;
+    u8_8041 keyIdx;
+    u8_8041 radioSense;
+    u16_8041 packetCnt;
+    u8_8041 disconnect;
+    u8_8041 cmdId;
+    WCBack_8041 infoCallback;
+    u8_8041 infoLocked;
+    u8_8041 extEnc;
+    u8_8041 pwrSave;
+    u8_8041 padding2;
+} WPADControlBlock_8041x;
+extern WPADControlBlock_8041x *_wpdcb_x[];
+extern int WPADiPushCommand_x(WPADCmdQueue_8041x *, WPADCommand_8041x);
+extern int IsBusyStream(int);
 extern unsigned char _dev_handle_index[];
 extern const char lbl_804CEF28[];
 extern const char lbl_804CEF40[];
@@ -2978,26 +3095,19 @@ unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void 
     unsigned char *p_uuid1 = (unsigned char *)a;
     unsigned char *p_uuid2 = (unsigned char *)b;
     unsigned char base[16], tmp[16];
-    unsigned char ret = 0;
 
     if (alen == blen) {
         if (alen == 2) {
-            if (p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1])
-                ret = 1;
-            return ret;
+            return p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1];
         }
         if (alen == 4) {
-            if (p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1] && p_uuid1[2] == p_uuid2[2] && p_uuid1[3] == p_uuid2[3])
-                ret = 1;
-            return ret;
+            return p_uuid1[0] == p_uuid2[0] && p_uuid1[1] == p_uuid2[1] && p_uuid1[2] == p_uuid2[2] && p_uuid1[3] == p_uuid2[3];
         }
         return memcmp(p_uuid1, p_uuid2, alen) == 0;
     }
     if (alen > blen) {
         if (blen == 4) {
-            if (p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1])
-                ret = 1;
-            return ret;
+            return p_uuid2[0] == 0 && p_uuid2[1] == 0 && p_uuid2[2] == p_uuid1[0] && p_uuid2[3] == p_uuid1[1];
         }
         memcpy(tmp, p_uuid1, 16);
         memcpy(base, sdp_base_uuid, 16);
@@ -3008,9 +3118,7 @@ unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void 
         return memcmp(tmp, base, 16) == 0;
     }
     if (alen == 4) {
-        if (p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1])
-            ret = 1;
-        return ret;
+        return p_uuid1[0] == 0 && p_uuid1[1] == 0 && p_uuid1[2] == p_uuid2[0] && p_uuid1[3] == p_uuid2[1];
     }
     memcpy(base, p_uuid2, 16);
     memcpy(tmp, sdp_base_uuid, 16);
