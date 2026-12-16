@@ -3056,6 +3056,102 @@ int fn_803B2A50(void)
 }
 
 extern int CurrTiming_80557FD4;
+static inline void VIDisplayPositionToXY_inline(unsigned int hcount, unsigned int vcount, short *x, short *y,
+                                                unsigned int pos, int vmode)
+{
+    unsigned int vctr = *(unsigned short *)(CurrTiming_80557FD4 + 0x18);
+    unsigned int xfb;
+    unsigned int xof;
+
+    if (vmode == 0) {
+        if (pos < vctr) {
+            xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+            xof = *(unsigned short *)(CurrTiming_80557FD4 + 4);
+            if (pos < xof + xfb * 3) {
+                *x = -1;
+                goto final;
+            }
+            if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 8)) {
+                *x = -1;
+                goto final;
+            }
+            *x = (pos - xfb - xof) >> 1;
+            goto final;
+        }
+        pos -= vctr;
+        xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+        xof = *(unsigned short *)(CurrTiming_80557FD4 + 6);
+        if (pos < xof + xfb * 3) {
+            *x = -1;
+            goto final;
+        }
+        if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 0xa)) {
+            *x = -1;
+            goto final;
+        }
+        *x = ((pos - xfb - xof) >> 1) + 1;
+        goto final;
+    }
+    if (vmode == 1) {
+        if (pos >= vctr) {
+            pos -= vctr;
+            xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+            xof = *(unsigned short *)(CurrTiming_80557FD4 + 6);
+            if (pos < xof + xfb * 3) {
+                *x = -1;
+                goto final;
+            }
+            if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 0xa)) {
+                *x = -1;
+                goto final;
+            }
+            *x = (pos - xfb - xof) >> 1;
+            goto final;
+        }
+        xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+        xof = *(unsigned short *)(CurrTiming_80557FD4 + 4);
+        if (pos < xof + xfb * 3) {
+            *x = -1;
+            goto final;
+        }
+        if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 8)) {
+            *x = -1;
+            goto final;
+        }
+        *x = ((pos - xfb - xof) >> 1) + 1;
+        goto final;
+    }
+    if (vmode == 2) {
+        if (pos < vctr) {
+            xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+            xof = *(unsigned short *)(CurrTiming_80557FD4 + 4);
+            if (pos < xof + xfb * 3) {
+                *x = -1;
+                goto final;
+            }
+            if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 8)) {
+                *x = -1;
+                goto final;
+            }
+            *x = (pos - xfb - xof) >> 1;
+            goto final;
+        }
+        pos -= vctr;
+        xfb = *(unsigned char *)(CurrTiming_80557FD4 + 0);
+        xof = *(unsigned short *)(CurrTiming_80557FD4 + 6);
+        if (pos < xof + xfb * 3) {
+            *x = -1;
+            goto final;
+        }
+        if (pos >= vctr - *(unsigned short *)(CurrTiming_80557FD4 + 0xa)) {
+            *x = -1;
+            goto final;
+        }
+        *x = ((pos - xfb - xof) >> 1) + 1;
+    }
+final:
+    *y = hcount - 1;
+}
 unsigned int VIGetCurrentLine(void)
 {
     unsigned int enabled;
