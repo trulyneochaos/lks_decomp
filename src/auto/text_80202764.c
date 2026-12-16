@@ -16,6 +16,7 @@ extern int __fpclassifyf(float);
 extern float FrSqrt__Q24nw4r4mathFf(float);
 extern float PSVECSquareDistance(const float *, const float *);
 extern const float lbl_8055C040;
+extern const float lbl_8055C044;
 extern const float lbl_8055C00C;
 #define lbl_8055C040 (*(volatile float *)&lbl_8055C040)
 extern const char *lbl_80473A48[4];
