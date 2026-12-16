@@ -18,8 +18,6 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3();
-    virtual void v4();
     virtual int check(int id);
     int unk04;
     Node8008FA1C *next;
@@ -41,7 +39,7 @@ extern "C" void fn_8008FA1C(List8008FA1C *self, int id)
 {
     Node8008FA1C *node = (Node8008FA1C *)self->head;
     while (node != 0) {
-        Node8008FA1C *next = (Node8008FA1C *)node->next;
+        Node8008FA1C *next = node->next;
         if ((node->flags & 0x8000) == 0) {
             int r = node->check(id);
             if (r == 0) return;
