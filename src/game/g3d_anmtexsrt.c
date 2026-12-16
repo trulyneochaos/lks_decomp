@@ -944,6 +944,16 @@ extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const cha
 extern char lbl_8048A4CF[];
 extern "C" void fn_8032F1E0(void *self, void *r, float f);
 #pragma cplusplus reset
+#pragma inline_depth off
+static inline int IsValidPtrIf3(const void *p)
+{
+    typedef unsigned long u32;
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_80309B3C.c
