@@ -17,7 +17,7 @@ extern void UnsetRun(char *thread);
 extern int SelectThread(int);
 extern int __OSGetEffectivePriority(char *thread);
 typedef struct OSThread_803A1C84 {
-    char *field_0x00[0xb2];
+    char *field_0x00[0xab];
     unsigned short state;
     unsigned short attr;
     int suspend;
