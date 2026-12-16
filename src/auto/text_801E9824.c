@@ -19,18 +19,18 @@ int fn_801E9824(char *self, int n)
     char buf1[64];
     char buf2[64];
     char buf3[64];
-    void *names0[4];
-    void *names1[4];
-    void *names2[4];
-    void *names3[4];
+    T4 names0;
+    T4 names1;
+    T4 names2;
+    T4 names3;
     if (n < 4) {
         return 1;
     }
     if (*(int *)(self + 0) == 0) {
         a = *(int *)(self + 4);
     } else {
-        *(void **)names0 = *(void **)lbl_804734A0;
-        sprintf(buf0, lbl_8049D6D8, names0[*(int *)(self + 0)], names0[1]);
+        names0 = *(T4 *)&lbl_804734A0;
+        sprintf(buf0, lbl_8049D6D8, names0.p[*(int *)(self + 0)], names0.p[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf0);
         }
@@ -41,8 +41,8 @@ int fn_801E9824(char *self, int n)
     if (*(int *)(self + 8) == 0) {
         b = *(int *)(self + 0xc);
     } else {
-        *(void **)names1 = *(void **)lbl_804734A0;
-        sprintf(buf1, lbl_8049D6D8, names1[*(int *)(self + 8)], names1[1]);
+        names1 = *(T4 *)lbl_804734A0;
+        sprintf(buf1, lbl_8049D6D8, names1.p[*(int *)(self + 8)], names1.p[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf1);
         }
@@ -53,8 +53,8 @@ int fn_801E9824(char *self, int n)
     if (*(int *)(self + 0x10) == 0) {
         c = *(int *)(self + 0x14);
     } else {
-        *(void **)names2 = *(void **)lbl_804734A0;
-        sprintf(buf2, lbl_8049D6D8, names2[*(int *)(self + 0x10)], names2[1]);
+        names2 = *(T4 *)lbl_804734A0;
+        sprintf(buf2, lbl_8049D6D8, names2.p[*(int *)(self + 0x10)], names2.p[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf2);
         }
@@ -65,8 +65,8 @@ int fn_801E9824(char *self, int n)
     if (*(int *)(self + 0x18) == 0) {
         d = *(int *)(self + 0x1c);
     } else {
-        *(void **)names3 = *(void **)lbl_804734A0;
-        sprintf(buf3, lbl_8049D6D8, names3[*(int *)(self + 0x18)], names3[1]);
+        names3 = *(T4 *)lbl_804734A0;
+        sprintf(buf3, lbl_8049D6D8, names3.p[*(int *)(self + 0x18)], names3.p[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf3);
         }
