@@ -27,7 +27,14 @@ struct StateBF {
     float speed;
 };
 struct ParamsBF { int pad[12], mode, rest[34]; };
-struct MoveBF { int data[76]; };
+struct MoveBF;
+extern "C" void fn_80122004(MoveBF *);
+extern "C" void dtor_80122098(MoveBF *, int);
+struct MoveBF {
+    int data[76];
+    MoveBF() { fn_80122004(this); }
+    ~MoveBF() { dtor_80122098(this, -1); }
+};
 extern "C" {
 extern void *lbl_80557568;
 extern char lbl_8046361D[];
@@ -93,7 +100,6 @@ extern "C" int fn_800BF08C(StateBF *s)
             s->pending = 0;
         }
         MoveBF move;
-        fn_80122004(&move);
         fn_801220F4(&move, speed, step);
         fn_8004BDB4(move.data + 11, s->pos);
         VecBF pos;
@@ -105,7 +111,6 @@ extern "C" int fn_800BF08C(StateBF *s)
             fn_800E0880(s->tween, 6, s->rot, rot);
             s->state = 2;
         }
-        dtor_80122098(&move, -1);
         break;
     }
     case 2:
@@ -117,7 +122,6 @@ extern "C" int fn_800BF08C(StateBF *s)
         break;
     case 3: {
         MoveBF move;
-        fn_80122004(&move);
         fn_801220F4(&move, speed, step);
         fn_8004BDB4(move.data + 11, s->pos);
         VecBF pos;
@@ -125,7 +129,6 @@ extern "C" int fn_800BF08C(StateBF *s)
         if (fn_80122328(&move, a, pos, &params, range)) {
             if (++s->index >= 3) s->state = 1;
         }
-        dtor_80122098(&move, -1);
         break;
     }
     }
