@@ -12,7 +12,6 @@ extern "C" void fn_8022AED0(void *, float, float, float, float);
 extern "C" void fn_801C41A4(void *, void *);
 extern "C" void fn_801C2008(void *, void *, int);
 extern char lbl_804A7418[];
-struct Vt8022C8B8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int); };
 extern float lbl_8055C878;
 extern void *lbl_80557A28;
 #pragma cplusplus on
