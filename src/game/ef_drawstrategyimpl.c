@@ -164,6 +164,8 @@ extern void GXSetCoPlanar(int);
 extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetFog(int, float, float, float, float, void*);
+typedef struct { unsigned char r, g, b, a; } GXColor;
+typedef struct { unsigned char r, g, b, a; } GXCol2;
 
 typedef struct {
     unsigned short f_0;      /* 0x0 */
