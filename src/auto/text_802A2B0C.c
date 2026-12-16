@@ -78,7 +78,7 @@ int fn_802A2B0C(unsigned char *self)
         fn_80059AB4();
         fn_8005DC8C();
         fn_8005FE94(0);
-        r = fn_8016CDD8(0x32a4c0 >> 4 << 0);
+        r = fn_8016CDD8(0);
         *(int *)(fn_80169180() + 0x6a50) = r;
         fn_80059AB4();
         fn_8005DC08();
