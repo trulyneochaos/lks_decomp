@@ -27,6 +27,13 @@ extern float lbl_8055CBDC;
 extern float lbl_8055CBE0;
 extern double lbl_8055CB30;
 extern void *jumptable_804A8860[];
+extern void *fn_800AEE70(void);
+extern void *fn_800B3E98(void *base, int id);
+extern void *fn_800EC4AC(void *obj);
+extern float PSVECSquareDistance(const float *a, const float *b);
+extern int fn_801217F0(void *p);
+extern int fn_8012EDDC(void);
+extern void fn_800EC8F4(void *obj, float *out);
 int fn_8025F83C(char *self, void **buf, int n)
 {
     int i;
@@ -51,7 +58,7 @@ int fn_8025F83C(char *self, void **buf, int n)
             fn_800EC8F4(obj, vec);
             f1 = PSVECSquareDistance(vec, (float *)(self + 0x4b4));
             fn_80263D64((float *)&buf8, self, *(unsigned short *)(self + 0x5de));
-            if (buf8[0] != 0 && fn_80231630(&buf8) == 3) {
+            if (buf8[0] != 0 && (unsigned short)fn_80231630(&buf8) == 3) {
                 if (*(int *)((char *)obj + 8) == 2) {
                     if ((unsigned int)*(int *)(self + 0x18) == (unsigned int)fn_801217F0(obj)) {
                         f1 += *(float *)(self + 0x65c) * *(float *)(self + 0x65c);
