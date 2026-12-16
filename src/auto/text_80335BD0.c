@@ -2,9 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
-extern char lbl_80556D28[];
-
-#pragma use_lmw_stmw on
 extern void ResWriteXFCmd(unsigned char *, unsigned short, unsigned int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern const char lbl_8048DE18[];
