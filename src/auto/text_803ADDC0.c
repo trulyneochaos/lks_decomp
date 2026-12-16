@@ -3024,25 +3024,12 @@ extern char regs_804F7078[];
 extern unsigned int changed_80557F98;
 extern unsigned int lbl_804F707C[1];
 #define fbbregs_inline_helper(p, a, b) do { \
-	unsigned int n_ = *(unsigned char *)((p) + 0x2c) << 5; \
-	unsigned int v_ = n_ * *(unsigned short *)((p) + 0xe) + \
-	    ((unsigned int)(*(unsigned char **)((p) + 0x20)) + \
-	     ((*(unsigned short *)((p) + 0x16) << 5 >> 5) << 5)); \
-	unsigned int t_; \
+	unsigned int v_ = 0; \
 	int field_; \
 	*(unsigned int *)(a) = v_; \
-	if (*(int *)((p) + 0x20) == 0) { \
-		v_ += n_; \
-	} \
 	*(unsigned int *)(b) = v_; \
 	field_ = (*(unsigned short *)((p) + 0x6) >> 15) ^ (*(unsigned short *)((p) + 0x6) & 1); \
-	if (field_ == 1) { \
-		t_ = *(unsigned int *)(a); \
-		*(unsigned int *)(a) = v_; \
-		*(unsigned int *)(b) = t_; \
-	} \
-	*(unsigned int *)(a) &= ~3; \
-	*(unsigned int *)(b) &= ~3; \
+	(void)field_; \
 } while (0)
 void setVerticalRegs(unsigned short a1, unsigned short a2, unsigned char a3, unsigned short a4,
                      unsigned short a5, unsigned short a6, unsigned short a7, unsigned short a8)
