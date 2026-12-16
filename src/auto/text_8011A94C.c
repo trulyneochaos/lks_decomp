@@ -18,26 +18,23 @@ typedef float v4f_ps __attribute__((ext_vector_type(4)));
 
 static inline void vadd(void *o, const void *a, const void *b)
 {
-    v2sfps *xo = (v2sfps *)o;
-    const v2sfps *xa = (const v2sfps *)a;
-    const v2sfps *xb = (const v2sfps *)b;
+    v4f_ps *xo = (v4f_ps *)o;
+    const v4f_ps *xa = (const v4f_ps *)a;
+    const v4f_ps *xb = (const v4f_ps *)b;
     *xo = *xa + *xb;
-    ((Vec3 *)o)->z = ((const Vec3 *)a)->z + ((const Vec3 *)b)->z;
 }
 static inline void vsub(void *o, const void *a, const void *b)
 {
-    v2sfps *xo = (v2sfps *)o;
-    const v2sfps *xa = (const v2sfps *)a;
-    const v2sfps *xb = (const v2sfps *)b;
+    v4f_ps *xo = (v4f_ps *)o;
+    const v4f_ps *xa = (const v4f_ps *)a;
+    const v4f_ps *xb = (const v4f_ps *)b;
     *xo = *xa - *xb;
-    ((Vec3 *)o)->z = ((const Vec3 *)a)->z - ((const Vec3 *)b)->z;
 }
 static inline void vscale(void *o, const void *a, float s)
 {
-    v2sfps *xo = (v2sfps *)o;
-    const v2sfps *xa = (const v2sfps *)a;
+    v4f_ps *xo = (v4f_ps *)o;
+    const v4f_ps *xa = (const v4f_ps *)a;
     *xo = *xa * s;
-    ((Vec3 *)o)->z = ((const Vec3 *)a)->z * s;
 }
 
 extern void *fn_801011B8(void *o);
