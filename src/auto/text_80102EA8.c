@@ -10,7 +10,7 @@ extern char lbl_8049717D[];
 extern char lbl_80554F24;
 extern char lbl_805557F8;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern int fn_801031A8(int *);
+int fn_801031A8(int *);
 extern int fn_80103244(int *);
 void fn_80102EA8(int **list, int *out, int *count, int max)
 {
