@@ -398,15 +398,28 @@ static inline void fn_803770D4_lerp(unsigned char *c, char *self, int t)
     c[3] = (unsigned char)((k3 * c3 + 0x80) >> 16);
 }
 
+#pragma push
+#pragma paired on
 #pragma ppc_ps on
 typedef float fn_803770D4_v2sf __attribute__((mode(V2SF)));
-static inline void fn_803770D4_vsub(float *a, const float *b, float *out)
-{
-    *(fn_803770D4_v2sf *)out = *(const fn_803770D4_v2sf *)a - *(const fn_803770D4_v2sf *)b;
-    out[2] = a[2] - b[2];
-}
-#pragma ppc_ps reset
+#pragma pop
 
+static inline void fn_803770D4_sub2(fn_803770D4_v2sf *r, const float *a, const float *b)
+{
+    fn_803770D4_v2sf xy = ((const fn_803770D4_v2sf *)a)[0];
+    fn_803770D4_v2sf pxy = ((const fn_803770D4_v2sf *)b)[0];
+    *r = xy - pxy;
+}
+
+static inline void fn_803770D4_sub1(fn_803770D4_v2sf *r, const float *a, const float *b)
+{
+    fn_803770D4_v2sf z = ((const fn_803770D4_v2sf *)a)[1];
+    fn_803770D4_v2sf pz = ((const fn_803770D4_v2sf *)b)[1];
+    *r = z - pz;
+}
+
+#pragma push
+#pragma paired on
 #pragma ppc_ps on
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
