@@ -4,7 +4,7 @@ typedef struct { unsigned char frame, value0; int value; } Key;
 typedef struct { unsigned short count, pad; float scale, factor, offset; Key keys[1]; } Curve;
 typedef union { int offset; float value; } Track;
 extern const char lbl_8048D120[];
-extern void Panic__Q24nw4r2dbFPCciPCce();
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 float fn_80329F60();
 float fn_80329F6C();
 float fn_80329FC0();
@@ -21,7 +21,7 @@ float fn_803291D4(char *base, Track *track, int constant, float frame)
     Key *first, *last, *key, *next;
     unsigned short count, index;
     float span, delta, size, a, b, c, d, start, end;
-    volatile signed char converted;
+    volatile unsigned char converted;
     int time, initial;
 
     if (constant) return track->value;
@@ -57,7 +57,7 @@ float fn_803291D4(char *base, Track *track, int constant, float frame)
     if (index > curve->count - 1)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, 0x11c, lbl_8048D120 + 0xa5, (double)index, (double)(curve->count - 1));
     key = &curve->keys[index];
-    converted = (signed char)frame;
+    converted = (unsigned char)frame;
     initial = converted;
     time = converted;
     if (initial < key->frame) {
