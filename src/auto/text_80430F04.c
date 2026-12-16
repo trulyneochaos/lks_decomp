@@ -3407,6 +3407,21 @@ static inline unsigned int typecheck(unsigned int *obj, unsigned int *type)
     return 0;
 }
 #pragma pop
+#pragma push
+#pragma cplusplus on
+static inline void fn_80431CE0(void *obj)
+{
+    *(unsigned int *)obj = (unsigned int)lbl_804D1D78;
+    *(unsigned char *)((char *)obj + 0x18) = 0;
+    *(int *)((char *)obj + 0x1c) = 0;
+    *(int *)((char *)obj + 0x20) = lbl_80553FF0[0];
+    *(unsigned char *)((char *)obj + 0x24) = 0;
+    *(int *)((char *)obj + 0x28) = 0;
+    (*(void (**)(void *))(*(unsigned int *)obj + 0xc))(obj);
+    *(unsigned int *)obj = (unsigned int)lbl_804D1D80;
+    *(int *)((char *)obj + 0x2c) = 0;
+}
+#pragma pop
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
