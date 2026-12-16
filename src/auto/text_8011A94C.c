@@ -11,6 +11,7 @@ typedef float v2sfps __attribute__((mode(V2SF)));
 #pragma pop
 typedef struct { v2sfps xy; float z; } __attribute__((aligned(8))) VPadPsa;
 #pragma push
+#pragma ppc_ps on
 #pragma paired on
 typedef float v4f_ps __attribute__((ext_vector_type(4)));
 #pragma pop
