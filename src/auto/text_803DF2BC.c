@@ -5067,15 +5067,3 @@ typedef struct {
 } WUEntry_8042C858;
 extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
 extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
-typedef struct IpcReq2_t { int pad0; int ret; int fd; int pad[7]; int ack; int thr[1]; } IpcReq2_t;
-extern void OSSleepThread(void *);
-extern void IPCiProfQueueReq(void *, int);
-static inline int IpcRespFull_(IpcRespQ_t *q)
-{
-    unsigned n;
-    if (q->b < q->a)
-        n = q->b - q->a;
-    else
-        n = q->b - q->a;
-    return n < 0x10;
-}
