@@ -11,21 +11,19 @@ extern float lbl_8055ED54;
 
 void fn_80380B20(unsigned char *self, unsigned int group, unsigned char *out)
 {
-    char *data = *(char **)(self + 0xc);
-    int *offsets = (int *)(data + *(int *)(data + 0x10));
-    char *entry = data + offsets[group];
+    float *data = *(float **)(self + 0xc);
+    int *offsets = (int *)((char *)data + *(int *)((char *)data + 0x10));
+    char *entry = (char *)data + offsets[group];
     unsigned char *p;
     int i, j;
 
     for (i = 0, p = (unsigned char *)(entry + 0x18); i < *(unsigned char *)(entry + 0x14); i++, p += 4) {
-        int rel = *(int *)p;
-        char *m = entry + rel;
+        char *m = entry + *(int *)p;
         unsigned int *m8 = (unsigned int *)(m + 8);
-        float frame = *(float *)(self + 0x10);
         unsigned int type = *(unsigned int *)m;
+        float frame = *(float *)(self + 0x10);
 
-        switch (type) {
-        case 'AP':
+        if (type == 0x4150) {
             for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                 char *k = m + m8[j];
                 float v;
@@ -43,8 +41,7 @@ void fn_80380B20(unsigned char *self, unsigned int group, unsigned char *out)
                 }
                 *(float *)(out + 0x2c + tgt * 4) = v;
             }
-            break;
-        case 'RL':
+        } else if (type == 0x524c) {
             for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                 char *k = m + m8[j];
                 unsigned short r;
@@ -57,8 +54,7 @@ void fn_80380B20(unsigned char *self, unsigned int group, unsigned char *out)
                 r = (unsigned short)fn_803801A8((float *)(k + *(int *)(k + 8)), frame, *(unsigned short *)(k + 4));
                 out[0xbb] = (out[0xbb] & ~2u) | ((((-r) | (int)r) & 1) << 1);
             }
-            break;
-        case 'RC':
+        } else if (type == 0x5243) {
             for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                 char *k = m + m8[j];
                 float v;
@@ -71,7 +67,6 @@ void fn_80380B20(unsigned char *self, unsigned int group, unsigned char *out)
                 v = fn_80380290((float *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame) + lbl_8055ED54;
                 (*(void (**)(unsigned char *, int, int))(*(char **)out + 0x30))(out, *(unsigned char *)(k + 1), (int)v);
             }
-            break;
         }
     }
 }
