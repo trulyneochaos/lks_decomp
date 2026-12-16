@@ -24,6 +24,17 @@ static inline int fn_802845F4_call10(void *o, char *p)
 extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern "C" void OSLockMutex(void *);
 extern "C" void OSUnlockMutex(void *);
+class UnsafeObj845F4;
+extern UnsafeObj845F4 *fn_dummy845F4();
+class UnsafeObj845F4 {
+public:
+    virtual int fn0();
+    virtual void reserved1();
+    virtual void reserved2();
+    virtual int OnUpdateFrameSoundThread(char *);
+    virtual void reserved4();
+    virtual void OnShutdownSoundThread();
+};
 class SafeObj845F4 {
 public:
     virtual int fn0();
@@ -64,115 +75,104 @@ extern "C" unsigned int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(unsigned int);
 extern "C" void fn_802844D4(char *, char *, void *);
 extern "C" void fn_80286374(char *, int);
+#pragma cplusplus on
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
-void fn_802845F4(char *self, void *obj, unsigned int mask, int a, void *b)
+void fn_802845F4(char *self, SafeObj845F4 *obj, unsigned int mask, int a, void *b)
 {
     int i;
     char *cur;
 
-    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    if (*(unsigned char *)(self + 0xe9) != 0) {
-        char *p = self;
-        if (self != 0) {
-            p = self + 0xdc;
-        }
-        fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
-        *(unsigned char *)(self + 0xe9) = 0;
-    }
-    if (*(unsigned char *)(self + 0xe8) != 0) {
-        char *q = self;
-        if (self != 0) {
-            q = self + 0xd0;
-        }
-        fn_8027D0E8(fn_8027CF48(), q);
-        *(unsigned char *)(self + 0xe8) = 0;
-    }
-    cur = self;
-    for (i = 0; i < 16; i++, cur += 4) {
-        int ok = 0;
-        void *e;
-        OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-        if (i >= 0 && i < 16) {
-            ok = 1;
-        }
-        if (!ok) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
-        }
-        e = (i > 15) ? 0 : *(void **)(cur + 0x11c);
-        if (e == 0) {
-            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-        } else {
-            char *o;
-            void **vt;
-            fn_80286768(*(void **)(cur + 0x11c));
-            o = *(char **)(self + 0x110);
-            vt = *(void ***)o;
-            ((void (*)(void *, void *))vt[4])(o, *(void **)(cur + 0x11c));
-            *(int *)(cur + 0x11c) = 0;
-            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-        }
-    }
-    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    fn_802844D4(self, (char *)a, b);
     {
-        unsigned int saved = OSDisableInterrupts();
-        int c = 0;
-        unsigned int m = mask;
-        while (m != 0) {
-            if (m & 1) {
-                c++;
+        GuardLock845F4 l1;
+        GuardLock845F4 l2;
+        GuardLock845F4 l3;
+
+        if (*(unsigned char *)(self + 0xe9) != 0) {
+            char *p = self;
+            if (self != 0) {
+                p = self + 0xdc;
             }
-            m >>= 1;
+            fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
+            *(unsigned char *)(self + 0xe9) = 0;
         }
-        if (c > fn_802845F4_call0(obj)) {
-            OSRestoreInterrupts(saved);
-            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-            return;
-        }
-        OSRestoreInterrupts(saved);
-    }
-    cur = self;
-    for (i = 0; i < 16 && mask != 0; i++, cur += 4, mask >>= 1) {
-        int id = fn_802845F4_callC(obj, self);
-        if (id == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0xc7, lbl_8047C130 + 0x51);
-        }
-        OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-        if (i > 15) {
-            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-            continue;
-        }
-        *(int *)(cur + 0x11c) = id;
-        fn_80286374((char *)id, i);
-        OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    }
-    {
-        unsigned int saved = OSDisableInterrupts();
-        int c = 0;
-        unsigned int m = mask;
-        while (m != 0) {
-            if (m & 1) {
-                c++;
-            }
-            m >>= 1;
-        }
-        if (c <= fn_802845F4_call0(obj)) {
+        if (*(unsigned char *)(self + 0xe8) != 0) {
             char *q = self;
             if (self != 0) {
                 q = self + 0xd0;
             }
             fn_8027D0E8(fn_8027CF48(), q);
-            *(void **)(self + 0x110) = obj;
-            *(unsigned char *)(self + 0xe8) = 1;
-            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-        } else {
-            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+            *(unsigned char *)(self + 0xe8) = 0;
         }
-        OSRestoreInterrupts(saved);
+        cur = self;
+        for (i = 0; i < 16; i++, cur += 4) {
+            int ok = 0;
+            SafeObj845F4 *e;
+            {
+                GuardLock845F4 l4;
+                if (i >= 0 && i < 16) {
+                    ok = 1;
+                }
+            }
+            if (!ok) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
+            }
+            e = (i > 15) ? 0 : *(SafeObj845F4 **)(cur + 0x11c);
+            if (e == 0) {
+                GuardLock845F4 l5;
+            } else {
+                GuardLock845F4 l6;
+                char *o;
+                void **vt;
+                fn_80286768(*(void **)(cur + 0x11c));
+                o = *(char **)(self + 0x110);
+                vt = *(void ***)o;
+                ((void (*)(void *, void *))vt[4])(o, *(void **)(cur + 0x11c));
+                *(int *)(cur + 0x11c) = 0;
+            }
+        }
+        GuardLock845F4 l7;
+        GuardLock845F4 l8;
+        fn_802844D4(self, (char *)a, b);
+        {
+            unsigned int saved = OSDisableInterrupts();
+            if (countBits(mask) > obj->fn0()) {
+                OSRestoreInterrupts(saved);
+                GuardLock845F4 l9;
+                OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+                return;
+            }
+            OSRestoreInterrupts(saved);
+        }
+        cur = self;
+        for (i = 0; i < 16 && mask != 0; i++, cur += 4, mask >>= 1) {
+            SafeObj845F4 *e = (i > 15) ? 0 : *(SafeObj845F4 **)(cur + 0x11c);
+            if (mask & 1) {
+                e = (SafeObj845F4 *)obj->OnUpdateFrameSoundThread(self);
+                if (e == 0) {
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0xc7, lbl_8047C130 + 0x51);
+                }
+                GuardLock845F4 l10;
+                if (i > 15) {
+                    GuardLock845F4 l11;
+                } else {
+                    *(SafeObj845F4 **)(cur + 0x11c) = e;
+                    fn_80286374((char *)e, i);
+                }
+            }
+        }
+        {
+            unsigned int saved = OSDisableInterrupts();
+            if (countBits(mask) <= obj->fn0()) {
+                char *q = self;
+                if (self != 0) {
+                    q = self + 0xd0;
+                }
+                fn_8027D0E8(fn_8027CF48(), q);
+                *(SafeObj845F4 **)(self + 0x110) = obj;
+                *(unsigned char *)(self + 0xe8) = 1;
+            }
+            OSRestoreInterrupts(saved);
+        }
     }
-    return;
 }
