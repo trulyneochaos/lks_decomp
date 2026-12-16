@@ -1000,6 +1000,10 @@ public:
 };
 extern "C" int fn_8044B7C8(void *, float *, unsigned short, int);
 #pragma cplusplus reset
+typedef struct Dim80449F6CTag Dim80449F6CTag;
+struct Dim80449F6CTag {
+    void **vt;
+};
 int fn_8044BBA4(void *a, float *b, int c, int d)
 {
         int r;
