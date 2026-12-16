@@ -31,7 +31,7 @@ extern int fn_8027CF48();
 extern int fn_8027D0E8();
 extern int fn_8027C6C0();
 extern int fn_8029E474();
-extern int fn_8029E638();
+extern void fn_8029E638(char *);
 #pragma inline off
 void fn_8029E190(char *self)
 {
