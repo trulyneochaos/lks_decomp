@@ -55,7 +55,7 @@ static inline int IsValidPtr5(const void *p)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-struct G3dChild5 {
+struct G3dObj5 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -63,9 +63,6 @@ struct G3dChild5 {
     virtual void v4();
     virtual void v5();
     virtual const char *getName();
-};
-struct G3dObj5 {
-    G3dChild5 *vtbl;
 };
 #pragma cplusplus reset
 #pragma pop
