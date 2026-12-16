@@ -40,13 +40,7 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
     switch (*(int *)(self + 4)) {
     case 0:
     case 1:
-        {
-            Handle8007C450 h;
-            h.v = (int)fn_8007E62C(self);
-            if (h) {
-                fn_803349F8(&h, b, c, d);
-            }
-        }
+        fn_8007E62C(self);
         if (a < 0) {
             int i;
             for (i = 0; i < n; i++) {
