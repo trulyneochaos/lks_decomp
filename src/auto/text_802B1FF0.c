@@ -30,3 +30,67 @@ void dtor_800728BC(void *, short);
 void *memcpy(void *, const void *, unsigned int);
 extern ArgTable *lbl_80557B30;
 extern Vec3 *lbl_80557B38;
+
+static ArgName *find_name(s16 id)
+{
+    unsigned int i;
+
+    for (i = 0; i < lbl_80557B30->count; i++) {
+        if (lbl_80557B30->entries[i].key == id) {
+            return &lbl_80557B30->entries[i].name;
+        }
+    }
+    return 0;
+}
+
+void fn_802B1FF0(int obj, s16 id, Vec3 *src, Handle *out1, Handle *out2, Special *sp)
+{
+    char buf[0x2d4];
+    ArgName *name;
+    unsigned int i;
+
+    fn_802A6824(buf);
+    name = 0;
+    for (i = 0; i < lbl_80557B30->count; i++) {
+        if (lbl_80557B30->entries[i].key == id) {
+            name = &lbl_80557B30->entries[i].name;
+            break;
+        }
+    }
+    if (name) {
+        char *mgr = fn_80059AB4();
+        Vec3 *s = (Vec3 *) (buf + 0x20);
+        Special *spc = (Special *) (buf + 0x268);
+
+        *s = *src;
+        *(s16 *) (buf + 0x224) = id;
+        spc->pos.x = s->x + lbl_80557B38->x;
+        spc->pos.y = s->y + lbl_80557B38->y;
+        spc->pos.z = s->z + lbl_80557B38->z;
+        (void) mgr;
+    }
+    if (1) {
+        char *mgr = fn_80059AB4();
+        char *base = mgr + 0x164c;
+        void *p = 0;
+
+        if (*(u8 *) (mgr + 0x1680) != 0) {
+            p = fn_800733DC(0x2d4, base + 0x10);
+            if (p != 0) {
+                fn_802A6824(buf);
+            } else {
+                fn_8007347C(p, base + 0x10);
+                fn_803C7660(0, 0, 0);
+            }
+        }
+        if (p != 0) {
+            memcpy(p, buf, 0x2d4);
+            fn_8008FBA8(base, p);
+        }
+    }
+    {
+        s16 flag = -1;
+        dtor_8007BE34(buf + 0x94, flag);
+        dtor_800728BC(buf + 0x6c, flag);
+    }
+}
