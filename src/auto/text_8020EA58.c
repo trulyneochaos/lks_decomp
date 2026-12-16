@@ -21,6 +21,7 @@ typedef struct Parser {
     u8 pad1b[1];
 } Parser;
 
+
 int fn_8020EA58(Parser *p, u8 *s)
 {
     s32 n;
