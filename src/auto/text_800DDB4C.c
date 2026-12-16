@@ -30,14 +30,25 @@ extern void fn_8020CF34(void);
 extern void fn_8020D2A0(void *, int, void *, int);
 
 struct Vtbl800DDB4C {
-    char pad[0x14];
+    void (*v00)(void *);
+    void (*v01)(void *);
+    void (*v02)(void *);
+    void (*v03)(void *);
+    void (*v04)(void *);
     void (*v05)(void *);
     void (*v06)(void *);
     void (*v07)(void *);
     void (*v08)(void *);
     void (*v09)(void *);
     void (*v0A)(void *, char *, int);
-    char pad2[0x58];
-    int (*v14)(void *);
-    // (the rest of the vtable is unused here)
+    void (*v0B)(void *);
+    void (*v0C)(void *);
+    void (*v0D)(void *);
+    void (*v0E)(void *);
+    void (*v0F)(void *);
+    void (*v10)(void *);
+    void (*v11)(void *);
+    void (*v12)(void *);
+    void (*v13)(void *);
+    void (*v14)(void *);
 };
