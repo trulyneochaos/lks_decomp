@@ -24,13 +24,29 @@ public:
 };
 #pragma cplusplus reset
 
-typedef struct {
-    int pad0;
-    int pad4;
-    int a;
-    int b;
-    int c;
-} Unk800C4238A;
+#pragma cplusplus on
+class Unk800C4238AVt {
+public:
+    virtual void w000(); virtual void w004(); virtual void w008(); virtual void w00c();
+    virtual void w010(); virtual void w014(); virtual void w018(); virtual void w01c();
+    virtual void w020(); virtual void w024(); virtual void w028(); virtual void w02c();
+    virtual void w030(); virtual void w034(); virtual void w038(); virtual void w03c();
+    virtual void w040(); virtual void w044(); virtual void w048(); virtual void w04c();
+    virtual void w050(); virtual void w054(); virtual void w058(); virtual void w05c();
+    virtual void w060(); virtual void w064(); virtual void w068(); virtual void w06c();
+    virtual void w070(); virtual void w074(); virtual void w078(); virtual void w07c();
+    virtual void w080(); virtual void w084(); virtual void w088(); virtual void w08c();
+    virtual void w090(); virtual void w094(); virtual void w098(); virtual void w09c();
+    virtual void w0a0(); virtual void w0a4(); virtual void w0a8(); virtual void w0ac();
+    virtual void w0b0(); virtual void w0b4(); virtual void w0b8(); virtual void w0bc();
+    virtual void w0c0(); virtual void w0c4(); virtual void w0c8(); virtual void w0cc();
+    virtual int w0d8();
+};
+class Unk800C4238A {
+public:
+    Unk800C4238AVt *vt;
+};
+#pragma cplusplus reset
 
 typedef struct {
     int pad0;
