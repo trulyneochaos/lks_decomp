@@ -282,6 +282,7 @@ public:
     virtual void v3C(AnimLinkNode_80384550 *);
     virtual void v40();
     virtual void v44(void *, int, int);
+    virtual void v48(void *, int, int);
     virtual void v48();
     virtual AnimLinkNode_80384550 *v4C(void *);
     virtual void v50();
