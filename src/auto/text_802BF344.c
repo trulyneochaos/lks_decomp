@@ -41,24 +41,20 @@ extern int atoi(char *);
 extern int OSReport(const char *, ...);
 int fn_802BF344(int a, int b, void *c)
 {
-    char buf[0x100];
+    char buf2[0x38];
     char name[0x44];
-    char buf2[0x14];
-    char pack[0x14];
+    char pack[0x54];
     char entries[0x100];
+    char buf[0x100];
     int len;
-    int pklen;
     int h;
     void *p;
-    void *q;
     int type;
-    int n;
     int i;
     int t0;
 
     len = 0;
     h = 0;
-    fn_80153208();
     sprintf(buf, &lbl_80483DB0[0x1e], fn_80153208());
     if (!fn_8008B0CC(b, buf, &len, &h))
         return 0;
@@ -67,22 +63,20 @@ int fn_802BF344(int a, int b, void *c)
     type = (int)LoadPackage__9CPackFileFPcPvUi(pack, &lbl_80483DB0[0x23], entries, 0x100);
     *(int *)(a + 4) = type;
     p = fn_8007342C(type * 0xc + 0x10, c);
-    q = p;
     if (p != 0)
-        q = __construct_new_array(p, fn_802BEC70, fn_802BF664, 0xc, type);
-    fn_8007351C(q, c);
+        p = __construct_new_array(p, fn_802BEC70, fn_802BF664, 0xc, type);
+    fn_8007351C(p, c);
     fn_803C7660(0, 0, 0);
-    *(void **)a = q;
-    if (q == 0) {
+    *(void **)a = p;
+    if (p == 0) {
         __dt__9CPackFileFv(pack, -1);
         return 0;
     }
     t0 = fn_80073208(c);
     lbl_80557B74 = c;
-    i = 0;
-    while (i < *(int *)(a + 4)) {
+    for (i = 0; i < *(int *)(a + 4); i++) {
         if (*(int *)(entries + i * 0xc) != 0) {
-            lbl_80557B78 = (char *)*(void **)a + i * 0xc;
+            lbl_80557B78 = *(char **)a + i * 0xc;
             if (lbl_80557B82 == 0) {
                 *(void **)&lbl_804E0BD4[0] = &lbl_80483DB0[0x27];
                 *(int *)&lbl_804E0BD4[4] = (int)fn_802BEFD8;
@@ -98,15 +92,12 @@ int fn_802BF344(int a, int b, void *c)
             name[strlen(name) - 4] = 0;
             *(short *)lbl_80557B78 = (short)atoi(name);
             fn_8007D7C8(buf2);
-            fn_800780D4(buf2, lbl_804E0BD4);
+            fn_800780D4(buf2, &lbl_804E0BD4[0]);
             fn_800781B4(buf2, *(void **)(entries + i * 0xc), *(int *)(entries + i * 0xc + 4));
         }
-        i++;
     }
-    fn_80073208(c);
     OSReport(&lbl_80483DB0[0x3d], fn_80073208(c) - t0);
-    fn_80153208();
-    sprintf(buf2, &lbl_80556744[0], fn_80153208());
+    sprintf(buf2, lbl_80556744, fn_80153208());
     if (!fn_8008B0CC(b, buf2, &len, &h)) {
         __dt__9CPackFileFv(pack, -1);
         return 0;
