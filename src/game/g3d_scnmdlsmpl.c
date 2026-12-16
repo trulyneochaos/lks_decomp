@@ -110,6 +110,7 @@ extern void DCStoreRange(void *, unsigned int);
 extern void fn_8030E888(char *, char *, int, int, char *, int, char *, int, int);
 extern void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
 extern void fn_8030D784(char *, char *, int, int, char *, int, char *, int, int);
+static void calcW(char *self);
 #pragma push
 #pragma cplusplus on
 extern "C" void CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(char *, void *);
