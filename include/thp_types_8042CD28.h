@@ -38,6 +38,7 @@ typedef struct _THPFileInfo {
     u8 RST;
     u16 nMCU;
     u16 currMCU;
+    u8 pad6A8[4];
     u8* dLC[3];
 } THPFileInfo;
 
