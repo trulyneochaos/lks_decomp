@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned char u8;
 typedef unsigned int u32;
+typedef int s32;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8048869B[];
 extern void fn_802F4480(void);
@@ -23,11 +24,11 @@ void *fn_802F5228(u8 *self, u32 a, u32 b, void *c, u32 d, void *e, u32 f, void *
     *(void **)self = lbl_804ADC68;
     *(u32 *)(self + 0x18) = f;
     *(u32 *)(self + 0x1c) = d;
-    if (okp(a) == 0)
+    if (!ptrOk2(a))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xd7, lbl_8048869B + 0x245, a);
-    if (okp(b) == 0)
+    if (!ptrOk2(b))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xd8, lbl_8048869B + 0x279, b);
-    if (okp((u32)g) == 0)
+    if (!ptrOk2((u32)g))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0xd9, lbl_8048869B + 0x2b6, g);
     for (i = 0; i < *(u32 *)(self + 0x18); i++)
         ((u32 *)*(u32 *)(self + 0x1c))[i] = 0;
