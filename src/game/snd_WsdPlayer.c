@@ -33,7 +33,7 @@ extern int fn_8027C6C0();
 extern int fn_8029E474();
 extern int fn_8029E638();
 #pragma inline off
-void fn_8029E190(unsigned char *self)
+void fn_8029E190(char *self)
 {
     int a, b, c, active;
     void *chan;
