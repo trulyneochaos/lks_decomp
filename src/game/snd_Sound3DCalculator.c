@@ -31,6 +31,7 @@ extern float PSVECMag(void *);
 extern void fn_802884C0(void *, float, float, float, float, float, float, void *, void *);
 extern float lbl_8055D050;
 extern void fn_80288B14(const V *, float, float *, float *);
+extern void fn_802888D8(const void *, float, float, float, float, float *, float *);
 extern float lbl_8055D0A4;
 extern float lbl_8055D0A8;
 extern float lbl_8055D0AC;
