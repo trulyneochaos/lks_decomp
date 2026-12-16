@@ -8,10 +8,12 @@ static inline float u16_to_float_b(unsigned short v)
         unsigned int w[2];
         double d;
     } c;
+    float f;
 
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - *(const volatile float *)((const char *)&lbl_8055B1A8 + 4);
+    f = (float)c.d;
+    return f - *(const volatile float *)((const char *)&lbl_8055B1A8 + 4);
 }
 
 extern const float lbl_8055B1B0;
@@ -37,10 +39,9 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
 {
     volatile float *position = (volatile float *)0xcc008000;
     volatile unsigned char *color = (volatile unsigned char *)0xcc008000;
-    int m = n + 1;
-    int k = n + 2;
+    int m = n + 2;
+    int k = m - 1;
     unsigned short i;
-    unsigned short m2 = (unsigned short)(n + 1);
     float step, half;
     float x, y;
     float px, py;
@@ -52,8 +53,8 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
     GXSetVtxDesc(11, 1);
     GXSetVtxAttrFmt(7, 9, 1, 4, 0);
     GXSetVtxAttrFmt(7, 11, 1, 5, 0);
-    step = lbl_8055B198 / (float)(unsigned short)k;
-    GXBegin(0xa0, 7, (unsigned short)(m + k));
+    step = lbl_8055B198 / (float)(unsigned short)m;
+    GXBegin(0xa0, 7, (unsigned short)(m + 1));
     *position = lbl_8055B190;
     *position = lbl_8055B1B8;
     *position = lbl_8055B190;
@@ -61,7 +62,7 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
     *color = g;
     *color = b;
     *color = a;
-    for (i = 0; i < m2; i++) {
+    for (i = 0; i < k; i++) {
         fn_804514D0(&x, &y, lbl_8055B19C * (step * u16_to_float_b(i)));
         px = lbl_8055B1A0 * x;
         py = lbl_8055B1A0 * y;
@@ -73,7 +74,7 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
         *color = b;
         *color = a;
     }
-    GXBegin(0xa0, 7, (unsigned short)(m + k));
+    GXBegin(0xa0, 7, (unsigned short)(m + 1));
     *position = lbl_8055B190;
     *position = lbl_8055B1A0;
     *position = lbl_8055B190;
@@ -81,7 +82,7 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
     *color = g;
     *color = b;
     *color = a;
-    for (i = 0; i < m2; i++) {
+    for (i = 0; i < k; i++) {
         fn_804514D0(&x, &y, lbl_8055B19C * (-step * u16_to_float_b(i)));
         px = lbl_8055B1A0 * x;
         py = lbl_8055B1A0 * y;
@@ -93,8 +94,8 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
         *color = b;
         *color = a;
     }
-    GXBegin(0x98, 7, (unsigned short)(m2 * 2));
-    for (i = 0; i < m2; i++) {
+    GXBegin(0x98, 7, (unsigned short)(k * 2));
+    for (i = 0; i < k; i++) {
         fn_804514D0(&x, &y, lbl_8055B19C * (-step * u16_to_float_b(i)));
         px = lbl_8055B1A0 * x;
         py = lbl_8055B1A0 * y;
