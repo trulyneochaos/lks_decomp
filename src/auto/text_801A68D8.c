@@ -23,5 +23,3 @@ void fn_801A68D8(char *p) {
     }
     ((void (**)(char *))p)[4](p);
 }
-typedef unsigned int size_t;
-void *memset(void *, int, size_t);
