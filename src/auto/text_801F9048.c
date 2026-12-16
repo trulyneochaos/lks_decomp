@@ -25,20 +25,47 @@ static inline void argErr(int type)
     OSReport(lbl_80555040);
 }
 
-static inline int getArgI(int type, int ok, int val)
+static inline int getArgI(int* q, int ok)
 {
+    int type = q[0];
     if (type == ok) {
-        return val;
+        return q[1];
     }
     argErr(type);
     return 0;
 }
 
-static inline float getArgF(int type, int ok, float val)
+static inline float getArgF(int* q, int ok)
 {
+    int type = q[0];
     if (type == ok) {
-        return val;
+        return ((float*)q)[1];
     }
     argErr(type);
     return lbl_8055BFC8;
+}
+
+int fn_801F9048(int* p, int n)
+{
+    int* a;
+    int* b;
+    int* c;
+    if (n <= 0 && n >= 4) return 0;
+    a = fn_80122A28(p, n, 4);
+    if (a == 0) return 0;
+    b = fn_800EC870(a, getArgI(p + 2, 0));
+    c = (int*)((char*)b + getArgI(p + 4, 0) * 8);
+    if (c == 0) return 0;
+    switch (c[0]) {
+    case 0:
+        c[1] = getArgI(p, 0);
+        break;
+    case 1:
+        ((float*)c)[1] = getArgF(p, 1);
+        break;
+    case 2:
+        c[1] = getArgI(p, 2);
+        break;
+    }
+    return 1;
 }
