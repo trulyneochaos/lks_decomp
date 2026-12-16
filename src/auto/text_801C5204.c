@@ -70,7 +70,7 @@ void fn_801C5204(Obj801C *self)
     if (p != 0 && *(short *)(p + 0x54) == 0) {
         b = 0;
     }
-    if (self->f_fc8 == 0) {
+    if (*(u8 *)((char *)self + 0xfc8) == 0) {
         a = 0;
         b = 0;
         c = 0;
