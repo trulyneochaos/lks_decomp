@@ -47,7 +47,7 @@ void fn_80285678(char *self)
             *(int *)(self + 0xf8) = *(int *)(self + 0xf8) - 1;
             *(int *)(self + 0x17c) = *(int *)(self + 0x17c) + 1;
         } else {
-            f1 = *(float *)(self + 0xf0) * u32_to_float(*(unsigned char *)(self + 0x106) * *(unsigned short *)(self + 0x108)) / lbl_8055D008;
+            f1 = *(float *)(self + 0xf0) * (float)(*(unsigned char *)(self + 0x106) * *(unsigned short *)(self + 0x108)) / lbl_8055D008;
             if (f1 > lbl_8055CFFC) {
                 f2 = lbl_8055CFF8 / f1;
             } else {
