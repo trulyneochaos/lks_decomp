@@ -42,10 +42,13 @@ static inline void vec3sub(float *dst, const float *a, const float *b)
     ((v2sf *)dst)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
 
-static inline float vec3mag(const float *v)
+static inline void vec3mag_cond(const float *v, float *limit, int *best, int i)
 {
-    register float m = PSVECMag(v);
-    return m;
+    float m = PSVECMag(v);
+    if (m < *limit) {
+        *best = i;
+        *limit = m;
+    }
 }
 #pragma pop
 
