@@ -3,8 +3,8 @@
 
 typedef struct {
     char pad[0x30];
-    unsigned short wrapS;
-    unsigned short wrapT;
+    int wrapS;
+    int wrapT;
     float scaleX;
     float scaleY;
     float rotate;
@@ -13,6 +13,53 @@ typedef struct {
 } PrevTex8035C8C4;
 
 typedef struct {
+    char pad8[8];
+    float scaleS;
+    float scaleT;
+    float transS;
+    float transT;
+    int wrapS;
+    int wrapT;
+    float scaleX;
+    float scaleY;
+    float rotate;
+    float transX;
+    float transY;
+} InnerPrevTex8035C8C4;
+
+typedef struct {
     char pad[0x30];
-    PrevTex8035C8C4 tex[8];
+    InnerPrevTex8035C8C4 tex[8];
+    int aref0;
+    int aref1;
+    unsigned char useColor1;
+    unsigned char useColor2;
+    unsigned char numTexmap;
+    char pad3[1];
+    int texmapMap[8];
+    int texmapMap2[4];
 } DrawStrategyImpl8035C8C4;
+
+extern char __vt__Q34nw4r2ef16DrawStrategyImpl[];
+extern const float lbl_8055EB10;
+extern const float lbl_8055EB14;
+char *__ct__Q34nw4r2ef16DrawStrategyImplFv(char *p)
+{
+    DrawStrategyImpl8035C8C4 *o;
+    int i;
+    float one = lbl_8055EB10;
+    float zero = lbl_8055EB14;
+
+    *(void **)(p + 0) = __vt__Q34nw4r2ef16DrawStrategyImpl;
+    o = (DrawStrategyImpl8035C8C4 *)p;
+    for (i = 0; i < 8; i++) {
+        o->tex[i].wrapS = 0;
+        o->tex[i].wrapT = 0;
+        o->tex[i].scaleX = one;
+        o->tex[i].scaleY = one;
+        o->tex[i].rotate = zero;
+        o->tex[i].transX = zero;
+        o->tex[i].transY = zero;
+    }
+    return p;
+}
