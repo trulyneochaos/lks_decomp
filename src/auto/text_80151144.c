@@ -47,50 +47,46 @@ int fn_80151144(Obj80151144 *self)
 {
     int ret = 0;
     void *p;
-    int k;
 
     fn_8014F390(self);
     p = self->vac;
     switch (self->state88) {
     case 1:
-        k = fn_8015254C(self);
-        if (k == 2) {
+        if ((unsigned int)fn_8015254C(self) == 2) {
             self->state88 = 4;
             self->cnt94 = fn_80072160(lbl_804D846C, lbl_8055A98C);
-        } else if (k == 3) {
+        } else if ((unsigned int)fn_8015254C(self) == 3) {
             float tmp[3];
             void *o = self->v4;
-            VT151144 *vt = *(VT151144 **)o;
-            int kk;
-            vt->f30(o, tmp);
-            o = self->v4;
-            vt = *(VT151144 **)o;
-            kk = vt->f18(o);
-            if (fn_8010B864(tmp, self + 1, (void *)kk)) {
-                float stk[3];
-                fn_80149E58(p);
-                stk[0] = ((float *)(self + 1))[0];
-                stk[1] = ((float *)(self + 1))[1];
-                stk[2] = ((float *)(self + 1))[2];
-                if (self->v4 != 0) {
-                    VT151144 *vt3 = *(VT151144 **)self->v4;
-                    vt3->f2c(self->v4, stk);
+            (*(void (**)(void *, float *))(*(char **)o + 0x30))(o, tmp);
+            {
+                int kk;
+                o = self->v4;
+                kk = (*(int (**)(void *))(*(char **)o + 0x18))(o);
+                if (fn_8010B864(tmp, &self->pos[0], (void *)kk)) {
+                    unsigned int stk[3];
+                    fn_80149E58(p);
+                    stk[0] = self->pos[0];
+                    stk[1] = self->pos[1];
+                    stk[2] = self->pos[2];
+                    if (self->v4 != 0) {
+                        (*(void (**)(void *, void *))(*(char **)self->v4 + 0x2c))(self->v4, stk);
+                    }
+                    if ((unsigned int)fn_8014A7C0(p) == 1) {
+                        fn_8015288C(p);
+                    }
+                    fn_8014F48C(self);
+                    fn_80152840(self);
+                    ret = 1;
                 }
-                if (fn_8014A7C0(p) == 1) {
-                    fn_8015288C(p);
-                }
-                fn_8014F48C(self);
-                fn_80152840(self);
-                ret = 1;
             }
         }
         break;
     case 2:
-        k = fn_80151DB0(self);
-        if (k == 1) {
+        if (fn_80151DB0(self) == 1) {
             ret = 1;
-        } else if (k == 2) {
-            fn_80151444(self, self + 1);
+        } else if (fn_80151DB0(self) == 2) {
+            fn_80151444(self, &self->pos[0]);
         }
         break;
     case 4:
@@ -103,7 +99,7 @@ int fn_80151144(Obj80151144 *self)
         }
         break;
     case 6:
-        if (fn_8014F884(self, ((float *)(self + 1))[3], ((float *)(self + 1))[8])) {
+        if (fn_8014F884(self, *(float *)&self->pos[3], *(float *)&self->pos[8])) {
             ret = 1;
         }
         break;
@@ -119,14 +115,13 @@ int fn_80151144(Obj80151144 *self)
         break;
     case 7:
         {
-            float stk[3];
+            unsigned int stk[3];
             void *o = self->v4;
-            stk[0] = ((float *)(self + 1))[0];
-            stk[1] = ((float *)(self + 1))[1];
-            stk[2] = ((float *)(self + 1))[2];
+            stk[0] = self->pos[0];
+            stk[1] = self->pos[1];
+            stk[2] = self->pos[2];
             if (o != 0) {
-                VT151144 *vt = *(VT151144 **)o;
-                vt->f2c(o, stk);
+                (*(void (**)(void *, void *))(*(char **)o + 0x2c))(o, stk);
             }
         }
         if (self->perm != 0) {
@@ -137,13 +132,11 @@ int fn_80151144(Obj80151144 *self)
         ret = 1;
         break;
     case 0:
-        self->cnt94--;
-        if (p == 0 || fn_80148CFC(p) == 0) {
-            self->cnt94 = 0;
+        --self->cnt94;
+        if (p != 0 && fn_80148CFC(p) != 0) {
+            break;
         }
-        if (self->cnt94 < 1) {
-            self->state88 = 2;
-        }
+        self->cnt94 = 0;
         break;
     }
     if (ret != 0) {
