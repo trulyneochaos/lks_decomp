@@ -31,8 +31,8 @@ typedef struct VM {
         char *p_ = self->unk8 - 8;                                                \
         self->unk8 = p_;                                                         \
         (val) = *(Var *)p_;                                                      \
-        ((Var *)p_)->type = 0;                                                   \
-        ((Var *)p_)->v.i = 0;                                                    \
+        *(int *)(self->unk8) = 0;                                                \
+        *(int *)(self->unk8 + 4) = 0;                                            \
     } while (0)
 
 #define STACK_PUSH(val) do {                                                     \
@@ -56,3 +56,33 @@ typedef struct VM {
             }                                                                    \
         }                                                                        \
     } while (0)
+
+int fn_80075904(VM *self, Var *arg)
+{
+    Var a, b, r;
+
+    if (self->unk8 > (char *)(self->unk0 + *(int *)((char *)self->unk18 + 8) * 2)) {
+        VM_ERROR(lbl_8045F69C + 0xdd);
+    }
+    STACK_POP(a);
+    if (self->unk8 > (char *)(self->unk0 + *(int *)((char *)self->unk18 + 8) * 2)) {
+        VM_ERROR(lbl_8045F69C + 0xdd);
+    }
+    STACK_POP(b);
+    switch (a.type) {
+    case 0:
+        STACK_POP(r);
+        r.v.i = b.v.i - r.v.i;
+        STACK_PUSH(r);
+        break;
+    case 1:
+        STACK_POP(r);
+        r.v.f = b.v.f - r.v.f;
+        STACK_PUSH(r);
+        break;
+    default:
+        VM_ERROR(lbl_8045F69C + 0x12f);
+        break;
+    }
+    return *(int *)((char *)&lbl_8045F54C[arg->type]) + (int)self->unk10;
+}
