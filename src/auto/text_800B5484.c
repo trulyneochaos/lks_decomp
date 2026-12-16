@@ -1,20 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static char *find_entry(char *self, int id)
+static inline int match(char *e, int id)
 {
-    char *e;
-    int i;
-
-    e = *(char **)(self + 0x77e4);
-    for (i = 0; i < 0x1e; i++, e += 0x6c8) {
-        if (*(int *)(e + 0x288) != 0 && id == *(int *)(e + 0x288)) return e;
-    }
-    e = *(char **)(self + 0x77e8);
-    if (e != 0 && id == *(int *)(e + 0x288)) return e;
-    e = *(char **)(self + 0x77ec);
-    if (e != 0 && id == *(int *)(e + 0x288)) return e;
-    return 0;
+    return *(int *)(e + 0x288) != 0 && id == *(int *)(e + 0x288);
 }
 
 extern void *fn_80120E28(void *, int);
