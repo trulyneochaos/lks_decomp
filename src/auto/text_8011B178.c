@@ -37,6 +37,7 @@ void fn_8011B178(char *self)
     int i, j;
     char name[32];
     void *tree;
+    volatile char *sp_c;
     char *entry;
     void *obj;
 
