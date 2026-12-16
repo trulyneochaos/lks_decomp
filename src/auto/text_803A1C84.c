@@ -1699,10 +1699,10 @@ unsigned int fn_803A3210(void)
 }
 
 unsigned int OSGetAlarmUserData();
-void OSResumeThread();
+void OSResumeThread_80557DE0();
 void SleepAlarmHandler(void) {
     OSGetAlarmUserData();
-    OSResumeThread();
+    OSResumeThread_80557DE0();
 }
 
 void OSSleepTicks(long long ticks)
