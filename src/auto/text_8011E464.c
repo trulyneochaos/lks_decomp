@@ -11,6 +11,7 @@ extern void *fn_802D6990(void);
 extern unsigned char fn_802D7200(void *, unsigned int, unsigned int);
 extern unsigned int fn_8012EDDC(void);
 extern int fn_800ECBAC(void *, int);
+#pragma use_lmw_stmw on
 int fn_8011E464(char *self, void *arg)
 {
     unsigned short a;
