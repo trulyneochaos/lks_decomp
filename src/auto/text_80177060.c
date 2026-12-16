@@ -95,12 +95,16 @@ static inline int getArgP(int* q, int ok)
 
 int fn_80177060(int* p, int n)
 {
-    int a = 0, b = 0, c;
+    int a, b, c;
     if (n != 2) return 0;
     getArgR(p, 0, &a, 0);
     getArgR(p + 2, 2, &b, 0);
     c = fn_801C7C0C();
-    c = c ? fn_801C4070(c, a) : 0;
+    if (c != 0) {
+        c = fn_801C4070(c, a);
+    } else {
+        c = 0;
+    }
     if (c == 0) return 0;
     fn_801C2FC8(c, b);
     return 1;
