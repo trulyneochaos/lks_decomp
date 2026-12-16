@@ -29,6 +29,17 @@ extern void fn_802E872C(void);
 extern void fn_80068A54(void *);
 extern void fn_80457FEC(void *, const char *, int);
 extern int fn_80191284(void *);
+static inline float s32_to_float(int v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+
+    c.w[1] = 0x43300000;
+    c.w[0] = (unsigned int)v ^ 0x80000000u;
+    return (float)(c.d - lbl_8055C848);
+}
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
 extern void fn_801AD540(void *);
 extern void fn_801AD5A8(void *);
