@@ -8,6 +8,15 @@ typedef struct {
     float x;
 } WordPair;
 extern unsigned char lbl_805569E8[];
+extern unsigned char lbl_8055B5A3[];
+extern unsigned char lbl_8055B5A4[];
+extern unsigned char lbl_8055B5A5[];
+extern unsigned char lbl_8055B5A6[];
+extern unsigned char lbl_8055B5A7[];
+extern unsigned char lbl_8055B5A8[];
+extern unsigned char lbl_8055B598[];
+extern unsigned char lbl_8055B599[];
+extern unsigned char lbl_8055B59A[];
 extern char lbl_80487B64[];
 extern const float lbl_8055E2F4;
 extern const double lbl_8055E2E0;
