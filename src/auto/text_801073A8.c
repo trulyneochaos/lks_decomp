@@ -18,6 +18,22 @@ struct NoCtor {
     NoCtor() {}
     ~NoCtor() {}
 };
+extern "C" void *fn_8007342C(unsigned int, void *);
+struct CtorObj {
+    CtorObj();
+    ~CtorObj();
+    void *p;
+};
+void *fn_801073A8_post(void **self, void *heap, void *array);
+void *fn_801073A8_post(void **self, void *heap, void *array)
+{
+    if (!array) {
+        fn_8007351C(array, heap);
+        fn_803C7660(0, 0, 0);
+    }
+    *self = array;
+    return array;
+}
 extern "C" void *__end__catch(void *);
 inline void *keepArr(void **p, void *a)
 {
