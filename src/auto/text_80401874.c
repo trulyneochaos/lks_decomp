@@ -325,7 +325,7 @@ extern char *l2cu_find_lcb_by_handle(unsigned short);
 extern void l2c_csm_execute(void *, int, void *);
 extern void l2cu_release_lcb(void *);
 extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
+extern void l2cu_create_conn();
 extern int l2c_link_hci_disc_comp(unsigned short, int);
 extern void rfc_port_timer_start(unsigned char *, int);
 extern void* memcpy(void*, const void*, unsigned long);
