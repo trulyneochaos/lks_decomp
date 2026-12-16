@@ -80,7 +80,7 @@ void fn_8011A94C(char *self, char *a2)
         m = 0xff;
     if (m == 4) {
         fn_800651A8();
-        o = fn_8009AF9C((char *)fn_801011B8(*(void **)(self + 0xaf0)) + 0xcdc, 2);
+        o = fn_8009AF9C(self, 2);
         vadd((Vec4 *)&t3, (const Vec3 *)(self + 0xb40), (const Vec3 *)(self + 0xb4c));
         vscale(&out, &t3, lbl_8055A39C);
         *(float *)(self + 0xbd8) = lbl_8055A360;
