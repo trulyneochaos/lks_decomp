@@ -34,10 +34,10 @@ extern "C" int fn_8009AC98(int *out, char *package, char *file)
 {
   Fn8009AC98Locals locals;
   CPackFile__CPackFile_2((CPackFile *) &locals);
-  if (GetPackageType__9CPackFileFPc((CPackFile *) &locals, package) && LoadPackage__9CPackFileFv((CPackFile *) &locals, (int) file, (int) &locals.entry, 4))
+  if (GetPackageType__9CPackFileFPc((CPackFile *) &locals, package) && LoadPackage__9CPackFileFv((CPackFile *) &locals, (int) file, (int) locals.entry, 4))
   {
-    *(int *) &out[0] = locals.entry[0];
-    *(int *) &out[1] = locals.entry[1];
+    out[0] = locals.entry[0];
+    out[1] = locals.entry[1];
     __dt__9CPackFileFv((CPackFile *) &locals, -1);
     return 1;
   }
