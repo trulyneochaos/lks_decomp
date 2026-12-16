@@ -4034,6 +4034,8 @@ typedef struct _THPFileInfo {
  u8 pad6A8[4];
  u8* dLC[3];
  } THPFileInfo;
+/* 0x6a0: */
+extern u8* dLC_8042CD28[3];
  #endif
 
 extern THPFileInfo* __THPInfo;
