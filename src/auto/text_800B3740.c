@@ -23,11 +23,11 @@ struct Obj800B3740 {
     virtual void v15();
     virtual void v16();
     virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
+    virtual void v18(void *);
+    virtual void v19(void *);
+    virtual void v20(void *);
+    virtual void v21(void *);
+    virtual int v22(void *);
     virtual void v23();
     virtual void v24();
     virtual void v25();
