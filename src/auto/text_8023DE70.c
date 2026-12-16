@@ -4,7 +4,7 @@
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma optimize_for_size off
+#pragma optimize_for_size on
 
 extern char lbl_80477774[];
 extern char lbl_804A7BF0[];
@@ -40,7 +40,7 @@ int fn_8023DE70(char *self, char *file, int len, int arg4)
         return 0;
     }
     size = (len + 0x1f) & ~0x1f;
-    *(char **)(self + 8) = ((void *(*)(void *, int, int))(*(void ***)file)[8])(file, 1, size);
+    *(char **)(self + 8) = ((char *(*)(int, int))(*(char ***)file + 3))(1, size);
     if (*(char **)(self + 8) == 0) {
         OSReport(lbl_80477774 + 0x66, lbl_80477774 + 0x53, 0x53, lbl_804A7BF0, size, lbl_805562C8);
         return 0;
