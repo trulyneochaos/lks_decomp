@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8046E15C[];
+
+typedef struct Tok {
+    char *a;
+    char *b;
+} Tok;
 extern int strncmp(const char *s1, const char *s2, unsigned long n);
 
 static inline int chrp(const char *s, char c)
@@ -20,47 +25,77 @@ int fn_8018F6F4(void *self)
 {
     char *p = *(char **)((char *)self + 4);
     char *q;
-    int mode;
+    char *r;
     int flag;
+    int found;
+    int flag2;
+    int found2;
     int n;
+    int mode;
+    char c;
 
-    *(int *)((char *)self + 8) = 0;
+    *(int *)((char *)self + 12) = 0;
     while (*p != 0) {
-        char c = *p;
-        if (c == ',' || (c == '"' && p[1] == '"' && p[2] == ','))
+        c = *p;
+        if (c == ',' || c == '"' && p[1] == '"' && p[2] == ',') {
             mode = 1;
-        else
+        } else {
             mode = 0;
+        }
         if (mode) {
             while (1) {
-                flag = chrp(lbl_8046E15C, c);
-                if (flag) break;
-                p++;
-                if (p == 0 || *p == 0) break;
+                flag = 0;
+                for (q = lbl_8046E15C; *q != 0; q++) {
+                    if (*q == c) { flag = 1; break; }
+                }
+                if (!flag) {
+                    p++;
+                    if (p == 0) break;
+                    if (*p != 0) continue;
+                }
+                break;
             }
             n = *(int *)((char *)self + 8);
             *(char **)((char *)self + 0xc + n * 8) = p;
             while (1) {
-                flag = chrp(lbl_8046E15C, c);
-                if (!flag) break;
-                p++;
-                if (p == 0 || *p == 0) break;
+                found = 0;
+                for (q = lbl_8046E15C; *q != 0; q++) {
+                    if (*q == c) { found = 1; break; }
+                }
+                if (found) {
+                    p++;
+                    if (p == 0) break;
+                    if (*p != 0) continue;
+                }
+                break;
             }
             *p = 0;
             q = p + 1;
             while (1) {
-                flag = chrp(lbl_8046E15C, c);
-                if (flag) break;
-                q++;
-                if (q == 0 || *q == 0) break;
+                flag2 = 0;
+                for (r = lbl_8046E15C; *r != 0; r++) {
+                    if (*r == c) { flag2 = 1; break; }
+                }
+                if (!flag2) {
+                    q++;
+                    if (q == 0) break;
+                    if (*q != 0) continue;
+                }
+                break;
             }
             n = *(int *)((char *)self + 8);
             *(char **)((char *)self + 0x10 + n * 8) = q;
             while (1) {
-                flag = chrp(lbl_8046E15C, c);
-                if (!flag) break;
-                q++;
-                if (q == 0 || *q == 0) break;
+                found2 = 0;
+                for (r = lbl_8046E15C; *r != 0; r++) {
+                    if (*r == c) { found2 = 1; break; }
+                }
+                if (found2) {
+                    q++;
+                    if (q == 0) break;
+                    if (*q != 0) continue;
+                }
+                break;
             }
             *q = 0;
             p = q + 1;
@@ -71,8 +106,9 @@ int fn_8018F6F4(void *self)
                 if (strncmp(p, lbl_8046E15C + 8, 3) != 0) {
                     if (*p != 0) {
                         p++;
-                        if (*p == '\n')
-                            p++;
+                        if (*p != '\n')
+                            continue;
+                        p++;
                     }
                 }
             }
