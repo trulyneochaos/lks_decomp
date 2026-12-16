@@ -17,3 +17,19 @@ typedef struct Slot {
     char pad[0x20];
     Vtbl *vtbl;
 } Slot;
+#pragma use_lmw_stmw on
+
+int fn_80180C7C(char *self, int idx, char *src, int n)
+{
+    Slot *slot;
+    char *q;
+    if (idx < 0 || idx >= 4)
+        return 0;
+    slot = (Slot *)(self + idx * 0x24 + 0x54);
+    slot->vtbl->alloc(slot, 0);
+    *(void **)(self + idx * 4 + 0xe4) = slot->vtbl->copyout(slot, src, n);
+    memcpy(*(void **)(self + idx * 4 + 0xe4), src, n);
+    q = (char *)fn_80073194((char *)slot);
+    OSReport(lbl_8046D713 + 0xc6, idx, (int)q >> 10, n >> 10);
+    return 1;
+}
