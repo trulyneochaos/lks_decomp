@@ -42,15 +42,13 @@ static inline void push(Machine *this, int ty)
         }
         fn_80077EB8(this, this->unk14 + this->unk10 * 4);
         exit(1);
-        return;
     }
     cur->type = ty;
-    cur++;
-    this->cur = cur;
+    this->cur = cur + 1;
     {
-        int n = cur - this->base;
-        if (*this->unk154 < n) {
-            *this->unk154 = n;
+        Var *c = this->cur;
+        if (*this->unk154 < c - this->base) {
+            *this->unk154 = c - this->base;
         }
     }
 }
