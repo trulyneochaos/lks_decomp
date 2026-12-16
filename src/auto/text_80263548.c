@@ -41,7 +41,7 @@ static inline int has_valid(char *o)
             char *p = fn_800B3E78(fn_800AEE70(), i);
             if (p != 0) {
                 a = vc(o);
-                if (a == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
+                if (vc(p) == a && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
                     found = p;
                     break;
                 }
@@ -54,4 +54,34 @@ static inline int has_valid(char *o)
         ret = 0;
     }
     return ret;
+}
+
+extern "C" void fn_80263548(float *self, char *arg)
+{
+    float out[3];
+    struct V3 { int a, b, c; } tmp;
+    V3 *p;
+    float f;
+    void *r = fn_800B3E98(fn_800AEE70(), *(void **)(arg + 0x214));
+    if (r != 0) {
+        fn_800EC8F4(r, self);
+        return;
+    }
+    if (has_valid(arg)) {
+        fn_80343FE4(&tmp, arg);
+        p = &tmp;
+    } else {
+        tmp = *(V3 *)(arg + 0x644);
+        p = &tmp;
+    }
+    if (has_valid(arg)) {
+        f = fn_80344044(arg);
+    } else {
+        float g = *(float *)(arg + 0x650);
+        f = (lbl_8055CB14 == g) ? lbl_8055CB54 : g;
+    }
+    fn_800ED35C(out, p, f, lbl_8055CB14);
+    self[0] = out[0];
+    self[1] = out[1];
+    self[2] = out[2];
 }
