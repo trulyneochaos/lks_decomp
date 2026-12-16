@@ -90,7 +90,7 @@ void fn_8030502C(unsigned char *self)
     if (!IsValidPtrTop(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x2f7, lbl_80489DFF + 0x12, (const char *)self);
     if (!IsValidPtrTop(*(void **)(self + 0x30)))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x2f8, lbl_80489DFF + 0x5be, (const char *)self);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x2f8, lbl_80489DFF + 0x5be, (char *)self);
     f = ((float *)(self + 0x18))[0];
     for (i = 0; i < *(int *)(self + 0x10); i++) {
         unsigned short idx = ((unsigned short *)*(void **)(self + 0x14))[i];
