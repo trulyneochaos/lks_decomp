@@ -26,8 +26,7 @@ extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *, i
 
 static inline int IsValidAnmObjChr(void *p)
 {
-    u32 a = (u32)p;
-
+        u32 a = (unsigned int)p;
     int f;
     int q9;
     int q8;
