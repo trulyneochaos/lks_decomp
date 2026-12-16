@@ -19,17 +19,17 @@ static inline void nw4r_ut_CheckPointer(u32 a, int line, int off)
     v4 = 1;
     v5 = 1;
     v6 = 1;
-    if (!((a & 0xffffff00u) == 0x80000000u || (a & 0xfffffe00u) == 0x7f000000u))
+    if (!(((a & 0xffffff00u) == 0x80000000u) || ((a & 0xfffffe00u) == 0x7f000000u)))
         v1 = 0;
-    if (v1 != 0 && (a & 0xf8000000u) != 0x70000000u)
+    if (v1 == 0 || (a & 0x1f800000u) != 0x70000000u)
         v2 = 0;
-    if (v2 != 0 && (a & 0xf0000000u) != 0x40000000u)
+    if (v2 == 0 || (a & 0x1f000000u) != 0x40000000u)
         v3 = 0;
-    if (v3 != 0 && (a & 0xf0000000u) != 0x3f000000u)
+    if (v3 == 0 || (a & 0x1f000000u) != 0x3f000000u)
         v4 = 0;
-    if (v4 != 0 && (a & 0xf8000000u) != 0x30000000u)
+    if (v4 == 0 || (a & 0x1f800000u) != 0x30000000u)
         v5 = 0;
-    if (v5 != 0 && (a & 0xffffc000u) != 0x20000000u)
+    if (v5 == 0 || (a & 0x1fffc000u) != 0x20000000u)
         v6 = 0;
     if (v6 != 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, line, lbl_8048869B + off, a);
