@@ -2711,7 +2711,7 @@ void btm_sec_disconnected(unsigned short handle, unsigned short reason)
         }
         *(unsigned short *)(p + 0x18) = 0xffff;
         p[0x7f] = 0;
-        p[0x76] = (unsigned char)(p[0x76] & 0xf0);
+        p[0x76] &= 0xf8;
         p[0x81] = (unsigned char)(p[0x81] >> 7) << 7;
         *(int *)(p + 4) = 0;
     }
