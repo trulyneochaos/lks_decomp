@@ -57,7 +57,7 @@ static inline int IsValidPtr5(const void *p)
 struct G3dObj5;
 typedef const char *(*G3dObj5GetNameFn)(struct G3dObj5 *);
 typedef struct G3dObj5Vtbl {
-    unsigned char pad[0x18];
+    G3dObj5GetNameFn pad[6];
     G3dObj5GetNameFn getName;
 } G3dObj5Vtbl;
 typedef struct G3dObj5 {
@@ -127,7 +127,7 @@ void fn_802FA544(u8 *self)
     SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 0);
 }
 
-int fn_802FA694(unsigned char *self, unsigned char *arg1, unsigned char *arg2)
+int fn_802FA694(G3dObj5 *self, unsigned char *arg1, G3dObj5 *arg2)
 {
     const char *name1;
     const char *name2;
@@ -135,8 +135,8 @@ int fn_802FA694(unsigned char *self, unsigned char *arg1, unsigned char *arg2)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x5a, lbl_80488FE7 + 0xf, self);
     if (!IsValidPtr5(arg2))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x5b, lbl_80488FE7 + 0x82, arg2);
-    name1 = (*(const char *(*)(unsigned char *))(*(void ***)self + 6))(self);
-    name2 = (*(const char *(*)(unsigned char *))(*(void ***)arg2 + 6))(arg2);
+    name1 = self->vtbl->getName(self);
+    name2 = arg2->vtbl->getName(arg2);
     Warning__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x61, lbl_80488FE7 + 0xb5, arg1, arg2, name1, name2);
     return 0;
 }
@@ -325,6 +325,36 @@ void fn_802FB988(unsigned char *self)
         fn_802F89E0(p, p[1] * lbl_80556A68 + p[0]);
         if (*(int *)(self + 0x30) != 0)
             fn_802FC0EC(self);
+    }
+}
+
+extern void fn_8032BBDC(float *p, u32 a, float b);
+void fn_802FC0EC(unsigned char *self)
+{
+    float f;
+    int i;
+    int ok;
+
+    ok = 1;
+    if (!((((u32)self & 0xFF000000) == 0x80000000) ||
+          (((u32)self & 0xFF800000) == 0x81000000) ||
+          (((u32)self & 0xF8000000) == 0x90000000) ||
+          (((u32)self & 0xFF000000) == 0xC0000000) ||
+          (((u32)self & 0xFF800000) == 0xC1000000) ||
+          (((u32)self & 0xF8000000) == 0xD0000000) ||
+          (((u32)self & 0xFFFFC000) == 0xE0000000))) {
+        ok = 0;
+    }
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2fa, lbl_80488FE7 + 0xf, self);
+    if (!IsValidPtr(*(void **)(self + 0x30)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2fb, lbl_80488FE7 + 0x637);
+    f = *(float *)(self + 0x18);
+    for (i = 0; i < *(int *)(self + 0x10); i++) {
+        u16 idx = ((u16 *)*(void **)(self + 0x14))[i];
+        if (!(idx & 0x8000)) {
+            fn_8032BBDC((float *)(self + 0x2c), idx & 0x3fff, f);
+        }
     }
 }
 
