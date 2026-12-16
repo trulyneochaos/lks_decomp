@@ -631,7 +631,7 @@ extern int Si_804C87B8[];
 volatile unsigned int __SIRegs_[64] : 0xCD006400;
 extern unsigned int Type_804C87D0[4];
 extern long long TypeTime_8050D630[4];
-extern void GetTypeCallback(void);
+extern void GetTypeCallback(int chan, unsigned int type);
 extern long long __OSGetSystemTime(void);
 extern int SITransfer(int, void *, unsigned, void *, unsigned, void *, long long);
 typedef struct { unsigned short v[3]; } SI_XYEntry;
@@ -778,6 +778,38 @@ int SITransfer(int chan, void *out, unsigned outLen, void *in, unsigned inLen, v
     OSRestoreInterrupts(level);
     return 1;
 }
+
+unsigned int SIGetType(int chan)
+{
+    static unsigned int cmdTypeAndStatus = 0;
+    unsigned int type;
+    int enabled;
+    long long diff;
+    enabled = OSDisableInterrupts();
+    type = Type_804C87D0[chan];
+    diff = __OSGetSystemTime() - TypeTime_8050D630[chan];
+    if (Si_804C87B8[1] & (0x80 >> chan)) {
+        if (type != 8) {
+            TypeTime_8050D630[chan] = __OSGetSystemTime();
+            OSRestoreInterrupts(enabled);
+            return type;
+        }
+        Type_804C87D0[chan] = type = 0x80;
+    } else if (diff <= (long long)((*(unsigned int *)0x800000F8 / 4 / 1000) * 50) && type != 8) {
+        OSRestoreInterrupts(enabled);
+        return type;
+    } else if (diff <= (long long)((*(unsigned int *)0x800000F8 / 4 / 1000) * 75)) {
+        Type_804C87D0[chan] = type = 0x80;
+    } else {
+        Type_804C87D0[chan] = type = 0x80;
+        TypeTime_8050D630[chan] = __OSGetSystemTime();
+        SITransfer(chan, &cmdTypeAndStatus, 1, &Type_804C87D0[chan], 3, GetTypeCallback,
+                   (long long)((*(unsigned int *)0x800000F8 / 4 / 125000 * 65) / 8));
+    }
+    OSRestoreInterrupts(enabled);
+    return type;
+}
+
 extern unsigned int SISetXY(unsigned int x, unsigned int y);
 void SISetSamplingRate(void* p)
 {
