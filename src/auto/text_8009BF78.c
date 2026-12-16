@@ -25,7 +25,6 @@ extern void fn_80072780(void *a, void *b);
 extern void fn_8004BDB4(void *dst, void *src);
 extern void fn_80310628(void *m, float a, float b, float c, float d, float e, float f);
 extern void fn_803106FC(void *p, float a, float b, float c, float d);
-extern void fn_803106FC(void *p, float a, float b, float c, float d);
 extern void fn_801BBF80(void *self, float f);
 extern float fn_801BBF3C(void *self);
 extern void fn_801BBF3C_wrap(void);
