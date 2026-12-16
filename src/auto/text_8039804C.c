@@ -461,8 +461,8 @@ struct OSAlarm {
     long long fire;
     OSAlarm* prev;
     OSAlarm* next;
-    long long period;
-    long long start;
+    unsigned long long period;
+    unsigned long long start;
 };
 
 extern long long __OSTimeToSystemTime(long long time);
@@ -1523,27 +1523,22 @@ void* OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align)
 
 int __AIClockInit(int in) {
     volatile unsigned int* aiRegs = (volatile unsigned int*)0xcc006800;
-    unsigned int counter = in & 0xf;
     unsigned int start;
-    unsigned int divisor;
+    unsigned int length;
 
-    aiRegs[0x180/4] = (aiRegs[0x180/4] & 0xffffff00) | (counter << 8);
+    aiRegs[0x180/4] = (aiRegs[0x180/4] & 0xffffff00) | (in << 8);
     aiRegs[0x180/4] &= ~0x100;
     aiRegs[0x1d0/4] = aiRegs[0x1d0/4] & ~0x3;
 
     start = OSGetTick();
-    divisor = (*(volatile unsigned int*)0x800000f8 >> 2) / 277;
-    while ((OSGetTick() - start) / divisor < 100) {}
-
-    aiRegs[0x1cc/4] = aiRegs[0x1cc/4] & ~0x3ff;
+    length = 0;
+    while (length < 100) {
+        length = (OSGetTick() - start) / ((*(volatile unsigned int*)0x800000f8 >> 2) / 277);
+    }
     if (in == 0) {
-        aiRegs[0x1cc/4] |= 0xfc0;
-        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0x7f800) | 0x464;
+        aiRegs[0x1cc/4] = (((aiRegs[0x1cc/4] & ~0x3ff) | 0xfc0) & 0xfff8043f) | 0x4640000;
     } else {
-        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0x3ff) | 0xffc0;
-        aiRegs[0x1cc/4] &= ~0x3f;
-        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0xf) | 0xe;
-        aiRegs[0x1cc/4] = (aiRegs[0x1cc/4] & ~0x3ffff) | 0x4b0;
+        aiRegs[0x1cc/4] = ((((aiRegs[0x1cc/4] & ~0x3ff) | 0xffc0) & ~0x3f) | 0xe) & 0xfffc03ff | 0x4b00000;
     }
     return 0;
 }
@@ -2075,6 +2070,7 @@ void OSInitContext(unsigned char* ctx, unsigned int srr0, unsigned int gpr1)
     OSClearContext(ctx);
 }
 
+const char *volatile OSReport_fmt_placeholder;
 void OSDumpContext(OSContext *ctx)
 {
     int i;
