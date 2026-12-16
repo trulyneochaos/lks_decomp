@@ -3,8 +3,16 @@
 struct AllocVt { char pad[0x20]; void *(*v0c)(void *, unsigned int); };
 struct PackHdr { int count; char pad[0x24]; int a; int b; };
 #pragma cplusplus on
-#include "DecoPoco/CPackInfo.hpp"
-#include "DecoPoco/CPackFile.hpp"
+class CPackFile;
+class CPackInfo {
+public:
+    struct PackFileHeader { int HeaderOffset; int FileSize; int HeaderSize; char Name[20]; char FileData[]; };
+    struct PackFile { char Magic[32]; PackFileHeader *FilePackHeader; };
+    class PackHeaderAccess {
+    public:
+        void *Header;
+    };
+};
 extern "C" int fn_801BB0A0(char *, int);
 extern "C" void __ct__9CPackInfoFv(void *);
 extern "C" void __dt__9CPackInfoFv(void *, int);
