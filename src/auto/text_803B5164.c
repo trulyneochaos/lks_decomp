@@ -254,7 +254,7 @@ typedef struct {
     unsigned short state;
     unsigned short type;
     AXPBMIX_T mix;
-    unsigned char pad[0x30];
+    unsigned char pad[0xd6 - 0x44];
     unsigned short remote;
     unsigned short rmtMixerCtrl;
     unsigned short rmtMix[16];
