@@ -3372,6 +3372,8 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
 void *fn_80431BE0(unsigned char *obj);
 void *fn_80431CD0(unsigned char *obj, int owned);
 void *fn_80431CE0(unsigned char *obj);
+extern unsigned int lbl_80554210[];
+extern unsigned int lbl_80554220[];
 void calc__Q310homebutton3gui7ManagerFv(unsigned char* self)
 {
     unsigned int i;
@@ -5806,15 +5808,11 @@ void fn_8043CFF0(unsigned char **self, void *manager, int arg)
 }
 
 void fn_8043D0F0(char *self, char *arg) {
-    char *tbl;
-    char *idx;
     char *obj;
     char *e;
     unsigned short i;
-    tbl = *(char **)(self + 0xc);
-    idx = tbl + *(int *)(tbl + 0x10);
-    for (i = 0; i < *(unsigned short *)(tbl + 0xe); i++) {
-        obj = arg + *(int *)(idx + i * 4);
+    for (i = 0; i < *(unsigned short *)(*(char **)(self + 0xc) + 0xe); i++) {
+        obj = arg + *(int *)((*(char **)(self + 0xc) + *(int *)(*(char **)(self + 0xc) + 0x10)) + i * 4);
         if (*(unsigned char *)(obj + 0x15) != 1)
             continue;
         if (EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(arg + 4) == 0)
