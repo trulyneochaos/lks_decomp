@@ -30,7 +30,7 @@ typedef struct Machine {
 
 static inline void push(Machine *this, int ty, int val)
 {
-    Var v;
+    Var v; Var v2; Var v3;
     Var *cur;
 
     if ((char *)this->sp + this->unk18 * 8 < (char *)this->cur) {
