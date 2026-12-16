@@ -20,59 +20,57 @@ static inline float i2f(int v)
     }
 }
 
+static inline double u2d(unsigned int v, double c)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } cvt;
+
+    cvt.w[1] = 0x43300000;
+    cvt.w[0] = v ^ 0x80000000;
+    return cvt.d - c;
+}
+
 void fn_80210FB0(unsigned char *self)
 {
     int n = *(int *)(self + 0x110);
     int k = *(int *)(self + 0x114);
 
     if (k == n / 3) {
-        float a = *(float *)(self + 0xcc);
-        float b = *(float *)(self + 0xd0);
-        float c = *(float *)(self + 0xd4);
-        float d = *(float *)(self + 0xd8);
-        float e = *(float *)(self + 0xdc);
-        float f = *(float *)(self + 0xe0);
-        float g = *(float *)(self + 0xe4);
-        float h = *(float *)(self + 0xe8);
-        float j = *(float *)(self + 0xec);
-        float l = *(float *)(self + 0xf0);
-        float m = *(float *)(self + 0xf4);
-        float o = *(float *)(self + 0xf8);
-        float p = *(float *)(self + 0x10c);
-
-        *(float *)(self + 0x84) = a;
-        *(float *)(self + 0x88) = b;
-        *(float *)(self + 0x8c) = c;
-        *(float *)(self + 0x6c) = a;
-        *(float *)(self + 0x70) = b;
-        *(float *)(self + 0x74) = c;
-        *(float *)(self + 0x90) = d;
-        *(float *)(self + 0x94) = e;
-        *(float *)(self + 0x98) = f;
-        *(float *)(self + 0x78) = d;
-        *(float *)(self + 0x7c) = e;
-        *(float *)(self + 0x80) = f;
-        *(float *)(self + 0xb4) = g;
-        *(float *)(self + 0xb8) = h;
-        *(float *)(self + 0xbc) = j;
-        *(float *)(self + 0x9c) = g;
-        *(float *)(self + 0xa0) = h;
-        *(float *)(self + 0xa4) = j;
-        *(float *)(self + 0xc0) = l;
-        *(float *)(self + 0xc4) = m;
-        *(float *)(self + 0xc8) = o;
-        *(float *)(self + 0xa8) = l;
-        *(float *)(self + 0xac) = m;
-        *(float *)(self + 0xb0) = o;
-        *(float *)(self + 0x108) = p;
-        *(float *)(self + 0x104) = p;
+        *(float *)(self + 0x84) = *(float *)(self + 0xcc);
+        *(float *)(self + 0x88) = *(float *)(self + 0xd0);
+        *(float *)(self + 0x8c) = *(float *)(self + 0xd4);
+        *(float *)(self + 0x6c) = *(float *)(self + 0xcc);
+        *(float *)(self + 0x70) = *(float *)(self + 0xd0);
+        *(float *)(self + 0x74) = *(float *)(self + 0xd4);
+        *(float *)(self + 0x90) = *(float *)(self + 0xd8);
+        *(float *)(self + 0x94) = *(float *)(self + 0xdc);
+        *(float *)(self + 0x98) = *(float *)(self + 0xe0);
+        *(float *)(self + 0x78) = *(float *)(self + 0xd8);
+        *(float *)(self + 0x7c) = *(float *)(self + 0xdc);
+        *(float *)(self + 0x80) = *(float *)(self + 0xe0);
+        *(float *)(self + 0xb4) = *(float *)(self + 0xe4);
+        *(float *)(self + 0xb8) = *(float *)(self + 0xe8);
+        *(float *)(self + 0xbc) = *(float *)(self + 0xec);
+        *(float *)(self + 0x9c) = *(float *)(self + 0xe4);
+        *(float *)(self + 0xa0) = *(float *)(self + 0xe8);
+        *(float *)(self + 0xa4) = *(float *)(self + 0xec);
+        *(float *)(self + 0xc0) = *(float *)(self + 0xf0);
+        *(float *)(self + 0xc4) = *(float *)(self + 0xf4);
+        *(float *)(self + 0xc8) = *(float *)(self + 0xf8);
+        *(float *)(self + 0xa8) = *(float *)(self + 0xf0);
+        *(float *)(self + 0xac) = *(float *)(self + 0xf4);
+        *(float *)(self + 0xb0) = *(float *)(self + 0xf8);
+        *(float *)(self + 0x108) = *(float *)(self + 0x10c);
+        *(float *)(self + 0x104) = *(float *)(self + 0x10c);
     }
     {
         int n2 = *(int *)(self + 0x110);
         int k2 = *(int *)(self + 0x114);
 
         if (k2 == n2 / 3 + 1) {
-            float z = i2f(n2);
+            float z = i2f(*(int *)(self + 0x110));
             float d0 = *(float *)(self + 0x24) - *(float *)(self + 0xc);
             float d1 = *(float *)(self + 0x28) - *(float *)(self + 0x10);
             float d2 = *(float *)(self + 0x2c) - *(float *)(self + 0x14);
