@@ -172,16 +172,43 @@ int CDPMenuKingdomPlanDataBase::GetKingsomPlanElementNameType(int index, int typ
 	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x114, lbl_804AD064, index, type);
 	return 0;
 }
+
+#pragma push
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
+{
+	int elemNum = 0;
+	int elemIndex = 0;
+
+	for (;;) {
+		int count = mValCount;
+		if (!(elemIndex < count)) break;
+		if (!(elemNum < (unsigned int)index)) {
+			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
+			elemIndex = 0;
+		}
+		if (*(unsigned int*)fn_8029EFF0(elemIndex, mVal, 0x40) == (unsigned int)type) {
+			if ((unsigned int)elemNum == (unsigned int)index) {
+				return (int)fn_8029EFA4(elemIndex, mElemText);
+			}
+			elemNum++;
+		}
+		elemIndex++;
+	}
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084_img, index, type);
+	return 0;
+}
+#pragma pop
+
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 extern "C" int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type);
-extern "C" int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type);
-#pragma push
+int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type)
+{
 #pragma name_mangling off
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type)
-{
 	int elemNum = 0;
 	int elemIndex = 0;
 
@@ -203,7 +230,6 @@ int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdo
 	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084_img, index, type);
 	return 0;
 }
-#pragma pop
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementImageType(int index, int type)
 {
 #pragma optimize_for_size off
