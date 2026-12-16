@@ -41,6 +41,12 @@ static inline void vec3sub(float *dst, const float *a, const float *b)
     ((v2sf *)dst)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
     ((v2sf *)dst)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
+
+static inline float vec3mag(const float *v)
+{
+    register float m = PSVECMag(v);
+    return m;
+}
 #pragma pop
 
 typedef union {
@@ -56,11 +62,10 @@ void fn_80226450(char *self, char *arg)
     char *h;
     char *sm;
     void *hdl;
-    float rect[4];
+    V4 rect;
     V3 pos;
     V4 r2;
-    float d[3];
-    V3 a, b;
+    V3 d, a, b;
     float *p;
     int i, best;
     float f31;
@@ -75,7 +80,7 @@ void fn_80226450(char *self, char *arg)
     fn_80058C04(h, 0);
     fn_80310564(&hdl, lbl_8055C74C, lbl_8055C720, lbl_8055C750, lbl_8055C738);
     sm = fn_80056288();
-    (*(void (**)(char *, float *)) (*(char **)sm + 0x18))(sm, rect);
+    (*(void (**)(char *, void *))(*(char **)sm + 0x18))(sm, &rect);
     if (!lbl_80557A18) {
         lbl_804DF618[0] = lbl_8055C758;
         lbl_804DF618[1] = lbl_8055C75C;
@@ -101,16 +106,16 @@ void fn_80226450(char *self, char *arg)
     best = -1;
     p = lbl_804DF618;
     for (i = 0; i < 6; i++) {
-        vec3sub(d, p, rect);
-        if (PSVECMag(d) < f31) {
+        vec3sub((float *)&d, p, (const float *)&rect);
+        if (PSVECMag(&d) < f31) {
             best = i;
-            f31 = PSVECMag(d);
+            f31 = PSVECMag(&d);
         }
         p += 3;
     }
-    a.x = rect[0];
-    a.y = rect[1];
-    a.z = rect[2];
+    a.x = rect.x;
+    a.y = rect.y;
+    a.z = rect.z;
     b.x = lbl_8055C700;
     b.y = lbl_8055C720;
     b.z = lbl_8055C700;
@@ -119,13 +124,10 @@ void fn_80226450(char *self, char *arg)
     a.y = a.y + lbl_8055C720 * p[1];
     a.z = a.z + lbl_8055C720 * p[2];
     fn_8031004C(&hdl, &a);
-    a.x = lbl_8055C700;
-    a.y = lbl_8055C720;
-    a.z = lbl_8055C700;
     r2.w = 0.0f;
-    r2.x = rect[0] + lbl_8055C720 * p[0];
-    r2.y = rect[1] + lbl_8055C720 * p[1];
-    r2.z = rect[2] + lbl_8055C720 * p[2];
+    r2.x = a.x;
+    r2.y = a.y;
+    r2.z = a.z;
     fn_803101A0(&hdl, &r2);
     fn_80227034(&pos, self, arg);
     fn_803106FC(*(void **)(h + 0x9c),
