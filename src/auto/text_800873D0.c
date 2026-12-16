@@ -71,7 +71,7 @@ extern "C" NewItem *fn_800873D0(void *self, ArgObj *arg, int *val, int mode)
         OSReport(lbl_80460BE4 + 0x7c, mode, lbl_80498AD0);
         return 0;
     }
-    if (item->f14 == 5) {
+    if (item->f14 == 0) {
         int localc, local10, local14;
         local10 = *val;
         local14 = arg->f4;
