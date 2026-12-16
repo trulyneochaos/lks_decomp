@@ -391,7 +391,7 @@ void fn_802FC34C(unsigned char *self, int type, void *arg)
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
-typedef unsigned int u32b;
+unsigned int fn_802FBE40b(void);
 static inline int IsValidPtr6(const void *p)
 {
     u32 v = (u32)p;
