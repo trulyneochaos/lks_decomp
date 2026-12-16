@@ -3023,7 +3023,7 @@ void setHorizontalRegs(unsigned char *p)
 extern char regs_804F7078[];
 extern unsigned int changed_80557F98;
 extern unsigned int lbl_804F707C[1];
-static __inline__ void setFbbRegs_one(unsigned char *p, unsigned char *a, unsigned char *b, unsigned int dummy)
+static __inline__ void setFbbRegs_one(unsigned char *p, unsigned char *a, unsigned char *b)
 {
 	unsigned int v;
 	unsigned int n;
