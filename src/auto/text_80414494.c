@@ -164,8 +164,9 @@ typedef struct WPADMEMControlBlock_8041 {
     void (*callback)(int, int);
 } WPADMEMControlBlock_8041;
 extern WPADMEMControlBlock_8041 _wmb[];
-extern unsigned char _extCnt[];
-extern unsigned char _rumbleCnt[];
+extern unsigned char _extCnt[4];
+extern unsigned char _rumbleCnt[4];
+extern unsigned char lbl_805506F0[];
 typedef signed char s8_8041;
 typedef unsigned char u8_8041;
 typedef signed short s16_8041;
@@ -3567,6 +3568,97 @@ int WPADiManageHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, WPADiManageHandler, __WPADiManageHandlerStack + 0x1000);
 }
 
+void __ClearControlBlock(int chan)
+{
+    unsigned char *p = _wpdcb[chan];
+    int enabled;
+
+    p[0x8c8] = 0;
+    *(int *)(p + 0x850) = 0;
+    *(int *)(p + 0x8d4) = 0;
+    *(int *)(p + 0x89c) = 0;
+    *(int *)(p + 0x8a0) = 0;
+    *(int *)(p + 0x8a8) = 0;
+    *(int *)(p + 0x8ac) = 0;
+    *(int *)(p + 0x8b0) = 0;
+    *(int *)(p + 0x8b4) = 0;
+    *(int *)(p + 0x8b8) = 0;
+    *(int *)(p + 0x8bc) = -1;
+    p[0x8c1] = 0xfd;
+    p[0x8c2] = 0;
+    p[0x911] = 0;
+    *(short *)(p + 0x912) = 0;
+    p[0x8c0] = 0;
+    p[0x8ca] = 12;
+    p[0x8cb] = 0;
+    p[0x8cc] = 0;
+    *(short *)(p + 0x8f8) = 0;
+    *(short *)(p + 0x8fa) = 0;
+    *(short *)(p + 0x8fc) = 0;
+    *(short *)(p + 0x8fe) = 0;
+    *(short *)(p + 0x900) = 0;
+    *(short *)(p + 0x902) = 0;
+    *(long long *)(p + 0x8f0) = __OSGetSystemTime();
+    *(long long *)(p + 0x908) = __OSGetSystemTime();
+    p[0x910] = 0;
+    p[0x8c9] = 0;
+    *(int *)(p + 0x8c4) = 0;
+    *(int *)(p + 0x974) = 0;
+    *(int *)(p + 0x978) = 0;
+    *(short *)(p + 0x980) = 0;
+    *(int *)(p + 0x97c) = 0;
+    p[0x8c3] = 0xff;
+    *(int *)(p + 0x8d8) = 0;
+    *(int *)(p + 0x8dc) = 0;
+    *(int *)(p + 0x8e0) = 0;
+    p[0x8cd] = 1;
+    p[0x8ce] = 0;
+    p[0x8cf] = 0;
+    p[0x982] = 0;
+    p[0x983] = 0;
+    *(short *)(p + 0x984) = 0;
+    p[0x986] = 1;
+    p[0x98c] = 0;
+    *(int *)(p + 0x988) = 0;
+    p[0x98e] = 0;
+    memset(p + 0x838, 0, 0x18);
+    memset(p + 0x934, 0, 0x40);
+    memset(p + 0xa0, 0, 0xc0);
+    memset(p + 0x40, 0, 0x60);
+    memset(p + 0x854, 0, 0x2e);
+    memset(p + 0x882, 0, 0x1a);
+    memset(p + 0x914, 0, 0x10);
+    memset(p + 0x924, 0, 8);
+    memset(p + 0x92c, 0, 8);
+    memset(p, 0, 0x38);
+    *(int *)(p + 0x38) = -1;
+    *(int *)(p + 0x3c) = -1;
+    *(void **)(p + 0x164) = p + 0x16c;
+    *(int *)(p + 0x168) = 0x18;
+    *(void **)(p + 0x5f0) = p + 0x5f8;
+    *(int *)(p + 0x5f4) = 12;
+
+    enabled = OSDisableInterrupts();
+    p[0x160] = 0;
+    p[0x161] = 0;
+    memset(*(void **)(p + 0x164), 0, *(int *)(p + 0x168) * 0x30);
+    OSRestoreInterrupts(enabled);
+
+    enabled = OSDisableInterrupts();
+    p[0x5ec] = 0;
+    p[0x5ed] = 0;
+    memset(*(void **)(p + 0x5f0), 0, *(int *)(p + 0x5f4) * 0x30);
+    OSRestoreInterrupts(enabled);
+
+    _extCnt[chan] = 0;
+    _rumbleCnt[chan] = 0;
+    _wmb[chan].used = 0;
+    _wmb[chan].p_buf = 0;
+    _wmb[chan].len = 0;
+    _wmb[chan].addr = 0;
+    _wmb[chan].callback = 0;
+}
+
 void WPADInit(void)
 {
     unsigned char registered = _regShutdown;
@@ -3975,7 +4067,7 @@ int WPADGetInfoAsync(int chan, int pInfo, void (*callback)(int, int))
             status = -2;
         }
     }
-    if (status != 0 && callback != 0)
+    if (status != 0 && callback)
         callback(chan, status);
     return status;
 }
