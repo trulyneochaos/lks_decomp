@@ -28,7 +28,7 @@ typedef struct Machine {
     int *unk154;
 } Machine;
 
-void push(Machine *this, int ty)
+static inline void push(Machine *this, int ty)
 {
     Var *cur = this->cur;
     if (cur >= &this->base[this->unk18 * 8]) {
