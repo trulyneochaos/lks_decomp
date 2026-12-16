@@ -51,25 +51,20 @@ int fn_8020EA58(Parser *p, u8 *s)
             for (i = 0; i < 5; i++)
                 five[i] = lbl_80474980[i];
             for (i = 0; i < 5; i++) {
-                cp = five[i];
-                if (c == *cp) {
+                if (c == *five[i]) {
                     found = 1;
                     break;
                 }
             }
         }
     } else {
-        char *arr[3];
-        t = lbl_80474998;
-        for (i = 0; i < 3; i++)
-            arr[i] = t[i * 2];
-        for (i = 0; i < 3; i++) {
-            cp = arr[i];
-            if ((s8)s[0] == cp[0] && (s8)s[1] == cp[1]) {
-                found = 1;
-                break;
-            }
-        }
+        char *a0 = lbl_80474998[0];
+        char *a1 = lbl_80474998[2];
+        char *a2 = lbl_80474998[4];
+        if (((s8)s[0] == a0[0] && (s8)s[1] == a0[1]) ||
+            ((s8)s[0] == a1[0] && (s8)s[1] == a1[1]) ||
+            ((s8)s[0] == a2[0] && (s8)s[1] == a2[1]))
+            found = 1;
     }
 
     if (p->state == 0) {
