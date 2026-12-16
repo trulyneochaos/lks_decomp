@@ -11,7 +11,7 @@ static inline float u16_to_float_b(unsigned short v)
 
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - *(const volatile float *)&lbl_8055B1A8;
+    return (float)(c.d - *(const volatile double *)&lbl_8055B1A8);
 }
 
 extern char lbl_804DE700[];
@@ -49,7 +49,7 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
     GXSetVtxAttrFmt(7, 9, 1, 4, 0);
     GXSetVtxAttrFmt(7, 11, 1, 5, 0);
     step = lbl_8055B198 / (float)(unsigned short)k;
-    GXBegin(0xa0, 7, (unsigned short)(m * k));
+    GXBegin(0xa0, 7, (unsigned short)(m + k));
     *position = lbl_8055B190;
     *position = lbl_8055B1B8;
     *position = lbl_8055B190;
@@ -67,7 +67,7 @@ void fn_80189BF8(int n, unsigned char r, unsigned char g, unsigned char b,
         *color = b;
         *color = a;
     }
-    GXBegin(0xa0, 7, (unsigned short)(m * k));
+    GXBegin(0xa0, 7, (unsigned short)(m + k));
     *position = lbl_8055B190;
     *position = lbl_8055B1A0;
     *position = lbl_8055B190;
