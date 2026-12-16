@@ -28,6 +28,11 @@ extern void fn_80328920(unsigned int *, void *, float);
 extern void fn_8032C448(unsigned int *, void *, float);
 extern void fn_8032C1C8(unsigned int *, void *, float);
 extern void fn_80328B28(unsigned int *, void *, float);
+
+static inline void Panic6(const char *a, int b, const char *c)
+{
+    Panic__Q24nw4r2dbFPCciPCce(a, b, c, (void *)0);
+}
 #pragma optimize_for_size on
 void fn_80300CAC(Obj *o)
 {
@@ -37,6 +42,8 @@ void fn_80300CAC(Obj *o)
     float t;
     int ok0, ok1, ok2, ok3, ok4, ok5;
     void *p;
+    void *p0, *p1, *p2, *p3;
+    char *base0, *base1;
 
     ok0 = ok1 = ok2 = ok3 = ok4 = ok5 = 1;
     if (!((self & 0xff000000) == 0x80000000 || (self & 0xff800000) == 0x81000000)) ok0 = 0;
@@ -57,27 +64,28 @@ void fn_80300CAC(Obj *o)
     t = o->t;
 
     for (i = 0; i < n0; i++) {
-        p = fn_8032D2D8(o->unk20, i);
-        if (p == 0)
+        p = p0 = fn_8032D2D8(o->unk20, i);
+        if (p0 == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6be, lbl_804896EB + 0x48e, o);
-        fn_80328920((unsigned int *)&p, o->p28 + i * 8, t);
+        fn_80328920((unsigned int *)&p0, o->p28 + i * 8, t);
     }
     for (i = 0; i < n1; i++) {
-        p = fn_8032D694(o->unk20, i);
-        if (p == 0)
+        p = p1 = fn_8032D694(o->unk20, i);
+        if (p1 == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6c6, lbl_804896EB + 0x465, o);
-        fn_8032C448((unsigned int *)&p, o->p2c + i * 0x40, t);
+        fn_8032C448((unsigned int *)&p1, o->p2c + i * 0x40, t);
     }
     for (i = 0; i < n2; i++) {
-        p = fn_8032D8B0(o->unk20, i);
-        if (p == 0)
+        p = p2 = fn_8032D8B0(o->unk20, i);
+        if (p2 == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6ce, lbl_804896EB + 0x5ed, o);
-        fn_8032C1C8((unsigned int *)&p, o->p30 + i * 0x10, t);
+        fn_8032C1C8((unsigned int *)&p2, o->p30 + i * 0x10, t);
     }
     for (i = 0; i < n3; i++) {
-        p = fn_8032DACC(o->unk20, i);
-        if (p == 0)
+        p = p3 = fn_8032DACC(o->unk20, i);
+        if (p3 == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x6d6, lbl_804896EB + 0x614, o);
-        fn_80328B28((unsigned int *)&p, o->p34 + i * 0x34, t);
+        fn_80328B28((unsigned int *)&p3, o->p34 + i * 0x34, t);
     }
+    (void)base0; (void)base1; (void)p;
 }
