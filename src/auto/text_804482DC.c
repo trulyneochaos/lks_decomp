@@ -460,7 +460,6 @@ float fn_804497E0(const void *self)
 #pragma sdata_threshold 8
 extern int lbl_80554228[];
 #pragma sdata_threshold 0
-extern int lbl_80554228[];
 #pragma sdata_threshold 8
 extern char fn_8043DB50[];
 extern void *__register_global_object(void *, void *, void *);
