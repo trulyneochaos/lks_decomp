@@ -42,7 +42,33 @@ typedef struct {
 
 // --- auto/text_80313034.c
 #pragma push
-
+typedef struct {
+    float w0;
+    unsigned short w4;
+    unsigned short idx;
+    unsigned short cmd;
+    unsigned short unka;
+} DrawEntry;
+extern char lbl_80498416[];
+extern char lbl_804983FC[];
+extern char lbl_805550CF;
+extern char lbl_80556B4C;
+extern char lbl_8049844C[];
+extern char lbl_80498426[];
+extern char lbl_80498481[];
+extern char lbl_80498467[];
+extern char lbl_8049845C[];
+extern char lbl_80556B48;
+extern char lbl_804984DC[];
+extern char lbl_804984BC[];
+extern char lbl_8049719D[];
+extern char lbl_8049717D[];
+extern char lbl_8049723F[];
+extern char lbl_80497225[];
+extern char lbl_80497270[];
+extern char lbl_80497250[];
+extern float lbl_8055E440;
+extern int fn_80327108(void);
 #pragma pop
 
 // --- auto/text_80313300.c
@@ -233,44 +259,61 @@ extern void fn_80313548();
 extern void fn_80313584();
 extern void fn_803129F0();
 extern void SetViewPosNrmMtxArray__Q34nw4r3g3d8G3DStateFPCQ34nw4r4math5MTX34PCQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34();
+extern void fn_803129BC();
+extern void fn_8031348();
 void fn_80313300(unsigned int *self, void *posMtx, void *nrmMtx, unsigned int count, unsigned int flags, unsigned int a, unsigned int b)
 {
-    unsigned int arg[3];
+    Unk13034 res;
+    unsigned int sc;
 
     if (posMtx == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x21a, lbl_8048B7D0 + 0x13a);
-    SetViewPosNrmMtxArray__Q34nw4r3g3d8G3DStateFPCQ34nw4r4math5MTX34PCQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(posMtx, nrmMtx, flags << 8);
+    SetViewPosNrmMtxArray__Q34nw4r3g3d8G3DStateFPCQ34nw4r4math5MTX34PCQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(posMtx, nrmMtx, 0);
     if (!(flags & 0x10)) {
         LCQueueWait(0);
         PPCSync();
         if (count) {
             if (flags & 1) {
-                arg[0] = *self;
-                fn_80313034(&arg[1], &arg[0], posMtx, count, flags, b);
-                fn_803135E8(arg[1], 0, fn_80313548);
-                if (b)
-                    fn_80312E84(&arg[1], count, flags, 0);
-                else
-                    fn_80312D50(&arg[1], count, flags);
+                sc = *self;
+                fn_80313034(&res, &sc, posMtx, count, flags);
+                fn_803135E8(res.data, res.data + res.num * 0xc, fn_80313548);
+                if (b) {
+                    sc = *self;
+                    fn_80312E84(&sc, res.data, count, b, flags);
+                } else {
+                    sc = *self;
+                    fn_80312D50(&sc, res.data, count, flags);
+                }
             } else {
-                arg[0] = *self;
-                fn_80312D50(&arg[0], count, flags, 0);
+                sc = *self;
+                fn_80312D50(&sc, count, flags, 0);
             }
         }
     }
     if (a) {
         if (flags & 2) {
-            arg[0] = *self;
-            fn_80313034(&arg[1], &arg[0], posMtx, a, flags, b);
-            fn_803135E8(arg[1], 0, fn_80313584);
-            if (b)
-                fn_80312E84(&arg[1], a, flags, 0);
-            else
-                fn_80312D50(&arg[1], a, flags);
+            sc = *self;
+            fn_80313034(&res, &sc, posMtx, a, flags);
+            fn_803135E8(res.data, res.data + res.num * 0xc, fn_80313584);
+            if (b) {
+                sc = *self;
+                fn_80312E84(&sc, res.data, a, b, flags);
+            } else {
+                sc = *self;
+                fn_80312D50(&sc, res.data, a, flags);
+            }
         } else {
-            arg[0] = *self;
-            fn_80312D50(&arg[0], a, flags, 0);
+            if (b) {
+                sc = *self;
+                fn_803129BC(&sc, a, b, flags);
+            } else {
+                sc = *self;
+                fn_80312D50(&sc, a, flags, 0);
+            }
         }
+    } else {
+        sc = *self;
+        fn_803127EC(&sc, a, flags);
     }
     SetViewPosNrmMtxArray__Q34nw4r3g3d8G3DStateFPCQ34nw4r4math5MTX34PCQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(0, 0, 0);
 }
