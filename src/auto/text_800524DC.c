@@ -21,7 +21,7 @@ typedef struct Obj {
 #pragma global_optimizer off
 extern char lbl_8045C666[];
 extern int fn_8004B4C4(void *);
-extern int fn_8004DB88(void *, unsigned int);
+extern int fn_8004DB88(void *, int);
 extern int fn_8004E04C(void *, void *, int);
 extern void fn_80054F2C(void *, void *);
 extern void *fn_8004F684(void);
