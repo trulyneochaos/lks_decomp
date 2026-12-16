@@ -1552,8 +1552,7 @@ extern void DVDLowSetMaximumRotation(int, void (*)(unsigned int));
 void cbForStateDownRotation(unsigned int);
 extern unsigned int OSGetTick(void);
 extern void DVDLowStopMotor(int, int, void (*)(void));
-extern void cbForStateGoToRetry(unsigned int intType);
-#define cbForStateGoToRetry ((void (*)())cbForStateGoToRetry)
+extern void cbForStateGoToRetry(void);
 extern unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned int);
 void cbForStoreErrorCode3(void)
 {
