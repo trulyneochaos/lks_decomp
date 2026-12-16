@@ -32,17 +32,18 @@ void *fn_801F84B0(S *s, int mode)
     char buf0[0x40];
     char buf1[0x40];
     char buf2[0x40];
-    void *names[4];
+    T4 names;
     void *h;
     int ok;
+    int mode2 = mode;
 
     switch (mode) {
     case 2:
         if (s->sel0 == 0) {
             out = s->fieldC;
         } else {
-            *(T4 *)names = *(T4 *)&lbl_80473900;
-            sprintf(buf0, lbl_8049D6D8, names[s->sel0], names[1]);
+            names = lbl_80473900;
+            sprintf(buf0, lbl_8049D6D8, names.p[s->sel0], names.p[1]);
             if (lbl_805575D8 != 0) {
                 lbl_805575D8(lbl_805575DC, buf0);
             }
@@ -63,8 +64,8 @@ void *fn_801F84B0(S *s, int mode)
         if (s->sel0 == 0) {
             out = s->fieldC;
         } else {
-            *(T4 *)names = *(T4 *)&lbl_80473900;
-            sprintf(buf0, lbl_8049D6D8, names[s->sel0], names[1]);
+            names = lbl_80473900;
+            sprintf(buf0, lbl_8049D6D8, names.p[s->sel0], names.p[1]);
             if (lbl_805575D8 != 0) {
                 lbl_805575D8(lbl_805575DC, buf0);
             }
@@ -75,8 +76,8 @@ void *fn_801F84B0(S *s, int mode)
         if (s->sel1 == 0) {
             h = s->field14;
         } else {
-            *(T4 *)names = *(T4 *)&lbl_80473900;
-            sprintf(buf1, lbl_8049D6D8, names[s->sel1], names[1]);
+            names = lbl_80473900;
+            sprintf(buf1, lbl_8049D6D8, names.p[s->sel1], names.p[1]);
             if (lbl_805575D8 != 0) {
                 lbl_805575D8(lbl_805575DC, buf1);
             }
