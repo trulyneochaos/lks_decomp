@@ -17,3 +17,5 @@ typedef struct {
     u8 pad0[0x34];
     u32 (*unk34)(Obj*, int, u32);
 } Vtbl2;
+
+struct Vtbl3;
