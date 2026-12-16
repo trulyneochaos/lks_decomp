@@ -13,6 +13,9 @@ extern float lbl_8055DC08;
 
 extern void CPackFile__CPackFile_2(void *, void *);
 extern int GetPackageType__9CPackFileFPc(void *, char *);
+extern void CPackFile_CPackFile_2(void *, void *);
+extern int CPackFile_GetPackageType(void *, char *);
+extern void CPackFile_dtor(void *, int);
 extern int GetFileFromPack__9CPackFileFPCcPv(void *, const char *, void *);
 extern void __dt__9CPackFileFv(void *, int);
 
@@ -45,22 +48,24 @@ struct Obj802D59D8 {
     struct Vt802D59D8 *vt;
 };
 
-void fn_802D59D8(char *self, struct Obj802D59D8 *pack, char *data, int size)
+void fn_802D59D8(char *self, char *arg2, char *arg3, int arg4)
 {
     char buf[0x18];
+    char out[0x1c];
+    char cmdbuf[0x20];
     char packbuf[0x1c];
     char info0[0x48];
-    char info1[0x20];
+    char info1[0x28];
     void *entry;
-    void *handle;
     int h;
     int r;
     float f;
     int a;
     int b;
+    char *base;
 
-    entry = (void *)((void *(*)(struct Obj802D59D8 *, char *, int))pack->vt->f2c)(pack, data, size);
-    memcpy(data, pack, size);
+    entry = (void *)((void *(*)(char *, char *, int))(*(void ***)(arg2 + 0x20))[3])(arg2, arg3, arg4);
+    memcpy(arg3, arg2, arg4);
     CPackFile__CPackFile_2(packbuf, entry);
     if (GetPackageType__9CPackFileFPc(packbuf, (char *)entry) == 0) {
         __dt__9CPackFileFv(packbuf, -1);
@@ -73,32 +78,34 @@ void fn_802D59D8(char *self, struct Obj802D59D8 *pack, char *data, int size)
     buf[0x18] = 0;
     buf[0x19] = 0;
     fn_8012BF04(info0);
-    *(int *)(info0 + 0x2c) = (int)pack;
-    GetFileFromPack__9CPackFileFPCcPv(packbuf, lbl_80556844, &handle);
-    if ((int)handle != 0) {
-        if (((int)handle & 0x1f) != 0) {
+    *(int *)(info0 + 0x2c) = (int)arg2;
+    GetFileFromPack__9CPackFileFPCcPv(packbuf, lbl_80556844, &h);
+    if (h != 0) {
+        if ((h & 0x1f) != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804971D5, 0x3c, lbl_804971AE);
         }
-        a = (int)handle;
+        a = h;
         fn_80332888(&a);
         r = fn_803307F8(&a, 0);
-        fn_8018B8EC(self + 0x13c, (void **)&r, pack);
+        fn_8018B8EC(self + 0x13c, (void **)&r, arg2);
         f = lbl_8055DC00;
         *(float *)(self + 0x14c) = f;
     }
-    fn_8007C800(self + 4, buf);
-    fn_8007E7AC(self + 4, lbl_8055DC00, lbl_8055DC04, lbl_8055DC00);
-    fn_8007E994(self + 4, lbl_8055DC08, lbl_8055DC08, lbl_8055DC08);
-    fn_8007EFE8(self + 4);
-    fn_8007F12C(self + 4);
-    b = 0;
-    if (((int)handle & 0x1f) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804971D5, 0x3c, lbl_804971AE);
-    }
-    fn_80332888(&b);
-    fn_803327B0(&b, &a);
+    base = self + 4;
+    fn_8007C800(base, buf);
+    fn_8007E7AC(base, lbl_8055DC00, lbl_8055DC04, lbl_8055DC00);
+    fn_8007E914(base, out + 0x10);
+    fn_8007E994(base, lbl_8055DC08, lbl_8055DC08, lbl_8055DC08);
+    fn_8007EFE8(base);
+    fn_8007F12C(base);
+    ((void (*)(char *, int))(*(void ***)base)[0x13])(base, -1);
+    ((void (*)(char *, int))(*(void ***)base)[0x14])(base, -1);
+    fn_8007E62C(base);
+    fn_8007C188(base);
     fn_8012CEAC(info0);
-    fn_8018BA10(self + 0x13c, self + 4);
-    fn_8007F648(self + 4, lbl_80485C9C, 1);
+    if (*(void **)(self + 0x13c) != 0) {
+        fn_8018BA10(self + 0x13c, base);
+    }
+    fn_8007F648(base, lbl_80485C9C, 1);
     __dt__9CPackFileFv(packbuf, -1);
 }
