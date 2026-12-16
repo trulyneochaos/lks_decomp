@@ -41,7 +41,14 @@ extern void fn_80333370(void *, int);
 extern void fn_803332F0(void *, int);
 static inline char *AssertTexCM(void *p, int ofs)
 {
-    if (((u32)((char *)p + ofs) & 3) != 0)
+    u32 v = (u32)((char *)p + ofs);
+    if ((v & 3) != 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
+    return (char *)v;
+}
+static inline char *AssertPtrPol(void *p, int ofs)
+{
+    if (!IsValidPtrCM((char *)p + ofs))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
     return (char *)p + ofs;
 }
