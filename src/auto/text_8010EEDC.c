@@ -34,7 +34,8 @@ struct Obj8010EEDC {
     int count;               /* 0x0 */
     char pad4[0x102c];
     int field2c;             /* 0x2c */
-    char pad30[0x1004];
+    int field30;             /* 0x30 */
+    char pad34[0x1000];
     Node8010EEDC *freeList;  /* 0x1034 */
     Node8010EEDC *refList;   /* 0x1038 */
 };
