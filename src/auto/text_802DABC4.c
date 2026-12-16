@@ -16,10 +16,10 @@ typedef float v2sf __attribute__((mode(V2SF)));
 
 typedef float f32x2 __attribute__((vector_size(8)));
 
-static inline void vsub3(float *o, const float *a, const float *b)
+static inline void vsub3(v2sf *o, const v2sf *a, const v2sf *b)
 {
-    *(f32x2 *)o = *(const f32x2 *)a - *(const f32x2 *)b;
-    ((v2sf *)o)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
+    o[0] = a[0] - b[0];
+    o[1] = a[1] - b[1];
 }
 
 static inline void vscale3(float *o, const float *a, float s)
@@ -59,8 +59,6 @@ void fn_802DABC4(Poll802DABC4 *self)
     float d[4];
     float mag, ang, len;
     float r1, r2, r3, r4, r5, r6, r7;
-    float s1, s2, s3, s4;
-    float vx, vy, vz;
 
     if (*(unsigned char *)((char *)self + 4) == 0)
         return;
@@ -80,6 +78,9 @@ void fn_802DABC4(Poll802DABC4 *self)
     (*(void (**)(void *, float *))(*(char **)v + 0x18))(v, p);
 
     for (i = 0; i < 0x80; i++, self++) {
+        float x[4];
+        float y[4];
+        float k;
         if (self->delay != 0) {
             self->delay--;
             continue;
@@ -92,24 +93,27 @@ void fn_802DABC4(Poll802DABC4 *self)
         r2 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
         r3 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
         self->pos[0] = len * (lbl_8055DD10 - lbl_8055DD1C * r1) + p[0];
-        r4 = lbl_8055DD24 - lbl_8055DD20 * r2;
-        r5 = lbl_8055DD24 - lbl_8055DD20 * r3;
+        r4 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
+        r5 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
         r6 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
         r7 = lbl_8055DD18 * ((float)fn_8012EDDC() - 176.0f);
-        tmp[0] = lbl_8055DD24 - lbl_8055DD20 * r2;
-        tmp[1] = lbl_8055DD10;
-        tmp[2] = lbl_8055DD10;
-        tmp[3] = lbl_8055DD24 - lbl_8055DD20 * r3;
 
-        s1 = lbl_8055DD28 * r4;
-        s2 = lbl_8055DD28 * r5;
-        s3 = lbl_8055DD28 * r6;
-        s4 = lbl_8055DD28 * r7;
-        self->pos[1] = p[1] + (lbl_8055DD2C * r6 + lbl_8055DD28 * r6) * lbl_8055DD18;
-        self->pos[2] = p[2] + lbl_8055DD2C * r7;
-        vx = lbl_8055DD28 * 0.0f;
-        self->vx = 0.0f;
-        self->vy = 0.0f;
-        self->vz = 0.0f;
+        x[0] = lbl_8055DD24 - lbl_8055DD20 * r1;
+        x[1] = lbl_8055DD24 - lbl_8055DD20 * r2;
+        x[2] = lbl_8055DD24 - lbl_8055DD20 * r3;
+        x[3] = lbl_8055DD24 - lbl_8055DD20 * r4;
+        y[0] = lbl_8055DD28 * r1;
+        y[1] = lbl_8055DD28 * r2;
+        y[2] = lbl_8055DD28 * r3;
+        y[3] = lbl_8055DD28 * r4;
+        k = lbl_8055DD18 * r5 + lbl_8055DD18;
+
+        self->pos[1] = p[1] + x[0] * k + lbl_8055DD2C * r1;
+        self->pos[2] = p[2] + x[1] * k + lbl_8055DD2C * r2;
+        self->vx = y[0] + x[2] * k + lbl_8055DD2C * r3;
+        self->vy = y[1] + x[3] * k + lbl_8055DD2C * r4;
+        self->vz = y[2] + lbl_8055DD18 * r6 + lbl_8055DD2C * r5;
+        c = y[3] + x[1] * k + lbl_8055DD2C * r7;
+        self->unk18 = c;
     }
 }
