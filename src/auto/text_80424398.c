@@ -3216,6 +3216,18 @@ int EnableStackHandler0(void *arg0, void *arg1) {
 extern long long __OSGetSystemTime(void);
 extern long long __OSStartTime;
 extern void InitCore(void);
+static inline int WUDiZero16(void *a, void *b)
+{
+    unsigned int *w = (unsigned int *)a;
+    unsigned short *s = (unsigned short *)b;
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        w[i] = 0;
+        s[i] = 0;
+    }
+    return i;
+}
 extern void WUDiGetRegisteredDevice(void);
 extern void WUDSecurityCallback(void);
 void InitHandler(void)
@@ -3283,6 +3295,78 @@ int ShutdownHandler0(void *arg0, void *arg1) {
     return OSSwitchFiberEx(arg0, arg1, 0, 0, ShutdownHandler, __WUDHandlerStack + 0x1000);
 }
 
+#pragma global_optimizer off
+void InitCore(void)
+{
+    extern unsigned char _wcb[];
+    extern const char lbl_804D0CA4[];
+    extern void WUD_DEBUGPrint(const char *, ...);
+    extern int OSDisableInterrupts(void);
+    extern int OSRestoreInterrupts(int level);
+    extern void *memset(void *, int, unsigned long);
+    unsigned char *base = _wcb;
+    unsigned char *p;
+    int level;
+    int i;
+
+    WUD_DEBUGPrint(lbl_804D0CA4);
+
+    memset(base + 0xd20, 0, 0x40);
+    memset(base + 0x1f68, 0, 0x20);
+    memset(base + 0x1f88, 0, 0x20);
+
+    *(void **)(base + 0x18) = base + 0x58;
+    *(void **)(base + 0x14) = base + 0x1c;
+
+    p = base + 0x1c;
+    for (i = 0; i < 8; i++, p += 0x18) {
+        *(void **)(p + 0) = base + (5 - i) * 0x60 + 0x4a4;
+        *(void **)(p + 4) = (i == 0) ? 0 : base + (i - 1) * 0xc + 0x1c;
+        *(void **)(p + 8) = (i == 5) ? 0 : base + (i + 1) * 0xc + 0x1c;
+    }
+
+    *(void **)(base + 0x64) = base + 0x6c;
+    *(void **)(base + 0x68) = base + 0xd8;
+
+    p = base + 0x6c;
+    for (i = 0; i < 10; i++, p += 0x18) {
+        *(void **)(p + 0) = base + 0xe4 + i * 0x60;
+        *(void **)(p + 4) = (i == 0) ? 0 : base + (i - 1) * 0xc + 0x6c;
+        *(void **)(p + 8) = (i == 9) ? 0 : base + (i + 1) * 0xc + 0x6c;
+    }
+
+    base[0xc] = 0;
+    base[0xd] = 0;
+    base[0xe] = 0;
+    base[0xf] = 0;
+    base[0x10] = 0;
+    base[0x11] = 0;
+    base[0x6e7] = 0;
+    base[0x6e8] = 1;
+    base[0x6e9] = 0;
+    base[0x6ea] = 0;
+    base[0x6eb] = 0;
+    base[0x708] = 0;
+    base[0x70a] = 0;
+    base[0x70b] = 0xbf;
+
+    memset(base + 0x702, 0, 6);
+    memset(base + 0x6fc, 0, 6);
+
+    *(unsigned short *)(base + 0x744) = 0;
+    *(unsigned short *)(base + 0x746) = 0xa;
+
+    level = OSDisableInterrupts();
+    memset(base + 0xe4, 0, 0x3c0);
+    memset(base + 0x4a4, 0, 0x240);
+    base[0x12] = 0;
+    base[0x13] = 0;
+    base[0x6e4] = 0;
+    base[0x6e5] = 0;
+    base[0x6e6] = 0;
+    OSRestoreInterrupts(level);
+}
+#pragma global_optimizer reset
 int WUDInit(void)
 {
     unsigned char *base;
