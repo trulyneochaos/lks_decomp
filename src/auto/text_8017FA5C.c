@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#pragma use_lmw_stmw on
 extern char lbl_804A2E40[];
 extern char lbl_8046D713[];
 extern void fn_8018D674(void *);
@@ -38,7 +39,6 @@ void fn_8017FA5C(char *self, char *heap, void *a, void *b)
     int h;
     int n;
     int i;
-    void *(*fn)(char *, int, int);
 
     *(void **)(self + 0x254) = a;
     fn_8018D674(heap);
@@ -50,12 +50,11 @@ void fn_8017FA5C(char *self, char *heap, void *a, void *b)
     fn_8018471C(*(void **)(self + 0xc), heap, 0x180, 0x800);
 
     fn_800728C0(self + 0x54);
-    fn = *(void *(**)(char *, int, int))(*(char **)(heap + 0x20) + 0xc);
-    fn_800728E4(self + 0x54, fn(heap, 0x32000, 0), 0x32000, 1);
+    fn_800728E4(self + 0x54, (*(void *(**)(char *, int, int))(*(char **)(heap + 0x20) + 0xc))(heap, 0x32000, 0), 0x32000, 1);
     fn_800728C0(self + 0x78);
-    fn_800728E4(self + 0x78, fn(heap, 0x1800, 0), 0x1800, 1);
+    fn_800728E4(self + 0x78, (*(void *(**)(char *, int, int))(*(char **)(heap + 0x20) + 0xc))(heap, 0x1800, 0), 0x1800, 1);
     fn_800728C0(self + 0xc0);
-    fn_800728E4(self + 0xc0, fn(heap, 0x2800, 0), 0x2800, 1);
+    fn_800728E4(self + 0xc0, (*(void *(**)(char *, int, int))(*(char **)(heap + 0x20) + 0xc))(heap, 0x2800, 0), 0x2800, 1);
 
     fn_80184834(*(void **)(self + 0xc), lbl_804A2E40);
     *(int *)(self + 0x14) = -1;
@@ -76,7 +75,7 @@ void fn_8017FA5C(char *self, char *heap, void *a, void *b)
     *(int *)(self + 0xf4) = 0;
     sprintf(buf, lbl_8046D713, fn_802D7728());
     fn_8008B0CC(*(int *)(self + 0x254), buf, &h, &n);
-    *(int *)(self + 0xf4) = (int)fn(heap, 0x48000, 0);
+    *(int *)(self + 0xf4) = (int)(*(void *(**)(char *, int, int))(*(char **)(heap + 0x20) + 0xc))(heap, 0x48000, 0);
     fn_8008D3D8(h, n);
     *(int *)(self + 0xf8) = n;
 
