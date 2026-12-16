@@ -30,6 +30,7 @@ struct NewItem {
     void *f4;
 };
 extern char lbl_80460BE4[];
+extern void *__alloca(unsigned int);
 extern char lbl_80498AD0[];
 extern char lbl_80498AF0[];
 extern char lbl_80498B30[];
