@@ -30,7 +30,7 @@ typedef struct {
     int unk1c;
     int unk20;
     int unk24;
-    int unk28;
+    float unk28;
     int unk2c;
     unsigned char unk30;
     unsigned char unk31;
@@ -38,7 +38,7 @@ typedef struct {
 void fn_80336274(int **self, int *a, int b)
 {
     int tex;
-    int *d;
+    Obj *d;
     int data;
     int fmt;
     int wrapS;
@@ -46,35 +46,34 @@ void fn_80336274(int **self, int *a, int b)
     int mip;
     unsigned short w;
     unsigned short h;
-    int bunch;
-    unsigned char b0, b1;
-    int b2;
+    int fmt2;
 
-    if (self[0] == 0) {
+    if (*(int **)self == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AF856, 0x230, lbl_804AF83C, lbl_8049B970, &lbl_80556D30);
     }
-    d = self[0];
+    d = (Obj *)self[0];
     if (*a == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049BDB0, 0x26, lbl_8049BD90, &lbl_80555744, &lbl_80556CEC);
     }
-    d[2] = *a;
-    if (self[0] == 0) {
+    d->unk8 = *a;
+    if (*(int **)self == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AF856, 0x230, lbl_804AF83C, lbl_8049B970, &lbl_80556D30);
     }
-    if (self[0][4] < 0 || self[0][4] > 7) {
-        if (self[0] == 0) {
+    if (((Obj *)(*self))->unk10 < 0 || ((Obj *)(*self))->unk10 > 7) {
+        if (*(int **)self == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804AF856, 0x230, lbl_804AF83C, lbl_8049B970, &lbl_80556D30);
         }
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, 0xbab, lbl_8048DE18 + 0x50f, d[4], 0, 7);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048DE18, 0xbab, lbl_8048DE18 + 0x50f, ((Obj *)(*self))->unk10, 0, 7);
     }
-    tex = fn_80333878(a, d[4]);
+    tex = fn_80333878(a, d->unk10);
     if (fn_803364F8(self) != 0) {
-        fn_8033A734(a, &data, &w, &h, &bunch, &wrapS, &wrapT, &mip);
-        GXInitTexObjCI((void *)tex, (void *)data, w, h, bunch, wrapS, wrapT, mip, 0);
+        fn_8033A734(a, &data, &w, &h, &fmt, &wrapS, &wrapT, &mip);
+        GXInitTexObjCI((void *)tex, (void *)data, w, h, fmt, wrapS, wrapT, mip, 0);
     } else {
-        fn_8033A570(a, &data, &w, &h, &bunch, &wrapS, &wrapT, &mip);
-        GXInitTexObj((void *)tex, (void *)data, w, h, bunch, wrapS, wrapT, mip);
+        fn_8033A570(a, &data, &w, &h, &fmt, &wrapS, &wrapT, &mip);
+        GXInitTexObj((void *)tex, (void *)data, w, h, fmt, wrapS, wrapT, mip);
     }
-    GXInitTexObjLOD((void *)tex, d[4], d[5], *(float *)&mip, *(float *)&wrapT, *(float *)((char *)d + 0x1c),
-                    b0, b1, b2);
+    GXInitTexObjLOD((void *)tex, d->unk20, d->unk24, *(float *)&mip, *(float *)&wrapT, *(float *)&wrapS,
+                    d->unk30, d->unk31, d->unk2c);
+    fn_803339F4(a, d->unk10);
 }
