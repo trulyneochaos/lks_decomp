@@ -10,10 +10,10 @@ typedef float f32x2 __attribute__((vector_size(8)));
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
 
-static inline void VEC3Sub(v2sf *out, const v2sf *a, const v2sf *b)
+static inline void VEC3Sub(float *out, const float *a, const float *b)
 {
-    out[0] = a[0] - b[0];
-    out[1] = a[1] - b[1];
+    ((v2sf *)out)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
+    ((v2sf *)out)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
 #pragma pop
 #pragma pop
