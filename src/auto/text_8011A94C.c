@@ -69,6 +69,7 @@ static inline void pg(char *f, int n, char *o, char *self, char *d, char *a2)
     *(int *)(f + 0x0) = *(int *)(o + 0x0);
     *(int *)(f + 0x8) = *(int *)(self + 0x820);
     fn_800FC6B4(f, 0, n);
+    *(int *)(f + 0xec) = 1;
     fn_800FC6C8(f, d);
     fn_800FC6E4(f, self + 0xbd8);
     fn_800FC700(f, self + 0xbf0);
