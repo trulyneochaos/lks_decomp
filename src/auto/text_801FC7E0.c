@@ -14,6 +14,20 @@ typedef struct {
     int unk1c;
 } Cmd;
 
+extern void OSReport(const char *fmt, ...);
+static void dbg_report(char *buf)
+{
+    extern char lbl_8049D6C8[];
+    extern void (*lbl_805575D8)(void *, char *);
+    extern void *lbl_805575DC;
+    extern const char *lbl_80555040;
+    if (lbl_805575D8 != 0) {
+        lbl_805575D8(lbl_805575DC, buf);
+    }
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+}
+
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
