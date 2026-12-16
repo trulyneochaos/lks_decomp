@@ -17,6 +17,7 @@ public:
     virtual void vf11();
     virtual void vf12();
     virtual void vf12b();
+    virtual void vf12c();
     virtual void vf13();
     virtual void vf14(char *, int);
     virtual int vf15();
@@ -124,12 +125,12 @@ extern "C" int fn_800BBC90(char *self)
         t29 = *(unsigned char *)(self + 0x29);
         t20 = *(unsigned char *)(self + 0x20);
         t28 = *(unsigned char *)(self + 0x28);
-        if (t21 + t29 >= 0x3c) {
-            t29 = t21 + t29 - 0x3c;
+        if ((unsigned char)(t21 + t29) >= 0x3c) {
+            t29 = (unsigned char)(t21 + t29 - 0x3c);
             t20++;
         }
-        if (t20 + t28 >= 0x18) {
-            t28 = t20 + t28 - 0x18;
+        if ((unsigned char)(t20 + t28) >= 0x18) {
+            t28 = (unsigned char)(t20 + t28 - 0x18);
             t24++;
         }
         fn_8009973C(q, &n74, &out);
