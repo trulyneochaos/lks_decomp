@@ -2,3 +2,4 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { void *p[4]; } T4;
+typedef struct { unsigned int a, b, c; } T3;
