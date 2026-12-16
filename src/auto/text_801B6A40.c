@@ -28,6 +28,7 @@ extern float fn_8008F664(float *, float *);
 extern void fn_804514D0(float *, float *, float);
 extern int fn_8008D1F8(float *, float, float, float, float);
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 int fn_801B6A40(char *self, int a, float *pos, float *dir, int obj)
 {
     float tmp[3];
