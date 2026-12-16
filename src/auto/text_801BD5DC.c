@@ -14,7 +14,7 @@ extern int fn_801BE1C8(char *);
 extern int fn_801BE948(void *, int);
 extern int fn_801BF028(char *, void *, void *, int, int, int);
 extern char lbl_80555EA8[];
-extern void *alloca(unsigned long);
+extern void *__alloca(unsigned int);
 void fn_801BD5DC_init(void *p, unsigned long n);
 int (*(fn_801BD5DC_look)(int n))(void *, unsigned long)
 {
