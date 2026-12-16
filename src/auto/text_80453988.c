@@ -468,8 +468,4 @@ int fn_80454060(void)
 {
     return 0x0;
 }
-typedef struct {
-    unsigned char pad[0x43];
-    unsigned char flag;
-    float fsz;
-} TextFontState;
+
