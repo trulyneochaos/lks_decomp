@@ -96,7 +96,7 @@ extern void WPADiInitSub(void);
 extern unsigned char _regShutdown;
 extern int _startup, _initialized, _recFlag, _recCnt;
 extern unsigned char ShutdownFunctionInfo[];
-extern void fn_804357A8(void);
+extern void fn_804357A8();
 extern const char lbl_804CD2E8[];
 extern const char lbl_804CD48C[];
 extern void port_rfc_closed(void *, int);
