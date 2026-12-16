@@ -602,9 +602,9 @@ extern "C" void fn_80307138(char *self, float x)
     if (!okf)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x112, lbl_8048A4CF + 0x297, x);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        G3dChildF *obj = (*(G3dChildF ***)(self + 0x1c))[i];
         if (obj)
-            (*(void (**)(unsigned char *, float))((char *)*(void **)obj + 0x1c))(obj, x);
+            obj->unk1C(x);
     }
 }
 
