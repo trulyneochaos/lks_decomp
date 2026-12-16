@@ -6267,7 +6267,6 @@ void *fn_80433BFC(int id)
 #pragma global_optimizer reset
 #pragma pop
 
-#pragma push
 static inline void itemDo395C8(unsigned char *self, const char *name, int idx)
 {
     unsigned char *a;
@@ -6285,7 +6284,6 @@ static inline void itemDo395C8(unsigned char *self, const char *name, int idx)
     b = (unsigned char *)((void *(*)(void *, void *))(*(void **)(*(unsigned char **)b + 0x4c)))(b, a);
     ((void (*)(void *, const char *, int))(*(void **)(*(unsigned char **)b + 0x50)))(b, name, on);
 }
-#pragma pop
 
 // --- auto/text_8042C858.c
 typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
