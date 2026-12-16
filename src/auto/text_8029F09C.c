@@ -20,6 +20,24 @@ extern "C" void fn_80068E30(void *, const char *);
 extern "C" int fn_80271AC4(char *);
 extern "C" int fn_80271AD0(char *, int);
 extern "C" char lbl_80481A6A[];
+struct TextObj {
+    char pad[0x9c];
+    void **vtable;
+};
+struct TextWriterVt {
+    char pad[0xc];
+    void (*SetPos)(void *, float, float);
+    char pad2[8];
+    void (*Draw)(void *);
+};
+static inline void TextObj_SetPos(void *o, float x, float y)
+{
+    ((TextWriterVt *)((TextObj *)o)->vtable)->SetPos(o, x, y);
+}
+static inline void TextObj_Draw(void *o)
+{
+    ((TextWriterVt *)((TextObj *)o)->vtable)->Draw(o);
+}
 extern "C" const float lbl_8055D1E8;
 extern "C" const float lbl_8055D1EC;
 extern "C" const float lbl_8055D1F0;
