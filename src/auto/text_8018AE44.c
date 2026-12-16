@@ -52,6 +52,7 @@ struct C8018AE44 {
     void *data18;
     void *data1c;
     void *data20;
+    void *data24;
     int last;
 };
 extern int fn_80337004(void *);
