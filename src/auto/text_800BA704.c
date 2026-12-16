@@ -70,7 +70,11 @@ extern "C" int fn_800BA704(char *self) {
     Vec800BA704 tmp;
     char *p;
     int i, n, r;
-
+    u16 cnt;
+    *reinterpret_cast<void **>(&buf[0]) = 0;
+    *reinterpret_cast<void **>(&pos.x) = 0;
+    *reinterpret_cast<void **>(&pos2.x) = 0;
+    *reinterpret_cast<void **>(&tmp.x) = 0;
     if (*(void **)(self + 0x24) == 0)
         return 1;
     if (fn_8008FEC8(fn_80059AB4() + 0x1614, 0x66) != 0)
@@ -81,20 +85,20 @@ extern "C" int fn_800BA704(char *self) {
     switch (*(u8 *)(self + 0x18)) {
     case 0:
         o = *(Obj800BA704 **)(self + 0x24);
-        r = o->vt->f50(o, 0);
+        r = ((short (*)(void *, int))o->vt->f50)(o, 0);
         if (r != 0) {
             if (fn_801B42AC((void *)r, fn_8018E73C(5)) == 1) {
-                o->vt->f38(o, fn_8018E73C(6), 0);
+                ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(6), 0);
             } else {
-                o->vt->f38(o, fn_8018E73C(5), 0);
+                ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(5), 0);
             }
         } else {
-            o->vt->f38(o, fn_8018E73C(5), 0);
+            ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(5), 0);
         }
-        o->vt->f44(o, lbl_80559488);
+        ((void (*)(void *, float))o->vt->f44)(o, lbl_80559488);
         if (fn_80050844(o->ptr, 3) != 0) {
             fn_8007F5C0(o->ptr + 0xc, &pos.x, lbl_8046361D + 3);
-            o->vt->f20(o, &pos.x, &pos2.x);
+            ((void (*)(void *, float *, float *))o->vt->f20)(o, &pos.x, &pos2.x);
             fn_800D7294(buf);
             fn_800D73FC(buf, lbl_8046361D + 8, &tmp.x, 3, &pos2.x, lbl_8055948C, lbl_8055948C, lbl_80559490);
             fn_800D718C(buf);
@@ -115,19 +119,19 @@ extern "C" int fn_800BA704(char *self) {
         break;
     case 2:
         o = *(Obj800BA704 **)(self + 0x24);
-        r = o->vt->f50(o, 0);
+        r = ((short (*)(void *, int))o->vt->f50)(o, 0);
         if (r != 0 && fn_801B42AC((void *)r, fn_8018E73C(5)) == 1) {
-            o->vt->f38(o, fn_8018E73C(6), 0);
+            ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(6), 0);
         }
         break;
     }
+    cnt = *(u16 *)(self + 0x34);
     n = 0;
-    for (i = 0; i < *(u16 *)(self + 0x34); i++) {
-        char *sub = *(char **)(self + 0x38 + i * 4);
-        if (sub == 0)
+    for (i = 0; (unsigned)n < cnt; n++, i += 4) {
+        if (*(void **)(self + 0x38 + i) == 0)
             continue;
-        p = (char *)fn_8005631C(lbl_80557568, *(int *)(self + 0x38 + i * 4));
-        if (*(int *)(self + 0x38 + i * 4) < 0x18) {
+        p = (char *)fn_8005631C(lbl_80557568, *(int *)(self + 0x38 + i));
+        if (*(int *)(self + 0x38 + i) < 0x18) {
             if (fn_8004EAE0(p, lbl_8046361D + 0xf) != 0
                 || fn_8004EAE0(p, lbl_8046361D + 0x1c) != 0)
                 continue;
@@ -140,7 +144,7 @@ extern "C" int fn_800BA704(char *self) {
             dtor_800BAB54(buf, -1);
         } else {
             if (fn_80050578(p) == 1) {
-                if (fn_80056DBC(lbl_80557568, *(int *)(self + 0x38 + i * 4)) != 0)
+                if (fn_80056DBC(lbl_80557568, *(int *)(self + 0x38 + i)) != 0)
                     continue;
                 if (fn_8004DB88(p + 0x344, 0x1000) != 0)
                     continue;
@@ -149,7 +153,7 @@ extern "C" int fn_800BA704(char *self) {
                     continue;
                 }
             }
-            if (fn_80056E04(lbl_80557568, *(int *)(self + 0x38 + i * 4)) == 0) {
+            if (fn_80056E04(lbl_80557568, *(int *)(self + 0x38 + i)) == 0) {
                 if (fn_8014D5C0(p, 0x67) == 0) {
                     if (fn_8014D5C0(p, 0x8c) != 0)
                         OSReport(lbl_8046361D + 0x5c);
@@ -161,6 +165,11 @@ extern "C" int fn_800BA704(char *self) {
         }
     }
     o = *(Obj800BA704 **)(self + 0x24);
-    o->vt->f38(o, fn_8018E73C(0), 0x11);
+    ((void (*)(void *, int, int))o->vt->f38)(o, fn_8018E73C(0), 0x11);
     return 1;
 }
+#define VT50(p) (((void **)(*(void ***)(p)))[0x50 / 4])
+#define VT38(p) (((void **)(*(void ***)(p)))[0x38 / 4])
+#define VT44(p) (((void **)(*(void ***)(p)))[0x44 / 4])
+#define VT48(p) (((void **)(*(void ***)(p)))[0x48 / 4])
+#define VT20(p) (((void **)(*(void ***)(p)))[0x20 / 4])
