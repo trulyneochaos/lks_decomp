@@ -25,6 +25,14 @@ extern const float lbl_8055B4B8;
 extern const float lbl_8055B4BC;
 extern const float lbl_8055B4C0;
 
+typedef union {
+    double d;
+    struct {
+        unsigned int lo;
+        unsigned int hi;
+    } w;
+} Conv;
+
 static inline float s32_to_float(int v)
 {
     union {
@@ -52,11 +60,13 @@ static inline float u32_to_float(unsigned int v)
 void fn_801991D4(char *self, void *other)
 {
     Vec3 pts[0x14];
+    Vec3 *pe;
+    Vec3 *p;
     int i;
     float maxv, minv, max2, span, f;
     float t, u, a, b, c;
 
-    for (i = 0; i < 0x14; i++) {
+    for (p = pts; p < &pts[0x14]; p++) {
         fn_8004AF20();
     }
     maxv = (float)fn_80199168(self) - (float)0x43300000;
@@ -69,29 +79,29 @@ void fn_801991D4(char *self, void *other)
     u = lbl_8055B4B4;
     t = lbl_8055B4C0;
     max2 = a * span;
-    for (i = 0; i < 0x14; i++) {
+    for (i = 0, p = pts; i < 0x14; i++, p++) {
         f = ((float)i - (float)0x43300000) / lbl_8055B458;
-        pts[i].x = b * f + c;
-        pts[i].y = u;
+        p->x = b * f + c;
+        p->y = u;
         if (t != max2) {
             float r = (((float)*(int *)(self + 0x1280 + i * 4) - (float)0x43300000) - max2) / (maxv - max2);
             r = __fpclassifyf(r) == 1 ? 1.0f : r;
-            pts[i].y = t * r + pts[i].y;
+            p->y = t * r + p->y;
         }
-        fn_80192B14(&pts[i], other);
+        fn_80192B14(p, other);
     }
     fn_801994F4();
-    for (i = 0; i < 0x13; i++) {
+    for (i = 0, p = pts; i < 0x13; i++, p++) {
         if (*(int *)(self + 0x1280 + i * 4) > 0) {
-            Vec3 a1 = pts[i];
-            Vec3 b1 = pts[i + 1];
+            Vec3 a1 = *p;
+            Vec3 b1 = *(p + 1);
             fn_801995B0(self, &a1, &b1);
         }
     }
-    for (i = 0; i < 0x14; i++) {
+    for (i = 0, p = pts; i < 0x14; i++, p++) {
         if (*(int *)(self + 0x1280 + i * 4) > 0 && (i % 5u == 0 || i == 0x13)) {
-            Vec3 p = pts[i];
-            fn_80199660(self, &p);
+            Vec3 q = *p;
+            fn_80199660(self, &q);
         }
     }
 }
