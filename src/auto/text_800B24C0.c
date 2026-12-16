@@ -132,6 +132,10 @@ struct Obj24C0 {
     virtual void v1ea(); virtual void v1eb(); virtual void v1ec(); virtual void v1ed();
     virtual void v1ee(); virtual void v1ef();
     virtual void sp(char *, int, char *);
+    char pad0[0x18];
+    int id;
+    char pad1[0x1fc];
+    unsigned int flags;
 };
 struct Mgr24C0 {
     virtual void m0();
@@ -158,3 +162,89 @@ extern void fn_802C5084(short);
 extern void fn_800B7E40(void *, int, int);
 extern void fn_8015371C(void);
 extern void fn_80153C54(void *, int);
+
+void fn_800B24C0(char *self)
+{
+    char *o;
+    char *r;
+    int i;
+    int j;
+    int off;
+    char *q;
+    char *o2;
+    int id;
+    void *p;
+    short sv;
+
+    if (*(unsigned char *)(self + 0x78ad) != 0) {
+        i = 0;
+        do {
+            *(unsigned int *)(*(char **)(self + 0x77e8) + 0x214) &= ~0x100006u;
+            *(unsigned int *)(*(char **)(self + 0x77ec) + 0x214) &= ~0x100006u;
+            r = *(char **)(self + 0x77e4) + i * 0x6c8;
+            if (*(int *)(r + 0x288) != 0) {
+                *(unsigned int *)(r + 0x214) &= ~0x100006u;
+                if ((*(unsigned short *)(r + 0x60c) & 2) != 0) {
+                    fn_8011DD78(r, (char *)lbl_80557568 + 0x3c04);
+                }
+            }
+            i++;
+        } while (i < 0x1e);
+    }
+
+    q = self + 0x76e4;
+    i = 0;
+    do {
+        o = *(char **)q;
+        if (o != 0) {
+            *(unsigned int *)(o + 0x220) &= ~0x100006u;
+            if (((Obj24C0 *)o)->v04a() != 0) {
+                p = (void *)fn_801135FC(o);
+                if (p != 0) {
+                    ((Obj24C0 *)p)->v01d();
+                    fn_8007AC00(p);
+                    if ((*(unsigned int *)(o + 0x220) & 4) != 0) {
+                        ((Obj24C0 *)o)->v006(&i);
+                        ((Obj24C0 *)o)->v08f();
+                        if (((Obj24C0 *)o)->v081(&i) > 0) {
+                            fn_8016D730();
+                            if (fn_8016E198(&i, i, &sv, 0) != 0) {
+                                fn_8016F750((void *)fn_8016D730(), sv);
+                                fn_8016F784((void *)fn_8016D730());
+                                if (*(void **)(o + 0x668) != 0) {
+                                    fn_8016F73C((void *)fn_8016D730(), *(float *)(*(char **)(o + 0x668) + 0xb8));
+                                }
+                            }
+                        }
+                    }
+                    fn_802C5084(((Obj24C0 *)o)->v080());
+                    fn_800B7E40(self, *(int *)(o + 0x18), 0);
+                    id = *(int *)(o + 0x18);
+                    if ((unsigned int)(id + 0x10000) == 0xffff) {
+                        goto next;
+                    }
+                    j = 0;
+                    r = self;
+                    off = 0;
+                    do {
+                        o2 = *(char **)(r + 0x76e4);
+                        if (o2 != 0 && *(int *)(o2 + 0x18) == id) {
+                            fn_8015371C();
+                            fn_80153C54(o2, *(short *)(o2 + 0x4b2));
+                            ((Obj24C0 *)o2)->sp(self + 0x150, 0, self + 0x77fc);
+                            ((Mgr24C0 *)(self + 0xc8))->rem(*(void **)(r + 0x76e4));
+                            *(int *)(*(char **)(self + 0x77f4) + off + 0x80) = 0;
+                            *(char **)(r + 0x76e4) = 0;
+                        }
+                        j++;
+                        off += 4;
+                        r += 4;
+                    } while (j < 0x40);
+                }
+            }
+        }
+    next:
+        i++;
+        q += 4;
+    } while (i < 0x40);
+}
