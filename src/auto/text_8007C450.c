@@ -14,7 +14,6 @@ extern void *fn_8007E62C(void *);
 extern void *fn_80337BC0(void *, int);
 extern void *fn_8007C738(void *);
 
-#pragma cplusplus on
 typedef struct {
     void *p;
     unsigned char ok;
@@ -109,5 +108,6 @@ void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
         }
         break;
     }
+    HolderFree8007C450(&h);
 }
 #pragma cplusplus reset
