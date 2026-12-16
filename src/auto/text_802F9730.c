@@ -38,6 +38,10 @@ static inline int IsValidAnmObjChr(void *p)
         return 0;
     if (!(a && b && c && d && e && f && g))
         return 0;
+    if (!g)
+        return 0;
+    if (!g)
+        return 0;
     return 0;
 }
 
@@ -51,6 +55,7 @@ int fn_802F9730(char *self, char *resMdl, int idx, int next)
 {
     char *node;
     int i, end;
+    int n;
 
     if (!IsValidAnmObjChr(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x4d0, lbl_8048869B + 0x61);
@@ -64,8 +69,12 @@ int fn_802F9730(char *self, char *resMdl, int idx, int next)
         end = fn_802F4320(&node, idx);
         if (*(int *)(self + 0x10) < end)
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x4dc, lbl_8048869B + 0x725);
-        for (i = idx; i < end; i++)
-            ((short *)(*(char **)(self + 0x14)))[i] = -32768;
+        {
+            unsigned short *p = (unsigned short *)(*(char **)(self + 0x14));
+            n = end - idx;
+            while (n-- > 0)
+                *p++ = 0x8000;
+        }
         break;
     case 1:
         if (*(int *)(self + 0x10) <= idx)
