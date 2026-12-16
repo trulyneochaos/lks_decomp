@@ -228,6 +228,7 @@ public:
     virtual AnimTransformBasic_80384550 *CreateAnimTransform();
     virtual void v4();
     virtual void *v8(int);
+    virtual AnimTransform_80384550 *vC();
 };
 
 struct AnimPlayLink_80384550 {
