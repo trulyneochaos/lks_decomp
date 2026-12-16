@@ -41,7 +41,7 @@ void fn_80213E60(char *self)
     char *h;
     int a;
     int b;
-    char buf[0x168];
+    char buf[0x188];
 
     fn_80169180();
     h = fn_801A0F14();
