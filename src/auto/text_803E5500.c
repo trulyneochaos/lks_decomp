@@ -1209,7 +1209,8 @@ extern int nandCreate(void* a, void* b, void* c, int* d, int e, int f);
 #pragma push
 #pragma optimize_for_size on
 int NANDCreateAsync(void* a, void* b, void* c, int d, int* block);
-
+  
+int NANDPrivateCreateAsync_(void* a, void* b, void* c, int d, void* block);
 int NANDPrivateCreateAsync(void* a, void* b, void* c, int d, int* block);
 
 int NANDDelete(const char* path);
