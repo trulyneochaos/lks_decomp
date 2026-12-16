@@ -15,7 +15,6 @@ extern "C" void* fn_8018298C(void*, short);
 
 typedef struct {
     char* name[4];
-    int x[4];
 } NameTbl;
 typedef struct {
     int state;
