@@ -28,6 +28,16 @@ static void fe380_log(int id, char *buf)
     OSReport(lbl_80555040);
 }
 
+static void *fe380_get(int mgr, int id)
+{
+    void *m;
+
+    m = fn_800B3CE4(mgr, id);
+    if (m == 0)
+        OSReport(lbl_80473AA8, id);
+    return m;
+}
+
 int fn_801FE380(int *self)
 {
     int a;
@@ -38,19 +48,13 @@ int fn_801FE380(int *self)
     void *r;
     char buf[64];
     char buf2[64];
-    char buf3[64];
-    T4 names;
+    char buf4[64];
 
     a = self[0];
     if (a == 0) {
         o = (void *)self[1];
     } else {
-        names = *(T4 *)lbl_80473A48;
-        sprintf(buf, lbl_8049D6D8, names.p[a], names.p[1]);
-        if (lbl_805575D8 != 0)
-            lbl_805575D8(lbl_805575DC, buf);
-        OSReport(lbl_8049D6C8, buf);
-        OSReport(lbl_80555040);
+        fe380_log(a, buf);
         o = 0;
     }
     m = fn_800B3CE4(fn_800AEE70(), (int)o);
@@ -62,12 +66,7 @@ int fn_801FE380(int *self)
     if (b == 0) {
         r = (void *)self[3];
     } else {
-        names = *(T4 *)lbl_80473A48;
-        sprintf(buf2, lbl_8049D6D8, names.p[b], names.p[1]);
-        if (lbl_805575D8 != 0)
-            lbl_805575D8(lbl_805575DC, buf2);
-        OSReport(lbl_8049D6C8, buf2);
-        OSReport(lbl_80555040);
+        fe380_log(b, buf2);
         r = 0;
     }
     m = fn_800B3CE4(fn_800AEE70(), (int)r);
@@ -90,36 +89,23 @@ err:
     if (c == 0) {
         c = self[5];
     } else {
-        names = *(T4 *)lbl_80473A48;
-        sprintf(buf3, lbl_8049D6D8, names.p[c], names.p[1]);
-        if (lbl_805575D8 != 0)
-            lbl_805575D8(lbl_805575DC, buf3);
-        OSReport(lbl_8049D6C8, buf3);
-        OSReport(lbl_80555040);
+        fe380_log(c, buf);
         c = 0;
     }
-    OSReport(lbl_80473AA8 + 0x7d, o, b, (int)r);
+    OSReport(lbl_80473AA8 + 0x7d, o, b, c);
     if (self[4] == 2) {
         int e = self[5];
         if (e == 0) {
             e = self[3];
         } else {
-            names = *(T4 *)lbl_80473A48;
-            sprintf(buf3, lbl_8049D6D8, names.p[e], names.p[1]);
-            if (lbl_805575D8 != 0)
-                lbl_805575D8(lbl_805575DC, buf3);
-            OSReport(lbl_8049D6C8, buf3);
-            OSReport(lbl_80555040);
+            fe380_log(e, buf4);
             e = 0;
         }
         {
             void *q = fn_801135FC(m);
-            if (q != 0 && e != 0) {
-                if (((int (*)(void *, int))(*(void ***)q)[0x6c / 4])(q, e) != 0)
-                    return 1;
-            }
+            if (q == 0 || e == 0 || ((int (*)(void *, int))(*(void ***)q)[0x6c / 4])(q, e) == 0)
+                OSReport(lbl_80473AA8 + 0x73);
         }
-        OSReport(lbl_80473AA8 + 0x73);
     }
     OSReport(lbl_80473AA8 + 0xb2, o, r);
     return 1;
