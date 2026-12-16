@@ -13,12 +13,9 @@ extern char lbl_804ADD54[];
 extern char lbl_80498C6C[];
 extern char lbl_80498C50[];
 extern char lbl_80498C44[];
-extern char lbl_80556A04_s[];
-#define lbl_80556A04 (*(char **)&lbl_80556A04_s)
-extern char lbl_80556A40_s[];
-#define lbl_80556A40 (*(char **)&lbl_80556A40_s)
-extern char lbl_80556A00_s[];
-#define lbl_80556A00 (*(char **)&lbl_80556A00_s)
+extern char lbl_80556A04;
+extern char lbl_80556A40;
+extern char lbl_80556A00;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80337004(void *);
 extern int fn_802F84A8(void *);
