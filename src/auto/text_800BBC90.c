@@ -17,7 +17,6 @@ public:
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf13b();
     virtual void vf14(char *, int);
     virtual int vf15();
     virtual void vf16(float, float);
@@ -98,10 +97,10 @@ extern "C" int fn_800BBC90(char *self)
     unsigned char t21, t29, t20, t28;
     int t24;
     unsigned char out;
-    float v14[3];
-    float v20[3];
     int r44[3];
+    float v20[3];
     float v2c[8];
+    float v14[3];
     float v44[3];
     camera = (Camera935E0 *)fn_8005631C(lbl_80557568, *(int *)(self + 0x2c));
     if (camera == 0) {
