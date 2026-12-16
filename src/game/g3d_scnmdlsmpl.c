@@ -72,52 +72,33 @@ extern "C" void fn_8030E888(char *, char *, int, int, char *, int, char *, int, 
 extern "C" void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
 #pragma push
 #pragma cplusplus on
+extern "C" void fn_8030D784(char *, char *, int, int, char *, int, char *, int, int);
 extern "C" void fn_8031CE34(char *self, void *mtx, int arg3)
 {
-    unsigned short n;
-    unsigned char idx;
-    unsigned int s2;
-    char *a;
-    char *b;
-    int tmp;
-
     *(unsigned char *)(self + 0x105) = (*(unsigned char *)(self + 0x105) + 1) % *(unsigned char *)(self + 0x104);
     CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(self, mtx);
     if (Lock__Q34nw4r2ut2LCFv()) {
-        if ((*(unsigned int *)(self + 0x108) & 1) == 0) {
-            n = *(unsigned short *)(self + 0x106);
-            idx = *(unsigned char *)(self + 0x105);
-            s2 = idx * ((n * 0x30 + 0x1f) & ~0x1f);
-            if (*(char **)(self + 0xfc) != 0) {
-                a = *(char **)(self + 0xfc) + idx * ((n * 0x24 + 0x1f) & ~0x1f);
-            } else {
-                a = 0;
-            }
-            if (*(char **)(self + 0x100) != 0) {
-                b = *(char **)(self + 0x100) + s2;
-            } else {
-                b = 0;
-            }
-            tmp = *(int *)(self + 0xec);
-            fn_8030E888(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, tmp, b, idx, 0);
-        } else {
+        if (*(unsigned int *)(self + 0x108) & 1) {
             DCStoreRange(*(void **)(self + 0xf0), *(unsigned short *)(self + 0x106) * 0x30);
-            n = *(unsigned short *)(self + 0x106);
-            idx = *(unsigned char *)(self + 0x105);
-            s2 = idx * ((n * 0x30 + 0x1f) & ~0x1f);
-            if (*(char **)(self + 0xfc) != 0) {
-                a = *(char **)(self + 0xfc) + idx * ((n * 0x24 + 0x1f) & ~0x1f);
-            } else {
-                a = 0;
-            }
-            if (*(char **)(self + 0x100) != 0) {
-                b = *(char **)(self + 0x100) + s2;
-            } else {
-                b = 0;
-            }
-            tmp = *(int *)(self + 0xec);
-            fn_8030DF10(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, tmp, b, idx, 0);
         }
+        fn_8030E888(*(char **)(self + 0xf8) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f),
+                    *(char **)(self + 0xf0), *(int *)(self + 0xf4), *(unsigned short *)(self + 0x106),
+                    *(char **)(self + 0xfc) ? *(char **)(self + 0xfc) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x24 + 0x1f) & ~0x1f) : 0,
+                    *(int *)(self + 0x6ec - 0x600),
+                    *(char **)(self + 0x100) ? *(char **)(self + 0x100) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f) : 0,
+                    *(unsigned char *)(self + 0x105), 0);
+        fn_8030DF10(*(char **)(self + 0xf8) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f),
+                    *(char **)(self + 0xf0), *(int *)(self + 0xf4), *(unsigned short *)(self + 0x106),
+                    *(char **)(self + 0xfc) ? *(char **)(self + 0xfc) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x24 + 0x1f) & ~0x1f) : 0,
+                    *(int *)(self + 0xec),
+                    *(char **)(self + 0x100) ? *(char **)(self + 0x100) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f) : 0,
+                    *(unsigned char *)(self + 0x105), 0);
+        fn_8030D784(*(char **)(self + 0xf8) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f),
+                    *(char **)(self + 0xf0), *(int *)(self + 0xf4), *(unsigned short *)(self + 0x106),
+                    *(char **)(self + 0xfc) ? *(char **)(self + 0xfc) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x24 + 0x1f) & ~0x1f) : 0,
+                    *(int *)(self + 0xec),
+                    *(char **)(self + 0x100) ? *(char **)(self + 0x100) + *(unsigned char *)(self + 0x105) * ((*(unsigned short *)(self + 0x106) * 0x30 + 0x1f) & ~0x1f) : 0,
+                    *(unsigned char *)(self + 0x105), 0);
         Unlock__Q34nw4r2ut2LCFv();
     }
 }
@@ -586,6 +567,27 @@ extern "C" unsigned char *fn_8031EB14(unsigned char *p)
 
 // --- auto/text_8031E6AC.c
 #pragma push
+#pragma cplusplus off
+extern char lbl_804983EC[], lbl_804983D2[], lbl_804AEDC8[], lbl_804AEDA8[];
+extern int lbl_80556C0C, lbl_80556C04;
+extern char lbl_804AEE58[];
+void fn_8031ED80(void *, void *);
+void *fn_80336D04(char **, const char *);
+void DCInvalidateRange(void *, unsigned int);
+void fn_8031F384(void *, int, float *);
+
+static inline char *GetModelInfo(char **model)
+{
+    char *info;
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983EC, 0x72, lbl_804983D2, &lbl_805550CF, &lbl_80556C0C);
+    info = *model + 0x4c;
+    if ((unsigned int)info & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
+    if (!info)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AEDC8, 0x39, lbl_804AEDA8, lbl_8049845C, &lbl_80556C04);
+    return info;
+}
 
 #pragma pop
 
