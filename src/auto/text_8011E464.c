@@ -92,4 +92,4 @@ int fn_8011E464(char *self, void *arg)
 typedef struct {
     char pad[0x37c];
     unsigned int unk37c;
-} State;
+} State, TState;
