@@ -34,30 +34,21 @@ static inline int getResName(unsigned int p)
 {
     int r10, r9, r8, r7, r6, r5;
     r5 = 1; r6 = 1; r7 = 1; r8 = 1; r9 = 1; r10 = 1;
-    if ((p & 0xff000000u) != 0x80000000u && (p & 0xff800000u) != 0x81000000u) goto out10;
-    goto chk10;
-out10:
-    r10 = 0;
-chk10:
-    if (r10 != 0) goto chk9;
-    r9 = 0;
-    r8 = 0;
-    r7 = 0;
-    r6 = 0;
-    r5 = 0;
-chk9:
-    if (r9 != 0) {
-        if ((p & 0xf8000000u) == 0x90000000u || (p & 0xff000000u) == 0xc0000000u) goto chk8;
-        r9 = 0;
-        r8 = 0;
-        r7 = 0;
-        r6 = 0;
-        r5 = 0;
-    } else {
-        if (r8 == 0) return 0;
+    if ((p & 0xff000000u) != 0x80000000u && (p & 0xff800000u) != 0x81000000u) r10 = 0;
+    if (r10 != 0) {
+        if ((p & 0xf8000000u) != 0x90000000u && (p & 0xff000000u) != 0xc0000000u) r9 = 0;
+        if (r9 != 0) {
+            if ((p & 0xff800000u) != 0xc1000000u && (p & 0xf8000000u) != 0xd0000000u) r8 = 0;
+            if (r8 != 0) {
+                if ((p & 0xffffc000u) != 0xe0000000u) r7 = 0;
+                if (r7 != 0) {
+                    if (r6 == 0) return 0;
+                    if (r5 == 0) return 0;
+                    return 1;
+                }
+            }
+        }
     }
-chk8:
-    if (r8 != 0 && r6 != 0 && r5 != 0) return 1;
     return 0;
 }
 static float calcKeyFrame(struct KeyFrameAnmData *pData, float frame);
