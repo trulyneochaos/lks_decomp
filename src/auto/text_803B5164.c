@@ -261,6 +261,7 @@ typedef struct {
     unsigned short addr[8];
     unsigned short adpcm[20];
     unsigned short src[7];
+    unsigned int srcRatio;
     unsigned short adpcmLoop[3];
     unsigned short lpfOn, lpfYn1, lpfA0, lpfB0;
     unsigned short biquadOn;
@@ -2818,7 +2819,7 @@ void __AXSyncPBs(unsigned int baseCycles)
         vpb = (AXPB_T*)__AXGetStackHead(i);
         if (vpb != 0) {
             do {
-                if (vpb->type == 0x19) {
+                if (vpb->itdFlag == 0x19) {
                     offset += 0x81;
                     if (vpb->depop != 0) {
                         pb = (AXPB_T*)(__AXPB + vpb->index * 0x140);
@@ -2828,7 +2829,7 @@ void __AXSyncPBs(unsigned int baseCycles)
                         offset += 0x183;
                         if (vpb->lpfOn != 0) {
                             offset += 0x135;
-                            if (vpb->lpfYn1 != 0) {
+                            if (vpb->biquadOn != 0) {
                                 offset += 0x400;
                             }
                         }
