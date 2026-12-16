@@ -1604,6 +1604,10 @@ void LogMsg_3(const char* fmt);
 
 void LogMsg_4(const char* fmt, ...);
 extern const char lbl_804CA0F8[];
+void btm_sec_dev_reset(void);
+int BTM_SetInquiryScanType(int a);
+int BTM_SetPageScanType(int n);
+int BTM_SetInquiryMode(int n);
 int btsnd_hcic_set_afh_channels(unsigned char a, unsigned char b);
 
 void LogMsg_5(const char* fmt);
