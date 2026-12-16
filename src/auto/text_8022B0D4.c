@@ -65,7 +65,7 @@ void fn_8022B0D4(char *self)
     if (IsValidPtrSet(strp))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804996F2, 0xdf, lbl_804996C0, strp);
     fn_80457FEC(str, strp, strlen(strp));
-    h = *(float *)(self + 0x14) + fn_80191284();
+    h = *(float *)(self + 0x14) + (float)fn_80191284(self + 0xc);
     w = GetFontHeight__Q34nw4r2ut10CharWriterCFv(str);
     fn_801AD540(obj);
     fn_801AD5A8(obj);
