@@ -9,37 +9,65 @@ extern unsigned char lbl_804E1840[0x120];
 extern unsigned char lbl_804E17CC[];
 extern unsigned char lbl_80557C30;
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
 
 void fn_80323C3C(int *param_1)
 {
     int i;
+    int k;
     unsigned int *t;
     unsigned int *d;
-    int k;
+    int ok0, ok1, ok2;
+    int mask;
 
-    if (param_1[0] != 0) {
+    if (*param_1 != 0) {
         for (i = 0; i < 8; i++) {
-            if (!fn_80333930(&param_1[0], i))
+            if (!fn_80333930(param_1, i))
                 continue;
-            t = (unsigned int *)fn_803337C0(&param_1[0], i);
-            if ((lbl_804E1840[0x100] & (1 << i)) == 0 ||
-                t[0] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0) ||
-                t[1] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 4) ||
-                t[2] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 8) ||
-                t[3] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0xc) ||
-                t[4] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x10) ||
-                t[5] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x14) ||
-                t[6] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x18) ||
-                t[7] != *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x1c)) {
-                lbl_804E1840[0x100] |= (unsigned char)(1 << i);
-                d = (unsigned int *)(lbl_804E1840 + i * 0x20);
-                for (k = 0; k < 8; k++)
-                    d[k] = t[k];
-                GXLoadTexObj(t);
-                *(unsigned short *)(lbl_804E17CC + i * 4 + 4) = GXGetTexObjWidth(t);
-                *(unsigned short *)(lbl_804E17CC + i * 4 + 6) = GXGetTexObjHeight(t);
-                *(unsigned int *)(lbl_804E17CC + 0);
+            t = (unsigned int *)fn_803337C0(param_1, i);
+            mask = (unsigned char)(1 << i);
+            if (lbl_804E1840[0x100] & mask) {
+                ok0 = 0;
+                if (t[0] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0)) {
+                    if (t[1] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 4)) {
+                        ok0 = 1;
+                    }
+                }
+                if (ok0) {
+                    ok1 = 0;
+                    if (t[2] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 8)) {
+                        if (t[3] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0xc)) {
+                            ok1 = 1;
+                        }
+                    }
+                    if (ok1) {
+                        ok2 = 0;
+                        if (t[4] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x10)) {
+                            if (t[5] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x14)) {
+                                ok2 = 1;
+                            }
+                        }
+                        if (ok2) {
+                            ok1 = 0;
+                            if (t[6] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x18)) {
+                                if (t[7] == *(unsigned int *)(lbl_804E1840 + i * 0x20 + 0x1c)) {
+                                    ok1 = 1;
+                                }
+                            }
+                            if (ok1)
+                                continue;
+                        }
+                    }
+                }
             }
+            lbl_804E1840[0x100] |= (unsigned char)mask;
+            d = (unsigned int *)(lbl_804E1840 + i * 0x20);
+            for (k = 0; k < 8; k++)
+                d[k] = t[k];
+            GXLoadTexObj(t);
+            *(unsigned short *)(lbl_804E17CC + i * 4 + 4) = GXGetTexObjWidth(t);
+            *(unsigned short *)(lbl_804E17CC + i * 4 + 6) = GXGetTexObjHeight(t);
+            *(unsigned int *)(lbl_804E17CC + 0);
         }
         lbl_80557C30 = 1;
     }
