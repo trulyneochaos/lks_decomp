@@ -3,7 +3,7 @@
 typedef char RunStr[4];
 typedef struct Obj5D {
     void **vtbl;
-    char pad[0x18];
+    char pad[0x14];
     unsigned char state;
     char pad2[0x17];
     unsigned char f30;
