@@ -116,6 +116,9 @@ int fn_802B480C(Data802B480C *data, u32 *out, In802B480C *in)
     out[22] = (u32)fn_8029EFA4(in->unk_16, (char *)&x0);
     out[25] = (u32)fn_8029EFA4(in->unk_18, data->unk_10c[31]);
     out[27] = (u32)fn_8029EFA4(in->unk_1a, (char *)&k0);
-    *(u16 *)fn_8029EFF0(in->unk_2, data->unk_fc[2], 2) = 0;
+    *(u16 *)fn_8029EFF0(in->unk_2, data->unk_fc[1], 2) = 0;
+    out[30] = (in->unk_1c != 0x3e7) ? (u32)fn_8029EFA4(in->unk_1c, data->unk_18c) : (u32)&lbl_804835C4;
+    out[31] = 0x3e7;
+    *(u16 *)fn_8029EFF0(in->unk_4, data->unk_fc[3], 2) = 0;
     return 0;
 }
