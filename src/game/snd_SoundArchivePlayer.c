@@ -73,14 +73,15 @@ extern char lbl_804AA240[];
 extern char lbl_804AA218[];
 extern char lbl_804AA200[];
 extern char lbl_804AA1D8[];
-extern unsigned char fn_80291CF8(void);
+typedef struct S8028CBF8_info { int f[8]; } S8028CBF8_info;
+extern int fn_80291CF8(void);
 extern int fn_8028D184(void *, void *, void *, void *);
 extern void fn_802927BC(char *, void *, unsigned int, int);
 int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned int a6, void *a7)
 {
-    int info[4];
-    int n;
-    unsigned int size;
+    int info[8];
+    unsigned int n;
+    unsigned int lim;
 
     if (fn_80291CF8() == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x82, lbl_8047D2B8 + 0x1b);
@@ -100,13 +101,12 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
     if (a4 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
-    size = 0;
+    n = 0;
     if (fn_80289F44(a4, info) != 0) {
-        size = info[4];
+        n = info[4];
     }
-    if (a6 < (size * 0xffffa000U) / 0xffffa000U) {
-    }
-    if (a6 < size * 0xffffa000U) {
+    lim = n * (0x10000 - 0x6000);
+    if (a6 < lim) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x8d, lbl_8047D2B8 + 0xcf);
     }
     if (fn_8028D184(self, a4, buf, a4) == 0) {
@@ -119,7 +119,7 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
     if (fn_80289F44(a4, info) != 0) {
         n = info[4];
     }
-    if (a6 < n * 0xffffa000U) {
+    if (a6 < n * (0x10000 - 0x6000)) {
         n = 0;
     } else {
         n = 0;
@@ -128,7 +128,7 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
         }
     }
     fn_802927BC(self + 0xc4, a7, a6, n);
-    if (1 != 0) {
+    if (fn_80291CF8() != 0) {
         *(char **)(self + 0x2c) = self + 0xb8;
         return 1;
     }
