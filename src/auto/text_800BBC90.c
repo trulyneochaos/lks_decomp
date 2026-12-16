@@ -123,36 +123,27 @@ extern "C" int fn_800BBC90(char *self)
         fn_80059AB4();
         q = fn_8005E180();
         fn_80099774(q, &b78, &b70);
-        t21 = *(unsigned char *)(self + 0x21);
-        t29 = *(unsigned char *)(self + 0x29);
-        t20 = *(unsigned char *)(self + 0x20);
-        t28 = *(unsigned char *)(self + 0x28);
-        t21 = t21 + t29;
-        t20 = t20 + t28;
+        t21 = *(unsigned char *)(self + 0x21) + *(unsigned char *)(self + 0x29);
+        t20 = *(unsigned char *)(self + 0x20) + *(unsigned char *)(self + 0x28);
+        t24 = *(unsigned char *)(self + 0x24);
         if (t21 >= 0x3c) {
-            t29 = t21 - 0x3c;
+            t21 = t21 - 0x3c;
             t20++;
-        } else {
-            t29 = t21;
         }
         if (t20 >= 0x18) {
-            t28 = t20 - 0x18;
+            t20 = t20 - 0x18;
             t24++;
-        } else {
-            t28 = t20;
         }
+        t24 = *(int *)(self + 0x24);
         fn_8009973C(q, &n74, &out);
-        if ((unsigned int)n74 > t24) {
-            *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
-            break;
+        if ((unsigned int)n74 <= t24) {
+            if (b70 <= t20) {
+                if (b78 < t21) {
+                    break;
+                }
+            }
         }
-        if (b70 > t28) {
-            *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
-            break;
-        }
-        if (b78 >= t29) {
-            *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
-        }
+        *(unsigned char *)(self + 0x18) = *(unsigned char *)(self + 0x18) + 1;
         break;
     case 2:
         *(unsigned char *)(self + 0x18) = 0xc8;
