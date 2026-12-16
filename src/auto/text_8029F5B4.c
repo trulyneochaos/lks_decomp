@@ -99,5 +99,6 @@ void fn_8029F5B4(char *self, char *str, char *arg)
     }
 }
 #pragma cplusplus on
-#undef lbl_80481A6A_DUMMY
+extern "C" void fn_8029F5B4(char *, char *, char *);
+void fn_8029F5B4(char *self, char *str, char *arg);
 #pragma cplusplus reset
