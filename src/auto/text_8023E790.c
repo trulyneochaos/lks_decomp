@@ -37,13 +37,20 @@ extern int memset(void *, int, unsigned long);
 extern void OSReport(const char *, ...);
 
 #pragma use_lmw_stmw on
+typedef struct {
+    u8 pad[0x1f1c];
+    u8 unk_0x1f1c[0x24 * 300];
+    u8 unk_0x3e2c[0x67e4 - 0x3e2c];
+    u8 unk_0x67e4[0x6a00 - 0x67e4];
+} MgrMain;
+
 void fn_8023E790(Mgr *self)
 {
     int i;
     int j;
     int off;
     Entry *e;
-    u8 *p;
+    Entry *p;
 
     if (self->unk_0x24 != 0) {
         e = (Entry *)self->unk_0x28;
@@ -54,28 +61,25 @@ void fn_8023E790(Mgr *self)
 
             id = *(u16 *)(self->unk_0x24 + j + 0x20);
             if (id < 0x3e8) {
-                fn_8023E110((Mgr *)self->unk_0x1c, id, e);
+                fn_8023E110((Mgr *)self->unk_0x1c4c, id, e);
             } else {
-                u32 *s;
-
                 k = id - 0x3e8;
                 memset(buf, 0, 0x7c);
                 off = k * 0x24;
-                s = (u32 *)(buf + 8);
                 fn_802B480C(self->unk_0x1c70, buf, self->unk_0x24 + off + 0xe30);
-                fn_802B3458(s, self->unk_0x1f1c, self->unk_0x24 + off + 0xe30, (u16)k);
-                p = (u8 *)s;
-                e->unk_0x0 = *(u32 *)(p + 0x8);
-                e->unk_0x4 = *(u32 *)(p + 0xc);
-                e->unk_0x8 = *(u32 *)(p + 0x10);
-                e->unk_0xc = *(u32 *)(p + 0x14);
-                e->unk_0x10 = *(u32 *)(p + 0x18);
-                e->unk_0x14 = *(u32 *)(p + 0x1c);
+                fn_802B3458(buf + 8, self->unk_0x1f1c, self->unk_0x24 + off + 0xe30, (u16)k);
+                p = (Entry *)(buf + 0x10);
+                e->unk_0x0 = p->unk_0x0;
+                e->unk_0x4 = p->unk_0x4;
+                e->unk_0x8 = p->unk_0x8;
+                e->unk_0xc = p->unk_0xc;
+                e->unk_0x10 = p->unk_0x10;
+                e->unk_0x14 = p->unk_0x14;
             }
             e++;
         }
         fn_802B5850(self->unk_0x67e4);
     } else {
-        OSReport(lbl_80477B08 + 0x7a, 0xf1, lbl_80477B08 + 0xe8, lbl_804A7C0C);
+        OSReport(lbl_80477B08 + 0xe8, 0xf1, lbl_80477B08 + 0x7a, lbl_804A7C0C);
     }
 }
