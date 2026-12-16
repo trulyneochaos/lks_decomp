@@ -191,6 +191,7 @@ extern "C" void UnbindAllAnimation__Q34nw4r3lyt6LayoutFv(Dispatch803844F0 *self)
 // --- auto/text_80384550.c
 #pragma push
 #pragma cplusplus on
+typedef struct AnimLinkNode_80384550 AnimLinkNode_80384550;
 struct AnimLinkNode_80384550 { AnimLinkNode_80384550 *prev; AnimLinkNode_80384550 *next; };
 
 class AnimTransformBasic_80384550 {
@@ -314,85 +315,79 @@ extern "C" void *fn_80384BB8(int kind, void *arg, void *blk)
 {
     switch (kind) {
     case 0x70696331: {
-        void *obj, *ret;
-        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xd8)) == 0) {
+        void *obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xd8);
+        if (obj == 0) {
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
             fn_803885C8(obj, arg);
-            ret = obj;
-        } else {
-            ret = fn_803C7660(0, 0, 0);
+            return obj;
         }
-        return ret;
+        return fn_803C7660(0, 0, 0);
     }
     case 0x70616e31: {
         int tmp[4];
-        void *obj, *ret;
+        void *obj;
         tmp[0] = ((int *)arg)[0];
         tmp[1] = ((int *)arg)[1];
         tmp[2] = ((int *)arg)[2];
         tmp[3] = ((int *)arg)[3];
-        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xf0)) == 0) {
+        obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xf0);
+        if (obj == 0) {
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            ret = fn_80389808(obj, arg, tmp);
-        } else {
-            ret = fn_803C7660(0, 0, 0);
+            return fn_80389808(obj, arg, tmp);
         }
-        return ret;
+        return fn_803C7660(0, 0, 0);
     }
     case 0x74787431: {
         int tmp[4];
-        void *obj, *ret;
+        void *obj;
         tmp[0] = ((int *)arg)[0];
         tmp[1] = ((int *)arg)[1];
         tmp[2] = ((int *)arg)[2];
         tmp[3] = ((int *)arg)[3];
-        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0x104)) == 0) {
+        obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0x104);
+        if (obj == 0) {
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            ret = fn_8038A7A8(obj, arg, tmp);
-        } else {
-            ret = fn_803C7660(0, 0, 0);
+            return fn_8038A7A8(obj, arg, tmp);
         }
-        return ret;
+        return fn_803C7660(0, 0, 0);
     }
     case 0x776e6431: {
         int tmp[4];
-        void *obj, *ret;
+        void *obj;
         tmp[0] = ((int *)arg)[0];
         tmp[1] = ((int *)arg)[1];
         tmp[2] = ((int *)arg)[2];
         tmp[3] = ((int *)arg)[3];
-        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0x108)) == 0) {
+        obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0x108);
+        if (obj == 0) {
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            ret = fn_8038E8D4(obj, arg, tmp);
-        } else {
-            ret = fn_803C7660(0, 0, 0);
+            return fn_8038E8D4(obj, arg, tmp);
         }
-        return ret;
+        return fn_803C7660(0, 0, 0);
     }
     case 0x626e6431: {
         int tmp[4];
-        void *obj, *ret;
+        void *obj;
         tmp[0] = ((int *)arg)[0];
         tmp[1] = ((int *)arg)[1];
         tmp[2] = ((int *)arg)[2];
         tmp[3] = ((int *)arg)[3];
-        if ((obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xd8)) == 0) {
+        obj = MEMAllocFromAllocator(mspAllocator__Q34nw4r3lyt6Layout, 0xd8);
+        if (obj == 0) {
             Warning__Q24nw4r2dbFPCciPCce(lbl_804A263A, 0x49, lbl_804A2626);
         }
         if (obj != 0) {
-            ret = fn_803825AC(obj, arg, tmp);
-        } else {
-            ret = fn_803C7660(0, 0, 0);
+            return fn_803825AC(obj, arg, tmp);
         }
-        return ret;
+        return fn_803C7660(0, 0, 0);
     }
     }
     Panic__Q24nw4r2dbFPCciPCce(lbl_80492A84, 0x23c, lbl_80492A84 + 0x14d);
