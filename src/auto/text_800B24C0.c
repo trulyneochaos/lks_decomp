@@ -147,6 +147,7 @@ extern "C" void fn_800B24C0(char *);
 
 extern void *lbl_80557568;
 extern void fn_8011DD78(void *, void *);
+extern void *fn_801135FC(void *);
 extern int fn_8011C8F4(void *);
 extern void fn_8007AC00(void *);
 extern void *fn_8016D730(void);
