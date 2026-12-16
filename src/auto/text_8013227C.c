@@ -14,7 +14,7 @@ typedef struct {
     void *field4;
     int field8;
     unsigned short fieldC;
-    int field10;
+    void *field10;
     int entries[16];
     int moreEntries[32];
     int pad;
