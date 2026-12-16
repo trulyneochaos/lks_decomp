@@ -179,8 +179,74 @@ void StartPrepared__Q44nw4r3snd6detail10BasicSoundFv(unsigned char *state)
         state[0x78] = 1;
     }
 }
-#pragma pop
 
+#pragma optimize_for_size on
+void fn_8027A01C(BasicSoundA01C *self, int arg, int arg2)
+{
+    float v;
+    int n;
+
+    if (arg != 0) {
+        switch (self->i7c) {
+        case 0:
+        case 1:
+        case 3:
+            if (self->i74 < self->i70)
+                v = self->f68 + (float)(unsigned)self->i74 * (self->f6c - self->f68) / (float)(unsigned)self->i70;
+            else
+                v = self->f6c;
+            n = (int)((float)arg2 * v);
+            if (n <= 0)
+                n = 1;
+            if (self->i74 < self->i70)
+                v = self->f68 + (float)(unsigned)self->i74 * (self->f6c - self->f68) / (float)(unsigned)self->i70;
+            else
+                v = self->f6c;
+            self->f68 = v;
+            self->f6c = lbl_8055CEE4;
+            self->i70 = n;
+            self->i74 = 0;
+            self->i7c = 1;
+            self->b80 = 0;
+            break;
+        case 2:
+            break;
+        default:
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0xc4, lbl_80479FC0 + 0x55, 0, 0);
+            break;
+        }
+    } else {
+        switch (self->i7c) {
+        case 0:
+            break;
+        case 1:
+        case 3:
+            if (self->i74 < self->i70)
+                v = self->f68 + (float)(unsigned)self->i74 * (self->f6c - self->f68) / (float)(unsigned)self->i70;
+            else
+                v = self->f6c;
+            n = (int)((float)arg2 * (lbl_8055CEE0 - v));
+            if (n <= 0)
+                n = 1;
+            if (self->i74 < self->i70)
+                v = self->f68 + (float)(unsigned)self->i74 * (self->f6c - self->f68) / (float)(unsigned)self->i70;
+            else
+                v = self->f6c;
+            self->f68 = v;
+            self->f6c = lbl_8055CEE0;
+            self->i70 = n;
+            self->i74 = 0;
+            self->i7c = 3;
+            self->b80 = 1;
+            break;
+        case 2:
+            break;
+        default:
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0xd8, lbl_80479FC0 + 0x55, 0, 0);
+            break;
+        }
+    }
+}
 // --- auto/text_80279E34.c
 #pragma push
 #pragma optimize_for_size on
@@ -228,7 +294,81 @@ void fn_8027A8E8(int* s) {
 
 // --- auto/text_8027A91C.c
 #pragma push
+typedef struct SoundParamA91C {
+    float volume;
+    float pitch;
+    float pan;
+    float surroundPan;
+    float fxSend;
+    float lpf;
+    int priority;
+} SoundParamA91C;
 
+typedef struct BasicSoundA91C {
+    void **vt;
+    int i4;
+    int i8;
+    int ic;
+    char *p10;
+    int i14;
+    int i18;
+    int i1c;
+    int i20;
+    int i24;
+    SoundParamA91C param;
+    int i44;
+    float f48;
+    int i4c;
+    int i50;
+    int i54;
+    float f58;
+    float f5c;
+    int i60;
+    int i64;
+    float f68;
+    float f6c;
+    int i70;
+    int i74;
+    int i78;
+    int i7c;
+    char pad80[0x14];
+    float f94;
+    float f98;
+    int i9c;
+    int ia0;
+    float fa4;
+    float fa8;
+    float fac;
+    float fb0;
+    float fb4;
+    int ib8;
+    float fbc;
+    float fc0;
+    float fc4;
+    float fc8;
+    float fcc;
+    float fd0;
+    float fd4;
+    float fd8;
+    float fdc;
+} BasicSoundA91C;
+
+typedef struct BasicSoundA91CRet {
+    char pad0[4];
+    float f4;
+    float f8;
+    float fc;
+    float f10;
+    float f14;
+    char pad18[4];
+    int i1c;
+    float f20;
+    float f24;
+} BasicSoundA91CRet;
+
+extern float fn_802909AC(void *self, int index);
+extern void fn_80279920(void *self, int idx, float v);
+extern void fn_8027980C(void *self, int idx, float v);
 #pragma pop
 
 // --- auto/text_8027ACB4.c
