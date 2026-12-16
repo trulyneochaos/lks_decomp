@@ -55,8 +55,8 @@ static inline int IsValidPtrIf05BC0(const void *p)
 }
 
 #define PTRCHK_9630(q, line, off) { \
-    unsigned long hi = (q) & 0xFF000000; \
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
+    unsigned long hi = (q) & 0xFF000000; \
     if (hi != 0x80000000 && ((q) & 0xFF800000) != 0x81000000) b10 = 0; \
     if (!b10 && ((q) & 0xF8000000) != 0x90000000) b9 = 0; \
     if (!b9 && hi != 0xC0000000) b8 = 0; \
@@ -840,6 +840,29 @@ float fn_80309178(unsigned char *self)
         if (*(int *)(self + 0x30) != 0)
             fn_803098DC(self);
     }
+}
+
+extern void fn_8032F1E0(void *self, void *r, int i, float f);
+void *fn_80309630(unsigned char *self, unsigned char *out, int idx)
+{
+    unsigned long qa = (unsigned long)self;
+    unsigned long qb = (unsigned long)out;
+    unsigned long v;
+    PTRCHK_9630(qa, 0x2e0, 0x12)
+    PTRCHK_9630(qb, 0x2e1, 0x475)
+    if (idx > *(int *)(self + 0x10) - 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2e2, lbl_8048A4CF + 0x45, idx);
+    v = ((unsigned short *)*(void **)(self + 0x14))[idx];
+    if (v & 0xC000) {
+        *(int *)out = 0;
+        return out;
+    }
+    if (v != (v & 0x3FFF))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x2ec, lbl_8048A4CF + 0x601);
+    if (*(unsigned char **)(self + 0x30))
+        return *(unsigned char **)(self + 0x30) + v * 0xe8;
+    fn_8032F1E0(self + 0x2c, out, v, *(float *)(self + 0x18));
+    return out;
 }
 
 extern char lbl_804AE62C[];
