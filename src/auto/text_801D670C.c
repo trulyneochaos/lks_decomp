@@ -6,7 +6,7 @@ extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void *lbl_80473058[4];
 extern char lbl_8055BDA0[];
-extern int lbl_805575D8();
+extern void *lbl_805575D8;
 extern void *lbl_805575DC;
 extern char *lbl_80555040;
 extern void *lbl_804A6480[8];
