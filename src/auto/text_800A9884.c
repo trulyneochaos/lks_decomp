@@ -22,7 +22,7 @@ extern int areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAcc
 extern char lbl_80461A20[];
 extern char lbl_80461A68[];
 extern char lbl_80461A84[];
-extern char *lbl_805553B8;
+extern char lbl_805553B8[];
 extern void __clone__Q29CPackInfo16PackHeaderAccessFv(void *, void *);
 extern char *lbl_805553B8_s; /* unused */
 #pragma use_lmw_stmw on
