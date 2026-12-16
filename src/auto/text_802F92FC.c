@@ -41,11 +41,12 @@ int fn_802F92FC(void *self, void *resMdl, int idx, int isResult)
     }
     found = 0;
     if (isResult == 1) {
+        signed int i;
         int num = fn_802F4320(&resMdl, idx);
         if (num > *(int *)(s + 0x10)) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x492, lbl_8048869B + 0x725);
         }
-        for (; idx < num; idx++) {
+        for (i = idx; i < num; i++) {
             int *node = (int *)fn_80336F78(resMdl, idx);
             int name = (int)fn_802F9630(node);
             v = fn_802F96A8(s + 0x2c, &name);
