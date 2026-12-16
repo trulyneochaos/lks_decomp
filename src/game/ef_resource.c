@@ -169,18 +169,14 @@ extern void *List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(const void *, const v
 #pragma push
 #pragma use_lmw_stmw on
 
-// the section's own pointer assert: address-range checks written as additions
-static inline int fn_8037CAAC_ptrok(unsigned int v)
-{
-    if (((v + 0x80000000u) & 0xff000000u) == 0) return 0;
-    if (((v & 0xff800000u) + 0x7f000000u) == 0) return 0;
-    if (((v & 0xf8000000u) + 0x70000000u) == 0) return 0;
-    if (((v + 0x40000000u) & 0xff000000u) == 0) return 0;
-    if (((v & 0xff800000u) + 0x3f000000u) == 0) return 0;
-    if (((v & 0xf8000000u) + 0x30000000u) == 0) return 0;
-    if (((v & 0xffffc000u) + 0x20000000u) == 0) return 0;
-    return 1;
-}
+#define fn_8037CAAC_ptrok(p) \
+    ((int)(((unsigned int)(p) & 0xff000000u) + 0x80000000u) != 0 && \
+     (int)(((unsigned int)(p) & 0xff800000u) + 0x7f000000u) != 0 && \
+     (int)(((unsigned int)(p) & 0xf8000000u) + 0x70000000u) != 0 && \
+     (int)(((unsigned int)(p) & 0xff000000u) + 0x40000000u) != 0 && \
+     (int)(((unsigned int)(p) & 0xff800000u) + 0x3f000000u) != 0 && \
+     (int)(((unsigned int)(p) & 0xf8000000u) + 0x30000000u) != 0 && \
+     (int)(((unsigned int)(p) & 0xffffc000u) + 0x20000000u) != 0)
 
 #pragma pop
 
