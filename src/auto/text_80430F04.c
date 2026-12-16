@@ -267,12 +267,6 @@ public:
     virtual void vf22(void *);
     virtual int getValue();
 };
-class GuiComponentBase8043_fake {
-};
-class GuiComponentVt8043 {
-public:
-    virtual int vf0();
-};
 class GuiManager8043 {
 public:
     virtual void vf0();
