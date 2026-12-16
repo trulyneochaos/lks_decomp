@@ -20,7 +20,6 @@ static inline void LockDone80293D74(IntLock80293D74 *l) { OSRestoreInterrupts(l-
 extern void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
-extern int OSDisableInterrupts(void);
 extern char lbl_8047E4CC[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
