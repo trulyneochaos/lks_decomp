@@ -7,7 +7,14 @@ extern const double lbl_8055C168;
 
 static inline float i2f(int v)
 {
-    return (float)((double)v - lbl_8055C168);
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+
+    c.w[1] = 0x43300000;
+    c.w[0] = (unsigned int)v ^ 0x80000000;
+    return (float)(c.d - lbl_8055C168);
 }
 
 void fn_80210C3C(unsigned char *self)
