@@ -772,14 +772,6 @@ extern char lbl_8048A4CF[];
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 #pragma cplusplus reset
-static inline int IsValidPtrIfW(const void *p)
-{
-    unsigned long v = (unsigned long)p;
-    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
-           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
-           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
-           ((v & 0xFFFFC000) == 0xE0000000);
-}
 #pragma pop
 
 // --- auto/text_80308420.c
