@@ -457,6 +457,90 @@ float fn_804497E0(const void *self)
     return *(const float *)((const char *)self + 0x30);
 }
 
+#pragma sdata_threshold 0
+extern int lbl_80554228[];
+#pragma sdata_threshold 8
+extern char fn_8043DB50[];
+extern void *__register_global_object(void *, void *, void *);
+extern void GXSetFog(int, float, float, float, float, unsigned char *);
+extern void GXSetTevSwapModeTable(int, int, int, int, int);
+extern void GXSetZTexture(int, int, int);
+extern void GXSetNumChans(int);
+extern void GXSetChanCtrl(int, int, int, int, int, int, int);
+extern void GXSetNumTexGens(int);
+extern void GXSetTexCoordGen2(int, int, int, int, int, int);
+extern void GXSetNumIndStages(int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetNumTevStages(int);
+extern void GXSetTevDirect(int);
+extern void GXSetTevSwapMode(int, int, int);
+extern void GXSetTevOrder(int, int, int, int);
+extern void GXSetTevColor(int, unsigned char *);
+extern void GXSetTevColorIn(int, int, int, int, int);
+extern void GXSetTevAlphaIn(int, int, int, int, int);
+extern void GXSetTevColorOp(int, int, int, int, int, int);
+extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+void fn_80449A6C(unsigned char *a, unsigned char *b)
+{
+    unsigned char c[4];
+    unsigned char d[4];
+
+    if (lbl_80554228[0] == 0) {
+        *(void **)(lbl_80554228 + 0x10) = 0;
+        __register_global_object(lbl_80554228 + 0x10, fn_8043DB50, lbl_80554228 + 4);
+        lbl_80554228[0] = 1;
+    }
+    c[0] = lbl_80554228[0x10];
+    c[1] = lbl_80554228[0x11];
+    c[2] = lbl_80554228[0x12];
+    c[3] = lbl_80554228[0x13];
+    GXSetFog(0, lbl_80495E68, lbl_80495E68, lbl_80495E68, lbl_80495E68, c);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    GXSetZTexture(0, 0x11, 0);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);
+    GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(0, 1, 4, 0x3c, 0, 0x7d);
+    GXSetNumIndStages(0);
+    GXSetBlendMode(1, 4, 5, 0xf);
+    GXSetNumTevStages(2);
+    GXSetTevDirect(0);
+    GXSetTevDirect(1);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevSwapMode(1, 0, 0);
+    GXSetTevOrder(0, 0, 0, 0xff);
+    d[0] = a[0];
+    d[1] = a[1];
+    d[2] = a[2];
+    d[3] = a[3];
+    GXSetTevColor(1, d);
+    d[0] = b[0];
+    d[1] = b[1];
+    d[2] = b[2];
+    d[3] = b[3];
+    GXSetTevColor(2, d);
+    GXSetTevColorIn(0, 0, 2, 4, 8);
+    GXSetTevAlphaIn(0, 1, 2, 4, 7);
+    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+    GXSetTevOrder(1, 0xff, 0xff, 4);
+    GXSetTevColorIn(1, 0xf, 0, 0xa, 0xf);
+    GXSetTevAlphaIn(1, 7, 0, 5, 7);
+    GXSetTevColorOp(1, 0, 0, 0, 1, 0);
+    GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xb, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xd, 1, 2, 0xf);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xb, 1);
+    GXSetVtxDesc(0xd, 1);
+}
+
 #pragma cplusplus on
 extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(void *self, int encoding);
 #pragma cplusplus reset
