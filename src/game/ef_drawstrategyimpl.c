@@ -145,10 +145,10 @@ extern void GXSetClipMode(int);
 extern void GXSetNumTevStages(int);
 extern void GXSetTevSwapModeTable(int, int, int, int, int);
 extern void GXSetTevDirect(int);
-extern void GXSetTevColorIn(int, int, int, int, int);
-extern void GXSetTevAlphaIn(int, int, int, int, int);
-extern void GXSetTevColorOp(int, int, int, int, int, int);
-extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXSetTevColorIn(int, unsigned char, unsigned char, unsigned char, unsigned char);
+extern void GXSetTevAlphaIn(int, unsigned char, unsigned char, unsigned char, unsigned char);
+extern void GXSetTevColorOp(int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
+extern void GXSetTevAlphaOp(int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void GXSetTevKColorSel(int, int);
 extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetTevSwapMode(int, int, int);
@@ -182,36 +182,43 @@ void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
 {
     int i;
     int swap;
-    unsigned char f0byte;
+    int tex;
+    unsigned char t;
+    char* p1;
+    char* p2x;
 
     GXSetClipMode(info->f_0 >> 3 & 1);
     GXSetNumTevStages(info->f_5);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    p1 = (char*)info + 8;
+    p2x = (char*)info + 0x10;
     for (i = 0; i < info->f_5; i++) {
         GXSetTevDirect(i);
-        f0byte = info->f_8[i];
-        GXSetTevColorIn(i, info->f_8[i + 4], info->f_8[i + 5], info->f_8[i + 6], info->f_8[i + 7]);
-        GXSetTevAlphaIn(i, info->f_8[i + 0x28], info->f_8[i + 0x29], info->f_8[i + 0x2a], info->f_8[i + 0x2b]);
-        GXSetTevColorOp(i, info->f_8[i + 0x14], info->f_8[i + 0x15], info->f_8[i + 0x16], info->f_8[i + 0x17], info->f_8[i + 0x18]);
-        GXSetTevAlphaOp(i, info->f_8[i + 0x38], info->f_8[i + 0x39], info->f_8[i + 0x3a], info->f_8[i + 0x3b], info->f_8[i + 0x3c]);
+        GXSetTevColorIn(i, p1[4], p1[5], p1[6], p1[7]);
+        GXSetTevAlphaIn(i, p1[0x28], p1[0x29], p1[0x2a], p1[0x2b]);
+        GXSetTevColorOp(i, p2x[4], p2x[5], p2x[6], p2x[7], p2x[8]);
+        GXSetTevAlphaOp(i, p2x[0x28], p2x[0x29], p2x[0x2a], p2x[0x2b], p2x[0x2c]);
         GXSetTevKColorSel(i, info->f_8[i + 0x50]);
         GXSetTevKAlphaSel(i, info->f_8[i + 0x54]);
         GXSetTevSwapMode(i, 0, 0);
-        switch (f0byte) {
-        case 0:
+        t = p1[0];
+        if (t == 0) {
+            if (*(int*)(self + 0xc4) != 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, 0x86, lbl_804902C0 + 0x18);
             GXSetTevOrder(i, 0, 0, 4);
-            break;
-        case 1:
-            GXSetTevOrder(i, self[0xc8], self[0xc8], 4);
-            break;
-        default:
+        } else if (t == 1) {
+            tex = *(int*)(self + 0xc8);
+            GXSetTevOrder(i, tex, tex, 4);
+        } else {
             GXSetTevOrder(i, 0xff, 0xff, 4);
-            break;
         }
+        p1 += 4;
+        p2x += 5;
     }
     if (info->f_0 & 0x40) {
         GXSetNumIndStages(1);
-        GXSetIndTexOrder(0, self[0xcc], self[0xcc]);
+        tex = *(int*)(self + 0xcc);
+        GXSetIndTexOrder(0, tex, tex);
         GXSetIndTexCoordScale(0, 0, 0);
         GXSetIndTexMtx(1, (void*)((char*)info + 0x90), info->f_8[0xa0]);
         swap = 1;
@@ -226,10 +233,15 @@ void fn_8035CCB4(char* self, EFDrawInfo* info, char* p2)
     GXSetZCompLoc(info->f_0 >> 2 & 1);
     GXSetCullMode(0);
     GXSetCoPlanar(0);
-    GXSetBlendMode(info->f_5 + 0x57, info->f_5 + 0x58, info->f_5 + 0x59, info->f_5 + 0x5a);
-    GXSetZMode(info->f_0 & 1, info->f_8[0x6c], info->f_0 >> 1 & 1);
+    GXSetBlendMode(info->f_8[0x50], info->f_8[0x51], info->f_8[0x52], info->f_8[0x53]);
+    GXSetZMode(info->f_0 & 1, info->f_8[0x68], info->f_0 >> 1 & 1);
     if (info->f_0 & 0x1000) {
-        GXSetFog(p2[0x70], *(float*)(p2 + 0x74), *(float*)(p2 + 0x78), *(float*)(p2 + 0x7c), *(float*)(p2 + 0x80), p2 + 0x84);
+        GXCol col;
+        col.r = p2[0x84];
+        col.g = p2[0x85];
+        col.b = p2[0x86];
+        col.a = p2[0x87];
+        GXSetFog(p2[0x70], *(float*)(p2 + 0x74), *(float*)(p2 + 0x78), *(float*)(p2 + 0x7c), *(float*)(p2 + 0x80), &col);
     } else {
         GXCol col;
         col.r = 0;
