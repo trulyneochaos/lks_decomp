@@ -428,23 +428,6 @@ void fn_80384958(char *self, char *anim);
 #pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
-class BuildPaneArg {
-public:
-    int kind;
-    void *res;
-    void *blk;
-};
-extern char lbl_804A263A[];
-extern char lbl_804A2626[];
-extern char lbl_80492A84[];
-extern void *mspAllocator__Q34nw4r3lyt6Layout;
-void *MEMAllocFromAllocator(void *, int);
-void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+class BuildPaneArg;
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void *fn_803C7660(int, int, int);
-void fn_803885C8(void *, void *);
-void *fn_80389808(void *, void *, void *);
-void *fn_8038A7A8(void *, void *, void *);
-void *fn_8038E8D4(void *, void *, void *);
-void *fn_803825AC(void *, void *, void *);
 #pragma pop
