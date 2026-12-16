@@ -380,7 +380,7 @@ void fn_803022BC(unsigned char *self, int idx)
 		for (j = 0; j < *(int *)(self + 0x18); j++) {
 			void *p = *(void **)(*(char **)(self + 0x1c) + j * 4);
 			if (p != 0) {
-				if (fn_80301284(p, i)) {
+				if (fn_80301284((unsigned char *)p, i)) {
 					found = 1;
 					cur = 0;
 					break;
@@ -959,33 +959,6 @@ extern unsigned short fn_80303FC8(void *);
 extern int fn_80337CD8(void *);
 extern int fn_80337B2C(void *, void **);
 extern void fn_802F92A8(void *out, void *arg);
-#pragma pop
-
-// --- auto/text_80304A10.cpp
-#pragma push
-#pragma cplusplus on
-#pragma cplusplus reset
-static inline int IsCheckNP34(const void *p)
-{
-    unsigned int v = (unsigned int)p;
-    int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1, g = 1;
-    if ((v & 0xFF000000u) != 0x80000000u)
-        a = 0;
-    if (a != 0 && (v & 0x7F800000u) != 0x7F000000u)
-        g = 0;
-    if (g != 0 && (v & 0xF8000000u) != 0x70000000u)
-        f = 0;
-    if (f != 0 && (v & 0xFF000000u) != 0x40000000u)
-        e = 0;
-    if (e != 0 && (v & 0x3F800000u) != 0x3F000000u)
-        d = 0;
-    if (d != 0 && (v & 0xF8000000u) != 0x30000000u)
-        c = 0;
-    if (c != 0 && (v & 0xFFFFC000u) != 0x20000000u)
-        b = 0;
-    return b + a + e + f + g + c + d;
-}
-#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_80304D7C.c
