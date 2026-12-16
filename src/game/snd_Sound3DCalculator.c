@@ -30,7 +30,7 @@ extern void PSMTXMultVec(void *, void *, void *);
 extern float PSVECMag(void *);
 extern void fn_802884C0(void *, float, float, float, float, float, float, void *, void *);
 extern float lbl_8055D050;
-extern void fn_80288B14(const V *, float, float *, float *);
+extern void fn_80288B14(const V *, float, float, float *, float *);
 extern void fn_802888D8(const void *, float, float, float, float, float *, float *);
 extern float lbl_8055D0A4;
 extern float lbl_8055D0A8;
@@ -41,7 +41,7 @@ extern double lbl_8055D078;
 extern double lbl_8055D080;
 extern float lbl_8055D098;
 extern float lbl_8055D09C;
-extern float lbl_8055D090;
+extern double lbl_8055D090;
 static inline float lerp(float c0, float c1, float t, float a, float b)
 {
     return (c1 * a - c0 * t) / (b - t) + (c0 * b - c0 * t) / (b - t);
@@ -108,7 +108,7 @@ static inline void PSVECSubtract(const void *pa, const void *pb, void *po)
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
 #define INFI_DOUBLE(x) ((double)x)
-extern void Panic__Q24nw4r2dbFPCciPCce();
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int GetOutputMode__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void PSMTXMultVec(void *, void *, void *);
 extern float PSVECMag(void *);
@@ -287,6 +287,75 @@ void fn_802882F0(void *manager, ObjA *a, ObjA *p3, int p4, float *out)
     *out = (*(float *)((char *)manager + 0x24) - d2) / (*(float *)((char *)manager + 0x24) - d1);
 }
 
+extern double cos(double);
+extern float lbl_8055D0A0;
+void fn_802884C0(void *pos, float radius, float scale, float range, float front, float rear, float offset, void *out1, void *out2)
+{
+    float *pan = out1, *surround = out2;
+    float a, d, x, y, leftRear, leftFront, center;
+    int valid;
+    if (!pan)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0x123, lbl_8047C948 + 0x99);
+    if (!surround)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0x124, lbl_8047C948 + 0xc0);
+    fn_80288B14(pos, scale, radius, &a, &d);
+    valid = front >= lbl_8055D050 && front <= lbl_8055D070;
+    if (!valid)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0x131, lbl_8047C948 + 0xef, front, 0.0, 1.57079637);
+    valid = rear >= lbl_8055D070 && rear <= lbl_8055D088;
+    if (!valid)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C948, 0x132, lbl_8047C948 + 0x14b, rear, 1.57079637, 3.14159274);
+    leftRear = -rear;
+    leftFront = -front;
+    if (a < leftRear) {
+        if (lbl_8055D098 == leftRear)
+            x = lbl_8055D09C;
+        else
+            x = a * lbl_8055D04C / (lbl_8055D098 - leftRear) + (lbl_8055D088 - leftRear * lbl_8055D050) / (lbl_8055D098 - leftRear);
+        y = lbl_8055D04C;
+    } else if (a < lbl_8055D0A0) {
+        x = lbl_8055D0A4;
+        if (leftRear == lbl_8055D0A0)
+            y = lbl_8055D0A8;
+        else
+            y = a * lbl_8055D04C / (leftRear - lbl_8055D0A0) + (leftRear * lbl_8055D050 - (lbl_8055D0A0)) / (leftRear - lbl_8055D0A0);
+    } else if (a < leftFront) {
+        x = lbl_8055D0A4;
+        if (lbl_8055D0A0 == leftFront)
+            y = lbl_8055D09C;
+        else
+            y = a * lbl_8055D04C / (lbl_8055D0A0 - leftFront) + (lbl_8055D070 - leftFront * lbl_8055D050) / (lbl_8055D0A0 - leftFront);
+    } else if (a < front) {
+        if (leftFront == front)
+            x = lbl_8055D050;
+        else
+            x = a * lbl_8055D0AC / (leftFront - front) + (leftFront * lbl_8055D04C - front * lbl_8055D0A4) / (leftFront - front);
+        y = lbl_8055D0A4;
+    } else if (a < lbl_8055D070) {
+        x = lbl_8055D04C;
+        if (front == lbl_8055D070)
+            y = lbl_8055D09C;
+        else
+            y = a * lbl_8055D0A4 / (front - lbl_8055D070) + (front * lbl_8055D050 - (lbl_8055D0A0)) / (front - lbl_8055D070);
+    } else if (a < rear) {
+        x = lbl_8055D04C;
+        if (lbl_8055D070 == rear)
+            y = lbl_8055D0A8;
+        else
+            y = a * lbl_8055D0A4 / (lbl_8055D070 - rear) + (lbl_8055D070 - rear * lbl_8055D050) / (lbl_8055D070 - rear);
+    } else {
+        if (rear == lbl_8055D088)
+            x = lbl_8055D0A8;
+        else
+            x = a * lbl_8055D04C / (rear - lbl_8055D088) + (rear * lbl_8055D050 - lbl_8055D088) / (rear - lbl_8055D088);
+        y = lbl_8055D04C;
+    }
+    center = ((float)cos(front) + (float)cos(rear)) * lbl_8055D0A8;
+    center /= center + -(float)cos(rear);
+    *pan = x * range * d;
+    *surround = offset + (lbl_8055D04C + (y * range * d + center * (lbl_8055D04C - d)));
+}
+
 void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float *out, float *out2)
 {
     float a;
@@ -301,7 +370,7 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
     if (out == 0) {
         Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x17a, lbl_8047C948 + 0xc0);
     }
-    fn_80288B14(pos, f1, &a, &b);
+    fn_80288B14(pos, f2, f1, &a, &b);
     zero = lbl_8055D050;
     {
         int valid = 0;
@@ -343,7 +412,7 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
     *out2 = zero;
 }
 
-void fn_80288B14(const V *src, float radius, float *angle, float *dist)
+void fn_80288B14(const V *src, float radius, float distance, float *angle, float *dist)
 {
     Vec dir;
     const float *p = &src->x;
