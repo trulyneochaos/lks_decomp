@@ -43,6 +43,12 @@ static inline void vec3sub(float *dst, const float *a, const float *b)
 }
 #pragma pop
 
+static inline float vecMag(float *v)
+{
+    float m = PSVECMag(v);
+    return m;
+}
+
 void fn_80226450(char *self, char *arg)
 {
     char *mgr;
