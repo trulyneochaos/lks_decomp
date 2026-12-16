@@ -8,6 +8,7 @@ typedef struct { char *s[4]; } NameTbl;
 extern NameTbl lbl_80473548;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
+extern char lbl_80473558[];
 extern char *lbl_80555040;
 extern void (*lbl_805575D8)(int, char *);
 extern int lbl_805575DC;
