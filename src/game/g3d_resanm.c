@@ -30,25 +30,74 @@ struct KeyFrameAnmData {
     float invKeyFrameRange;
     struct KeyFrameData keyFrames[1];
 };
-static inline const char *getResName(unsigned int p)
+static inline int getResName(unsigned int p)
 {
-    unsigned int d = p - 0x80000000;
-    if (d <= 0x00ffffff) return (const char *)p;
-    d = p - 0x81000000;
-    if (d <= 0x01ffffff) return (const char *)p;
-    d = p - 0x90000000;
-    if (d <= 0x0fffffff) return (const char *)p;
-    d = p - 0xc0000000;
-    if (d <= 0x00ffffff) return (const char *)p;
-    d = p - 0xc1000000;
-    if (d <= 0x01ffffff) return (const char *)p;
-    d = p - 0xd0000000;
-    if (d <= 0x0fffffff) return (const char *)p;
-    d = p - 0xe0000000;
-    if (d <= 0x00003fff) return (const char *)p;
+    if ((p & 0xff000000u) == 0x80000000u) return 1;
+    if ((p & 0xff800000u) == 0x81000000u) return 1;
+    if ((p & 0xf8000000u) == 0x90000000u) return 1;
+    if ((p & 0xff000000u) == 0xc0000000u) return 1;
+    if ((p & 0xff800000u) == 0xc1000000u) return 1;
+    if ((p & 0xf8000000u) == 0xd0000000u) return 1;
+    if ((p & 0xffffc000u) == 0xe0000000u) return 1;
     return 0;
 }
 static float calcKeyFrame(struct KeyFrameAnmData *pData, float frame);
+float fn_80328434(struct KeyFrameAnmData *pData, float frame)
+{
+    unsigned int i;
+    unsigned short frameIdx;
+    struct KeyFrameData *pKeyFrame;
+
+    if (!getResName((unsigned int)pData)) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048CF38, 0x69, lbl_8048CF38 + 0xf, pData);
+    }
+
+    i = pData->numKeyFrame - 1;
+
+    if (frame <= pData->keyFrames[0].frame) {
+        if (i == 0 || frame <= pData->keyFrames[1].frame) {
+            return pData->keyFrames[0].value;
+        }
+    }
+
+    if (frame < pData->keyFrames[i].frame) {
+        frameIdx = (unsigned short)((frame - pData->keyFrames[0].frame) * pData->invKeyFrameRange);
+        if (frameIdx > i) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048CF38, 0x87, lbl_8048CF38 + 0x43, (double)frameIdx, (double)i);
+        }
+        pKeyFrame = &pData->keyFrames[frameIdx];
+        if (frame < pKeyFrame->frame) {
+            do {
+                pKeyFrame--;
+            } while (frame < pKeyFrame->frame);
+        } else {
+            do {
+                pKeyFrame++;
+            } while (frame >= pKeyFrame->frame);
+            pKeyFrame--;
+        }
+    } else {
+        pKeyFrame = &pData->keyFrames[i];
+    }
+
+    if (frame == pKeyFrame->frame) {
+        return pKeyFrame->value;
+    }
+
+    if (frame <= pKeyFrame->frame || frame >= pKeyFrame[1].frame) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048CF38, 0xb0, lbl_8048CF38 + 0x85, frame, pKeyFrame->frame, pKeyFrame[1].frame);
+    }
+
+    {
+        float r = pKeyFrame[1].frame - pKeyFrame->frame;
+        float t = (frame - pKeyFrame->frame) / r;
+        float tt = t * t;
+        float ttt = t * tt;
+        float slope = (pKeyFrame[1].slope + pKeyFrame->slope) * ttt;
+        return pKeyFrame->value + pKeyFrame->slope * ttt + (pKeyFrame[1].value - pKeyFrame->value) * tt + slope;
+    }
+}
+
 unsigned int fn_80328720(unsigned int *tbl, float t)
 {
     double ip;
