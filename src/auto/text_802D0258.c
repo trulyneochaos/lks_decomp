@@ -13,7 +13,7 @@ static inline void setVal(void *self, float v)
     unsigned int p = *(unsigned int *)self;
     int b1 = 1, b2 = 1, b3 = 1, b4 = 1, b5 = 1, b6 = 1;
 
-    if ((unsigned int)((p & 0xff000000u) + 0x80000000u) == 0) goto L1;
+    if ((unsigned int)((p & 0xfffffc00u) + 0x80000000u) == 0) goto L1;
     if ((unsigned int)((p & 0xfffffe00u) + 0x7f000000u) == 0) goto L1;
     b1 = 0;
 L1:
@@ -47,4 +47,41 @@ static inline float asFloat(int n)
     union { int i; float f; } u;
     u.i = n;
     return u.f;
+}
+
+extern float lbl_8055DB14;
+int fn_802D0258(char *self, char **p)
+{
+    unsigned char *q;
+    int c;
+    float v;
+    float x, y, z, w;
+    int n;
+
+    q = (unsigned char *)*p;
+    c = *(char *)q;
+    *p = (char *)(q + 1);
+    q = (unsigned char *)fn_80069024(*(void **)(self + 8));
+    x = *(float *)(q);
+    y = *(float *)(q + 4);
+    z = *(float *)(q + 8);
+    w = *(float *)(q + 0xc);
+
+    switch (c) {
+    case 0:
+        setVal(*(void **)p, x);
+        break;
+    case 1:
+        n = fn_80457D48(*(void **)p, *(void **)(self + 4), fn_801CB418(p));
+        v = x + y - asFloat(n);
+        v *= lbl_8055DB14;
+        setVal(*(void **)p, v);
+        break;
+    case 2:
+        n = fn_80457D48(*(void **)p, *(void **)(self + 4), fn_801CB418(p));
+        v = z - asFloat(n);
+        setVal(*(void **)p, v);
+        break;
+    }
+    return 0;
 }
