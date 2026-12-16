@@ -134,6 +134,15 @@ void fn_8037E5F8(float *mtx, float *out)
 
 // --- auto/text_8037E3A0.c
 #pragma push
+extern const float lbl_8055ECFC;
+extern const float lbl_8055ECF8;
+extern const float lbl_8055ED00;
+extern const float lbl_8055ED08;
+extern const float lbl_8055ED10;
+extern float fn_80380150(char *, int);
+extern double fn_803D4D34(float);
+extern double fn_803D4D38(float, float);
+extern float fn_80451478(float);
 
 #pragma pop
 
@@ -235,23 +244,11 @@ void fn_8037FB6C(float *a, float *out, float x)
 extern const float lbl_8055ECF0[];
 void fn_8037FBE0(float *out, float *mtx)
 {
-    unsigned int addr = (unsigned int)mtx;
-    float x, y, z;
-    if (!(((((((addr & 0xff000000) == 0x80000000 ||
-          (addr & 0xff800000) == 0x81000000) != 0 ||
-          (addr & 0xf8000000) == 0x90000000) != 0 ||
-          (addr & 0xff000000) == 0xc0000000) != 0 ||
-          (addr & 0xff800000) == 0xc1000000) != 0 ||
-          (addr & 0xf8000000) == 0xd0000000) != 0 ||
-          (addr & 0xfffc000) == 0xe0000000) != 0) {
+    if (!IsValidPtr(mtx))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804920B8, 0x3a3, lbl_804920B8 + 0x1dd, mtx);
-    }
-    x = mtx[0];
-    y = mtx[1];
-    z = mtx[2];
-    out[0] = x;
-    out[1] = y;
-    out[2] = z;
+    out[0] = mtx[0];
+    out[1] = mtx[1];
+    out[2] = mtx[2];
 }
 
 #pragma pop
