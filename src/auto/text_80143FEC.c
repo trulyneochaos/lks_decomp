@@ -5,7 +5,7 @@
 
 extern void fn_80144254(void *);
 extern int fn_801336B4(void *, void *);
-extern float fn_8013375C(void *, void *);
+extern double fn_8013375C(void *, void *);
 extern int *fn_80099334(void);
 extern void fn_80099774(void *, unsigned char *, unsigned char *);
 extern void *fn_8015371C(void);
