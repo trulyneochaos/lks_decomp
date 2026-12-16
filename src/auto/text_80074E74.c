@@ -44,9 +44,10 @@ static inline void push(Machine *this, int ty)
         exit(1);
     }
     cur->type = ty;
-    this->cur = cur + 1;
+    cur++;
+    this->cur = cur;
     {
-        int n = this->cur - this->base;
+        int n = cur - this->base;
         if (*this->unk154 < n) {
             *this->unk154 = n;
         }
