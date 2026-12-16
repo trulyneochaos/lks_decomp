@@ -224,18 +224,10 @@ static inline void VEC3Subt(float *out, const float *a, const float *b)
 }
 float fn_804525C4(Vec3f *a, Vec3f *b, float *out)
 {
-    Vec3f d, e;
-    float s;
-    VEC3Subt(&d.x, &a->x, &b->x);
-    s = d.x * b->x + d.y * b->y + d.z * b->z;
-    e.x = b->x + d.x * s;
-    e.y = b->y + d.y * s;
-    e.z = b->z + d.z * s;
-    VEC3Subt(&d.x, &a->x, &e.x);
-    s = d.x * d.x + d.y * d.y + d.z * d.z;
-    if (out != 0)
-        *out = s;
-    return s;
+    Vec3f d;
+    ((v2sft *)&d.x)[0] = ((v2sft *)&a->x)[0] - ((v2sft *)&b->x)[0];
+    ((v2sft *)&d.x)[1] = ((v2sft *)&a->x)[1] - ((v2sft *)&b->x)[1];
+    return d.x;
 }
 #pragma push
 #pragma paired on
@@ -245,8 +237,12 @@ typedef float v2sf_ps __attribute__((mode(V2SF)));
 
 static inline void VEC3SubPS(Vec3f *out, const Vec3f *a, const Vec3f *b)
 {
-    ((v2sf_ps *)out)[0] = ((const v2sf_ps *)a)[0] - ((const v2sf_ps *)b)[0];
-    ((v2sf_ps *)out)[1] = ((const v2sf_ps *)a)[1] - ((const v2sf_ps *)b)[1];
+    v2sf_ps xy = ((const v2sf_ps *)a)[0];
+    v2sf_ps bx = ((const v2sf_ps *)b)[0];
+    v2sf_ps z = ((const v2sf_ps *)a)[1];
+    v2sf_ps bz = ((const v2sf_ps *)b)[1];
+    ((v2sf_ps *)out)[0] = xy - bx;
+    ((v2sf_ps *)out)[1] = z - bz;
 }
 
 static inline void VEC3ScalePS(Vec3f *out, const Vec3f *in, float s)
@@ -410,6 +406,62 @@ float fn_80452DC4(const LineVec4 *a, const LineVec4 *b, float *t1, float *t2)
     if (t2 != 0)
         *t2 = lbl_8055F8B0 * (-da + t);
     return 2;
+}
+
+int fn_80452F18(LineVec *a, LineVec *b, float *outT, float *outP)
+{
+    Vec3f p;
+    Vec3f n;
+    float len;
+    float t;
+    float u;
+
+    VEC3SubPS(&p, &a->p, &b->p);
+    len = VEC3LenSqrPS(&p);
+    if (len > lbl_8055F8B4)
+        len = len * FrSqrt__Q24nw4r4mathFf(len);
+    else
+        len = lbl_8055F8B4;
+    VEC3SubPS(&n, &a->n, &b->n);
+    {
+        Vec3f r;
+        r = n;
+        PSVECNormalize(&r.x, &r.x);
+        n = r;
+    }
+    {
+        int res = fn_80452DC4((const LineVec4 *)&n, (const LineVec4 *)b, &t, &u);
+        if (res == 0)
+            return 0;
+        if (res == 1) {
+            if (!(t <= lbl_8055F8B4))
+                return 0;
+            if (!(t >= len))
+                return 0;
+            if (outT != 0)
+                *outT = t / len;
+            return 1;
+        }
+        if (!(t >= lbl_8055F8B4)) {
+            if (!(t <= len))
+                return 0;
+            if (outT != 0)
+                *outT = t / len;
+            return 1;
+        }
+        if (!(u >= lbl_8055F8B4))
+            return 0;
+        if (!(u <= len))
+            return 0;
+        {
+            float inv = lbl_8055F8C0 / len;
+            if (outT != 0)
+                *outT = t * inv;
+            if (outP != 0)
+                *outP = u * inv;
+        }
+        return 2;
+    }
 }
 
 extern float lbl_8055F8B4;
