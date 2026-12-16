@@ -228,18 +228,19 @@ int fn_802937FC(void *self, unsigned short *out1, unsigned short *out2, int a, i
 
 // --- auto/text_80293580.c
 #pragma push
-#pragma use_lmw_stmw on
-typedef struct {
+struct StrmBlkRef {
     unsigned char dataType;
-    unsigned char pad[3];
+    unsigned char pad1;
+    unsigned char pad2;
+    unsigned char pad3;
     unsigned int dataOffset;
-} StrmBlkRef;
+};
 
-typedef struct {
+struct StrmBlk {
     unsigned char count;
     unsigned char pad[7];
-    StrmBlkRef refs[1];
-} StrmBlk;
+    struct StrmBlkRef refs[1];
+};
 #pragma pop
 
 // --- auto/text_802937FC.c
