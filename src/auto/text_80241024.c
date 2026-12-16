@@ -4,8 +4,11 @@
 typedef struct Node Node;
 struct Node {
     void *vtable;
-    Node *next;
-    int index;
+    unsigned short prev;
+    unsigned short cur;
+    unsigned short index;
+    unsigned short fieldE;
+    unsigned short field10;
 };
 typedef struct Wrap Wrap;
 struct Wrap {
