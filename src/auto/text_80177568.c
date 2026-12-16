@@ -23,7 +23,7 @@ static inline int getArgR(int* q, int ok, int* out, int fallback)
         const NameTbl* tp = &lbl_8046D360;
         NameTbl t = *tp;
         char buf[0x40];
-        sprintf(buf, lbl_8049D6D8, tp->n[type], tp->n[ok]);
+        sprintf(buf, lbl_8049D6D8, t.n[type], t.n[ok]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf);
         }
