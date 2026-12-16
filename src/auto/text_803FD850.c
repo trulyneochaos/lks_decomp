@@ -3422,6 +3422,29 @@ int btsnd_hcic_read_rssi(unsigned short a)
     return 1;
 }
 
+int btsnd_hcic_set_afh_channels(unsigned first, unsigned last)
+{
+    unsigned char map[10] = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f };
+    unsigned char *buf = GKI_getpoolbuf(2);
+    int i;
+
+    if (!buf)
+        return 0;
+    *(unsigned short *)(buf + 2) = 13;
+    *(unsigned short *)(buf + 4) = 0;
+    buf[8] = 0x3f;
+    buf[9] = 0x0c;
+    buf[10] = 10;
+    if (first <= last && last <= 78) {
+        for (i = first; i <= (int)last; ++i)
+            map[i / 8] &= ~(1 << (i % 8));
+    }
+    for (i = 0; i < 10; ++i)
+        buf[11 + i] = map[i];
+    btu_hcif_send_cmd(buf);
+    return 1;
+}
+
 void btsnd_hcic_write_inqscan_type(void *buffer, int value)
 {
     unsigned char *p = buffer;
