@@ -457,6 +457,8 @@ float fn_804497E0(const void *self)
     return *(const float *)((const char *)self + 0x30);
 }
 
+#pragma sdata_threshold 8
+extern int lbl_80554228[];
 #pragma sdata_threshold 0
 extern int lbl_80554228[];
 #pragma sdata_threshold 8
