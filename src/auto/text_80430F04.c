@@ -1,5 +1,6 @@
 extern unsigned char _speakerVolume;
 extern float lbl_804959C0[];
+extern char *spInstance__Q210homebutton9RemoteSpk[];
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -3160,31 +3161,32 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self)
 extern "C" int fn_8043137C(unsigned char *self, int arg, float a, float b, int flags)
 {
     int result = 0;
+    int (*fn)(void *, int);
 
-    if (((int (*)(unsigned char *))(*(void ***)self)[1])(self) != 0) {
-        if (((int (*)(unsigned char *, float, float))(*(void ***)self)[0x17])(self, a, b) != 0) {
-            if (((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, arg) != 0) {
-                ((void (*)(unsigned char *, float, float))(*(void ***)self)[0xe])(self, a, b);
-                ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
-                ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
-                    self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 3, flags);
+    if (((int (*)(void *))(*(void ***)self)[1])(self) != 0) {
+        if (((int (*)(void *, float, float))(*(void ***)self)[0x17])(self, a, b) != 0) {
+            if (((int (*)(void *, int))(*(void ***)self)[9])(self, arg) != 0) {
+                ((void (*)(void *, float, float))(*(void ***)self)[0xe])(self, a, b);
+                ((int (*)(void *))(*(void ***)self)[8])(self);
+                ((void (*)(void *, int, int, int))(*(void ***)self)[0xd])(
+                    self, ((int (*)(void *, int))(*(void ***)self)[9])(self, 0), 3, flags);
             } else {
-                ((void (*)(unsigned char *, int, int))(*(void ***)self)[0xa])(self, arg, 1);
-                ((void (*)(unsigned char *))(*(void ***)self)[0xb])(self);
-                ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
-                ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
-                    self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 1, flags);
+                ((void (*)(void *, int, int))(*(void ***)self)[0xa])(self, arg, 1);
+                ((void (*)(void *))(*(void ***)self)[0xb])(self);
+                ((int (*)(void *))(*(void ***)self)[8])(self);
+                ((void (*)(void *, int, int, int))(*(void ***)self)[0xd])(
+                    self, ((int (*)(void *, int))(*(void ***)self)[9])(self, 0), 1, flags);
                 result = 1;
             }
         }
     }
     if (result == 0) {
-        if (((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, arg) != 0) {
-            ((void (*)(unsigned char *, int, int))(*(void ***)self)[0xa])(self, arg, 0);
-            ((void (*)(unsigned char *))(*(void ***)self)[0xc])(self);
-            ((int (*)(unsigned char *))(*(void ***)self)[8])(self);
-            ((void (*)(unsigned char *, int, int, int))(*(void ***)self)[0xd])(
-                self, ((int (*)(unsigned char *, int))(*(void ***)self)[9])(self, 0), 2, flags);
+        if (((int (*)(void *, int))(*(void ***)self)[9])(self, arg) != 0) {
+            ((void (*)(void *, int, int))(*(void ***)self)[0xa])(self, arg, 0);
+            ((void (*)(void *))(*(void ***)self)[0xc])(self);
+            ((int (*)(void *))(*(void ***)self)[8])(self);
+            ((void (*)(void *, int, int, int))(*(void ***)self)[0xd])(
+                self, ((int (*)(void *, int))(*(void ***)self)[9])(self, 0), 2, flags);
         }
     }
     return result;
