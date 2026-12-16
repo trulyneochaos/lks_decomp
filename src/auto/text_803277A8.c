@@ -11,23 +11,24 @@ static inline void fn_803277A8_sc(float *s, float *c, float a)
 }
 void fn_803277A8(float *out, float *m)
 {
-    float s, c;
-    float hc2, hs2, hs, hc;
-    float a, b;
+    float v[2];
+    float a, b, x, y, z, w, g;
 
-    hc = lbl_8055E4EC * m[2];
-    fn_804514D0(&s, &c, hc);
-    hs = lbl_8055E4EC * s;
-    hc2 = lbl_8055E4EC - lbl_8055E4EC * c;
-    out[0] = c;
-    a = hc2 - hs;
-    out[1] = s;
-    b = m[4] + (hc2 + hs);
-    out[2] = lbl_8055E4E0;
-    out[3] = a - m[3];
-    out[4] = -s;
-    out[5] = c;
-    out[6] = lbl_8055E4E0;
-    out[7] = b;
+    fn_804514D0(&v[1], &v[0], lbl_8055E4E8 * m[2]);
+    a = m[0];
+    b = m[1];
+    x = a * v[0];
+    y = a * v[1];
+    z = b * v[0];
+    w = b * v[1];
+    g = lbl_8055E4E0;
+    out[0] = x;
+    out[1] = y;
+    out[2] = g;
+    out[3] = lbl_8055E4EC * (y + x - a);
+    out[4] = -w;
+    out[5] = z;
+    out[6] = g;
+    out[7] = lbl_8055E4EC * (w - z - b) + lbl_8055E4E0;
 }
 
