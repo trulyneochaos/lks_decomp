@@ -1,4 +1,12 @@
 extern unsigned char _speakerVolume;
+extern float kp_err_dist_max;
+extern float lbl_8055F814;
+extern float lbl_80557514;
+extern float lbl_805574AC;
+extern int lbl_805574B0, lbl_805574B4, lbl_805574B8, lbl_805574BC, lbl_80558428, lbl_8055842C;
+extern const char *lbl_805574A8;
+extern float lbl_80553E68[];
+extern float lbl_805574C0;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
 extern int WPADRead(int chan, void *buf);
@@ -3908,6 +3916,96 @@ void fn_8042C3B4(int i) {
     p[0x520] = 1;
 }
 
+#pragma fp_contract off
+void fn_8042C3D0(int i)
+{
+    unsigned char *p = lbl_80552988 + i * 0x538;
+    int type;
+    unsigned char idx;
+    unsigned char *q;
+    int mode;
+    unsigned char *tbl;
+    int dpd;
+
+    if (WPADProbe(i, &type) != -1) {
+        idx = p[0x10e];
+        if (idx >= 16)
+            idx = 0;
+        q = p + idx * 0x38 + 0x110;
+        WPADRead(i, q);
+        q[0x36] = WPADGetDataFormat(i);
+        p[0x10e] = idx + 1;
+        if (p[0x10f] < 16)
+            p[0x10f] = p[0x10f] + 1;
+        if (p[0x524] != 0) {
+            float a, b, c, d;
+            if (p[0x525] != 0) {
+                if (WPADGetSensorBarPosition() == 1)
+                    a = lbl_8055F820;
+                else
+                    a = lbl_8055F824;
+            } else {
+                a = lbl_8055F7C0;
+            }
+            c = lbl_8055F7DC;
+            b = lbl_8055F7D4;
+            *(float *)(p + 0xb8) = lbl_8055F7C0;
+            *(float *)(p + 0xbc) = -a;
+            d = (float)sqrt(b * b + c * c);
+            if (*(float *)(p + 0xb8) < lbl_8055F7C0)
+                b = b + *(float *)(p + 0xb8);
+            else
+                b = b - *(float *)(p + 0xb8);
+            if (*(float *)(p + 0xbc) < lbl_8055F7C0)
+                c = c + *(float *)(p + 0xbc);
+            else
+                c = c - *(float *)(p + 0xbc);
+            b = (b < c) ? b : c;
+            *(float *)(p + 0xc0) = d / b;
+            p[0x524] = 0;
+        }
+        switch (type) {
+        case 0:
+        case 255:
+            mode = 0;
+            break;
+        case 1:
+            mode = 2;
+            break;
+        case 2:
+        case 251:
+        case 252:
+            mode = 4;
+            break;
+        default:
+            goto done;
+        }
+        if (p[0x520] != 0)
+            mode++;
+        if (WPADIsDpdEnabled(i) != 0)
+            dpd = p[0x521];
+        else
+            dpd = 0;
+        tbl = lbl_804D1ACC + mode * 2;
+        if (dpd != tbl[0]) {
+            if (*(void (**)(int, int))(p + 0x4d8) != 0 && p[0x522] == 0) {
+                p[0x522] = 1;
+                (*(void (**)(int, int))(p + 0x4d8))(i, 0);
+                p[0x523] = 0;
+            }
+            if (p[0x51f] == 0) {
+                p[0x51f] = 1;
+                if (WPADControlDpd(i, tbl[0], fn_8042C6A8) == 0)
+                    p[0x521] = tbl[0];
+            }
+        } else if (q[0x36] != tbl[1]) {
+            fn_80419C34(i, tbl[1]);
+        }
+    }
+done:
+    if (*(void (**)(int))(p + 0x518) != 0)
+        (*(void (**)(int))(p + 0x518))(i);
+}
 void fn_8042C6A8(int index, int result)
 {
     unsigned char *p = lbl_80552988 + index * 0x538;
