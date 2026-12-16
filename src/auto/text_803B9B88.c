@@ -2034,16 +2034,15 @@ void fn_803BA1A4(AXFX_REVERBHI_EXP* p, AXFX_BUFFERUPDATE* update)
 {
     unsigned int i, j, k;
     int* busParam[3];
-    int sp6C[3];
-    int sp60[3];
     int* busIn[3];
     int* busOut[3];
-    int sp40, sp3C;
     int* earlyLine;
     int* allpassLine;
     int* preDelayLine;
     int* combLine;
-    int sp34, acc, tmp, ap;
+    int sp6C[3];
+    int sp60[3];
+    int sp40, sp34, sp3C, acc, tmp, ap;
     int allpassCoef, lpfCoef, sp20, sp18, sp14;
     int sp10, spC, sp8;
 
@@ -2077,9 +2076,9 @@ void fn_803BA1A4(AXFX_REVERBHI_EXP* p, AXFX_BUFFERUPDATE* update)
                 sp40 = *busParam[j];
             }
             earlyLine = p->earlyLine[j];
-            sp3C = prodf(p->earlyCoef[0], earlyLine[p->earlyPos[0]]) +
-                   prodf(p->earlyCoef[1], earlyLine[p->earlyPos[1]]) +
-                   prodf(p->earlyCoef[2], earlyLine[p->earlyPos[2]]);
+            sp3C = prodf(p->earlyCoef[0], earlyLine[p->earlyPos[0]]);
+            sp3C += prodf(p->earlyCoef[1], earlyLine[p->earlyPos[1]]);
+            sp3C += prodf(p->earlyCoef[2], earlyLine[p->earlyPos[2]]);
             earlyLine[p->earlyPos[2]] = sp40;
             if (p->preDelayMaxLength) {
                 preDelayLine = p->preDelayLine[j];
@@ -2153,7 +2152,12 @@ void fn_803BA1A4(AXFX_REVERBHI_EXP* p, AXFX_BUFFERUPDATE* update)
 }
 
 extern float lbl_8055F00C, lbl_8055F010, lbl_8055F014, lbl_8055F018;
+static inline unsigned int bad_range(float f, float lo, float hi)
+{
+    return f < lo || f > hi;
+}
 extern void* memsetset(void*, int, unsigned int);
+#pragma optimize_for_size off
 unsigned int fn_803BA41C(int *p)
 {
     float t;
@@ -2191,9 +2195,9 @@ unsigned int fn_803BA41C(int *p)
     p[4] = __cvt_fp2unsigned((float)(lbl_8055F008 * *(float *)((char *)p + 0x3c)));
     if (p[4] == 0)
         p[4] = 1;
-    p[3] = 0;
     a = (int)(lbl_8055F014 * *(float *)((char *)p + 0x40));
     t = lbl_8055F010 - *(float *)((char *)p + 0x44);
+    p[3] = 0;
     if (t > lbl_8055F018) {
         b = (int)(lbl_8055F014 * t);
         c = (int)(lbl_8055F014 * *(float *)((char *)p + 0x50));
@@ -2208,7 +2212,7 @@ unsigned int fn_803BA41C(int *p)
     p[8] = c;
     return 1;
 }
-
+#pragma optimize_for_size reset
 void* fn_803BA610(void* p)
 {
     return (void*)OSAllocFromHeap(__OSCurrHeap, p);
