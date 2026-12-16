@@ -18,7 +18,18 @@
 
 // --- auto/text_80366F14.c
 #pragma push
-
+static inline int fn_80366F14_IsValid(unsigned int p)
+{
+    int f, e, d, c, b, a;
+    a = 1; b = 1; c = 1; d = 1; e = 1; f = 1;
+    if (!((p & 0xFF000000) == 0x80000000 || (p & 0xFF800000) == 0x81000000)) f = 0;
+    if (f == 0 && (p & 0xF8000000) != 0x90000000) e = 0;
+    if (e == 0 && (p & 0xFF000000) != 0xC0000000) d = 0;
+    if (d == 0 && (p & 0xFF800000) != 0xC1000000) c = 0;
+    if (c == 0 && (p & 0xF8000000) != 0xD0000000) b = 0;
+    if (b == 0 && (p & 0xFFFFC000) != 0xE0000000) a = 0;
+    return a;
+}
 #pragma pop
 
 // --- auto/text_803674FC.c
@@ -52,21 +63,31 @@ unsigned char fn_80367C80(int a, int b, int c, unsigned int flags)
 {
     extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
     extern float lbl_8055EB78, lbl_8055EB9C, lbl_8055EBA0, lbl_8055EBA4, lbl_8055EBA8, lbl_8055EBAC;
-    float t = (float)((c - b) / 65536.0);
+    float t;
     float v;
+    int diff;
     float x, y;
 
     switch (flags & 3) {
     case 0:
         return (unsigned char)(b + (((a * (c - b)) & 0xffffffff) >> 16));
     case 1:
+        t = (float)(c - b) / 65536.0f;
         if (flags == 1) {
-            v = t * (t * (lbl_8055EB9C - lbl_8055EBA0 * t) * (float)(c - b)) + (float)b;
-        } else {
-            x = (flags & 4) ? lbl_8055EBA4 : lbl_8055EB78;
-            y = (flags & 8) ? lbl_8055EBA4 : lbl_8055EB78;
-            v = (float)(c - b) * t * (x + (t * (t * ((x + y) - lbl_8055EBA0)) + t * (lbl_8055EB9C + (lbl_8055EBA8 - lbl_8055EBA8 * x)))) + (float)b;
+            diff = c - b;
+            v = t * (t * (lbl_8055EB9C - lbl_8055EBA0 * t) * (float)diff) + (float)b;
+            return (int)v;
         }
+        if (flags & 4)
+            x = lbl_8055EBA4;
+        else
+            x = lbl_8055EB78;
+        if (flags & 8)
+            y = lbl_8055EBA4;
+        else
+            y = lbl_8055EB78;
+        diff = c - b;
+        v = (float)diff * t * (x + (t * (t * ((x + y) - lbl_8055EBA0)) + t * (lbl_8055EB9C + (lbl_8055EBA8 - lbl_8055EBA8 * x)))) + (float)b;
         if (v < lbl_8055EB78)
             return 0;
         if (v > lbl_8055EBAC)
@@ -202,6 +223,120 @@ void fn_80369938(unsigned char *dst, const volatile unsigned char *src)
     dst[1] = second;
     *(unsigned short *)(dst + 2) = value;
 }
+
+#pragma push
+#pragma use_lmw_stmw on
+extern unsigned char lbl_804B0A90[];
+extern unsigned char lbl_804B0B90[];
+extern void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e);
+#pragma push
+#pragma use_lmw_stmw on
+void fn_8036A9E0(int key, int key2, unsigned short *out)
+{
+    int v1 = 1, v2 = 1, v3 = 1, v4 = 1, v5 = 1, v6 = 1;
+    int w1 = 1, w2 = 1, w3 = 1, w4 = 1, w5 = 1, w6 = 1;
+    unsigned int high;
+    unsigned short n;
+    unsigned char flags;
+    unsigned char maxval;
+
+    (void)v1; (void)v2; (void)v3; (void)v4; (void)v5; (void)v6;
+    (void)w1; (void)w2; (void)w3; (void)w4; (void)w5; (void)w6;
+    (void)n;
+    (void)flags;
+    (void)maxval;
+
+    high = (unsigned int)key & 0xff000000;
+    if (!(high == 0x80000000) && !(((unsigned int)key & 0xff800000) == 0x81000000))
+        v6 = 0;
+    if (!v6 && !(((unsigned int)key & 0xf8000000) == 0x90000000))
+        v5 = 0;
+    if (!v5 && !(high == 0xc0000000))
+        v4 = 0;
+    if (!v4 && !(((unsigned int)key & 0xff800000) == 0xc1000000))
+        v3 = 0;
+    if (!v3 && !(((unsigned int)key & 0xf8000000) == 0xd0000000))
+        v2 = 0;
+    if (!v2 && !(((unsigned int)key & 0xffffc000) == 0xe0000000))
+        v1 = 0;
+    if (!v1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x88b, lbl_80490758 + 0x11, key);
+
+    high = (unsigned int)key2 & 0xff000000;
+    if (!(high == 0x80000000) && !(((unsigned int)key2 & 0xff800000) == 0x81000000))
+        w6 = 0;
+    if (!w6 && !(((unsigned int)key2 & 0xf8000000) == 0x90000000))
+        w5 = 0;
+    if (!w5 && !(high == 0xc0000000))
+        w4 = 0;
+    if (!w4 && !(((unsigned int)key2 & 0xff800000) == 0xc1000000))
+        w3 = 0;
+    if (!w3 && !(((unsigned int)key2 & 0xf8000000) == 0xd0000000))
+        w2 = 0;
+    if (!w2 && !(((unsigned int)key2 & 0xffffc000) == 0xe0000000))
+        w1 = 0;
+    if (!w1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x88c, lbl_80490758 + 0x46, key2);
+
+    n = *(unsigned short *)((char *)key + 8);
+    if (n <= 1) {
+        *out = 0;
+        return;
+    }
+    flags = *(unsigned char *)((char *)key + 4);
+    maxval = *(unsigned char *)((char *)key + 5);
+    if (!(flags & 0x20) && maxval <= 1) {
+        if (!(flags & 0x80)) {
+            if (key2 >= n - 1)
+                *out = n - 1;
+            else
+                *out = key2;
+            return;
+        }
+        if (key2 == 1) {
+            *out = n - 1;
+            return;
+        }
+        if ((float)(key2 - 1) * (float)(n - 1) / (float)(key2 - 1) > (float)(1 - 1)) {
+            *out = (int)(float)(key2 - 1);
+        }
+    }
+    if (!(flags & 0x80)) {
+        unsigned int q = key2 / (n - 1);
+        if (!(flags & 0x40)) {
+            if (q >= maxval)
+                *out = n - 1;
+            else
+                *out = key2 - q * (n - 1);
+            return;
+        }
+        if (q >= maxval) {
+            if (maxval == 0)
+                *out = 0;
+            else
+                *out = n - 1;
+            return;
+        }
+        if (!(q & 1))
+            *out = key2 - q * (n - 1);
+        else
+            *out = (n - 1) * (q + 1) - key2;
+        return;
+    }
+    if (key2 >= key2 - 1) {
+        if (flags & 0x40) {
+            if (maxval != 0) {
+                *out = n - 1;
+                return;
+            }
+        }
+        *out = 0;
+        return;
+    }
+    (void)0;
+}
+#pragma pop
+
 #pragma pop
 
 // --- auto/text_80369954.c
