@@ -400,6 +400,25 @@ extern volatile int __AXRmtCpuPtr;
 extern volatile int __AXRmtDspPtr;
 extern volatile int __AXRmtBuffLen;
 
+typedef struct OSContext {
+    unsigned int gpr[32];
+    unsigned int cr;
+    unsigned int lr;
+    unsigned int ctr;
+    unsigned int xer;
+    double fpr[32];
+    unsigned int fpscr_pad;
+    unsigned int fpscr;
+    unsigned int srr0;
+    unsigned int srr1;
+    unsigned short mode;
+    unsigned short state;
+    unsigned int gqr[8];
+    unsigned int psf_pad;
+    double psf[32];
+} OSContext;
+extern int __cvt_fp2unsigned(double);
+
 typedef struct OSShutdownFunctionInfo OSShutdownFunctionInfo;
 struct OSShutdownFunctionInfo {
     int (*func)(int, unsigned int);
@@ -1035,22 +1054,21 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
     OSAlarmQueue* queue;
     OSAlarm* next;
     long long time;
-    unsigned long long difu;
-    unsigned int udif;
+    long long dif;
+    unsigned long long base;
 
-    if ((unsigned int)fire == 0) {
+    if ((unsigned int)fire == 0)
         return;
-    }
 
     queue = &AlarmQueue_80557D58;
-    if ((unsigned int)__OSGetSystemTime() == 0) {
-        return;
-    }
-
     time = __OSGetSystemTime();
-    difu = __div2i(fire, 0, (unsigned int)time, (unsigned int)(time >> 32));
-    udif = (unsigned int)difu + 1;
-    alarm->fire = ((unsigned long long)((unsigned int)time + (unsigned int)(time >> 32)) * udif);
+
+    if (__OSGetSystemTime() == time)
+        return;
+
+    base = __OSGetSystemTime();
+    alarm->fire = __div2i((unsigned int)(fire - base), (unsigned int)((fire - base) >> 32),
+                          (unsigned int)((base >> 32) - (base >> 32)), 0);
     alarm->handler = handler;
     next = queue->head;
     while (next != 0 && next->fire < alarm->fire) {
@@ -1075,20 +1093,14 @@ void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
         }
         queue->tail = alarm;
     }
-    udif = 0;
-    if ((unsigned int)__OSGetSystemTime() == 0) {
-        time = alarm->fire - __OSGetSystemTime();
+
+    dif = alarm->fire - __OSGetSystemTime();
+    if (dif < 0) {
+        PPCMtdec(0);
+    } else if (dif > 0x7fffffff) {
+        PPCMtdec(0x7fffffff);
     } else {
-        time = alarm->fire - __OSGetSystemTime();
-    }
-    if (time != 0) {
-        if (time < 0) {
-            PPCMtdec(0);
-        } else if (time > 0x7fffffff) {
-            PPCMtdec(0x7fffffff);
-        } else {
-            PPCMtdec((unsigned int)time);
-        }
+        PPCMtdec((unsigned int)dif);
     }
 }
 
