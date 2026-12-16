@@ -1,4 +1,5 @@
 extern int SCGetErrorCode(void);
+extern char ConfDirName_804953D8[];
 extern unsigned char _speakerVolume;
 extern char lbl_805573B8[4];
 extern char lbl_805573C0[4];
