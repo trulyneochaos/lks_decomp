@@ -78,7 +78,7 @@ extern u32 GDSetCullMode__Q34nw4r3g3d4fifoF11_GXCullMode(u32 mode);
 extern u32 Invalidate__Q34nw4r3g3d8G3DStateFUl(u32 flag);
 extern void fn_80325978(u32 *pArg0, u32 *pViewPos, u32 *pViewNrm);
 extern u32 fn_80338BFC(ResMat *pMat);
-extern u32 fn_80324990(u32 *pArg0, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
+extern u32 fn_80324990(u32 *pArg0, u32 ctrl, u32 *pNrmMtx, u32 pIndMtxOp, u32 d, u32 e, u32 f, u32 g, u32 h);
 extern u32 LoadResMatTexCoordGen__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d17ResMatTexCoordGen(u32 *p);
 extern u32 LoadResMatPix__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d9ResMatPix(u32 *p);
 extern u32 LoadResMatTevColor__Q34nw4r3g3d8G3DStateFQ34nw4r3g3d14ResMatTevColor(u32 *p);
