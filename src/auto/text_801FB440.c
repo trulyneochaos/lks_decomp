@@ -13,7 +13,7 @@ extern void OSReport(const char *fmt, ...);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *p, void *id);
 extern void *fn_801135FC(void *p);
-extern int fn_8007A5D0(void *a, void *b);
+extern void *fn_8007A5D0(void *a, void *b);
 extern void *fn_8007E62C(void *p);
 extern void fn_80318598(void *out, void *a, void *b);
 extern void fn_8031841C(void *out, int ok);
