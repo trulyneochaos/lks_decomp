@@ -27,7 +27,7 @@ extern "C" unsigned char lbl_8055B59B;
 extern "C" unsigned char lbl_8055B59C;
 extern "C" float lbl_8055D1EC;
 extern "C" float lbl_8055D1F0;
-extern "C" double lbl_8055D200;
+extern "C" float lbl_8055D200;
 extern "C" float lbl_8055D208;
 extern "C" float lbl_8055D20C;
 #pragma cplusplus reset
