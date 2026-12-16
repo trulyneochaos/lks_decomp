@@ -43,8 +43,6 @@ public:
     virtual void vf16x();
     virtual void vf16y();
     virtual void vf16z();
-    virtual void vf16aa();
-    virtual void vf16ab();
     virtual void vf13(float, float);
     virtual void vf16ag();
     virtual int vf17();
