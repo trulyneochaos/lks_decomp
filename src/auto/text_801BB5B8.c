@@ -6,6 +6,7 @@ struct PackHdr { int count; char pad[0x24]; int a; int b; };
 #include "DecoPoco/CPackInfo.hpp"
 #include "DecoPoco/CPackFile.hpp"
 extern "C" int fn_801BB0A0(char *, int);
+extern "C" void __ct__9CPackInfoFv(void *);
 extern "C" void __dt__9CPackInfoFv(void *, int);
 extern "C" void __ct__Q29CPackInfo16PackHeaderAccessFv(void *);
 extern "C" void __dt__Q29CPackInfo16PackHeaderAccessFv(void *, int);
