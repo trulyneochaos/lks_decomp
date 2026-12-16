@@ -18,20 +18,27 @@ typedef float v4f_ps __attribute__((ext_vector_type(4)));
 
 static inline void vadd(void *o, const void *a, const void *b)
 {
-    v4f_ps va = *(const v4f_ps *)a;
-    v4f_ps vb = *(const v4f_ps *)b;
-    *(v4f_ps *)o = va + vb;
+    *(v4f_ps *)o = *(const v4f_ps *)a + *(const v4f_ps *)b;
+    *(float *)o = *(const float *)o;
+    *((float *)o + 1) = *((const float *)o + 1);
+    *((float *)o + 2) = *((const float *)o + 2);
+    *((float *)o + 3) = *((const float *)o + 3);
 }
 static inline void vsub(void *o, const void *a, const void *b)
 {
-    v4f_ps va = *(const v4f_ps *)a;
-    v4f_ps vb = *(const v4f_ps *)b;
-    *(v4f_ps *)o = va - vb;
+    *(v4f_ps *)o = *(const v4f_ps *)a - *(const v4f_ps *)b;
+    *(float *)o = *(const float *)o;
+    *((float *)o + 1) = *((const float *)o + 1);
+    *((float *)o + 2) = *((const float *)o + 2);
+    *((float *)o + 3) = *((const float *)o + 3);
 }
 static inline void vscale(void *o, const void *a, float s)
 {
-    v4f_ps va = *(const v4f_ps *)a;
-    *(v4f_ps *)o = va * s;
+    *(v4f_ps *)o = *(const v4f_ps *)a * s;
+    *(float *)o = *(const float *)o;
+    *((float *)o + 1) = *((const float *)o + 1);
+    *((float *)o + 2) = *((const float *)o + 2);
+    *((float *)o + 3) = *((const float *)o + 3);
 }
 
 extern void *fn_801011B8(void *o);
