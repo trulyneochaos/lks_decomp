@@ -3418,7 +3418,7 @@ static inline void fn_80431CE0(void *obj)
     *(unsigned char *)((char *)obj + 0x24) = 0;
     *(int *)((char *)obj + 0x28) = 0;
     (*(void (**)(void *))(*(unsigned int *)obj + 0xc))(obj);
-    *(unsigned int *)obj = (unsigned int)lbl_804D1D80;
+    *(unsigned int *)obj = (unsigned int)lbl_804D1DE8;
     *(int *)((char *)obj + 0x2c) = 0;
 }
 #pragma pop
@@ -3542,8 +3542,10 @@ extern "C" void fn_80431E08(unsigned char *self, char *arg)
     for (node = *(char **)(arg + 4); node != end; node = *(char **)node) {
         unsigned char *obj = (unsigned char *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x30);
         unsigned int *info;
-        if (obj != 0)
-            obj = (unsigned char *)fn_80431CE0(obj);
+        void *tmp;
+        if (obj == 0)
+            break;
+        fn_80431CE0(obj);
         info = (unsigned int *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x10);
         if (info != 0) {
             info[0] = (unsigned int)(node - 4);
@@ -3553,13 +3555,13 @@ extern "C" void fn_80431E08(unsigned char *self, char *arg)
         lbl_80553FF0[0] = lbl_80553FF0[0] + 1;
         (*(void (**)(unsigned char *, unsigned int *))(*(unsigned char **)obj + 0x60))(obj, info);
         (*(void (**)(unsigned int *))(*(unsigned int **)info + 0xc))(info);
-        info = typecheck(info, lbl_80554210) ? info : 0;
-        if (info != 0) {
+        tmp = typecheck(info, lbl_80554210) ? info : 0;
+        if (tmp != 0) {
             (*(void (**)(unsigned char *, int))(*(unsigned char **)obj + 0x50))(obj, 1);
             (*(void (**)(unsigned int *))(*(unsigned int **)info + 0xc))(info);
         }
-        info = typecheck(info, lbl_80554220) ? info : 0;
-        if (info != 0) {
+        tmp = typecheck(info, lbl_80554220) ? info : 0;
+        if (tmp != 0) {
             (*(void (**)(unsigned char *, int))(*(unsigned char **)obj + 0x50))(obj, 1);
             (*(void (**)(unsigned char *, unsigned char *))(*(unsigned char **)self + 0x20))(self, obj);
         }
