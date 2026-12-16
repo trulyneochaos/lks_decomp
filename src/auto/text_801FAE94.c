@@ -19,7 +19,9 @@ extern const float lbl_8055BFC8;
 
 static void fmt801FAE94(char *buf, int idx)
 {
-    sprintf(buf, lbl_8049D6D8, lbl_80473900.s[idx]);
+    NameTbl_801FAE94 tbl = lbl_80473900;
+
+    sprintf(buf, lbl_8049D6D8, tbl.s[idx]);
     if (lbl_805575D8 != 0)
         lbl_805575D8(lbl_805575DC, buf);
     OSReport(lbl_8049D6C8, buf);
