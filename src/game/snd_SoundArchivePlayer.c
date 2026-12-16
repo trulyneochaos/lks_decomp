@@ -378,13 +378,7 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
 
 #pragma pop
 
-#pragma cplusplus on
-struct ArchivePlayerLock {
-    void *mutex;
-    ArchivePlayerLock(void *m) : mutex(m) { OSLockMutex(m); }
-    ~ArchivePlayerLock() { OSUnlockMutex(mutex); }
-};
-#pragma cplusplus off
+
 // --- auto/text_8028D184.c
 #pragma push
 
