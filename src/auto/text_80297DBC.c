@@ -15,3 +15,86 @@ extern void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListIm
 typedef struct {
     volatile int mOldState;
 } AutoInterruptLock;
+
+void *fn_80297DBC(char *self)
+{
+    {
+        AutoInterruptLock lock;
+        lock.mOldState = OSDisableInterrupts();
+        if (*(int *)(self + 0x18) == 0) {
+            OSRestoreInterrupts(lock.mOldState);
+            return 0;
+        }
+        if (*(int *)(self + 0x18) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
+        }
+        {
+            char *it = *(char **)(self + 0x1c);
+            if (it == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
+            }
+            if (it - 4 == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(self + 0x18, &it);
+        }
+        OSRestoreInterrupts(lock.mOldState);
+        if (*(int *)(self + 0x18) != 0) {
+            OSRestoreInterrupts(lock.mOldState);
+            return (void *)0;
+        }
+    }
+    {
+        AutoInterruptLock lock;
+        lock.mOldState = OSDisableInterrupts();
+        if (*(int *)(self + 0xc) == 0) {
+            OSRestoreInterrupts(lock.mOldState);
+            return 0;
+        }
+        if (*(int *)(self + 0xc) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
+        }
+        {
+            char *it = *(char **)(self + 0x10);
+            if (it == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
+            }
+            if (it - 4 == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(self + 0xc, &it);
+        }
+        OSRestoreInterrupts(lock.mOldState);
+        if (*(int *)(self + 0xc) != 0) {
+            OSRestoreInterrupts(lock.mOldState);
+            return (void *)0;
+        }
+    }
+    {
+        AutoInterruptLock lock;
+        lock.mOldState = OSDisableInterrupts();
+        if (*(int *)(self + 0x0) == 0) {
+            OSRestoreInterrupts(lock.mOldState);
+            return 0;
+        }
+        if (*(int *)(self + 0x0) == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA8D4, 0x1f1, lbl_804AA8B0);
+        }
+        {
+            char *it = *(char **)(self + 4);
+            if (it == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA904, 0x23d, lbl_804AA8E0);
+            }
+            if (it - 4 == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804AA934, 0x193, lbl_804AA910);
+            }
+            Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(self + 0x0, &it);
+        }
+        OSRestoreInterrupts(lock.mOldState);
+        if (*(int *)(self + 0x0) != 0) {
+            OSRestoreInterrupts(lock.mOldState + 0);
+            return (void *)0;
+        }
+    }
+    return (void *)1;
+}
