@@ -329,6 +329,85 @@ void fn_802FB988(unsigned char *self)
     }
 }
 
+#pragma push
+extern char lbl_80498C30[];
+extern char lbl_80498C14[];
+extern char lbl_80498C08[];
+extern char lbl_804ADDB7[];
+extern char lbl_804ADD9D[];
+extern char lbl_804ADD8C[];
+extern char lbl_804ADD54[];
+extern char lbl_80497136[];
+extern char lbl_8049711C[];
+extern char lbl_80556A4C[];
+extern char lbl_80556A40[];
+extern char lbl_80556A48[];
+extern char lbl_80554F0C[];
+extern char lbl_80556A54[];
+extern int fn_80337CD8(void *);
+extern int fn_802FB08C(unsigned char *);
+extern void *fn_802F92A8(void *self, unsigned int v);
+extern void *fn_80337B2C(unsigned char *self, void *scratch);
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+int fn_802FBAD4(unsigned char *self, unsigned char *arg1)
+{
+    unsigned int i;
+    unsigned int num;
+    unsigned char ret;
+    unsigned int tmp;
+    if (!IsValidPtrB(self))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2a8, lbl_80488FE7 + 0xf, self);
+    if (*(unsigned int *)arg1 == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2a9, lbl_80488FE7 + 0x30f);
+    if (fn_80337CD8(arg1) > *(int *)(self + 0x10))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x2aa, lbl_80488FE7 + 0x53b);
+    num = fn_802FB08C(self + 0x2c);
+    ret = 0;
+    for (i = 0; i < num; i++) {
+        int ok;
+        unsigned char *entry;
+        if (*(unsigned int *)(self + 0x2c) == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498C30, 0x27, lbl_80498C14, lbl_80498C08, lbl_80556A4C);
+        if (*(int *)(*(unsigned int *)(self + 0x2c) + 0x10) != 0) {
+            tmp = *(unsigned int *)fn_802F92A8(&tmp, *(unsigned int *)(self + 0x2c) + *(int *)(*(unsigned int *)(self + 0x2c) + 0x10));
+        } else {
+            tmp = *(unsigned int *)fn_802F92A8(&tmp, 0);
+        }
+        entry = (unsigned char *)0;
+        if (tmp) {
+            ok = 0;
+            if (i <= *(unsigned int *)(tmp + 4) - 1)
+                ok = 1;
+            if (!ok)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556A48);
+            entry = (unsigned char *)tmp;
+        } else {
+            entry = (unsigned char *)0;
+        }
+        if (entry) {
+            if (*(unsigned int *)(entry + 0x24) != 0) {
+                void *p = (void *)((unsigned char *)entry + *(unsigned int *)(entry + 0x24));
+                *(unsigned int *)((unsigned char *)tmp + 0) = 0;
+                {
+                    unsigned int off = *(unsigned int *)(entry + 0x24);
+                    unsigned char *p2 = off ? (unsigned char *)entry + off : 0;
+                    unsigned int v = *(unsigned int *)p2;
+                    unsigned char *q = p2 + v - 4;
+                    void *r = fn_80337B2C(arg1, &q);
+                    if (r == 0)
+                        Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, lbl_80554F0C, lbl_80556A54);
+                    ret = 1;
+                    *(unsigned short *)(*(unsigned int *)(self + 0x14) + (((unsigned int *)r)[3] * 2)) = (unsigned short)i;
+                }
+            }
+        }
+    }
+    SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(self, 4, 1);
+    return ret;
+}
+#pragma pop
+
 extern void fn_8032BBDC(float *p, u32 a, float b);
 void fn_802FC0EC(unsigned char *self)
 {
@@ -382,7 +461,39 @@ void fn_802FC34C(unsigned char *self, int type, void *arg)
 
 // --- auto/text_802FBAD4.c
 #pragma push
-
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern char lbl_80488FE7[];
+extern char lbl_80498C30[];
+extern char lbl_80498C14[];
+extern char lbl_80498C08[];
+extern char lbl_804ADDB7[];
+extern char lbl_804ADD9D[];
+extern char lbl_804ADD8C[];
+extern char lbl_804ADD54[];
+extern char lbl_80497136[];
+extern char lbl_8049711C[];
+extern char lbl_80556A4C[];
+extern char lbl_80556A40[];
+extern char lbl_80556A48[];
+extern char lbl_80554F0C[];
+extern char lbl_80556A54[];
+extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *self, int flag, int value);
+extern int fn_80337CD8(void *);
+extern int fn_802FB08C(unsigned char *);
+extern void *fn_802F92A8(void *self, unsigned int v);
+extern void *fn_80337B2C(unsigned char *self, void *scratch);
+#pragma inline_depth off
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+static inline int IsValidPtrB(const void *p)
+{
+    u32 v = (u32)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_802FBE40.c
