@@ -47,7 +47,6 @@ void fn_80102EA8(int **list, int *out, int *count, int max)
 }
 #pragma use_lmw_stmw on
 static void emit_node(int **list, int *out, int *count)
-/* helpers */
 {
     if (*list == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
@@ -57,6 +56,25 @@ static void emit_node(int **list, int *out, int *count)
         *count = i + 1;
         out[i] = *list == 0 ? 0 : (*list)[3];
     }
+}
+static int *getchild2(int **list)
+{
+    int *p;
+    int off;
+
+    if (*list == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804984AB, 0x2c, lbl_80498491, &lbl_80554F24, &lbl_805557F8);
+    }
+    off = *(int *)((char *)*list + 0x60);
+    if (off != 0) {
+        p = (int *)((char *)*list + off);
+        if (((unsigned)p & 3) != 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80498020, 0x2c, lbl_80497FF8);
+        }
+    } else {
+        p = 0;
+    }
+    return p;
 }
 
 static int *getchild(void **list)
