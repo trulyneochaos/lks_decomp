@@ -20,10 +20,11 @@ extern void OSReport(const char *, ...);
 extern char lbl_8046D208[];
 extern char lbl_804A2C08[];
 extern short lbl_8055AA38;
+extern void *lbl_80557568;
 
 int fn_80174754(char *self, int arg) {
     int a, r, v, kind, res;
-    void *h1, *h2, *h3;
+    void *h1, *h2;
     if (arg != 3) return 0;
     kind = lbl_8055AA38;
     res = lbl_8055AA38;
