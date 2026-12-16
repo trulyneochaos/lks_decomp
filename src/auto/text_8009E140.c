@@ -18,10 +18,17 @@ typedef struct {
 } Obj;
 
 typedef struct {
+    u8 pad10[0x10];
+    u8 a[4];
+    u8 b[4];
+    u8 c[4];
+    u8 d[4];
+    u8 e[4];
     float x;
-    u8 pad[4];
     float y;
-} Vec2;
+} Frame;
+
+typedef struct { float x, y; } Vec2;
 
 extern float lbl_80559160;
 extern float lbl_80559150;
@@ -50,17 +57,16 @@ extern void fn_8009E130(float, float);
 void fn_8009E140(Obj *obj)
 {
     int a, b, c;
-    void *p;
     GXColor col0, col1, col2;
     float s, ww, xx, yy, zz;
     float f1, f2, f3;
     struct { void *p; u32 u; } cvt;
-    float *p34 = (float *)0x34;
-    float *p38 = (float *)0x38;
-    float *p24 = (float *)0x24;
-    float *p28 = (float *)0x28;
-    float *p2c = (float *)0x2c;
-    float *p30 = (float *)0x30;
+    Vec2 v;
+    u32 *p24 = (u32 *)0x24;
+    u32 *p28 = (u32 *)0x28;
+    u32 *p2c = (u32 *)0x2c;
+    u32 *p30 = (u32 *)0x30;
+    void *p;
 
     if (obj->unk6c == lbl_80559160) {
         return;
@@ -79,15 +85,15 @@ void fn_8009E140(Obj *obj)
     if (b > a) {
         b = a;
     }
-    p = obj->unk58;
-    fn_8008D38C((char *)obj + 0x58, (void *)0x14, (void *)0x34);
+    p = obj->unk54;
     *(u32 *)0x14 = *(u32 *)p;
-    *p38 = *p38 - lbl_805591C0;
+    fn_8008D38C((char *)obj + 0x58, (void *)0x14, &v);
+    v.y = v.y - lbl_805591C0;
     f3 = lbl_80559160;
     f1 = lbl_80559150;
     f2 = f3 + f1;
     c = (int)(lbl_805591CC * obj->unk6c);
-    cvt.p = p34;
+    cvt.p = &v;
     xx = cvt.u - lbl_80559190;
     ww = xx * lbl_805591C8;
     yy = ww + lbl_805591C8;
@@ -100,10 +106,10 @@ void fn_8009E140(Obj *obj)
     if (c > 255) {
         c = 255;
     }
-    *p28 = f3;
-    *p24 = ww;
-    *p2c = yy;
-    *p30 = f2;
+    *p28 = (u32)f3;
+    *p24 = *(u32 *)&ww;
+    *p2c = *(u32 *)&yy;
+    *p30 = *(u32 *)&f2;
     col1.r = obj->unk74;
     col1.g = obj->unk75;
     col1.b = obj->unk76;
@@ -120,31 +126,31 @@ void fn_8009E140(Obj *obj)
     col0.b = lbl_805591BE;
     col0.a = lbl_805591BF;
     GXBegin(0x80, 0, 4);
-    fn_8009E120(*p34 - s, *p38 - s);
+    fn_8009E120(v.x - s, v.y - s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 200;
-    *(volatile float *)0x80000000 = *p24;
-    *(volatile float *)0x80000000 = *p28;
-    fn_8009E120(*p34 + s, *p38 - s);
+    *(volatile u32 *)0x80000000 = *p24;
+    *(volatile u32 *)0x80000000 = *p28;
+    fn_8009E120(v.x + s, v.y - s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 200;
-    fn_8009E130(*p2c, *p28);
-    fn_8009E120(*p34 + s, *p38 + s);
+    fn_8009E130(*(float *)p2c, *(float *)p28);
+    fn_8009E120(v.x + s, v.y + s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 200;
-    fn_8009E130(*p2c, *p30);
-    fn_8009E120(*p34 - s, *p38 + s);
+    fn_8009E130(*(float *)p2c, *(float *)p30);
+    fn_8009E120(v.x - s, v.y + s);
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 0xff;
     *(volatile u8 *)0xCC008000 = 200;
-    *(volatile float *)0x80000000 = *p24;
-    *(volatile float *)0x80000000 = *p30;
+    *(volatile u32 *)0x80000000 = *p24;
+    *(volatile u32 *)0x80000000 = *p30;
     (void)zz; (void)col2; (void)col0;
 }
