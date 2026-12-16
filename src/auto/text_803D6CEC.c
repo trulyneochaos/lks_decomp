@@ -655,6 +655,9 @@ typedef struct SISampling { unsigned int buf[15]; unsigned char pad[0x3f8 - 0x3c
 typedef struct SISamplingData { unsigned char pad0[0x1d0]; void (*callbacks[4])(int, void *); } SISamplingData;
 typedef union SISamplingUnion { SISampling_Hdr header; SISamplingData chanData[4]; } SISamplingUnion;
 extern SISamplingUnion SISampling;
+typedef struct SIChannel { unsigned int xy[4]; unsigned int longbuf[4][2]; unsigned int cb[4]; unsigned int line[4]; void (*callbacks[4])(int, void *); } SIChannel;
+typedef union SIChannelUnion { SIChannel channel; unsigned char pad[0x1000]; } SIChannelUnion;
+extern SIChannelUnion PacketUnion_8050D590_;
 int CompleteTransfer(void)
 {
     typedef struct { unsigned pad0[13]; unsigned comcsr; unsigned sr; unsigned pad1[17]; unsigned buf[32]; } SIR;
