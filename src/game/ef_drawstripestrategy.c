@@ -55,7 +55,7 @@ void fn_80361840(char *self, char *info, char *pManager)
     float c;
     char bufA[12];
     char bufB[12];
-    char docpy[12];
+    int cnt;
 
     if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
           ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
@@ -97,17 +97,11 @@ void fn_80361840(char *self, char *info, char *pManager)
     for (;;) {
         if (drawOrder != 0) {
             fn_803609AC(self, bufA, info, pManager, ptcl, ((void *(*)(char *))getFirst)(pm), a, b, c * (float)i);
-            bufB[0] = bufA[0]; bufB[1] = bufA[1]; bufB[2] = bufA[2];
-            bufB[3] = bufA[3]; bufB[4] = bufA[4]; bufB[5] = bufA[5];
-            bufB[6] = bufA[6]; bufB[7] = bufA[7]; bufB[8] = bufA[8];
-            bufB[9] = bufA[9]; bufB[10] = bufA[10]; bufB[11] = bufA[11];
             ptcl = ((void *(*)(char *, void *))getNext)(pm, ptcl);
+            memcpy(bufB, bufA, 12);
         } else {
             fn_803609AC(self, bufA, info, pManager, ptcl, ((void *(*)(char *))getFirst)(pm), a, b, c * (float)i);
-            bufB[0] = bufA[0]; bufB[1] = bufA[1]; bufB[2] = bufA[2];
-            bufB[3] = bufA[3]; bufB[4] = bufA[4]; bufB[5] = bufA[5];
-            bufB[6] = bufA[6]; bufB[7] = bufA[7]; bufB[8] = bufA[8];
-            bufB[9] = bufA[9]; bufB[10] = bufA[10]; bufB[11] = bufA[11];
+            memcpy(bufB, bufA, 12);
             fn_803609AC(self, bufA, info, pManager, ptcl, ((void *(*)(char *, void *))getNext)(pm, ptcl), a, b, c * (float)i);
         }
         fn_803613B4(self, bufB, bufA, pManager, *(unsigned char *)(res + 0x14c), *(void **)(info + 0xd4));
