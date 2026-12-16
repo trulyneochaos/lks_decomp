@@ -12,6 +12,5 @@ extern int sprintf(char*, const char*, ...);
 extern void OSReport(const char*, ...);
 extern char* fn_801C7C0C(void);
 extern void* fn_801C4070(char*, int);
-extern void fn_801C2FC8(void*, int);
-extern void* fn_801C8120(void*, int, int);
+extern void fn_801C2FC8(void*, void*);
 extern void fn_801C6444(void*, int);
