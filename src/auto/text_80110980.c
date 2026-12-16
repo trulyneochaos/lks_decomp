@@ -13,20 +13,24 @@ void fn_80110980(char *self)
 {
     char ofs[0x30];
     char big[0xd0];
-    float v[3];
-    float p[3];
+    unsigned int t;
+    unsigned int u;
 
-    if (((int (*)(char *))(*(void **)(*(char **)self + 0xc)))(self + 0xc) == 0) {
+    if (((int (*)(char *))(*(void **)(self + 0xc)))(self + 0xc) == 0) {
         return;
     }
     ((void (*)(char *))(*(void **)(*(char **)self + 0x284)))(self);
     if (*(int *)(self + 0x748) > 0) {
         if (--*(int *)(self + 0x748) == 0) {
             if (fn_801150D0() != 0) {
-                ((void (*)(char *))(*(void **)(*(char **)self + 0x270)))(self);
-                ((void (*)(char *))(*(void **)(*(char **)self + 0x224)))(self);
-                *(int *)(self + 0x598) = 0x14;
-                *(int *)(self + 0x748) = 6;
+                fn_800EC560(self + 0xc, -1);
+                ((void (*)(char *, int))(*(void **)(*(char **)self + 0x270)))(self, 0x7d0);
+                ((void (*)(char *, int))(*(void **)(*(char **)self + 0x224)))(self, 0);
+                t = 0x14;
+                u = 6;
+                *(int *)(self + 0x598) = 0;
+                *(int *)(self + 0x748) = u;
+                *(int *)(self + 0x598) = t;
                 fn_802EDA24(self + 0x294);
                 fn_802EDA24(self + 0x2f0);
                 fn_802EDA24(self + 0x2fc);
@@ -94,15 +98,15 @@ void fn_80110980(char *self)
         *(float *)(ofs + 0x4) = *(float *)(lbl_8055A2A4) + *(float *)(self + 0x4b8);
         fn_800E8FB0(ofs, big);
         *(float *)(self + 0x390) = *(float *)(ofs + 0x4);
-        v[0] = *(float *)(big + 0xac) + *(float *)(self + 0x398);
-        v[1] = *(float *)(big + 0xb0) + *(float *)(self + 0x39c);
-        v[2] = *(float *)(big + 0xb4) + *(float *)(self + 0x3a0);
-        p[0] = v[0] * *(float *)(lbl_8055A2A4);
-        p[1] = v[1] * *(float *)(lbl_8055A2A4);
-        p[2] = v[2] * *(float *)(lbl_8055A2A4);
-        *(float *)(self + 0x398) = p[0];
-        *(float *)(self + 0x39c) = p[1];
-        *(float *)(self + 0x3a0) = p[2];
+        *(float *)(big + 0xac) += *(float *)(self + 0x398);
+        *(float *)(big + 0xb0) += *(float *)(self + 0x39c);
+        *(float *)(big + 0xb4) += *(float *)(self + 0x3a0);
+        *(float *)(big + 0xac) *= *(float *)(lbl_8055A2A4);
+        *(float *)(big + 0xb0) *= *(float *)(lbl_8055A2A4);
+        *(float *)(big + 0xb4) *= *(float *)(lbl_8055A2A4);
+        *(float *)(self + 0x398) = *(float *)(big + 0xac);
+        *(float *)(self + 0x39c) = *(float *)(big + 0xb0);
+        *(float *)(self + 0x3a0) = *(float *)(big + 0xb4);
         *(float *)(self + 0x3dc) = *(float *)(ofs + 0x4);
     } else if (*(unsigned char *)(self + 0x6a8) != 0) {
         if (((int (*)(char *))(*(void **)(*(char **)self + 0x34)))(self) != 0) {
