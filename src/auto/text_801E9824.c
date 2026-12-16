@@ -65,7 +65,7 @@ int fn_801E9824(char *self, int n)
     if (*(int *)(self + 0x18) == 0) {
         d = *(int *)(self + 0x1c);
     } else {
-        names3 = *(T4 *)lbl_804734A0;
+        names3 = *(T4 *)&lbl_804734A0;
         sprintf(buf3, lbl_8049D6D8, names3.p[*(int *)(self + 0x18)], names3.p[1]);
         if (lbl_805575D8 != 0) {
             lbl_805575D8(lbl_805575DC, buf3);
