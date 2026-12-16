@@ -12,7 +12,8 @@ typedef struct {
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern char lbl_8047329C[];
-extern const ArgumentTypeNames *lbl_80473058;
+extern const ArgumentTypeNames lbl_80473058[];
+extern float lbl_8049D6E0;
 extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern const char *lbl_80555040;
@@ -22,7 +23,7 @@ extern void OSReport(const char *fmt, ...);
 extern char *fn_80059AB4(void);
 extern void *fn_80224698(int);
 
-int fn_801D10F8(int *self, int count, Arg *args)
+int fn_801D10F8(float *self, int count, Arg *args)
 {
     char buf0[64];
     char buf1[64];
@@ -35,8 +36,7 @@ int fn_801D10F8(int *self, int count, Arg *args)
         OSReport(lbl_8047329C + 0xd);
         return 0;
     }
-    obj = (char *)fn_80059AB4() + 0x2524;
-    obj = fn_80224698(*(int *)obj);
+    obj = fn_80224698((int)(fn_80059AB4() + 0x2524));
     if (obj == 0) {
         return 0;
     }
