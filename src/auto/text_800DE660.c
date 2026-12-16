@@ -19,7 +19,7 @@ struct Vtbl {
     void f10(void);
     void f14(char *);
     void f18(void);
-    void f1c(char *, char *, int, int);
+    void *f1c(char *, char *, int, int);
     void f20(void);
     void f24(void);
     void f28(void);
