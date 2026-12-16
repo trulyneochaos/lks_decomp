@@ -1752,7 +1752,7 @@ extern int NANDPrivateCreate(void*, int, int);
 extern unsigned long long __OSExpireTime;
 extern void OSSuspendThread(void*);
 extern void __OSPlayTimeRebootThread(void);
-extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
+extern int OSCreateThread();
 extern void __OSHotResetForError(void);
 void __OSPlayTimeRebootCallback(void);
 
