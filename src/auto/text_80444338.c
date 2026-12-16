@@ -399,13 +399,5 @@ public:
     virtual int v4(void *);
     virtual int v5(void *, int);
 };
-extern "C" void fn_80442E8C(char *);
-extern "C" void __construct_array(void *, void *, void *, int, int);
-extern "C" void fn_8043FD74(int *);
-extern "C" void *fn_8044A0CC(void);
-extern "C" void fn_8044A160(void *, void *);
-extern "C" int fn_80443DB0(void *);
-extern "C" void *fn_8043FD80(void *, void *, void *);
 #pragma cplusplus reset
-
 
