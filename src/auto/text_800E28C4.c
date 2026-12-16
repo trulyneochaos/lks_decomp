@@ -10,7 +10,7 @@ struct Obj {
 extern int fn_8007A584(void *);
 extern void *fn_803C5660(void *, int, const char *, const char *, int);
 extern int fn_8007C0BC(void *);
-extern int fn_80154884(char *, int, int);
+extern void fn_80154884();
 extern void *lbl_805556B0;
 extern void *lbl_80555078;
 extern char lbl_80464B4C[];
