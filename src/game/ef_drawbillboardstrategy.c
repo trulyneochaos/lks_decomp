@@ -32,15 +32,28 @@
 #pragma pop
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-static int ptr_check_8034D5FC(unsigned int p)
+static inline int ptr_check_8034D5FC(unsigned int p)
 {
-    if ((p & 0xFE000000u) < 0x7F000000u) return 0;
-    if ((p & 0xFE000000u) <= 0x7F000000u) return 1;
-    if ((p & 0xFE000000u) > 0x3F000000u) return 0;
-    if ((p & 0xFE000000u) >= 0x3F000000u) return 1;
-    if ((p & 0xFFFFFE00u) == 0x3F000000u) return 1;
-    if ((p & 0xF8000000u) == 0x30000000u) return 0;
-    return 1;
+    int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r4 = 1;
+    if ((p & 0x7F000000) != 0) {
+        if ((p & 0x7F800000) != 0x7F000000) r10 = 0;
+    }
+    if (r10 != 0) {
+        if ((p & 0x7E000000) != 0x70000000) r9 = 0;
+    }
+    if (r9 != 0) {
+        if ((p & 0x7F800000) != 0x40000000) r8 = 0;
+    }
+    if (r8 != 0) {
+        if ((p & 0x7F000000) != 0x3F000000) r7 = 0;
+    }
+    if (r7 != 0) {
+        if ((p & 0x7E000000) != 0x30000000) r6 = 0;
+    }
+    if (r6 != 0) {
+        if ((p & 0x3FFFC000) != 0x20000000) r4 = 0;
+    }
+    return r4;
 }
 extern char lbl_8048FA0C[];
 extern char lbl_80556E80[];
