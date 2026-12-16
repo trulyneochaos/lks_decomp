@@ -8,16 +8,6 @@ typedef struct
 
 typedef struct
 {
-    void (*fn)(void *, void *);
-} Vt801620B4;
-
-typedef struct
-{
-    Vt801620B4 **vt;
-} Obj801620B4;
-
-typedef struct
-{
     char pad[0x20];
     void (*fn)(void *, void *);
 } V20_801620B4;
