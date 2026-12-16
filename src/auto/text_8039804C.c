@@ -1505,8 +1505,8 @@ void* OSAllocFromMEM1ArenaLo(unsigned long size, unsigned long align)
 extern void* memcpy(void*, const void*, unsigned long);
 extern int __AIClockInit(int);
 extern unsigned char DSPInitCode_804B2708[];
-typedef unsigned int OSTick;
-extern OSTick OSGetTick(void);
+typedef int OSTick;
+extern int OSGetTick(void);
 void __OSInitAudioSystem(void)
 {
     unsigned int start;
@@ -2034,50 +2034,52 @@ void OSDumpContext(OSContext *ctx)
     int i;
     OSContext *current;
     int enabled;
-    int sp;
+    OSContext *spctx;
     void *t;
 
-    OSReport("------------------------------------\n");
+    OSReport(&lbl_804B29C0[0], ctx);
     for (i = 0; i < 16; i++) {
-        OSReport("%s%2d:%08x %2d:%08x%s", (i < 10) ? " " : "", i, ctx->gpr[i],
-                 i + 16, ctx->gpr[i + 16], (i & 3) == 3 ? "\n" : "");
+        OSReport(&lbl_804B29C0[0x48], i, ctx->gpr[i], i + 16, ctx->gpr[i + 16]);
     }
-    OSReport("lr :%08x  sr :%08x\n", ctx->lr, ctx->srr0);
-    OSReport("ctr:%08x  xer:%08x\n", ctx->ctr, ctx->xer);
-    OSReport("\n fpu :\n");
+    OSReport(&lbl_804B29C0[0x78], ctx->srr0, ctx->lr);
+    OSReport(&lbl_804B29C0[0xa8], ctx->xer, ctx->ctr);
+    OSReport(&lbl_804B29C0[0xd8]);
     for (i = 0; i < 4; i++) {
-        OSReport("%2d:%08x%08x %2d:%08x%08x %s\n", i * 2,
+        OSReport(&lbl_804B29C0[0xec], i, *(unsigned int *)&ctx->psf[i * 4],
                  __cvt_fp2unsigned(ctx->psf[i * 4]), __cvt_fp2unsigned(ctx->psf[i * 4 + 1]),
-                 i * 2 + 1,
-                 __cvt_fp2unsigned(ctx->psf[i * 4 + 2]), __cvt_fp2unsigned(ctx->psf[i * 4 + 3]),
-                 (i & 1) ? "\n" : "");
+                 i + 4, *(unsigned int *)&ctx->psf[i * 4 + 2],
+                 __cvt_fp2unsigned(ctx->psf[i * 4 + 2]),
+                 __cvt_fp2unsigned(ctx->psf[i * 4 + 3]));
     }
-    OSReport("\n");
     if (ctx->mode & 1) {
         enabled = OSDisableInterrupts();
         current = *(OSContext **)0x800000D8;
-        sp = (int)&sp;
-        *(OSContext **)0x800000D8 = (OSContext *)&sp;
-        OSSetCurrentContext((OSContext *)&sp);
-        OSReport("fpr :\n");
-        for (i = 0; i < 8; i++)
-            OSReport("%2d:%08x%08x %2d:%08x%08x %s\n", i * 2,
-                     __cvt_fp2unsigned(ctx->fpr[i * 4]), __cvt_fp2unsigned(ctx->fpr[i * 4 + 1]),
-                     i * 2 + 1,
-                     __cvt_fp2unsigned(ctx->fpr[i * 4 + 2]), __cvt_fp2unsigned(ctx->fpr[i * 4 + 3]),
-                     (i & 1) ? "\n" : "");
-        OSReport("\n");
+        spctx = (OSContext *)&spctx;
+        *(unsigned int *)((char *)spctx + 0x1a8) = 0;
+        *(unsigned int *)((char *)spctx + 0x1ac) = 0;
+        *(OSContext **)0x800000D8 = spctx;
+        OSSetCurrentContext(spctx);
+        OSReport(&lbl_804B29C0[0x110]);
+        for (i = 0; i < 32; i += 2) {
+            OSReport(&lbl_804B29C0[0x124], i,
+                     __cvt_fp2unsigned(ctx->fpr[i]), __cvt_fp2unsigned(ctx->fpr[i + 1]),
+                     i + 1, 0, 0);
+        }
+        OSReport(&lbl_804B29C0[0x140]);
+        for (i = 0; i < 32; i += 2) {
+            OSReport(&lbl_804B29C0[0x154], i,
+                     __cvt_fp2unsigned(ctx->psf[i]), __cvt_fp2unsigned(ctx->psf[i + 1]),
+                     i + 1, 0, 0);
+        }
         *(OSContext **)0x800000D8 = current;
         OSSetCurrentContext(current);
         OSRestoreInterrupts(enabled);
     }
-    OSReport("gqr :\n");
-    for (i = 0; i < 4; i++)
-        OSReport("%2d:%08x %2d:%08x %s\n", i * 2, ctx->gqr[i * 2],
-                 i * 2 + 1, ctx->gqr[i * 2 + 1], (i & 1) ? "\n" : "");
-    OSReport("\n");
-    for (t = (void *)ctx->gpr[1]; t && t != (void *)-1; t = *(void **)t) {
-        OSReport("%d:%08x\n", i++, t);
+    OSReport(&lbl_804B29C0[0x174]);
+    t = (void *)ctx->gpr[2];
+    for (i = 0; t && t != (void *)-1 && i < 16; t = *(void **)t) {
+        OSReport(&lbl_804B29C0[0x19c], t, i, 0);
+        i++;
     }
 }
 
