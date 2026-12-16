@@ -317,58 +317,53 @@ extern const float lbl_8055ECB4;
 
 static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, unsigned int val)
 {
-    unsigned int hi = a & 0xFF000000;
-    unsigned int k;
     int r10 = 1;
     int r9 = 1;
     int r8 = 1;
     int r7 = 1;
     int r6 = 1;
     int r5 = 1;
+    register unsigned char *p = (unsigned char *)a;
+    unsigned int k;
 
-    if ((hi + 0x80000000u) == 0)
-        goto chk2;
-    k = a & 0xFF800000;
-    if ((k + 0x7F000000u) == 0)
+    if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
     r10 = 0;
 chk2:
     if (r10 != 0)
         goto chk3;
-    k = a & 0xF8000000;
-    if ((k + 0x70000000u) == 0)
+    if ((a & 0xF8000000) == 0x90000000u)
         goto chk3;
     r9 = 0;
 chk3:
     if (r9 != 0)
         goto chk4;
-    if ((hi + 0x40000000u) == 0)
+    if ((a & 0xFF000000) == 0xC0000000u)
         goto chk4;
     r8 = 0;
 chk4:
     if (r8 != 0)
         goto chk5;
-    k = a & 0xFF800000;
-    if ((k + 0x3F000000u) == 0)
+    if ((a & 0xFF800000) == 0xC1000000u)
         goto chk5;
     r7 = 0;
 chk5:
     if (r7 != 0)
         goto chk6;
-    k = a & 0xF8000000;
-    if ((k + 0x30000000u) == 0)
+    if ((a & 0xF8000000) == 0xD0000000u)
         goto chk6;
     r6 = 0;
 chk6:
     if (r6 != 0)
         goto chk7;
-    k = a & 0xFFFFC000;
-    if ((k + 0x20000000u) == 0)
+    if ((a & 0xFFFFC000) == 0xE0000000u)
         goto chk7;
     r5 = 0;
 chk7:
-    if (r5 == 0)
+    if (r5 == 0) {
+        k = (unsigned int)p[line << 0];
         Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, line, msg, val);
+    }
 }
 
 
