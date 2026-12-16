@@ -304,12 +304,28 @@ typedef struct SoundParamA91C {
     int priority;
 } SoundParamA91C;
 
+typedef struct BasicSoundPlayerA91C {
+    char pad0[0x30];
+    float f30;
+    float f34;
+    float f38;
+    float f3c;
+    float f40;
+    float f44;
+    int i48;
+    int i4c;
+    float f50;
+    float f54;
+    float f58;
+    float f5c;
+} BasicSoundPlayerA91C;
+
 typedef struct BasicSoundA91C {
     void **vt;
     int i4;
     int i8;
     int ic;
-    char *p10;
+    BasicSoundPlayerA91C *p10;
     int i14;
     int i18;
     int i1c;
