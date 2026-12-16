@@ -75,8 +75,7 @@ void fn_802ED540(Frame *self)
         switch (self->state) {
         case 0:
             if (fn_802ED91C((char *)self + 8) != 0) {
-                f = fn_8007231C();
-                if (*(float *)(lbl_804AD958 + count * 0x14 + 0x10) > f && count >= 2) {
+                if (*(float *)(lbl_804AD958 + count * 0x14 + 0x10) > fn_8007231C() && count >= 2) {
                     count = 1;
                     self->state = count;
                 }
@@ -86,10 +85,13 @@ void fn_802ED540(Frame *self)
                 f2 = fn_8007231C() - *(float *)(lbl_804AD958 + count * 0x14);
                 if (f2 < lbl_8055E1C8) {
                     self->f18 = 0;
-                } else if ((f2 = fn_8007231C() - *(float *)(lbl_804AD958 + count * 0x14 + 4)) < lbl_8055E1C8) {
-                    self->f18 = count;
                 } else {
-                    self->f18 = 2;
+                    f2 = fn_8007231C() - *(float *)(lbl_804AD958 + count * 0x14 + 4);
+                    if (f2 < lbl_8055E1C8) {
+                        self->f18 = count;
+                    } else {
+                        self->f18 = 2;
+                    }
                 }
                 fn_801AF31C(self->f18, f / lbl_8055E1CC);
             }
