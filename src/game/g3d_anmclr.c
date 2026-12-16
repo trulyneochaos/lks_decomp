@@ -245,6 +245,7 @@ extern char lbl_80488FE7[];
 typedef unsigned char u8;
 typedef unsigned long u32;
 typedef unsigned short u16;
+extern void fn_802FC0EC(unsigned char *);
 extern char lbl_80498C30[];
 extern char lbl_80498C14[];
 extern char lbl_80498C08[];
