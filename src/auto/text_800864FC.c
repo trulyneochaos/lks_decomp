@@ -11,6 +11,7 @@ typedef struct {
     char pad24[4];
     char pad28[0xc];
     void *field34;
+    int field38;
 } Entry;
 
 typedef struct {
