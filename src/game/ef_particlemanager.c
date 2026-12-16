@@ -367,10 +367,10 @@ chk7:
 
 static inline void fn_803770D4_scale(unsigned char *c, char *self)
 {
-    unsigned int c0 = c[0];
-    unsigned int c1 = c[1];
-    unsigned int c2 = c[2];
-    unsigned int c3 = c[3];
+    int c0 = c[0];
+    int c1 = c[1];
+    int c2 = c[2];
+    int c3 = c[3];
 
     c[0] = (unsigned char)((c0 * (unsigned char)self[0x6d] + 0x80) >> 8);
     c[1] = (unsigned char)((c1 * (unsigned char)self[0x6e] + 0x80) >> 8);
