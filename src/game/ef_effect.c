@@ -12,11 +12,11 @@ extern "C" char lbl_80490CB0[];
 extern "C" float lbl_8055EBB0;
 static inline int isvalidobj_8036C230(void *obj)
 {
-    unsigned mask = (unsigned long)obj;
-    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000) ||
-           ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000) ||
-           ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000) ||
-           ((mask & 0xFFFFC000) == 0x20000000);
+    unsigned long mask = (unsigned long)obj;
+    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFF800000) == 0x81000000) ||
+           ((mask & 0xF8000000) == 0x90000000) || ((mask & 0xFF000000) == 0xC0000000) ||
+           ((mask & 0xFF800000) == 0xC1000000) || ((mask & 0xF8000000) == 0xD0000000) ||
+           ((mask & 0xFFFFC000) == 0xE0000000);
 }
 extern "C" void *fn_8036C230(char *self, void *obj, void *arg, int a)
 {
