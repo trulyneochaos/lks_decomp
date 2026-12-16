@@ -19,7 +19,6 @@ extern int fn_8014CB7C(char *self, unsigned int mask);
 extern void fn_8014CB54(char *self, unsigned int mask, int on);
 extern void fn_8014CB94(char *self, unsigned char v);
 extern void *fn_800AEE70(void);
-extern void *fn_800651A8_real(void);
 extern void fn_800B8B68(void);
 extern void fn_80065094(void);
 extern void fn_800FD538(void *self);
