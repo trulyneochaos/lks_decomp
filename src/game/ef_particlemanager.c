@@ -361,7 +361,7 @@ chk6:
     r5 = 0;
 chk7:
     if (r5 == 0)
-        Panic__Q24nw4r2dbFPCciPCce((const char *)0x80491764, line, msg, val);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, line, msg, val);
 }
 
 
