@@ -17,4 +17,4 @@ extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void *fn_801CBBC4(void);
 extern int fn_801CBF9C(unsigned long manager, int a, int b, void *c);
-extern int fn_801CBBCC(void);
+extern void *fn_801CBBCC(void);
