@@ -1029,6 +1029,69 @@ void OSCreateAlarm(int* p) {
     p[1] = 0;
 }
 
+unsigned int __div2i(unsigned int, unsigned int, unsigned int, unsigned int);
+void InsertAlarm(OSAlarm* alarm, long long fire, OSAlarmHandler handler)
+{
+    OSAlarmQueue* queue;
+    OSAlarm* next;
+    long long time;
+    unsigned long long difu;
+    unsigned int udif;
+
+    if ((unsigned int)fire == 0) {
+        return;
+    }
+
+    queue = &AlarmQueue_80557D58;
+    if ((unsigned int)__OSGetSystemTime() == 0) {
+        return;
+    }
+
+    time = __OSGetSystemTime();
+    difu = __div2i(fire, 0, (unsigned int)time, (unsigned int)(time >> 32));
+    udif = (unsigned int)difu + 1;
+    alarm->fire = ((unsigned long long)((unsigned int)time + (unsigned int)(time >> 32)) * udif);
+    alarm->handler = handler;
+    next = queue->head;
+    while (next != 0 && next->fire < alarm->fire) {
+        next = next->next;
+    }
+    if (next != 0) {
+        alarm->prev = next->prev;
+        next->prev = alarm;
+        alarm->next = next;
+        if (alarm->prev != 0) {
+            alarm->prev->next = alarm;
+        } else {
+            queue->head = alarm;
+        }
+    } else {
+        alarm->next = 0;
+        alarm->prev = queue->tail;
+        if (queue->tail != 0) {
+            queue->tail->next = alarm;
+        } else {
+            queue->head = alarm;
+        }
+        queue->tail = alarm;
+    }
+    udif = 0;
+    if ((unsigned int)__OSGetSystemTime() == 0) {
+        time = alarm->fire - __OSGetSystemTime();
+    } else {
+        time = alarm->fire - __OSGetSystemTime();
+    }
+    if (time != 0) {
+        if (time < 0) {
+            PPCMtdec(0);
+        } else if (time > 0x7fffffff) {
+            PPCMtdec(0x7fffffff);
+        } else {
+            PPCMtdec((unsigned int)time);
+        }
+    }
+}
+
 #pragma push
 #pragma scheduling off
 void OSSetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler)
@@ -1343,7 +1406,7 @@ extern void* memcpy(void*, const void*, unsigned long);
 extern int __AIClockInit(int);
 extern unsigned char DSPInitCode_804B2708[];
 typedef unsigned int OSTick;
-extern OSTick OSGetTick(void);
+extern unsigned int OSGetTick(void);
 void __OSInitAudioSystem(void)
 {
     unsigned int start;
