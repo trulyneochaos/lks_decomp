@@ -33,13 +33,13 @@ extern int __fpclassifyf(float);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern float FrSqrt__Q24nw4r4mathFf(float);
 #pragma use_lmw_stmw on
-
 int fn_8020233C(int *param_1)
 {
     char buf[0x40];
     char buf2[0x40];
     Vec pos;
     Vec cur;
+    Vec cur2;
     char *val;
     char *base;
     int i;
@@ -48,16 +48,12 @@ int fn_8020233C(int *param_1)
     int unk;
     float dist;
     float d;
-    int ok;
 
     if (param_1[0] == 0) {
         val = (char *)param_1[1];
     } else {
         char *names[4];
-        names[0] = lbl_80473A48[0];
-        names[1] = lbl_80473A48[1];
-        names[2] = lbl_80473A48[2];
-        names[3] = lbl_80473A48[3];
+        *(ArgNames *)names = lbl_80473A48s;
         sprintf(buf, lbl_8049D6D8, names[param_1[0]]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
@@ -67,10 +63,7 @@ int fn_8020233C(int *param_1)
     }
     if (param_1[2] != 0) {
         char *names[4];
-        names[0] = lbl_80473A48[0];
-        names[1] = lbl_80473A48[1];
-        names[2] = lbl_80473A48[2];
-        names[3] = lbl_80473A48[3];
+        *(ArgNames *)names = lbl_80473A48s;
         sprintf(buf2, lbl_8049D6D8, names[param_1[2]]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf2);
@@ -79,25 +72,23 @@ int fn_8020233C(int *param_1)
     }
     base = fn_800AEE70();
     obj = fn_800B3E98(base, val);
-    ok = 0;
     if (param_1[2] == 3 && param_1[3] != 0) {
         int *q = (int *)param_1[3];
         if (q[0] == 0)
             q[1] = -1;
     }
-    if (obj == 0 || *(int *)(obj + 0x10) == 0)
-        goto fail;
+    if (obj == 0 || *(int *)(obj + 0x10) == 0) {
+        OSReport(lbl_80473AA8, val);
+        return 0;
+    }
     if (fn_800EC954(obj, &pos, &d, lbl_80473AA8 + 0x154) == 0) {
         OSReport(lbl_80473AA8 + 0x159, val);
-        goto fail;
+        return 0;
     }
     if (fn_800EC954(obj, &cur, &d, lbl_80473AA8 + 0x16d) == 0) {
         OSReport(lbl_80473AA8 + 0x159, val);
-        goto fail;
-    }
-    if (0)
-    fail:
         return 0;
+    }
     base = fn_800AEE70();
     for (i = 0; i < 0x1e; i++) {
         obj = fn_800B4634(base, i);
@@ -111,20 +102,19 @@ int fn_8020233C(int *param_1)
             continue;
         if ((*(unsigned int (**)(char *))(*(char **)obj + 0x44))(obj) == 0x3e9)
             continue;
-        fn_800EC8F4(obj, &cur);
+        fn_800EC8F4(obj, &cur2);
         k = fn_8011C880(obj);
         if ((char *)k == val)
             continue;
-        dist = PSVECSquareDistance(&pos, &cur);
-        if (dist == lbl_8055C00C) {
-        } else if (dist < lbl_8055C00C) {
+        dist = PSVECSquareDistance(&pos, &cur2);
+        if (dist < lbl_8055C00C) {
             OSReport(lbl_80498F76);
             dist = lbl_8055C00C;
         } else if (__fpclassifyf(dist) == 1) {
             OSReport(lbl_80498F60);
             dist = lbl_8055C00C;
         } else {
-            if (dist <= lbl_8055C00C)
+            if (!(dist > lbl_8055C00C))
                 Warning__Q24nw4r2dbFPCciPCce(lbl_804972A4, 0x273, lbl_80497281);
             if (dist > lbl_8055C00C)
                 dist = dist * FrSqrt__Q24nw4r4mathFf(dist);
