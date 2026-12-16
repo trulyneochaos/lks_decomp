@@ -156,7 +156,7 @@ extern void GXSetTevOrder(int, int, int, int);
 extern void GXSetNumIndStages(int);
 extern void GXSetIndTexOrder(int, unsigned int, unsigned int);
 extern void GXSetIndTexCoordScale(int, int, int);
-extern void GXSetIndTexMtx(int, void*, int);
+extern void GXSetIndTexMtx(int, void*, signed char);
 extern void GXSetTevIndirect(int, int, int, int, int, int, int, int, int, int);
 extern void GXSetZCompLoc(int);
 extern void GXSetCullMode(int);
