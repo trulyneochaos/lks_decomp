@@ -32,7 +32,7 @@
 #pragma pop
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-static inline int ptr_check_8034D5FC(unsigned int p)
+int ptr_check_8034D5FC(unsigned int p)
 {
     int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r4 = 1;
     if ((p & 0xFF000000) == 0x80000000) {
