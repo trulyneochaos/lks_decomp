@@ -4050,6 +4050,10 @@ static inline u8 __THPReadByte(void) {
     __THPInfo->c++;
     return b;
 }
+extern u8* __THPWorkArea;
+extern u8* __THPHuffmanSizeTab;
+extern u16* __THPHuffmanCodeTab;
+extern u8* __THPHuffmanBits;
 void __THPPrepBitStream(void);
 void __THPDecompressiMCURow512x448(void);
 void __THPDecompressiMCURow640x480(void);
