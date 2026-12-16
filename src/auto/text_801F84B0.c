@@ -1,15 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct { void *p[4]; } T4;
-typedef struct {
-    int kind;
-    void *field4;
-    int sel0;
-    void *fieldC;
-    int sel1;
-    void *field14;
-} S;
 typedef struct {
     int kind;
     void **field4;
@@ -17,25 +8,8 @@ typedef struct {
     void *fieldC;
     int sel1;
     void *field14;
-} S2;
-typedef struct {
-    int kind;
-    void *field8;
-    int sel0;
-    void *fieldC;
-    int sel1;
-    void *field14;
-} S3;
-typedef struct {
-    int kind;
-    void *field8;
-    int sel0;
-    void *fieldC;
-    int sel1;
-    void *field14;
-} S4;
+} S;
 
-typedef struct { void *p[4]; float f; } T4f;
 extern char lbl_8049D6D8[];
 extern char lbl_8049D6C8[];
 extern void (*lbl_805575D8)(void *, char *);
@@ -43,6 +17,7 @@ extern void *lbl_805575DC;
 extern const char *lbl_80555040;
 extern char lbl_80473910[];
 extern char lbl_804A67C0[];
+typedef struct { void *p[4]; } T4;
 extern T4 lbl_80473900;
 extern float lbl_8055A558;
 extern void *lbl_80557778;
@@ -52,10 +27,8 @@ extern void *fn_800EC75C(char *, unsigned int);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3E98(void *, void *);
 
-void *fn_801F84B0(S2 *s2, int mode)
+void *fn_801F84B0(S *s, int mode)
 {
-    S3 *s = (S3 *)s2;
-    S *t = (S *)s2;
     void *out;
     char buf0[0x80];
     char buf1[0x40];
@@ -82,11 +55,11 @@ void *fn_801F84B0(S2 *s2, int mode)
         }
         fn_800EC75C(*(char **)lbl_80557778, 0);
         ok = 0;
-        if (t->kind == 3 && s->field8 != 0) {
+        if (s->kind == 3 && *(void **)((char *)s + 4) != 0) {
             ok = 1;
         }
-        if (ok != 0 && *s2->field4 == 0) {
-            *s2->field4 = out;
+        if (ok != 0 && *s->field4 == 0) {
+            *s->field4 = out;
         }
         break;
     case 3:
@@ -120,11 +93,11 @@ void *fn_801F84B0(S2 *s2, int mode)
         }
         out = fn_800EC75C(out, 0);
         ok = 0;
-        if (t->kind == 3 && s->field8 != 0) {
+        if (s->kind == 3 && *(void **)((char *)s + 4) != 0) {
             ok = 1;
         }
-        if (ok && *s2->field4 == 0) {
-            *s2->field4 = out;
+        if (ok && *s->field4 == 0) {
+            *s->field4 = out;
         }
         break;
     default:
