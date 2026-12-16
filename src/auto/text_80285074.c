@@ -42,16 +42,20 @@ extern "C" int fn_80285074(char *self, int arg)
     fn_80286884(e);
     if (fn_80286958(e, arg) < 0) {
       SoundLock lock2;
-      if (!(i >= 0 && i < 16)) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
+      {
+        int ok = 0;
+        if (i >= 0 && i <= 15) {
+          ok = 1;
+        }
+        if (ok == 0) {
+          Panic__Q24nw4r2dbFPCciPCce(lbl_8047C130, 0x272, lbl_8047C130 + 0x12, i, 0, 16);
+        }
       }
-      char *curt = (i > 15) ? 0 : *(char **)(cur + 0x11c);
-      if (curt == 0) {
-        goto next;
+      if ((i > 15) ? 0 : *(char **)(cur + 0x11c)) {
+        fn_80286768(e);
+        ((SoundList *) *(char **)(self + 0x110))->Remove(*(char **)(cur + 0x11c));
+        *(char **)(cur + 0x11c) = 0;
       }
-      fn_80286768(e);
-      ((SoundList *) *(char **)(self + 0x110))->Remove(curt);
-      *(char **)(cur + 0x11c) = 0;
     }
   next:
     if (*(unsigned char *)(e + 5) != 0) {
