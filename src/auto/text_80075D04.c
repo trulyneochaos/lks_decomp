@@ -22,7 +22,7 @@ typedef struct Machine {
     int unkC;
     int unk10;
     int unk14;
-    int *unk18;
+    char *unk18;
     char pad[0x154 - 0x20];
     int *unk154;
 } Machine;
