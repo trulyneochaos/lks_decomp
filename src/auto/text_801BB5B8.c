@@ -13,6 +13,11 @@ public:
         void *Header;
     };
 };
+extern "C" void SetPackFile__9CPackInfoFPc(void *, char *, int);
+extern "C" void SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(void *, void *);
+extern "C" char *GetFileName__Q29CPackInfo16PackHeaderAccessFv(void *);
+extern "C" int GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(void *);
+extern "C" int GetFileSize__Q29CPackInfo16PackHeaderAccessFv(void *);
 extern "C" int fn_801BB0A0(char *, int);
 extern "C" void __ct__9CPackInfoFv(void *);
 extern "C" void __dt__9CPackInfoFv(void *, int);
