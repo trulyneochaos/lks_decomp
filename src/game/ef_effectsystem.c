@@ -249,25 +249,11 @@ static inline int is_valid(float *p)
     b2 = ((unsigned int)p & 0x04000000U) ? 1 : 0;
     b1 = ((unsigned int)p & 0x02000000U) ? 1 : 0;
     b0 = ((unsigned int)p & 0x01000000U) ? 1 : 0;
-    if (b7 == 0 && b6 == 0) {
-        return 1;
+    if ((b7 != 0 && b6 == 0) || b5 != 0 || b4 != 0 ||
+        (b7 != 0 && b3 == 0) || (b7 != 0 && b2 == 0) || b1 != 0 || (b7 != 0 && b0 == 0)) {
+        return 0;
     }
-    if (b5 != 0 || b4 != 0) {
-        return 1;
-    }
-    if (b7 != 0 && b3 != 0) {
-        return 1;
-    }
-    if (b7 != 0 && b2 != 0) {
-        return 1;
-    }
-    if (b1 != 0) {
-        return 1;
-    }
-    if (b7 != 0 && b0 != 0) {
-        return 1;
-    }
-    return 0;
+    return 1;
 }
 int fn_8036E144(void *self, int index)
 {
@@ -285,7 +271,7 @@ int fn_8036E144(void *self, int index)
     for (i = 0; i < count; i++) {
         int *obj = (int *)entries[i];
         if (obj[3] == 1) {
-            if (!is_valid((float *)obj)) {
+            if (is_valid((float *)obj)) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x9f, lbl_80490E88 + 0x76, obj);
             }
             if ((char *)obj[8] != self) {
