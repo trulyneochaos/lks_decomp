@@ -48,7 +48,7 @@ extern void fn_8014A2C4(void);
 extern int fn_8014994C(void *p);
 extern short fn_80149978(void *p, int i);
 extern void *fn_8014E8EC(void *table, int id);
-extern unsigned char fn_8014D0B8(void);
+extern int fn_8014D0B8(void);
 extern void fn_8013802C(char *p, int v);
 extern void *fn_8015371C(void);
 extern void *fn_80153EB4(void *p, int id);
