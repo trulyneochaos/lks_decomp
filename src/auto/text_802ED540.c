@@ -48,13 +48,15 @@ static int count_entries(void)
     char *p;
     int *entry;
     int count;
-    unsigned int i;
+    int i;
     p = fn_8005FE94(0) + 0x32030;
     count = 0;
-    for (i = 0, entry = lbl_804AD938; i < 8; i++, entry++) {
+    entry = lbl_804AD938;
+    for (i = 0; i < 8; i++) {
         if (fn_80181F60(p, *entry) != 0) {
             count++;
         }
+        entry++;
     }
     return count;
 }
