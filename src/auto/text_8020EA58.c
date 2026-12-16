@@ -50,13 +50,14 @@ int fn_8020EA58(Parser *p, u8 *s)
                 return 1;
             for (i = 0; i < 5; i++)
                 five[i] = lbl_80474980[i];
-            for (i = 0; i < 5; i++) {
-                cp = five[i];
+            t = five;
+            do {
+                cp = *t++;
                 if (c == *cp) {
                     found = 1;
                     break;
                 }
-            }
+            } while (--i != 0);
         }
     } else {
         char *arr[3];
