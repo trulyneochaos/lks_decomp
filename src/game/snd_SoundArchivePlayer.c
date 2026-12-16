@@ -77,6 +77,15 @@ typedef struct S8028CBF8_info { int f[8]; } S8028CBF8_info;
 extern int fn_80291CF8(void);
 extern int fn_8028D184(void *, void *, void *, void *);
 extern void fn_802927BC(char *, void *, unsigned int, int);
+static int fn_8028CBF8_cnt(void *a4)
+{
+    S8028CBF8_info info;
+    int n = 0;
+    if (fn_80289F44(a4, &info) != 0) {
+        n = info.f[4];
+    }
+    return n;
+}
 int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned int a6, void *a7)
 {
     S8028CBF8_info info1;
