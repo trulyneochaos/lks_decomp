@@ -3374,6 +3374,10 @@ void *fn_80431CD0(unsigned char *obj, int owned);
 void *fn_80431CE0(unsigned char *obj);
 extern unsigned int lbl_80554210[];
 extern unsigned int lbl_80554220[];
+extern unsigned int lbl_804D1DE8[];
+extern unsigned int lbl_804D1C30[];
+extern int fn_80431B74(unsigned int *obj, int flag);
+void fn_80431CC8();
 #pragma push
 #pragma cplusplus on
 static inline unsigned int typecheck(unsigned int *obj, unsigned int *type)
@@ -3495,6 +3499,41 @@ extern "C" void fn_80431DCC(void *self, const unsigned char *arg)
 extern "C" void fn_80431DF0(void **o, unsigned char *a) {
     ((GuiComponent8043 *)o)->vf21(*(unsigned char **)(a + 0x10) + 0x10);
 }
+
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80431E08(unsigned char *self, char *arg)
+{
+    char *node;
+    char *end = arg + 4;
+
+    for (node = *(char **)(arg + 4); node != end; node = *(char **)node) {
+        unsigned char *obj = (unsigned char *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x30);
+        unsigned int *info;
+        if (obj != 0)
+            obj = (unsigned char *)fn_80431CE0(obj);
+        info = (unsigned int *)MEMAllocFromAllocator(*(void **)(self + 0x14), 0x10);
+        if (info != 0) {
+            info[0] = (unsigned int)(node - 4);
+            info[1] = (unsigned int)obj;
+        }
+        fn_80449F84(self + 0x18, info);
+        lbl_80553FF0[0] = lbl_80553FF0[0] + 1;
+        (*(void (**)(unsigned char *, unsigned int *))(*(unsigned char **)obj + 0x60))(obj, info);
+        (*(void (**)(unsigned int *))(*(unsigned int **)info + 0xc))(info);
+        if (typecheck(info, lbl_80554210)) {
+            (*(void (**)(unsigned char *, int))(*(unsigned char **)obj + 0x50))(obj, 1);
+            (*(void (**)(unsigned int *))(*(unsigned int **)info + 0xc))(info);
+        }
+        if (typecheck(info, lbl_80554220)) {
+            (*(void (**)(unsigned char *, int))(*(unsigned char **)obj + 0x50))(obj, 1);
+            (*(void (**)(unsigned char *, unsigned char *))(*(unsigned char **)self + 0x20))(self, obj);
+        }
+        (*(void (**)(unsigned char *, unsigned int *))(*(unsigned char **)self + 0x5c))(self, info + 4);
+    }
+}
+#pragma pop
+
 #pragma pop
 void fn_80432098(int a, int b) {
     *(int*)(a + 0x2c) = b;
