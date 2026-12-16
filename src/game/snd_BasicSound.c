@@ -291,11 +291,6 @@ void fn_8027A8E8(int* s) {
     }
 }
 
-void fn_8027A91C(struct BasicSoundA91C *self)
-{
-    return;
-}
-
 #pragma pop
 
 // --- auto/text_8027A91C.c
