@@ -15,8 +15,9 @@ typedef struct {
     /* 0x3F8 */ char unk3f8[0x8];
     /* 0x400 */ char unk400[0xa60];
     /* 0xE60 */ u32 f_e60;
-    /* 0xE64 */ char unkE64[0x164];
+    /* 0xE64 */ char unkE64[0x160];
     /* 0xFC8 */ u8 f_fc8;
+    /* 0xFCC */ char unkfcc[0x16];
     /* 0xFA8 */ u32 f_fa8;
     /* 0xFAC */ u8 f_fac;
     /* 0xFAD */ char unkfad[3];
@@ -54,14 +55,12 @@ void fn_801C78F8();
 void fn_801C5204(Obj801C *self)
 {
     int a, b, c;
-    int sel;
     int flag;
     u8 col;
     f32 v;
     f32 v2;
-    Ent801C e;
-    Arr801C *arr;
     char *p;
+    Arr801C *arr;
 
     a = fn_80079CF8(lbl_804D8578, 0, 4);
     b = fn_80079CF8(lbl_804D8578, 0, 4);
@@ -71,7 +70,7 @@ void fn_801C5204(Obj801C *self)
     if (p != 0 && *(short *)(p + 0x54) == 0) {
         b = 0;
     }
-    if (self->f_0d0 == 0) {
+    if (self->f_fc8 == 0) {
         a = 0;
         b = 0;
         c = 0;
@@ -86,7 +85,6 @@ void fn_801C5204(Obj801C *self)
         self->f_fb4 = col;
     }
 
-    sel = ((int (*)(Obj801C *))((void **)self->vtable)[5])(self);
     if (self->f_e60 > 9) {
         flag = 0;
     } else {
@@ -136,9 +134,40 @@ void fn_801C5204(Obj801C *self)
         }
     }
 
-    (void)sel;
-    (void)v;
-    (void)v2;
-    (void)e;
-    (void)arr;
+    if (self->f_0d0 == 1) {
+        fn_801C78F8(self);
+    }
+    if (self->f_fe8 != self->f_0d0) {
+        self->f_fe8 = self->f_0d0;
+        if (self->f_0d0 != 0) {
+            fn_801C78F8(self);
+        }
+    }
+
+    if (self->f_fac != 0) {
+        flag = 1;
+    } else if (self->f_0d0 == 1) {
+        if (self->f_e60 == 4) {
+            flag = 1;
+        } else if (self->f_e60 == 0 && self->f_fe9 == 0) {
+            flag = 1;
+        } else {
+            flag = 0;
+        }
+    } else {
+        flag = 0;
+    }
+
+    if (flag != 0) {
+        fn_80068F8C(&self->unk010[0]);
+        v = fn_80068F94();
+        fn_80068F8C(&self->unk010[0]);
+        v2 = fn_80068F94();
+        v = v + 0.0f;
+        v = v - 0.0f;
+        arr = (Arr801C *)(void *)self;
+        if (*(u8 *)((char *)arr + 0x3fc) != 0) {
+            (void)v;
+        }
+    }
 }
