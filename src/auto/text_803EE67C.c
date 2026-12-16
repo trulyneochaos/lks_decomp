@@ -2131,15 +2131,15 @@ void bta_hh_data_act(unsigned char* a, unsigned char* b) {
     fn_803EBD30((void**)&d);
 }
 
-void bta_hh_handsk_act(unsigned char *self, unsigned char *o)
+typedef struct hh_dev_803EE67C hh_dev_p;
+void bta_hh_handsk_act(hh_dev_p *self, unsigned char *o)
 {
     unsigned char buf[16];
     char *s;
-    unsigned char v;
 
     if (appl_trace_level >= 5) {
         s = lbl_804C9210 + 0x200;
-        switch (*(unsigned short *)(self + 0x10)) {
+        switch (*(unsigned short *)((unsigned char *)self + 0x10)) {
         case 0: s = lbl_804C9210 + 0x16c; break;
         case 1: s = lbl_804C9210 + 0x180; break;
         case 2: s = lbl_804C9210 + 0x194; break;
@@ -2153,45 +2153,66 @@ void bta_hh_handsk_act(unsigned char *self, unsigned char *o)
         }
         ((void (*)(int, char *, int, char *))LogMsg_3)(0x504, lbl_804C9210 + 0x210, *(int *)(o + 8), s);
     }
-    buf[0] = 0;
-    switch (*(unsigned short *)(self + 0x10)) {
-    case 1: {
-        int r = *(int *)(o + 8);
-        buf[0] = r < 5 ? (r >= 0 ? (r < 0x10 ? r : 0) : 0) : 5;
-        buf[1] = self[0x16];
-        (*(void (**)(int, void *))(bta_hh_cb + 0x224))(*(unsigned short *)(self + 0x10), buf);
-        *(unsigned short *)(self + 0x10) = 0;
-        break;
-    }
-    case 2: {
-        int r = *(int *)(o + 8);
-        buf[0] = r < 5 ? (r >= 0 ? (r < 0x10 ? r : 0) : 0) : 5;
-        buf[1] = self[0x16];
-        (*(void (**)(int, void *))(bta_hh_cb + 0x224))(*(unsigned short *)(self + 0x10), buf);
-        *(unsigned short *)(self + 0x10) = 0;
-        break;
-    }
-    case 3: {
-        if (*(int *)(o + 8) != 0) {
-            buf[0] = 8;
-            buf[1] = self[0x16];
-            bdcpy(buf + 2, self + 8);
-            (*(void (**)(int, void *))(bta_hh_cb + 0x228))(*(unsigned short *)(self + 0x10), buf);
-            bta_hh_trace_dev_db();
-            *(unsigned short *)(self + 0x10) = 0;
-            if (buf[0] == 0)
-                self[0x1a] = 1;
-        } else {
-            *(unsigned short *)(self + 0x10) = 0;
+    {
+        unsigned char *p = (unsigned char *)self;
+        memset(buf, 0, 10);
+        buf[1] = p[0x16];
+        switch (*(unsigned short *)(p + 0x10)) {
+        case 1: {
+            int r = *(int *)(o + 8);
+            if (r < 5) {
+                if (r >= 0) {
+                    if (r < 0x10)
+                        buf[0] = (unsigned char)r;
+                    else
+                        buf[0] = 0;
+                } else {
+                    buf[0] = 0;
+                }
+            } else {
+                buf[0] = 5;
+            }
+            ((void (**)(int, void *))(bta_hh_cb + 0x224))[0](*(unsigned short *)(p + 0x10), buf);
+            *(unsigned short *)(p + 0x10) = 0;
+            break;
         }
-        break;
+        case 2: {
+            int r = *(int *)(o + 8);
+            if (r < 5) {
+                if (r >= 0) {
+                    if (r < 0x10)
+                        buf[0] = (unsigned char)r;
+                    else
+                        buf[0] = 0;
+                } else {
+                    buf[0] = 0;
+                }
+            } else {
+                buf[0] = 5;
+            }
+            ((void (**)(int, void *))(bta_hh_cb + 0x224))[0](*(unsigned short *)(p + 0x10), buf);
+            *(unsigned short *)(p + 0x10) = 0;
+            break;
+        }
+        case 3:
+            if (*(int *)(o + 8) != 0) {
+                buf[0] = 8;
+                buf[1] = p[0x16];
+                bdcpy(buf + 2, p + 8);
+                ((void (**)(int, void *))(bta_hh_cb + 0x224))[0](*(unsigned short *)(p + 0x10), buf);
+                bta_hh_trace_dev_db();
+                *(unsigned short *)(p + 0x10) = 0;
+                if (buf[0] == 0)
+                    p[0x1a] = 1;
+            } else {
+                *(unsigned short *)(p + 0x10) = 0;
+            }
+            break;
+        }
+        if (appl_trace_level >= 5)
+            ((void (*)(int, const char *))LogMsg_0)(0x504, lbl_804C9210 + 0x23c);
+        bta_sys_idle(0x17, p[0x15], (int)(p + 8));
     }
-    default:
-        break;
-    }
-    if (appl_trace_level >= 5)
-        ((void (*)(int, const char *))LogMsg_0)(0x504, lbl_804C9210 + 0x23c);
-    bta_sys_idle(0x17, self[0x15], (int)(self + 8));
 }
 
 void bta_hh_ctrl_dat_act(unsigned char* self, unsigned char* o)
@@ -2369,6 +2390,60 @@ void bta_hh_write_dev_act(unsigned char *p_cb, unsigned char *p_data)
             bta_sys_sco_close(0x17, p_cb[0x15], (int)(p_cb + 8));
         } else if (p_data[9] == 4) {
             bta_sys_busy(0x17, p_cb[0x15], (int)(p_cb + 8));
+        }
+    }
+}
+
+void bta_hh_cback_803F0548(unsigned char handle, unsigned int event, int a, void *b)
+{
+    char *base = lbl_804C9210;
+    unsigned short ev = 0x1710;
+    unsigned short *msg;
+    unsigned char i;
+    char *s;
+
+    if (appl_trace_level >= 5) {
+        switch (event) {
+        case 0: s = base + 0x3ac; break;
+        case 1: s = base + 0x3c0; break;
+        case 2: s = base + 0x3d4; break;
+        case 3: s = base + 0x3ec; break;
+        case 4: s = base + 0x404; break;
+        case 5: s = base + 0x41c; break;
+        case 6: s = base + 0x434; break;
+        case 7: s = base + 0x44c; break;
+        case 8: s = base + 0x464; break;
+        default: s = base + 0x47c; break;
+        }
+        ((void (*)(int, char *, char *))LogMsg_1)(0x504, base + 0x490, s);
+    }
+    switch (event) {
+    case 0: ev = 0x1702; break;
+    case 1: ev = 0x1703; break;
+    case 2: ev = 0x1704; break;
+    case 3: ev = 0x1706; break;
+    case 4: ev = 0x1705; break;
+    case 5: fn_803EBD30(&b); break;
+    case 6:
+        for (i = 0; i < 16; i++) {
+            if (handle == (bta_hh_cb + i * 0x20)[0x26]) {
+                (bta_hh_cb + i * 0x20)[0x27] = 1;
+                break;
+            }
+        }
+        break;
+    case 7:
+    case 8:
+        break;
+    }
+    if (ev != 0x1710) {
+        msg = (unsigned short *)GKI_getbuf(0x18);
+        if (msg != 0) {
+            msg[0] = ev;
+            msg[3] = handle;
+            *(int *)(msg + 4) = a;
+            *(void **)(msg + 6) = b;
+            bta_sys_sendmsg(msg);
         }
     }
 }
