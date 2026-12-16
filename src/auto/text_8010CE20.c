@@ -4,12 +4,10 @@
 static float s_half = 0.5f;
 
 void fn_8010CE20(void *self, short *p) {
-    float one = 1.0f;
-    float half = 0.5f;
     float a, b;
-    a = (float)(p[6] + p[7]) * half;
-    b = (float)(p[5] + p[8]) * half;
-    ((float *)self)[1] = one;
+    a = (float)(p[9] + p[7]) / 2.0f;
+    b = (float)(p[6] + p[8]) / 2.0f;
+    ((float *)self)[1] = 1.0f;
     ((float *)self)[2] = a;
     ((float *)self)[0] = b;
 }
