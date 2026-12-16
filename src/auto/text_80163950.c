@@ -24,17 +24,25 @@ extern "C" int fn_80382164(void *, void *);
 extern "C" void fn_8038232C(void *, void *);
 extern "C" void fn_803C9B60(void *);
 
+typedef struct {
+    char pad[0x38];
+} MemObj;
+
+extern "C" struct Mem *fn_80382164_ret;
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
 struct MemLink {
     void *block;
 };
+#pragma cplusplus on
 extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *desc,
                            void *arc, void *path, void *arg, char **out, void *arg2)
 {
     void *r;
     int i;
+    struct MemLink ml;
 
     *(void **)((char *)self + 0xb0) = arg;
     if (desc == 0) {
@@ -44,14 +52,14 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
     *(void **)((char *)self + 0xac) = desc;
     r = fn_800733DC(0xa4, path);
     if (r != 0) {
-        *(void **)((char *)self + 0x34) = self;
-        fn_80163C5C(r);
+        ml.block = &ml;
+        fn_80163C5C(&ml);
         *(void **)((char *)self + 0xc) = r;
     }
     r = fn_800733DC(0x20, path);
     if (r != 0) {
-        *(void **)((char *)self + 0x1c) = self;
-        fn_80383CC0(r);
+        ml.block = &ml;
+        fn_80383CC0(&ml);
     }
     fn_8007347C(r, path);
     fn_803C7660(0, 0, 0);
