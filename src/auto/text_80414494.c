@@ -1,5 +1,12 @@
 extern unsigned char _speakerVolume;
 typedef struct WPADCommand__SendData { unsigned int command; unsigned char data[22]; unsigned short len; void *readBuf; unsigned short readLen; unsigned int readAddr; void *info; void (*callback)(int, int); } WPADCommand__SendData;
+typedef struct {
+    unsigned short count;
+    struct {
+        unsigned short len;
+        unsigned char data[16];
+    } uuid[16];
+} SdpuUidSeq;
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
 // each keeps its own pragmas between #pragma push and #pragma pop.
@@ -3409,7 +3416,7 @@ int __IntrBlkMsgInt(int fd, int ep, unsigned long len, void *data, int cmd, int 
     *(unsigned short *)&ctx[17] = len;
     ret = fn_803E217C(fd, cmd, 2, 1, (unsigned int *)vec, (int (*)(int, void *))_intrBlkCtrlIsoCb, ctx);
     if (ret >= 0)
-        return ret;
+        goto done;
     if (ctx) {
         err = iosFree(hId_80557478, ctx);
         if (err < 0)
@@ -3431,6 +3438,7 @@ cleanup:
         if (err < 0)
             USB_ERR(msg + 0x108, hId_80557478, vec, err);
     }
+done:
     return ret;
 }
 
