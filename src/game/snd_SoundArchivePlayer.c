@@ -543,6 +543,13 @@ extern void fn_80279E34(void *, int);
 extern void fn_80297154(void *, void *, int, int);
 extern int fn_802971F4(void *, int, int);
 extern int fn_80289F7C(char *, int, int, int, void *, int);
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+void fn_8027B2C0(void *, float);
+void fn_8027B638(void *, int);
+void fn_8027B674(void *, int);
+void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void *, int);
+extern char lbl_8047D2B8[];
 #pragma pop
 
 // --- auto/text_8028FB44.c
