@@ -49,7 +49,7 @@ extern void fn_80099774(int, u8 *, u8 *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern int fn_802E583C(float, Sub802C86F0 *, void *);
 extern float PSVECMag(void *);
-extern void fn_802C8AEC(void *, int, int, float *);
+extern void fn_802C8AEC(void *, int, int, float);
 extern void __destroy_arr(void *, void *, int, int);
 extern void dtor_802C8AAC(void *, int);
 extern void fn_802C8A9C(void **);
