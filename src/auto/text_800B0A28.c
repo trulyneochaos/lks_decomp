@@ -43,6 +43,7 @@ extern "C" float lbl_80557644;
 
 #pragma push
 #pragma name_mangling off
+#pragma cplusplus on
 void fn_800B0A28(char *self)
 {
     char *obj;
