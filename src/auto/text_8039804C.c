@@ -16,7 +16,6 @@ extern unsigned int __OSFpscrEnableBits;
 OSErrorHandler OSSetErrorHandler(unsigned short, OSErrorHandler);
 typedef struct {
     unsigned int gpr[32];
-    unsigned int fpr[32];
     unsigned int psf[32];
     unsigned int cr;
     unsigned int lr;
@@ -2744,58 +2743,59 @@ unsigned short OSSetFontEncode(unsigned short encode)
 
 extern int __OSReadROM(void*, int, unsigned int);
 extern unsigned short lbl_8055EF28, lbl_8055EF2A, lbl_8055EF2C, lbl_8055EF2E;
+void Decode(unsigned char*, unsigned char*, int);
 unsigned int ReadFont(void* font, int sjis)
 {
     unsigned char* p;
     unsigned char* src;
-    int size;
-    int n;
+    unsigned char* dst;
+    unsigned int size;
+    unsigned int n;
     unsigned int w, ch, sheetSize, bpp;
-    int offset;
-    int off;
+    unsigned int offset;
 
-    if (sjis == 1) {
+    if ((unsigned int)sjis == 1) {
         p = (unsigned char*)font;
         src = (unsigned char*)0x1AFF00;
         size = 0x3000;
         while (size > 0) {
             n = size > 0x100 ? 0x100 : size;
-            if (__OSReadROM(p, n, (unsigned int)src) == 0)
-                return 0;
-            p += n;
-            src += n;
             size -= n;
+            if (!__OSReadROM(p, n, (unsigned int)src))
+                return 0;
+            src += n;
+            p += n;
         }
-    } else if (sjis == 0) {
+    } else {
         p = (unsigned char*)font;
         src = (unsigned char*)0x1FCF00;
         size = 0x3000;
         while (size > 0) {
             n = size > 0x100 ? 0x100 : size;
-            if (__OSReadROM(p, n, (unsigned int)src) == 0)
-                return 0;
-            p += n;
-            src += n;
             size -= n;
+            if (!__OSReadROM(p, n, (unsigned int)src))
+                return 0;
+            src += n;
+            p += n;
         }
     }
-    if (((unsigned char*)font)[0] == 'Y' && ((unsigned char*)font)[1] == 'a' && ((unsigned char*)font)[2] == 'y')
-        off = *(int*)((char*)font + 4);
+    if (p[0] == 'Y' && p[1] == 'a' && p[2] == 'y')
+        dst = (unsigned char*)*(unsigned int*)(p + 4);
     else
-        off = 0;
-    if (off == 0)
+        dst = 0;
+    if (dst == 0)
         return 0;
-    Decode((unsigned char*)font, (unsigned char*)off, 0x54);
-    if (sjis == 1) {
+    Decode((unsigned char*)font, dst, 0x54);
+    if ((unsigned int)sjis == 1) {
         w = lbl_8055EF28;
         ch = lbl_8055EF2A;
         sheetSize = lbl_8055EF2C;
         bpp = lbl_8055EF2E;
         offset = GetFontCode(1, 0x54);
-        ((unsigned short*)off)[offset * 4 + 0] = w;
-        ((unsigned short*)off)[offset * 4 + 1] = ch;
-        ((unsigned short*)off)[offset * 4 + 2] = sheetSize;
-        ((unsigned short*)off)[offset * 4 + 3] = bpp;
+        ((unsigned short*)dst)[offset * 4 + 0] = w;
+        ((unsigned short*)dst)[offset * 4 + 1] = ch;
+        ((unsigned short*)dst)[offset * 4 + 2] = sheetSize;
+        ((unsigned short*)dst)[offset * 4 + 3] = bpp;
     }
     return 1;
 }
