@@ -20,7 +20,8 @@ struct Obj8010C144 {
 };
 
 extern int fn_8010BB28(void *);
-extern int fn_8010C6F4(LList *);
+extern LNode *fn_8010C6F4(LList *);
+extern void fn_8030F000(void *, int);
 extern void *fn_802CCD2C(void *);
 extern void fn_8010CE20(void *out, void *p);
 extern void fn_802CCDB0(void *);
