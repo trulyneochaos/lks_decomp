@@ -15,16 +15,16 @@ extern void *fn_80337BC0(void *, int);
 extern void *fn_8007C738(void *);
 
 #pragma cplusplus on
-class Handle8007C450 {
-public:
-    int v;
-    Handle8007C450() { v = 0; }
-    ~Handle8007C450() { v = 0; }
-    operator bool() const { return v != 0; }
-};
-#pragma cplusplus reset
+typedef struct {
+    void *p;
+    unsigned char ok;
+} Holder8007C450;
 
-#pragma cplusplus on
+static inline int HolderOk8007C450(Holder8007C450 *h)
+{
+    return h->p != 0;
+}
+
 void fn_8007C450(char *self, int a, unsigned char b, int c, unsigned char d)
 {
     List list;
