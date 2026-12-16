@@ -19,6 +19,10 @@ struct Inst_802FDA6C {
     {
         fn_802FDF0C(this, alloc, &h, p1, p2, p3, p4);
     }
+    Inst_802FDA6C(void *alloc, void *p1, void *p2, void *p3, void *p4, ResHandle_802FDA6C h)
+    {
+        fn_802FDF0C(this, alloc, &h, p1, p2, p3, p4);
+    }
     Inst_802FDA6C(void *alloc, ResHandle_802FDA6C *h, void *p1, void *p2, void *p3, void *p4)
     {
         fn_802FDF0C(this, alloc, h, p1, p2, p3, p4);
@@ -41,9 +45,9 @@ struct Inst_802FDA6C {
 #pragma use_lmw_stmw on
 extern "C" void *fn_802FDA6C(void *alloc, unsigned long *size, ResHandle_802FDA6C *res, int cache)
 {
-    char *mem;
     unsigned long o1, o2, o3, total;
     int a, b, c, d;
+    char *mem;
     if (!res->data) return 0;
     a = cache ? fn_8032D2DC(res) : 0;
     b = cache ? fn_8032D698(res) : 0;
@@ -68,10 +72,7 @@ extern "C" void *fn_802FDA6C(void *alloc, unsigned long *size, ResHandle_802FDA6
     PTRCHK_DA6C(mem, 0x46e, 0x365);
     if ((unsigned long)mem & 3)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804896EB, 0x46f, lbl_804896EB + 0x397, mem);
-    if (mem) {
-        ResHandle_802FDA6C h = *res;
-        new (mem) Inst_802FDA6C(alloc, &h, a ? mem + 0x38 : 0, b ? mem + o1 : 0, c ? mem + o2 : 0, d ? mem + o3 : 0);
-    }
+    new (mem) Inst_802FDA6C(alloc, *res, a ? mem + 0x38 : 0, b ? mem + o1 : 0, c ? mem + o2 : 0, d ? mem + o3 : 0);
     return mem;
 }
 #pragma cplusplus reset
