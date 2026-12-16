@@ -29,8 +29,7 @@ int fn_8020EA58(Parser *p, u8 *s)
     int i;
     int found;
     char *five[5];
-    char **t;
-    char *cp;
+    char *a0, *a1, *a2;
     u8 *q;
     s8 c;
 
@@ -48,8 +47,11 @@ int fn_8020EA58(Parser *p, u8 *s)
         if (c != 0xd) {
             if (c == 0xa)
                 return 1;
-            for (i = 0; i < 5; i++)
-                five[i] = lbl_80474980[i];
+            five[0] = lbl_80474980[0];
+            five[1] = lbl_80474980[1];
+            five[2] = lbl_80474980[2];
+            five[3] = lbl_80474980[3];
+            five[4] = lbl_80474980[4];
             for (i = 0; i < 5; i++) {
                 if (c == *five[i]) {
                     found = 1;
@@ -58,9 +60,9 @@ int fn_8020EA58(Parser *p, u8 *s)
             }
         }
     } else {
-        char *a0 = lbl_80474998[0];
-        char *a1 = lbl_80474998[2];
-        char *a2 = lbl_80474998[4];
+        a0 = lbl_80474998[0];
+        a1 = lbl_80474998[2];
+        a2 = lbl_80474998[4];
         if (((s8)s[0] == a0[0] && (s8)s[1] == a0[1]) ||
             ((s8)s[0] == a1[0] && (s8)s[1] == a1[1]) ||
             ((s8)s[0] == a2[0] && (s8)s[1] == a2[1]))
