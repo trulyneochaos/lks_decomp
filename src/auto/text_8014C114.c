@@ -3,3 +3,4 @@
 typedef struct { float x, y, z, w; } Vec4;
 typedef struct { float w; int id; } Entry;
 typedef struct { unsigned short count; Entry e[0xc4]; } Holder;
+extern char *fn_8014DC04();
