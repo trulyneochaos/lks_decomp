@@ -26,12 +26,12 @@ void fn_8004BDB4(float *dst, const float *src);
 void fn_8034042C(char *self, float *v);
 int fn_802B8674(char *s);
 void *fn_801917F4(void *p);
-static inline double to_double(int v)
+static inline float to_float(int v)
 {
-    union { int w[2]; double d; } c;
+    union { unsigned int w[2]; double d; } c;
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return c.d - lbl_8055C190;
+    return (float)(c.d - lbl_8055C190);
 }
 
 void fn_80211DC4(char *self)
