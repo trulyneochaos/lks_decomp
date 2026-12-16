@@ -7,7 +7,6 @@ typedef struct {
     char sub[0x10];
     char name[0x10];
     int flags3c;
-    float pad40x;
     float f40;
     char pad44[0x1c];
     unsigned char b60;
