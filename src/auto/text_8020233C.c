@@ -50,7 +50,12 @@ int fn_8020233C(int *param_1)
     if (param_1[0] == 0) {
         val = (char *)param_1[1];
     } else {
-        sprintf(buf, lbl_8049D6D8, lbl_80473A48[param_1[0]]);
+        char *names[4];
+        names[0] = lbl_80473A48[0];
+        names[1] = lbl_80473A48[1];
+        names[2] = lbl_80473A48[2];
+        names[3] = lbl_80473A48[3];
+        sprintf(buf, lbl_8049D6D8, names[param_1[0]]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
