@@ -30,7 +30,8 @@ typedef struct Machine {
 #define STACK_POP(val) do {                                                      \
         char *p_ = self->sp - 8;                                                 \
         self->sp = p_;                                                           \
-        (val) = *(Var *)p_;                                                      \
+        (val).type = *(int *)p_;                                                 \
+        (val).v.i = *(int *)(p_ + 4);                                            \
         *(int *)(self->sp) = 0;                                                  \
         *(int *)(self->sp + 4) = 0;                                              \
     } while (0)
@@ -60,13 +61,30 @@ typedef struct Machine {
 Var *fn_80075D04(Machine *self, Var *arg)
 {
     Var a, b, r;
+    char *msg;
 
-    if (self->sp <= (char *)self->base + (*(int *)((char *)self->unk18 + 8) << 3)) {
-        VM_ERROR(lbl_8045F69C + 0xdd);
+    if (self->sp <= (char *)self->base + (self->unk18[2] << 3)) {
+        msg = lbl_8045F69C + 0xdd;
+        OSReport(lbl_8045F69C + 0x78, msg);
+        if (self->unk14 != 0) {
+            if (self->unk10 != 0) {
+                OSReport(lbl_8045F69C + 0x8a, msg);
+                fn_80077EB8(self, self->unk14 + self->unk10 * 4);
+                exit(1);
+            }
+        }
     }
     STACK_POP(a);
-    if (self->sp <= (char *)self->base + (*(int *)((char *)self->unk18 + 8) << 3)) {
-        VM_ERROR(lbl_8045F69C + 0xdd);
+    if (self->sp <= (char *)self->base + (self->unk18[2] << 3)) {
+        msg = lbl_8045F69C + 0xdd;
+        OSReport(lbl_8045F69C + 0x78, msg);
+        if (self->unk14 != 0) {
+            if (self->unk10 != 0) {
+                OSReport(lbl_8045F69C + 0x8a, msg);
+                fn_80077EB8(self, self->unk14 + self->unk10 * 4);
+                exit(1);
+            }
+        }
     }
     STACK_POP(b);
     switch (a.type) {
@@ -82,7 +100,15 @@ Var *fn_80075D04(Machine *self, Var *arg)
         STACK_PUSH(r);
         break;
     default:
-        VM_ERROR(lbl_8045F69C + 0x12f);
+        msg = lbl_8045F69C + 0x12f;
+        OSReport(lbl_8045F69C + 0x78, msg);
+        if (self->unk14 != 0) {
+            if (self->unk10 != 0) {
+                OSReport(lbl_8045F69C + 0x8a, msg);
+                fn_80077EB8(self, self->unk14 + self->unk10 * 4);
+                exit(1);
+            }
+        }
         break;
     }
     return (Var *)((char *)self->unk14 + lbl_8045F54C[arg->type]);
