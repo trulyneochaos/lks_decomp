@@ -48,6 +48,7 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const 
 #pragma pop
 extern void fn_802F89E0(float *p, float x);
 extern void fn_8030502C(unsigned char *self);
+extern int __fpclassifyf(float);
 
 // --- auto/text_803017F8.c
 #pragma push
