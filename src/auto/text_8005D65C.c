@@ -177,10 +177,11 @@ void fn_8005D65C(char *self)
 #pragma cplusplus on
 #pragma name_mangling off
 
-struct OSAlarm
+typedef struct OSAlarm
 {
     unsigned char data[0x28];
-};
+} OSAlarm;
 
 extern long long OSGetTime(void);
-extern void OSCreateAlarm(struct OSAlarm *);
+extern void OSCreateAlarm(void *);
+extern void OSSetPeriodicAlarm(void *, void *, int, unsigned int, unsigned int);
