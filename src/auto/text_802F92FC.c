@@ -5,12 +5,19 @@
 static inline int IsValidPtr(const void *p)
 {
     unsigned int v = (unsigned int)p;
-    if ((v & 0xFF000000) == 0x80000000)
+    if ((v & 0xFF800000) == 0x7F000000)
         return 1;
-    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x7F000000) ||
-           ((v & 0xF8000000) == 0x70000000) || ((v & 0xFF000000) == 0x40000000) ||
-           ((v & 0xFF800000) == 0x3F000000) || ((v & 0xF8000000) == 0x30000000) ||
-           ((v & 0xFFFFC000) == 0x20000000);
+    if ((v & 0xF8000000) == 0x70000000)
+        return 1;
+    if ((v & 0xFF000000) == 0x40000000)
+        return 1;
+    if ((v & 0xFF800000) == 0x3F000000)
+        return 1;
+    if ((v & 0xF8000000) == 0x30000000)
+        return 1;
+    if ((v & 0xFFFFC000) == 0x20000000)
+        return 1;
+    return 0;
 }
 #pragma inline_depth on
 
