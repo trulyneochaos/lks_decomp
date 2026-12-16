@@ -34,7 +34,7 @@ extern void fn_801BE31C(void *, int);
 extern void fn_801BD9D0(void);
 extern int fn_801A6500(void);
 extern void fn_802EE354(void);
-extern void fn_80213AB4(void *, int, float);
+extern void fn_80213AB4(char *, int, float);
 void fn_80213E60(char *self)
 {
     int *state;
