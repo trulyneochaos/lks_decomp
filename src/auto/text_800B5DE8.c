@@ -23,7 +23,7 @@ struct Obj800B5DE8 {
     virtual void v13();
     virtual void v14();
     virtual void v15();
-    virtual void v16();
+    virtual void v16(int);
     virtual void v17();
     virtual void v18();
     virtual void v19();
@@ -34,7 +34,7 @@ struct Obj800B5DE8 {
     virtual void v24();
     virtual void v25();
     virtual void v28();
-    virtual void v35();
+    virtual void v35(int);
     virtual void *v37();
 };
 
