@@ -11,10 +11,11 @@ static inline float u8_to_float(unsigned char v, const double *base)
         unsigned int w[2];
         double d;
     } c;
+    static const double kMagic = 4503599627370496.0;
 
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - (float)*base;
+    return (double)v + kMagic - lbl_8055C0C0;
 }
 
 int fn_8020C8D4(unsigned char *self, unsigned char a, unsigned char b, unsigned char c)
