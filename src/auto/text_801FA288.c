@@ -27,10 +27,10 @@ static inline float fn_801FA288_get(int type, float val)
             const char *tab[4];
             const char *const *src = lbl_80473900;
             int n = type;
-            tab[0] = src[0];
-            tab[1] = src[1];
-            tab[2] = src[2];
-            tab[3] = src[3];
+            int k;
+            for (k = 0; k < 4; k++) {
+                tab[k] = src[k];
+            }
             sprintf(buf, (char *)lbl_8049D6D8, tab[n]);
         }
         if (lbl_805575D8 != 0) {
