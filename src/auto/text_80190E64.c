@@ -117,7 +117,4 @@ void fn_80190E64(char *self, char *arg1, char *arg2)
     pos.y -= lbl_8055B264 * f28;
     fn_80164F58(arg2, &pos, lbl_8046E6DD + 0x40);
 }
-typedef float Vecd[3];
-typedef struct {
-    char pad[0x40];
-} Obj;
+
