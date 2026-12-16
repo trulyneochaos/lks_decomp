@@ -24,10 +24,8 @@ typedef struct G3DState
     u32 field_0x4;
     u32 field_0x8;
     u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u32 field_0x18;
-    u8 pad[0x58 - 0x1c];
+    u8 pad[0x40];
+    u8 padTC[8];
     u8 field_0x58[8];
     u8 field_0x60;
     u8 pad2[3];
@@ -99,72 +97,80 @@ void fn_80325978(ResShpObj **pObj, const void *pPosMtx, const void *pNrmMtx)
 {
     G3DState *st = (G3DState *)lbl_804E17C0;
     ResShpObj *obj;
-    u32 flags;
-    int i;
-    int result;
+    u8 *entry;
+    u8 count;
+    u8 i;
     u32 mtxId[8];
+    u32 b;
+    u32 good;
 
     if (*pObj == 0)
         return;
 
-    flags = st->field_0xc;
-    if ((flags & 2) && !(flags & 1) && st->field_0x0 != 0) {
-        for (i = 0; i < st->field_0x0; i++) {
-            u8 t = st->texMtxIdx[i];
-            if (t != 0xff) {
-                st->tcScale[i].texU = ((TexCoordScale2 *)((u8 *)st + 0x10 + t * 4))->texU;
-                st->tcScale[i].texV = ((TexCoordScale2 *)((u8 *)st + 0x10 + t * 4))->texV;
-                GDSetTexCoordScale2__Q34nw4r3g3d4fifoF13_GXTexCoordIDUsUcUcUsUcUc(i, st->tcScale[i].texU, 0, 0, st->tcScale[i].texV, 0, 0);
+    if (TestBit(st->field_0xc, 1) && !TestBit(st->field_0xc, 0) && st->field_0x0 != 0) {
+        entry = (u8 *)st + 0xc;
+        count = st->field_0x0;
+        for (i = 0; i < count; i++) {
+            u8 *p = entry + i;
+            if (p[0x58] != 0xff) {
+                u8 *q = (u8 *)st + 0x10 + p[0x58] * 4;
+                u8 *out = entry + i * 8 + 0x18;
+                ((u16 *)(out + 0xc))[0] = *(u16 *)(q + 4);
+                GDSetTexCoordScale2__Q34nw4r3g3d4fifoF13_GXTexCoordIDUsUcUcUsUcUc(i, *(u16 *)(q + 4), 0, 0, *(u16 *)(q + 6), 0, 0);
+                ((u16 *)(out + 0xc))[1] = *(u16 *)(q + 6);
             }
         }
-        st->field_0xc = flags | 1;
+        st->field_0xc |= 1;
     }
 
     if (*pObj == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, lbl_805550C8, lbl_80556C30);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556C30);
 
     obj = *pObj;
-    if ((obj->field_8 >> 31) == 0) {
+    b = obj->field_8;
+    if ((b >> 31) == 0) {
         if (pPosMtx != 0) {
-            GXLoadPosMtxImm(pPosMtx, 0);
+            GXLoadPosMtxImm((void *)pPosMtx, 0);
             if (*pObj == 0)
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, lbl_805550C8, lbl_80556C30);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556C30);
+            obj = *pObj;
             if (obj->field_0x30 & 0x400) {
                 if (pNrmMtx != 0)
-                    GXLoadNrmMtxImm(pNrmMtx, 0);
+                    GXLoadNrmMtxImm((void *)pNrmMtx, 0);
                 else
-                    GXLoadNrmMtxImm(pPosMtx, 0);
+                    GXLoadNrmMtxImm((void *)pPosMtx, 0);
             }
         } else {
             if (st->field_0x230 == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x884, lbl_8048C9C8 + 0x288);
-            GXLoadPosMtxIndx(obj->field_8 & 0xffff, 0);
+            GXLoadPosMtxIndx(b & 0xffff, 0);
             if (*pObj == 0)
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, lbl_805550C8, lbl_80556C30);
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556C30);
+            obj = *pObj;
             if (obj->field_0x30 & 0x400)
-                GXLoadNrmMtxIndx3x3(obj->field_8 & 0xffff, 0);
+                GXLoadNrmMtxIndx3x3(b & 0xffff, 0);
         }
     }
 
-    if ((s32)obj->field_8 >= 0) {
-        u32 idx = obj->field_8 & 0xffff;
+    if ((s32)b >= 0) {
+        memset(mtxId, 0, sizeof(mtxId));
+        good = 1;
         for (i = 0; i < 8; i++) {
             if (st->texMtxObj[i] == 1) {
-                char *src = fn_80325DE4(idx);
-                GDLoadTexMtxImm3x3__Q34nw4r3g3d4fifoFRCQ34nw4r4math5MTX33Ul(lbl_804E6D58, i * 3 + 0x1e);
-                mtxId[i] = 0;
-                result = 0;
+                GDLoadTexMtxImm3x3__Q34nw4r3g3d4fifoFRCQ34nw4r4math5MTX33Ul(fn_80325DE4(b & 0xffff), i * 3 + 0x1e);
+                mtxId[i] = 0x3c;
+                good = 0;
             } else if (st->texMtxObj[i] == 2) {
-                mtxId[i] = 0;
-                result = 0;
+                mtxId[i] = 0x3c;
+                good = 0;
             } else {
                 mtxId[i] = i * 3 + 0x1e;
-                result = 1;
+                good = 1;
             }
         }
     }
 
-    if (result) {
+    if (good) {
         if (!lbl_80557C34) {
             GDResetCurrentMtx__Q34nw4r3g3d4fifoFv();
             lbl_80557C34 = 1;
@@ -186,6 +192,6 @@ void fn_80325978(ResShpObj **pObj, const void *pPosMtx, const void *pNrmMtx)
         lbl_80557C30 = 0;
         fn_80339220(pObj, prev);
     }
-    if (obj->field_8 >> 31)
+    if ((s32)b >> 31)
         lbl_80557C34 = 0;
 }
