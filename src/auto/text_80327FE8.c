@@ -30,20 +30,12 @@ static inline int checkPtr(unsigned int a)
             }
         }
     }
-    return b6 & b5 & b4 & b3;
+    return b6;
 }
 
 void fn_80327FE8(unsigned int self, unsigned int a, int b, int c)
 {
-    if ((self & 0xFF000000) != 0x80000000 && (self & 0xFF800000) != 0x7F000000
-        && (self & 0xF8000000) != 0x70000000 && (self & 0xFF000000) != 0x40000000
-        && (self & 0xFF800000) != 0x3F000000 && (self & 0xF8000000) != 0x30000000
-        && (self & 0xFFFFC000) != 0x20000000)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048CE88, 0x196, lbl_8048CE88 + 0xd, self);
-    if ((a & 0xFF000000) != 0x80000000 && (a & 0xFF800000) != 0x7F000000
-        && (a & 0xF8000000) != 0x70000000 && (a & 0xFF000000) != 0x40000000
-        && (a & 0xFF800000) != 0x3F000000 && (a & 0xF8000000) != 0x30000000
-        && (a & 0xFFFFC000) != 0x20000000)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048CE88, 0x197, lbl_8048CE88 + 0x40, a);
+    if (!checkPtr(self)) Panic__Q24nw4r2dbFPCciPCce(lbl_8048CE88, 0x196, lbl_8048CE88 + 0xd, self);
+    if (!checkPtr(a)) Panic__Q24nw4r2dbFPCciPCce(lbl_8048CE88, 0x197, lbl_8048CE88 + 0x40, a);
     if (!(c & 1)) Panic__Q24nw4r2dbFPCciPCce(lbl_8048CE88, 0x198, lbl_8048CE88 + 0x74, c);
 }
