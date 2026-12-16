@@ -21,7 +21,7 @@ typedef struct {
     float x, y, z;
 } V;
 
-extern void Panic__Q44nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern void Panic__Q44nw4r2dbFPCciPCce();
 extern char lbl_8047C948[];
 extern float PSVEC2(Vec *);
 extern double fn_803D4D38(float, float);
@@ -293,7 +293,7 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
     float b;
     float zero;
     float t1, t2, t3;
-    float r;
+    float rv;
 
     if (pos == 0) {
         Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x179, lbl_8047C948 + 0x99);
@@ -301,40 +301,45 @@ void fn_802888D8(const void *pos, float f1, float f2, float f3, float f4, float 
     if (out == 0) {
         Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x17a, lbl_8047C948 + 0xc0);
     }
-    fn_80288B14(pos, f2, &a, &b);
+    fn_80288B14(pos, f1, &a, &b);
     zero = lbl_8055D050;
-    if (!(f4 >= zero && f4 <= lbl_8055D070)) {
-        Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x187, lbl_8047C948 + 0x1a5,
-                                   lbl_8055D078, lbl_8055D080, f4);
+    {
+        int valid = 0;
+        if (f4 >= zero) {
+            if (f4 <= lbl_8055D070) {
+                valid = 1;
+            }
+        }
+        if (valid == 0) {
+            Panic__Q44nw4r2dbFPCciPCce(lbl_8047C948, 0x187, lbl_8047C948 + 0x1a5,
+                                       (double)f4, lbl_8055D078, lbl_8055D080);
+        }
     }
     t1 = lbl_8055D098 + f4;
     t2 = -f4;
     t3 = lbl_8055D088 - f4;
     if (a < t1) {
-        if (t1 == lbl_8055D098) {
-            r = lbl_8055D09C;
+        if (lbl_8055D098 == t1) {
+            rv = lbl_8055D09C;
         } else {
-            float d = lbl_8055D098 - t1;
-            r = (a * lbl_8055D04C - t1 * zero) / d + (t1 * lbl_8055D090 - lbl_8055D04C * 0.0f) / d;
+            rv = lerp(0.0f, lbl_8055D04C, t1, a, lbl_8055D098);
         }
     } else if (a < t2) {
-        r = lbl_8055D0A4;
+        rv = lbl_8055D0A4;
     } else if (a < f4) {
         if (t2 == f4) {
-            r = zero;
+            rv = zero;
         } else {
-            float d = t2 - f4;
-            r = (a * lbl_8055D0AC - t2 * lbl_8055D04C) / d + (t2 * lbl_8055D0A4 - t2 * lbl_8055D04C) / d;
+            rv = lerp(lbl_8055D04C, -2.0f, t2, a, f4);
         }
     } else if (a < t3) {
-        r = lbl_8055D04C;
+        rv = lbl_8055D04C;
     } else if (t3 == lbl_8055D088) {
-        r = lbl_8055D0A8;
+        rv = lbl_8055D0A8;
     } else {
-        float d = lbl_8055D088 - t3;
-        r = (a * lbl_8055D04C - t3 * zero) / d + (t3 * lbl_8055D0A8 - lbl_8055D04C * 0.0f) / d;
+        rv = lerp(0.0f, lbl_8055D04C, t3, a, lbl_8055D088);
     }
-    *out = (r * f3) * b;
+    *out = rv * f3 * b;
     *out2 = zero;
 }
 
