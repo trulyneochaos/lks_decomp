@@ -37,9 +37,9 @@ int fn_8020EA58(Parser *p, u8 *s)
     if (s == p->ptr)
         return 0;
     p->ptr = s;
-    n = ((u32)s[0] >> 7) + 1;
+    n = ((s[0] >> 7) & 1) + 1;
     found = 0;
-    if ((u32)(n - 1) < 2) {
+    if ((u32)(n - 1) <= 1) {
         c = (s8)s[0];
         if (c == 0) {
             p->state = 3;
