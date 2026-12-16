@@ -19,6 +19,7 @@ extern int CDPMenuKingdomPlanDataBase_GetAreaNameFile(void *);
 
 extern int lbl_8046F4C8[];
 extern int lbl_8046F5B8[];
+extern char lbl_8047027B[];
 
 struct FoundEntry {
     int displayName;
