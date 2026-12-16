@@ -53,7 +53,27 @@ extern void fn_8029E638();
 
 // --- auto/text_8029E638.c
 #pragma push
-
+extern char lbl_80481960[];
+extern char lbl_804A9858[];
+extern char lbl_804A9810[];
+extern char lbl_804A98AC[];
+extern char lbl_804A9864[];
+extern char lbl_804A9900[];
+extern char lbl_804A98B8[];
+extern float lbl_8055D1C0;
+extern float lbl_8055D1C4;
+extern float lbl_8055D1C8;
+extern double lbl_8055D1D8;
+extern double lbl_8055D1E0;
+extern float lbl_8055D1CC;
+extern float lbl_8055D1D0;
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern float fn_8027989C();
+extern float fn_80279A34();
+extern float fn_80279AB8();
+extern float fn_802799B0();
+extern void fn_8029A3DC();
+#pragma inline off
 #pragma pop
 
 // --- auto/text_8029EB88.c
