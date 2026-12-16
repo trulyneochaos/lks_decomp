@@ -54,6 +54,7 @@ extern void fn_8017FE34(int, int);
 int fn_802A2B0C(unsigned char *self)
 {
     int r;
+    char *q;
     switch (self[0x18]) {
     case 0:
         fn_801B2C7C(0, 0, lbl_8055D2B8);
@@ -77,8 +78,7 @@ int fn_802A2B0C(unsigned char *self)
         fn_8010EE74();
         fn_80059AB4();
         fn_8005DC8C();
-        fn_8005FE94(0);
-        r = fn_8016CDD8(0);
+        r = fn_8016CDD8(fn_8005FE94(0) + 0x32a4c);
         *(int *)(fn_80169180() + 0x6a50) = r;
         fn_80059AB4();
         fn_8005DC08();
@@ -86,7 +86,8 @@ int fn_802A2B0C(unsigned char *self)
         fn_800604D0();
         fn_8016C398();
         fn_802A2498(self);
-        *(float *)(fn_80099334() + 8) = lbl_8055D2B8;
+        q = fn_80099334();
+        *(float *)(q + 8) = lbl_8055D2B8;
         fn_80216F20();
         self[0x18] = 0x28;
         break;
@@ -111,9 +112,9 @@ int fn_802A2B0C(unsigned char *self)
             fn_800FF210(fn_800651A8() + 4);
             fn_800AEE70();
             fn_800B3C24();
-            *(float *)(fn_801BB5A8() + 0x434) = lbl_8055D298;
-            fn_80059AB4();
-            fn_80065008((char *)0x1fbc);
+            q = fn_801BB5A8();
+            *(float *)(q + 0x434) = lbl_8055D298;
+            fn_80065008(fn_80059AB4() + 0x1fbc);
             fn_801AD9D0();
             fn_801ADB88(0, 0, 0, 0);
             self[0x18] = 0x65;
