@@ -4,12 +4,13 @@
 #include "thp_types_8042CD28.h"
 
 typedef struct {
-    /* 0x000 */ char unk000[0x0c];
+    /* 0x000 */ void *vtable;
+    /* 0x004 */ char unk004[0x08];
     /* 0x00C */ f32 f_0c;
     /* 0x010 */ char unk010[0xc0];
     /* 0x0D0 */ u8 f_0d0;
     /* 0x0D1 */ u8 f_0d1;
-    /* 0x0D2 */ char unk0d2[0x336];
+    /* 0x0D2 */ char unk0d2[0x2d6];
     /* 0x408 */ char unk408[0xa58];
     /* 0xE60 */ u32 f_e60;
     /* 0xE64 */ char unkE64[0x144];
