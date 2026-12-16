@@ -26,8 +26,6 @@ static inline int IsValidPtrIf(unsigned int p)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048C79C, 0x4a, lbl_8048C79C + 0x10, p);
         return 0;
     }
-    if (a) {
-    }
     return 1;
 }
 
