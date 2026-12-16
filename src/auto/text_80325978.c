@@ -67,9 +67,16 @@ extern char lbl_8048C9C8[];
 extern char lbl_805550C8;
 extern char lbl_80556C30;
 extern char lbl_804E6D58[];
-extern void *lbl_804E19F0[];
 extern char *memset(void *dst, int c, unsigned int n);
-extern int lbl_804E19F4;
+
+#define GX_PNMTX0 0
+#define GX_TEXMTX0 0x1e
+#define GX_IDENTITY 0x3c
+
+static inline int TestBit(u32 x, int bit)
+{
+    return (x & (1u << bit)) != 0;
+}
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 extern void GXLoadPosMtxImm(const void *mtx, u32 id);
 extern void GXLoadNrmMtxImm(const void *mtx, u32 id);
