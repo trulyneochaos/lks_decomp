@@ -32,7 +32,7 @@
 #pragma pop
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-int ptr_check_8034D5FC(unsigned int p)
+static inline int ptr_check_8034D5FC(unsigned int p)
 {
     int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r4 = 1;
     if ((p & 0xFF000000) == 0x80000000) {
@@ -73,16 +73,16 @@ void fn_8034D5FC(char *self, char *arg1, unsigned int flags)
 {
     char *sp;
 
-    if (!(flags & 0xff000000) || (flags & 0xff800000) != 0x7f000000) {
-    }
+    ptr_check_8034D5FC(flags);
+    ptr_check_8034D5FC(*(unsigned int *)(self + 0x24));
     sp = (char *)(*(int *)(self + 0x24) + 0x9c);
+    ptr_check_8034D5FC((unsigned int)sp);
     switch (*(unsigned char *)(sp + 0xad)) {
     case 0:
     case 1:
         fn_8034D964(self, arg1, flags);
         break;
     case 2:
-    case 3:
         fn_8034E64C(self, arg1, flags);
         break;
     default:
