@@ -407,15 +407,7 @@ extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
 #pragma fp_contract off
 extern "C" double __fsel(double, double, double);
 extern double lbl_8055F8E0;
-extern "C" { static inline float __fsel_f(float a, float b, float c)
-{
-    float r;
-    if (a >= 0.0f)
-        r = b;
-    else
-        r = c;
-    return r;
-} }
+extern "C" { static inline float __fsel_f(float a, float b, float c) { return a >= 0.0f ? b : c; } }
 extern "C" int fn_80453E70(void *unused, float *out, int cmd, float *args)
 {
     unsigned char *a;
@@ -443,10 +435,10 @@ extern "C" int fn_80453E70(void *unused, float *out, int cmd, float *args)
             float f3 = out[2];
             float f4 = x - f1;
             float f5 = f3 - f2;
-            out[1] = __fsel_f(f4, f1, x);
-            out[0] = __fsel_f(f5, f2, f3);
-            out[2] = __fsel_f(f5, f3, f2);
-            out[3] = __fsel_f(f4, x, f1);
+            out[1] = __fsel(f4, f1, x);
+            out[0] = __fsel(f5, f2, f3);
+            out[2] = __fsel(f5, f3, f2);
+            out[3] = __fsel(f4, x, f1);
         }
         return 3;
     case 9:
@@ -471,13 +463,12 @@ extern "C" int fn_80453E70(void *unused, float *out, int cmd, float *args)
             float f2 = out[1];
             float f6 = out[0];
             float f4 = out[2];
-            float f0 = e;
             float f1 = f4 - f6;
             float f3 = e - f2;
-            out[0] = __fsel_f(f1, f6, f4);
-            out[2] = __fsel_f(f1, f4, f6);
-            out[1] = __fsel_f(f3, f2, e);
-            out[3] = __fsel_f(f3, e, f2);
+            out[0] = __fsel(f1, f6, f4);
+            out[2] = __fsel(f1, f4, f6);
+            out[1] = __fsel(f3, f2, e);
+            out[3] = __fsel(f3, e, f2);
         }
         return 1;
     }
