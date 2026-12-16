@@ -19,7 +19,7 @@ extern unsigned char lbl_8055B599[];
 extern unsigned char lbl_8055B59A[];
 extern char lbl_80487B64[];
 extern const float lbl_8055E2F4;
-extern const double lbl_8055E2E0;
+extern const float lbl_8055E2E0;
 extern const float lbl_8055E2F0;
 extern const float lbl_8055E2CC;
 extern void *fn_80166CB8(void *, void *);
@@ -64,7 +64,7 @@ extern "C" unsigned char lbl_8055B598[];
 extern "C" unsigned char lbl_8055B599[];
 extern "C" unsigned char lbl_8055B59A[];
 
-void fn_802F1C10(char *self, void *arg1)
+extern "C" void fn_802F1C10(char *self, void *arg1)
 {
     class Component {
     public:
@@ -75,34 +75,82 @@ void fn_802F1C10(char *self, void *arg1)
         virtual void SetMode2(int) = 0;
         virtual void SetMode3(int) = 0;
         virtual void SetMode4(int) = 0;
-        virtual void SetMode5(int) = 0;
-        virtual void SetMode6(int) = 0;
         virtual void Done() = 0;
     };
     Component *comp = (Component *)arg1;
-    void *o;
     WordPair wp;
     unsigned char c1, c2, c3, c4, c5;
-    float pos[2];
-    int i;
-    WordPair t;
-    void *h;
     char buf[0x100];
-    int n;
+    float pos[2];
+    void *o;
+    void *h;
+    int i;
+    float fv;
+    int k;
+    (void)k;
+    (void)fv;
+    (void)i;
     o = fn_80166CB8(*(void **)(self + 0x78), *(void **)(self + 0x7c));
-    h = fn_80165E6C(o, lbl_805569E8);
+    h = fn_80165E6C(o, *(void **)&lbl_805569E8);
     fn_80190E50(&wp, h);
     fn_80062088(&c1, 0xa7, 0x2d, 0x8, 0xff);
     fn_80062088(&c2, 0xee, 0xd9, 0xaa, 0xff);
     fn_80062088(&c3, lbl_8055B5A3[0], lbl_8055B5A4[0], lbl_8055B5A5[0], 0xff);
     fn_80062088(&c4, lbl_8055B5A6[0], lbl_8055B5A7[0], lbl_8055B5A8[0], 0xff);
     fn_80062088(&c5, lbl_8055B598[0], lbl_8055B599[0], lbl_8055B59A[0], 0xff);
-    for (i = 0; i < *(int *)(self + 0x1a58a0); i++) {
+    for (i = 0; i < *(int *)(self + 0xa0d0); i++) {
+        fn_80165C98(&wp, o, lbl_80487B64 + 0x11f);
+        if (i < (int)*(unsigned int *)(self + 0xa0d0)) {
+            float d = *(float *)(self + 0xa0dc);
+            float b = *(float *)&wp;
+            float t = lbl_8055E2F0 * ((float)i - lbl_8055E2E0);
+            fv = wp.x - d;
+            fv = fv + t * b;
+            wp.x = fv;
+            if (fv < lbl_8055E2CC)
+                continue;
+            if (lbl_8055E2F4 < fv)
+                continue;
+        }
+        k = i * 0xa0;
+        if (*(unsigned char *)(self + k + 0xd4) != 0) {
+            WordPair t;
+            fn_8016534C(&t, &c2);
+            fn_80069040(comp, &t);
+            dtor_8004B298(&t, -1);
+            fn_8016534C(&t, &c4);
+            fn_80068FB0(comp, &t);
+            dtor_8004B298(&t, -1);
+        } else {
+            WordPair t;
+            fn_8016534C(&t, &c2);
+            fn_80069040(comp, &t);
+            dtor_8004B298(&t, -1);
+            fn_8016534C(&t, &c1);
+            fn_80068FB0(comp, &t);
+            dtor_8004B298(&t, -1);
+        }
+        if (fn_80191284(self + 0x18) == i) {
+            WordPair t;
+            fn_8016534C(&t, &c5);
+            fn_80069040(comp, &t);
+            dtor_8004B298(&t, -1);
+            fn_8016534C(&t, &c3);
+            fn_80068FB0(comp, &t);
+            dtor_8004B298(&t, -1);
+        }
+        comp->SetPos(pos[0], pos[1]);
+        if (*(unsigned char *)(self + k + 0xd4) != 0) {
+            sprintf(buf, lbl_80487B64 + 0xb5, *(int *)(self + k + 0xcc));
+        } else {
+            sprintf(buf, lbl_80487B64 + 0x12d, fn_8019B69C(fn_8019BAA0(), 0x235), i + 1, *(int *)(self + k + 0xcc));
+        }
+        fn_80068E30(comp, buf);
+        comp->Done();
     }
-    (void)pos;
-    (void)buf;
-    (void)n;
-    (void)comp;
-    (void)h;
-    (void)t;
+    dtor_8004B298(&c5, -1);
+    dtor_8004B298(&c4, -1);
+    dtor_8004B298(&c3, -1);
+    dtor_8004B298(&c2, -1);
+    dtor_8004B298(&c1, -1);
 }
