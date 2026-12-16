@@ -229,6 +229,10 @@ public:
     virtual void *v4();
     virtual void *v8(int);
     virtual AnimTransform_80384550 *vC();
+    virtual void *v10();
+    virtual void *v14();
+    virtual void *v18();
+    virtual void *v1C();
 };
 
 struct AnimPlayLink_80384550 {
@@ -322,7 +326,10 @@ extern char lbl_80492A84[];
 extern char lbl_804B129C[];
 extern char lbl_804B1278[];
 
-bool fn_80384550(Layout_80384550 *self, AnimResource_80384550 *anim, ResourceAccessor_80384550 *acc)
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" bool fn_80384550(Layout_80384550 *self, AnimResource_80384550 *anim, ResourceAccessor_80384550 *acc)
 {
     AnimTransformBasic_80384550 *trans;
     unsigned short groupNum;
