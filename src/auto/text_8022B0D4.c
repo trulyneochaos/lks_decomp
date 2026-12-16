@@ -28,6 +28,7 @@ extern void fn_8018A8E4(void);
 extern void fn_802E872C(void);
 extern void fn_80068A54(void *);
 extern void fn_80457FEC(void *, const char *, int);
+extern int fn_80191284(void *);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
 extern void fn_801AD540(void *);
 extern void fn_801AD5A8(void *);
