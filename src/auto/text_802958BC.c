@@ -38,6 +38,29 @@ extern double lbl_8055D108;
 extern float lbl_8055D120;
 extern int OSDisableInterrupts();
 extern void OSRestoreInterrupts();
+
+static inline float u32_to_float(unsigned int v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v;
+    return (float)(c.d - lbl_8055D108);
+}
+
+static inline float u32_to_float2(unsigned int v)
+{
+    union {
+        unsigned int w[2];
+        double d;
+    } c;
+    c.w[1] = 0x43300000;
+    c.w[0] = v;
+    return (float)(c.d - lbl_8055D110);
+}
+
 void fn_802958BC(char* r3, unsigned char* r4)
 {
     float f31, f30, f29, f27, f26, f25, f28;
