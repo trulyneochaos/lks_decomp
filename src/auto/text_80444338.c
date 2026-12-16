@@ -391,4 +391,11 @@ struct LytChild {
     unsigned char unk54;
 };
 #pragma cplusplus reset
+void fn_80442E8C(char *);
+void __construct_array(void *, void *, void *, int, int);
+void fn_8043FD74(int *);
+void *fn_8044A0CC(void);
+void fn_8044A160(void *, void *);
+int fn_80443DB0(void *);
+void *fn_8043FD80(void *, void *, void *);
 
