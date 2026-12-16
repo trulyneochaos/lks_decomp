@@ -8,7 +8,7 @@ extern int GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(void *);
 extern int GetFileSize__Q29CPackInfo16PackHeaderAccessFv(void *);
 extern void AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(void *, int);
 extern int areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(void *, void *);
-extern void __ct__Q29CPackInfo16PackHeaderAccessFv(void *);
+extern void __ct__Q29CPackInfo16PackHeaderAccessFv();
 extern void __dt__Q29CPackInfo16PackHeaderAccessFv(void *, int);
 extern void __dt__9CPackInfoFv(void *, int);
 extern char *strstr(const char *, const char *);
