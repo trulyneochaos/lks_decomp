@@ -41,6 +41,22 @@ static inline void vec3sub(float *dst, const float *a, const float *b)
     ((v2sf *)dst)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
     ((v2sf *)dst)[1] = ((const v2sf *)a)[1] - ((const v2sf *)b)[1];
 }
+
+/* nearest of the six reference points to the rect centre */
+static int lks_nearest(const float *rect, V3 *d, float *limit)
+{
+    float *p = lbl_804DF618;
+    int i, best = -1;
+    for (i = 0; i < 6; i++) {
+        vec3sub((float *)d, p, rect);
+        if (PSVECMag(d) < *limit) {
+            best = i;
+            *limit = PSVECMag(d);
+        }
+        p += 3;
+    }
+    return best;
+}
 #pragma pop
 
 typedef union {
