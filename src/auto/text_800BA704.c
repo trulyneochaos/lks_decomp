@@ -173,4 +173,3 @@ extern "C" int fn_800BA704(char *self) {
     ((void (*)(void *, int, int))VT38(*(void **)(self + 0x24)))(*(void **)(self + 0x24), fn_8018E73C(0), 0x11);
     return 1;
 }
-short fn_801B42AC_like; 
