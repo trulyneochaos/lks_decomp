@@ -998,6 +998,7 @@ public:
     virtual void unk_30();
     virtual int height();
 };
+extern "C" int fn_8044B7C8(void *, float *, unsigned short, int);
 #pragma cplusplus reset
 int fn_8044BBA4(void *a, float *b, int c, int d)
 {
