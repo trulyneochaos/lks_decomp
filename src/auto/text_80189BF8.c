@@ -4,6 +4,8 @@ extern const double lbl_8055B1A8;
 
 #pragma fp_contract off
 
+extern const float lbl_8055B1AC;
+
 static inline float u16_to_float_b(unsigned short v)
 {
     union {
@@ -13,7 +15,7 @@ static inline float u16_to_float_b(unsigned short v)
 
     c.w[1] = 0x43300000;
     c.w[0] = v;
-    return (float)c.d - *(const volatile float *)((const char *)&lbl_8055B1A8 + 4);
+    return (float)c.d - lbl_8055B1AC;
 }
 
 extern const float lbl_8055B1B0;
