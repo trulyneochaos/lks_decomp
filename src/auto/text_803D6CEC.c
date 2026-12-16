@@ -651,7 +651,7 @@ extern unsigned int __OSMaskInterrupts(unsigned int);
 extern void OSCancelAlarm(void *);
 extern int OSDisableInterrupts(void);
 typedef struct SCProfiler { int channel; void *output; unsigned outputSize; void *input; unsigned inputSize; void (*callback)(int, unsigned int, void *); long long fire; } SCProfiler;
-typedef struct SISampling { volatile unsigned int *buf; unsigned int mode; unsigned char pad[0x3f8 - 8]; void *unk; } SISampling_Hdr;
+typedef struct SISampling { unsigned int buf[15]; unsigned char pad[0x3f8 - 0x3c]; unsigned int end; } SISampling_Hdr;
 typedef struct SISamplingData { unsigned char pad0[0x1d0]; void (*callbacks[4])(int, void *); } SISamplingData;
 typedef union SISamplingUnion { SISampling_Hdr header; SISamplingData chanData[4]; } SISamplingUnion;
 extern SISamplingUnion SISampling;
@@ -720,39 +720,82 @@ void SIInterruptHandler(int interrupt, void *context)
 {
     int i;
     int chan;
-    int j;
-    unsigned int sr;
     int type;
+    unsigned int sr;
     SCProfiler *prof;
-    SIPacket80600 *p;
-    unsigned int *TypeTime_8050D630_;
+    unsigned int line;
+    int j;
+    unsigned int maskBit;
 
     sr = __SIRegs_[0xd];
     if ((sr & 0xc0000000) != 0x40000000)
         return;
+
     chan = Si_804C87B8[0];
     type = CompleteTransfer();
     prof = (SCProfiler *)Si_804C87B8[4];
     Si_804C87B8[4] = 0;
     for (i = 0; i < 4; i++) {
-        p = &PacketUnion_8050D590.packets[i + 1];
-        if (p->chan != -1) {
-            if ((__OSGetSystemTime() - p->fire) <= 0) {
-                if (__SITransfer(p->chan, p->output, p->outputBytes, p->input, p->inputBytes, p->callback)) {
-                    OSCancelAlarm((char *)&PacketUnion_8050D590 + 0xc0 + i * 0x30);
-                    p->chan = -1;
-                }
-            }
+        SCProfiler *p = (SCProfiler *)((char *)&PacketUnion_8050D590 + (i + 1) * 0x20);
+        if (p->channel == -1)
+            continue;
+        if (__OSGetSystemTime() - p->fire > 0)
+            continue;
+        if (__SITransfer(p->channel, p->output, p->outputSize, p->input, p->inputSize, p->callback)) {
+            OSCancelAlarm((char *)&PacketUnion_8050D590 + 0xc0 + i * 0x30);
+            p->channel = -1;
         }
     }
     if (prof != 0)
         prof->callback(chan, type, context);
-    __SIRegs_[0xe] = __SIRegs_[0xe] & (0xf000 >> (chan * 8));
-    if (Type_804C87D0[chan] == 0x80) {
-        if (PacketUnion_8050D590.packets[chan].chan != -1 || Si_804C87B8[0] == chan)
+    __SIRegs_[0xe] &= 0xf000 >> (chan * 8);
+    if (Type_804C87D0[chan] != 0x80)
+        return;
+    if (PacketUnion_8050D590.packets[chan].chan != -1 || Si_804C87B8[0] == chan)
+        return;
+    SITransfer(chan, lbl_80558298, 1, &Type_804C87D0[chan], 3, GetTypeCallback,
+               (*(unsigned int *)0x800000f8 / 4 / 125000 * 65) / 8);
+    return;
+
+    line = VIGetCurrentLine() + 1;
+    for (j = 0; j < 4; j++) {
+        int enable = OSDisableInterrupts();
+        int mode = Si_804C87B8[1] >> ((3 - j) * 8);
+        if ((mode & 8) && !(Type_804C87D0[j] & 0x100))
+            Type_804C87D0[j] = 8;
+        OSRestoreInterrupts(enable);
+        if ((mode & 0x20) != 0) {
+            SISampling.header.buf[j * 3 + 1] = __SIRegs_[j * 3 + 1];
+            SISampling.header.buf[j * 3 + 2] = __SIRegs_[j * 3 + 2];
+            SISampling.header.buf[j + 10] = 1;
+        } else {
+            SISampling.header.buf[j + 10] = 0;
+        }
+        if (SISampling.header.buf[j + 10]) {
+            SISampling.header.buf[j + 14] = line;
+        }
+    }
+    maskBit = Si_804C87B8[1];
+    if (maskBit & (0x80000000 >> 24)) {
+        if (SISampling.header.buf[14] == 0)
             return;
-        SITransfer(chan, lbl_80558298, 1, &Type_804C87D0[chan], 3, GetTypeCallback,
-                   (*(unsigned int *)0x800000f8 / 4 / 125000 * 65) / 8);
+        if (line - SISampling.header.buf[14] < (unsigned int)SISampling.header.buf[14])
+            return;
+    }
+    if (maskBit & (0x80000000 >> 25)) {
+        if (SISampling.header.buf[15] == 0)
+            return;
+        if (line - SISampling.header.buf[15] < (unsigned int)SISampling.header.buf[15])
+            return;
+    }
+    SISampling.header.buf[10] = 0;
+    SISampling.header.buf[11] = 0;
+    SISampling.header.buf[12] = 0;
+    SISampling.header.buf[13] = 0;
+    for (j = 0; j < 4; j++) {
+        void (*cb)(int, void *) = SISampling.chanData[j].callbacks[0];
+        if (cb != 0)
+            cb(interrupt, context);
     }
 }
 #pragma dont_inline reset
