@@ -28,6 +28,19 @@ extern unsigned char lbl_804DE988[];
 extern int lbl_80557888[2];
 extern int lbl_80557890[2];
 extern void fn_80182560(void *, int, int);
+typedef struct {
+    int a;
+    int b;
+    char buf[0x38];
+    int cnt;
+    short r;
+    short pad;
+    int i;
+    char *s;
+    void *h;
+    void *mgr;
+    void *desc;
+} Work;
 int fn_8018CF4C(char *self, int mode)
 {
     int a, b;
@@ -40,6 +53,7 @@ int fn_8018CF4C(char *self, int mode)
     void *mgr;
     void *desc;
     int j;
+    void *e;
     unsigned char *p;
 
     if (mode != 1)
@@ -74,7 +88,6 @@ int fn_8018CF4C(char *self, int mode)
             {
                 void *tbl = fn_80207C74();
                 for (j = 0; j < (int)*(unsigned int *)((char *)tbl + 4); j++) {
-                    void *e;
                     e = (char *)*(void **)((char *)tbl + 8) + j * 0x28;
                     if (strcmp(buf, (char *)fn_802091E8(e)) == 0) {
                         fn_801830C8(buf, desc, (void *)cnt, *(short *)((char *)e + 0x24));
