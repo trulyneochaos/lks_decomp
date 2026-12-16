@@ -3,7 +3,7 @@
 
 extern char lbl_80498416[];
 extern char lbl_804983FC[];
-extern char lbl_805550CF[];
+extern char lbl_805550CF;
 extern char lbl_80556CB4[];
 extern char lbl_80498C6C[];
 extern char lbl_80498C50[];
