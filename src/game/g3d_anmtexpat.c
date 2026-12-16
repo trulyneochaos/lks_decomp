@@ -456,7 +456,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const ch
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
-int fn_803031C4(char *self, int tag, char *file, char *what)
+void fn_803031C4(char *self, int tag, char *file, char *what)
 {
     int i;
     if (!IsValidPtrAT(self))
@@ -596,6 +596,36 @@ float fn_803047B0(unsigned char *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x28b, lbl_80489DFF + 0x12, (const char *)self);
     }
     return ((float *)(self + 0x1c))[0];
+}
+
+extern void fn_8032E69C(float *p, void *obj, int idx, float f);
+extern float lbl_80556A68;
+void fn_8030502C(unsigned char *self)
+{
+    int i;
+    float f;
+    unsigned int v = (unsigned int)self;
+    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+          ((v & 0xFFFFC000) == 0xE0000000))) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x2f7, lbl_80489DFF + 0x12, (const char *)self);
+    }
+    v = *(unsigned int *)(self + 0x30);
+    if (!(((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+          ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+          ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+          ((v & 0xFFFFC000) == 0xE0000000))) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x2f8, lbl_80489DFF + 0x5be, (const char *)v);
+    }
+    f = *(float *)(self + 0x18);
+    for (i = 0; i < *(int *)(self + 0x10); i++) {
+        unsigned short w = ((unsigned short *)*(char **)(self + 0x14))[i];
+        if (!(w & 0x4000)) {
+            fn_8032E69C((float *)(self + 0x2c), *(char **)(self + 0x30) + (w & 0x3fff) * 0x44, i, f);
+        }
+    }
+    (void)lbl_80556A68;
 }
 
 void fn_8030528C(unsigned char *self, int r30, int r31, int r32)
