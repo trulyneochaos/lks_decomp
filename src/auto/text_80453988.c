@@ -397,7 +397,8 @@ typedef struct {
 extern float fn_8045A0DC(void *obj);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
-#pragma disable_dead_code_elimination on
+#pragma disable_dead_code_elimination off
+#pragma force_active on
 #pragma cplusplus on
 #pragma fp_contract off
 extern "C" { static inline float __fsel_f(float a, float b, float c) { return a >= 0.0f ? b : c; } }
