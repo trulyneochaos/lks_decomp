@@ -6,10 +6,9 @@ typedef struct {
 
 typedef float V2SF __attribute__((mode(V2SF)));
 
-static inline float vec_magsq(const Vec3 *v)
+static inline void vec_diff_xy(float *out, const Vec3 *a, const Vec3 *b)
 {
-    V2SF xy = *(const V2SF *)v;
-    return v->x * v->x + v->y * v->y + v->z * v->z;
+    *(V2SF *)out = *(const V2SF *)a - *(const V2SF *)b;
 }
 
 typedef struct {
@@ -43,7 +42,7 @@ void fn_800A95DC(Unk800A95DC *self)
     Vec3 v3;
     Vec3 d;
     float dy2, dx2;
-    float m1, m2;
+    float c, m2;
     int a;
     int b;
     int old;
@@ -54,13 +53,13 @@ void fn_800A95DC(Unk800A95DC *self)
     fn_800A8F98(&v2, (char *)self + 8, 0);
     a = 0;
     b = 0;
-    m1 = v1.z * v1.z + v1.x * v1.x + v1.y * v1.y;
-    m2 = v2.z * v2.z + v2.x * v2.x + v2.y * v2.y;
-    if (lbl_80559310 >= m1) {
-        if (m2 >= lbl_80559314 && lbl_80559310 + 1.0f > m2) {
+    c = vec_magsq(&v1);
+    m2 = vec_magsq(&v2);
+    if (lbl_80559310 >= c) {
+        if (lbl_80559314 <= m2 && m2 < lbl_80559310 + 1.0f) {
             a = 1;
         }
-        if (m2 >= lbl_80559318 && lbl_80559310 >= m2) {
+        if (lbl_80559318 <= m2 && m2 <= lbl_80559310) {
             b = 1;
         }
     }
