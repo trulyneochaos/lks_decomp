@@ -12,7 +12,7 @@ extern void *fn_80064C80(void *p, int a);
 extern void *fn_80090FAC(void);
 extern void *fn_801BB5A8(void);
 extern void fn_80064668(void *a, void *b);
-extern void fn_800591F0(void);
+extern float fn_800591F0(void);
 extern void fn_80090DB8(void *out, void *a, void *b, float t);
 extern void fn_8008A0A4(void *p, void *v);
 extern void fn_8008A0DC(void *p, void *v);
