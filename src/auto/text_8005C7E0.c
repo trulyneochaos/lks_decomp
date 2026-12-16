@@ -7,7 +7,7 @@ int fn_801904A8(void *);
 int fn_8019050C(void *);
 int fn_8019002C(void *);
 int fn_801904BC(void *);
-void fn_80095E60(void);
+void *fn_80095E60(void *);
 void fn_80064BC0(void *);
 void fn_801AD9C8(void);
 void *fn_8017FA20(void);
