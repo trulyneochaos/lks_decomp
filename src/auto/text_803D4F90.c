@@ -602,6 +602,7 @@ extern unsigned int IDSerialPort1_80558280;
 extern int __OSInIPL;
 extern const char *__EXIVersion;
 extern int __OSEnableBarnacle(int, unsigned int);
+#define EXI_REG_BASE 0xcd000000
 extern void __OSSetInterruptHandler(int, void (*)(int, void *));
 extern unsigned int __OSMaskInterrupts(unsigned int);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
@@ -661,6 +662,38 @@ void SetExiInterruptMask(int chan, EXIControl *exi) {
         break;
     }
 }
+
+extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback)
+{
+    volatile EXIControl *exi = &Ecb_8050D4D0[chan];
+    int enabled = OSDisableInterrupts();
+    unsigned int be;
+
+    if ((exi->state & 3) || !(exi->state & 4)) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    exi->tcCallback = callback;
+    if (callback != 0) {
+        volatile unsigned int *p = (volatile unsigned int *)(0xcd000000 + chan * 0x14);
+        p[0x6800 / 4] = (p[0x6800 / 4] & 0x7f5) | 8;
+        __OSUnmaskInterrupts(0x20U >> (chan * (3 << 0)));
+        exi->state |= 2;
+    }
+    if (mode != 0) {
+        int i;
+        be = 0;
+        for (i = 0; i < length; i++)
+            be |= ((unsigned char *)buffer)[i] << ((3 - i) << 3);
+        *(volatile unsigned int *)((char *)0xcd000000 + chan * 0x14 + 0x6810) = be;
+        exi->immBuf = buffer;
+        exi->immLen = (-(int)mode | (int)mode) < 0 ? length : 0;
+    }
+    *(volatile unsigned int *)((char *)0xcd000000 + chan * 0x14 + 0x680c) = (mode << 2) | 1 | ((length - 1) << 4);
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 #pragma scheduling reset
 extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
 extern int EXISync(int chan);
