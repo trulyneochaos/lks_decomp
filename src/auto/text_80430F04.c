@@ -3159,7 +3159,6 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self)
 #pragma cplusplus on
 extern "C" int fn_8043137C(unsigned char *self, int arg, float a, float b, int flags)
 {
-    unsigned char *comp = *(unsigned char **)(self + 4);
     int result = 0;
 
     if (((int (*)(unsigned char *))(*(void ***)self)[1])(self) != 0) {
@@ -4230,6 +4229,29 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
 }
 
 extern char *lbl_80554198;
+typedef struct HomeButtonSeq {
+    unsigned char pad[0x418];
+    int field418;
+    unsigned char pad2[0x2e1c - 0x41c];
+    unsigned char inUse;
+    unsigned char pad3[3];
+    struct HomeButtonSeq *next;
+    struct HomeButtonSeq *prev;
+    int seqId;
+} HomeButtonSeq;
+typedef struct HomeButtonSeqList {
+    HomeButtonSeq *head;
+    HomeButtonSeq *tail;
+} HomeButtonSeqList;
+static int isPatchedSeqId_80433E1C(int id)
+{
+    return id == 0x17 || id == 4 || id == 0x19;
+}
+extern int OSReceiveMessage(void *queue, int *msg, int flags);
+extern void HBMSEQRunAudioFrame(void);
+extern void fn_8044E66C(void);
+extern void fn_8044D950(void);
+extern int HBMSEQGetState(void *seq);
 void *fn_80433BFC(int id);
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern char __vt__Q210homebutton9RemoteSpk[];
