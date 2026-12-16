@@ -27,13 +27,23 @@ typedef struct {
     int val;
 } SubTarget_EBF4C;
 
+struct SelfObj_EBF4C {
+    int kind;   /* +0x00 */
+    void *dst;  /* +0x04 */
+    int y8;     /* +0x08 */
+    float yc;   /* +0x0c */
+    int y10;    /* +0x10 */
+    int y14;    /* +0x14 */
+    char y18[0xc]; /* +0x18 */
+};
+
 int fn_801EBF4C(char *self, int mode)
 {
     char sp40[0xc];
     char sp34[0xc];
     float sp28[3];
     char buf[0x50];
-    char *names[4];
+    NamesTbl_EBF4C names;
     int id;
     float dist;
     float dist2;
@@ -52,11 +62,8 @@ int fn_801EBF4C(char *self, int mode)
     if (*(int *)(self + 0x10) == 0) {
         id = *(int *)(self + 0x14);
     } else {
-        names[0] = lbl_80473548[0];
-        names[1] = lbl_80473548[1];
-        names[2] = lbl_80473548[2];
-        names[3] = lbl_80473548[3];
-        sprintf(buf, lbl_8049D6D8, names[*(int *)(self + 0x10)], names[1]);
+        names = *(NamesTbl_EBF4C *)lbl_80473548;
+        sprintf(buf, lbl_8049D6D8, names.names[*(int *)(self + 0x10)]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         }
@@ -67,11 +74,8 @@ int fn_801EBF4C(char *self, int mode)
     if (*(int *)(self + 8) == 1) {
         f = *(float *)(self + 0xc);
     } else {
-        names[0] = lbl_80473548[0];
-        names[1] = lbl_80473548[1];
-        names[2] = lbl_80473548[2];
-        names[3] = lbl_80473548[3];
-        sprintf(buf, lbl_8049D6D8, names[*(int *)(self + 8)], names[1]);
+        names = *(NamesTbl_EBF4C *)lbl_80473548;
+        sprintf(buf, lbl_8049D6D8, names.names[*(int *)(self + 8)]);
         if (lbl_805575D8 != 0) {
             ((void (*)(void *, char *))lbl_805575D8)(lbl_805575DC, buf);
         }
@@ -105,9 +109,9 @@ int fn_801EBF4C(char *self, int mode)
         return 0;
     found = *(int *)((char *)r28 + 0xc);
     if (*(int *)self == 3 && *(void **)(self + 4) != 0) {
-        void *p = *(void **)(self + 4);
-        if (*(int *)p == 0) {
-            *(int *)((char *)p + 4) = found;
+        SubTarget_EBF4C *p = *(SubTarget_EBF4C **)(self + 4);
+        if (p->flag == 0) {
+            p->val = found;
             return 1;
         }
     }
