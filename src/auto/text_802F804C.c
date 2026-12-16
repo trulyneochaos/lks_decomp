@@ -21,13 +21,13 @@ static inline void nw4r_ut_CheckPointer(u32 a, int line, int off)
     v6 = 1;
     if (!(((a & 0xffffff00u) == 0x80000000u) || ((a & 0xfffffe00u) == 0x7f000000u)))
         v1 = 0;
-    if (v1 == 0 || (a & 0xffffffe0u) != 0x70000000u)
+    if (v1 == 0 || (a & 0xfff0ffffu) != 0x70000000u)
         v2 = 0;
-    if (v2 == 0 || (a & 0xffffff00u) != 0x40000000u)
+    if (v2 == 0 || (a & 0xffc0ffffu) != 0x40000000u)
         v3 = 0;
-    if (v3 == 0 || (a & 0xfffffe00u) != 0x3f000000u)
+    if (v3 == 0 || (a & 0xffc0ffffu) != 0x3f000000u)
         v4 = 0;
-    if (v4 == 0 || (a & 0xffffffe0u) != 0x30000000u)
+    if (v4 == 0 || (a & 0xfff0ffffu) != 0x30000000u)
         v5 = 0;
     if (v5 == 0 || (a & 0xffffc000u) != 0x20000000u)
         v6 = 0;
