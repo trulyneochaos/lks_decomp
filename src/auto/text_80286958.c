@@ -27,6 +27,8 @@ extern "C" int fn_80286958(char *self, int arg)
   int new_var;
   int i;
   SoundLock lock;
+  SoundLock *volatile_unused = &lock;
+  { volatile SoundLock *p = &lock; (void)p; }
   if ((*((unsigned char *) (self + 5))) == 0)
   {
     return 0;
