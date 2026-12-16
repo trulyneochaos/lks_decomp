@@ -3,7 +3,21 @@
 
 // --- auto/text_8036C230.c
 #pragma push
-
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+extern "C" void OSReport(const char *fmt, ...);
+extern "C" void PSMTXIdentity(void *);
+extern "C" void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *data);
+extern "C" char lbl_80490CB0[];
+extern "C" float lbl_8055EBB0;
+static inline int isvalidobj_8036C230(void *obj)
+{
+    unsigned mask = (unsigned)obj;
+    return ((mask & 0xFF000000) == 0x80000000) || ((mask & 0xFE000000) == 0x7F000000) ||
+           ((mask & 0xF8000000) == 0x70000000) || ((mask & 0xFF000000) == 0x40000000) ||
+           ((mask & 0xFE000000) == 0x3F000000) || ((mask & 0xF8000000) == 0x30000000) ||
+           ((mask & 0xFFFFC000) == 0x20000000);
+}
 #pragma pop
 
 // --- auto/text_8036C564.c
@@ -317,12 +331,13 @@ char *fn_8036D528(char *self, char **objp, int a, int b)
     char *et;
     if (!IsValidPtrIf05BC0_8036D528(obj))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498994, 0x5f, lbl_80498960, obj);
+    obj = *objp;
     if (!IsValidPtrIf05BC0_8036D528(obj))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x79, lbl_80490CB0 + 0x44, obj);
-    if (!(*(unsigned *)(obj + 8) & 2))
+    if ((*(unsigned *)(obj + 8) & 2) == 0)
         Warning__Q24nw4r2dbFPCciPCce(lbl_80490CB0, 0x7d, lbl_80490CB0 + 0xec, *(char **)obj);
     et = (char *)(*(void *(**)(void *))(**(char ***)(self + 0x20) + 0x24))(*(void **)(self + 0x20));
-    if (et == 0)
+    if (!et)
         return 0;
     if (!(*(int (**)(void *, char *, char *, int, int))(*(char **)(et + 0x1c) + 0x10))(et, self, obj, (int)objp, a)) {
         (*(void (**)(void *, char *))(**(char ***)(self + 0x20) + 0x28))(*(void **)(self + 0x20), et);
