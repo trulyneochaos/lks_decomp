@@ -8,7 +8,7 @@ extern "C" void OSRestoreInterrupts(int);
 struct AutoInterruptLock {
     int mIntrStatus;
 
-    AutoInterruptLock() : mIntrStatus(OSDisableInterrupts()) {}
+    AutoInterruptLock() { mIntrStatus = OSDisableInterrupts(); }
     ~AutoInterruptLock() { OSRestoreInterrupts(mIntrStatus); }
 };
 
