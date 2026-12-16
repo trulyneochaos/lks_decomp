@@ -87,4 +87,3 @@ int fn_8022156C(void *self, int arg)
     }
     return 1;
 }
-typedef struct Name4 { void *n[4]; } Name4;
