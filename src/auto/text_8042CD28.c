@@ -3063,7 +3063,6 @@ int ARCIsSameStr(const char *lhs, const char *rhs)
 int ARCOpenDir(unsigned char *p, int a2, int *out)
 {
   long new_var;
-  extern int ARCConvertPathToEntrynum(void);
   int idx = ARCConvertPathToEntrynum();
   unsigned char *tbl = (unsigned char *) (*((unsigned int *) (p + 4)));
   int r;
