@@ -79,12 +79,12 @@ void fn_8031BD98(void *self, unsigned int idx)
 {
     unsigned int i;
 
-    if (Insert__Q34nw4r3g3d8ScnGroupFUlPQ34nw4r3g3d6ScnObj(self, idx, (unsigned int *)*(unsigned int *)lbl_80556BF0)) {
+    if (Insert__Q34nw4r3g3d8ScnGroupFUlPQ34nw4r3g3d6ScnObj(self, idx, (unsigned int *)*(unsigned int *)lbl_80556BF0_v)) {
         if (idx < *(unsigned int *)((char *)self + 0xe4) - 1) {
             for (i = *(unsigned int *)((char *)self + 0xe4) - 1; i > idx; i--)
                 (*(unsigned int **)((char *)self + 0xec))[i] = (*(unsigned int **)((char *)self + 0xec))[i - 1];
         }
-        (*(unsigned int **)((char *)self + 0xec))[idx] = *(unsigned int *)lbl_80556BF0;
+        (*(unsigned int **)((char *)self + 0xec))[idx] = *(unsigned int *)lbl_80556BF0_v;
     }
 }
 
