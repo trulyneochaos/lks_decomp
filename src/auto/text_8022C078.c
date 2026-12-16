@@ -51,23 +51,40 @@ typedef struct {
     f32 w;
 } V4;
 
-static inline int nw4r_ptr_ok3(char *p)
+static inline int chk7(u32 p)
 {
+    u32 a = p & 0xFF000000;
+    u32 b = p & 0xFF800000;
+    u32 c = p & 0xF8000000;
+    u32 d = p & 0xFFFFC000;
     int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r3;
-    r3 = ((unsigned)p & 0xFF000000) == 0x80000000;
-    if (r3) goto skip;
-    r3 = ((unsigned)p & 0xFF800000) == 0x81000000;
-    if (r3) goto tag1;
-    r3 = ((unsigned)p & 0xF8000000) == 0x90000000;
-    if (r3) goto tag2;
-    return 0;
-skip:
-    r9 = 0;
-    r3 = 0;
-tag1:
-    return 0;
-tag2:
-    return 0;
+    r3 = a == 0x80000000;
+    if (r3) { r9 = 0; }
+    if (!r9) {
+        r3 = b == 0x81000000;
+        if (!r3) r9 = 0;
+    }
+    if (!r4) {
+        r3 = c == 0x90000000;
+        if (!r3) r8 = 0;
+    }
+    if (!r5) {
+        r3 = a == 0xC0000000;
+        if (!r3) r7 = 0;
+    }
+    if (!r6) {
+        r3 = b == 0xC1000000;
+        if (!r3) r5 = 0;
+    }
+    if (!r6) {
+        r3 = c == 0xD0000000;
+        if (!r3) r4 = 0;
+    }
+    if (!r6) {
+        r3 = d == 0xE0000000;
+        if (!r3) r6 = 0;
+    }
+    return r6;
 }
 
 extern void *fn_80069024(void *);
