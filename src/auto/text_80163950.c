@@ -91,17 +91,20 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         OSReport(lbl_80468528 + 0x11f, 0x8c, lbl_804A24D0, name, out);
         return 0;
     }
-    *(void **)((char *)self + 0x14) = (void *)arg2;
-    if (0) {
+    *(void **)((char *)self + 0x14) = arg2;
+    if (out == 0) {
         OSReport(lbl_80468528 + 0x17f, 0x95, lbl_804A24D0, name);
         return 0;
     }
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i < ((MemObj *)self)->count; i++) {
         *(void **)((char *)self + 0x18 + i * 4) = 0;
     }
-    if (0) {
+    if (((MemObj *)self)->pad2 == 0) {
         OSReport(lbl_80468528 + 0x1d1, 0x9f, lbl_804A24D0, name);
         return 0;
+    }
+    for (i = 0; i < ((MemObj *)self)->count; i++) {
+        ((float *)((char *)self + 0x48))[i] = lbl_8055ABB0;
     }
     *(void **)((char *)self + 0xa8) = arg2;
     return 1;
