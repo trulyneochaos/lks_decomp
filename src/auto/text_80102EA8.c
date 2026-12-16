@@ -58,7 +58,7 @@ static void emit(int **list, int *out, int *count)
     }
 }
 
-static int *getchild(int **list)
+static int *getchild(void **list)
 {
     int *p;
     int off;
