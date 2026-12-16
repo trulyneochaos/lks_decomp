@@ -58,7 +58,7 @@ int fn_801D2BB8(int* p, int n)
                 r3 = p[5];
             } else {
                 t = lbl_80473058;
-                sprintf(buf, lbl_8049D6D8, t.n[p[4]]);
+        sprintf(buf, lbl_8049D6D8, t.n[p[4]], t.n[0]);
                 if (lbl_805575D8 != 0) {
                     lbl_805575D8(lbl_805575DC, buf);
                 }
