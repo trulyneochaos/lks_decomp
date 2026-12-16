@@ -34,26 +34,39 @@ static inline float tri_area(const struct Vec3 *p, const struct Vec3 *q)
     return FSqrt(b * b + a * a);
 }
 
-static inline void transform_point(struct Vec3 *out, const struct Vec3 *pos, const struct Vec3 *center)
+/* Build the bounding box of two points: two corners and the lengths of two edges. */
+static inline void make_bbox(float *out, const float *p, const float *q)
 {
-    float dx = pos->x - center->x;
-    float dy = pos->y - center->y;
-    float dz = pos->z - center->z;
-
-    out->x = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(dz, dx);
-    out->y = dx;
-    out->z = dz;
-    (void)dy;
+    out[0] = p[0];
+    out[1] = p[1];
+    out[2] = p[2];
+    out[3] = q[0];
+    out[4] = q[1];
+    out[5] = q[2];
+    out[0] = q[0] - p[0];
+    out[1] = q[1] - p[1];
+    out[2] = q[2] - p[2];
+    out[3] = lbl_8055C148 * Atan2FIdx__Q24nw4r4mathFff(out[1], out[2]);
+    out[4] = out[2];
+    out[5] = FSqrt(out[4] * out[4] + out[3] * out[3]);
 }
 
 void fn_8020F420(char *self, float *pos, float *center, float f)
 {
-    float *s = (float *)(self + 0x54);
-    float *c = (float *)(self + 0x60);
-    float dummy[4];
+    float v[6];
+    float out[6];
 
-    fn_8020F420_inline(self, f, pos, center, (float *)&dummy, (float *)&dummy + 4);
-    fn_8020F420_inline(self, f, pos, center, s, c);
+    transform_point((struct Vec3 *)v, (struct Vec3 *)pos, (struct Vec3 *)center);
+    v[3] = tri_area((struct Vec3 *)pos, (struct Vec3 *)center);
+    v[4] = pos[1] - center[1];
+    v[5] = tri_area((const struct Vec3 *)((char *)pos + 4), (const struct Vec3 *)((char *)center + 4));
+    (void)out;
+    *(float *)(self + 0x54) = v[0];
+    *(float *)(self + 0x58) = v[1];
+    *(float *)(self + 0x5c) = v[2];
+    *(float *)(self + 0x60) = v[3];
+    *(float *)(self + 0x64) = v[4];
+    *(float *)(self + 0x68) = v[5];
     if (__fpclassifyf(f) == 1) {
         *(float *)(self + 0x100) = fn_80183F48(*(void **)self);
     } else {
