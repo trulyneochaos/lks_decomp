@@ -61,6 +61,7 @@ int fn_80332980(void *self)
     unsigned int n;
     unsigned int i;
     unsigned int *r;
+    int t;
 
     n = fn_803308E4(self);
     for (i = 0; i < n; i++) {
@@ -73,14 +74,14 @@ int fn_80332980(void *self)
 
     n = fn_803310A4(self);
     for (i = 0; i < n; i++) {
-        int t = fn_80330FB8(self, i);
+        t = fn_80330FB8(self, i);
         if (!fn_8033A8F8(&t))
             return 0;
     }
 
     n = fn_80330CC4(self);
     for (i = 0; i < n; i++) {
-        int t = fn_80330BD8(self, i);
+        t = fn_80330BD8(self, i);
         if (!fn_8033A4F8(&t))
             return 0;
     }
@@ -150,4 +151,5 @@ int fn_80332980(void *self)
 
     return 1;
 }
+#pragma push
 #pragma use_lmw_stmw on
