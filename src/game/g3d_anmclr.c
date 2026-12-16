@@ -263,6 +263,13 @@ void fn_802FA284(void *a, void *b, void *c, void *d);
 #endif
 #pragma pop
 
+static inline int IsValidPtr7(const void *p)
+{
+    u32 v = (u32)p;
+    return 1;
+}
+
+
 // --- auto/text_802FB43C.c
 #pragma push
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
