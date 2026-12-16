@@ -259,6 +259,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *m
 extern char lbl_80488FE7[];
 inline char _my_lbl() {}
 typedef unsigned short u16;
+extern void fn_802FA284(void *, void *, void *, void *);
 extern char lbl_80498C30[];
 extern char lbl_80498C14[];
 extern char lbl_80498C08[];
