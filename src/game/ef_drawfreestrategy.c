@@ -35,9 +35,9 @@ static inline void onebyte(int tex, unsigned char s)
 
 static inline void vtx(float *v, int tex, unsigned char s)
 {
-    *(volatile float *)0xCC008000 = v[0];
-    *(volatile float *)0xCC008000 = v[1];
     *(volatile float *)0xCC008000 = v[2];
+    *(volatile float *)0xCC008000 = v[1];
+    *(volatile float *)0xCC008000 = v[0];
     onebyte(tex, s);
 }
 
