@@ -4103,6 +4103,120 @@ int WPADiRetrieveChannel(unsigned int index)
     return -1;
 }
 
+extern char lbl_804CECE8[];
+extern void fn_804189A0(int, int);
+extern void WPADSetAutoSamplingBuf(int, void *, unsigned int);
+void fn_80419388(unsigned char *dev, int connected)
+{
+    char *strings = lbl_804CECE8;
+    WPADCommand_8041 current;
+    unsigned char handle = dev[0x56];
+    unsigned char *cb;
+    int chan;
+    WPADCmdQueue_8041 *q;
+    if (connected) {
+        WPADCommand_8041 copy, cmd;
+        unsigned int addr;
+        unsigned short len;
+        int level;
+        DEBUGPrint(strings + 0x19c);
+        chan = WPADiRetrieveChannel(handle);
+        ((signed char *)_dev_handle_index)[handle] = chan;
+        cb = _wpdcb[chan];
+        __ClearControlBlock(chan);
+        if (!memcmp(dev, strings + 0x1b4, 16))
+            cb[0x8c1] = 0;
+        else
+            cb[0x8c1] = 0xfb;
+        cb[0x8c3] = handle;
+        *(int *)(cb + 0x8b8) = 0;
+        *(int *)(cb + 0x8d8) = 1;
+        *(int *)(cb + 0x8bc) = 0;
+        cb[0x983] = 100;
+        cb[0x986] = 0;
+        cb[0x98d] = 0;
+        addr = 0x1770;
+        len = 1;
+        cmd.command = 0x17;
+        cmd.len = 6;
+        cmd.callback = fn_804189A0;
+        memcpy(cmd.data, &addr, 4);
+        memcpy(cmd.data + 4, &len, 2);
+        cmd.readBuf = cb + 0x934;
+        cmd.readLen = len;
+        cmd.readAddr = addr;
+        copy = cmd;
+        level = OSDisableInterrupts();
+        {
+            int inner = OSDisableInterrupts();
+        signed char count = ((WPADCmdQueue_8041 *)(cb + 0x160))->tail - ((WPADCmdQueue_8041 *)(cb + 0x160))->head;
+        if (count < 0) count += ((WPADCmdQueue_8041 *)(cb + 0x160))->cmdlen;
+        OSRestoreInterrupts(inner);
+            if (((WPADCmdQueue_8041 *)(cb + 0x160))->cmdlen - 1 == count) {
+                OSRestoreInterrupts(level);
+            } else {
+                memset(((WPADCmdQueue_8041 *)(cb + 0x160))->cmd + ((WPADCmdQueue_8041 *)(cb + 0x160))->tail * 0x30, 0, 0x30);
+                memcpy(((WPADCmdQueue_8041 *)(cb + 0x160))->cmd + ((WPADCmdQueue_8041 *)(cb + 0x160))->tail * 0x30, &copy, 0x30);
+                ((WPADCmdQueue_8041 *)(cb + 0x160))->tail = ((WPADCmdQueue_8041 *)(cb + 0x160))->tail == ((WPADCmdQueue_8041 *)(cb + 0x160))->cmdlen - 1 ? 0 : ((WPADCmdQueue_8041 *)(cb + 0x160))->tail + 1;
+                OSRestoreInterrupts(level);
+            }
+        }
+        __VIResetRFIdle();
+    } else {
+        int found;
+        unsigned char *cb;
+        DEBUGPrint(strings + 0x1c8);
+        chan = (signed char)((signed char *)_dev_handle_index)[handle];
+        ((signed char *)_dev_handle_index)[handle] = -1;
+        if (chan != -1) {
+        cb = _wpdcb[chan];
+        *(int *)(cb + 0x8bc) = -1;
+        if ((*(void (**)(int, int))(cb + 0x89c)))
+            (*(void (**)(int, int))(cb + 0x89c))(chan, -1);
+        else if ((*(void (**)(int, int))(lbl_805506F0 + chan * 20 + 16)))
+            (*(void (**)(int, int))(lbl_805506F0 + chan * 20 + 16))(chan, -1);
+        do {
+            int level = OSDisableInterrupts();
+            int inner = OSDisableInterrupts();
+        signed char count = ((WPADCmdQueue_8041 *)(cb + 0x160))->tail - ((WPADCmdQueue_8041 *)(cb + 0x160))->head;
+        if (count < 0) count += ((WPADCmdQueue_8041 *)(cb + 0x160))->cmdlen;
+        OSRestoreInterrupts(inner);
+            if (!count) {
+                OSRestoreInterrupts(level);
+                found = 0;
+            } else {
+                memcpy(&current, ((WPADCmdQueue_8041 *)(cb + 0x160))->cmd + ((WPADCmdQueue_8041 *)(cb + 0x160))->head * 0x30, 0x30);
+                OSRestoreInterrupts(level);
+                found = 1;
+            }
+            if (found) {
+                if (current.callback) current.callback(chan, -1);
+                level = OSDisableInterrupts();
+                inner = OSDisableInterrupts();
+                count = ((WPADCmdQueue_8041 *)(cb + 0x160))->tail - ((WPADCmdQueue_8041 *)(cb + 0x160))->head;
+                if (count < 0) count += ((WPADCmdQueue_8041 *)(cb + 0x160))->cmdlen;
+                OSRestoreInterrupts(inner);
+                if (!count) {
+                    OSRestoreInterrupts(level);
+                } else {
+                    memset(((WPADCmdQueue_8041 *)(cb + 0x160))->cmd + ((WPADCmdQueue_8041 *)(cb + 0x160))->head * 0x30, 0, 0x30);
+                    ((WPADCmdQueue_8041 *)(cb + 0x160))->head = ((WPADCmdQueue_8041 *)(cb + 0x160))->head == ((WPADCmdQueue_8041 *)(cb + 0x160))->cmdlen - 1 ? 0 : ((WPADCmdQueue_8041 *)(cb + 0x160))->head + 1;
+                    OSRestoreInterrupts(level);
+                }
+            }
+        } while (found);
+        DEBUGPrint(strings + 0x1e0);
+        if (*(void **)(cb + 0x8ac))
+            WPADSetAutoSamplingBuf(chan, *(void **)(cb + 0x8ac), *(unsigned int *)(cb + 0x8b4));
+        __ClearControlBlock(chan);
+        _chan_active_state[chan] = 0;
+        if ((*(void (**)(int, int))(cb + 0x8a4))) (*(void (**)(int, int))(cb + 0x8a4))(chan, -1);
+        } else {
+            DEBUGPrint(strings + 0x1f8);
+        }
+    }
+}
+
 void WPADiRecvCallback(int index)
 {
     unsigned char v;
@@ -5069,8 +5183,8 @@ extern unsigned char retryCnt_805583E8[];
 extern char lbl_804CF0B8[];
 extern unsigned char _retryCnt_805583E8[];
 extern unsigned char _devCmpt_805583EC[];
-extern unsigned char _devMode_805583F0[];
-extern unsigned char _devType_805583F4[];
+extern unsigned char _devMode_805583F0[4];
+extern unsigned char _devType_805583F4[4];
 extern int __OSInIPL;
 extern void WPADiCreateKey(int);
 extern void WPADiCreateKeyFor3rd(int);
@@ -5111,6 +5225,94 @@ void abortInitExtension(int chan, int result)
             (*(void (**)(int))(p + 0x8a0))(chan);
         else
             chan = chan;
+    }
+}
+
+void getExtConfig(int chan, int a2)
+{
+    char *messages = (char *)__a1_input_reports_array;
+    unsigned char *p = _wpdcb[chan];
+    unsigned char *data = *(unsigned char **)(p + 0x974);
+    int idx = -1;
+    int k, j;
+    unsigned char *d;
+    short s0, s1, s2;
+    unsigned int sum;
+
+    if (a2 == 0) {
+        p[0x8c1] = _devType_805583F4[chan];
+    } else if (a2 == -1) {
+        p[0x8c1] = 0xfd;
+    } else {
+        p[0x8c1] = 0xfc;
+    }
+    p[0x8c2] = _devMode_805583F0[chan];
+
+    if ((unsigned char)(p[0x8c1] - 1) <= 1) {
+        for (k = 0; k < 2; k++) {
+            sum = 0;
+            for (j = k * 16; j < k * 16 + 14; j++) sum += data[j];
+            if ((unsigned char)(sum + 0x55) == data[k * 16 + 14] && (unsigned char)(sum + 0xaa) == data[k * 16 + 15])
+                idx = k * 16;
+        }
+        switch (p[0x8c1]) {
+        case 1:
+            if (idx < 0) {
+                DEBUGPrint(messages + 0x25c);
+                *(short *)(p + 0x88e) = 0x200;
+                *(short *)(p + 0x890) = 0x200;
+                *(short *)(p + 0x892) = 0x200;
+                *(short *)(p + 0x894) = 0x2cc;
+                *(short *)(p + 0x896) = 0x2cc;
+                *(short *)(p + 0x898) = 0x2cc;
+            } else {
+                d = data + idx;
+                s0 = *(short *)(p + 0x88e) = (d[0] << 2) | ((d[3] >> 4) & 3);
+                s1 = *(short *)(p + 0x890) = (d[1] << 2) | ((d[3] >> 2) & 3);
+                s2 = *(short *)(p + 0x892) = (d[2] << 2) | (d[3] & 3);
+                *(short *)(p + 0x894) = (d[4] << 2) | ((d[7] >> 4) & 3);
+                *(short *)(p + 0x896) = (d[5] << 2) | ((d[7] >> 2) & 3);
+                *(short *)(p + 0x898) = (d[6] << 2) | (d[7] & 3);
+                *(short *)(p + 0x886) = (signed char)d[8];
+                *(short *)(p + 0x884) = (signed char)d[9];
+                *(short *)(p + 0x882) = (signed char)d[10];
+                *(short *)(p + 0x88c) = (signed char)d[11];
+                *(short *)(p + 0x88a) = (signed char)d[12];
+                *(short *)(p + 0x888) = (signed char)d[13];
+                DEBUGPrint(messages + 0x270, s0, s1, s2);
+                DEBUGPrint(messages + 0x2a0, *(short *)(p + 0x894), *(short *)(p + 0x896), *(short *)(p + 0x898));
+                DEBUGPrint(messages + 0x2d0, *(short *)(p + 0x882), *(short *)(p + 0x886), *(short *)(p + 0x884));
+                DEBUGPrint(messages + 0x2f8, *(short *)(p + 0x888), *(short *)(p + 0x88c), *(short *)(p + 0x88a));
+            }
+            break;
+        case 2:
+            d = data + idx;
+            *(short *)(p + 0x886) = (signed char)d[0];
+            *(short *)(p + 0x884) = (signed char)d[1];
+            *(short *)(p + 0x882) = (signed char)d[2];
+            *(short *)(p + 0x88c) = (signed char)d[3];
+            *(short *)(p + 0x88a) = (signed char)d[4];
+            *(short *)(p + 0x888) = (signed char)d[5];
+            *(short *)(p + 0x892) = (signed char)d[6];
+            *(short *)(p + 0x890) = (signed char)d[7];
+            *(short *)(p + 0x88e) = (signed char)d[8];
+            *(short *)(p + 0x898) = (signed char)d[9];
+            *(short *)(p + 0x896) = (signed char)d[10];
+            *(short *)(p + 0x894) = (signed char)d[11];
+            p[0x89a] = d[12];
+            p[0x89b] = d[13];
+            DEBUGPrint(messages + 0x320, *(short *)(p + 0x882), *(short *)(p + 0x886), *(short *)(p + 0x884));
+            DEBUGPrint(messages + 0x348, *(short *)(p + 0x888), *(short *)(p + 0x88c), *(short *)(p + 0x88a));
+            DEBUGPrint(messages + 0x370, *(short *)(p + 0x88e), *(short *)(p + 0x892), *(short *)(p + 0x890));
+            DEBUGPrint(messages + 0x398, *(short *)(p + 0x894), *(short *)(p + 0x898), *(short *)(p + 0x896));
+            DEBUGPrint(messages + 0x3c0, p[0x89a], p[0x89b]);
+            break;
+        }
+    }
+    p[0x911] = 0;
+    if (*(void (**)(int, int))(p + 0x89c) != 0) {
+        (*(void (**)(int, int))(p + 0x89c))(chan, p[0x8c1]);
+        *(int *)(p + 0x89c) = 0;
     }
 }
 
@@ -5245,6 +5447,88 @@ int WPADiHIDParser(void *p, unsigned char *event)
     return result;
 }
 
+void getDevConfig(int,int);
+void getExtConfig(int,int);
+void WPADiDecode(int,void *,unsigned short,unsigned short);
+void __a1_21_user_data(int chan, unsigned char *data)
+{
+    char *messages = (char *)__a1_input_reports_array;
+    unsigned char *cb;
+    int enabled;
+    unsigned char *p;
+    unsigned short base;
+    unsigned char size;
+    unsigned short high, addr;
+    short offset;
+    int result, i;
+    int zero;
+    void (*callback)(int,int);
+
+    enabled = OSDisableInterrupts();
+    cb = _wpdcb[(unsigned char)chan];
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    zero = 0;
+    for (i = 0; i < 0x60; i+=8) {
+        p[i] = zero;
+        (p+i)[1] = zero;
+        (p+i)[2] = zero;
+        (p+i)[3] = zero;
+        (p+i)[4] = zero;
+        (p+i)[5] = zero;
+        (p+i)[6] = zero;
+        (p+i)[7] = zero;
+    }
+    *(unsigned short *)p = ((data[2] << 8) | data[1]) & 0x9f1f;
+    size = (data[3] >> 4) + 1;
+    addr = data[5] | (data[4] << 8);
+    if (data[3] & 15) {
+        DEBUGPrint(messages + 0x464);
+        (*(int *)(cb + 0x97c)) = -1;
+        callback = (*(void (**)(int,int))(cb + 0x89c));
+        if (callback) {
+            if (!(*(void (**)(int,int))(cb + 0x8a0)) || (*(void (**)(int,int))(cb + 0x8a0)) != callback) callback(chan,-3);
+            (*(void (**)(int,int))(cb + 0x89c)) = 0;
+        }
+        (*(int *)(cb + 0x8bc)) = 0;
+    }
+    base = (*(unsigned int *)(cb + 0x978));
+    high = (*(unsigned int *)(cb + 0x978)) >> 16;
+    offset = addr - base;
+    if (addr >= base && addr <= base + (*(unsigned short *)(cb + 0x980))) {
+        memcpy((*(unsigned char **)(cb + 0x974)) + offset, data+6, size);
+        if (base + (*(unsigned short *)(cb + 0x980)) == addr + size) {
+            DEBUGPrint(messages + 0x47c, (*(unsigned int *)(cb + 0x978)));
+            DEBUGPrint(messages + 0x490, (*(unsigned short *)(cb + 0x980)));
+            result = (*(int *)(cb + 0x97c)) < 0 ? -3 : 0;
+            DEBUGPrint(messages + 0x4a0, high);
+            DEBUGPrint(messages + 0x4ac, cb[0x98d]);
+            if (high == 0x4a4) {
+                DEBUGPrint(messages + 0x4b8);
+                if ((unsigned char)(cb[0x98d]-2) <= 1) {
+                    DEBUGPrint(messages + 0x4d8);
+                    DEBUGPrint(messages + 0x4e4, size, base);
+                    WPADiDecode(chan,(*(unsigned char **)(cb + 0x974)),size,base);
+                }
+            }
+            if ((!(*(unsigned int *)(cb + 0x978)) && !(*(int *)(cb + 0x8e0))) || ((*(unsigned int *)(cb + 0x978)) == 0x176c && (*(int *)(cb + 0x8e0)) == 1))
+                getDevConfig(chan,result);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x4a40020) getExtConfig(chan,result);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x4a400fa) getExtType(chan,result);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x2a) getGameInfo(chan,result,0);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x62) getGameInfo(chan,result,1);
+            if ((*(void (**)(int,int))(cb + 0x89c))) {
+                (*(void (**)(int,int))(cb + 0x89c))(chan,result);
+                (*(void (**)(int,int))(cb + 0x89c)) = 0;
+            }
+            (*(int *)(cb + 0x8bc)) = 0;
+        }
+    } else DEBUGPrint(messages + 0x500);
+    p[0x29] = -2;
+    p[0x28] = cb[0x8c1];
+    cb[0x8c8] = !cb[0x8c8];
+    OSRestoreInterrupts(enabled);
+}
+
 extern char lbl_804CF5E0[], lbl_804CF5F0[], lbl_804CF5F4[], lbl_804CF600[], lbl_804CF61C[];
 void __a1_22_ack(int chan, unsigned char *data)
 {
@@ -5289,6 +5573,70 @@ out:
     OSRestoreInterrupts(enabled);
 }
 
+#pragma global_optimizer on
+#pragma fp_contract off
+void __parse_dpd_data(int chan, DpdReport **report, unsigned int mode, unsigned char *data, int len)
+{
+    unsigned char i;
+    if (mode == 3) {
+        for (i = 0; i < 4; i++) {
+            if (3*i + 2 < len) {
+                unsigned char bits = data[3*i+2];
+                (*report)->point[i].x = (short)(signed long)data[3*i] | ((bits & 48) << 4);
+                (*report)->point[i].y = 767 - (short)((short)(signed long)data[3*i+1] | ((bits & 192) << 2));
+                (*report)->point[i].size = bits & 15;
+                (*report)->point[i].size = (unsigned char)(3.141592f * ((float)(*report)->point[i].size * (*report)->point[i].size));
+                if (!(*report)->point[i].size || (*report)->point[i].x == 1023 || (*report)->point[i].y == 767) {
+                    (*report)->point[i].x = 0;
+                    (*report)->point[i].y = 767;
+                    (*report)->point[i].size = 0;
+                }
+                (*report)->point[i].id = i;
+            } else {
+                (*report)->point[i].x = 0;
+                (*report)->point[i].y = 767;
+                (*report)->point[i].size = 0;
+                (*report)->point[i].id = i;
+            }
+        }
+    } else if (mode == 1) {
+        for (i = 0; i < 4; i++) {
+            unsigned char x = data[3*i-i/2];
+            unsigned char y = data[3*i-i/2+1];
+            unsigned char bits = data[4*(i/2)+i/2+2];
+            if (i % 2 == 0) {
+                (*report)->point[i].x = (short)(signed long)x | ((bits & 48) << 4);
+                (*report)->point[i].y = 767 - (short)((short)(signed long)y | ((bits & 192) << 2));
+            } else {
+                (*report)->point[i].x = (short)(signed long)x | ((bits & 3) << 8);
+                (*report)->point[i].y = 767 - (short)((short)(signed long)y | ((bits & 12) << 6));
+            }
+            if ((*report)->point[i].x == 1023 || (*report)->point[i].y == 767) {
+                (*report)->point[i].x = 0;
+                (*report)->point[i].y = 767;
+                (*report)->point[i].size = 0;
+            } else {
+                (*report)->point[i].size = 12;
+            }
+            (*report)->point[i].id = i;
+        }
+    }
+    {
+    float *table0 = lbl_80550688[0];
+    float *table2 = lbl_80550688[2];
+    float *table1 = lbl_80550688[1];
+    float *table3 = lbl_80550688[3];
+    float *table4 = lbl_80550688[4];
+    for (i = 0; i < 4; i++) {
+        if ((*report)->point[i].x != 0 || (*report)->point[i].y != 767) {
+            float x = (*report)->point[i].x + table0[chan] - table2[chan];
+            float y = (*report)->point[i].y + table1[chan] - table3[chan];
+            (*report)->point[i].x = table2[chan] + (x * (float)cos(-1.0f*table4[chan]) - y * (float)sin(-1.0f*table4[chan]));
+            (*report)->point[i].y = table3[chan] + (x * (float)sin(-1.0f*table4[chan]) + y * (float)cos(-1.0f*table4[chan]));
+        }
+    }
+}
+}
 extern int OSDisableInterrupts();
 void __a1_30_data_type(int a, unsigned char *data)
 {
