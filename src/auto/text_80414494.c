@@ -1122,7 +1122,7 @@ int gdev_cc_initialize(void);
 void OutputData(void *p, int n);
 #pragma pop
 extern void DCInvalidateRange(void *addr, unsigned long len);
-extern void __IntrBlkMsgInt(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
+extern int __IntrBlkMsgInt(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
 extern void DBInitComm();
 extern void CircleBufferInitialize(void *p, void *buf, int size);
 extern unsigned char gRecvBuf[];
