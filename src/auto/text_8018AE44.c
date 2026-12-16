@@ -27,12 +27,10 @@ struct Vec {
 };
 struct VarStruct {
     void *vtbl;
-    int pad4;
-    int pad8;
     char pad0[4];
+    void *unk8;
     void *unk0c;
     void *index;
-    void *unk14;
 };
 struct Script {
     void *vtbl;
@@ -82,8 +80,9 @@ extern "C" int fn_8018AE44(Script *self)
     char *rend;
     int id;
     int k;
-    C8018AE44 *v;
+    void *v;
     VarStruct *vs;
+    void *node2;
 
     *(void **)&list.count_data = *(void **)((char *)self + 4);
     n = fn_80337004(&list.count_data);
@@ -102,7 +101,7 @@ extern "C" int fn_8018AE44(Script *self)
             self->slots[k] = (void **)fn_8018AD04((V *)self, k);
             if (id >= 0x1fe) {
                 if (atoi(rend + 7) == 0) {
-                    v = (C8018AE44 *)fn_800733DC(0x14, (V *)self);
+                    v = fn_800733DC(0x14, (V *)self);
                     if (v != 0) {
                         *(void **)((char *)v + 8) = 0;
                         *(char *)((char *)v + 4) = 0;
@@ -117,23 +116,23 @@ extern "C" int fn_8018AE44(Script *self)
                     ((void (*)(void *, void *))(*(void ***)vs->unk0c)[5])(vs->unk0c, (void *)self->field8);
                     sprintf(buf, lbl_8046DDF4 + 4, id);
                     for (j = 0; j < fn_80337004(&list.count_data); j++) {
-                        void *node2 = fn_80336F78(&list.count_data, j);
+                        node2 = fn_80336F78(&list.count_data, j);
                         list.a = (int)node2;
                         list.b = (int)node2;
-                        if (node2 != 0) {
-                            if (node2 == 0)
-                                Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_80555C48);
-                            int off2 = *(int *)((char *)list.b + 8);
-                            if (strstr(off2 != 0 ? (char *)list.b + off2 : 0, buf) != 0) {
-                                list.a = list.b;
-                                ((void (*)(void *, void *))(*(void ***)vs->index)[5])(vs->index, (void *)self->field8);
-                                break;
-                            }
+                        if (node2 == 0)
+                            continue;
+                        if (node2 == 0)
+                            Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_80555C48);
+                        int off2 = *(int *)((char *)list.b + 8);
+                        if (strstr(off2 != 0 ? (char *)list.b + off2 : 0, buf) != 0) {
+                            list.a = list.b;
+                            ((void (*)(void *, void *))(*(void ***)vs->index)[5])(vs->index, (void *)self->field8);
+                            break;
                         }
                     }
                 }
             }
-            if (vs != 0) {
+            if (self->slots[id - 0x1f4] != 0) {
                 list.a = (int)list.last;
                 ((void (*)(void *, void *))(*(void ***)self->slots[id - 0x1f4])[5])(self->slots[id - 0x1f4], (void *)self->field8);
             }
@@ -142,5 +141,5 @@ extern "C" int fn_8018AE44(Script *self)
             continue;
         }
     }
-    return 0;
+    return self->next;
 }
