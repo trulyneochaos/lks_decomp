@@ -195,6 +195,7 @@ extern "C" void UnbindAllAnimation__Q34nw4r3lyt6LayoutFv(Dispatch803844F0 *self)
 typedef struct AnimLinkNode_80384550 AnimLinkNode_80384550;
 struct AnimLinkNode_80384550 { AnimLinkNode_80384550 *prev; AnimLinkNode_80384550 *next; };
 class AnimTransform_80384550b;
+class ResourceAccessor_80384550;
 
 class AnimTransformBasic_80384550 {
 public:
@@ -359,7 +360,7 @@ extern "C" bool fn_80384550(Layout_80384550 *self, AnimResource_80384550 *anim, 
     total = 0;
     if (groupNum == 0) {
         AnimTransform_80384550 *t = (AnimTransform_80384550 *)anim->p4;
-        trans->v10(anim->p4, *(unsigned short *)((char *)t->v0() + 0xe));
+        trans->v10(anim->p4, *(unsigned short *)(t->v0() + 0xe));
         ((AnimTransform_80384550b *)self->v8(0))->v44(trans, 1, 1);
     } else {
         group = (AnimGroup_80384550 *)GetGroupArray__Q34nw4r3lyt12AnimResourceCFv(anim);
