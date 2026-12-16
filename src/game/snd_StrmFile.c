@@ -28,6 +28,19 @@ extern char lbl_805565B8;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 extern int fn_80293054(void **self, void *buffer, unsigned int size);
+#pragma cplusplus on
+class DvdFileStream;
+
+class FileStream {
+public:
+    virtual void v() = 0;
+    virtual void Cancel() = 0;
+    virtual void Read(void *, unsigned long) = 0;
+    virtual void Seek(long, unsigned long) = 0;
+    virtual void Peek() = 0;
+    virtual void unk() = 0;
+};
+#pragma cplusplus reset
 typedef struct {
     unsigned char format;
     unsigned char loopFlag;
