@@ -3,8 +3,8 @@
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
 extern int fn_80333878(void *self, int idx);
 extern int fn_80333D18(void *self, int idx);
-extern void fn_8033A734(void *self, void *pData, void *pW, void *pH, void *pFmt, void *pWrapS, void *pWrapT, void *pMip);
-extern void fn_8033A570(void *self, void *pData, void *pW, void *pH, void *pFmt, void *pWrapS, void *pWrapT, void *pMip);
+extern void fn_8033A734(void *self, void *pData, unsigned short *pW, unsigned short *pH, int *pFmt, float *pWrapS, float *pWrapT, unsigned char *pMip);
+extern void fn_8033A570(void *self, void *pData, unsigned short *pW, unsigned short *pH, int *pFmt, float *pWrapS, float *pWrapT, unsigned char *pMip);
 extern void GXInitTexObjCI(void *tex, void *img, unsigned short w, unsigned short h, int fmt, int wrapS, int wrapT, int mipmap, unsigned int tlut);
 extern void GXInitTexObj(void *tex, void *img, unsigned short w, unsigned short h, int fmt, int wrapS, int wrapT, int mipmap);
 extern void GXInitTexObjLOD(void *tex, int minFilt, int magFilt, float minLod, float maxLod, float lodBias, int biasClamp, int doEdgeLod, int aniso);
@@ -47,3 +47,88 @@ typedef struct {
     unsigned char pad_2C[4];
     unsigned char unk_30;
 } TlutRes;
+
+void fn_80305444(void *self, void *arg2, unsigned char *arg3)
+{
+    unsigned char texNum;
+    int i;
+    int wrapS;
+    int wrapT;
+    int fmt;
+    int minFilt;
+    int magFilt;
+    int aniso;
+    float minLod;
+    float maxLod;
+    float lodBias;
+    unsigned char biasClamp;
+    unsigned char doEdgeLod;
+    void *texObj;
+    void *img;
+    unsigned short w;
+    unsigned short h;
+    int mip;
+    void *res;
+    void *data;
+    int fmt2;
+    void *tlutData;
+    unsigned short nEntries;
+
+    texNum = arg3[0];
+    i = 0;
+    while (texNum != 0) {
+        if (texNum & 1) {
+            fmt = *(int *)(arg3 + i * 4 + 4);
+            texObj = (void *)fn_80333878(self, i);
+            GXGetTexObjLODAll(texObj, &minFilt, &magFilt, &minLod, &maxLod, &lodBias,
+                              &biasClamp, &doEdgeLod, &aniso);
+            wrapS = GXGetTexObjWrapS(texObj);
+            wrapT = GXGetTexObjWrapT(texObj);
+            if (fmt == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049BDB0, 0x26, lbl_8049BD90, &lbl_80555744,
+                                           &lbl_80556A9C);
+            }
+            if ((*(unsigned int *)((char *)fmt + 0x18) & 1) != 0) {
+                fn_8033A734((int *)&fmt, &img, &w, &h, &fmt2, &minLod, &maxLod, (unsigned char *)&mip);
+                GXInitTexObjCI(texObj, img, w, h, fmt2, wrapS, wrapT, mip, 0);
+            } else {
+                fn_8033A570((int *)&fmt, &img, &w, &h, &fmt2, &minLod, &maxLod, (unsigned char *)&mip);
+                GXInitTexObj(texObj, img, w, h, fmt2, wrapS, wrapT, mip);
+            }
+            GXInitTexObjLOD(texObj, minFilt, magFilt, minLod, maxLod, lodBias, biasClamp,
+                            doEdgeLod, aniso);
+        }
+        texNum >>= 1;
+        i++;
+    }
+    texNum = arg3[1];
+    i = 0;
+    while (texNum != 0) {
+        if (texNum & 1) {
+            res = *(void **)((char *)arg3 + i * 4 + 0x24);
+            if (res == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049BE18, 0x2a, lbl_8049BDFC, &lbl_80555750,
+                                           &lbl_80556AA4);
+            }
+            if (*(int *)((char *)res + 0x10) != 0) {
+                data = (char *)res + *(int *)((char *)res + 0x10);
+            } else {
+                data = 0;
+            }
+            if (res == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049BE48, 0x2a, lbl_8049BE2C, &lbl_80555750,
+                                           &lbl_80556AA0);
+            }
+            tlutData = *(void **)((char *)res + 0x18);
+            if (res == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8049BE48, 0x2a, lbl_8049BE2C, &lbl_80555750,
+                                           &lbl_80556AA0);
+            }
+            nEntries = *(unsigned short *)((char *)res + 0x1C);
+            fmt = fn_80333D18(arg2, i);
+            GXInitTlutObj((void *)fmt, data, (int)tlutData, nEntries);
+        }
+        texNum >>= 1;
+        i++;
+    }
+}
