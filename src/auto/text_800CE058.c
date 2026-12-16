@@ -31,7 +31,7 @@ extern "C" float lbl_8055971C;
 
 extern "C" void OSReport(const char *, ...);
 extern "C" void fn_800728C0(void *);
-extern "C" void fn_800728E4(void *, void *, int, int);
+extern "C" int fn_800728E4(void *, void *, int, int);
 extern "C" void fn_80072A80(void *);
 extern "C" void fn_8007A01C(void *);
 extern "C" int fn_80051CB8(void *, int, void *, void *, int);
