@@ -2,7 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern char lbl_804AD138[];
 extern char lbl_804859F3[];
-extern char jumptable_804AD148[];
+extern int jumptable_804AD148[];
+#pragma use_lmw_stmw on
 
 extern int fn_8005FE94(int);
 extern int fn_801917E0(void *, int);
