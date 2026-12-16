@@ -18,7 +18,7 @@ extern "C" void fn_8019E9CC(void *, float, float);
 extern "C" float fn_8009F958(void *, const char *);
 extern "C" void fn_80068E30(void *, const char *);
 extern "C" int fn_80271AC4(char *);
-extern "C" void fn_80271AD0(char *, int);
+extern "C" int fn_80271AD0(char *, int);
 extern "C" char lbl_80481A6A[];
 extern "C" const float lbl_8055D1E8;
 extern "C" float lbl_8055D1EC;
