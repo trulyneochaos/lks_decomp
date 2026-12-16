@@ -23,5 +23,6 @@ typedef struct
 {
     char pad[0x51ec];
     Entry801620B4 entries[20];
-    char pad2[0x44];
+    char pad2[0x4c];
+    unsigned int count;
 } Self801620B4;
