@@ -5,7 +5,8 @@
 typedef unsigned int u32;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char *fn_802803C0();
-extern void fn_802333CC(int, const char *, int, int);
+extern void fn_802333CC(void *, const char *, int, int);
+extern char *strcpy(char *, const char *);
 extern float lbl_8055C924;
 extern float lbl_8055C960;
 extern char lbl_804996AF[];
