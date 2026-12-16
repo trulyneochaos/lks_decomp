@@ -50,7 +50,6 @@ extern "C" unsigned char fn_802A1F04(char *self)
     char *b = (char *)fn_800651A8();
     char *c = (char *)fn_8014C77C();
     unsigned char ret = 2;
-    char *p;
     char buf[0x40];
 
     switch (*(unsigned char *)(self + 0x18)) {
