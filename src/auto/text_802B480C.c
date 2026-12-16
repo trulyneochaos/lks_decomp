@@ -111,14 +111,25 @@ int fn_802B480C(Data802B480C *data, u32 *out, In802B480C *in)
     out[12] = (u32)fn_8029EFA4(in->unk_c, data->unk_d4[8]);
     out[13] = (u32)fn_8029EFA4(in->unk_e, data->unk_d4[9]);
     out[14] = (u32)fn_8029EFA4(in->unk_10, data->unk_fc[0]);
+    out[15] = (u32)(*(u16 *)fn_8029EFF0(in->unk_e, data->unk_fc[1], 2));
+    out[16] = (u32)(*(u16 *)fn_8029EFF0(in->unk_e, data->unk_fc[2], 2));
     out[17] = (u32)fn_8029EFA4(in->unk_12, (char *)&h0);
+    out[18] = (u32)(*(u16 *)fn_8029EFF0(in->unk_10, data->unk_fc[3], 2));
+    out[19] = (u32)(*(u16 *)fn_8029EFF0(in->unk_10, data->unk_fc[4], 6));
     out[20] = (u32)fn_8029EFA4(in->unk_14, (char *)&p0);
+    out[21] = (u32)(*(u16 *)fn_8029EFF0(in->unk_12, data->unk_10c[31], 2));
     out[22] = (u32)fn_8029EFA4(in->unk_16, (char *)&x0);
-    out[25] = (u32)fn_8029EFA4(in->unk_18, data->unk_10c[31]);
+    out[23] = (u32)fn_8029EFF0(in->unk_14, (char *)&t1, 2);
+    out[24] = 0;
+    out[25] = (u32)fn_8029EFA4(in->unk_18, data->unk_18c);
+    out[26] = (u32)fn_8029EFF0(in->unk_16, (char *)&t0, 2);
     out[27] = (u32)fn_8029EFA4(in->unk_1a, (char *)&k0);
-    *(u16 *)fn_8029EFF0(in->unk_2, data->unk_fc[1], 2) = 0;
-    out[30] = (in->unk_1c != 0x3e7) ? (u32)fn_8029EFA4(in->unk_1c, data->unk_18c) : (u32)&lbl_804835C4;
-    out[31] = 0x3e7;
-    *(u16 *)fn_8029EFF0(in->unk_4, data->unk_fc[3], 2) = 0;
+    if (in->unk_1c == 0x3e7) {
+        out[28] = (u32)&lbl_804835C4;
+        out[29] = 0x3e7;
+    } else {
+        out[28] = (u32)fn_8029EFA4(in->unk_1c, data->unk_10c[32]);
+        out[29] = *(u16 *)fn_8029EFF0(in->unk_1c, data->unk_10c[33], 2);
+    }
     return 0;
 }
