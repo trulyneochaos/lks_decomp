@@ -16,6 +16,20 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern const char lbl_80491CA8[];
 extern int strcmp(const char *, const char *);
 
+static inline int fn_8037B220_ptrok(unsigned int v)
+{
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+
+    if (((v + 0x80000000u) & 0xff000000u) == 0) ok6 = 0;
+    if (ok6 && ((v & 0xff800000u) + 0x7f000000u) == 0) ok5 = 0;
+    if (ok5 && ((v & 0xf8000000u) + 0x70000000u) == 0) ok4 = 0;
+    if (ok4 && ((v + 0x40000000u) & 0xff000000u) == 0) ok3 = 0;
+    if (ok3 && ((v & 0xff800000u) + 0x3f000000u) == 0) ok2 = 0;
+    if (ok2 && ((v & 0xf8000000u) + 0x30000000u) == 0) ok1 = 0;
+    if (ok1 && ((v & 0xffffc000u) + 0x20000000u) == 0) return 1;
+    return 0;
+}
+
 #pragma pop
 
 // --- auto/text_8037B4A4.c
