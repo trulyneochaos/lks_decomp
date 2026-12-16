@@ -27,8 +27,8 @@ typedef struct {
     char m_32c[0xa0];
     int m_3cc;
     char m_3d0[0x3c74];
-    int m_4c44;
     int m_4c40;
+    int m_4c44;
 } Obj;
 
 typedef struct {
@@ -36,6 +36,18 @@ typedef struct {
     unsigned char m_res;
     unsigned char m_pad[3];
 } Entry2;
+
+typedef struct {
+    char pad_000[0x1a8];
+    unsigned char **m_1a8;
+    unsigned char *m_1ac;
+    int *m_1b0;
+    char m_1b4[0x150];
+    int m_304;
+    int m_308;
+    int m_30c;
+    char pad_310[0x42c];
+} Msg;
 /* unused */
 void fn_8023A028(int *self)
 {
