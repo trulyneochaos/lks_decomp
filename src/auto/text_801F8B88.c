@@ -9,6 +9,8 @@ typedef struct {
     void *ptr;
 } MArg;
 
+#define MARG_STRIDE 3
+
 typedef struct {
     void *p[4];
 } MNames4;
