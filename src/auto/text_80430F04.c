@@ -3391,6 +3391,8 @@ extern unsigned int lbl_80554210[];
 extern unsigned int lbl_80554220[];
 extern unsigned int lbl_804D1DE8[];
 extern unsigned int lbl_804D1C30[];
+extern unsigned int lbl_804D1D78[];
+extern unsigned int lbl_804D1D80[];
 extern int fn_80431B74(unsigned int *obj, int flag);
 void fn_80431CC8();
 #pragma push
@@ -5997,7 +5999,9 @@ void fn_8043D39C(unsigned char *self, unsigned int group, unsigned char *pane, u
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
                     float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
-                    *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
+                    if (v > 1023.0f)
+                        v = 1023.0f;
+                    fn_80441B3C(out, *(unsigned char *)(k + 1), (int)v);
                 }
             }
             break;
