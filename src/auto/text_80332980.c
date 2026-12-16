@@ -32,7 +32,7 @@ extern char lbl_80556CCC;
 extern char lbl_804A5854[];
 extern char lbl_804A583A[];
 extern char lbl_804A5830[];
-extern char lbl_80556CD0[];
+extern char lbl_80556CD0;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern unsigned int fn_803308E4(void *);
 extern int *fn_803307F8(void *, unsigned int);
