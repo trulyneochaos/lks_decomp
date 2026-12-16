@@ -17,6 +17,16 @@ extern float lbl_8055BFDC;
 extern void *lbl_80473900[4];
 extern int fn_800AEE70();
 extern void *fn_800B3E98(void *, int);
+static void doError(int id)
+{
+    char buf[0x40];
+    void *names[4];
+    *(T4 *)names = *(T4 *)lbl_80473900;
+    sprintf(buf, lbl_8049D6D8, names[id]);
+    if (lbl_805575D8 != 0) lbl_805575D8(lbl_805575DC, buf);
+    OSReport(lbl_8049D6C8, buf);
+    OSReport(lbl_80555040);
+}
 float fn_801F9EA8(Arg2 *a, int n)
 {
     float v = lbl_8055BFC8;
