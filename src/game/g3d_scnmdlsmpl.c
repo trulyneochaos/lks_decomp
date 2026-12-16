@@ -70,6 +70,8 @@ extern "C" void Unlock__Q34nw4r2ut2LCFv(void);
 extern "C" void DCStoreRange(void *, unsigned int);
 extern "C" void fn_8030E888(char *, char *, int, int, char *, int, char *, int, int);
 extern "C" void fn_8030DF10(char *, char *, int, int, char *, int, char *, int, int);
+#pragma push
+#pragma cplusplus on
 extern "C" void fn_8031CE34(char *self, void *mtx, int arg3)
 {
     unsigned short n;
@@ -77,6 +79,7 @@ extern "C" void fn_8031CE34(char *self, void *mtx, int arg3)
     unsigned int s2;
     char *a;
     char *b;
+    int tmp;
 
     *(unsigned char *)(self + 0x105) = (*(unsigned char *)(self + 0x105) + 1) % *(unsigned char *)(self + 0x104);
     CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(self, mtx);
@@ -85,17 +88,35 @@ extern "C" void fn_8031CE34(char *self, void *mtx, int arg3)
             n = *(unsigned short *)(self + 0x106);
             idx = *(unsigned char *)(self + 0x105);
             s2 = idx * ((n * 0x30 + 0x1f) & ~0x1f);
-            a = *(char **)(self + 0xfc) ? *(char **)(self + 0xfc) + idx * ((n * 0x24 + 0x1f) & ~0x1f) : 0;
-            b = *(char **)(self + 0x100) ? *(char **)(self + 0x100) + s2 : 0;
-            fn_8030E888(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, *(int *)(self + 0xec), b, idx, 0);
+            if (*(char **)(self + 0xfc) != 0) {
+                a = *(char **)(self + 0xfc) + idx * ((n * 0x24 + 0x1f) & ~0x1f);
+            } else {
+                a = 0;
+            }
+            if (*(char **)(self + 0x100) != 0) {
+                b = *(char **)(self + 0x100) + s2;
+            } else {
+                b = 0;
+            }
+            tmp = *(int *)(self + 0xec);
+            fn_8030E888(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, tmp, b, idx, 0);
         } else {
             DCStoreRange(*(void **)(self + 0xf0), *(unsigned short *)(self + 0x106) * 0x30);
             n = *(unsigned short *)(self + 0x106);
             idx = *(unsigned char *)(self + 0x105);
             s2 = idx * ((n * 0x30 + 0x1f) & ~0x1f);
-            a = *(char **)(self + 0xfc) ? *(char **)(self + 0xfc) + idx * ((n * 0x24 + 0x1f) & ~0x1f) : 0;
-            b = *(char **)(self + 0x100) ? *(char **)(self + 0x100) + s2 : 0;
-            fn_8030DF10(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, *(int *)(self + 0xec), b, idx, 0);
+            if (*(char **)(self + 0xfc) != 0) {
+                a = *(char **)(self + 0xfc) + idx * ((n * 0x24 + 0x1f) & ~0x1f);
+            } else {
+                a = 0;
+            }
+            if (*(char **)(self + 0x100) != 0) {
+                b = *(char **)(self + 0x100) + s2;
+            } else {
+                b = 0;
+            }
+            tmp = *(int *)(self + 0xec);
+            fn_8030DF10(*(char **)(self + 0xf8) + s2, *(char **)(self + 0xf0), *(int *)(self + 0xf4), n, a, tmp, b, idx, 0);
         }
         Unlock__Q34nw4r2ut2LCFv();
     }
@@ -150,10 +171,12 @@ static void calcW(char *self)
 }
 extern "C" void ScnMdlSimple_CalcViewMtx(char *self, void *mtx, int arg3)
 {
+    unsigned int *flag = (unsigned int *)(self + 0x108);
+
     *(unsigned char *)(self + 0x105) = (*(unsigned char *)(self + 0x105) + 1) % *(unsigned char *)(self + 0x104);
     CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(self, mtx);
     if (Lock__Q34nw4r2ut2LCFv()) {
-        if ((*(unsigned int *)(self + 0x108) & 1) != 0) {
+        if (*flag & 1) {
             DCStoreRange(*(void **)(self + 0xf0), *(unsigned short *)(self + 0x106) * 0x30);
         }
         calcW(self);
