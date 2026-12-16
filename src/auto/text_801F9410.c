@@ -25,7 +25,7 @@ extern void *fn_800EC870(void *, int);
 
 static inline void argErr(int type)
 {
-    char buf[0x140];
+    char buf[0x120];
     MNames4 names = lbl_80473900;
     sprintf(buf, lbl_8049D6D8, names.p[type], names.p[1]);
     if (lbl_805575D8 != 0) {
@@ -40,6 +40,7 @@ int fn_801F9410(MArg *args, int n)
     void *handle;
     int *a1;
     int v;
+    int i;
 
     if (n <= 0 && n >= 4) {
         return 0;
