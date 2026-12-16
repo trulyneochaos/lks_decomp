@@ -1303,7 +1303,7 @@ int NANDPrivateGetStatus(void* path, void* status);
 
 #pragma push
 #pragma optimize_for_size off
-int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block);
+int NANDPrivateGetStatusAsync(void* path, void* status, int callback, void** block);
 #pragma pop
 
 void NANDSetUserData(int* arg0, int arg1);
