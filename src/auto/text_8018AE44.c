@@ -23,6 +23,28 @@ struct List {
     void *count_data;
     void *last;
 };
+struct Vec {
+    void *vtable;
+};
+struct VarStruct {
+    char pad0[0xc];
+    void *unk0c;
+    void *index;
+    void *unk14;
+};
+struct Script {
+    void *vtbl;
+    char pad[0x8];
+    void *desc;
+    void **slots;
+    int next;
+    void *unk14;
+    void *unk18;
+    void *unk1c;
+    void *unk20;
+    void *unk24;
+    void *unk28;
+};
 struct C8018AE44 {
     char pad0[0x10];
     void *data10;
@@ -51,24 +73,36 @@ typedef struct { void *p; int pad[2]; } Node2;
 
 extern "C" int fn_8018AE44(C8018AE44 *self)
 {
-    struct { void *count_data; int a; int b; int c; int d; int e; int f; } list;
+    List list;
     int i, j;
     int n;
     void *node;
     char buf[0x40];
-    Node2 ev;
 
-    *(void **)&list.count_data = *(void **)(self + 4);
+    *(void **)&list.count_data = *(void **)((char *)self + 4);
     n = fn_80337004(&list.count_data);
     for (i = 0; i < n; i++) {
         node = fn_80336F78(&list.count_data, i);
-        list.a = (int)node;
+        list.last = node;
         if (node != 0) {
             if (node == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, lbl_80554F24, lbl_80555C48);
-            if (strstr((char *)node == 0 ? 0 : ((*(int *)((char *)node + 8)) != 0 ? (char *)node + *(int *)((char *)node + 8) : 0), lbl_8046DDF4) != 0) {
-                int id = atoi((char *)node + 3);
-                fn_8018AD04((V *)self, id - 0x1f4);
+            char *s0 = (char *)list.last;
+            int off = *(int *)(s0 + 8);
+            if (strstr(off != 0 ? s0 + off : 0, lbl_8046DDF4) != 0) {
+                int id = atoi(s0 + 3);
+                C8018AE44 *p = (C8018AE44 *)self;
+                if (id >= 0x1fe && atoi(s0 + 7) == 0) {
+                    V *v = (V *)fn_800733DC(0x14, (V *)p);
+                    if (v != 0) {
+                        ((void **)v)[1] = 0x0;
+                        *(char *)((char *)v + 4) = 0;
+                        *(void **)v = lbl_804A4580;
+                        ((void **)v)[3] = 0;
+                        ((void **)v)[4] = 0;
+                        *(void **)((char *)p + 0x10 + ((id - 0x1fe) << 2)) = v;
+                    }
+                }
             }
         }
     }
