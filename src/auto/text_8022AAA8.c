@@ -34,6 +34,8 @@ static inline int getArgP(int *q, int ok)
     }
 }
 
+static const volatile TypeNames* const tblPtr = &lbl_804760B0;
+
 static inline float getArgF(Result *q, int ok)
 {
     int type = q->type;
