@@ -65,6 +65,7 @@ public:
     virtual void vf16aq();
     virtual void vf16ar();
     virtual void vf16as();
+    virtual void vf16at();
     virtual int vf17();
     virtual void vf18();
     virtual void vf19();
