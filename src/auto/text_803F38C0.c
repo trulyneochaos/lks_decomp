@@ -2220,10 +2220,12 @@ int BTM_SetDeviceClass(void* p)
     return ret;
 }
 
+#pragma dont_inline on
 void *BTM_ReadDeviceClass(void)
 {
     return btm_cb + 0x648;
 }
+#pragma dont_inline reset
 
 unsigned char* BTM_ReadLocalFeatures(void)
 {
@@ -2482,6 +2484,87 @@ void btm_discovery_timeout(void)
 {
 }
 
+#pragma push
+#pragma auto_inline off
+int BTM_SetDiscoverability(int inq_mode, int window, int interval)
+{
+    unsigned char scan_mode = 0;
+    unsigned char lap[6];
+    unsigned char dev[3];
+    unsigned char *dc;
+    unsigned char *buf;
+    unsigned short cls;
+    int lim;
+
+    if (inq_mode != 0 && (unsigned int)inq_mode != 1 && (unsigned int)inq_mode != 2)
+        return 5;
+    if (btm_cb[0x64e] < 3)
+        return 0xc;
+    if (window == 0)
+        window = 0x12;
+    if (interval == 0)
+        interval = 0x800;
+    if (btm_cb[0x27c0] >= 3)
+        ((void (*)(int, const char *, int, int, int))LogMsg_3)(0xd0002, lbl_804CA358, inq_mode, window, interval);
+    if (inq_mode != 0) {
+        if ((unsigned int)window < 0x12 || (unsigned int)window > 0x1000 ||
+            (unsigned int)interval < 0x12 || (unsigned int)interval > 0x1000 ||
+            (unsigned int)window > (unsigned int)interval)
+            return 5;
+    }
+    if (inq_mode != 0) {
+        buf = GKI_getpoolbuf(2);
+        if (buf != 0) {
+            if (inq_mode & 1) {
+                memcpy(lap, limited_inq_lap_8055F734, 3);
+                memcpy(lap + 3, general_inq_lap_8055F730, 3);
+                btsnd_hcic_write_cur_iac_lap(buf, 2, lap);
+            } else {
+                btsnd_hcic_write_cur_iac_lap(buf, 1, general_inq_lap_8055F730);
+            }
+            scan_mode |= 1;
+        } else {
+            return 3;
+        }
+    }
+    if ((unsigned int)window != *(unsigned short *)(btm_cb + 0x16a0) ||
+        (unsigned int)interval != *(unsigned short *)(btm_cb + 0x16a2)) {
+        buf = GKI_getpoolbuf(2);
+        if (buf != 0) {
+            *(unsigned short *)(btm_cb + 0x16a0) = window;
+            *(unsigned short *)(btm_cb + 0x16a2) = interval;
+            btsnd_hcic_write_inqscan_cfg(buf, interval, window);
+        } else {
+            return 3;
+        }
+    }
+    buf = GKI_getpoolbuf(2);
+    if (buf != 0) {
+        if (*(unsigned short *)(btm_cb + 0x169a) != 0)
+            scan_mode = (scan_mode | 2);
+        *(unsigned short *)(btm_cb + 0x1698) = inq_mode;
+        btsnd_hcic_write_scan_enable(buf, scan_mode);
+    } else {
+        return 3;
+    }
+
+    dc = BTM_ReadDeviceClass();
+    cls = (dc[0] << 8) + (dc[1] & 0xE0);
+    lim = inq_mode & 1;
+    if (lim != ((cls >> 5) & 1)) {
+        unsigned char b2 = dc[2] & 0xFC;
+        unsigned char lo = dc[1] & 0x1F;
+        unsigned short v = cls & ~0x20;
+        if (lim != 0)
+            v = cls | 0x20;
+        dev[2] = b2;
+        dev[1] = lo + (v & 0xE0);
+        dev[0] = v >> 8;
+        BTM_SetDeviceClass(dev);
+    }
+    return 0;
+}
+#pragma pop
 int BTM_SetInquiryScanType(int a)
 {
     void* r;
