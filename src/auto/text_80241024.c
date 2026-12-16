@@ -2,6 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct Node Node;
+struct Node {
+    void *vtable;
+    Node *next;
+    int index;
+};
 typedef struct Wrap Wrap;
 struct Wrap {
     void *vtable;
