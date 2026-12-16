@@ -87,12 +87,4 @@ void fn_80120080(char *self)
         *(short *)(self + 0x672) = -1;
     }
 }
-typedef struct Virt80120080 {
-    void (*v00)(void);
-    void (*v04)(void);
-    void (*v08)(void);
-    void (*v0c)(void);
-    void (*v10)(void);
-    void (*v14)(void);
-    void (*v18)(void *, int);
-} Virt80120080;
+
