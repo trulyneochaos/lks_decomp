@@ -107,9 +107,99 @@ extern char lbl_804AE880[];
 extern char lbl_804AE858[];
 extern char lbl_804AE7E0[];
 extern char lbl_804AE7B8[];
+extern u8 lbl_804E17C0[];
+extern u32 LoadLightSet__Q34nw4r3g3d8G3DStateFiPUlPUlPUlPUlPQ34nw4r3g3d11AmbLightObj(u32 a, u32 *b, u32 *c, u32 *d, u32 *e, void *f);
 extern int lbl_805550C8;
 extern int lbl_80556B6C;
 extern int lbl_80556B70;
 extern int lbl_80556B74;
 
 #pragma pop
+
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
+void fn_80314BE0(ResMat *pMat, ResMdlData **pCull, u32 a2, u32 a3, u32 ctrl, Draw1Mat1ShpSwap *pSwap, u32 pIndMtxOp)
+{
+    ResMdlData *pm;
+    ResMatData *mat;
+    u32 r;
+    u32 lv[8];
+    u8 amb[4];
+    u32 arg0;
+    u32 a;
+    u32 b;
+    u32 c;
+    u32 d;
+    u32 e;
+    u32 flag;
+
+    if (!(ctrl & 1)) {
+        LCQueueWait(0);
+        PPCSync();
+    }
+    r = fn_803143C0((u32 *)&pMat->pMdl);
+    if (pCull[0] == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983C2, 0x3a, lbl_804983A8, &lbl_805550C8, &lbl_80556B6C);
+    pm = pCull[0];
+    if (pm->flag & 2)
+        goto done;
+    if (!(ctrl & 2)) {
+        fn_803257AC((ResMatData **)&pCull[0]);
+        if (pSwap != 0) {
+            if (pSwap->vtxNrmTable + 0x1fc != 0 && pSwap->vtxPosTable != 0) {
+                mat = (ResMatData *)pCull[0]->toResMdlData;
+                if (mat == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEA60, 0x3a, lbl_804AEA40, &lbl_805550C8, &lbl_80556B70);
+                a = *(u32 *)((u8 *)mat + 0x1c0);
+                if (a & 3)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AE920, 0x27, lbl_804AE8F8);
+                if (a == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_80498362, 0x27, lbl_80498348, lbl_8049833E, &lbl_80556B74);
+                r = fn_80338BFC(pMat);
+                if (r == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_80498362, 0x27, lbl_80498348, lbl_8049833E, &lbl_80556B74);
+                if (r != a)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_8048B948, 0x1ab, lbl_8048B948 + 0x15);
+                if (pCull[0] == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEA60, 0x3a, lbl_804AEA40, &lbl_805550C8, &lbl_80556B70);
+                b = *(u32 *)((u8 *)pCull[0]->toResMdlData + 0x1c0);
+                if (b & 3)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AE920, 0x27, lbl_804AE8F8);
+                fn_8033A9D4(&b);
+            } else {
+                if (pCull[0] == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEA60, 0x3a, lbl_804AEA40, &lbl_805550C8, &lbl_80556B70);
+                b = *(u32 *)((u8 *)pCull[0]->toResMdlData + 0x1c0);
+                fn_8033A9D4(&b);
+            }
+            if (pSwap->vtxNrmTable != 0) {
+                if (pCull[0] == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEA60, 0x3a, lbl_804AEA40, &lbl_805550C8, &lbl_80556B70);
+                c = *(u32 *)((u8 *)pCull[0]->toResMdlData + 0x1c0);
+                if (c & 3)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AE880, 0x62, lbl_804AE858);
+                fn_8033ABD4(&c);
+            }
+            if (pSwap->vtxClrTable != 0) {
+                if (pCull[0] == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEA60, 0x3a, lbl_804AEA40, &lbl_805550C8, &lbl_80556B70);
+                d = *(u32 *)((u8 *)pCull[0]->toResMdlData + 0x1c0);
+                if (d & 3)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AE7E0, 0x9a, lbl_804AE7B8);
+                fn_8033ADD4(&d, 0xb);
+                if (pCull[0] == 0)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AEA60, 0x3a, lbl_804AEA40, &lbl_805550C8, &lbl_80556B70);
+                e = *(u32 *)((u8 *)pCull[0]->toResMdlData + 0x1c4);
+                if (e & 3)
+                    Panic__Q24nw4r2dbFPCciPCce(lbl_804AE7E0, 0x9a, lbl_804AE7B8);
+                fn_8033ADD4(&e, 0xc);
+            }
+        }
+        if (ctrl & 4) {
+            GDSetCullMode__Q34nw4r3g3d4fifoF11_GXCullMode(1);
+            Invalidate__Q34nw4r3g3d8G3DStateFUl(0x10);
+        }
+    }
+done:
+    fn_80325978((u32 *)pCull[0], &a2, &a3);
+}
