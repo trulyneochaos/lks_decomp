@@ -642,6 +642,7 @@ typedef struct OSSramEx {
     unsigned char pad1[8];
 } OSSramEx;
 
+
 typedef struct OSSramSettings {
     unsigned short checksum;
     unsigned short inverse;
