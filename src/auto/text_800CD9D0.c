@@ -14,7 +14,7 @@ extern void *fn_8005631C(void *, int);
 extern int fn_80050844(void *, int);
 extern char lbl_8046361D[];
 extern void dtor_800CDE40(void *, int);
-extern void *fn_800CDEF8(void *);
+extern char *fn_800CDEF8(char *);
 extern char *fn_80059AB4(void);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
