@@ -33,36 +33,34 @@ extern char lbl_8048869B[];
 #pragma optimize_for_size on
 extern "C" void fn_802F6D04(char *self, int nodeId, const char *name, void *pObj)
 {
+    Obj802F6D04 *o = (Obj802F6D04 *)self;
     int i;
     if (!IsValidPtrIf(self)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x21b, lbl_8048869B + 0x61, self);
     }
     switch (nodeId) {
-    case 0x10001: {
-        Fn fn;
-        for (i = 0; i < *(int *)(self + 0x18); i++) {
-            if (*(void **)(*(char **)(self + 0x1c) + i * 4) == pObj) {
-                fn = ((Fn *)(*(char **)self))[0x40 / 4];
-                fn(self, i);
+    case 0x10001:
+        for (i = 0; i < o->count; i++) {
+            if (o->items[i] == pObj) {
+                o->fn(i);
                 break;
             }
         }
-        if (i >= *(int *)(self + 0x18)) {
+        if (i >= o->count) {
             Warning__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x230, lbl_8048869B + 0x3d9, name, pObj);
         }
         break;
-    }
     case 0x10003:
-        if (*(void **)(self + 4) == 0) {
+        if (o->p04 == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x236, lbl_8048869B + 0x423);
         }
-        *(void **)(self + 4) = 0;
+        o->p04 = 0;
         break;
     case 0x10002:
-        if (*(void **)(self + 4) != 0) {
+        if (o->p04 != 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8048869B, 0x23d, lbl_8048869B + 0x445);
         }
-        *(void **)(self + 4) = pObj;
+        o->p04 = pObj;
         break;
     default:
         break;
