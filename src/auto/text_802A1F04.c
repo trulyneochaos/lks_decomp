@@ -28,7 +28,7 @@ extern int fn_8010DA00(char *buffer);
 extern void *fn_8008B3B8(void);
 extern void fn_800A225C(void *p);
 extern int fn_800A224C(void *p);
-extern int fn_8010D9B8(char *buf, int a);
+extern int fn_8010D9B8(char *buf, short a);
 extern char *fn_8010A914(void *self, int i);
 extern void fn_8010D53C(void *self, void *a, int b);
 extern void fn_80059AB4(void);
