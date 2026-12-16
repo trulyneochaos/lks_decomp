@@ -12,7 +12,6 @@ extern char *lbl_80474998[6];
 typedef struct Parser {
     u8 pad0[4];
     s32 state;
-    u8 pad8[4];
     s32 sum;
     u8 *ptr;
     u8 pad18;
@@ -27,11 +26,13 @@ int fn_8020EA58(Parser *p, u8 *s)
     s32 i;
     s32 found = 0;
     char **t;
+    char *cp;
+    u8 *q;
 
     if (p->ptr == s)
         return 0;
     p->ptr = s;
-    n = (s[0] >> 7) + 1;
+    n = ((s[0] >> 7) & 1) + 1;
     if ((u32)(n - 1) <= 1) {
         if ((s8)s[0] == 0) {
             p->state = 3;
@@ -49,9 +50,13 @@ int fn_8020EA58(Parser *p, u8 *s)
             }
         }
     } else {
+        char *arr[3];
         t = lbl_80474998;
+        for (i = 0; i < 3; i++)
+            arr[i] = t[i * 2];
         for (i = 0; i < 3; i++) {
-            if ((s8)s[0] == *t[i * 2] && (s8)s[1] == *(t[i * 2] + 1)) {
+            cp = arr[i];
+            if ((s8)s[0] == cp[0] && (s8)s[1] == cp[1]) {
                 found = 1;
                 break;
             }
@@ -66,8 +71,11 @@ int fn_8020EA58(Parser *p, u8 *s)
         p->pad1a = 0;
         p->pad19 = 0;
         p->pad18 = 0;
-        for (i = 0; i < n; i++)
-            p->sum += s[i];
+        q = s;
+        if (n > 0) {
+            for (i = 0; i < n; i++)
+                p->sum += *q++;
+        }
         p->sum %= 6;
     } else if (p->state == 1) {
         if (found)
@@ -79,9 +87,5 @@ int fn_8020EA58(Parser *p, u8 *s)
     return n;
 
 check_line:
-    if ((s8)s[0] == 0xd)
-        goto check_line2;
-    return 1;
-check_line2:
     return 1;
 }
