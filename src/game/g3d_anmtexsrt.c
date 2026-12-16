@@ -303,8 +303,11 @@ extern "C" void *fn_80306134(AnmTexSrt_G3dObj *self, const char *name);
 
 // --- auto/text_803063C0.c
 #pragma push
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
 extern char lbl_804AE548[];
+#pragma cplusplus reset
 #pragma pop
 
 // --- auto/text_803066F8.c
@@ -1033,21 +1036,26 @@ void fn_80309E14(unsigned char *self, void *out, unsigned int ret)
                 unsigned char *p = (unsigned char *)((char *)out + off);
                 int e;
                 float s;
+                float a;
                 fn_803119D0(v, 1, p + 0xc, n & 0xf);
                 lm = fn_800A8D58(v[0]);
                 if (lbl_8055E3D0 > lm)
                     lm = lbl_8055E3D0;
-                lm = fn_800A8D58(1.0f / (1.0f / lm));
-                if (fn_800A8D58(v[1]) > lm)
-                    lm = fn_800A8D58(v[1]);
-                if (fn_800A8D58(v[3]) > lm)
-                    lm = fn_800A8D58(v[3]);
-                if (fn_800A8D58(v[4]) > lm)
-                    lm = fn_800A8D58(v[4]);
-                if (fn_800A8D58(v[5]) > lm)
-                    lm = fn_800A8D58(v[5]);
-                if (fn_800A8D58(v[7]) > lm)
-                    lm = fn_800A8D58(v[7]);
+                a = fn_800A8D58(v[1]);
+                if (lm < a)
+                    lm = a;
+                a = fn_800A8D58(v[3]);
+                if (lm < a)
+                    lm = a;
+                a = fn_800A8D58(v[4]);
+                if (lm < a)
+                    lm = a;
+                a = fn_800A8D58(v[5]);
+                if (lm < a)
+                    lm = a;
+                a = fn_800A8D58(v[7]);
+                if (lm < a)
+                    lm = a;
                 {
                     union { float f; unsigned int u; } uv;
                     uv.f = lm;
