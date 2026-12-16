@@ -2402,6 +2402,11 @@ void __AXOutInitDSP(void)
 }
 
 extern char lbl_804FA520[];
+typedef struct _AXPROFILE { long long f0; long long f1; long long f2; long long f3; long long f4; long long f5; int numVoices; int pad; } AXPROFILE;
+void DSPSendMailToDSP(unsigned int value);
+unsigned int DSPCheckMailToDSP(void);
+void __AXSyncPBs(unsigned int baseCycles);
+void __AXProcessAux(void);
 void __AXOutInitDSP(void);
 unsigned int AIRegisterDMACallback(unsigned int);
 void fn_803B7284(void);
