@@ -8,8 +8,6 @@ extern unsigned long fn_800604D0(void);
 extern unsigned short fn_80230F94(void *);
 extern void fn_8016CA84(unsigned long, unsigned short, int);
 extern unsigned long fn_802A62CC(void);
-extern unsigned short fn_802A63AC(unsigned long, unsigned long);
-extern unsigned short fn_802A634C(unsigned long, unsigned long);
 extern void *fn_8017FA20(void);
 extern void fn_8017FFCC(void *, unsigned short, int);
 extern void *fn_800AEE70(void);
