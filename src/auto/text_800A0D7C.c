@@ -12,6 +12,10 @@ typedef float v2sfx __attribute__((mode(V2SF)));
 #pragma pop
 typedef float v2sf __attribute__((vector_size(8)));
 typedef float f32x2 __attribute__((vector_size(8)));
+static inline f32x2 sub_pair(f32x2 a, f32x2 b)
+{
+    return a - b;
+}
 static inline void PSVECSubtract(V *out, const V *a, const V *b)
 {
     v2sf xy = ((const v2sf *)&a->x)[0];
