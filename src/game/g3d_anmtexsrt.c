@@ -953,7 +953,7 @@ static inline int IsValidPtr(const void *p)
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
-extern "C" void fn_8032F1E0(void *self, void *r, float f);
+extern "C" void fn_8032F1E0(void *self, void *r, int i, float f);
 #pragma cplusplus reset
 #pragma inline_depth off
 static inline int IsValidPtrIf3(const void *p)
