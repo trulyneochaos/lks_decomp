@@ -18,7 +18,6 @@ static inline void vadd(void *o, const void *a, const void *b)
 static inline void vsub(void *o, const void *a, const void *b)
 {
     *(v2sfps *)o = *(const v2sfps *)a - *(const v2sfps *)b;
-    *((float *)o + 1) = *((const float *)a + 2) * 0.0f + *((const float *)o + 1);
     *((float *)o + 2) = *((const float *)a + 2) - *((const float *)b + 2);
 }
 static inline void vscale(void *o, const void *a, float s)
