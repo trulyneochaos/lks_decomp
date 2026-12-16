@@ -20,6 +20,7 @@ extern "C" void fn_80090B8C(void *out, void *a, void *b, void *c);
 #pragma cplusplus on
 #pragma global_optimizer off
 #pragma optimize_for_size on
+#pragma use_lmw_stmw on
 extern "C" int fn_801CFC80(char *p, int param_2)
 {
     float v0[3];
@@ -28,8 +29,9 @@ extern "C" int fn_801CFC80(char *p, int param_2)
     char out[0x40];
     void *obj;
     int i;
+    void **lp;
 
-    void **lp = (void **)lbl_8055797C;
+    lp = (void **)lbl_8055797C;
     if (lbl_8055797C == 0) {
         *(unsigned char *)((char *)lp[1] + 0x178) = 0;
         *(int *)((char *)lp[1] + 0x184) = 1;
@@ -79,8 +81,6 @@ extern "C" int fn_801CFC80(char *p, int param_2)
         v0[3] = lbl_8055BD80;
     }
     return 1;
-fail:
-    return 0;
 }
 #pragma global_optimizer reset
 #pragma cplusplus reset
