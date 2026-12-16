@@ -22,6 +22,10 @@ typedef struct {
     float x, y, z;
 } Vec3;
 
+typedef struct {
+    void *a, *b, *c;
+} Blob3;
+
 void fn_8011AE90(char *self)
 {
     void *obj;
