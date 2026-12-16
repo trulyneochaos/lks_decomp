@@ -87,6 +87,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(u32, const char *file, int line, const ch
 extern char lbl_8049719D[];
 extern char lbl_8049717D[];
 extern char lbl_8049736D[];
+extern char lbl_8049717E[];
 
 extern const f32 lbl_8055CB10;
 
