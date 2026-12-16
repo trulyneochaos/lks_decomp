@@ -99,18 +99,15 @@ void *fn_80086AEC(void *out, int arg, int *params, int type)
         fn_80308420(*(void **)arg, &entry->unk14, &a2, &c2, 0);
         entry->unk18 = 0;
     }
-    if (*(void **)params == 0) {
-        k = 0;
-        goto call;
+    if (*(void **)params != 0) {
+        k = *(int *)(arg + 4);
+        entry->unk18 = k;
+        ((struct AnimVT *)entry->vtable)->fn12(*(void **)params, &k);
+        if (k == 0) {
+            OSReport(lbl_80460BE4 + 0x9c, lbl_80498A70);
+            return 0;
+        }
     }
-    k = *(int *)(arg + 4);
-    entry->unk18 = k;
-    ((struct AnimVT *)entry->vtable)->fn12(*(void **)params, &k);
-    if (k == 0) {
-        OSReport(lbl_80460BE4 + 0x9c, lbl_80498A70);
-        return 0;
-    }
-call:
     if (*(void **)params == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80498B70, 0x26, lbl_80498B54, lbl_80498B44, lbl_80555150);
     src = (char *)*(void **)params + *(int *)((char *)*(void **)params + 0x18);
@@ -121,6 +118,7 @@ call:
         return 0;
     }
     entry->unk14 = *(int *)(arg + 4);
+    if (*(void **)params == 0 || 1) { }
     if (*(int *)(arg + 8) != 0) {
         int c = *(int *)(arg + 8);
         if (fn_80073314((void *)c, *(void **)arg) == 0) {
