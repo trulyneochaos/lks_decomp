@@ -14,6 +14,16 @@ typedef struct {
     unsigned char unk_18000;
 } Obj80223F4C;
 
+typedef struct {
+    int (*start)(void *);
+    int (*destroy)(void *);
+    void *list1;
+    void *list2;
+    void *list3;
+    void *list4;
+    void (*func14)(void *);
+} Vtbl80223F4C;
+
 extern int OSIsThreadTerminated(void *);
 extern int fn_803A3210(void);
 extern int OSCreateThread(void *, void *, void *, void *, unsigned long, int, unsigned short);
@@ -70,8 +80,8 @@ int fn_80223F4C(unsigned char *self)
     int terminate;
     int n;
 
-    if (!fn_8006EE14(lbl_804D6FBC))
-        return 0;
+    if (fn_8006EE14(lbl_804D6FBC) == 0)
+        goto out;
     terminate = 0;
     if (self[0x18000] == 0) {
         terminate = OSIsThreadTerminated(self + 0x48) == 0;
@@ -82,67 +92,65 @@ int fn_80223F4C(unsigned char *self)
         terminate = 1;
     }
     if (!terminate)
-        return 0;
+        goto out;
     *(int *)(self + 0x364) = 2;
     n = (unsigned char)(self[0x3c] + 1);
     self[0x3c] = n;
     if (n == 3) {
         *(int *)(self + 0x14) = 5;
-        return 0;
+        goto out;
     }
-    if (n == 4) {
+    if ((unsigned int)n == 4) {
         fn_801669A8(fn_80166698(), 0x45, 0);
         fn_801669A8(fn_80166698(), 0x46, 0);
         fn_801669A8(fn_80166698(), 0x47, 0);
         fn_801669A8(fn_80166698(), 0x48, 0);
         fn_801668E8(fn_80166698());
         fn_801666A0();
-        if (self[0x18000] != 0) {
-            if (self[0x18000] != 1) {
-                n = *(int *)(self + 0x360);
-                *(int *)(self + 0x364) = 0;
-                if (n != 0) {
-                    ((void (*)(void *))((char *)*(void **)(self + 0x38) + 0x14))(*(void **)(self + 0x38));
-                }
-                n = ((int (*)(void *))((char *)*(void **)(self + 0x38) + 0xc))(*(void **)(self + 0x38));
-                *(int *)(self + 0x360) = n;
-                if (!OSCreateThread((void *)(self + 0x48 + n), fn_802242CC, self, (void *)n, 0x1000, 1, 2)) {
-                    *(int *)(self + 0x364) = 3;
-                } else {
-                    OSResumeThread(self + 0x48 + n);
-                }
-            }
+        if (self[0x18000] == 0 || self[0x18000] == 1)
+            goto skip;
+        n = *(int *)(self + 0x360);
+        *(int *)(self + 0x364) = 0;
+        if (n != 0) {
+            ((void (*)(void *))((char *)*(void **)(self + 0x38) + 0x14))(*(void **)(self + 0x38));
         }
+        n = ((int (*)(void *))((char *)*(void **)(self + 0x38) + 0xc))(*(void **)(self + 0x38));
+        *(int *)(self + 0x360) = n;
+        if (!OSCreateThread((void *)(self + 0x48 + n), fn_802242CC, self, (void *)n, 0x1000, 1, 2)) {
+            *(int *)(self + 0x364) = 3;
+        } else {
+            OSResumeThread(self + 0x48 + n);
+        }
+    skip:
         *(int *)(self + 0x14) = 4;
-        return 0;
+        goto out;
     }
     if (n > 4) {
         *(int *)(self + 0x14) = 0;
         return 1;
     }
     *(int *)(self + 0x14) = 1;
-    if (self[0x18000] != 0) {
-        if (self[0x18000] != 1) {
-            n = *(int *)(self + 0x360);
-            *(int *)(self + 0x364) = 0;
-            if (n != 0) {
-                ((void (*)(void *))((char *)*(void **)(self + 0x38) + 0x14))(*(void **)(self + 0x38));
-            }
-            n = ((int (*)(void *))((char *)*(void **)(self + 0x38) + 0xc))(*(void **)(self + 0x38));
-            *(int *)(self + 0x360) = n;
-            if (!OSCreateThread((void *)(self + 0x48 + n), fn_802242CC, self, (void *)n, 0x1000, 1, 2)) {
-                *(int *)(self + 0x364) = 3;
-            } else {
-                OSResumeThread(self + 0x48 + n);
-            }
+    if (self[0x18000] != 0 && self[0x18000] != 1) {
+        n = *(int *)(self + 0x360);
+        *(int *)(self + 0x364) = 0;
+        if (n != 0) {
+            ((void (*)(void *))((char *)*(void **)(self + 0x38) + 0x14))(*(void **)(self + 0x38));
+        }
+        n = ((int (*)(void *))((char *)*(void **)(self + 0x38) + 0xc))(*(void **)(self + 0x38));
+        *(int *)(self + 0x360) = n;
+        if (!OSCreateThread((void *)(self + 0x48 + n), fn_802242CC, self, (void *)n, 0x1000, 1, 2)) {
+            *(int *)(self + 0x364) = 3;
+        } else {
+            OSResumeThread(self + 0x48 + n);
         }
     }
     if (fn_80166698() == 0)
-        return 0;
+        goto out;
     n = fn_80166CB8(fn_80166698(), self[0x3c] + 0x46);
     if (n != 0) {
         fn_80164C74((void *)n, 0, lbl_8055C6FC);
     }
     fn_80223C98(self);
+out:
     return 0;
 }
