@@ -58,13 +58,12 @@ static const char lbl_804AD084_img[] = "GetKingdomPlanElementImageType";
 
 #pragma optimize_for_size on
 extern "C" void* memset(void*, int, unsigned long);
-#pragma push
-#pragma inline off
+#pragma force_active on
 CDPMenuKingdomPlanDataBase::CDPMenuKingdomPlanDataBase()
 {
-	memset(this, 0, 0x24);
+	memset((void*)this, 0, 36U);
 }
-#pragma pop
+#pragma force_active reset
 int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 {
 	if (file == 0) {
@@ -107,16 +106,18 @@ int CDPMenuKingdomPlanDataBase::SetDBFile(char* file, int size)
 	pack.~CPackInfo();
 	return 1;
 }
-#pragma inline off
-#pragma optimize_for_size on
-extern "C" int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
+#pragma force_active on
+int CDPMenuKingdomPlanDataBase::GetAreaNameFile()
 {
 	return fn_8029F028(mListName);
 }
+#pragma dont_inline on
 char* CDPMenuKingdomPlanDataBase::GetListName(int index)
 {
-	return fn_8029EFA4(index, mListName);
+	char *result = fn_8029EFA4(index, mListName);
+	return result;
 }
+#pragma dont_inline reset
 char* CDPMenuKingdomPlanDataBase::GetListText(int index)
 {
 	return fn_8029EFA4(index, mListText);
@@ -176,10 +177,12 @@ int CDPMenuKingdomPlanDataBase::GetKingsomPlanElementNameType(int index, int typ
 	return 0;
 }
 
+#pragma push
+#pragma name_mangling off
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma push
-#pragma name_mangling on
+#pragma name_mangling off
 int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int type)
 {
 	int elemNum = 0;
@@ -187,7 +190,7 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 
 	for (;;) {
 		int count = mValCount;
-		if (!(elemIndex < count)) { break; }
+		if (!(elemIndex < count)) break;
 		if (!(elemNum < (unsigned int)index)) {
 			OSReport(lbl_80485864 + 0xc1, lbl_80485864 + 0x66, (const char*)lbl_80485858, count, elemIndex);
 			elemIndex = 0;
@@ -200,9 +203,10 @@ int CDPMenuKingdomPlanDataBase::GetKingdomPlanElementTextType(int index, int typ
 		}
 		elemIndex++;
 	}
-	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084_img, index, type);
+	OSReport(lbl_80485864 + 0xf1, lbl_80485864 + 0x66, 0x125, lbl_804AD084, index, type);
 	return 0;
 }
+#pragma pop
 extern "C" int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type);
 int GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii(CDPMenuKingdomPlanDataBase* self, int index, int type)
 {
