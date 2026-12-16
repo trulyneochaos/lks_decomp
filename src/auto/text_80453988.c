@@ -310,28 +310,28 @@ extern float fn_80457CCC(void *obj);
 #pragma cplusplus on
 extern "C" double __fsel(double, double, double);
 #pragma fp_contract off
-int fn_80453B08(void* unused, float* out, int cmd, float* args)
+int fn_80453B08(void *unused, float *out, int cmd, float *args)
 {
-    char* a;
-    char* b;
+    char *a;
+    char *b;
     float f, t, step, x0, x1, hi, e, base;
     double ratio;
     int n;
 
     switch (cmd) {
     case 10:
-        a = *(char**)args;
-        out[2] = *(float*)(a + 0x2c);
-        out[1] = *(float*)(a + 0x30);
-        b = *(char**)args;
+        a = *(char **)args;
+        out[2] = *(float *)(a + 0x2c);
+        out[1] = *(float *)(a + 0x30);
+        b = *(char **)args;
         f = args[2];
-        t = *(float*)(b + 0x30);
+        t = *(float *)(b + 0x30);
         t = t + fn_80457CCC(b);
-        *(float*)(b + 0x2c) = f;
-        *(float*)(b + 0x30) = t;
-        out[0] = *(float*)(a + 0x2c);
-        base = *(float*)(a + 0x30);
-        e = base + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void**)args);
+        *(float *)(b + 0x2c) = f;
+        *(float *)(b + 0x30) = t;
+        out[0] = *(float *)(a + 0x2c);
+        base = *(float *)(a + 0x30);
+        e = base + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
         {
             float x = out[0];
             float y = out[1];
@@ -343,23 +343,23 @@ int fn_80453B08(void* unused, float* out, int cmd, float* args)
         }
         return 3;
     case 9:
-        a = *(char**)args;
-        out[0] = *(float*)(a + 0x2c);
-        b = *(char**)args;
-        n = *(int*)(b + 0x58);
+        a = *(char **)args;
+        out[0] = *(float *)(a + 0x2c);
+        b = *(char **)args;
+        n = *(int *)(b + 0x58);
         if (n > 0) {
-            if (*(unsigned char*)(b + 0x43) != 0) {
-                step = *(float*)(b + 0x44);
+            if (*(unsigned char *)(b + 0x43) != 0) {
+                step = *(float *)(b + 0x44);
             } else {
                 step = GetFontWidth__Q34nw4r2ut10CharWriterCFv(b);
             }
             step = (float)n * step;
-            f = (*(float*)(b + 0x2c) - args[2]) / step;
+            f = (*(float *)(b + 0x2c) - args[2]) / step;
             f = (float)((int)f + 1);
-            *(float*)(b + 0x2c) = args[2] + step * f;
+            *(float *)(b + 0x2c) = args[2] + step * f;
         }
-        out[2] = *(float*)(a + 0x2c);
-        out[1] = *(float*)(a + 0x30);
+        out[2] = *(float *)(a + 0x2c);
+        out[1] = *(float *)(a + 0x30);
         e = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
         {
             float x = out[0];
@@ -397,12 +397,13 @@ typedef struct {
 extern float fn_8045A0DC(void *obj);
 extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
+#pragma cplusplus on
 #pragma fp_contract off
 int fn_80453E70(void *unused, float *out, int cmd, float *args)
 {
     unsigned char *a;
     unsigned char *b;
-    float t, z, w, x, e;
+    float t, z, w, x, e, h;
     int n;
 
     switch (cmd) {
@@ -411,24 +412,27 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         out[2] = *(float *)(a + 0x2c);
         out[1] = *(float *)(a + 0x30);
         b = *(unsigned char **)args;
-        t = args[2];
         z = *(float *)(b + 0x30);
+        t = args[2];
         w = z + fn_8045A0DC(b);
+        *(float *)(b + 0x2c) = args[2];
         *(float *)(b + 0x2c) = t;
         *(float *)(b + 0x30) = w;
         out[0] = *(float *)(a + 0x2c);
         e = *(float *)(a + 0x30);
-        x = e + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
+        h = e + GetFontHeight__Q34nw4r2ut10CharWriterCFv(*(void **)args);
         {
-            float f1 = out[1];
-            float f2 = out[0];
-            float f3 = out[2];
-            float f4 = x - f1;
-            float f5 = f3 - f2;
-            out[1] = __fsel(f4, f1, x);
-            out[0] = __fsel(f5, f2, f3);
-            out[2] = __fsel(f5, f3, f2);
-            out[3] = __fsel(f4, x, f1);
+            float v = out[1];
+            float u = out[0];
+            float r = out[2];
+            float dh = h - v;
+            float dw = r - u;
+            float n1 = h - dh;
+            float n2 = r - dw;
+            out[1] = (dh >= 0.0f) ? v : h;
+            out[0] = (dw >= 0.0f) ? u : r;
+            out[2] = (dw >= 0.0f) ? r : u;
+            out[3] = (dh >= 0.0f) ? h : v;
         }
         return 3;
     case 9:
@@ -448,23 +452,27 @@ int fn_80453E70(void *unused, float *out, int cmd, float *args)
         }
         out[2] = *(float *)(a + 0x2c);
         out[1] = *(float *)(a + 0x30);
-        e = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
+        h = out[1] + GetFontHeight__Q34nw4r2ut10CharWriterCFv(a);
         {
-            float f2 = out[1];
-            float f6 = out[0];
-            float f4 = out[2];
-            float f0 = e;
-            float f1 = f4 - f6;
-            float f3 = e - f2;
-            out[0] = __fsel(f1, f6, f4);
-            out[2] = __fsel(f1, f4, f6);
-            out[1] = __fsel(f3, f2, e);
-            out[3] = __fsel(f3, e, f2);
+            float v = out[1];
+            float u = out[0];
+            float r = out[2];
+            float dh = h - v;
+            float dw = r - u;
+            out[0] = (dw >= 0.0f) ? u : r;
+            out[2] = (dw >= 0.0f) ? r : u;
+            out[1] = (dh >= 0.0f) ? v : h;
+            out[3] = (dh >= 0.0f) ? h : v;
         }
         return 1;
     }
     return 0;
 }
+#pragma fp_contract reset
+#pragma cplusplus reset
+#pragma push
+#pragma optimize_for_size on
+#pragma fp_contract off
 int fn_80454058(void)
 {
     return 0x0;
