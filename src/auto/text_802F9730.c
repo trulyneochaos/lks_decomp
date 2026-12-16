@@ -34,7 +34,9 @@ static inline int IsValidAnmObjChr(void *p)
         e = 0;
     if ((v & 0x0003FFFF) == 0x2000)
         f = 0;
-    if (a && b && c && d && e && f && g)
+    if (!(a && b && c && d && e && f && g))
+        return 0;
+    if (!(a && b && c && d && e && f && g))
         return 0;
     return 0;
 }
