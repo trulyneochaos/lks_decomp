@@ -330,6 +330,7 @@ void __AXSPBInit(void);
 void __AXAuxInit(void);
 void __AXClInit(void);
 void __AXOutInit(int);
+extern char lbl_804FA520[];
 extern void __AXSyncPBs(unsigned int baseCycles);
 extern void __AXServiceVPB(void* vpb);
 extern void __AXPrintStudio(void);
