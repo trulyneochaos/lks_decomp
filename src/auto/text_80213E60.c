@@ -22,7 +22,7 @@ extern void fn_80059AB4(void);
 extern void fn_8005DC08(void);
 extern int fn_80271B5C(void *, int, int, int, int, int, int);
 extern unsigned char fn_801A2048(void *);
-extern int fn_80341E84(void *);
+extern unsigned int fn_80341E84(void *);
 extern void fn_80341D68(void *);
 extern void fn_802EE2D8(void);
 extern int fn_801ABD14(void);
