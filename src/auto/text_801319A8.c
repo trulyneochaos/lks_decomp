@@ -11,14 +11,85 @@ int fn_801319A8(int unused, char *a, char *b)
     }
     return 1;
 }
-char *fn_80131A44(int c, char *p)
+
+char *fn_801319E4(int c, char *p)
 {
+    int t;
+    int d;
+
     while (c != 0xa) {
-        p = p + (1 + ((c >> 7) & 1));
-        c = *(unsigned char *)p;
+        d = ((c >> 7) & 1) + 1;
+        p += d;
+        d = *(unsigned char *)p;
+        c = (signed char)d;
+        if (c == ' ') {
+            t = 1;
+        } else if (c == '\t') {
+            t = 1;
+        } else {
+            t = c == '\r';
+        }
+        if (t)
+            c = (signed char)d;
+    }
+    return p;
+}
+
+char *fn_80131A44(int ch, char *p)
+{
+    int d;
+    int i;
+
+    while (ch != 0xa) {
+        i = (ch >> 7) & 1;
+        p = p + i;
+        d = *(unsigned char *)(p + 1);
+        p = p + 1;
+        ch = d;
     }
     return p + 1;
 }
+
+
+char *fn_80131A44(int ch, char *p);
+char *fn_80131A68(int c, char *p, char *q)
+{
+    int t;
+    int d;
+
+    d = ((c >> 7) & 1) + 1;
+    p += d;
+    d = *(unsigned char *)p;
+    c = (signed char)d;
+    if (c == ' ') {
+        t = 1;
+    } else if (c == '\t') {
+        t = 1;
+    } else {
+        t = c == '\r';
+    }
+    if (t)
+        c = (signed char)d;
+    if (c == 0xa)
+        return p;
+    d = ((c >> 7) & 1) + 1;
+    p += d;
+    d = *(unsigned char *)p;
+    c = (signed char)d;
+    if (c == ' ') {
+        t = 1;
+    } else if (c == '\t') {
+        t = 1;
+    } else {
+        t = c == '\r';
+    }
+    if (t)
+        c = (signed char)d;
+    if (c == 0xa)
+        return p;
+    return q;
+}
+
 #pragma optimize_for_size reset
 void fn_80131CA0(void)
 {
