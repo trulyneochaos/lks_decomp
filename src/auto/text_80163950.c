@@ -87,7 +87,7 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         return 0;
     }
     fn_803C9B60(*(void **)((char *)self + 0x10));
-    if (((Object80163950 *)r)->slot0C(vt, out, (void *)0) == 0) {
+    if (((Object80163950B *)r)->slot0C(vt, (void *)0) == 0) {
         OSReport(lbl_80468528 + 0x11f, 0x8c, lbl_804A24D0, name, out);
         return 0;
     }
