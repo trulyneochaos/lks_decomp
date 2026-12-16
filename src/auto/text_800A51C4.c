@@ -35,6 +35,8 @@ typedef struct {
 typedef struct {
     int unk0;
     char *unk4;
+    char *unk8;
+    char padc[0x14];
 } SubRef;
 
 typedef struct {
@@ -67,25 +69,30 @@ extern void fn_800A371C(void *, int, int);
 
 int fn_800A51C4(void *a, Out *o, char *src, void *heap)
 {
-    Src *s;
-    int i, k;
     int eoff = 0;
-    Sub *e;
-    int n, n2;
-    void *mem;
+    int j;
+    char *exp;
+    Src *s;
+    unsigned int i;
+    int n2;
     SubRef *e2;
+    void *mem;
+    int n;
+    Sub *e;
     int zero = 0;
 
     if (fn_80090AD4(src, lbl_80461830) != 0) {
         return 0;
     }
-    o->unk10 = src;
-    o->unk8 = (int *)(src + 0x40);
+    o->unk2bc = src;
+    exp = src + 0x40;
+    o->unk2c0 = exp;
+    o->unk8 = src;
     o->sub = 0;
-    n = *(int *)(src + 0x40);
+    n = *(int *)exp;
     mem = fn_8007342C(n * 0x54 + 0x10, heap);
     if (mem != 0) {
-        mem = __construct_new_array(0, fn_800A384C, fn_800A3874, 0x54, n);
+        mem = __construct_new_array(mem, fn_800A384C, fn_800A3874, 0x54, n);
     }
     fn_8007351C(mem, heap);
     fn_803C7660(0, 0, 0);
@@ -93,8 +100,8 @@ int fn_800A51C4(void *a, Out *o, char *src, void *heap)
     if (mem == 0) {
         return 0;
     }
-    s = (Src *)(src + *(int *)(src + 0x44));
-    for (i = 0; i < n; i++) {
+    s = (Src *)(src + *(int *)(exp + 4));
+    for (i = 0; i < *(unsigned int *)exp; i++) {
         e = (Sub *)((char *)o->sub + eoff);
         e->name = (char *)s;
         e->unk48 = lbl_80559270;
@@ -102,24 +109,20 @@ int fn_800A51C4(void *a, Out *o, char *src, void *heap)
         if (s->unk70 != 0) {
             e->unk8 = src + s->unk74;
             e->unkc = src + s->unk2c;
-            e->f10[0] = s->f30;
-            e->f20[0] = s->f34;
-            e->f30[0] = s->f38;
-            s++;
-            e->f10[1] = s->f30;
-            e->f20[1] = s->f34;
-            e->f30[1] = s->f38;
-            s++;
-            e->f10[2] = s->f30;
-            e->f20[2] = s->f34;
-            e->f30[2] = s->f38;
-            s++;
-            e->f10[3] = s->f30;
-            e->f20[3] = s->f34;
-            e->f30[3] = s->f38;
-            s -= 4;
-            for (k = 0; k < (unsigned)s->unk70; k++) {
-                float *f = (float *)(e->unk8 + k * 0x10);
+            e->f10[0] = *(float *)((char *)s + 0x30);
+            e->f20[0] = *(float *)((char *)s + 0x34);
+            e->f30[0] = *(float *)((char *)s + 0x38);
+            e->f10[1] = *(float *)((char *)s + 0x40);
+            e->f20[1] = *(float *)((char *)s + 0x44);
+            e->f30[1] = *(float *)((char *)s + 0x48);
+            e->f10[2] = *(float *)((char *)s + 0x50);
+            e->f20[2] = *(float *)((char *)s + 0x54);
+            e->f30[2] = *(float *)((char *)s + 0x58);
+            e->f10[3] = *(float *)((char *)s + 0x60);
+            e->f20[3] = *(float *)((char *)s + 0x64);
+            e->f30[3] = *(float *)((char *)s + 0x68);
+            for (j = 0; j < (unsigned)s->unk70; j++) {
+                float *f = (float *)(e->unk8 + j * 0x10);
                 float v0, v1, v2;
                 v0 = __fabsf(f[0]);
                 v1 = __fabsf(f[1]);
@@ -129,24 +132,22 @@ int fn_800A51C4(void *a, Out *o, char *src, void *heap)
                 if (v2 > e->unk48) e->unk48 = v2;
             }
             if (s->unk7c != 0) {
-                SubRef *t;
                 e->unk40 = src + s->unk7c;
-                t = (SubRef *)e->unk40;
-                n2 = t->unk0;
-                e2 = (SubRef *)(src + (int)t->unk4);
+                n2 = *(int *)e->unk40;
+                e2 = (SubRef *)(src + *(int *)(e->unk40 + 4));
                 mem = fn_8007342C(n2 * 0x20 + 0x10, heap);
                 if (mem != 0) {
-                    mem = __construct_new_array(0, fn_800A3C08, fn_800A3C3C, 0x20, n2);
+                    mem = __construct_new_array(mem, fn_800A3C08, fn_800A3C3C, 0x20, n2);
                 }
                 fn_8007351C(mem, heap);
                 fn_803C7660(0, 0, 0);
-                e->unk44 = mem;
-                for (k = 0; k < (unsigned)n2; k++) {
-                    int id = e2[k].unk0;
+                e->unk44 = (char *)mem;
+                for (j = 0; j < (unsigned)n2; j++) {
+                    int id = e2[j].unk0;
                     if (id != 0) {
-                        SubRef *p = (SubRef *)((char *)e->unk44 + k * 0x20);
+                        SubRef *p = (SubRef *)(e->unk44 + j * 0x20);
                         p->unk4 = src + id;
-                        fn_800A557C(a, (char *)p, (char *)&zero, &zero, src, heap, 0, 0, 0);
+                        fn_800A557C(a, (char *)p, (char *)&zero, 0, src, heap, 0, 0, 0);
                     }
                 }
             } else {
@@ -157,7 +158,7 @@ int fn_800A51C4(void *a, Out *o, char *src, void *heap)
             e->unkc = 0;
             e->unk44 = 0;
         }
-        s++;
+        s = (Src *)((char *)s + 0xa0);
         eoff += 0x54;
     }
     fn_800A371C(o, 0, 1);
