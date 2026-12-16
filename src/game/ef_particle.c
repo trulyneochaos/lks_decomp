@@ -17,7 +17,7 @@
 typedef struct {
     unsigned char unk_00[0xc8];
     void *unk_c8;
-    unsigned char unk_cc[0xc8 + 0x20];
+    unsigned char unk_cc[0x20];
     signed char unk_99;
     unsigned char unk_9a[0x42];
     unsigned short unk_dc;
