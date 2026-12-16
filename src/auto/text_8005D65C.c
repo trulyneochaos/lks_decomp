@@ -186,3 +186,5 @@ extern long long OSGetTime(void);
 extern void OSCreateAlarm(void *);
 extern void OSSetPeriodicAlarm(void *, void *, int, unsigned int, unsigned int);
 extern int fn_80073194(void *);
+extern int fn_80078288(void);
+extern void fn_8007828C(int);
