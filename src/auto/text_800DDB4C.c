@@ -37,4 +37,7 @@ struct Vtbl800DDB4C {
     void (*v08)(void *);
     void (*v09)(void *);
     void (*v0A)(void *, char *, int);
+    char pad2[0x58];
+    int (*v14)(void *);
+    // (the rest of the vtable is unused here)
 };
