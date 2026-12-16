@@ -17,16 +17,15 @@ int fn_80156BB4();
 #pragma optimization_level 4
 int fn_801785A4(int *args, int count) {
     int mgr, ctx, id, entry, result, valid;
-    char buf[72];
-    ArgumentTypeNames types;
     if (count != 2) return 0;
     mgr = fn_80156A98();
     ctx = fn_80186BE4(mgr);
     if (args[2] == 0) {
         id = args[3];
     } else {
-        types = lbl_8046D4C0;
-        sprintf(buf, lbl_8049D6D8, types.names[args[2]]);
+        char buf[72];
+        ArgumentTypeNames types = lbl_8046D4C0;
+        sprintf(buf, lbl_8049D6D8, types.names[args[2]], types.names[0]);
         if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
