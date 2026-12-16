@@ -235,7 +235,6 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
             goto next;
 
         mtx = fn_80337BC0(self, (unk[1] << 8) | unk[2]);
-        (void)u;
         if (mtx == 0)
             Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C, &lbl_80554F0C, &lbl_80556B40);
         fn_80312284((char *)buf + 0x20, *(unsigned int *)((char *)unk + 4), *(unsigned int *)((char *)mtx + 0xc));
