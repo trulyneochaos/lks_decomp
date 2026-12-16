@@ -277,6 +277,13 @@ int fn_80293544(void* p, void* out)
     fn_80292CDC((char*)p + 0x4, out);
     return 1;
 }
+int fn_80293544_alt(void* p, void* out)
+{
+    if (*(unsigned int*)((char*)p + 0x4) == 0)
+        return 0;
+    fn_80292CDC((char*)p + 0x4, out);
+    return 1;
+}
 
 #pragma use_lmw_stmw on
 extern char lbl_804AA558[];
