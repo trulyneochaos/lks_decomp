@@ -3386,6 +3386,7 @@ void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask
 void *fn_80431BE0(unsigned char *obj);
 void *fn_80431CD0(unsigned char *obj, int owned);
 void *fn_80431CE0(unsigned char *obj);
+extern unsigned int lbl_80553FF0[];
 extern unsigned int lbl_80554210[];
 extern unsigned int lbl_80554220[];
 extern unsigned int lbl_804D1DE8[];
@@ -5992,9 +5993,10 @@ void fn_8043D39C(unsigned char *self, unsigned int group, unsigned char *pane, u
         case 'AP':
             {
                 int j;
+                float frame = *(float *)(self + 0x10);
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
+                    float v = (unsigned short)fn_8043CC14((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
                     *(float *)(out + 0x2c + *(unsigned char *)(k + 1) * 4) = v;
                 }
             }
@@ -6002,12 +6004,30 @@ void fn_8043D39C(unsigned char *self, unsigned int group, unsigned char *pane, u
         case 'RL':
             {
                 int j;
+                float frame = *(float *)(self + 0x10);
                 for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                     char *k = m + m8[j];
-                    unsigned int r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), *(float *)(self + 0x10));
+                    unsigned int r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
                     unsigned char b = out[0xcf];
                     b = (b & ~2u) | (((-r) | r) & 1) << 1;
                     out[0x48 + *(unsigned char *)(k + 1) * 4] = b;
+                }
+            }
+            break;
+        case 'RC':
+            {
+                int j;
+                unsigned char *t = *(unsigned char **)(out + 0x14);
+                float frame;
+                if (t == 0)
+                    break;
+                frame = *(float *)(self + 0x10);
+                for (j = 0; j < *(unsigned char *)(m + 4); j++) {
+                    char *k = m + m8[j];
+                    if (*(unsigned char *)(k + 1) == 0) {
+                        unsigned int r = fn_8043CB24((const StepKey *)(k + *(int *)(k + 8)), *(unsigned short *)(k + 4), frame);
+                        fn_80441A64(out, *(unsigned char *)k, (void *)(int)t[(*(unsigned int *)(out + 0x50) >> 28) * 4 + r]);
+                    }
                 }
             }
             break;
