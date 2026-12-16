@@ -10,6 +10,8 @@ extern float kp_err_dist_speed;
 extern float kp_ah_circle_radius;
 extern float kp_err_dist_min;
 extern float kp_dist_vv1_80558440;
+extern int kp_fs_fstick_min_805574F4;
+extern int kp_fs_fstick_max_805574F8;
 extern unsigned short kp_ah_circle_ct;
 typedef struct { float x; float y; } KVec2;
 typedef struct { unsigned char pad[8]; signed char flag; } KPADSlot;
@@ -3704,8 +3706,8 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
         if (pad[0x28] == 1 && (unsigned char)(pad[0x36] - 3) <= 2) {
             if (self[0x51e] != 0) {
                 self[0x51e] = 0;
-                out[0] = Vec2_0_80558438.x;
-                out[1] = Vec2_0_80558438.y;
+                *(unsigned int *)(out + 0) = *(unsigned int *)&Vec2_0_80558438;
+                *(unsigned int *)(out + 1) = *(unsigned int *)&lbl_8055843C;
                 out[4] = lbl_8055F7C0;
                 out[2] = lbl_8055F7C0;
                 out[3] = lbl_8055F7D0;
@@ -3713,16 +3715,16 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
                 out[6] = lbl_8055F7C0;
             }
             clamp_stick_cross(out, (signed char)pad[0x30], (signed char)pad[0x31],
-                              (int)kp_fs_fstick_min, (int)kp_fs_fstick_max);
+                              kp_fs_fstick_min, kp_fs_fstick_max);
         } else if (pad[0x28] == 2 && (unsigned char)(pad[0x36] - 6) <= 2) {
             if (self[0x51e] != 0) {
                 unsigned short t;
                 self[0x51e] = 0;
                 t = *(unsigned short *)(self + 0x4d0);
-                out[3] = Vec2_0_80558438.x;
-                out[4] = Vec2_0_80558438.y;
-                out[5] = Vec2_0_80558438.x;
-                out[6] = Vec2_0_80558438.y;
+                *(unsigned int *)(out + 3) = *(unsigned int *)&Vec2_0_80558438;
+                *(unsigned int *)(out + 4) = *(unsigned int *)&lbl_8055843C;
+                *(unsigned int *)(out + 5) = *(unsigned int *)&Vec2_0_80558438;
+                *(unsigned int *)(out + 6) = *(unsigned int *)&lbl_8055843C;
                 out[8] = lbl_8055F7C0;
                 out[7] = lbl_8055F7C0;
                 out[2] = 0.0f;
@@ -3733,10 +3735,10 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
             }
             clamp_stick_circle(out + 3, (short)*(unsigned short *)(pad + 0x2c),
                                (short)*(unsigned short *)(pad + 0x2e),
-                               (int)kp_cl_stick_min, (int)kp_cl_stick_max);
+                               kp_cl_stick_min, kp_cl_stick_max);
             clamp_stick_circle(out + 5, (short)*(unsigned short *)(pad + 0x30),
                                (short)*(unsigned short *)(pad + 0x32),
-                               (int)kp_cl_stick_min, (int)kp_cl_stick_max);
+                               kp_cl_stick_min, kp_cl_stick_max);
             if ((int)pad[0x34] <= kp_cl_trigger_min)
                 out[7] = lbl_8055F7C0;
             else if ((int)pad[0x34] >= kp_cl_trigger_max)
@@ -3756,8 +3758,8 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
         if (pad[0x28] == 1 && (unsigned char)(pad[0x36] - 3) <= 2) {
             if (self[0x51e] != 0) {
                 self[0x51e] = 0;
-                out[0] = Vec2_0_80558438.x;
-                out[1] = Vec2_0_80558438.y;
+                *(unsigned int *)(out + 0) = *(unsigned int *)&Vec2_0_80558438;
+                *(unsigned int *)(out + 1) = *(unsigned int *)&lbl_8055843C;
                 out[4] = lbl_8055F7C0;
                 out[2] = lbl_8055F7C0;
                 out[3] = lbl_8055F7D0;
@@ -3765,7 +3767,7 @@ void read_kpad_stick(unsigned char *self, unsigned char *pad)
                 out[6] = lbl_8055F7C0;
             }
             clamp_stick_circle(out, (signed char)pad[0x30], (signed char)pad[0x31],
-                               (int)kp_fs_fstick_min, (int)kp_fs_fstick_max);
+                               kp_fs_fstick_min, kp_fs_fstick_max);
         }
     }
 }
