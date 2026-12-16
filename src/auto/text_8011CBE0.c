@@ -19,3 +19,4 @@ void *fn_800EC4AC();
 extern "C" void fn_800EBB6C();
 extern "C" int fn_80341FA8();
 extern "C" float PSVECMag();
+struct VT { void *f[256]; };
