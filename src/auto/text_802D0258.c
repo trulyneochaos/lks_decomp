@@ -12,11 +12,11 @@ typedef struct { char *ptr; } Cursor;
 static inline int IsValidPtrSet(const void *p)
 {
     return !(((int)((unsigned int)p & 0xFF000000) == (int)0x80000000) ||
-             ((int)((unsigned int)p & 0xFF800000) == (int)0x7f000000) ||
-             ((int)((unsigned int)p & 0xF8000000) == (int)0x70000000) ||
-             ((int)((unsigned int)p & 0xFF000000) == (int)0x40000000) ||
-             ((int)((unsigned int)p & 0xFF800000) == (int)0x3f000000) ||
-             ((int)((unsigned int)p & 0xF8000000) == (int)0x30000000) ||
+             ((int)(((unsigned int)p & 0xFF800000) + 0x7f000000) == 0) ||
+             ((int)(((unsigned int)p & 0xF8000000) + 0x70000000) == 0) ||
+             ((int)(((unsigned int)p & 0xFF000000) + 0x40000000) == 0) ||
+             ((int)(((unsigned int)p & 0xFF800000) + 0x3f000000) == 0) ||
+             ((int)(((unsigned int)p & 0xF8000000) + 0x30000000) == 0) ||
              ((int)((unsigned int)p & 0xFFFFC000) == (int)0x20000000));
 }
 
@@ -44,10 +44,10 @@ int fn_802D0258(char *self, char **p)
     int n;
 
     q = (unsigned char *)*p;
-    c = *(unsigned char *)(*(char **)(self + 0));
+    c = (signed char)*q;
     *p = (char *)(q + 1);
     q = (unsigned char *)fn_80069024(*(void **)(self + 8));
-    x = *(float *)(q);
+    x = *(float *)(q + 0);
     y = *(float *)(q + 4);
     z = *(float *)(q + 8);
     w = *(float *)(q + 0xc);
