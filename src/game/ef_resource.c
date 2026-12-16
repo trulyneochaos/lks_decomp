@@ -88,7 +88,7 @@ c5:
     ok2 = 0;
 c6:
     if (ok2) goto c7;
-    if (((v & 0xffffc000u) + 0xe0000000u) == 0) goto c7;
+    if ((v & 0xffffc000u) == 0x20000000u) goto c7;
     ok1 = 0;
 c7:
     if (!ok1) return 0;
