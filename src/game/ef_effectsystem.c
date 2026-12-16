@@ -8,6 +8,18 @@ extern void Panic__Q24nw4r2dbFPCciPCce();
 extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_803C7660(int, int, int);
 extern void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *, unsigned short);
+static inline int efIsMemPtr(unsigned int p)
+{
+    if ((p & 0xC0000000U) != 0xC0000000U) return 0;
+    if ((p & 0x20000000U) != 0) return 0;
+    if ((p & 0x10000000U) != 0) return 0;
+    if ((p & 0x88000000U) != 0x80000000U) return 0;
+    if ((p & 0xC4000000U) != 0x80000000U) return 0;
+    if ((p & 0x02000000U) != 0) return 0;
+    if ((p & 0xC1000000U) != 0x80000000U) return 0;
+    if ((p & 0x00FF0000U) != 0) return 0;
+    return 1;
+}
 #pragma pop
 
 // --- auto/text_8036DAE8.c
@@ -58,15 +70,31 @@ int fn_8036D8A0(char *self, unsigned int pManager, int maxGroupID)
     int i;
     char *(*allocHeap)(unsigned int, int);
 
-    if (!((pManager & 0xC0000000) == 0xC0000000)) ok = 0;
-    if (!((pManager & 0x20000000) == 0)) ok = 0;
-    if (!((pManager & 0x10000000) == 0)) ok = 0;
-    if (!((pManager & 0x88000000) == 0x80000000)) ok = 0;
-    if (!((pManager & 0xC4000000) == 0x80000000)) ok = 0;
-    if (!((pManager & 0x02000000) == 0)) ok = 0;
-    if (!((pManager & 0xC1000000) == 0x80000000)) ok = 0;
-    if (!((pManager & 0x00FF0000) == 0)) ok = 0;
-    if (!ok) {
+    if ((pManager & 0xC0000000) != 0xC0000000) {
+        ok = 0;
+    }
+    if ((pManager & 0x20000000) != 0) {
+        ok = 0;
+    }
+    if ((pManager & 0x10000000) != 0) {
+        ok = 0;
+    }
+    if ((pManager & 0x88000000) != 0x80000000) {
+        ok = 0;
+    }
+    if ((pManager & 0xC4000000) != 0x80000000) {
+        ok = 0;
+    }
+    if ((pManager & 0x02000000) != 0) {
+        ok = 0;
+    }
+    if ((pManager & 0xC1000000) != 0x80000000) {
+        ok = 0;
+    }
+    if ((pManager & 0x00FF0000) != 0) {
+        ok = 0;
+    }
+    if (ok == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490E88, 0x4f, lbl_80490E88 + 0x14);
     }
     if (pManager == 0) {
