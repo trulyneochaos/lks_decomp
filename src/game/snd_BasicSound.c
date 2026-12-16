@@ -383,7 +383,6 @@ typedef struct BasicSoundA91CRet {
     float fc;
     float f10;
     float f14;
-    char pad18x[4];
     char pad18[4];
     int i1c;
     float f20;
