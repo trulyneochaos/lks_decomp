@@ -234,7 +234,7 @@ extern char lbl_804B16F4[], lbl_804B16D0[], lbl_804B1724[], lbl_804B1700[];
 extern char lbl_80557CE8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_80383958(char *self, char *anim);
-#pragma cplusplus reset
+void fn_80384958(PaneT80384958 *self, char *anim);
 #pragma pop
 
 // --- auto/text_80384BB8.c
