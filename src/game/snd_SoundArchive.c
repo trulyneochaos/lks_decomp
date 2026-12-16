@@ -127,16 +127,49 @@ void fn_80289F64(void* self) {
     fn_8028B30C(*(char**)((char*)self + 4));
 }
 
-void fn_8028B970(void* p);
+int fn_8028B970(void* p, int idx, unsigned int *out);
 void fn_80289F6C(void* self) {
-    fn_8028B970(*(char**)((char*)self + 4));
+    ((void (*)(void *))fn_8028B970)(*(char**)((char*)self + 4));
 }
 
-void fn_8028BAFC(void* p);
+int fn_8028BAFC(void* p, int a, int b, void *out);
 void fn_80289F74(void* self) {
-    fn_8028BAFC(*(char**)((char*)self + 4));
+    ((void (*)(void *))fn_8028BAFC)(*(char**)((char*)self + 4));
 }
-#pragma pop
+
+#pragma use_lmw_stmw on
+void fn_8028A30C(void *self, int a, char *b, int c)
+{
+    char buf[0x108];
+    FileInfo8028 *fileInfo;
+    int len;
+    int l2;
+
+    if (fn_8028B170(*(char **)((char *)self + 4), b, &fileInfo) != 0) {
+        return;
+    }
+    if (fileInfo != 0) {
+        if (fileInfo->path[0] == '/') {
+            len = strlen(fileInfo->path);
+            l2 = strlen((char *)self + 8);
+            if ((unsigned int)(len + l2) >= 0x100) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x15d, lbl_8047CED8 + 0x40, (char *)self + 8, fileInfo->path);
+            }
+            strncpy(buf, (char *)self + 8, l2 + 1);
+            strncat(buf, fileInfo->path, len + 1);
+            fileInfo = (FileInfo8028 *)buf;
+        }
+        {
+            void (*fn)(void *, int, char *, void *, int, int);
+            fn = *(void (**)(void *, int, char *, void *, int, int))(*(char **)self + 0x1c);
+            fn(self, a, b, fileInfo, fileInfo->size, fileInfo->offset);
+        }
+    } else {
+        void (*fn)(void *, int, char *, int, int);
+        fn = *(void (**)(void *, int, char *, int, int))(*(char **)self + 0x18);
+        fn(self, a, b, fileInfo->offset, fileInfo->size);
+    }
+}
 
 // --- auto/text_80289F7C.c
 #pragma push
