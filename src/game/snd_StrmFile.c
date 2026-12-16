@@ -29,12 +29,15 @@ extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 extern int fn_80293054(void **self, void *buffer, unsigned int size);
 #pragma cplusplus on
-struct StrmStream { virtual void v0(); };
-
-struct StrmStream2 { virtual void f(); };
-struct StrmAF { void *a; StrmStream2 *b; };
+struct StrmStream {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual int Read(void *, unsigned long); virtual void v6();
+    virtual void v7(); virtual void v8(); virtual void v9(); virtual void vA();
+    virtual void vB(); virtual void vC(); virtual void vD(); virtual void vE();
+    virtual void vF(); virtual void v10(); virtual void Seek(long, unsigned long);
+};
 #pragma cplusplus reset
-typedef struct StrmAF StrmAF;
+typedef struct StrmStream StrmStream;
 typedef struct StrmStream StrmStream;
 typedef struct {
     unsigned char format;
