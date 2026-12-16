@@ -15,7 +15,7 @@ int fn_800A5B78_lookup(int self, void *name)
     n = **(int **)(self + 0x40);
     p = *(int **)(self + 4);
     for (i = 0; i < n; i++, p += 0x12) {
-        if (fn_80090AD4((void *)p[14], name) != 0)
+        if (fn_80090AD4((void *)p[14], name) == 0)
             return 1;
     }
     return 0;
@@ -37,19 +37,7 @@ int fn_800A5B78(int self, void *name, int out, int max)
         return 0;
     if (name != 0 && *(char *)name == 0)
         name = *(void **)(*(int *)(self + 4) + 0x38);
-    if (*(int *)(self + 0x40) == 0)
-        arr = 0;
-    else {
-        n = **(int **)(self + 0x40);
-        arr = *(int **)(self + 4);
-        for (i = 0; i < n; i++, arr += 0x12) {
-            if (fn_80090AD4((void *)arr[14], name) != 0)
-                break;
-        }
-        if (i >= n)
-            arr = 0;
-    }
-    if (arr == 0)
+    if (fn_800A5B78_lookup(self, name) == 0)
         return 0;
 
     count = 0;
@@ -59,33 +47,33 @@ int fn_800A5B78(int self, void *name, int out, int max)
         if (*(char *)(arr + 0x11) == 0)
             continue;
         if (fn_80090AD4((void *)arr[14], name) == 0)
-            goto skip;
+            continue;
         if ((r = *(int *)(arr[14] + 0x44)) < 0)
-            goto skip;
+            continue;
         p = (int *)(*(int *)(self + 4) + r * 0x48);
         if (p == 0)
-            goto skip;
+            continue;
         if (fn_80090AD4((void *)p[14], name) == 0)
-            goto skip;
+            continue;
         if ((r = *(int *)(p[14] + 0x44)) < 0)
-            goto skip;
+            continue;
         p = (int *)(*(int *)(self + 4) + r * 0x48);
         if (p == 0)
-            goto skip;
+            continue;
         if (fn_80090AD4((void *)p[14], name) == 0)
-            goto skip;
+            continue;
         if ((r = *(int *)(p[14] + 0x44)) < 0)
-            goto skip;
+            continue;
         p = (int *)(*(int *)(self + 4) + r * 0x48);
         if (p == 0)
-            goto skip;
+            continue;
         if (fn_80090AD4((void *)p[14], name) == 0)
-            goto skip;
+            continue;
         if ((r = *(int *)(p[14] + 0x44)) < 0)
-            goto skip;
+            continue;
         p = (int *)(*(int *)(self + 4) + r * 0x48);
         if (p == 0 || fn_800A5E20(self, name, p) == 0)
-            goto skip;
+            continue;
         *(int *)out = i;
         count++;
         *(void **)(out + 4) = (void *)arr[14];
@@ -97,7 +85,6 @@ int fn_800A5B78(int self, void *name, int out, int max)
         out += 0x1c;
         if (count >= max)
             break;
-    skip:;
     }
     return count;
 }
