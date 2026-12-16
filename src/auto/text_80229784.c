@@ -31,3 +31,19 @@ static inline int getArgP(int* q, int ok)
         return 0;
     }
 }
+
+int fn_80229784(int* p, int n)
+{
+    int a, b, c;
+    if (n != 3) return 0;
+    a = getArgP(p, 0);
+    b = getArgP(p + 2, 0);
+    c = getArgP(p + 4, 2);
+    fn_8017FA20();
+    fn_801811E4();
+    if (fn_802295E4(a, b, c) == 0) {
+        OSReport(lbl_804760C0, a, b, c);
+        return 0;
+    }
+    return 1;
+}
