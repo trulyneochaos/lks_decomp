@@ -47,6 +47,7 @@ extern void fn_800E2F54(void *self, int a, const char *b, const char *c);
 extern void dtor_8004CD58(void);
 extern void __destroy_arr(void *a, void *b, int c, int d);
 extern int lbl_80496F20_2;
+typedef struct P { char pad[0x3c]; } P;
 typedef struct O { char pad[0x18]; int *f18; char pad2[0x34]; void *f50; } O;
 extern O *fn_8009005C(void);
 int fn_8004DB9C(char *self, char *a, char *b, char *c)
@@ -54,14 +55,12 @@ int fn_8004DB9C(char *self, char *a, char *b, char *c)
     char buf[0xb4];
     char buf2[0x24];
     char buf3[0x3c];
-    int tmp;
-    int tmp2;
-    int tmp3;
     int v1;
     int v2;
+    int tmp;
+    int tmp2;
     void *obj;
     void *heap;
-    void *o;
     void *r;
     void *r2;
 
@@ -89,18 +88,26 @@ int fn_8004DB9C(char *self, char *a, char *b, char *c)
     tmp = fn_8004EF2C(self);
     if ((unsigned char)fn_802089FC(fn_80207C74(), (void *)tmp) != 2) {
         r = 0;
+        if (heap != 0) {
+            r = fn_800733DC(0x50, obj);
+        }
+        if (r != 0) {
+            fn_8009703C();
+            fn_8007347C(r, obj);
+            fn_803C7660(0, 0, 0);
+        }
     } else {
-        r = fn_800733DC(0x50, heap ? heap : heap);
+        r = 0;
     }
     *(void **)(self + 0x3b4) = r;
     if (r != 0) {
         v2 = ((int (*)(void *, char *))(*((void ***)r)[3]))(r, (char *)&lbl_80554EC8);
         r2 = *(void **)(self + 0x3b4);
         if (((int (*)(void *, char *, int, int))(*((void ***)r2)[5]))(
-                r2, a, v2, *(int *)(self + 0x28c)) == 0) {
+                r2, a, *(int *)((char *)&lbl_80554EC8 + 4), *(int *)(self + 0x28c)) == 0) {
             fn_8004EEA8(self, buf2);
             OSReport(lbl_8045C2BA + 0x121, buf2);
-            OSReport(lbl_8045C2BA + 0x104, v2);
+            OSReport(lbl_8045C2BA + 0x104, *(int *)((char *)&lbl_80554EC8 + 4));
         }
     }
     {
@@ -131,13 +138,14 @@ int fn_8004DB9C(char *self, char *a, char *b, char *c)
         }
     }
     {
-        o = fn_800733DC(0x18, obj);
-        if (o != 0) {
-            *(int *)((char *)o + 0x18) = 0;
+        r = fn_800733DC(0x18, obj);
+        if (r != 0) {
             fn_8020E630();
+            fn_8007347C(r, obj);
+            fn_803C7660(0, 0, 0);
         }
-        *(void **)(self + 0x374) = o;
-        fn_8020E7A0(o, *(void **)(self + 0x3b4));
+        *(void **)(self + 0x374) = r;
+        fn_8020E7A0(r, *(void **)(self + 0x3b4));
     }
     fn_8020E7A8(*(void **)(self + 0x374), *(void **)(self + 0x3f0));
     fn_8020E6A4(*(void **)(self + 0x374), (void *)fn_8007E62C(a));
@@ -146,8 +154,8 @@ int fn_8004DB9C(char *self, char *a, char *b, char *c)
     if (*(int *)((char *)*(void **)(self + 0x3bc) + 0) >= 0x64) {
         void *t = *(void **)(self + 0x10);
         v1 = fn_8014D074(t);
-        tmp3 = fn_8014D0B8(t);
-        fn_8004CF34(buf3, tmp3, v1, 1);
+        v2 = fn_8014D0B8(t);
+        fn_8004CF34(buf3, (unsigned char)v2, (unsigned char)v1, 1);
         v2 = *(int *)(buf3 + 0x0c);
         *(int *)(buf + 0x0c) = v2;
         *(int *)(buf + 0x10) = *(int *)(buf3 + 0x10);
@@ -158,10 +166,10 @@ int fn_8004DB9C(char *self, char *a, char *b, char *c)
     fn_80228ACC(self + 0x3cc, obj, (void *)fn_8007E62C(a));
     fn_800E2F54(a, 0, lbl_8045C2BA + 0x134, lbl_8045C2BA + 0x13a);
     fn_800E2F54(a, 1, lbl_8045C2BA + 0x134, lbl_8045C2BA + 0x13d);
-    ((void (*)(void *, int, char *))(*((void ***)self)[0x68 / 4]))(self, 0,
-                                                                  lbl_8045C2BA + 0x140);
-    ((void (*)(void *, int, char *))(*((void ***)self)[0x68 / 4]))(self, 1,
-                                                                  lbl_8045C2BA + 0x140);
+    (*(void (**)(void *, int, char *))(*(void ***)self + 0x68 / 4))(self, 0,
+                                                                    lbl_8045C2BA + 0x140);
+    (*(void (**)(void *, int, char *))(*(void ***)self + 0x68 / 4))(self, 1,
+                                                                    lbl_8045C2BA + 0x140);
     __destroy_arr(buf + 0xb8, (void *)dtor_8004CD58, 8, 0xa);
     return 1;
 }
