@@ -13,11 +13,13 @@ extern int fn_80166CB8(void *, int);
 extern Vec3f *fn_80165BB0(void *);
 extern int fn_80164F58(char *, void *, const char *);
 
-static inline float clamp_(float *p, float lo)
+static inline void clamp_(float *p, float lo)
 {
-    if (*p > lo)
+    if (*p > lo) {
         *p = lo;
-    else if (*p < -lo)
+        return;
+    }
+    if (*p < -lo)
         *p = -lo;
 }
 
@@ -26,18 +28,14 @@ void fn_80194BA8(char *self, float f1, float f2)
     int obj;
     Vec3f *p;
     Vec3f v;
-    float a, b;
-    float lo, hi;
-    float lo1, hi1;
+    float lo, hi, lo2, hi2;
 
     obj = fn_80166CB8(*(void **)(self + 0x78), 8);
     lo = lbl_8055B33C;
     hi = lbl_8055B33C;
     if (*(unsigned char *)(lbl_804D846C + 0x3c) != 0) {
-        a = 320.0f - 320.0f * *(float *)(self + 0x474);
-        b = lbl_8055B380 - lbl_8055B380 * *(float *)(self + 0x474);
-        lo = lbl_8055B33C + a;
-        hi = lbl_8055B33C + b;
+        lo = lbl_8055B33C + (lbl_8055B37C - lbl_8055B37C * *(float *)(self + 0x474));
+        hi = lbl_8055B33C + (lbl_8055B380 - lbl_8055B380 * *(float *)(self + 0x474));
     }
     p = fn_80165BB0((void *)obj);
     v = *p;
@@ -48,11 +46,11 @@ void fn_80194BA8(char *self, float f1, float f2)
     fn_80164F58((char *)obj, &v, lbl_80555D0C);
     p = fn_80165BB0((void *)obj);
     v = *p;
-    lo1 = lo;
-    hi1 = hi;
-    v.x = clamp_(&v.x, lo1);
-    v.y = clamp_(&v.y, hi1);
-    *(float *)(self + 0x47c) = clamp_((float *)(self + 0x47c), lo1);
-    *(float *)(self + 0x480) = clamp_((float *)(self + 0x480), hi1);
+    lo2 = lo;
+    hi2 = hi;
+    clamp_(&v.x, lo2);
+    clamp_(&v.y, hi2);
+    clamp_((float *)(self + 0x47c), lo2);
+    clamp_((float *)(self + 0x480), hi2);
     fn_80164F58((char *)obj, &v, lbl_80555D0C);
 }
