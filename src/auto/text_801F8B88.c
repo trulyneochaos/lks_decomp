@@ -2,10 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
+    int unk0;
+    int unk4;
     int type;
-    void *ptr;
     float value;
-    int pad;
+    void *ptr;
 } MArg;
 
 typedef struct {
