@@ -16,7 +16,7 @@ typedef struct Unk80287704 {
     unsigned char unk_c2;
     char padc3;
     short unk_c4;
-    char padc6[0x28];
+    char padc6[0x26];
     void *unk_ec;
     void *unk_f0;
 } Unk80287704;
