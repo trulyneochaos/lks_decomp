@@ -1,6 +1,13 @@
 // g3d_scnmdlsmpl.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 16 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+typedef void (*CalcFn)(char *, char *, char *, int, int, void *, int *, char *);
+#define WOFF(s) (*(unsigned char *)((s) + 0x105) * ((*(unsigned short *)((s) + 0x106) * 0x30 + 0x1f) & ~0x1f))
+#define NOFF(s) (*(unsigned char *)((s) + 0x105) * ((*(unsigned short *)((s) + 0x106) * 0x24 + 0x1f) & ~0x1f))
+#define CALCARGS(s) *(char **)((s) + 0xf8) + WOFF(s), \
+    *(char **)((s) + 0xfc) ? *(char **)((s) + 0xfc) + NOFF(s) : 0, \
+    *(char **)((s) + 0xf0), *(int *)((s) + 0xf4), *(unsigned short *)((s) + 0x106), info, &tmp, \
+    *(char **)((s) + 0x100) ? *(char **)((s) + 0x100) + WOFF(s) : 0
 #pragma push
 #pragma cplusplus on
 struct ScnMdlAnmObj {
