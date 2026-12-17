@@ -19,7 +19,7 @@ extern void fn_803955B4(Ent *);
 extern void fn_8011DC88(Ent *, int);
 extern char *lbl_805576A8;
 
-static Ent *findEnt(Mgr *m, int id)
+static inline Ent *findEnt(Mgr *m, int id)
 {
     Ent *e = m->ents;
     u32 i;
@@ -42,10 +42,11 @@ static Obj *findSlot(Mgr *m, u32 key)
     return 0;
 }
 
+#pragma use_lmw_stmw on
 void fn_800B6C44(Mgr *this)
 {
     Ent *e;
-    int i;
+    u32 i;
     fn_800904A0(fn_80059AB4() + 0x1614, 0x89);
     e = this->ents;
     for (i = 0; i < 30; i++) {
