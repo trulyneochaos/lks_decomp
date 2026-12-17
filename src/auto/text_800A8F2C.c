@@ -8,14 +8,12 @@ typedef struct { char pad[0x18]; T800A8F2C v; } S800A8F2C;
 extern int fn_800A8E80(void *);
 extern int fn_800A8EB8(void *, int);
 extern void fn_800A8EE0(void *, int);
-void fn_800A8F2C(void *dst, char *p, int n)
+void fn_800A8F2C(T800A8F2C *dst, char *p, int n)
 {
-    int s[9];
+    T800A8F2C s[3];
     int len;
 
-    len = fn_800A8E80(p + 4);
-    fn_800A8EE0(s, fn_800A8EB8(p + 4, len - n - 1));
-    *(int *)((char *)dst + 0) = s[6];
-    *(int *)((char *)dst + 4) = s[7];
-    *(int *)((char *)dst + 8) = s[8];
+    len = fn_800A8E80(p + 4) - n - 1;
+    fn_800A8EE0(s, fn_800A8EB8(p + 4, len));
+    *dst = s[2];
 }
