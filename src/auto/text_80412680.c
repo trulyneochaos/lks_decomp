@@ -2601,6 +2601,30 @@ unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsign
 
 int SDP_CreateRecord(void);
 
+extern char lbl_804CE060[];
+typedef struct SdpAttr {
+    struct SdpAttr *p_next;
+    unsigned short attr_id;
+    unsigned short len_type;
+    union {
+        unsigned char u8;
+        unsigned short u16;
+        unsigned int u32;
+        unsigned char arr[4];
+        struct SdpAttr *p_sub;
+    } v;
+} SdpAttr;
+typedef struct SdpDb {
+    unsigned char pad0[4];
+    unsigned int mem_free;
+    unsigned char pad8[0x60];
+    SdpAttr *free_mem;
+} SdpDb;
+extern void LogMsg_0(int type, const char *fmt);
+extern void LogMsg_1(const char *);
+extern const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned flags, unsigned *out);
+extern int sdpu_is_base_uuid(const unsigned char *arg0);
+unsigned char *add_attr_80412680(unsigned char *p, SdpDb *p_db, SdpAttr **p_rec, unsigned short attr_id, SdpAttr *p_parent, unsigned char nest_level);
 extern const char lbl_804CE004[];
 int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
 void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src);
