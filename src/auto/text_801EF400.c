@@ -94,9 +94,7 @@ int fn_801EF400(int *self)
     if (self[4] == 1) {
         fn_800514D4(obj, *(float *)&self[5]);
     } else {
-        if (self[4] == 1)
-            a = self[5];
-        else {
+        {
             NameTbl t = *(NameTbl *)lbl_80473548.s;
             char buf[0x40];
             sprintf(buf, lbl_8049D6D8, t.s[self[4]]);
@@ -104,7 +102,6 @@ int fn_801EF400(int *self)
                 lbl_805575D8(lbl_805575DC, buf);
             OSReport(lbl_8049D6C8, buf);
             OSReport(lbl_80555040);
-            a = 0;
         }
         fn_800514D4(obj, lbl_8055BF74);
     }
