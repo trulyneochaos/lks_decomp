@@ -8,7 +8,8 @@ typedef struct { double d; } dbl;
 typedef struct Ctx {
     u8 pad_000[0x200];
     u32 slots[0x20];
-    u32 pad_280[2];
+    u32 pad_280[1];
+    u32 p284;
     u32 p288;
 } Ctx;
 typedef struct ExcOut { u32 base; u32 action; } ExcOut;
