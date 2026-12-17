@@ -112,7 +112,7 @@ extern "C" void fn_802EB6F8(char *self)
         return;
     h = fn_8019BAA0();
     fn_801917EC();
-    comp = (Component *)fn_801917F4(h);
+    comp = (Component *)fn_801917F4(fn_8019BAA0());
     fn_80165E6C();
     fn_80190E50(&p, &pos2);
     fn_8006F764(lbl_804D6FC8, 0);
@@ -128,9 +128,9 @@ extern "C" void fn_802EB6F8(char *self)
     fn_80165C98(pos2, res, lbl_80487457 + 0x3e);
     fn_8019E7AC(comp, lbl_8055E15C * p[0], lbl_8055E15C * p[1]);
     memset(&buf2, 0, 0x258);
-    fn_801CAF1C(buf, *(void **)(*(void **)(self + 0x84)), &buf2, 0x258);
+    fn_801CAF1C(&buf2[0x4], *(char **)(*(char **)(self + 0x84)) + 4, &buf2, 0x258);
     fn_8019EB78(h, &buf2);
-    fn_8019EB00(h, pos2);
+    fn_8019EB00(h, &p[0]);
     fn_8019EBF8(h);
     fn_80165F70(pos, res, lbl_80487457 + 0x49);
     f31 = pos[0];
