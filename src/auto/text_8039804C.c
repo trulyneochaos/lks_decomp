@@ -50,6 +50,7 @@ extern int EXIUnlock(int chan);
 extern int EXILock(int chan, int dev, void* callback);
 extern void GXAbortFrame(void);
 extern void Halt(void);
+typedef struct OSFontHeader OSFontHeader;
 
 typedef struct FatalParam_Halt {
     unsigned char fg[4];
