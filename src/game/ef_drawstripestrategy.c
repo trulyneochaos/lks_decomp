@@ -19,8 +19,19 @@ extern float lbl_8055EB54;
 extern float lbl_8055EB58, lbl_8055EB60;
 extern float lbl_804E79C0[], lbl_804E79D8[];
 extern void mtx34_rotate_vec3(float *, const float *, const float *);
-extern void PSMTXConcat(const float *, const float *, float *);
+extern void PSMTXConcat(const float *, float *, float *);
 extern void fn_8037FB6C(float *, float *, float);
+typedef struct { float x, y, z; } Vec3d;
+static inline float VEC3LenSq_impl(Vec3d v)
+{
+    return v.x * v.x + v.y * v.y + v.z * v.z;
+}
+static inline void VEC3Scale_impl(Vec3d *v, Vec3d *src, float s)
+{
+    v->x = src->x * s;
+    v->y = src->y * s;
+    v->z = src->z * s;
+}
 
 // --- auto/text_8035FD34.c
 #pragma push
@@ -120,6 +131,15 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
     float w[3];
     float s;
     float tmp[13];
+    float *mgr;
+    float dir[12];
+    float loc[12];
+    float dir2[12];
+    float pos[3];
+    float cy, cx;
+    float ax, ay, az;
+    float px, py, pz;
+    float dx, dy, dz;
 
     if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
           ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
@@ -205,6 +225,55 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
         tmp[1] += lbl_8055EB54 * (float)*(unsigned char *)(ptcl + 0x9b);
     if (*(unsigned char *)(ptcl + 0x9c) != 0)
         tmp[2] += lbl_8055EB54 * (float)*(unsigned char *)(ptcl + 0x9c);
+
+    mgr = *(float **)(ptcl + 0xc8);
+    pos[0] = *(float *)(ptcl + 0x34) + tmp[0];
+    pos[1] = *(float *)(ptcl + 0x38) + tmp[1];
+    pos[2] = *(float *)(ptcl + 0x3c) + tmp[2];
+
+    ax = mgr[0x7] * mgr[0x8];
+    ay = *(float *)(ptcl + 0x30) * *(float *)(ptcl + 0x38);
+    az = *(float *)(ptcl + 0x34) * *(float *)(ptcl + 0x3c);
+    switch (*(unsigned short *)((char *)*(void **)((char *)mgr + 0x24) + 0x9c) & 0x6000) {
+    case 0x2000:
+        ax = *(float *)(ptcl + 0x34) * *(float *)(ptcl + 0x38);
+        break;
+    case 0x4000:
+        ax = *(float *)(ptcl + 0x3c) * *(float *)(ptcl + 0x38);
+        break;
+    case 0x6000:
+        ax = *(float *)(ptcl + 0x34) * *(float *)(ptcl + 0x3c);
+        break;
+    }
+    ay = ax * mgr[0x17];
+    az = ax * mgr[0x14];
+    fn_8037FB6C(&cx, &cy, *(float *)(ptcl + 0x38));
+
+    px = *(float *)(ptcl + 0x38) * ay;
+    py = cy * ay;
+    pz = cx * ay;
+
+    dir[0] = px;
+    dir[1] = lbl_8055EB58;
+    dir[2] = -cy * az;
+    dir[3] = lbl_8055EB44;
+    dir[4] = lbl_8055EB58;
+    dir[5] = -cx * az;
+    dir[6] = lbl_8055EB58;
+    dir[7] = lbl_8055EB44;
+    dir[8] = py;
+    dir[9] = lbl_8055EB58;
+    dir[10] = pz;
+    dir[11] = lbl_8055EB58;
+
+    PSMTXConcat(loc, dir, dir2);
+
+    *(float *)(dst + 0x0) = loc[0];
+    *(float *)(dst + 0x4) = loc[1];
+    *(float *)(dst + 0x8) = loc[2];
+    mtx34_rotate_vec3((float *)(dst + 0xc), loc, lbl_804E79C0);
+    mtx34_rotate_vec3((float *)(dst + 0x18), loc, lbl_804E79D8);
+    *(float *)(dst + 0x24) = c;
 }
 
 void fn_803613B4(void *unused, float *m0, float *m1, unsigned flags, int count, float *pts)
