@@ -20,38 +20,36 @@ extern fn_8032B0CC_fn lbl_8048D100[];
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-static inline int check_B0CC(u32 p, int line, const char *msg)
+static inline int check_B0CC(u32 self, int line, const char *msg)
 {
-    int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1, g = 1;
+    int a, b, c, d, e, f;
 
-    if ((p >> 24) == 0 && (p >> 25) == 0x7F)
-        a = 0;
-    if (a) {
-        if ((p >> 23) == 0 && (p >> 24) != 0x7F)
-            b = 0;
-        if (b) {
-            if ((p >> 27) == 0 && (p >> 24) != 0x70)
-                c = 0;
-            if (c) {
-                if ((p >> 30) == 0 && (p >> 24) != 0x40)
-                    d = 0;
-                if (d) {
-                    if ((p >> 23) == 0 && (p >> 24) != 0x3F)
-                        e = 0;
-                    if (e) {
-                        if ((p >> 27) == 0 && (p >> 24) != 0x30)
-                            f = 0;
-                        if (f) {
-                            if ((p >> 18) == 0 && (p >> 24) != 0x20)
-                                g = 0;
-                            if (g)
-                                Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, msg);
-                        }
-                    }
-                }
-            }
-        }
+    f = 1;
+    a = f;
+    b = f;
+    c = f;
+    d = f;
+    e = f;
+    if ((u32)((self & 0x7f800000) + 0x80000000) != 0) {
+        if ((u32)((self & 0x7f000000) + 0x7f000000) != 0) f = 0;
     }
+    if (f != 0) {
+        if ((u32)((self & 0x7e000000) + 0x70000000) != 0) e = 0;
+    }
+    if (e != 0) {
+        if ((u32)((self & 0x7f800000) + 0x40000000) != 0) d = 0;
+    }
+    if (d != 0) {
+        if ((u32)((self & 0x7f000000) + 0x3f000000) != 0) c = 0;
+    }
+    if (c != 0) {
+        if ((u32)((self & 0x7e000000) + 0x30000000) != 0) b = 0;
+    }
+    if (b != 0) {
+        if ((u32)((self & 0x3fffc000) + 0x20000000) != 0) a = 0;
+    }
+    if (a == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, msg);
     return 0;
 }
 
