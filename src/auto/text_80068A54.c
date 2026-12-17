@@ -20,6 +20,42 @@ extern unsigned short fn_800721E4(void *);
 
 #pragma use_lmw_stmw on
 
+static inline int check_ptr(void *ptr, int line, const char *msg)
+{
+    unsigned int v = (unsigned int)ptr;
+    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1;
+    unsigned int t;
+
+    t = v & 0xff000000u;
+    if ((unsigned int)(t + 0x80000000u) != 0) {
+        if ((unsigned int)((v & 0xff800000u) + 0x7f000000u) != 0)
+            r9 = 0;
+    }
+    if (r9 != 0) {
+        if ((unsigned int)((v & 0xf8000000u) + 0x70000000u) != 0)
+            r8 = 0;
+    }
+    if (r8 != 0) {
+        if ((unsigned int)(t + 0x40000000u) != 0)
+            r7 = 0;
+    }
+    if (r7 != 0) {
+        if ((unsigned int)((v & 0xff800000u) + 0x3f000000u) != 0)
+            r6 = 0;
+    }
+    if (r6 != 0) {
+        if ((unsigned int)((v & 0xf8000000u) + 0x30000000u) != 0)
+            r5 = 0;
+    }
+    if (r5 != 0) {
+        if ((unsigned int)((v & 0xffffc000u) + 0x20000000u) != 0)
+            r4 = 0;
+    }
+    if (r4 == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497B34, line, msg, ptr);
+    return 0;
+}
+
 #define PTR_CHECK(PTR, FILE, LINE, MSG, L1, L2, L3, L4, L5, L6)                   \
     {                                                                             \
         unsigned int a = (unsigned int)(PTR);                                     \
