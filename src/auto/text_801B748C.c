@@ -38,3 +38,78 @@ typedef struct {
     char *q;
 } Pair;
 extern int fn_801B7460(Pair *, Pair *);
+extern void qsort(void *, int, int, void *);
+
+void fn_801B748C(char *self)
+{
+    unsigned char n;
+    int i;
+    int j;
+    Pair tbl[256];
+    void *a;
+    void *b;
+    char *name;
+    int kind;
+    int found;
+    int flag;
+    int rv;
+    float fv;
+
+    a = (void *)fn_80059AB4();
+    b = (void *)fn_802BC3A8();
+    n = fn_8008234C((const unsigned char *)self);
+    for (i = 0; i < n; i++) {
+        tbl[i].q = self + 0xa28 + i * 0x1c;
+    }
+    for (j = 0; j < n; j++) {
+        Pair *slot = &tbl[j];
+        name = slot->q + 3;
+        found = 0;
+        fv = lbl_8055B958;
+        if (*(unsigned char *)(self + 0x1128) == 1) {
+            if (fn_80090B34(lbl_804718A4, name, 3) == 0) {
+                found = 1;
+            } else if (fn_80090B34(lbl_804718A4 + 4, name, 3) == 0) {
+                found = 1;
+            } else if (fn_80090B34(lbl_804718A4 + 8, name, 3) == 0) {
+                found = 1;
+            }
+        } else {
+            if (fn_80090B34(lbl_804718A4, name, 3) == 0) {
+                found = 3;
+            } else if (fn_80090B34(lbl_804718A4 + 4, name, 3) == 0) {
+                found = 3;
+            } else if (fn_80090B34(lbl_804718A4 + 8, name, 3) == 0) {
+                found = 3;
+            }
+        }
+        if (found == 0 && *(short *)(slot->q + 8) >= 0) {
+            found = 2;
+        }
+        rv = 0;
+        if (fn_80090B34(lbl_804718A4 + 0xc, slot->q, 3) == 0) {
+            if (fn_80090B34(lbl_804718A4 + 0x10, name, 7) == 0) {
+                rv = ((int *)lbl_804A5420)[fn_8012EDDC() & 3];
+            } else if (fn_80090B34(lbl_804718A4 + 0x19, name, 0xd) == 0) {
+                rv = ((int *)lbl_804A5430)[(int)fn_8012EDDC() % 3];
+            } else if (fn_80090B34(lbl_804718A4 + 0x28, name, 6) == 0) {
+                rv = fn_802B725C(*(short *)(slot->q + 8), (int)(lbl_804718A4 + 0x27));
+            }
+        }
+        if (found == 2) {
+            if (fn_80090B34(lbl_804718A4 + 0x2f, name, 3) == 0) {
+                rv = fn_801B7B6C(self);
+                if (rv == 0) {
+                    rv = (int)slot->p;
+                }
+            } else if (*(short *)(slot->q + 8) == 1) {
+                flag = 0;
+                if (fn_80090AD4(lbl_804718A4 + 0x33, name) == 0) {
+                    flag = 1;
+                    fn_801B4544();
+                    rv = ((int *)lbl_804A54C0)[(fn_801B6320((void *)fn_801B4544()) == 8) ? 0 : 0];
+                }
+            }
+        }
+    }
+}
