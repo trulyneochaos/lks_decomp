@@ -6,7 +6,7 @@ typedef struct Obj Obj;
 typedef struct Ent Ent;
 typedef struct Mgr Mgr;
 struct Obj { int (**vt)(); char pad[0x8]; int unk_c; char pad2[0x8]; u32 unk_18; char pad3[0x3a0]; int **unk_3bc; };
-struct Ent { int (**vt)(); char pad0[0xc]; Obj *obj; char pad1[0x1f4]; u32 unk_208; char pad5[0x8]; u32 unk_214; char pad2[0x70]; int id; char pad3[0x3fc]; u8 unk_684; char pad4[0x43]; };
+struct Ent { int (**vt)(); char pad0[0xc]; Obj *obj; char pad1[0x1f4]; u32 unk_208; char pad5[0x8]; u32 unk_214; char pad2[0x70]; int id; char pad3[0x3f8]; u8 unk_684; char pad4[0x43]; };
 struct Mgr { char pad[0x76e4]; Obj *slots[8]; Ent *ents; Ent *ent1; Ent *ent2; };
 extern char *fn_80059AB4(void);
 extern void fn_800904A0(void *, int);
@@ -40,4 +40,43 @@ static Obj *findSlot(Mgr *m, u32 key)
         if (m->slots[i] != 0 && key == m->slots[i]->unk_18) return m->slots[i];
     }
     return 0;
+}
+
+void fn_800B6C44(Mgr *this)
+{
+    Ent *e;
+    int i;
+    fn_800904A0(fn_80059AB4() + 0x1614, 0x89);
+    e = this->ents;
+    for (i = 0; i < 30; i++) {
+        Obj *o;
+        if (e->id != 0 && (o = e->obj) != 0) {
+            if (o->vt[0xd4 / 4](o) <= 0) {
+                if (e->unk_684 == 0) fn_80120CDC((Ent *)e, 1);
+                fn_800B5228(this, **o->unk_3bc, 1);
+            }
+        }
+        e++;
+    }
+    fn_800B7248(this, 1);
+    e = this->ents;
+    for (i = 0; i < 30; i++) {
+        if (e->id != 0 && e->obj->vt[0xd4 / 4](e->obj) >= 1 && !(e->unk_214 & 0x10000)) {
+            int key = e->id;
+            Ent *f = findEnt(this, key);
+            if (f != 0) {
+                Ent *g;
+                fn_801143C8(findSlot(this, f->unk_208), f->obj->unk_c);
+                fn_800EC560(f, -1);
+                g = findEnt(this, key);
+                if (g != 0) {
+                    fn_803955B4(g);
+                    fn_8011DC88(g, -1);
+                }
+                if ((u32)f->vt[0x44 / 4](f) != 0x3ea) f->vt[0x9c / 4](f, 0x3e9);
+            }
+        }
+        e++;
+    }
+    *(u8 *)(lbl_805576A8 + 0x78a4) = 0;
 }
