@@ -11,12 +11,7 @@ int fn_801917E0(void *, int);
 void fn_80232BEC(int, int, int);
 int fn_801A2050(void *, int, int);
 #pragma use_lmw_stmw on
-void copy(Pair *d, const Pair *s)
-{
-    int i;
-    for (i = 0; i < 4; i++)
-        d[i] = s[i];
-}
+typedef struct { Pair p[4]; } Pair4;
 
 int fn_80234DD4(int a)
 {
