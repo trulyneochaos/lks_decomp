@@ -98,6 +98,68 @@ extern int fn_800A4590(Result *res, Slot *slots, int n, Obj800A4960 *obj);
 extern int fn_800A4E24(Obj800A4960 *obj, Vec3 *pt, Slot *slots, int maxCount, float radius);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 
+typedef struct {
+    char pad0[0x10];
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    int unk30;
+    int unk34;
+    int unk38;
+    int *unk3c;
+    int unk40;
+    int unk44;
+    int unk48;
+    int unk4c;
+    int unk50;
+    int unk54;
+    int unk58;
+    int unk5c;
+    int unk60;
+} Obj0;
+
+typedef struct {
+    char pad0[0x10];
+    int unk10;
+    int unk14;
+    int *unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+    int unk30;
+    int unk34;
+    int unk38;
+    int unk3c;
+    int unk40;
+    int unk44;
+    int unk48;
+    int unk4c;
+    int *unk50;
+} Obj1;
+
+typedef struct {
+    char pad0[0x38];
+    Vec3 dir;
+    char pad44[0xc];
+    float nx, ny, nz;
+    char pad5c[0xc];
+} Out;
+
+typedef struct {
+    char pad0[0x5c];
+    Vec3 dir;
+    char pad68[0x8];
+    float nx, ny, nz;
+    char pad78[0xc];
+} Out2;
+
 static inline float VecMag(const Vec3 *v)
 {
     float sq = v->x * v->x + v->y * v->y;
