@@ -5135,30 +5135,3 @@ typedef struct DecodeSrc {
     unsigned char *srcPtr;
 } DecodeSrc;
 
-typedef struct FatalParam_Halt {
-    unsigned char fg[4];
-    unsigned char bg[4];
-    char *msg;
-} FatalParam_Halt;
-extern FatalParam_Halt FatalParam_804F1088;
-
-typedef struct HaltYUV {
-    unsigned char y, cb, cr, pad;
-} HaltYUV;
-
-static inline HaltYUV Halt_ToYUV(const unsigned char *c)
-{
-    HaltYUV out;
-    float y = 0.257f * c[0] + 0.504f * c[2] + 0.098f * c[1] + 16.0f + 0.5f;
-    float cb = -0.148f * c[0] - 0.291f * c[2] + 0.439f * c[1] + 128.0f + 0.5f;
-    float cr = 0.439f * c[0] - 0.368f * c[2] - 0.071f * c[1] + 128.0f + 0.5f;
-
-    if (y > 235.0f) y = 235.0f; else if (y < 16.0f) y = 16.0f;
-    if (cb > 240.0f) cb = 240.0f; else if (cb < 16.0f) cb = 16.0f;
-    if (cr > 240.0f) cr = 240.0f; else if (cr < 16.0f) cr = 16.0f;
-    out.y = (unsigned char)(int)y;
-    out.cb = (unsigned char)(int)cb;
-    out.cr = (unsigned char)(int)cr;
-    out.pad = 0;
-    return out;
-}
