@@ -6,9 +6,9 @@ extern void fn_80077EB8(void *, void *);
 extern void exit(int);
 
 typedef struct Unk800743A4 {
-    void *base;
-    void *end;
-    void *cur;
+    int base;
+    int end;
+    char *cur;
     char *unk0c;
     int unk10;
     void *unk14;
