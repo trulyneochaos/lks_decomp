@@ -26,12 +26,13 @@ int fn_802B80F4(void);
 int fn_802B8174(void);
 int fn_802B78C0(void);
 int fn_802B7910(void);
+typedef struct { char *p[5]; } Names;
 void fn_801C714C(void)
 {
     char *buf[10];
     char *buf2[10];
+    char *arr;
     char sbuf[64];
-    char **arr;
     char *p;
     char *q;
     int i;
@@ -39,11 +40,12 @@ void fn_801C714C(void)
 
     if (!lbl_80557960) return;
 
-    for (i = 0; i < 5; i++) buf[i] = *(char **)(lbl_80472808 + i * 4);
-    for (i = 0; i < 5; i++) buf2[i] = *(char **)(lbl_80472830 + i * 4);
+    memcpy(buf, lbl_80472808, 0x28);
+    memcpy(buf2, lbl_80472830, 0x28);
 
+    arr = (char *)buf2;
     if (fn_802D7728()) {
-        arr = buf;
+        arr = (char *)buf;
         p = (char *)fn_8005FE94() + 0x32030;
         q = (char *)fn_801C7C0C();
         v = -1;
@@ -58,8 +60,8 @@ void fn_801C714C(void)
             if (fn_80181F60(p, 0x4d)) v = 7;
             if (fn_80181F60(p, 0x4e)) v = 8;
         }
-        if (v >= 0) {
-            fn_801C8194(q, fn_801C8120(q, v, 0), 0);
+        if ((unsigned int)(v + 0x1000) != 0x1000) {
+            fn_801C8194(q, (char *)fn_801C8120(q, v, 0), 0);
         } else {
             fn_801C8194(q, lbl_8047286C + 0x45, 0);
         }
@@ -72,7 +74,7 @@ void fn_801C714C(void)
         if (fn_80181F60(p, 0xa02)) v--;
         if (fn_80181F60(p, 0xa03)) v--;
         if (fn_80181F60(p, 0xa04)) v--;
-        fn_801C8194(q, arr[v], 1);
+        fn_801C8194(q, *(char **)(arr + v * 4), 1);
 
         v = 0;
         if (fn_80181F60(p, 0x133)) v = 1;
@@ -82,10 +84,10 @@ void fn_801C714C(void)
         if (fn_80181F60(p, 0x137)) v++;
         if (fn_80181F60(p, 0x138)) v++;
         if (fn_80181F60(p, 0x15e)) v++;
-        fn_801C8194(q, arr[v], 2);
+        fn_801C8194(q, *(char **)(arr + v * 4), 2);
     }
 
-    fn_801C8194(q, fn_801C8120(q, 0, 0x64), 0);
+    fn_801C8194(q, (char *)fn_801C8120(q, 0, 0x64), 0);
 
     p = (char *)fn_802B7998();
     fn_802D7730(fn_802B79E8() - (int)p, sbuf);
