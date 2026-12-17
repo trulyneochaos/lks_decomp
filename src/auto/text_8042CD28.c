@@ -3386,6 +3386,7 @@ extern THPHuffmanTab* Yachuff;
 extern THPHuffmanTab* Uachuff;
 extern THPHuffmanTab* Vachuff;
 extern void __dcbz(void *, int);
+#pragma always_inline on
 static inline u32 __THPNextWord(THPFileInfo *info)
 {
     info->c += 4;
@@ -3681,6 +3682,36 @@ void __THPHuffDecodeDCTCompY(THPFileInfo *info, s16 *dst)
     }
     info->cnt = cnt;
     info->currByte = cur;
+}
+
+void __THPHuffDecodeDCTCompU(THPFileInfo *info, s16 *dst)
+{
+    int sym, k, n, v, r;
+    __dcbz(dst, 0);
+    sym = __THPDecodeSym(info, Udchuff);
+    __dcbz(dst, 0x20);
+    __dcbz(dst, 0x40);
+    n = sym;
+    v = 0;
+    if (n != 0)
+        v = __THPGetBits(info, n);
+    __dcbz(dst, 0x60);
+    info->components[1].predDC += v;
+    dst[0] = info->components[1].predDC;
+    for (k = 1; k < 64; k++) {
+        sym = __THPDecodeSym(info, Uachuff);
+        r = sym >> 4;
+        n = sym & 0xf;
+        if (n != 0) {
+            k += r;
+            v = __THPGetBits(info, n);
+            dst[__THPJpegNaturalOrder_80495928[k]] = v;
+        } else if (r == 0xf) {
+            k += 0xf;
+        } else {
+            break;
+        }
+    }
 }
 
 void __THPHuffDecodeDCTCompV(THPFileInfo *info, s16 *dst)
