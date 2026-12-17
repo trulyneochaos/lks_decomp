@@ -155,14 +155,7 @@ extern "C" void fn_802584E8(char *self)
         *(float *)(self + 0x4c4) = fn_800ECE24(self + 0x4b4, self + 0x638, *(float *)(self + 0x4c4));
     }
     if (*(unsigned char *)(self + 0x71c) != 0) {
-        if (has_handle(self)) {
-            int *handle = (int *)(self + 0xc);
-            *(unsigned short *)(self + 0x5f0) = 0x16;
-            if (self != 0) {
-                fn_80113614(self);
-                fn_8012280C((int *)(self + 0x38), (int)&handle);
-            }
-        }
+        handle_state(self, 0x16);
         *(unsigned char *)(self + 0x43c) = *(unsigned char *)(self + 0x3b4);
     } else {
         fn_8026380C(self, f31);
@@ -180,7 +173,7 @@ extern "C" void fn_802584E8(char *self)
             } else {
                 clear_lock(self, 9);
             }
-            state10(self);
+            handle_state(self, 0x10);
         }
     }
     if (fn_800ED1DC(self + 0x4b4, self + 0x638) != 0) {
@@ -192,6 +185,6 @@ extern "C" void fn_802584E8(char *self)
         } else {
             clear_lock(self, 0x12);
         }
-        state10(self);
+        handle_state(self, 0x10);
     }
 }
