@@ -27,7 +27,7 @@ extern void fn_80164C74(void *, int, float);
 extern void fn_80164D88(void *, int, int, int, float);
 extern void fn_801C7960(void *);
 extern void fn_801C2064(void *);
-extern void fn_80164BD8(void *, int, int);
+extern void fn_80164BD8(void *, int, void *);
 extern float *fn_8004CCE0(float *, float, float, float);
 extern void OSReport(const char *, ...);
 extern void fn_80169180(void);
