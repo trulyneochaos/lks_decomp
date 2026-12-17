@@ -20,6 +20,8 @@ extern void fn_800721F4(void *y, void *handle, void *v);
 extern void fn_8009AD34(void *p);
 extern void fn_8009AFAC(void *p, void *handle);
 extern void fn_80102544(void *self, void *a, Vec *v, void *c, void *d);
+extern void fn_8010265C(void *self, void *a, Vec *v, void *c, int d);
+extern void sprintf(char *buf, const char *fmt, ...);
 extern void fn_80103390(void *self, void *other, void *p);
 extern void fn_801048D8(void *a, void *b, void *c, void *d);
 extern void fn_8010FCB0(void *p);
