@@ -63,8 +63,12 @@ static inline int getArgV(int *q, int ok, int fallback)
 
 int fn_801EF400(int *self)
 {
-    int a, b, b2;
+    int a, b;
     unsigned char ba, bb, bd, bc;
+    union {
+        unsigned char b[4];
+        int i;
+    } bytes;
     void *obj;
 
     getArg(self, 0, &a, 0, 1);
@@ -72,6 +76,8 @@ int fn_801EF400(int *self)
         OSReport(lbl_80473558 + 0x65);
         return 0;
     }
+    if (fn_800EC4AC() == 0)
+        return 0;
     obj = fn_800EC4AC();
     if (obj == 0)
         return 0;
@@ -80,21 +86,15 @@ int fn_801EF400(int *self)
     bb = getArgV(self + 6, 0, 0);
     bd = getArgV(self + 8, 0, 0);
     bc = getArgV(self + 0xa, 0, 0);
-    {
-        union {
-            unsigned char b[4];
-            int i;
-        } bytes;
-        bytes.b[0] = ba;
-        bytes.b[1] = bb;
-        bytes.b[2] = bd;
-        bytes.b[3] = bc;
-        fn_8005148C(obj, bytes.b);
-    }
+    bytes.b[0] = ba;
+    bytes.b[1] = bb;
+    bytes.b[2] = bd;
+    bytes.b[3] = bc;
+    fn_8005148C(obj, bytes.b);
     if (self[4] == 1) {
         fn_800514D4(obj, *(float *)&self[5]);
     } else {
-        getArg(self + 4, 1, &b2, 0, 0);
+        a = getArgV(self + 4, 1, 0);
         fn_800514D4(obj, lbl_8055BF74);
     }
     return 1;
