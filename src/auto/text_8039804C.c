@@ -64,6 +64,7 @@ typedef struct HaltYUV {
     unsigned char y, cb, cr, pad;
 } HaltYUV;
 
+#pragma always_inline on
 static inline HaltYUV Halt_ToYUV(const unsigned char *c)
 {
     HaltYUV out;
@@ -2945,6 +2946,59 @@ void ConfigureVideo(unsigned short fbWidth, unsigned short xfbHeight)
     }
     VIConfigure(&rmode);
     VIConfigurePan(0, 0, 0x280, 0x1e0);
+}
+
+extern void VISetNextFrameBuffer(void *);
+extern void *memmove(void *, const void *, unsigned long);
+extern unsigned long VIGetRetraceCount(void);
+extern void PPCHalt(void);
+void Halt(void)
+{
+    char *msg;
+    unsigned long len;
+    unsigned char *font;
+    unsigned char *fb;
+    unsigned char *p;
+    unsigned long retrace;
+    HaltYUV yuv;
+    HaltYUV fg;
+    int i, j;
+
+    OSEnableInterrupts();
+    msg = FatalParam_804F1088.msg;
+    len = strlen(msg) + 1;
+    FatalParam_804F1088.msg = memmove(OSAllocFromMEM1ArenaLo(len, 0x20), msg, len);
+    font = OSAllocFromMEM1ArenaLo(0xa1004, 0x20);
+    OSLoadFont((OSFontHeader *)font, (void *)OSGetArenaLo());
+    fb = OSAllocFromMEM1ArenaLo(0x96000, 0x20);
+
+    yuv = Halt_ToYUV(FatalParam_804F1088.bg);
+    p = fb;
+    for (i = 0; i < 0x1e0; i++) {
+        for (j = 0; j < 0x140; j++) {
+            p[0] = yuv.y;
+            p[1] = yuv.cb;
+            p[2] = yuv.y;
+            p[3] = yuv.cr;
+            p += 4;
+        }
+    }
+    VISetNextFrameBuffer(fb);
+    ConfigureVideo(0x280, 0x1e0);
+    VIFlush();
+    retrace = VIGetRetraceCount();
+    while (VIGetRetraceCount() - retrace < 2) {}
+
+    fg = Halt_ToYUV(FatalParam_804F1088.fg);
+    ScreenReport(fb, 0x280, 0x1e0, (unsigned char *)&fg, 0x30, 0x64, *(unsigned short *)(font + 0xe), FatalParam_804F1088.msg);
+    DCFlushRange(fb, 0x96000);
+    VISetBlack(0);
+    VIFlush();
+    retrace = VIGetRetraceCount();
+    while (VIGetRetraceCount() - retrace < 1) {}
+    OSDisableInterrupts();
+    OSReport("%s\n", FatalParam_804F1088.msg);
+    PPCHalt();
 }
 
 extern unsigned short HankakuToCode_804B2F30[];
