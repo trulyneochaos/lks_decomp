@@ -131,7 +131,12 @@ extern "C" void fn_802584E8(char *self)
     }
     if (*(unsigned char *)(self + 0x71c) != 0) {
         if (has_handle(self)) {
-            set_state22(self, 0x16);
+            int *handle = (int *)(self + 0xc);
+            *(unsigned short *)(self + 0x5f0) = 0x16;
+            if (self != 0) {
+                fn_80113614(self);
+                fn_8012280C((int *)(self + 0x38), (int)&handle);
+            }
         }
         *(unsigned char *)(self + 0x43c) = *(unsigned char *)(self + 0x3b4);
     } else {
