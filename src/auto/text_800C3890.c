@@ -45,7 +45,7 @@ extern void fn_802E3414();
 extern int fn_800AE65C();
 extern char *fn_802CC0A0(void);
 extern int fn_802CA4A8();
-extern int fn_8005FE94(void);
+extern char *fn_8005FE94(int);
 extern void *fn_80238D68();
 extern int fn_8019DFC8(void);
 extern void *fn_80238C90();
@@ -70,15 +70,13 @@ int fn_800C3890(S800C3890 *self)
 
     if (self->state != 0x64) {
         id = self->f28;
-        if ((id & 0x10000) == 0) {
+        if ((u32)(id + 1) >> 16 == 0) {
             if (self->f3c == 0)
                 return 1;
-            if (!fn_800B3CE4(fn_800AEE70(), (void *)id)) {
+            if (fn_800B3CE4(fn_800AEE70(), (void *)id) == 0)
                 self->state = 0x64;
-            }
-            if (fn_80119B7C() == 0) {
+            else if (fn_80119B7C() == 0)
                 self->state = 0x64;
-            }
         } else {
             self->state = 0x64;
         }
@@ -165,15 +163,25 @@ int fn_800C3890(S800C3890 *self)
         self->state = self->state + 1;
         break;
     case 0x17:
+        if (((u8 *)base)[0x1601] == 0)
+            break;
+        if (((u8 *)r27v)[0x9c] != 0)
+            break;
+        if (r29v != 0) {
+            if (id == 0x1f)
+                fn_802E3414(base, (void *)0);
+        }
         break;
     case 0x1e:
         if (((u8 *)base)[0x1601] == 3)
             self->state = self->state + 1;
         break;
     case 0x1f:
-        if (self->f24 == 0)
-            break;
-        fn_802E3414(base, (void *)0);
+        if (fn_802E3688(base) < 2)
+            self->state = self->state + 1;
+        break;
+    case 0x64:
+        self->state = 0x64;
         break;
     }
     return 0;
