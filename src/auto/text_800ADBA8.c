@@ -6,6 +6,7 @@ typedef struct Unk800ADBA8 {
     unsigned int unk_50;
 } Unk800ADBA8;
 
+#pragma optimize_for_size on
 int fn_800ADBA8(Unk800ADBA8 *a, Unk800ADBA8 *b)
 {
     volatile unsigned int va = a->unk_50;
