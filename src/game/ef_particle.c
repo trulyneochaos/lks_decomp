@@ -35,9 +35,39 @@ typedef struct {
 #pragma pop
 
 typedef struct {
-    unsigned char unk_00[0x24];
-    void *unk_24;
-} ef_particle_Self80372630;
+    unsigned char unk_00[4];
+    unsigned char *unk_04;
+    unsigned char *unk_08;
+    void *unk_0c;
+    void *unk_10;
+    unsigned char *unk_14;
+    unsigned char *unk_18;
+    unsigned char *unk_1c;
+    unsigned char *unk_20;
+    unsigned char *unk_24;
+    unsigned char *unk_28;
+    unsigned char *unk_2c;
+    unsigned char *unk_30;
+    unsigned char *unk_34;
+    unsigned char *unk_38;
+    unsigned char *unk_3c;
+    unsigned char *unk_40;
+    void *unk_44;
+    unsigned char *unk_48;
+    unsigned char *unk_4c;
+    unsigned char *unk_50;
+    void *unk_54;
+    unsigned char *unk_58;
+    unsigned char *unk_5c;
+    void *unk_60;
+    unsigned char *unk_64;
+    unsigned char *unk_68;
+    void *unk_6c;
+    void *unk_70;
+    unsigned char *unk_74;
+    void *unk_78;
+    void *unk_7c;
+} nw4r_Header80372630;
 
 typedef struct {
     unsigned char unk_00[0x10];
@@ -47,23 +77,40 @@ typedef struct {
 typedef struct {
     struct {
         unsigned char *heapHeader;
+        unsigned char unk_04[0xe8];
+        unsigned int unk_ec;
     } *unk_20;
 } ef_particle_Man80372630;
 
 typedef struct {
     unsigned char unk_00[0x68];
     void *unk_68;
-    float unk_6c;
-    float unk_70;
+    float unk_2c;
+    float unk_30;
+    float unk_44;
+    float unk_50;
+    float unk_54;
+    float unk_34;
+    float unk_38;
+    float unk_48;
+    float unk_58;
+    float unk_5c;
+    float unk_3c;
+    float unk_40;
+    float unk_4c;
+    float unk_60;
+    float unk_64;
     unsigned short unk_74;
     unsigned char unk_76;
     unsigned char unk_77;
     unsigned char unk_78;
-    signed char unk_79;
+    unsigned char unk_79;
     unsigned char unk_7a;
     unsigned char unk_7b;
     unsigned char unk_7c;
-    float unk_7d;
+    unsigned char unk_7d;
+    void *unk_6c;
+    void *unk_70;
 } ef_particle_Data80372630;
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
