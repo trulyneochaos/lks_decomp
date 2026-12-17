@@ -22,6 +22,15 @@ typedef struct Ins {
     u32 x10;
 } Ins;
 
+typedef struct Out2 {
+    u32 base;      /* 0x0 */
+    u32 action;    /* 0x4 */
+    u32 start;     /* 0x8 */
+    u32 d;         /* 0xc */
+    u32 data;      /* 0x10 */
+    u32 unk_0x14;  /* 0x14 */
+} Out2;
+
 typedef struct Ctx {
     u8 pad_000[0x200];
     u32 slots[0x20];
