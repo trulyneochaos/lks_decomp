@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+#pragma fp_contract off
 typedef struct { float x, y, z; } Vec3;
 
 extern char lbl_8046F5FC[];
@@ -39,3 +40,78 @@ extern int fn_8006EC2C(void *, void *, void *, void *, void *, int, int);
 extern void OSReport(const char *, ...);
 extern void fn_80196314(void *);
 extern void fn_80196038(void *);
+
+extern "C" void fn_801941C4(char *self)
+{
+    char *obj;
+    void *entry;
+    int flag;
+    float d;
+    Vec3 v;
+    Vec3 out;
+    Vec3 pts;
+
+    obj = (char *)fn_80166CB8(*(void **)(self + 0x78), 8);
+    if (obj != 0) {
+        v.x = lbl_8055B33C;
+        v.y = lbl_8055B33C;
+        v.z = lbl_8055B33C;
+        if (fn_8029FA08(self, 8, 0, &lbl_80555D08, 0, 3, &v, lbl_8055B338) != 0) {
+            out.x = lbl_8055B33C;
+            out.y = lbl_8055B33C;
+            out.z = lbl_8055B33C;
+            *(int *)(self + 0x10) = 3;
+            entry = fn_80166CB8((void *)fn_80166698(), 8);
+            if (entry != 0) {
+                fn_80164F58(entry, &out, &lbl_80555D14);
+            }
+            if (*(unsigned char *)(self + 0xc2f) == 0) {
+                flag = (int)fn_80166CB8((void *)fn_80166698(), 8);
+                if (flag != 0) {
+                    fn_80164BD8((void *)flag, 1, &lbl_80555D14);
+                }
+            }
+            if (*(unsigned char *)(self + 0xc2f) != 0) {
+                char *q = (char *)fn_8019BAA0();
+                char *o = (char *)fn_8019C0B4(q, 0x39);
+                *(int *)(o + 0x7c) = *(int *)(self + 0x7c);
+                *(unsigned char *)(self + 0xc2f) = 0;
+            }
+            fn_80164D88(obj, 5, &lbl_80555D10, 0, lbl_8055B338);
+            fn_80164D88(obj, 5, lbl_8046F5FC + 0x2c, 0, lbl_8055B338);
+            flag = (int)fn_8005631C(lbl_80557568, 1);
+            if (flag != 0) {
+                float f = *(float *)(*(char **)((char *)flag + 0x3b8));
+                if (f >= lbl_8055B360) {
+                    return;
+                }
+                pts.x = lbl_8055B364;
+                pts.y = lbl_8055B33C;
+                pts.z = lbl_8055B368;
+                fn_80197570(&out, self, &pts);
+                obj = (char *)fn_80166CB8(*(void **)(self + 0x78), 8);
+                fn_80164F58(obj, &out, &lbl_80555D10);
+                ((void (*)(char *, char *, char *, char *))(*(char **)flag + 0x20))((char *)flag, (char *)&pts, (char *)&out, (char *)flag);
+                d = lbl_8055B338 * pts.y;
+                pts.x = lbl_8055B33C;
+                pts.y = lbl_8055B33C;
+                pts.z = d;
+                fn_80164FFC(obj, &pts, &lbl_80555D10);
+                switch (*(unsigned char *)(self + 0xc2c)) {
+                case 0:
+                    obj = (char *)fn_80166CB8(*(void **)(self + 0x78), 8);
+                    fn_800AE170();
+                    break;
+                case 1:
+                    fn_80196314(self);
+                    break;
+                case 2:
+                    fn_80196038(self);
+                    break;
+                }
+                *(unsigned char *)(self + 0xc2c) = *(unsigned char *)(self + 0xc2c) + 1;
+                return;
+            }
+        }
+    }
+}
