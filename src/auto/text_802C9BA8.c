@@ -35,6 +35,24 @@ typedef struct {
     void *vtable;
 } Event;
 
+typedef struct Obj Obj;
+typedef void (*VFunc)(Obj *, void *);
+struct Obj {
+    VFunc *vtable;
+    VFunc v18;
+};
+
+typedef struct {
+    void *vtable;
+    unsigned char pad[0x10];
+    VFunc getPos;
+} MobObj;
+
+typedef struct {
+    VFunc *vtable;
+    VFunc v18;
+} OwnVec16;
+
 typedef struct {
     char pad[0x810];
     void *f810;
