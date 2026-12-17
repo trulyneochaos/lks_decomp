@@ -34,7 +34,7 @@ typedef struct Node {
 } Node;
 #pragma use_lmw_stmw on
 typedef unsigned int u32;
-static char *get_voice(char *self, int off)
+static inline __attribute__((always_inline)) char *get_voice(char *self, int off)
 {
     char *node;
     if (*(int *)(self + off) == 0)
