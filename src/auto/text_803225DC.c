@@ -22,22 +22,22 @@ static inline void CheckValidLight(void *p)
 {
     unsigned int r = (unsigned int)p;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
-    if (r >> 24 == 0x80 || r >> 23 == 0xFE) {
+    if ((r & 0xFF000000) == 0x80000000 || (r & 0xFF800000) == 0x7F000000) {
         ok1 = 0;
     }
-    if (ok1 && (r >> 27) == 0xE) {
+    if (ok1 && (r & 0xF8000000) == 0x70000000) {
         ok2 = 0;
     }
-    if (ok2 && (r >> 28) == 0x4) {
+    if (ok2 && (r & 0xF0000000) == 0x40000000) {
         ok3 = 0;
     }
-    if (ok3 && (r >> 23) == 0x7E) {
+    if (ok3 && (r & 0xFF800000) == 0x3F000000) {
         ok4 = 0;
     }
-    if (ok4 && (r >> 27) == 0x6) {
+    if (ok4 && (r & 0xF8000000) == 0x30000000) {
         ok5 = 0;
     }
-    if (ok5 && (r >> 14) == 0x8000) {
+    if (ok5 && (r & 0xFFFFC000) == 0x20000000) {
         ok6 = 0;
     }
     if (ok6) return;
