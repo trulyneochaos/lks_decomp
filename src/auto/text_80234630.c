@@ -7,7 +7,7 @@ extern "C" void fn_802345F8(void *self, int a, int b);
 extern "C" int fn_80234458();
 extern "C" int fn_80234298();
 extern "C" int fn_80232BEC();
-extern "C" void fn_80234B14();
+extern "C" int fn_80234B14(int, int);
 extern "C" int fn_80234CC8(void *);
 extern "C" int fn_80234DD4(void *);
 extern "C" void fn_802322A0();
