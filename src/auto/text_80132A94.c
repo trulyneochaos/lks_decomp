@@ -39,7 +39,8 @@ Action *fn_80134E44(void *, void *, void *, State *, short *);
 static inline void loadAction(Sequence *s)
 {
     s->state.reset(0);
-    void *entry = fn_801321E8(s->table, s->id, (unsigned short)*(volatile short *)&s->index);
+    int index = s->index;
+    void *entry = fn_801321E8(s->table, s->id, (unsigned short)index);
     if (entry)
         s->action = fn_80134E44(entry, s->slots, s->owner, &s->state, &s->index);
 }
@@ -80,12 +81,12 @@ static inline void clearSequence(Sequence *s)
         s->action->destroy(-1);
     }
     s->state.reset(0);
+    int count = lbl_8055A808;
     s->action = 0;
     s->id = 0xffff;
     s->index = 0;
     s->unk120 = 0;
     s->pending = 0;
-    int count = lbl_8055A808;
     for (int i = 0; i < count; i++)
         s->slots[i][0] = 0;
 }
