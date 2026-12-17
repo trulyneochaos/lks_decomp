@@ -11,6 +11,7 @@ extern int fn_8038BDB4(Vec4 *out, float a, char *b, float *c, int d, int *e);
 extern void _savegpr_27();
 extern void _restgpr_27();
 #pragma use_lmw_stmw on
+static int cond1, cond2, cond3, cond4, cond5, cond6, cond7;
 
 void fn_8038E298(Vec4 *out, char *a, unsigned int c, int d, float f)
 {
