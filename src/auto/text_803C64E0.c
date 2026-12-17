@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned char u8;
-typedef struct { double d; } bw;
+typedef struct { float a; float b; } bw;
 typedef struct { u8 pad; bw *b; } S;
 
 void fn_803C64E0(S *self, void **arg1)
