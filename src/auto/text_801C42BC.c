@@ -75,7 +75,7 @@ extern "C" void fn_801C42BC(char *self)
     }
     {
         int ok1, ok2, ok3, ok4, ok5, ok6;
-        *(void **)(self + 0x3f8) = 0;
+                 *(unsigned int *)(self + 0x3f8) = 0;
         *(char **)(self + 0xe5c) = self + 0xd8;
         fn_802D0680(self + 0xe50, self + 0x10);
         ok6 = ok5 = ok4 = ok3 = ok2 = ok1 = 1;
