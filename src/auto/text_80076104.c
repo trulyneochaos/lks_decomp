@@ -22,6 +22,14 @@ typedef struct var_t {
     int unk8;
 } var_t;
 
+#define STACK_POP(val) do {                                                      \
+        char *p_ = (char *)self->unk8 - 8;                                       \
+        self->unk8 = (Var *)p_;                                                  \
+        (val) = *(Var *)p_;                                                      \
+        *(int *)(p_) = 0;                                                        \
+        *(int *)(p_ + 4) = 0;                                                    \
+    } while (0)
+
 typedef struct VM {
     Var *unk0;
     Var *unk4;
