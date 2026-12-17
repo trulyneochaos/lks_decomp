@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/ci/clang-abi-audit'
     container:
       image: ghcr.io/trulyneochaos/lks_decomp-build:main
       credentials:
@@ -67,10 +67,58 @@ jobs:
           name: ${{ matrix.version }}_report
           path: build/${{ matrix.version }}/report.json
 
+      # Run tests and compare against an immutable historical snapshot.
+      # The baseline is regenerated when checker semantics change.
+      - name: Test Clang audit
+        run: uv run --no-project --with libclang==18.1.1 python tools/test_abi_check.py -v
+
+      - name: Restore ABI baseline
+        id: abi-baseline
+        uses: actions/cache@v4
+        with:
+          path: abi-baseline.json
+          key: abi-v2-${{ matrix.version }}-0f78586a715559daced394cc62a88ee746b77d1f-${{ hashFiles('tools/abi_check.py') }}-clang18.1.1
+
+      - name: Checkout historical ABI baseline
+        if: steps.abi-baseline.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: 0f78586a715559daced394cc62a88ee746b77d1f
+          path: .abi-baseline
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Generate historical ABI baseline
+        if: steps.abi-baseline.outputs.cache-hit != 'true'
+        working-directory: .abi-baseline
+        run: |
+          set -eu
+          cp -a /orig .
+          python configure.py --map --version ${{ matrix.version }} --binutils /binutils --compilers /compilers
+          ninja build/${{ matrix.version }}/config.json
+          python configure.py --map --version ${{ matrix.version }} --binutils /binutils --compilers /compilers
+          uv run --no-project --with libclang==18.1.1 python ../tools/abi_check.py --output ../abi-baseline.json
+
+      - name: Clang ABI regression gate
+        run: |
+          uv run --no-project --with libclang==18.1.1 python tools/abi_check.py --baseline abi-baseline.json --strict
+
+      - name: Upload ABI report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_abi
+          path: |
+            abi-report.json
+            abi-baseline.json
+          if-no-files-found: warn
+
+
   # Render the units treemap from the build's report and publish it to the
   # `progress` branch, which the README embeds. A separate job, so the token
   # that can write to the repository never runs inside the private build image.
   treemap:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     needs: build
     runs-on: ubuntu-latest
     permissions:
