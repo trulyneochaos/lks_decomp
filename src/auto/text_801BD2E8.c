@@ -36,30 +36,28 @@ void fn_801BD2E8(char *self)
     int paths[7];
     void *files[7];
     int types[7];
+    void *names[7];
     char *str;
-    int ok;
     int i;
     void *a;
     int b;
+    char *base = self + 0x10000;
 
     sprintf(buf, lbl_80471B9D + 0x56, fn_802D7728() & 0xff, lbl_80555E94);
-    if (fn_800F2C9C(self + 0x20, buf) == 0)
+    if (fn_800F2C9C(base - 0x7e0, buf) == 0)
         OSReport(lbl_80471B9D + 0x5b, lbl_80471B9D, 0x7b, lbl_804A5878, buf);
     str = fn_801BD484();
     copy_paths(paths, (const int *)lbl_80471B58);
-    {
-        volatile int type = 0;
-        types[3] = type;
-        types[4] = 2;
-        types[5] = 2;
-        types[6] = 2;
-        for (i = 0; i < 7; i++) {
-            int r = fn_800F2C9C(self + 0x804, (char *)paths[i]);
-            files[i] = fn_801BD484();
-            if (r == 0)
-                OSReport(lbl_80471B9D + 0x91, lbl_80471B9D, 0x91, lbl_804A5878, paths[i]);
-            types[i] = 2;
-        }
+    names[0] = lbl_80555E98;
+    names[1] = lbl_80555E9C;
+    names[2] = lbl_80555EA0;
+    names[3] = lbl_80555EA4;
+    for (i = 0; i < 7; i++) {
+        int r = fn_800F2C9C(base - 0x7fc, (char *)paths[i]);
+        files[i] = fn_801BD484();
+        if (r == 0)
+            OSReport(lbl_80471B9D + 0x91, lbl_80471B9D, 0x91, lbl_804A5878, paths[i]);
+        types[i] = 2;
     }
     fn_802CC0A0();
     a = fn_803427E4(fn_801BD540(self));
