@@ -59,3 +59,7 @@ struct S8033C {
     char pad4[4];
     char obj[0x1000];
 };
+
+#define CALL0(o, off) ((int (*)(void *))(*(void **)(*(char **)(o) + (off))))(o)
+#define CALL1(o, off, a) ((int (*)(void *, void *))(*(void **)(*(char **)(o) + (off))))(o, a)
+
