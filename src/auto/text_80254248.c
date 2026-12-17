@@ -60,7 +60,7 @@ static inline int has_valid(char *o)
         char *p = fn_800B3E78(fn_800AEE70(), i);
         if (p != 0) {
             a = ((VObj *)o)->slot();
-            if (a == ((VObj *)p)->slot() && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
+            if (((VObj *)p)->slot() == a && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
                 found = p;
                 break;
             }
@@ -112,42 +112,40 @@ extern "C" void fn_80254248(char *self)
 {
     float f31;
     float f[3];
+    Vec3 v;
 
     switch ((unsigned short)fn_8034616C(self + 0x5d8)) {
     case 8:
         fn_80259B6C(self);
         break;
     case 9:
-        if (fn_802ED91C(self + 0x294)) {
-            if (((*(unsigned int *)(self + 0x214)) + 0x10000) & 0xffff) {
-                if (has_valid(self)) {
-                    f31 = fn_803440F4(self);
-                } else {
-                    f31 = *(float *)(self + 0x654);
-                }
-                if (has_valid(self)) {
-                    fn_80344094(f, self);
-                } else {
-                    f[0] = *(float *)(self + 0x50c);
-                    f[1] = *(float *)(self + 0x510);
-                    f[2] = *(float *)(self + 0x514);
-                }
-                if (fn_800ED1DC(self + 0x4b4, f)) {
-                    if (fn_80231BD4(*(unsigned short *)(self + 0x658))) {
-                        send_state(self, 0x27);
-                    } else {
-                        switch (fn_802313C4(self + 0x5ec)) {
-                        case 0:
-                            send_state(self, 0xa);
-                            break;
-                        case 1:
-                            send_state(self, 8);
-                            break;
-                        }
-                    }
-                    *(unsigned char *)(self + 0xa48) = 0;
+        if (fn_802ED91C(self + 0x294) == 0) break;
+        if (*(int *)(self + 0x214) + 0x10000 == -1) break;
+        if (has_valid(self)) {
+            f31 = fn_803440F4(self);
+        } else {
+            f31 = *(float *)(self + 0x654);
+        }
+        if (*(int *)(self + 0x214) + 0x10000 == -1) break;
+        if (has_valid(self)) {
+            fn_80344094(f, self);
+        } else {
+            *(Vec3 *)f = *(Vec3 *)(self + 0x50c);
+        }
+        if (fn_800ED1DC(self + 0x4b4, f) != 0) {
+            if (fn_80231BD4(*(unsigned short *)(self + 0x658)) != 0) {
+                send_state(self, 0x27);
+            } else {
+                if (fn_802313C4(self + 0x5ec) == 0) {
+                    send_state(self, 0xa);
+                } else if (fn_802313C4(self + 0x5ec) == 1) {
+                    send_state(self, 8);
                 }
             }
+            *(unsigned char *)(self + 0xa48) = 0;
+        }
+        if (fn_802ED91C(self + 0x294) != 0) {
+            send_state(self, 0xb);
         }
         break;
     case 10:
@@ -155,20 +153,22 @@ extern "C" void fn_80254248(char *self)
             fn_802EDA24(self + 0x5f8);
         }
         if (fn_80231BD4(*(unsigned short *)(self + 0x658))) {
-            float d[3];
-            d[0] = *(float *)(self + 0x4b4);
-            d[1] = *(float *)(self + 0x4b8);
-            d[2] = *(float *)(self + 0x4bc);
+            Vec3 d;
+            int n;
+            float k;
+            d = *(Vec3 *)(self + 0x4b4);
             fn_800ECDB4(self + 0x5f8, *(float *)(self + 0xa44));
-            f[0] = d[0] + *(float *)(self + 0x5f8);
-            f[1] = d[1] + *(float *)(self + 0x5fc);
-            f[2] = d[2] + *(float *)(self + 0x600);
-            *(float *)(self + 0x3c8) = f[0];
-            *(float *)(self + 0x3cc) = f[1];
-            *(float *)(self + 0x3d0) = f[2];
-            if (*(float *)(self + 0x2a8) * (float)fn_80231438(self + 0x5ec) * *(float *)(self + 0x4c4) * *(float *)(self + 0x6ac) >= lbl_8055CB7C) {
+            v.x = d.x + *(float *)(self + 0x5f8);
+            v.y = d.y + *(float *)(self + 0x5fc);
+            v.z = d.z + *(float *)(self + 0x600);
+            *(Vec3 *)(self + 0x3c8) = v;
+            n = fn_80231438(self + 0x5ec);
+            k = (float)n;
+            k = *(float *)(self + 0x2a8) * k;
+            k = *(float *)(self + 0x6ac) * k;
+            if (k >= lbl_8055CB7C) {
                 *(unsigned char *)(self + 0x3c4) = 1;
-                *(float *)(self + 0x4c4) = fn_800ECE24(self + 0x4b4, f);
+                *(float *)(self + 0x4c4) = fn_800ECE24(self + 0x4b4, &v);
             }
         }
         if (fn_802ED91C(self + 0x5f8)) {
@@ -181,9 +181,9 @@ extern "C" void fn_80254248(char *self)
         }
         break;
     case 12: {
-        float a = 1.0f - *(float *)(self + 0x298) / *(float *)(self + 0x294);
-        f31 = lbl_8055CB1C * (lbl_80556334 - lbl_80556330 + a * (lbl_80556334 - lbl_80556330) + lbl_80556330) * 0.5f;
-        f31 = f31 * (lbl_8055CB20 - lbl_8055CB20 * cos(lbl_8055CB74 * a)) + lbl_8055CB18;
+        float a = lbl_8055CB18 - *(float *)(self + 0x298) / *(float *)(self + 0x294);
+        f31 = lbl_8055CB1C * (a * (lbl_80556334 - lbl_80556330) + lbl_80556330);
+        f31 = f31 * (float)(lbl_8055CB20 - lbl_8055CB20 * (float)cos(lbl_8055CB74 * a)) + lbl_8055CB18;
         *(float *)(self + 0x868) = f31;
         *(float *)(self + 0x86c) = f31;
         *(float *)(self + 0x870) = f31;
@@ -192,21 +192,28 @@ extern "C" void fn_80254248(char *self)
         }
         break;
     }
-    case 13:
+    case 13: {
+        float c;
         if (fn_80114D54(self)) {
             send_state(self, 6);
         }
         if (fn_802ED934(self + 0x604)) {
             fn_802EDA24(self + 0x5f8);
         }
-        if (!fn_802ED91C(self + 0x5f8)) {
+        if (fn_802ED91C(self + 0x5f8) == 0) {
             fn_80085084(self, lbl_8055CB14);
+            c = ((float (*)(char *))(*(void ***)self)[0x54 / 4])(self);
+            fn_80085084(self, c);
             {
-                void *c = (void *)((void *(*)(char *))(*(void ***)self)[0x50 / 4])(self);
-                ((void (*)(char *, void *, int))(*(void ***)self)[0x38 / 4])(self, c, 0);
+                void *m = (void *)((void *(*)(char *))(*(void ***)self)[0x50 / 4])(self);
+                ((void (*)(char *, void *, int))(*(void ***)self)[0x38 / 4])(self, m, 0);
             }
         }
+        if (has_handle(self)) {
+            send_state(self, 9);
+        }
         break;
+    }
     case 14:
         handle_state(self, 0xe);
         break;
