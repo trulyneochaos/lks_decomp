@@ -272,7 +272,7 @@ void fn_80369750(unsigned int *out, int key, int stride, int a, int b, int upper
 // --- auto/text_80369234.c
 #pragma push
 #pragma inline_depth(0)
-static inline int fn_80369234_CheckPtr(unsigned int p)
+static int fn_80369234_CheckPtr(unsigned int p)
 {
     int b0, b1, b2, b3, b4, b5;
     b0 = 1;
