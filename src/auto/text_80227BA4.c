@@ -42,12 +42,10 @@ extern float lbl_8055C800;
 extern float lbl_8055C710;
 
 typedef struct {
-    float x, y, z;
-} Vec;
-
-typedef struct {
     float m[3][4];
 } Mtx34;
+
+typedef Vec3_80227BA4 Vec;
 
 #pragma use_lmw_stmw on
 void fn_80227BA4(Vec *pos, char *self, int *lightSet)
