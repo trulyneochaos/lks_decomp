@@ -59,12 +59,14 @@ static inline void pop_zero(Machine *self, Var *a, Var *b)
 static inline void push_pop_zero(Machine *self, Var *a, Var *b)
 {
     char *p = self->sp - 8;
-    self->sp = p;
+    *(char **)((char *)&self->sp) = p;
     *a = *(Var *)p;
     *b = *(Var *)(p + 4);
     *(int *)p = 0;
     *(int *)(p + 4) = 0;
 }
+
+enum { OP_LT, OP_LE, OP_GT, OP_GE, OP_EQ, OP_NE, OP_AND, OP_OR };
 
 static inline void push_var(Machine *self, Var *t)
 {
