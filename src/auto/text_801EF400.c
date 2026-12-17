@@ -50,8 +50,7 @@ static inline int getArgV(int *q, int ok, int fallback)
     if (type == ok)
         return q[1];
     {
-        NameTbl *tp = &lbl_80473548;
-        NameTbl t = *tp;
+        NameTbl t = *(NameTbl *)lbl_80473548.s;
         char buf[0x40];
         sprintf(buf, lbl_8049D6D8, t.s[type], t.s[ok]);
         if (lbl_805575D8 != 0)
