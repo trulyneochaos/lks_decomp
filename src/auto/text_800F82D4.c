@@ -44,11 +44,13 @@ void fn_800F82D4(unsigned short *mode, int width, int height)
     float projection[16], model[12];
     unsigned short color[4];
     unsigned char k0[4], k1[4], k2[4];
-    int w = mode[2], h = mode[3];
     unsigned char alpha;
+    unsigned int phase;
+    int w = mode[2], h = mode[3];
     GXSetPixelFmt(0, 0);
-    alpha = 510 - lbl_80557720;
-    if (lbl_80557720 < 255) alpha = lbl_80557720;
+    phase = lbl_80557720;
+    alpha = 510 - phase;
+    if (phase < 255) alpha = phase;
     lbl_80557720 = (lbl_80557720 + 1) % 510;
     GXSetAlphaUpdate(1);
     GXSetDstAlpha(1, alpha);
