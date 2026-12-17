@@ -61,9 +61,7 @@ typedef struct {
     unsigned char c0, c1, c2, c3, c4;
 } Blob;
 
-#pragma cplusplus on
-extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-#pragma cplusplus on
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_801BC9BC(char *self, V4 *arg, const V3 *pos, float f26)
 {
     unsigned int i, n, q, idx;
