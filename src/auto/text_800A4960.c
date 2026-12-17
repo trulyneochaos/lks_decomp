@@ -27,7 +27,8 @@ typedef struct {
 typedef struct {
     char pad0[0xc];
     MtxPtr *unk0c;
-    char pad10[0xc];
+    void *unk10;
+    char pad14[0xc];
     Mtx mtx;      /* 0x20 */
     char pad50[0x10];
     void *unk60;
