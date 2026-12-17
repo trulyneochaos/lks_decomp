@@ -408,7 +408,8 @@ extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *obj);
 extern "C" double __fsel(double, double, double);
 extern double lbl_8055F8E0;
 extern "C" { static inline float __fsel_f(float a, float b, float c) { return a >= 0.0f ? b : c; } }
-extern "C" int fn_80453E70(void *unused, float *out, int cmd, float *args)
+int fn_80453E70(void *unused, float *out, int cmd, float *args);
+int fn_80453E70(void *unused, float *out, int cmd, float *args)
 {
     unsigned char *a;
     unsigned char *b;
@@ -463,6 +464,7 @@ extern "C" int fn_80453E70(void *unused, float *out, int cmd, float *args)
             float f2 = out[1];
             float f6 = out[0];
             float f4 = out[2];
+            float f0 = e;
             float f1 = f4 - f6;
             float f3 = e - f2;
             out[0] = __fsel(f1, f6, f4);
