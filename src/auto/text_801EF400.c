@@ -44,12 +44,13 @@ static inline int getArg(int *q, int ok, int *out, int fallback, int two)
 static inline int getArgV(int *q, int ok, int fallback)
 {
     int type = q[0];
-    if (type == ok)
+    if (type == 0)
         return q[1];
     {
-        NameTbl t = lbl_80473548;
+        NameTbl *tp = &lbl_80473548;
+        NameTbl t = *tp;
         char buf[0x40];
-        sprintf(buf, lbl_8049D6D8, t.s[type]);
+        sprintf(buf, lbl_8049D6D8, t.s[type], t.s[ok]);
         if (lbl_805575D8 != 0)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
