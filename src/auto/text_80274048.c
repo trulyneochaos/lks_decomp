@@ -24,6 +24,7 @@ typedef struct SoundHandle {
     char pad2[0x178];
 } SoundHandle;
 void fn_8028F170(SoundHandle *, int, void *, int, int, void *);
+static void checkAux(int);
 void fn_80272834(void *);
 void __register_global_object(void *, void *, void *);
 void __dt__Q44nw4r3snd6detail9AxManagerFv(void *, int);
@@ -36,7 +37,7 @@ void fn_80274048(void **handles, int aux)
 {
     char *mgr;
     char *list;
-    void *arr[4];
+    SoundHandle *arr[4];
     int t0;
     int i;
     int n;
@@ -59,15 +60,15 @@ void fn_80274048(void **handles, int aux)
     }
     if (*(int *)lbl_804DF8D0 == 2) {
         n = 4;
-        arr[0] = *(void **)((char *)handles + 0);
-        arr[1] = *(void **)((char *)handles + 4);
-        arr[2] = *(void **)((char *)handles + 8);
-        arr[3] = *(void **)((char *)handles + 12);
+        arr[0] = handles[0];
+        arr[1] = handles[1];
+        arr[2] = handles[2];
+        arr[3] = handles[3];
     } else {
         n = 3;
-        arr[0] = *(void **)((char *)handles + 0);
-        arr[1] = *(void **)((char *)handles + 4);
-        arr[2] = *(void **)((char *)handles + 8);
+        arr[0] = handles[0];
+        arr[1] = handles[1];
+        arr[2] = handles[2];
     }
     if (!lbl_80557AA0) {
         fn_80272834(lbl_804DF8D0);
@@ -84,7 +85,7 @@ void fn_80274048(void **handles, int aux)
         }
         *(unsigned char *)(list + 0xf0) = *(unsigned char *)(list + 0xf0) - 1;
         for (i = 0; i < n; i++) {
-            memset(arr[i], 0, 0x180);
+            (void)memset(arr[i], 0, 0x180);
         }
         if (!lbl_80557AA0) {
             fn_80272834(lbl_804DF8D0);
@@ -111,7 +112,7 @@ void fn_80274048(void **handles, int aux)
     }
     if (*(int *)(mgr + aux * 12 + 0xb4) == 0) {
         for (i = 0; i < n; i++) {
-            memset(arr[i], 0, 0x180);
+            (void)memset(arr[i], 0, 0x180);
         }
         if (!lbl_80557AA0) {
             fn_80272834(lbl_804DF8D0);
@@ -137,11 +138,11 @@ void fn_80274048(void **handles, int aux)
         }
     }
     {
-        void **pp;
-        void **endp;
+        SoundHandle **pp;
+        SoundHandle **endp;
 
-        pp = handles;
-        endp = (void **)(mgr + aux * 12 + 0xb8);
+        pp = arr;
+        endp = (SoundHandle **)(mgr + aux * 12 + 0xb8);
         while (pp != endp) {
             if (!lbl_80557AA0) {
                 fn_80272834(lbl_804DF8D0);
@@ -151,8 +152,8 @@ void fn_80274048(void **handles, int aux)
             if (*pp == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804A8CBC, 0x23d, lbl_804A8C98);
             }
-            ((void (*const *)())((char *)*pp - 4))[-1]((char *)*pp - 4);
-            *pp = *(void **)*pp;
+            fn_8028F170(*pp, n, arr, 0, 0x180, lbl_804DF8D0);
+            *pp = (SoundHandle *)(*(void **)((char *)*pp + 4));
             if (!lbl_80557AA0) {
                 fn_80272834(lbl_804DF8D0);
                 __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
