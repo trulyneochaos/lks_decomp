@@ -29,8 +29,11 @@ static inline int getArg(int *q, int ok, int *out, int fallback, int two)
     } else {
         NameTbl t = lbl_80473548;
         char buf[0x40];
-        if (two)
-            sprintf(buf, lbl_8049D6D8, t.s[type], t.s[ok]);
+        if (two) {
+            const NameTbl *tp = &lbl_80473548;
+            NameTbl t2 = *tp;
+            sprintf(buf, lbl_8049D6D8, t2.s[type], t2.s[ok]);
+        }
         else
             sprintf(buf, lbl_8049D6D8, t.s[type]);
         if (lbl_805575D8 != 0)
