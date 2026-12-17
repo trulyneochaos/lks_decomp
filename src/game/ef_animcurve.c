@@ -272,11 +272,35 @@ void fn_80369750(unsigned int *out, int key, int stride, int a, int b, int upper
 // --- auto/text_80369234.c
 #pragma push
 #pragma inline_depth(0)
-#define fn_80369234_CheckPtr(p) \
-    ((int)(((p) & 0xFF000000) == 0x80000000 || ((p) & 0xFF800000) == 0x81000000 || \
-           ((p) & 0xF8000000) == 0x90000000 || ((p) & 0xFF000000) == 0xC0000000 || \
-           ((p) & 0xFF800000) == 0xC1000000 || ((p) & 0xF8000000) == 0xD0000000 || \
-           ((p) & 0xFFFFC000) == 0xE0000000))
+static inline int fn_80369234_CheckPtr(unsigned int p)
+{
+    int b0, b1, b2, b3, b4, b5;
+    b0 = 1;
+    b1 = 1;
+    b2 = 1;
+    b3 = 1;
+    b4 = 1;
+    b5 = 1;
+    if ((p & 0xff000000u) != 0x80000000u) {
+        if ((p & 0xff800000u) != 0x81000000u) b0 = 0;
+    }
+    if (!b0) {
+        if ((p & 0xf8000000u) != 0x90000000u) b1 = 0;
+    }
+    if (!b1) {
+        if ((p & 0xff000000u) != 0xc0000000u) b2 = 0;
+    }
+    if (!b2) {
+        if ((p & 0xff800000u) != 0xc1000000u) b3 = 0;
+    }
+    if (!b3) {
+        if ((p & 0xf8000000u) != 0xd0000000u) b4 = 0;
+    }
+    if (!b4) {
+        if ((p & 0xffffc000u) != 0xe0000000u) b5 = 0;
+    }
+    return b5;
+}
 #pragma pop
 
 // --- auto/text_80369750.c
