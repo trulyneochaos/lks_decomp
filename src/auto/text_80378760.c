@@ -11,17 +11,16 @@ typedef struct { char pad[0x2a]; unsigned char axis; unsigned short flags; } S;
 extern float lbl_8055ECB8, lbl_8055ECC0, lbl_8055ECC4, lbl_8055ECC8, lbl_8055ECD0;
 extern void PSMTXMultVec(float m[3][4], float *src, float *dst);
 
+static inline void lerp3(float *a, float *b, float *out, float t)
+{
 #pragma push
 #pragma paired on
 #pragma ppc_ps on
-static inline void lerp3(float *a, float *b, float *out, float t)
-{
     ((v2sf *)out)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
     ((v2sf *)out)[0] = ((const v2sf *)out)[0] * t + ((const v2sf *)b)[0];
+#pragma pop
     out[2] = (a[2] - b[2]) * t + b[2];
 }
-
-#pragma pop
 
 static inline float do_axis(float *a, float *b, float *d, float *e, float *out, int i, S *s, float m[3][4], float *r, int sign)
 {
