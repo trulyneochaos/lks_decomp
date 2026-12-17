@@ -38,11 +38,11 @@ static inline void NW4R_PTR_ASSERT_impl(const char *file, int line, const char *
     if (!((p & 0xff000000u) == 0x80000000u)) {
         if (!((p & 0xff800000u) == 0x81000000u)) ok = 0;
     }
-    if (ok && !((p & 0xf8000000u) == 0x90000000u)) ok6 = 0;
-    if (ok6 && !((p & 0xff000000u) == 0xc0000000u)) ok5 = 0;
-    if (ok5 && !((p & 0xff800000u) == 0xc1000000u)) ok4 = 0;
-    if (ok4 && !((p & 0xf8000000u) == 0xd0000000u)) ok3 = 0;
-    if (ok3 && !((p & 0xffffc000u) == 0xe0000000u)) ok2 = 0;
+    if (!ok && !((p & 0xf8000000u) == 0x90000000u)) ok6 = 0;
+    if (ok && !ok6 && !((p & 0xff000000u) == 0xc0000000u)) ok5 = 0;
+    if (ok && !ok6 && !ok5 && !((p & 0xff800000u) == 0xc1000000u)) ok4 = 0;
+    if (ok && !ok6 && !ok5 && !ok4 && !((p & 0xf8000000u) == 0xd0000000u)) ok3 = 0;
+    if (ok && !ok6 && !ok5 && !ok4 && !ok3 && !((p & 0xffffc000u) == 0xe0000000u)) ok2 = 0;
     if (!ok2)
         Panic__Q24nw4r2dbFPCciPCce(file, line, msg, p);
 }
