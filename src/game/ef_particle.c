@@ -35,11 +35,11 @@ typedef struct {
 #pragma pop
 
 typedef struct {
-    unsigned char unk_00[4];
+    unsigned char *unk_00;
     unsigned char *unk_04;
     unsigned char *unk_08;
-    void *unk_0c;
-    void *unk_10;
+    unsigned char *unk_0c;
+    unsigned char *unk_10;
     unsigned char *unk_14;
     unsigned char *unk_18;
     unsigned char *unk_1c;
@@ -51,22 +51,22 @@ typedef struct {
     unsigned char *unk_34;
     unsigned char *unk_38;
     unsigned char *unk_3c;
-    unsigned char *unk_40;
-    void *unk_44;
+    void *unk_40;
+    unsigned char *unk_44;
     unsigned char *unk_48;
     unsigned char *unk_4c;
     unsigned char *unk_50;
-    void *unk_54;
-    unsigned char *unk_58;
+    unsigned char *unk_54;
+    void *unk_58;
     unsigned char *unk_5c;
-    void *unk_60;
-    unsigned char *unk_64;
+    unsigned char *unk_60;
+    void *unk_64;
     unsigned char *unk_68;
     void *unk_6c;
-    void *unk_70;
-    unsigned char *unk_74;
+    unsigned char *unk_70;
+    void *unk_74;
     void *unk_78;
-    void *unk_7c;
+    unsigned char *unk_7c;
 } nw4r_Header80372630;
 
 typedef struct {
@@ -83,23 +83,25 @@ typedef struct {
 } ef_particle_Man80372630;
 
 typedef struct {
-    unsigned char unk_00[0x68];
-    void *unk_68;
+    unsigned char unk_00[0x2c];
     float unk_2c;
     float unk_30;
-    float unk_44;
-    float unk_50;
-    float unk_54;
     float unk_34;
     float unk_38;
-    float unk_48;
-    float unk_58;
-    float unk_5c;
     float unk_3c;
     float unk_40;
+    float unk_44;
+    float unk_48;
     float unk_4c;
+    float unk_50;
+    float unk_54;
+    float unk_58;
+    float unk_5c;
     float unk_60;
     float unk_64;
+    void *unk_68;
+    void *unk_6c;
+    void *unk_70;
     unsigned short unk_74;
     unsigned char unk_76;
     unsigned char unk_77;
@@ -109,8 +111,6 @@ typedef struct {
     unsigned char unk_7b;
     unsigned char unk_7c;
     unsigned char unk_7d;
-    void *unk_6c;
-    void *unk_70;
 } ef_particle_Data80372630;
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
