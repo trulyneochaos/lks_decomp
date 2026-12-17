@@ -73,12 +73,17 @@ static inline float *GetLightObjDir(int idx)
     return (float *)(lbl_804E2814 + idx * 0x44 + 0x2c);
 }
 
+static inline float fn_fabsf(float x)
+{
+    return __builtin_fabsf(x);
+}
+
 void fn_803225DC(float *mtx, int idx, int dir)
 {
-    float v[3];
-    float a[3];
-    float b[3];
-    float c[3];
+    float v0[3];
+    float v2[3];
+    float v1[3];
+    float v3[3];
     float *obj;
     short sidx;
     float *inv;
@@ -97,50 +102,46 @@ void fn_803225DC(float *mtx, int idx, int dir)
     PSMTXConcat((float *)(lbl_804E5240 + *(unsigned short *)(lbl_804E5240 + 2) * 0x30 + 0x1434), mtx, mtx);
 
     sidx = (short)dir;
-    if (sidx < 0 || sidx >= 0x80) {
+    obj = GetLightObjDir(sidx);
+    if (obj == 0 || !(*(unsigned int *)obj & 1)) {
         PSMTXCopy((float *)(lbl_804E5240 + *(unsigned short *)(lbl_804E5240 + 2) * 0x30 + 0x1434), mtx);
         return;
     }
-    obj = (float *)(lbl_804E2814 + sidx * 0x44 + 0x2c);
-    if (!(*(unsigned int *)obj & 2)) {
-        PSMTXCopy((float *)(lbl_804E5240 + *(unsigned short *)(lbl_804E5240 + 2) * 0x30 + 0x1434), mtx);
-        return;
-    }
-    GetLightDir__Q34nw4r3g3d8LightObjCFPQ34nw4r4math4VEC3((char *)obj, v);
+    GetLightDir__Q34nw4r3g3d8LightObjCFPQ34nw4r4math4VEC3((char *)obj, v0);
     inv = fn_803262D4();
-    if (*(unsigned int *)obj & 3) {
-        if (v[0] == 0.0f && v[1] == 0.0f && v[2] == 0.0f) {
-            GetLightPos__Q34nw4r3g3d8LightObjCFPQ34nw4r4math4VEC3((char *)obj, v);
-            mtx34_rotate_vec3(v, inv, v);
-            v[0] = -v[0];
-            v[1] = -v[1];
-            v[2] = -v[2];
-            if (v[0] == 0.0f && v[1] == 0.0f && v[2] == 0.0f)
-                v[1] = -1.0f;
+    if (*(unsigned int *)obj & 2) {
+        if (v0[0] == 0.0f && v0[1] == 0.0f && v0[2] == 0.0f) {
+            GetLightPos__Q34nw4r3g3d8LightObjCFPQ34nw4r4math4VEC3((char *)obj, v0);
+            mtx34_rotate_vec3(v0, inv, v0);
+            v0[0] = -v0[0];
+            v0[1] = -v0[1];
+            v0[2] = -v0[2];
+            if (v0[0] == 0.0f && v0[1] == 0.0f && v0[2] == 0.0f)
+                v0[1] = -1.0f;
         } else {
-            mtx34_rotate_vec3(v, inv, v);
-            PSVECNormalize(v, v);
-            if (v[0] < 0.01f && v[0] > -0.01f && v[2] < 0.01f && v[2] > -0.01f) {
-                a[0] = 0.0f;
-                a[1] = (v[1] < 0.0f) ? 0.0f : -1.0f;
-                a[2] = 0.0f;
+            mtx34_rotate_vec3(v0, inv, v0);
+            PSVECNormalize(v0, v0);
+            if (v0[0] < 0.01f && v0[0] > -0.01f && v0[2] < 0.01f && v0[2] > -0.01f) {
+                v1[0] = 0.0f;
+                v1[1] = (v0[1] < 0.0f) ? 0.0f : -1.0f;
+                v1[2] = 0.0f;
             } else {
-                a[0] = -1.0f;
-                a[1] = 0.0f;
-                a[2] = 0.0f;
+                v1[0] = -1.0f;
+                v1[1] = 0.0f;
+                v1[2] = 0.0f;
             }
-            PSVECCrossProduct(v, a, b);
-            PSVECNormalize(b, b);
-            PSVECCrossProduct(b, v, c);
-            mtx[0] = b[0];
-            mtx[1] = b[1];
-            mtx[2] = b[2];
-            mtx[4] = c[0];
-            mtx[5] = c[1];
-            mtx[6] = c[2];
-            mtx[8] = -v[0];
-            mtx[9] = -v[1];
-            mtx[10] = -v[2];
+            PSVECCrossProduct(v0, v1, v2);
+            PSVECNormalize(v2, v2);
+            PSVECCrossProduct(v2, v0, v3);
+            mtx[0] = v2[0];
+            mtx[1] = v2[1];
+            mtx[2] = v2[2];
+            mtx[4] = v3[0];
+            mtx[5] = v3[1];
+            mtx[6] = v3[2];
+            mtx[8] = -v0[0];
+            mtx[9] = -v0[1];
+            mtx[10] = -v0[2];
         }
         PSMTXConcat(mtx, mtx, mtx);
         mtx[8] = 0.0f;
