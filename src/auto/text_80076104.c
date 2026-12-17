@@ -23,7 +23,7 @@ typedef struct VM {
     int unkC;
     int unk10;
     char *unk14;
-    void *unk18;
+    Var *unk18;
     char pad[0x30 - 0x1c];
     int unk30;
     char pad2[0x154 - 0x34];
