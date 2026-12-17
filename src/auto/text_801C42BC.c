@@ -33,7 +33,7 @@ extern "C" void fn_801C42BC(char *self)
 {
     fn_801C1E50(self);
     (*(void (**)(char *))(*(char **)self + 0x3c))(self);
-    if (fn_801C7C0C() == 0) return;
+    if (fn_801C7C0C() != 0) goto work;
     fn_801C7E7C(self);
     (*(void (**)(char *))(*(char **)(self + 0x648) + 0x8))(self + 0x648);
     fn_801C9258(self + 0x648, self);
