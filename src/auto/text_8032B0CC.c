@@ -21,35 +21,34 @@ extern fn_8032B0CC_fn lbl_8048D100[];
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-static inline int check_B0CC(u32 self, int line, const char *msg)
+static inline int check_B0CC(u32 p, int line, const char *msg)
 {
-    int a, b, c, d, e, f;
+    u32 x = p;
+    int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
 
-    f = 1;
-    a = f;
-    b = f;
-    c = f;
-    d = f;
-    e = f;
-    if ((u32)((self & 0x7f800000) + 0x80000000) != 0) {
-        if ((u32)((self & 0x7f000000) + 0x7f000000) != 0) f = 0;
+    if ((x & 0xff000000) == 0x80000000 && (x & 0xff800000) != 0x81000000)
+        a = 0;
+    if (a != 0 && (x & 0xf8000000) == 0x90000000) {
+        if ((x & 0xff800000) != 0x91000000)
+            b = 0;
+    } else if (a != 0) {
+        if ((x & 0xf8000000) != 0x90000000)
+            b = 0;
     }
-    if (f != 0) {
-        if ((u32)((self & 0x7e000000) + 0x70000000) != 0) e = 0;
+    if (b != 0 && (x & 0xff000000) == 0xc0000000 && (x & 0xff800000) != 0xc1000000)
+        c = 0;
+    if (c != 0 && (x & 0xff800000) == 0xc1000000) {
+        if ((x & 0xf8000000) != 0xd0000000)
+            d = 0;
+    } else if (c != 0) {
+        if ((x & 0xf8000000) != 0xd0000000)
+            d = 0;
     }
-    if (e != 0) {
-        if ((u32)((self & 0x7f800000) + 0x40000000) != 0) d = 0;
-    }
-    if (d != 0) {
-        if ((u32)((self & 0x7f000000) + 0x3f000000) != 0) c = 0;
-    }
-    if (c != 0) {
-        if ((u32)((self & 0x7e000000) + 0x30000000) != 0) b = 0;
-    }
-    if (b != 0) {
-        if ((u32)((self & 0x3fffc000) + 0x20000000) != 0) a = 0;
-    }
-    if (a == 0)
+    if (d != 0 && (x & 0xf8000000) == 0xd0000000 && (x & 0xffffc000) != 0xe0000000)
+        e = 0;
+    if (e != 0 && (x & 0xffffc000) != 0xe0000000)
+        f = 0;
+    if (f == 0)
         return 0;
     return 1;
 }
