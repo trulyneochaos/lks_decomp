@@ -9,6 +9,30 @@ struct Grp {
     unsigned int off[1];
 };
 
+struct Grp2 {
+    unsigned char pad[0x14];
+    unsigned char count;
+    unsigned int off[1];
+};
+
+struct Child {
+    unsigned int type;
+    unsigned char id;
+    unsigned char count;
+    unsigned char pad2[2];
+    unsigned int off[1];
+};
+
+struct K {
+    unsigned char a;
+    unsigned char b;
+    unsigned char c;
+    unsigned char pad;
+    unsigned short n;
+    unsigned short pad2;
+    int off;
+};
+
 extern char lbl_80492304[];
 extern char lbl_804A2787[];
 extern char lbl_804A2754[];
@@ -28,13 +52,13 @@ extern float lbl_8055ED54;
 void fn_80380E04(unsigned char *self, unsigned int group, unsigned char *material)
 {
     char *data = *(char **)(self + 0xc);
-    char *entry = data + ((int *)(data + *(int *)(data + 0x10)))[group];
-    unsigned char *p;
+    struct Grp *entry = (struct Grp *)(data + ((int *)(data + *(int *)(data + 0x10)))[group]);
+    unsigned int *p;
     float bias = lbl_8055ED54;
     int i, j;
 
-    for (i = 0, p = (unsigned char *)(entry + 0x18); i < *(unsigned char *)(entry + 0x14); i++, p += 4) {
-        char *m = entry + *(int *)p;
+    for (i = 0, p = entry->off; i < *(unsigned char *)((char *)entry + 0x14); i++, p++) {
+        char *m = (char *)entry + *p;
         unsigned int *m8 = (unsigned int *)(m + 8);
         unsigned int type = *(unsigned int *)m;
         float base;
@@ -42,35 +66,36 @@ void fn_80380E04(unsigned char *self, unsigned int group, unsigned char *materia
         switch (type) {
         case 0x524C5450: {
             base = *(float *)(self + 0x10);
+            if ((signed char)*(unsigned char *)(m + 4) <= 0) continue;
             for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                 unsigned char *k = (unsigned char *)(m + m8[j]);
-                int v;
+                float v;
                 if (k[1] >= 0x20) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x10a, lbl_80492304 + 0x1e8);
                 }
                 if (k[2] != 2) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x10b, lbl_80492304 + 0x121);
                 }
-                v = (int)(fn_80380290(k + *(int *)(k + 8), *(unsigned short *)(k + 4), base) + bias);
-                if (v != 0x0) {
-                }
+                v = fn_80380290(k + *(int *)(k + 8), *(unsigned short *)(k + 4), base) + bias;
                 {
-                    short s = (short)v;
-                    if (s < -0x400) s = -0x400;
-                    else if (s > 0x3ff) s = 0x3ff;
-                    SetColorElement__Q34nw4r3lyt8MaterialFUls(material, k[1], s);
+                    int s = (int)v;
+                    if (s >= -0x400) {
+                        if (s > 0x3ff) s = 0x3ff;
+                    } else {
+                        s = -0x400;
+                    }
+                    SetColorElement__Q34nw4r3lyt8MaterialFUls(material, k[1], (short)s);
                 }
             }
             break;
         }
         case 0x524C494D: {
-            void *srt;
             base = *(float *)(self + 0x10);
             for (j = 0; j < *(unsigned char *)(m + 4); j++) {
                 unsigned char *k = (unsigned char *)(m + m8[j]);
                 float v;
                 unsigned int a, b;
-                if (k[0] >= (((*(unsigned int *)(material + 0x38)) >> 4) & 0xf)) {
+                if (k[0] >= ((*(unsigned int *)(material + 0x38) >> 24) & 0xf)) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_80492304, 0x123, lbl_80492304 + 0x22c);
                 }
                 if (k[1] >= 5) {
@@ -85,8 +110,7 @@ void fn_80380E04(unsigned char *self, unsigned int group, unsigned char *materia
                 if (a >= (((*(unsigned int *)(material + 0x3c)) >> 4) & 0xf)) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804A2787, 0x11f, lbl_804A2754);
                 }
-                srt = GetTexSRTAry__Q34nw4r3lyt8MaterialFv(material);
-                *(float *)((char *)srt + a * 0x14 + b * 4) = v;
+                *(float *)((char *)GetTexSRTAry__Q34nw4r3lyt8MaterialFv(material) + a * 0x14 + b * 4) = v;
             }
             break;
         }
@@ -150,10 +174,7 @@ void fn_80380E04(unsigned char *self, unsigned int group, unsigned char *materia
                 if (a >= (((*(unsigned int *)(material + 0x3c)) >> 12) & 3)) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804B1398, 0x12f, lbl_804B1364);
                 }
-                {
-                    void *p2 = GetIndTexSRTAry__Q34nw4r3lyt8MaterialFv(material);
-                    *(float *)((char *)p2 + a * 0x14 + b * 4) = v;
-                }
+                *(float *)((char *)GetIndTexSRTAry__Q34nw4r3lyt8MaterialFv(material) + a * 0x14 + b * 4) = v;
             }
             break;
         }
