@@ -24,5 +24,5 @@ extern void fn_80181F4C(void *, int, int);
 extern void fn_802A1BC0(int, int, float);
 extern void fn_802A1B14(int, int);
 extern int fn_8012EDDC(void);
-extern void fn_8016CDE0(int, int);
+extern void fn_8016CDE0(void *, int);
 extern float lbl_8055BF74;
