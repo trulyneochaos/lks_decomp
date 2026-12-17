@@ -8,13 +8,10 @@ extern int fn_8023146C(void*);
 typedef int (*GetIdFn)();
 #pragma cplusplus on
 extern void fn_80343FE4(void* dst, void* src);
-#pragma push
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
 void fn_802618F0(void* arg0, void* arg1)
 {
     char* self = (char*)arg1;
-    char* other;
+    char* r30;
     char* found;
     int i;
     unsigned short a, b;
@@ -24,12 +21,12 @@ void fn_802618F0(void* arg0, void* arg1)
     if (*(int*)(self + 0x5ec) != 0) {
         found = 0;
         for (i = 0; i < 0x40; i++) {
-            other = (char*)fn_800B3E78(fn_800AEE70(0), i);
-            if (other != 0) {
+            r30 = (char*)fn_800B3E78(fn_800AEE70(), i);
+            if (r30 != 0) {
                 a = ((GetIdFn)(*(void**)((char*)*(void**)self + 0x23c)))(self);
-                b = ((GetIdFn)(*(void**)((char*)*(void**)other + 0x23c)))(other);
-                if (a == b && fn_80231BAC(*(unsigned short*)(other + 0x658)) != 0) {
-                    found = other;
+                b = ((GetIdFn)(*(void**)((char*)*(void**)r30 + 0x23c)))(r30);
+                if (a == b && fn_80231BAC(*(unsigned short*)(r30 + 0x658)) != 0) {
+                    found = r30;
                     break;
                 }
             }
