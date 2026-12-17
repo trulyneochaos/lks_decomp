@@ -16,14 +16,21 @@ extern void fn_80349F98(void *, void *, void *, int, unsigned, float *, void *, 
 
 static inline int fn_8034A6D4_ptrok(unsigned int v)
 {
-    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
+    unsigned t1 = (v & 0xff000000u) + 0x80000000u;
+    unsigned t2 = (v & 0xff800000u) + 0x7f000000u;
+    unsigned t3 = (v & 0xf8000000u) + 0x70000000u;
+    unsigned t4 = (v & 0xff000000u) + 0x40000000u;
+    unsigned t5 = (v & 0xff800000u) + 0x3f000000u;
+    unsigned t6 = (v & 0xf8000000u) + 0x30000000u;
+    unsigned t7 = (v & 0xffffc000u) + 0x20000000u;
 
-    if (((v & 0xff000000u) + 0x80000000u) != 0 && ((v & 0xff800000u) + 0x7f000000u) != 0) ok6 = 0;
-    if (!ok6 && ((v & 0xf8000000u) + 0x70000000u) != 0) ok5 = 0;
-    if (!ok5 && ((v & 0xff000000u) + 0x40000000u) != 0) ok4 = 0;
-    if (!ok4 && ((v & 0xff800000u) + 0x3f000000u) != 0) ok3 = 0;
-    if (!ok3 && ((v & 0xf8000000u) + 0x30000000u) != 0) ok2 = 0;
-    if (!ok2 && ((v & 0xffffc000u) + 0x20000000u) != 0) ok1 = 0;
+    if (t1 != 0 && t2 != 0) ok6 = 0;
+    if (!ok6 && t3 != 0) ok5 = 0;
+    if (!ok5 && t4 != 0) ok4 = 0;
+    if (!ok4 && t5 != 0) ok3 = 0;
+    if (!ok3 && t6 != 0) ok2 = 0;
+    if (!ok2 && t7 != 0) ok1 = 0;
     return ok1;
 }
 
@@ -32,6 +39,7 @@ static inline int fn_8034A6D4_ptrok(unsigned int v)
 
 #pragma pop
 
+extern double __fabs(double);
 void fn_8034A6D4(void *a, void *b, void *c, int n, unsigned flags, float *p, void *x, void *y, float t)
 {
     float f31, f30, f29, f28, f27, f22;
@@ -44,14 +52,14 @@ void fn_8034A6D4(void *a, void *b, void *c, int n, unsigned flags, float *p, voi
     if (n < 1) return;
 
     f31 = p[0];
-    if (__fabsf(f31) <= 1.1920929e-7f) f31 = 1.1920929e-7f;
+    f31 = (float)__fabs(f31) > 1.1920929e-7f ? f31 : 1.1920929e-7f;
     f30 = p[4];
-    if (__fabsf(f30) <= 1.1920929e-7f) f30 = 1.1920929e-7f;
+    f30 = (float)__fabs(f30) > 1.1920929e-7f ? f30 : 1.1920929e-7f;
     if (flags & 0x2000000) {
         f29 = f31;
     } else {
         f29 = p[5];
-        if (__fabsf(f29) <= 1.1920929e-7f) f29 = 1.1920929e-7f;
+        f29 = (float)__fabs(f29) > 1.1920929e-7f ? f29 : 1.1920929e-7f;
     }
     f28 = 0.0f;
     if (flags & 0x40000) {
