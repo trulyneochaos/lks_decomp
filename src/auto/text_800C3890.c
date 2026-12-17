@@ -5,6 +5,7 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
+typedef unsigned int u32;
 
 typedef struct {
     u8 pad00[0x18];
@@ -60,7 +61,7 @@ int fn_800C3890(S800C3890 *self)
     int id;
     char *base;
     int ret;
-    int r28v;
+    int r29v;
     int r27v;
 
     obj = fn_8005631C(lbl_80557568, 1);
@@ -69,13 +70,15 @@ int fn_800C3890(S800C3890 *self)
 
     if (self->state != 0x64) {
         id = self->f28;
-        if (((unsigned int)id | 1) != 0x67fffe) {
+        if ((id & 0x10000) == 0) {
             if (self->f3c == 0)
                 return 1;
-            if (fn_800B3CE4(fn_800AEE70(), (void *)id) == 0)
+            if (!fn_800B3CE4(fn_800AEE70(), (void *)id)) {
                 self->state = 0x64;
-            else if (fn_80119B7C() == 0)
+            }
+            if (fn_80119B7C() == 0) {
                 self->state = 0x64;
+            }
         } else {
             self->state = 0x64;
         }
@@ -96,7 +99,7 @@ int fn_800C3890(S800C3890 *self)
         void *p = 0;
         if (self->f24 != 0)
             p = (void *)fn_80105020(self);
-        r28v = (int)p;
+        r29v = (int)p;
     }
     base = fn_80169180() + 0x6a7c;
     r27v = fn_800AE170();
@@ -122,10 +125,10 @@ int fn_800C3890(S800C3890 *self)
         if (self->f24 != 0)
             OSReport(lbl_8046361D + 0x4d9, id);
         if (fn_80053C18(fn_8020A620(), id) != 0) {
-            int r29 = *(short *)((char *)fn_80053C18(fn_8020A620(), id) + 0x22);
-            if (self->state == 1 && r29 == 0)
+            int v = *(short *)((char *)fn_80053C18(fn_8020A620(), id) + 0x22);
+            if (self->state == 1 && v == 0)
                 return 1;
-            r27v = r29;
+            r27v = v;
         }
         break;
     case 0xa:
