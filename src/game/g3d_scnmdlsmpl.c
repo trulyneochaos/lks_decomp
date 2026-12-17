@@ -221,6 +221,82 @@ extern "C" void fn_8031CE34(char *self, void *mtx, int arg3)
         Unlock__Q34nw4r2ut2LCFv();
     }
 }
+
+extern "C" void fn_8030BE68(int *, int);
+extern "C" void fn_8030C2AC(int *, int, int, int);
+extern "C" void fn_80313300(int *, char *, char *, char *, int, int, int, int);
+extern "C" void fn_8031CAC8(char *, int, void *);
+extern "C" void fn_8031F668(char *, unsigned, unsigned, void *);
+extern "C" void fn_8031D0A0(char *self, unsigned task, unsigned param, void *info)
+{
+    int tmp;
+    if (!(task < 9 && ((1 << (task - 1)) & *(unsigned *)(self + 0xcc)))) {
+        switch (task) {
+        case 1:
+            fn_8031CAC8(self, param, info);
+            if (*(int *)(self + 0x12c) != 0) {
+                tmp = *(int *)(self + 0xec);
+                fn_8030BE68(&tmp, *(int *)(self + 0x12c));
+            }
+            break;
+        case 2:
+            if (*(int *)(self + 0x134) != 0 || *(int *)(self + 0x138) != 0 || *(int *)(self + 0x130) != 0) {
+                tmp = *(int *)(self + 0xec);
+                fn_8030C2AC(&tmp, *(int *)(self + 0x134), *(int *)(self + 0x138), *(int *)(self + 0x130));
+            }
+            break;
+        case 4:
+            *(unsigned char *)(self + 0x105) = (*(unsigned char *)(self + 0x105) + 1) % *(unsigned char *)(self + 0x104);
+            CalcViewMtx__Q34nw4r3g3d6ScnObjFPCQ34nw4r4math5MTX34(self, info);
+            if (Lock__Q34nw4r2ut2LCFv()) {
+                if (*(unsigned *)(self + 0x108) & 1) {
+                    DCStoreRange(*(void **)(self + 0xf0), *(unsigned short *)(self + 0x106) * 0x30);
+                    tmp = *(int *)(self + 0xec);
+                    ((CalcFn)fn_8030E888)(CALCARGS(self));
+                    tmp = *(int *)(self + 0xec);
+                    ((CalcFn)fn_8030DF10)(CALCARGS(self));
+                } else {
+                    tmp = *(int *)(self + 0xec);
+                    ((CalcFn)fn_8030D784)(CALCARGS(self));
+                }
+                Unlock__Q34nw4r2ut2LCFv();
+            }
+            break;
+        case 5: {
+            unsigned f = *(unsigned *)(self + 0xcc);
+            (*(void (**)(void *, void *, int, int))(*(char **)info + 0xc))(info, self, !(f & 0x20000000), !(f & 0x40000000));
+            break;
+        }
+        case 6:
+        case 7: {
+            int sel = info ? *(int *)info : *(int *)(self + 0x11c);
+            tmp = *(int *)(self + 0xec);
+            fn_80313300(&tmp, *(char **)(self + 0xf8) + WOFF(self),
+                        *(char **)(self + 0xfc) ? *(char **)(self + 0xfc) + NOFF(self) : 0,
+                        *(char **)(self + 0x100) ? *(char **)(self + 0x100) + WOFF(self) : 0,
+                        task == 6 ? *(int *)(self + 0x114) : 0, task == 6 ? 0 : *(int *)(self + 0x118), 0, sel);
+            break;
+        }
+        case 8: {
+            int off;
+            for (off = 0x128; off <= 0x138; off += 4) {
+                char *o = *(char **)(self + off);
+                if (o) (*(void (**)(char *))(*(char **)o + 0x24))(o);
+            }
+            break;
+        }
+        case 0x10001:
+            (*(void (**)(char *, void *))(*(char **)self + 0x38))(self, info);
+            break;
+        default:
+            fn_8031F668(self, task, param, info);
+            break;
+        }
+        return;
+    }
+    fn_8031F668(self, task, param, info);
+}
+
 #pragma cplusplus reset
 #pragma pop
 
