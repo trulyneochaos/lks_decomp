@@ -53,7 +53,7 @@ typedef struct Obj800A17BC {
     f32 unk64[10];
     f32 unk8C[230];
     f32 unk464, unk468;
-    f32 unk46C[11];
+    f32 unk46C[3];
     Mtx unk4A0;
     s32 unk4D0;
     s32 unk4D4;
