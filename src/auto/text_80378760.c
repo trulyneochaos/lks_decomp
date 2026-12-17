@@ -13,9 +13,7 @@ extern void PSMTXMultVec(float m[3][4], float *src, float *dst);
 
 static inline void lerp3(float *a, float *b, float *out, float t)
 {
-    v2sf *oa = (v2sf *)out;
-    *oa = *(const v2sf *)a - *(const v2sf *)b;
-    *oa = *oa * t + *(const v2sf *)b;
+    *(__vec2x32float__ *)out = (*(__vec2x32float__ *)a - *(__vec2x32float__ *)b) * t + *(__vec2x32float__ *)b;
 }
 
 static inline float do_axis(float *a, float *b, float *d, float *e, float *out, int i, S *s, float m[3][4], float *r, int sign)
