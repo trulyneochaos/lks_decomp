@@ -16,7 +16,7 @@ extern int sprintf(char *, const char *, ...);
 extern void OSReport(const char *, ...);
 extern void *fn_800AEE70(void);
 extern int fn_800B4654(void *, int);
-extern void *fn_800EC4AC(void *);
+extern void *fn_800EC4AC();
 extern void fn_8005148C(void *, const unsigned char *);
 extern void fn_800514D4(void *, float);
 
