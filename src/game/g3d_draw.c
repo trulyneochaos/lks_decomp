@@ -19,6 +19,30 @@
 // --- auto/text_803129BC.c
 #pragma push
 
+extern char lbl_80312284_s1[];
+extern char lbl_80312284_s2[];
+extern char lbl_80312284_s3[];
+extern char lbl_80312284_s4[];
+extern char lbl_80312284_s5[];
+extern char lbl_80312284_s6[];
+extern char lbl_80312284_s7[];
+extern char lbl_80312284_s8[];
+extern char lbl_80312284_s9[];
+extern char lbl_80312284_s10[];
+extern char lbl_80312284_s11[];
+extern char lbl_80312284_s12[];
+extern char lbl_80312284_s13[];
+extern char lbl_80312284_s14[];
+extern char lbl_80312284_s15[];
+extern char lbl_80312284_s16[];
+extern char lbl_80312284_s17[];
+extern char lbl_80312284_s18[];
+extern char lbl_80312284_s19[];
+extern char lbl_80312284_s20[];
+extern char lbl_80312284_s21[];
+extern char lbl_80312284_s22[];
+extern char lbl_80312284_s23[];
+extern char lbl_80312284_s24[];
 static inline int nw4rDbCheckPtrG3D(const void *ptr)
 {
     unsigned int v = (unsigned int)ptr;
@@ -196,14 +220,13 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
 
     if (!nw4rDbCheckPtrG3D(unk))
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0x146, lbl_8048B7D0 + 0x95, unk);
-    for (i = 0; i < 14; i++)
-        buf[i] = 0;
+    memset(buf, 0, sizeof(buf));
     if (flags & 0x8)
         step |= 8;
     if (flags & 0x4)
         step |= 0x10;
 
-    for (i = 0; i < count; i++, unk += 8) {
+    for (i = 0; i < count; i++) {
         int mtx;
         int attr;
         int model;
@@ -218,7 +241,7 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
         if (*(unsigned int *)((char *)unk + 4) != 0) {
             if (model == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049719D, 0x38, lbl_8049717D);
-            ok = (*(unsigned char *)((char *)model + 0x4c) & 1) != 0;
+            ok = *(unsigned char *)((char *)attr + (model != 0 ? *(unsigned int *)((char *)model + 0xc) : 0)) != 0;
         } else {
             if (model == 0)
                 Panic__Q24nw4r2dbFPCciPCce(lbl_8049723F, 0x2c, lbl_80497225, &lbl_80554F24, &lbl_80556B54);
@@ -246,8 +269,7 @@ void fn_803129BC(unsigned int *self, unsigned char *unk, int count, int flags)
         n = fn_80311B34(&buf[4], &buf[3], &buf[2]);
         fn_80314BE0(&buf[6], &buf[5], 0, 0, 0, cur, n);
     next:
-        if (unk[8] != 1)
-            break;
+        unk += 8;
     }
 }
 
