@@ -81,7 +81,7 @@ extern void fn_802246B0(void *);
 extern void *fn_802D59C8(void);
 extern void fn_802D5C7C(void *, void *);
 extern void *fn_8015FEE0(void);
-extern void fn_801620B4(void *, void *);
+extern void fn_801620B4(void *, int);
 extern void fn_800E7248(void *);
 
 extern void *lbl_80557568;
