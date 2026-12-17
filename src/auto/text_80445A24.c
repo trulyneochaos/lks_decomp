@@ -55,6 +55,81 @@ extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
 extern "C" void fn_80442FB4(void *, int);
 extern "C" void __dl__FPv(void *);
 #pragma optimization_level 3
+extern "C" void fn_80442E8C(void *);
+extern "C" void fn_8043FD74(void *, int);
+extern "C" void *fn_8043FD80(void *, void *, void *);
+extern "C" void __construct_array(void *, void *, void *, int, int);
+extern "C" void __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
+extern "C" void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void *, unsigned char);
+extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *, void *, unsigned char);
+extern "C" void *MEMAllocFromAllocator(void *, int);
+extern "C" void *__myalloc(void *, int);
+extern "C" void *fn_80445A24(char *self, char *res, char *desc)
+{
+    char *o4;
+    char *tx;
+    int *tbl;
+    char *tblc;
+    int num;
+    unsigned int cnt;
+    unsigned int i;
+
+    fn_80442E8C(self);
+    *(void **)self = lbl_804D3474;
+    o4 = self + 0xe4;
+    __construct_array(o4, fn_8043FD74, fn_8043DB50, 0x4, 0x4);
+    __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(o4 + 0x10);
+    tx = res + *(int *)(res + 0x60);
+    tblc = *(char **)(desc + 8);
+    tbl = (int *)(tblc + 0xc);
+    cnt = *(unsigned char *)(tx + 0x12);
+    *(float *)(self + 0xd4) = *(float *)(res + 0x4c);
+    *(float *)(self + 0xd8) = *(float *)(res + 0x50);
+    *(float *)(self + 0xdc) = *(float *)(res + 0x54);
+    *(float *)(self + 0xe0) = *(float *)(res + 0x58);
+    *(int *)(self + 0xe4) = *(int *)tx;
+    *(int *)(self + 0xe8) = *(int *)(tx + 4);
+    *(int *)(self + 0xec) = *(int *)(tx + 8);
+    *(int *)(self + 0xf0) = *(int *)(tx + 0xc);
+    if (cnt != 0) {
+        int c;
+        if (cnt > 8)
+            c = 8;
+        else
+            c = cnt;
+        Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(self + 0xf4, c);
+        if (*(unsigned char *)(self + 0xf4) != 0)
+            Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(self + 0xf4, tx + 0x14, c);
+        void *t = __myalloc(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0x5c);
+        if (t != 0)
+            t = fn_8043FD80(t, tblc + tbl[*(unsigned short *)(tx + 0x10)], desc);
+        *(void **)(self + 0x28) = t;
+        *(void **)(self + 0xfc) = 0;
+        *(unsigned char *)(self + 0x100) = 0;
+        num = *(unsigned char *)(res + 0x5c);
+        if (num != 0) {
+            t = __myalloc(mspAllocator__Q36nw4hbm3lyt6Layout[0], (unsigned char)num << 3);
+            *(void **)(self + 0xfc) = t;
+            if (t != 0) {
+                char *e;
+                *(unsigned char *)(self + 0x100) = *(unsigned char *)(res + 0x5c);
+                e = res + *(int *)(res + 0x64);
+                for (i = 0; i < *(unsigned char *)(self + 0x100); i++) {
+                    char *q = res + *(int *)e;
+                    *(unsigned char *)(*(char **)(self + 0xfc) + i * 8) = *(unsigned char *)(q + 2);
+                    *(void **)(*(char **)(self + 0xfc) + i * 8 + 4) = 0;
+                    t = __myalloc(mspAllocator__Q36nw4hbm3lyt6Layout[0], 0x5c);
+                    if (t != 0)
+                        t = fn_8043FD80(t, tblc + tbl[*(unsigned short *)q], desc);
+                    *(void **)(*(char **)(self + 0xfc) + i * 8 + 4) = t;
+                    e += 4;
+                }
+            }
+        }
+    }
+    return self;
+}
+
 extern "C" char *fn_80445C34(char *p, int del)
 {
     if (p) {
@@ -274,4 +349,9 @@ extern "C" void *fn_80447EB4(void)
 {
     return lbl_80554220;
 }
-
+extern "C" int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(int, void*);
+extern "C" void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(int, int);
+extern "C" void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(V2*, V2*, int, V2 (*)[4], void*, int);
+extern "C" unsigned char lbl_804D3438[];
+class QObj { public: virtual void q0(); virtual void q1(); virtual void q2(); virtual int q3(int, void*); };
+struct Obj4 { int pad; QObj *o; };
