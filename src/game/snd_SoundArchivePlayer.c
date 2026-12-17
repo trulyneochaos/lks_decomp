@@ -22,6 +22,8 @@ extern char lbl_8047D2B8[];
 struct W8028F360 { unsigned short f0; unsigned short pad[2]; };
 struct A8028F360 { int f0; int f4; int f8; char *fc; unsigned char f10; int f14; int f18; int f1c; };
 struct R8028F360 {
+    int f0;
+    int f4;
     int f8;
     int fc;
     unsigned char f10;
