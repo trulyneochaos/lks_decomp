@@ -5,7 +5,7 @@ typedef struct Unk80287704 {
     unsigned char unk7d;
     char pad7e;
     unsigned char unk_7f;
-    char pad80[0x38];
+    char pad80[0x37];
     unsigned char unk_b7;
     char padb8[5];
     unsigned char unk_bd;
@@ -54,14 +54,16 @@ extern void fn_8027E34C(void *, int);
 extern void fn_8027E3C8(void *, int);
 extern void fn_8027E170(void *, int);
 extern void fn_8027C90C(void *, int, int);
+#pragma global_optimizer off
 void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
 {
+    Unk80287704 *s = (Unk80287704 *)self;
     char *ptr;
-    double zero;
-    unsigned int hi;
+    int n;
     int ok;
     char tmp[0x24];
-    int *prec;
+    char *prec;
+    int ret;
 
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 
@@ -85,10 +87,85 @@ void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C5C4, 0x33e, lbl_8047C5C4 + 0x284, playerTrackNo, 0, 0x7f);
     }
 
+    n = playerTrackNo * (int)s->unk_b7;
+    n /= 101;
+    n = ((n >> 31) + n) >> 0;
     {
-        int n = playerTrackNo * (unsigned char)self[0xb7];
-        int q = (n + (((n >> 31) + ((unsigned int)(0x8102409 * (unsigned int)n >> 32) >> 6))) >> 0) ;
+        int v = playerTrackNo * (int)s->unk_b7;
+        n = (v + ((v >> 31) ^ 0) * 0) / 101;
     }
-
-    return;
+    ptr = (char *)s->unk_ec;
+    prec = 0;
+    if (c != 0) {
+        prec = (char *)s->unk_f0;
+        if (prec != 0) {
+            *(int *)(prec + 0xc4) = (unsigned char)a;
+            *(float *)(prec + 0xac) = (float)(n - 0) / lbl_8055D018 * ((float)(n - 0) / lbl_8055D018);
+        }
+    }
+    if (s->unk_b7 != 0) {
+        prec = (char *)s->unk_f0;
+        if (prec != 0) {
+            if (*(int *)prec == 4) {
+                fn_8027C79C(prec);
+                prec = 0;
+            } else {
+                *(int *)(prec + 0xc4) = (unsigned char)a;
+                *(float *)(prec + 0xac) = (float)(n - 0) / lbl_8055D018 * ((float)(n - 0) / lbl_8055D018);
+                *(int *)(prec + 0xcc) = b;
+            }
+        }
+    }
+    if (prec == 0) {
+        char *sub = tmp;
+        memcpy(tmp, lbl_8047C5A0, 0x24);
+        *(char **)(sub + 0) = (char *)s->unk_ec;
+        *(int *)(sub + 4) = playerTrackNo;
+        *(int *)(sub + 8) = n;
+        if (c == 0) {
+            *(int *)(sub + 0xc) = b;
+        }
+        *(int *)(sub + 0x10) = (signed char)s->unk_7f;
+        *(int *)(sub + 0x14) = *(unsigned char *)(ptr + 0x105) + s->unk_bd;
+        *(int *)(sub + 0x18) = *(int *)((char *)s->unk_ec + 0x100);
+        *(void **)(sub + 0x20) = s;
+        ret = fn_80285998(s->unk_ec, (void *)s->unk_ec, sub);
+        prec = (char *)ret;
+        if (ret == 0) {
+            OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+            return;
+        }
+        {
+            char *p = (char *)s->unk_f0;
+            while (p != 0) {
+                if (*(int *)(p + 0xd8) > 0) {
+                    if (*(int *)(p + 0xd8) == *(int *)(prec + 0xd8)) {
+                        fn_8027C6C0(p);
+                    }
+                }
+                p = *(char **)(p + 0xf0);
+            }
+        }
+        OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+        *(void **)(prec + 0xf0) = s->unk_f0;
+        s->unk_f0 = prec;
+        OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
+        if ((unsigned char)s->unk_bf <= 0x7f) {
+            fn_8027E0E4(prec, s->unk_bf);
+        }
+        if ((unsigned char)s->unk_c0 <= 0x7f) {
+            fn_8027E1FC(prec, s->unk_c0);
+        }
+        if ((unsigned char)s->unk_c1 <= 0x7f) {
+            fn_8027E34C(prec, s->unk_c1);
+        }
+        if ((unsigned char)s->unk_c2 <= 0x7f) {
+            fn_8027E3C8(prec, s->unk_c2);
+        }
+        if (s->unk_c4 <= 0x7f) {
+            fn_8027E170(prec, s->unk_c4);
+        }
+    }
+    OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
 }
+#pragma global_optimizer reset
