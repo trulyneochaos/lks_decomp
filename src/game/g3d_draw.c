@@ -60,31 +60,109 @@ static inline int nw4rDbCheckPtrG3D(const void *ptr)
     unsigned int v = (unsigned int)ptr;
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
 
-    if (((v & 0xff000000u) + 0x80000000u) == 0) goto c2;
-    if (((v & 0xff800000u) + 0x7f000000u) == 0) goto c2;
-    ok6 = 0;
-c2:
-    if (ok6) goto c3;
-    if (((v & 0xf8000000u) + 0x70000000u) == 0) goto c3;
-    ok5 = 0;
-c3:
-    if (ok5) goto c4;
-    if (((v & 0xff000000u) + 0x40000000u) == 0) goto c4;
-    ok4 = 0;
-c4:
-    if (ok4) goto c5;
-    if (((v & 0xff800000u) + 0x3f000000u) == 0) goto c5;
-    ok3 = 0;
-c5:
-    if (ok3) goto c6;
-    if (((v & 0xf8000000u) + 0x30000000u) == 0) goto c6;
-    ok2 = 0;
-c6:
-    if (ok2) goto c7;
-    if (((v & 0xffffc000u) + 0x20000000u) == 0) goto c7;
-    ok1 = 0;
-c7:
-    return (ok1 != 0);
+    if (v & 0xff000000u) {
+        if ((v & 0xff800000u) != 0x81000000u)
+            ok6 = 0;
+    }
+    if (ok6 && (v & 0xf8000000u) != 0x70000000u)
+        ok5 = 0;
+    if (ok5 && (v & 0xff000000u) != 0x40000000u)
+        ok4 = 0;
+    if (ok4 && (v & 0xff800000u) != 0x3f000000u)
+        ok3 = 0;
+    if (ok3 && (v & 0xf8000000u) != 0x30000000u)
+        ok2 = 0;
+    if (ok2 && (v & 0xffffc000u) != 0x20000000u)
+        ok1 = 0;
+    return ok1;
+}
+
+static inline void *AssertMtxG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x104;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049832E, 0x28, lbl_80498308);
+    return r;
+}
+
+static inline void *AssertTexG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x64;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804982F8, 0x4a, lbl_804982D2);
+    return r;
+}
+
+static inline void *AssertTlutG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x248;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804982C2, 0x6b, lbl_8049829C);
+    return r;
+}
+
+static inline void *AssertVtxPosG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x28;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049821F, 0x1d1, lbl_804981F9);
+    return r;
+}
+
+static inline void *AssertVtxNrmG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 8;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049828C, 0xaf, lbl_80498266);
+    return r;
+}
+
+static inline void *AssertVtxClrG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0xc;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497FE8, 0xf3, lbl_80497FC0);
+    return r;
+}
+
+static inline void *AssertVtxTexG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x20;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80497FB0, 0x154, lbl_80497F88);
+    return r;
+}
+
+static inline void *AssertResMdlG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x80;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498256, 0x17a, lbl_8049822F);
+    return r;
+}
+
+static inline void *AssertResMatG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x40;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804AE768, 0x19d, lbl_804AE740);
+    return r;
+}
+
+static inline void *AssertResTexG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0xa0;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804981E9, 0x201, lbl_804981C2);
+    return r;
+}
+
+static inline void *AssertResTlutG3D(void *p, int n)
+{
+    char *r = (char *)p + n * 0x200;
+    if (!nw4rDbCheckPtrG3D(r))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049F2FF, 0x25, lbl_8049F2D8);
+    return r;
 }
 
 #pragma pop
