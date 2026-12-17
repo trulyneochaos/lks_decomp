@@ -16,6 +16,11 @@ extern float lbl_8055EB50;
 extern float FrSqrt__Q24nw4r4mathFf(float);
 extern char lbl_804B0A74[], lbl_804B0A40[], lbl_804B0324[], lbl_804B02EC[];
 extern float lbl_8055EB54;
+extern float lbl_8055EB58, lbl_8055EB60;
+extern float lbl_804E79C0[], lbl_804E79D8[];
+extern void mtx34_rotate_vec3(float *, const float *, const float *);
+extern void PSMTXConcat(const float *, const float *, float *);
+extern void fn_8037FB6C(float *, float *, float);
 
 // --- auto/text_8035FD34.c
 #pragma push
