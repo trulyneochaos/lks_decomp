@@ -81,6 +81,7 @@ static inline HaltYUV Halt_ToYUV(const unsigned char *c)
     out.pad = 0;
     return out;
 }
+#pragma always_inline reset
 
 // --- auto/text_80397E00.c
 typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
