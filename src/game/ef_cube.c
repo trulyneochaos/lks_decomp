@@ -26,6 +26,7 @@ static inline float i2f_80347E90(int v)
     c.w[0] = (unsigned int)v ^ 0x80000000;
     return (float)(c.d - lbl_8055E898);
 }
+typedef void (*ef_cube_emit_fn)(void *, void *, void *, unsigned short, void *, unsigned short, void *, void *, void *, float, float, void *, void *, float);
 static inline float frand_80347E90(unsigned char *self)
 {
     unsigned int seed = *(unsigned int *)(self + 0xec) * 0x343fc + 0xfe54fec3;
