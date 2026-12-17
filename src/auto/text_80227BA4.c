@@ -131,7 +131,7 @@ void fn_80227BA4(Vec3_80227BA4 *pos, char *self, int *lightSet)
             ang = fn_803D4D30__Fv();
         }
         PSVECCrossProduct(&dir1, &dir2, &tmp);
-        if (tmp.z < lbl_8055C700) {
+        if (tmp.z < 0.0f) {
             ang = -ang;
         }
         MTX34RotXYZFIdx__Q34nw4r4mathFPQ34nw4r4math5MTX34fff(mtx, lbl_8055C700, lbl_8055C710 * ang, lbl_8055C700);
