@@ -3546,8 +3546,8 @@ double __ieee754_log(double x)
 	i = hx - 0x6147a;
 	w = z * z;
 	j = 0x6b851 - hx;
-	t2 = w * (lbl_8055F378 + w * (lbl_8055F388 + w * lbl_8055F398));
-	R = z * (lbl_8055F3A0 + w * (lbl_8055F3A8 + w * (lbl_8055F390 + w * lbl_8055F380)));
+	t2 = w * (lbl_8055F378 + w * (lbl_8055F388 + lbl_8055F398 * w));
+	R = z * (lbl_8055F3A0 + w * (lbl_8055F3A8 + w * (lbl_8055F390 + lbl_8055F380 * w)));
 	i |= j;
 	R = R + t2;
 	if (i > 0) {
@@ -3596,3 +3596,106 @@ double __ieee754_log10(double x)
 	z = y * lbl_8055F3E0 + lbl_8055F3D0 * __ieee754_log(x);
 	return z + lbl_8055F3C8 * y;
 }
+
+extern const int npio2_hw_80494EB8[];
+extern const int two_over_pi_80494DB0[];
+extern int __kernel_rem_pio2(double *, double *, int, int, int, const int *);
+int __ieee754_rem_pio2(double x, double *y)
+{
+	double tx[3];
+	double z, w, t, r, fn;
+	int e0, i, j, nx, n, ix, hx;
+	int *zi = (int *)&z;
+
+	hx = __HI(x);
+	ix = hx & 0x7fffffff;
+	if (ix <= 0x3fe921fb) {
+		y[0] = x;
+		y[1] = 0.0;
+		return 0;
+	}
+	if (ix < 0x4002d97c) {
+		if (hx > 0) {
+			z = x - 1.57079632673412561417e+00;
+			if (ix != 0x3ff921fb) {
+				y[0] = z - 6.07710050650619224932e-11;
+				y[1] = (z - y[0]) - 6.07710050650619224932e-11;
+			} else {
+				z -= 6.07710050630396597660e-11;
+				y[0] = z - 2.02226624879595063154e-21;
+				y[1] = (z - y[0]) - 2.02226624879595063154e-21;
+			}
+			return 1;
+		} else {
+			z = x + 1.57079632673412561417e+00;
+			if (ix != 0x3ff921fb) {
+				y[0] = z + 6.07710050650619224932e-11;
+				y[1] = (z - y[0]) + 6.07710050650619224932e-11;
+			} else {
+				z += 6.07710050630396597660e-11;
+				y[0] = z + 2.02226624879595063154e-21;
+				y[1] = (z - y[0]) + 2.02226624879595063154e-21;
+			}
+			return -1;
+		}
+	}
+	if (ix <= 0x413921fb) {
+		t = __fabs(x);
+		n = (int)(t * 6.36619772367581382433e-01 + 0.5);
+		fn = (double)n;
+		r = t - fn * 1.57079632673412561417e+00;
+		w = fn * 6.07710050650619224932e-11;
+		if (n < 32 && ix != npio2_hw_80494EB8[n - 1]) {
+			y[0] = r - w;
+		} else {
+			j = ix >> 20;
+			y[0] = r - w;
+			i = j - ((__HI(y[0]) >> 20) & 0x7ff);
+			if (i > 16) {
+				t = r;
+				w = fn * 6.07710050630396597660e-11;
+				r = t - w;
+				w = fn * 2.02226624879595063154e-21 - ((t - r) - w);
+				y[0] = r - w;
+				i = j - ((__HI(y[0]) >> 20) & 0x7ff);
+				if (i > 49) {
+					t = r;
+					w = fn * 2.02226624871116645580e-21;
+					r = t - w;
+					w = fn * 8.47842766036889956997e-32 - ((t - r) - w);
+					y[0] = r - w;
+				}
+			}
+		}
+		y[1] = (r - y[0]) - w;
+		if (hx < 0) {
+			y[0] = -y[0];
+			y[1] = -y[1];
+			return -n;
+		} else
+			return n;
+	}
+	if (ix >= 0x7ff00000) {
+		y[0] = y[1] = x - x;
+		return 0;
+	}
+	e0 = (ix >> 20) - 1046;
+	zi[1] = __LO(x);
+	zi[0] = ix - (e0 << 20);
+	for (i = 0; i < 2; i++) {
+		tx[i] = (double)((int)(z));
+		z = (z - tx[i]) * 5.96046447753906250000e-08;
+	}
+	tx[2] = z;
+	nx = 3;
+	while (tx[nx - 1] == 0.0)
+		nx--;
+	n = __kernel_rem_pio2(tx, y, e0, nx, 2, two_over_pi_80494DB0);
+	if (hx < 0) {
+		y[0] = -y[0];
+		y[1] = -y[1];
+		return -n;
+	}
+	return n;
+}
+
