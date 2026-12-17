@@ -25,7 +25,7 @@ extern "C" void fn_80059AB4();
 extern "C" int fn_8005E180();
 extern "C" void fn_80198F30();
 extern "C" int fn_801917E0(int, int);
-extern "C" void fn_801A2268();
+extern "C" int fn_801A2268();
 extern "C" void fn_802CC0A0();
 extern "C" void OSReport(const char *);
 extern "C" int rand();
