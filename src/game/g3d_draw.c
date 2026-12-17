@@ -30,6 +30,7 @@ extern char lbl_80498256[], lbl_8049822F[];
 extern char lbl_804AE768[], lbl_804AE740[];
 extern char lbl_804981E9[], lbl_804981C2[];
 extern char lbl_8049F2FF[], lbl_8049F2D8[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80312284_s1[];
 extern char lbl_80312284_s2[];
 extern char lbl_80312284_s3[];
