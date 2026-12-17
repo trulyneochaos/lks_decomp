@@ -13,6 +13,7 @@ typedef struct Pango {
 
 typedef struct Pango2 {
     f32 x, y, z, w, x2, y2, z2, w2;
+    f32 pad8[24];
 } Pango2;
 
 #pragma push
