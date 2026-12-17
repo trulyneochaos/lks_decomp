@@ -22,4 +22,4 @@ public:
     virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
     virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
 };
-#pragma cplusplus reset
+
