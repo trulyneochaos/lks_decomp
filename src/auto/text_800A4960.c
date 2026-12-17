@@ -52,6 +52,8 @@ typedef struct {
     void *obj;        /* 0x50 */
     Ite *item;        /* 0x54 */
     Mtx in;           /* 0x58 */
+    char pad88[0x4];
+    Vec3 unk74;       /* 0x74 */
 } Slot;
 
 typedef struct {
