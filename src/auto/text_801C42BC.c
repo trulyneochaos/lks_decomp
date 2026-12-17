@@ -106,6 +106,8 @@ extern "C" void fn_801C42BC(char *self)
     *(char **)(self + 0x70) = self + 0xe50;
     *(char *)(self + 0xfc9) = 0;
     fn_802F2954(self + 0xe88);
-end:
+    end:
+    return;
+work:
     return;
 }
