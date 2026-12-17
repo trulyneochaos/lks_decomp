@@ -12,41 +12,36 @@ extern void fn_8006C694(void *self, unsigned char *color);
 extern void fn_80458518();
 extern float lbl_805588B0;
 
-static inline int check_ptr(void *ptr, int line, const char *msg)
-{
-    unsigned int v = (unsigned int)ptr;
-    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1;
-    unsigned int t;
-
-    t = v & 0xff000000u;
-    if ((unsigned int)(t + 0x80000000u) != 0) {
-        if ((unsigned int)((v & 0xff800000u) + 0x7f000000u) != 0)
-            r9 = 0;
+#define PTR_CHECK(PTR, FILE, LINE, MSG, L1, L2, L3, L4, L5, L6)                   \
+    {                                                                             \
+        unsigned int a = (unsigned int)(PTR);                                     \
+        int b1 = 1, b2 = 1, b3 = 1, b4 = 1, b5 = 1, b6 = 1;                       \
+        if (((a & 0xff000000u) + 0x80000000u) == 0) goto L1;                      \
+        if (((a & 0xfffffe00u) + 0x7f000000u) == 0) goto L1;                      \
+        b1 = 0;                                                                   \
+    L1:                                                                           \
+        if (b1 == 0) goto L2;                                                     \
+        if (((a & 0xffffffe0u) + 0x70000000u) == 0) goto L2;                      \
+        b2 = 0;                                                                   \
+    L2:                                                                           \
+        if (b2 == 0) goto L3;                                                     \
+        if (((a & 0xff000000u) + 0x40000000u) == 0) goto L3;                      \
+        b3 = 0;                                                                   \
+    L3:                                                                           \
+        if (b3 == 0) goto L4;                                                     \
+        if (((a & 0xfffffe00u) + 0x3f000000u) == 0) goto L4;                      \
+        b4 = 0;                                                                   \
+    L4:                                                                           \
+        if (b4 == 0) goto L5;                                                     \
+        if (((a & 0xffffffe0u) + 0x30000000u) == 0) goto L5;                      \
+        b5 = 0;                                                                   \
+    L5:                                                                           \
+        if (b5 == 0) goto L6;                                                     \
+        if (((a & 0xffffc000u) + 0x20000000u) == 0) goto L6;                      \
+        b6 = 0;                                                                   \
+    L6:                                                                           \
+        if (b6 == 0) Panic__Q24nw4r2dbFPCciPCce(FILE, LINE, MSG, PTR);            \
     }
-    if (r9 != 0) {
-        if ((unsigned int)((v & 0xf8000000u) + 0x70000000u) != 0)
-            r8 = 0;
-    }
-    if (r8 != 0) {
-        if ((unsigned int)(t + 0x40000000u) != 0)
-            r7 = 0;
-    }
-    if (r7 != 0) {
-        if ((unsigned int)((v & 0xff800000u) + 0x3f000000u) != 0)
-            r6 = 0;
-    }
-    if (r6 != 0) {
-        if ((unsigned int)((v & 0xf8000000u) + 0x30000000u) != 0)
-            r5 = 0;
-    }
-    if (r5 != 0) {
-        if ((unsigned int)((v & 0xffffc000u) + 0x20000000u) != 0)
-            r4 = 0;
-    }
-    if (r4 == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497BBC, line, msg, ptr);
-    return 0;
-}
 
 void fn_80069474(char *self)
 {
