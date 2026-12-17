@@ -11,6 +11,31 @@ typedef struct ExcEntry { u32 start; u32 size; u32 offset; } ExcEntry;
 typedef struct ExcTab { ExcEntry *table; ExcEntry *tableEnd; u32 base; u32 unk_0xc; u32 data; u32 unk_0x14; u32 unk_0x18; } ExcTab;
 typedef struct ExcOut { u32 base; u32 start; u32 range; u32 d; u32 data; u32 unk_0x14; u32 action; } ExcOut;
 
+typedef struct Ins {
+    u8 op;
+    u8 flags;
+    s16 a;
+    s16 b;
+    s16 c;
+    u32 x8;
+    u32 xc;
+    u32 x10;
+} Ins;
+
+typedef struct Ctx {
+    u8 pad_000[0x200];
+    u32 slots[0x20];
+    u32 pad_280[2];
+    u32 val;
+    u32 p288;
+    u32 pad_28c[3];
+    u32 p298;
+    u32 p29c;
+    u32 p2a0;
+} Ctx;
+
+#define IS_FIELD(i) (((i)->flags >> 7) & 1)
+
 extern void fn_803C6180(u32 pc, ExcOut *out);
 extern int fn_803C64E0(void *self, ExcOut *out);
 extern void terminate__3stdFv(void);
