@@ -2487,7 +2487,7 @@ void stateBusy_803AB678(unsigned int);
 void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
-extern void cbForStateGettingError(void);
+extern void cbForStateGettingError();
 #pragma push
 #pragma optimize_for_size on
 void stateCoverClosed_803AA854(void)
