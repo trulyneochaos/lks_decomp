@@ -34,6 +34,38 @@ typedef struct {
 
 #pragma pop
 
+typedef struct {
+    unsigned char unk_00[0x24];
+    void *unk_24;
+} ef_particle_Self80372630;
+
+typedef struct {
+    unsigned char unk_00[0x10];
+    void *unk_10;
+} ef_particle_Res80372630;
+
+typedef struct {
+    struct {
+        unsigned char *heapHeader;
+    } *unk_20;
+} ef_particle_Man80372630;
+
+typedef struct {
+    unsigned char unk_00[0x68];
+    void *unk_68;
+    float unk_6c;
+    float unk_70;
+    unsigned short unk_74;
+    unsigned char unk_76;
+    unsigned char unk_77;
+    unsigned char unk_78;
+    signed char unk_79;
+    unsigned char unk_7a;
+    unsigned char unk_7b;
+    unsigned char unk_7c;
+    float unk_7d;
+} ef_particle_Data80372630;
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_80491604[];
 extern float fn_80451410(float);
