@@ -116,31 +116,10 @@ typedef struct {
     int unk44;
     int unk48;
     int unk4c;
-    Mtx mtx;      /* 0x3c */
-    Mtx mtx2;     /* 0xa0 */
-    int unk104;
+    char pad50[0x4c];
+    Mtx mtxA;     /* 0x3c via Obj0 */
+    Mtx mtxB;     /* 0xa0 */
 } Obj0;
-
-typedef struct {
-    char pad0[0x10];
-    int unk10;
-    int unk14;
-    int *unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int *unk50;
-} Obj1;
 
 typedef struct {
     char pad0[0x38];
