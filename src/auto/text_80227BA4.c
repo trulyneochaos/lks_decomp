@@ -4,7 +4,7 @@ typedef struct { float x, y, z; } Vec3_80227BA4;
 typedef struct { float m[3][4]; } Mtx34_80227BA4;
 
 extern void *fn_80059AB4(void);
-extern void *fn_80064F98(void *p);
+extern void *fn_80064F98(void *p) __attribute__((const));
 extern void GetLightSet__Q34nw4r3g3d12LightSettingFi(void *out, void *lightSetting, int idx);
 extern void *fn_8032CD68(void *p, int idx);
 extern void *fn_8032D1E4(void *p, int idx);
