@@ -16,6 +16,12 @@ typedef struct Var {
     } v;
 } Var;
 
+typedef struct var_t {
+    int unk0;
+    int unk4;
+    int unk8;
+} var_t;
+
 typedef struct VM {
     Var *unk0;
     Var *unk4;
