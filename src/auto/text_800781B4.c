@@ -20,6 +20,8 @@ typedef struct CmdFuncInfo
     unsigned char unk_b;
 } CmdFuncInfo;
 
+extern int fn_800781B4(CmdFuncInfo *info, char *data, int size);
+
 typedef struct CmdArg
 {
     int *value;
@@ -108,11 +110,11 @@ int fn_800781B4(CmdFuncInfo *info, char *data, int size)
                 sprintf(line, &lbl_8045F9D0[0xb5], tok);
                 goto out;
             }
-        }
-        if (entry->func == 0)
-        {
-            sprintf(line, &lbl_8045F9D0[0xcc], tok);
-            goto out;
+            if (entry->func == 0)
+            {
+                sprintf(line, &lbl_8045F9D0[0xcc], tok);
+                goto out;
+            }
         }
         for (i = 0; i < 0x41; i++)
         {
