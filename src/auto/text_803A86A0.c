@@ -1903,7 +1903,7 @@ void cbForStateCheckID2(unsigned int intType)
                    *(unsigned int *)((char *)&BB2_804F6A00 + 4) >> __DVDLayoutFormat,
                    cbForStateReadingFST);
     } else {
-        extern void cbForStateGettingError(void);
+        extern void cbForStateGettingError();
         StampCommand(0x27, 0, 0);
         DVDLowRequestError(cbForStateGettingError);
     }
