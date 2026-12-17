@@ -1606,6 +1606,8 @@ typedef struct {
 extern int PlayRecordStart;
 extern long long lbl_80557E28;
 extern char PlayRecordFileName[];
+typedef struct { unsigned char b[0x80]; } NandFileInfoX;
+typedef struct { unsigned char b[0x100]; } NandCmdBlockX;
 typedef struct {
     unsigned int checkSum;
     unsigned short titleName[2][21];
