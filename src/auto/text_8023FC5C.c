@@ -35,7 +35,9 @@ extern void fn_80059AB4(void);
 extern void fn_8005E180(void);
 extern int fn_800994B4(void);
 typedef struct {
-    u8 pad[0x1f1c];
+    u8 pad[0x14];
+    u32 unk_0x14[4];
+    u8 pad2[0x1f1c - 0x24];
     u8 unk_0x1f1c[0x24 * 300];
     u8 unk_0x3e2c[0x67e4 - 0x3e2c];
     u8 unk_0x67e4[0x6a00 - 0x67e4];
