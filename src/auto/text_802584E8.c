@@ -135,20 +135,20 @@ extern "C" void fn_802584E8(char *self)
         fn_8026380C(self, f31);
     }
     if (fn_802ED91C(self + 0x294) != 0) {
-        if (*(unsigned char *)(self + 0x3b4) == 0 && *(unsigned char *)(self + 0x6b1) != 0) {
+        if (*(unsigned char *)(self + 0x3b4) != 0 || *(unsigned char *)(self + 0x6b1) == 0) {
+            if (bg_check(self)) {
+                fn_8011F768(self + 0x18, *(int *)(self + 0x18));
+            } else {
+                clear_lock(self, 0x12);
+            }
+        } else {
             if (has_valid(self)) {
-                fn_8011F768((char *)*(int *)(self + 0x18), *(int *)(self + 0x18));
+                fn_8011F768(self + 0x18, *(int *)(self + 0x18));
             } else {
                 clear_lock(self, 9);
             }
             if (has_handle(self)) {
                 set_state22(self, 0x10);
-            }
-        } else {
-            if (bg_check(self)) {
-                fn_8011F768((char *)*(int *)(self + 0x18), *(int *)(self + 0x18));
-            } else {
-                clear_lock(self, 0x12);
             }
         }
     }
