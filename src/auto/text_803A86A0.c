@@ -1572,6 +1572,119 @@ void cbForStoreErrorCode3(void)
     DVDLowStopMotor(0, 0, (void (*)(void))cbForStateGoToRetry);
 }
 
+void cbForStateGettingError(unsigned int type)
+{
+    extern unsigned char __ErrorInfo[0x80];
+    extern unsigned int Canceling_80557E90, ResumeFromHere_80557E94;
+    extern char DummyCommandBlock_804F6A20[];
+    extern unsigned long DVDLowGetImmBufferReg(void);
+    extern int MotorState_80557EF0;
+    extern unsigned int WaitingForCoverOpen_80557EA4, WaitingForCoverClose_80557EA8;
+    extern void stateCoverClosed_803AA854(void);
+    extern char CoverAlarm_804F6A80[];
+    extern void CoverAlarmHandler(void);
+    extern void cbForUnrecoveredError(unsigned int);
+    extern void cbForStateCheckID1(unsigned int);
+    extern void DVDLowSeek(unsigned int, void (*)(unsigned int));
+    unsigned int status, error, category, resume;
+    int canceled;
+    int level = OSDisableInterrupts();
+    if (!CommandInfoCounter_80557E80)
+        *(unsigned int *)(__ErrorInfo + 120) = type;
+    else
+        *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 20) = type;
+    OSRestoreInterrupts(level);
+    if (type == 16) {
+        __DVDStoreErrorCode(0x1234568, cbForStoreErrorCode2);
+        return;
+    }
+    if (type == 32) {
+        __DVDStoreErrorCode(0x1234569, cbForStoreErrorCode2);
+        return;
+    }
+    if (type & 2) {
+        __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
+        return;
+    }
+    error = DVDLowGetImmBufferReg();
+    status = error & 0xff000000;
+    category = CategorizeError(error);
+    if (category == 1) {
+        __DVDStoreErrorCode(error, cbForStoreErrorCode1);
+        return;
+    }
+    if (category == 2 || category == 3) resume = 0;
+    else if (status == 0x1000000) resume = 4;
+    else if (status == 0x2000000) resume = 6;
+    else if (status == 0x3000000) resume = 3;
+    else if (!status) {
+        if (error == 0x53000) resume = 1;
+        else resume = 5;
+    }
+    else resume = 5;
+    if (Canceling_80557E90) {
+        unsigned int block = executing_80557F10;
+        ResumeFromHere_80557E94 = resume;
+        Canceling_80557E90 = 0;
+        executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
+        *(int *)(block + 12) = 10;
+        if (*(void **)(block + 40)) (*(void (**)(int,unsigned int))(block + 40))(-3, block);
+        if (CancelCallback_80557F00) ((void (*)(int,unsigned int))CancelCallback_80557F00)(0, block);
+        stateReady();
+        canceled = 1;
+    } else canceled = 0;
+    if (canceled) return;
+    if (category == 2) {
+        __DVDStoreErrorCode(error, cbForStoreErrorCode3);
+    } else if (category == 3) {
+        if ((error & 0xffffff) == 0x31100) {
+            unsigned int offset = *(unsigned int *)(executing_80557F10 + 16);
+            level = OSDisableInterrupts();
+            if (CommandInfoCounter_80557E80 >= 5) CommandInfoCounter_80557E80 = 0;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 28) = 2;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 32) = offset;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 36) = 0;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 44) = OSGetTick();
+            CommandInfoCounter_80557E80++;
+            OSRestoreInterrupts(level);
+            DVDLowSeek(*(unsigned int *)(executing_80557F10 + 16), cbForUnrecoveredError);
+        } else ((void (*)(unsigned int))LastState)(executing_80557F10);
+    } else if (status == 0x1000000) {
+        *(int *)(executing_80557F10 + 12) = 5;
+        MotorState_80557EF0 = 1;
+        if (!WaitingForCoverOpen_80557EA4 && !WaitingForCoverClose_80557EA8) {
+            WaitingForCoverOpen_80557EA4 = 1;
+            OSCreateAlarm((int *)CoverAlarm_804F6A80);
+            OSSetPeriodicAlarm((OSAlarm *)CoverAlarm_804F6A80, OSGetTick(),
+                ((*(volatile unsigned int *)0x800000f8 >> 2) / 1000) * 100, (OSAlarmHandler)CoverAlarmHandler);
+        }
+    } else if (status == 0x2000000) {
+        *(int *)(executing_80557F10 + 12) = 3;
+        stateCoverClosed_803AA854();
+    } else if (status == 0x3000000) {
+        *(int *)(executing_80557F10 + 12) = 4;
+        MotorState_80557EF0 = 1;
+        if (!WaitingForCoverOpen_80557EA4 && !WaitingForCoverClose_80557EA8) {
+            WaitingForCoverOpen_80557EA4 = 1;
+            OSCreateAlarm((int *)CoverAlarm_804F6A80);
+            OSSetPeriodicAlarm((OSAlarm *)CoverAlarm_804F6A80, OSGetTick(),
+                ((*(volatile unsigned int *)0x800000f8 >> 2) / 1000) * 100, (OSAlarmHandler)CoverAlarmHandler);
+        }
+    } else if (!status) {
+        if (error == 0x53000) {
+            level = OSDisableInterrupts();
+            if (CommandInfoCounter_80557E80 >= 5) CommandInfoCounter_80557E80 = 0;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 28) = 16;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 32) = 0;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 36) = 0;
+            *(unsigned int *)(__ErrorInfo + CommandInfoCounter_80557E80 * 20 + 44) = OSGetTick();
+            CommandInfoCounter_80557E80++;
+            OSRestoreInterrupts(level);
+            DVDLowStopMotor(0, 0, (void (*)(void))cbForStateCheckID1);
+        } else __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
+    } else __DVDStoreErrorCode(0x1234567, cbForStoreErrorCode1);
+}
+
 void cbForUnrecoveredError(unsigned int intType)
 {
     int level;
@@ -4055,3 +4168,23 @@ extern int OSCreateThread(void*, void (*)(void), int, void*, int, int, int);
 extern void __OSHotResetForError(void);
 
 #pragma pop
+static inline void StampBusy(unsigned int command, unsigned int offset, unsigned int length)
+{
+    extern unsigned char __ErrorInfo[0x80];
+    int level;
+    unsigned int i;
+
+    level = OSDisableInterrupts();
+    if (CommandInfoCounter_80557E80 >= 5) {
+        CommandInfoCounter_80557E80 = 0;
+    }
+    i = CommandInfoCounter_80557E80;
+    *(unsigned int *)((char *)__ErrorInfo + i * 0x14 + 0x1c) = command;
+    i = CommandInfoCounter_80557E80;
+    *(unsigned int *)((char *)__ErrorInfo + i * 0x14 + 0x20) = offset;
+    i = CommandInfoCounter_80557E80;
+    *(unsigned int *)((char *)__ErrorInfo + i * 0x14 + 0x24) = length;
+    *(unsigned int *)((char *)__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
+    CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
+    OSRestoreInterrupts(level);
+}
