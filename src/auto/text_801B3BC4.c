@@ -1,31 +1,18 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
-    unsigned short a;
-    unsigned short b;
-} Rnd801B3BC4;
-
-typedef struct {
-    float x, y;
-} F2_801B3BC4;
-
-typedef struct {
-    float x, y;
-    int flag;
-    float rx, ry, rz;
-    float u0, v0;
-    float posX, posY, posZ;
-    float sizeX, sizeY, sizeZ;
-    float rotX, rotY, rotZ;
-    float dx, dy, dz;
+    float start, duration;
+    void *texture;
+    int textured, mode;
+    float base[13], pad[13], delta[13];
 } Entry801B3BC4;
 
 typedef struct {
     Entry801B3BC4 *entries;
     int count;
-    float t;
-    float total;
-    int type;
+    float t, total;
+    int unk10, type;
+    unsigned char clear;
 } Mgr801B3BC4;
 
 extern char lbl_804D846C[];
@@ -33,8 +20,8 @@ extern const double lbl_8055B8A0;
 extern const double lbl_8055B898;
 extern const float lbl_8055B88C;
 extern const float lbl_8055B888;
-extern Rnd801B3BC4 fn_800721DC(void *);
-extern Rnd801B3BC4 fn_800721E4(void *);
+extern unsigned short fn_800721DC(void *);
+extern unsigned short fn_800721E4(void *);
 extern void GXSetColorUpdate(int);
 extern void GXSetAlphaUpdate(int);
 extern void GXSetZMode(int, int, int);
@@ -57,7 +44,7 @@ extern void fn_801AD38C(void *);
 extern void fn_801AD3D4(void *);
 extern void fn_801AD530(void *, float, float, float);
 extern void fn_801AD48C(void *);
-extern void fn_801AD538(void *);
+extern void *fn_801AD538(void *);
 extern void GXLoadTexMtxImm(void *, int, int);
 extern void GXLoadTexObj(void *, int);
 extern void fn_803C21AC(void *, int, int);
