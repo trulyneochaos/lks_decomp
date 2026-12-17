@@ -1,6 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma use_lmw_stmw on
+extern int fn_800B6BD0(void *a, void *b);
+typedef struct { char pad[0xd4]; int (*f)(void); } VT;
 #pragma cplusplus on
 class V {
 public:
