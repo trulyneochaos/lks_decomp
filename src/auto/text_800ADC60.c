@@ -19,6 +19,11 @@ extern float lbl_805593BC;
 extern float lbl_805593C0;
 extern float lbl_805593C4;
 extern float lbl_80559350;
+typedef struct Entry {
+    int unk0;
+    int unk4;
+    char pad[0x78];
+} Entry;
 void *fn_800ADC60(char *arg)
 {
     char *p;
