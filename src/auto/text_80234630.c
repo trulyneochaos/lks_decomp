@@ -34,31 +34,124 @@ extern "C" int CDPMenuKingdomPlanDataBase_GetElemVal(int, int);
 extern "C" char lbl_80476DBC[];
 extern unsigned int lbl_8055B88C;
 #pragma pop
+#pragma use_lmw_stmw on
 
-int fn_80234630(int a, int b)
+int fn_80234630(char *arg0, char *arg1)
 {
-    int s7c, s78, s74, s70, s6c, s68, s64, s60;
-    int s84;
-    int i;
+    int v7c, v78, v74, v70, v6c, v68, v64, v60;
+    int v84;
+    int v5c, v58, v54, v50, v4c, v48, v44, v40, v3c, v38, v34, v30, v2c, v28, v24, v20, v1c, v18, v14, v10, v80;
+    char v8;
+    int r;
 
-    (void)a;
-    (void)b;
-    s7c = fn_8005FE94(0);
+    v7c = fn_8005FE94(0);
     fn_80059AB4();
-    fn_802231E8(&s84, fn_8005E180());
-    fn_8009973C(&s84, &s78, &s74);
+    fn_802231E8(&v84, fn_8005E180());
+    fn_8009973C(&v84, &v78, &v74);
     fn_80198F30();
-    s70 = fn_800543C4(0);
-    s6c = 0;
-    s68 = 0;
-    s64 = fn_8023A920();
-    s68 = fn_8023AD60();
-    s60 = 0;
-    for (; s60 < (unsigned)s68; s60++) {
-        s6c = fn_8023AD68(s64, s60);
-        if (s6c == 0) {
+    v70 = fn_800543C4(0);
+    v6c = 0;
+    v68 = 0;
+    v64 = fn_8023A920();
+    v68 = fn_8023AD60();
+    v60 = 0;
+    for (; v60 < (unsigned)v68; v60++) {
+        v6c = fn_8023AD68(v64, v60);
+        if (v6c == 0) {
             OSReport(lbl_80476DBC + 0x224);
         }
     }
-    return 0;
+    v5c = 0x1005;
+    v58 = 0x1005;
+    v54 = 0x1005 + 5;
+    v50 = 0x1005 + 0x25;
+    v4c = 0x1005 + 0x27;
+    v48 = 0x1005 + 0x26;
+    v44 = v5c + rand() % 15 + 0x2d;
+    r = rand();
+    v40 = v5c + ((r << 1) >> 1) + 0x4b;
+    v3c = 0x144a;
+    v38 = 0x144b;
+    v34 = 0;
+    if (fn_801917E0(fn_8005FE94(0), 0xa0d) != 0) {
+        v58 += 2;
+        v50 += 5;
+        v4c += 5;
+        v48 += 5;
+        v44 += 0xf;
+        v40 += 2;
+        v3c += 2;
+        v38 += 2;
+        v34 = 1;
+        fn_80232BEC(arg0, v58 + rand(), arg1);
+        fn_80234B14(v78, v74);
+        fn_802345F8(arg0, 1, fn_80234B14(v78, v74) + 1);
+        fn_80232BEC(arg0, v54, arg1);
+        v8 = fn_80234CC8(arg0);
+        fn_8023A920();
+        if (fn_8023BEA8(0, &v30) != 0) {
+            v2c = v30 + 0x100f;
+            fn_80232BEC(arg0, v2c, (void *)-1);
+            goto done;
+        }
+    }
+    if (fn_80234298(arg0, -1, 0) == 1) {
+        fn_802CC0A0();
+        v28 = fn_801A2268();
+        v24 = v3c;
+        v20 = 2;
+        do {
+            if (fn_80234298(arg0, v20, 1) == 1) {
+                fn_80232BEC(arg0, v3c, (void *)v20);
+            }
+            v24 = v38;
+            v20++;
+        } while (v20 < 0xc);
+        v1c = 0;
+        if (v1c < 2) {
+            v18 = CDPMenuKingdomPlanDataBase_GetElemVal(v28, v1c);
+            for (v14 = 0; v14 < (unsigned)v18; v14++) {
+                v24 = fn_80234458(arg0, v1c, v14);
+                if (v24 != -1) {
+                    fn_80232BEC(arg0, v24 + v34, arg1);
+                }
+            }
+            v1c++;
+        }
+        goto done;
+    }
+    if (v68 != 0 && v6c != 0) {
+        if (v68 == 1) {
+            fn_80232BEC(arg0, v50, (void *)v6c);
+        } else {
+            fn_802345F8(arg0, 2, v68);
+            fn_80232BEC(arg0, v4c, (void *)v6c);
+        }
+        goto done;
+    }
+    fn_8023E494();
+    if (fn_80242A80() != 0) {
+        fn_80232BEC(arg0, v48, arg1);
+        goto done;
+    }
+    if (v70 != 0) {
+        v10 = 0x1446;
+        if (fn_801917E0(v7c, 0x348) != 0) {
+            v10 = 0x1447;
+            fn_802345F8(arg0, 2, v70);
+        }
+        fn_802322A0();
+        fn_80232BEC(arg0, v10, (void *)v70);
+        goto done;
+    }
+    if (fn_80234DD4(arg0) == 0 && v8 == 0) {
+        fn_80232BEC(arg0, v44, arg1);
+    }
+    fn_80234DD4(arg0);
+    if (v68 == 0) {
+        fn_80232BEC(arg0, v40, arg1);
+    }
+done:
+    dtor_80099A6C(&v84, -1);
+    return v80;
 }
