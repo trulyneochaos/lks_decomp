@@ -3,6 +3,7 @@
 #pragma use_lmw_stmw on
 extern int fn_800B6BD0(void *a, void *b);
 typedef struct { char pad[0xd4]; int (*f)(void); } VT;
+typedef struct { char pad[0x24]; int (*g)(void); } VT24;
 #pragma cplusplus on
 class V {
 public:
@@ -46,104 +47,135 @@ extern int fn_800B6BD0(void *a, void *b);
 extern char *lbl_80557800;
 void fn_800B7248(void *self, int flag)
 {
-    char *obj = *(char **)((char *)self + 0x77e4);
+    char *base = *(char **)((char *)self + 0x77e4);
     void *list[30];
+    void *cand = 0;
+    int i;
+    int resCount = 0;
     int sel = -1;
     int selA = 0;
     int selB = 0;
-    int i;
-    int resCount = 0;
-    char *cand = 0;
+    char *obj;
 
-    for (i = 0; i < 30; i++, obj += 0x6c8) {
-        int cmp;
+    for (i = 0; i < 30; i++, base += 0x6c8) {
+        char *p;
+        int v, score;
         short idx;
-        int score;
-        void *t;
+        char *t;
         char *q;
         int a, b, c, d;
-        short v;
-        short v2;
 
-        if (*(int *)(obj + 0x288) != 0) {
-            char *p = *(char **)(obj + 0x10);
-            if (p != 0 && (*(int (**)(void))(*(char **)p + 0xd4))() >= 1
-                && (*(int *)(obj + 0x214) & 0x10000) == 0) {
-                v = fn_8011FCA4(obj);
-                fn_8023A920();
-                v2 = fn_8023C854(v);
-                fn_8011FC9C(obj, 0);
-                score = v2;
-                q = *(char **)(fn_800EC4AC(obj) + 0x10);
-                t = (void *)fn_8014DD08(q, fn_8011FCA4(obj), &idx);
-                if (t == 0) {
-                    list[resCount++] = obj;
-                } else if (idx >= 7 && idx < 16) {
-                    if (v2 > 0 && sel < 0)
-                        sel = 0;
-                    q = *(char **)(fn_800EC4AC(obj) + 0x10);
-                    a = b = c = d = 0;
-                    if (fn_8014E268(p) != 0 && fn_8014E268(q) != 0)
-                        a = 1;
-                    if ((unsigned char)fn_8014D074(q) != (unsigned char)fn_8014D074(p))
-                        b = 1;
-                    fn_8014CBC8(t, v2);
-                    if (fn_8014DD08(q, fn_8014CF6C(p), &idx) != 0)
-                        d = (signed char)fn_8014CBF0((void *)t);
-                    if (fn_8023C83C(v2 + d) == 0)
-                        c = 1;
-                    if (fn_8023C83C(d + (signed char)fn_8014CBF0((void *)t)) == 0
-                        && c && b && a && d) {
-                        cmp = *(int *)(obj + 0x288);
-                        if (!(cmp == selA ? *(int *)(obj + 0x288) == selB : cmp == selB)) {
-                            selB = *(int *)(obj + 0x288);
-                            selA = cmp;
-                            sel++;
-                        }
-                    }
+        obj = base;
+        if (*(int *)(obj + 0x288) == 0)
+            continue;
+        p = *(char **)(obj + 0x10);
+        if (((VT *)*(void **)p)->f() < 1)
+            continue;
+        if (*(int *)(obj + 0x214) & 0x10000)
+            continue;
+        v = fn_8011FCA4(obj);
+        fn_8023A920();
+        score = (short)fn_8023C854(v);
+        fn_8011FC9C(obj, 0);
+        q = *(char **)(fn_800EC4AC(obj) + 0x10);
+        t = (char *)fn_8014DD08(q, (short)fn_8011FCA4(obj), &idx);
+        if (t == 0) {
+            list[resCount++] = obj;
+            continue;
+        }
+        if (idx < 7 || idx >= 16)
+            continue;
+        if (score > 0 && sel < 0)
+            sel = 0;
+        {
+            char *q2 = *(char **)(fn_800EC4AC(obj) + 0x10);
+            a = 0;
+            if (fn_8014E268(*(char **)(obj + 0x10)) != 0 && fn_8014E268(q2) != 0)
+                a = 1;
+            b = 0;
+            if ((unsigned char)fn_8014D074(q2) != (unsigned char)fn_8014D074(*(char **)(obj + 0x10)))
+                b = 1;
+            fn_8014CBC8(t, score);
+            d = 0;
+            if (fn_8014DD08(q2, (short)fn_8014CF6C(*(char **)(obj + 0x10)), &idx) != 0)
+                d = (signed char)fn_8014CBF0(t);
+            c = 0;
+            if (fn_8023C83C((short)(score + d)) == 0)
+                c = 1;
+            {
+                int d2 = (signed char)fn_8014CBF0(t);
+                if (fn_8023C83C((short)(d + d2)) == 0)
+                    ;
+                else
+                    d = 0;
+            }
+            if (!c)
+                continue;
+            if (!d)
+                continue;
+            if (!a)
+                continue;
+            if (!b)
+                continue;
+            {
+                int cmp = *(int *)(obj + 0x288);
+                if (cmp == selA) {
+                    if (selB == *(int *)(obj + 0x288))
+                        continue;
+                } else if (selB == cmp) {
+                    continue;
                 }
+                selB = *(int *)(obj + 0x288);
+                selA = cmp;
+                sel++;
             }
         }
     }
     qsort(list, resCount, 6, (void *)fn_800B6BD0);
     if (resCount != 0) {
         void *pick = list[fn_8012EDDC() % (unsigned)resCount];
-        short *slot = 0;
+        char *slot = 0;
         int k;
-        short *e;
-        int n = 0;
+        int n;
         int ok = 1;
 
-        fn_8014DCDC(cand, 0);
         for (k = 7; k < 16; k++) {
-            e = (short *)fn_8014DCDC(pick, k);
-            if (*e < 0) {
+            char *e = fn_8014DCDC(pick, k);
+            if (*(short *)e < 0) {
                 slot = e;
                 break;
             }
         }
         if (slot == 0)
-            slot = (short *)fn_8014DCDC(pick, 15);
-        if (slot != 0 && cand != 0) {
+            slot = fn_8014DCDC(pick, 15);
+        if (slot == 0)
+            goto done;
+        if (cand == 0)
+            goto done;
+        {
             char *q2 = *(char **)(fn_800EC4AC(cand) + 0x10);
+            n = 0;
             if ((unsigned char)fn_8014D074(pick) == (unsigned char)fn_8014D074(q2)) {
-                short *el = (short *)((char *)fn_8014DCC8(q2) + 0x2a);
-                for (k = 7; k < 16; k++, el += 3) {
-                    if (fn_8014E8EC(lbl_80557800, *el) != 0
+                char *el = (char *)fn_8014DCC8(q2) + 0x2a;
+                for (k = 7; k < 16; k++, el += 6) {
+                    if (fn_8014E8EC(lbl_80557800, *(short *)el) != 0
                         && (unsigned char)fn_8014D074(pick) == (unsigned char)fn_8014D074(q2)) {
                         n++;
-                        if ((unsigned short)n >= 4)
-                            ok = 0, k = 16;
+                        if ((unsigned short)n >= 4) {
+                            ok = 0;
+                            goto done;
+                        }
                     }
                 }
             }
         }
         if (ok) {
-            *slot = (short)fn_8014CF6C(pick);
-            slot[1] = (short)fn_8014CF9C(pick);
-            *((char *)slot + 4) = (char)n;
+            *(short *)slot = (short)fn_8014CF6C(pick);
+            *(short *)(slot + 2) = (short)fn_8014CF9C(pick);
+            *(char *)(slot + 4) = (char)n;
         }
     }
+done:
     if (flag) {
         char *h = (char *)fn_802322A0();
         if (sel < 0) {
