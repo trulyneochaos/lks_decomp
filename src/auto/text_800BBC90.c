@@ -15,7 +15,6 @@ public:
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
-    virtual void vf13x();
     virtual void vf14(char *, int);
     virtual int vf15();
     virtual void vf16c();
@@ -42,57 +41,8 @@ public:
     virtual void vf16x();
     virtual void vf16y();
     virtual void vf16z();
-    virtual void vf16a0();
-    virtual void vf16a1();
-    virtual void vf16a2();
-    virtual void vf16a3();
-    virtual void vf16a4();
-    virtual void vf16a5();
-    virtual void vf16a6();
-    virtual void vf16a7();
-    virtual void vf16a8();
-    virtual void vf16a9();
-    virtual void vf16aa();
-    virtual void vf16ab();
-    virtual void vf16ac();
-    virtual void vf16ad();
-    virtual void vf16ae();
-    virtual void vf16af();
-    virtual void vf16ag();
-    virtual void vf16ah();
-    virtual void vf16ai();
-    virtual void vf16aj();
-    virtual void vf16ak();
-    virtual void vf16al();
-    virtual void vf16am();
-    virtual void vf16an();
-    virtual void vf16ao();
     virtual void vf13(float, float);
-    virtual void vf16ap();
-    virtual void vf16aq();
-    virtual void vf16ar();
-    virtual void vf16as();
-    virtual void vf16at();
-    virtual void vf16au();
-    virtual void vf16av();
-    virtual void vf16aw();
-    virtual void vf16ax();
-    virtual void vf16ay();
-    virtual void vf16az();
-    virtual void vf16b0();
-    virtual void vf16b1();
-    virtual void vf16b2();
-    virtual void vf16b3();
-    virtual void vf16b4();
-    virtual void vf16b5();
-    virtual void vf16b6();
-    virtual void vf16b7();
-    virtual void vf16b8();
-    virtual void vf16b9();
-    virtual void vf16ba();
-    virtual void vf16bb();
-    virtual void vf16bc();
-    virtual void vf16bd();
+    virtual void vf16a1();
     virtual int vf17();
 };
 #pragma cplusplus reset
@@ -153,30 +103,30 @@ extern "C" int fn_800BBC90(char *self)
       t21 = (*((unsigned char *) (self + 0x21))) + (*((unsigned char *) (self + 0x29)));
       t20 = (*((unsigned char *) (self + 0x20))) + (*((unsigned char *) (self + 0x28)));
       if (t21 >= 0x3c)
-    {
-      t21 = t21 - 0x3c;
-      t20++;
-    }
+      {
+        t21 = t21 - 0x3c;
+        t20++;
+      }
       if (t20 >= 0x18)
-    {
-      t20 = t20 - 0x18;
-      t24++;
-    }
+      {
+        t20 = t20 - 0x18;
+        t24++;
+      }
       fn_8009973C(q, &n74, &out);
       if (((unsigned int) n74) > t24)
-    {
-      *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
-      break;
-    }
+      {
+        *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
+        break;
+      }
       if (b70 > t20)
-    {
-      *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
-      break;
-    }
+      {
+        *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
+        break;
+      }
       if (b78 >= t21)
-    {
-      *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
-    }
+      {
+        *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
+      }
       break;
 
     case 2:
@@ -187,9 +137,9 @@ extern "C" int fn_800BBC90(char *self)
       ((Camera935E0 *) q)->vf6(v20);
       fn_80059BA8(v14, v20, v44);
       if (PSVECMag(v14) < lbl_805594A8)
-    {
-      fn_801ADC54(0x14);
-    }
+      {
+        fn_801ADC54(0x14);
+      }
       break;
 
     case 10:
@@ -205,23 +155,23 @@ extern "C" int fn_800BBC90(char *self)
 
     case 201:
       if (camera->vf15() != 0)
-    {
-      camera->vf14(lbl_8046361D + 0x158, 0x11);
-      camera->vf6((float *) r44);
-      v20[0] = ((float *) r44)[0];
-      v20[1] = ((float *) r44)[1];
-      v20[2] = ((float *) r44)[2];
-      fn_80157ADC(v2c, fn_801571A4(), lbl_8046361D + 0x167, v20, 0);
-      camera->vf13(lbl_80559488, lbl_805594AC);
-      *((unsigned char *) (self + 0x18)) = 0xca;
-    }
+      {
+        camera->vf14(lbl_8046361D + 0x158, 0x11);
+        camera->vf6((float *) r44);
+        v20[0] = ((float *) r44)[0];
+        v20[1] = ((float *) r44)[1];
+        v20[2] = ((float *) r44)[2];
+        fn_80157ADC(v2c, fn_801571A4(), lbl_8046361D + 0x167, v20, 0);
+        camera->vf13(lbl_80559488, lbl_805594AC);
+        *((unsigned char *) (self + 0x18)) = 0xca;
+      }
       break;
 
     case 202:
       if (camera->vf17() != 0)
-    {
-      return 1;
-    }
+      {
+        return 1;
+      }
       break;
 
   }
