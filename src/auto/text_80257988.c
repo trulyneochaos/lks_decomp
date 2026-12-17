@@ -43,6 +43,12 @@ struct VObj {
     virtual unsigned short slot();
 };
 
+static inline unsigned short vc0(unsigned short a, void *p)
+{
+    unsigned short b = ((VObj *)p)->slot();
+    return a == b;
+}
+
 static inline unsigned short vc(char *o)
 {
     return ((VObj *)o)->slot();
@@ -89,18 +95,24 @@ static inline void set_state22(char *o, unsigned short v)
     }
 }
 
+extern void fn_800EC8F4(float *, float *);
+extern float fn_800ECE24(float *, float *, float);
+extern void fn_80263D64(void *, char *, unsigned short);
+extern void fn_80343FE4(void *, char *);
 #pragma cplusplus on
 extern "C" void fn_80257988(char *self)
 {
     float v1[3];
     float v2[3];
+    char *obj;
     float f;
     int (*fp)(void *);
     void (*fp3)(void *, float, int);
     float d;
     float e;
 
-    if (fn_800B3E98(fn_800AEE70(), *(int *)(self + 0x214)) != 0) {
+    obj = fn_800B3E98(fn_800AEE70(), *(int *)(self + 0x214));
+    if (obj != 0) {
         if (fn_800B3E98(fn_800AEE70(), *(int *)(self + 0x214)) != 0) {
             fn_800EC8F4(v1, v2);
         } else {
@@ -119,13 +131,13 @@ extern "C" void fn_80257988(char *self)
                     f = lbl_8055CB54;
                 }
             }
-            fn_800ED35C(v2, (char *)v1, f, lbl_8055CB14);
-            v1[0] = v2[0];
-            v1[1] = v2[1];
-            v1[2] = v2[2];
+            fn_800ED35C(v2, v1, f, lbl_8055CB14);
+            *(float *)v1 = *(float *)v2;
+            *(float *)((char *)v1 + 4) = *(float *)((char *)v2 + 4);
+            *(float *)((char *)v1 + 8) = *(float *)((char *)v2 + 8);
         }
         if (fn_800B4654(fn_800AEE70(), *(int *)(self + 0x214)) != 0) {
-            if (*(int *)(self + 0x18) != *(int *)(*(int *)(self + 0x208) + 0x14)) {
+            if (*(unsigned int *)(*(int *)(self + 0x208)) != *(unsigned int *)(self + 0x18)) {
                 goto ret0;
             }
             if (fn_8011F490(self) != 0) {
@@ -133,11 +145,13 @@ extern "C" void fn_80257988(char *self)
             }
         }
         fn_80263D64(v1, self, *(unsigned short *)(self + 0x5de));
-        *(float *)(self + 0x3c8) = v2[1];
-        *(float *)(self + 0x3cc) = v2[2];
-        *(float *)(self + 0x3d0) = v2[0];
-        d = *(float *)(self + 0x6ac) * fn_802315C4(v1);
-        if (*(float *)(self + 0x37c) * d > lbl_8055CB7C) {
+        f = fn_802315C4(v1);
+        d = *(float *)(self + 0x6ac) * f;
+        *(float *)(self + 0x3c8) = v1[0];
+        *(float *)(self + 0x3cc) = v1[1];
+        f = *(float *)(self + 0x37c) * d;
+        *(float *)(self + 0x3d0) = v1[2];
+        if (f > lbl_8055CB7C) {
             *(unsigned char *)(self + 0x3c4) = 1;
         }
         *(float *)(self + 0x4c4) = fn_800ECE24((float *)(self + 0x4b4), v1, *(float *)(self + 0x4c4));
@@ -176,13 +190,15 @@ extern "C" void fn_80257988(char *self)
         } else {
             fn_8026380C(self);
         }
-        if (fn_802ED934(self + 0x604) != 0 && fn_802ED91C(self + 0x5f8) != 0) {
-            fp = *(int (**)(void *))((char *)*(int **)self + 0x54);
-            fn_80085084(lbl_8055CB14);
-            fp = *(int (**)(void *))((char *)*(int **)self + 0x50);
-            f = fp(self);
-            fp3 = *(void (**)(void *, float, int))((char *)*(int **)self + 0x38);
-            fp3(self, f, 0);
+        if (fn_802ED934(self + 0x604) != 0) {
+            if (fn_802ED91C(self + 0x5f8) != 0) {
+                fp = *(int (**)(void *))((char *)*(int **)self + 0x54);
+                fn_80085084(lbl_8055CB14);
+                fp = *(int (**)(void *))((char *)*(int **)self + 0x50);
+                f = fp(self);
+                fp3 = *(void (**)(void *, float, int))((char *)*(int **)self + 0x38);
+                fp3(self, f, 0);
+            }
         }
         if (has_valid(self)) {
             fn_80346198(self + 0x5d8, 3);
