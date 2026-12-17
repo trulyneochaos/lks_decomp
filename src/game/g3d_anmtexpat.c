@@ -727,7 +727,9 @@ extern "C" char *fn_80303B6C(void *allocator, unsigned *size, void **anim, void 
     return mem;
 }
 // --- auto/text_803033EC.c
+#pragma pop
 #pragma push
+#pragma cplusplus on
 #pragma use_lmw_stmw on
 #define PTRCHK_803033EC(q, line, off) { \
     int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
