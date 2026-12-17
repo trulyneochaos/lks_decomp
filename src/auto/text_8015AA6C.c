@@ -44,7 +44,7 @@ static inline void wait_active(char *self, int k)
             OSSleepTicks(0x10624DD3u / 0x4000u);
             continue;
         }
-        break;
+        return;
     }
 }
 
@@ -108,11 +108,11 @@ void fn_8015AA6C(char *self, int unused)
             fn_80072A80(self + 0x3c4);
             *(int *)(self + 0x1328) = 0;
         }
+        fn_802A5D24(self + 0x173c, 7);
+        *(u8 *)(self + 0x10b6) = 0;
         for (i = 4; i < 7; i++) {
             wait_active(self, i);
             release_slot(self, i);
         }
-        *(u8 *)(self + 0x10b6) = 0;
-        fn_802A5D24(self + 0x173c, 7);
     }
 }
