@@ -12,7 +12,7 @@ extern void *fn_8032DEE4(void *p, int idx);
 extern int fn_80316200(void *p, int v);
 extern int fn_80316114(void *p, unsigned int idx, int v);
 extern void *fn_8032D5A0(void *p, unsigned int idx);
-extern void fn_803D4D30(void);
+extern float fn_803D4D30__Fv(void);
 extern void PSMTXIdentity(float *m);
 extern void PSMTXMultVec(float *mtx, Vec3_80227BA4 *src, Vec3_80227BA4 *dst);
 extern float PSVECMag(Vec3_80227BA4 *v);
@@ -48,7 +48,7 @@ typedef struct {
 typedef Vec3_80227BA4 Vec;
 
 #pragma use_lmw_stmw on
-void fn_80227BA4(Vec *pos, char *self, int *lightSet)
+void fn_80227BA4(Vec3_80227BA4 *pos, char *self, int *lightSet)
 {
     Vec base;
     char *scene;
@@ -61,21 +61,20 @@ void fn_80227BA4(Vec *pos, char *self, int *lightSet)
     int idx;
     char *resAnm;
     char *lightObj2;
-    float f1, f2;
     Vec dir1;
     Vec dir2;
     Vec tmp;
     Vec tmp2;
     float mtx[12];
-    float mtx2[12];
-    float v2[12];
     Vec v;
+    Vec v2;
+    Vec v3;
     float dot;
     float ang;
-    char *n1;
-    char *n2;
-    char *n3;
     int lightNo;
+    const char *n1;
+    const char *n2;
+    const char *n3;
 
     base = *(Vec *)lightSet;
     scene = (char *)fn_80059AB4() + 0x1fbc;
@@ -89,65 +88,99 @@ void fn_80227BA4(Vec *pos, char *self, int *lightSet)
     n3 = lbl_804A55EB;
 
     for (j = 0; j < 2; j++) {
-        GetLightSet__Q34nw4r3g3d12LightSettingFi(&ls, res, j);
+        GetLightSet__Q34nw4r3g3d12LightSettingFi(&ls, (char *)idx, j);
         ls = (char *)fn_8032CD68(&p, j);
         resAnm = (char *)fn_8032D1E4(&p, j);
         PSMTXIdentity(mtx);
         if (resAnm == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556180);
+            Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556184);
         }
         if (resAnm == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556180);
+            Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556184);
         }
         if (*(unsigned short *)(resAnm + 0x3c) == 0xffff) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A5669, 0x72, lbl_804A5626);
         }
         if (resAnm == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556180);
+            Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556184);
         }
-        fn_8032DEE4(&p, *(unsigned short *)(resAnm + 0x3c));
         lightObj2 = (char *)fn_8032DEE4(&p, *(unsigned short *)(resAnm + 0x3c));
-        v2[0] = *(float *)(lightObj2 + 0x24);
-        v2[1] = *(float *)(lightObj2 + 0x28);
-        v2[2] = *(float *)(lightObj2 + 0x2c);
-        v2[3] = *(float *)(lightObj2 + 0x34);
-        v2[4] = *(float *)(lightObj2 + 0x38);
-        v2[5] = *(float *)(lightObj2 + 0x3c);
-        (void)v2;
-        (void)v;
-        (void)tmp;
-        (void)tmp2;
-        (void)f1;
-        (void)f2;
-        (void)dot;
-        (void)ang;
-        (void)lightNo;
-        (void)mtx2;
-        (void)pos;
-        (void)self;
-        (void)base;
+        v.x = *(float *)(lightObj2 + 0x24);
+        v.y = *(float *)(lightObj2 + 0x28);
+        v.z = *(float *)(lightObj2 + 0x2c);
+        v2.x = *(float *)(lightObj2 + 0x34);
+        v2.y = *(float *)(lightObj2 + 0x38);
+        v2.z = *(float *)(lightObj2 + 0x3c);
+        dir1.x = v.x - v2.x;
+        dir1.y = v.y - v2.y;
+        dir1.z = v.z - v2.z;
+        dir2.x = base.x;
+        dir2.y = base.y;
+        dir2.z = base.z;
+        if (PSVECMag(&dir1) == lbl_8055C700 || PSVECMag(&dir2) == lbl_8055C700) {
+            continue;
+        }
+        PSVECNormalize(&dir1, &dir1);
+        PSVECNormalize(&dir2, &dir2);
+        dot = dir1.x * dir2.x + dir1.y * dir2.y + dir1.z * dir2.z;
+        if (dot > lbl_8055C7FC) {
+            ang = lbl_8055C710;
+        } else if (dot < lbl_8055C800) {
+            ang = lbl_8055C708;
+        } else {
+            fn_803D4D30();
+            ang = 0.0f;
+        }
+        PSVECCrossProduct(&dir1, &dir2, &tmp);
+        if (tmp.z < lbl_8055C700) {
+            ang = -ang;
+        }
+        MTX34RotXYZFIdx__Q34nw4r4mathFPQ34nw4r4math5MTX34fff(mtx, lbl_8055C700, lbl_8055C710 * ang, lbl_8055C700);
+        resAnm = (char *)fn_8032D1E4(&p, j);
+        if (resAnm == 0) {
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A72E8, 0x25, lbl_804A72CC, lbl_804A56DB, lbl_80556180);
+        }
+        fn_80316200(&ls, *(int *)(resAnm + 0xc));
+        fn_80316114(&ls, 3, -1);
+        fn_80316114(&ls, 4, -1);
+        fn_80316114(&ls, 5, -1);
+        fn_80316114(&ls, 6, -1);
+        fn_80316114(&ls, 7, -1);
         for (i = 0; i < 3; i++) {
-            (void)fn_8032D5A0(&p, *(unsigned short *)(ls + 0x3c));
-            lightObj = (char *)fn_8032D5A0(&p, *(unsigned short *)(ls + 0x3c));
-            fn_80316114(&p, i, *(unsigned short *)(ls + 0x3c));
-            (void)lightObj;
-            (void)resAnm;
-            (void)i;
-            (void)ls;
-            (void)res;
-            (void)lightObj2;
-            (void)v2;
-            (void)v;
-            (void)tmp;
-            (void)tmp2;
-            (void)f1;
-            (void)f2;
-            (void)dot;
-            (void)ang;
-            (void)lightNo;
+            if (ls == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556184);
+            }
+            if ((unsigned int)i > (unsigned int)(*(unsigned char *)(ls + 0x1a) - 1)) {
+                if (ls == 0) {
+                    Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556184);
+                }
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804A56BA, 0x71, lbl_804A567E, i, *(unsigned char *)(ls + 0x1a) - 1);
+            }
+            if (ls == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556184);
+            }
+            if (*(unsigned short *)(ls + 0x3c + i * 2) == 0xffff) {
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804A5669, 0x72, lbl_804A5626);
+            }
+            if (ls == 0) {
+                Panic__Q24nw4r2dbFPCciPCce(n1, 0x27, n2, n3, lbl_80556184);
+            }
+            lightNo = *(unsigned short *)(ls + 0x3c + i * 2);
+            lightObj2 = (char *)fn_8032D5A0(&p, lightNo);
+            fn_80316114(&ls, i, lightNo);
+            v3.x = *(float *)(lightObj2 + 0x24);
+            v3.y = *(float *)(lightObj2 + 0x28);
+            v3.z = *(float *)(lightObj2 + 0x2c);
+            v2.x = *(float *)(lightObj2 + 0x34);
+            v2.y = *(float *)(lightObj2 + 0x38);
+            v2.z = *(float *)(lightObj2 + 0x3c);
+            tmp2.x = v3.x - v2.x;
+            tmp2.y = v3.y - v2.y;
+            tmp2.z = v3.z - v2.z;
+            PSMTXMultVec(mtx, &tmp2, &tmp2);
+            fn_80315410(lightObj + lightNo * 0x44, (unsigned char *)&base);
             (void)pos;
             (void)self;
-            (void)base;
         }
     }
 }
