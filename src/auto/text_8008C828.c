@@ -21,34 +21,7 @@ static inline void sampleCurve(Vec3f *v, Vec3f *p, int i, float t, float weight)
     v->z = (p[i].z * a + p[i + 1].z * b + p[i + 2].z * c) * inv;
 }
 
-static inline Vec3f scaleVec(Vec3f a, float s)
-{
-    Vec3f v;
-    v.x = a.x * s;
-    v.y = a.y * s;
-    v.z = a.z * s;
-    return v;
-}
 
-static inline Vec3f addVec(Vec3f a, Vec3f b)
-{
-    Vec3f v;
-    v.x = a.x + b.x;
-    v.y = a.y + b.y;
-    v.z = a.z + b.z;
-    return v;
-}
-
-static inline Vec3f evalCurve(Vec3f *p, int i, float t, float weight)
-{
-    float one = lbl_80558BBC;
-    float u = one - t;
-    float a = u * (u - t);
-    float b = u * (t * weight);
-    float c = t * (t + t - one);
-    Vec3f sum = addVec(scaleVec(p[i], a), scaleVec(p[i + 1], b));
-    return scaleVec(addVec(sum, scaleVec(p[i + 2], c)), one / (c + (a + b)));
-}
 
 void fn_8008C828(char *self, Vec3f *out, float t)
 {
@@ -72,13 +45,17 @@ void fn_8008C828(char *self, Vec3f *out, float t)
             float f = (t - a) / (b - a);
             float half = lbl_80558B88;
             if (i == 0) {
-                *out = evalCurve(p, i, half * f, weight);
+                sampleCurve(out, p, i, half * f, weight);
             } else if (i < curve.numKeys - 2) {
-                Vec3f right = evalCurve(p, i, half * f, weight);
-                Vec3f left = evalCurve(p, i - 1, half * f + half, weight);
-                *out = addVec(scaleVec(right, f), scaleVec(left, lbl_80558BBC - f));
+                Vec3f right, left;
+                sampleCurve(&right, p, i, half * f, weight);
+                
+                sampleCurve(&left, p, i - 1, half * f + half, weight);
+                out->x = right.x * f + left.x * (lbl_80558BBC - f);
+                out->y = right.y * f + left.y * (lbl_80558BBC - f);
+                out->z = right.z * f + left.z * (lbl_80558BBC - f);
             } else {
-                *out = evalCurve(p, i - 1, half * f + half, weight);
+                sampleCurve(out, p, i - 1, half * f + half, weight);
             }
         }
     }
