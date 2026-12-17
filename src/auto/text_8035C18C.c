@@ -7,14 +7,26 @@ static inline int nw4rDbCheckPtr(const void *ptr)
 {
     unsigned int v = (unsigned int)ptr;
     if ((v & 0xff000000u) == 0x80000000u) return 1;
-    if ((v & 0xff800000u) == 0x7f000000u) return 1;
-    if ((v & 0xf8000000u) == 0x70000000u) return 1;
-    if ((v & 0xff000000u) == 0x40000000u) return 1;
-    if ((v & 0xff800000u) == 0x3f000000u) return 1;
-    if ((v & 0xf8000000u) == 0x30000000u) return 1;
-    if ((v & 0xffffc000u) == 0x20000000u) return 1;
+    if ((v & 0xff800000u) + 0x7f000000u == 0) return 1;
+    if ((v & 0xf8000000u) + 0x70000000u == 0) return 1;
+    if ((v + 0x40000000u & 0xff000000u) == 0) return 1;
+    if ((v & 0xff800000u) + 0x3f000000u == 0) return 1;
+    if ((v & 0xf8000000u) + 0x30000000u == 0) return 1;
+    if ((v & 0xffffc000u) + 0x20000000u == 0) return 1;
     return 0;
 }
 
 #define NW4R_DB_ASSERT(ptr, line, msg) \
     do { if (!nw4rDbCheckPtr(ptr)) Panic__Q24nw4r2dbFPCciPCce(lbl_80490014, (line), lbl_80490014 + (msg), (ptr)); } while (0)
+
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern const char lbl_80490014[];
+extern char lbl_8055EAD8[];
+extern char lbl_8055EAE0[];
+extern float FrSqrt__Q24nw4r4mathFf(float);
+void fn_8035C18C(Vec *out, char *self, char *p)
+{
+    NW4R_DB_ASSERT(out, 0x56a, 0x21b);
+    NW4R_DB_ASSERT(self, 0x56b, 0x52);
+    NW4R_DB_ASSERT(p, 0x56c, 0x24f);
+}
