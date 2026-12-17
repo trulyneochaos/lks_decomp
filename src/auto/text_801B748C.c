@@ -1,2 +1,40 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+extern unsigned long fn_80059AB4(void);
+extern unsigned long fn_802BC3A8(void);
+extern unsigned char fn_8008234C(const unsigned char *data);
+extern int fn_80090B34(char *a, char *b, int n);
+extern int fn_80090AD4(char *a, char *b);
+extern int fn_8012EDDC(void);
+extern int fn_802B725C(short id, int fallback);
+extern int fn_801B7B6C(void *self);
+extern unsigned long fn_801B4544(void);
+extern int fn_801B6320(void *);
+extern int fn_8005FE94(void);
+extern void fn_8016C340(int *value, int delta);
+extern int fn_802BD1E4(char *p);
+extern int fn_802250D8(int *p);
+extern int fn_80225138(int *p, int i);
+extern float fn_802BD1FC(char *p);
+extern void fn_801B79F0(char *self, char *a);
+extern int fn_802C3EE0(void *);
+extern void fn_802C5318(void *, void *);
+extern void fn_802C52B4(void *, int, void *);
+extern void fn_802C4BBC(void *, int);
+extern void __destroy_arr(void *, void *, int, int);
+extern void dtor_801B6E84(void *, int);
+extern void dtor_8004B794(void);
+extern void fn_802B657C(void *, float, float);
+extern void fn_8015371C(void);
+extern void *fn_80153EB4(void ***handle, int index);
+extern char lbl_804718A4[];
+extern char lbl_804A54C0[];
+extern char lbl_804A5430[];
+extern char lbl_804A5420[];
+extern short lbl_8055AA38;
+extern float lbl_8055B958;
+extern int fn_801B7460();
+typedef struct {
+    int *p;
+    char *q;
+} Pair;
