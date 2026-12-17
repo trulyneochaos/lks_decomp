@@ -21,34 +21,18 @@ typedef struct Pango2 {
 typedef float v2sf __attribute__((mode(V2SF)));
 #pragma pop
 
-static inline void PSVECAddPair(f32 *dst, f32 x, f32 y, f32 z, f32 s)
+static inline void fn_800A17BC_acc(Vec *p, const f32 *v, f32 s)
 {
-    v2sf a;
-    v2sf b;
-    v2sf c;
-    f32 *d = dst;
+    v2sf a, b, c, d;
+    f32 *vp = (f32 *)v;
+    f32 *pp = (f32 *)p;
 
-    a = *(v2sf *)&x;
-    a = a * s;
-    *(v2sf *)&d[0] = *(v2sf *)&d[0] + a;
-    b = *(v2sf *)&z;
-    b = b * s;
-    c = *(v2sf *)&d[0];
-    c = *(v2sf *)&d[0];
-}
-
-static inline void fn_800A17BC_sub(f32 *dst, const f32 *v, f32 s)
-{
-    volatile v2sf tmp;
-    v2sf a, b;
-
-    *(v2sf *)&tmp = *(const v2sf *)&v[0];
-    *(v2sf *)&tmp = *(const v2sf *)&tmp * s;
-    a = *(const v2sf *)&dst[0];
-    *(v2sf *)&dst[0] = a + *(const v2sf *)&tmp;
-    b = *(const v2sf *)&v[2];
-    b = b * s;
-    *(v2sf *)&dst[2] = *(const v2sf *)&dst[2] + b;
+    a = *(const v2sf *)&vp[0];
+    b = a * s;
+    *(volatile v2sf *)&pp[0] = *(const v2sf *)&pp[0] + b;
+    c = *(const v2sf *)&vp[2];
+    *(volatile v2sf *)&pp[2] = *(const v2sf *)&pp[2] + c * s;
+    (void)d;
 }
 
 
