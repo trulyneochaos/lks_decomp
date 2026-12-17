@@ -28,7 +28,6 @@ typedef struct {
 
 #pragma use_lmw_stmw on
 extern char lbl_80477B08[];
-#pragma optimize_for_size on
 extern void OSReport(const char *, ...);
 extern int fn_802B5A8C(void *);
 extern void fn_802B3458(void *, void *, void *, int);
