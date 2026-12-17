@@ -47,5 +47,5 @@ struct Obj800B66A8 {
     virtual void v36();
     virtual void v37();
     virtual void v38();
-    virtual int v39();
+    virtual void v39(int);
 };
