@@ -121,6 +121,19 @@ extern float lbl_8055EC30;
 extern double lbl_8055EC40;
 extern float lbl_8055EC68;
 extern float lbl_8055EC6C;
+static inline int ef_particle_chkptr80372630(unsigned int a)
+{
+    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
+
+    if (!((a & 0xff000000u) == 0x80000000u || (a & 0xff800000u) == 0x7f000000u)) ok6 = 0;
+    if (ok6 && (a & 0xf8000000u) != 0x70000000u) ok5 = 0;
+    if (ok5 && (a & 0xc0000000u) != 0x40000000u) ok4 = 0;
+    if (ok4 && (a & 0xff800000u) != 0x3f000000u) ok3 = 0;
+    if (ok3 && (a & 0xf8000000u) != 0x30000000u) ok2 = 0;
+    if (ok2 && (a & 0xffffc000u) != 0x20000000u) ok1 = 0;
+    return ok1;
+}
+
 void fn_80372630(ef_particle_Data80372630 *dst, ef_particle_Man80372630 *pm, ef_particle_Res80372630 *pd)
 {
     int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r5 = 1, r4;
