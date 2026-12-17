@@ -59,12 +59,13 @@ public:
     virtual void vf12();
     virtual void vf13();
     virtual void vf14(char *, int);
-    virtual void vf15();
-    virtual void vf16();
+    virtual void vf15(char *, int, int);
+    virtual void vf16(char *, int, int);
     virtual void vf17();
     virtual void vf18();
     virtual int vf19(int);
     virtual void vf20();
+    virtual void vf21();
 };
 extern "C" int fn_800BB440(char *self, char *arg1)
 {
