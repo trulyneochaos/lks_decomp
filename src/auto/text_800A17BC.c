@@ -5,8 +5,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 typedef struct Vec { f32 x, y, z; } Vec;
-typedef struct Vec4 { f32 x, y, z, w; } Vec4;
 typedef f32 Mtx[3][4];
+
+typedef struct Pango {
+    f32 x, y, z, w;
+} Pango;
+
+static inline f32 fn_800A0C30_dummy(f32 *p) { return p[1]; }
 
 typedef struct Obj800A17BC {
     u8 unk0[4];
@@ -45,3 +50,146 @@ extern void fn_80072780(Vec *a, Vec *b);
 extern int fn_8012EDDC(void);
 extern void PSMTXMultVec(Mtx m, const Vec *src, Vec *dst);
 extern void fn_800A17BC(Obj800A17BC *self, Vec *in, f32 val, f32 unused);
+
+void fn_800A17BC(Obj800A17BC *self, Vec *in, f32 val, f32 unused)
+{
+    s32 i;
+
+    if (self->unk4) {
+        f32 *p1 = (f32 *)((u8 *)self + 0x3c);
+        f32 *p2 = (f32 *)((u8 *)self + 0x64);
+        for (i = 0; i <= self->unk8; i++) {
+            fn_800A0C30(p1);
+            fn_800A0C30(p2);
+            p1 += 0x20;
+            p2 += 0x20;
+        }
+    }
+    if (val > lbl_80559218) {
+        Vec v;
+        f32 d;
+        f32 k;
+        f32 w;
+
+        PSMTXMultVec(self->unk4A0, in, &v);
+        v.y = lbl_80559218;
+        fn_80072780(&v, &v);
+        d = v.x * self->unk464 + v.y * self->unk468 + v.z * lbl_80559218;
+        if (d < lbl_80559218) {
+            d = -(d);
+            k = (lbl_80559220 + d) / lbl_80559224;
+            val = val * k;
+        }
+        w = lbl_80559228 * val;
+        if (self->unk4D0 <= 0) {
+            self->unk4D4 = fn_8012EDDC() % self->unk8 + 1;
+            self->unk4D8 = fn_8012EDDC() & 1;
+            self->unk4D0 = 4;
+        } else if (self->unk4D0 > 4) {
+            self->unk4D0 = 0;
+        } else {
+            if (self->unk4D4 > 0 && self->unk4D4 <= self->unk8) {
+                f32 s = w * self->table[self->unk4D4];
+                Obj800A17BCEntry *c0 = (Obj800A17BCEntry *)((u8 *)self + (self->unk4D4 << 7) + 0x40);
+                Obj800A17BCEntry *e0 = &c0[self->unk4D8];
+                Obj800A17BCEntry *e1 = &c0[1 - self->unk4D8];
+                e0->pos.x = e0->pos.x + v.x * s;
+                e0->pos.y = e0->pos.y + v.y * s;
+                e0->pos.z = e0->pos.z + v.z * s;
+                e1->pos.x = e1->pos.x + v.x * s * lbl_8055922C;
+                e1->pos.y = e1->pos.y + v.y * s * lbl_8055922C;
+                e1->pos.z = e1->pos.z + v.z * s * lbl_8055922C;
+            }
+            if (self->unk4D4 - 1 > 0) {
+                f32 s = w * self->table[self->unk4D4 - 1];
+                Obj800A17BCEntry *c0 = (Obj800A17BCEntry *)((u8 *)self + ((self->unk4D4 - 1) << 7) + 0x40);
+                Obj800A17BCEntry *e0 = &c0[self->unk4D8];
+                Obj800A17BCEntry *e1 = &c0[1 - self->unk4D8];
+                f32 s2 = s * lbl_80559230;
+                e0->pos.x = e0->pos.x + v.x * s2;
+                e0->pos.y = e0->pos.y + v.y * s2;
+                e0->pos.z = e0->pos.z + v.z * s2;
+                {
+                    f32 s1 = s2 * lbl_8055922C;
+                    e1->pos.x = e1->pos.x + v.x * s1;
+                    e1->pos.y = e1->pos.y + v.y * s1;
+                    e1->pos.z = e1->pos.z + v.z * s1;
+                }
+            }
+            if (self->unk4D4 + 1 <= self->unk8) {
+                f32 s = w * self->table[self->unk4D4 + 1];
+                Obj800A17BCEntry *c0 = (Obj800A17BCEntry *)((u8 *)self + ((self->unk4D4 + 1) << 7) + 0x40);
+                Obj800A17BCEntry *e0 = &c0[self->unk4D8];
+                Obj800A17BCEntry *e1 = &c0[1 - self->unk4D8];
+                f32 s2 = s * lbl_80559230;
+                e0->pos.x = e0->pos.x + v.x * s2;
+                e0->pos.y = e0->pos.y + v.y * s2;
+                e0->pos.z = e0->pos.z + v.z * s2;
+                {
+                    f32 s1 = s2 * lbl_8055922C;
+                    e1->pos.x = e1->pos.x + v.x * s1;
+                    e1->pos.y = e1->pos.y + v.y * s1;
+                    e1->pos.z = e1->pos.z + v.z * s1;
+                }
+            }
+            self->unk4D0--;
+        }
+    }
+    {
+        f32 *p1 = (f32 *)((u8 *)self + 0xbc);
+        f32 *p2 = (f32 *)((u8 *)self + 0xe4);
+        for (i = 1; i <= self->unk8; i++) {
+            fn_800A0C90(p1, in, lbl_80559234, lbl_80559238);
+            fn_800A0C90(p2, in, lbl_80559234, lbl_80559238);
+            p1 += 0x20;
+            p2 += 0x20;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        u8 *p1 = (u8 *)self + 0x384;
+        u8 *p2 = (u8 *)self + 0x398;
+        s32 j;
+        for (j = 0; j < self->unk8; j++) {
+            fn_800A0DE4(p1);
+            fn_800A0DE4(p2);
+            p1 += 0x28;
+            p2 += 0x28;
+        }
+        {
+            u8 *p = (u8 *)self + 0x30c;
+            for (j = 0; j <= self->unk8; j++) {
+                fn_800A0DE4(p);
+                p += 0x14;
+            }
+        }
+    }
+    {
+        u8 *p1 = (u8 *)self + 0x384;
+        u8 *p2 = (u8 *)self + 0x398;
+        for (i = 0; i < self->unk8; i++) {
+            fn_800A0F84(p1);
+            fn_800A0F84(p2);
+            p1 += 0x28;
+            p2 += 0x28;
+        }
+    }
+    if (self->unk8 >= 0) {
+        f32 *p1 = (f32 *)((u8 *)self + 0x3c);
+        f32 *p2 = (f32 *)((u8 *)self + 0x64);
+        f32 *p3 = (f32 *)((u8 *)self + 0x0c);
+        for (i = 0; i <= self->unk8; i++) {
+            Vec t;
+            fn_800A0C4C((u8 *)p1);
+            fn_800A0C4C((u8 *)p2);
+            t.x = p3[0];
+            t.y = p3[1];
+            t.z = p3[2];
+            p3[0] = t.x;
+            p3[1] = t.y;
+            p3[2] = t.z;
+            p1 += 0x2c;
+            p2 += 0x2c;
+            p3 += 0x2c;
+        }
+    }
+}
