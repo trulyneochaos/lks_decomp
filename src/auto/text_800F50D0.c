@@ -102,9 +102,3 @@ void fn_800F50D0(char *self)
     }
     fn_8008B3B8();
 }
-typedef struct {
-    int a;
-    int b;
-    int c;
-    int d;
-} Quad;
