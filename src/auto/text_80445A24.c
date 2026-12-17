@@ -14,6 +14,12 @@ struct V4 { float x0, y0, x1, y1; };
 struct V2x { float x, y; };
 typedef V2x V2;
 extern "C" void fn_80442D7C(V2 *out, int a, int b);
+extern "C" int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(int, void*);
+extern "C" void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(int, int);
+extern "C" void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(V2*, V2*, int, V2 (*)[4], void*, int);
+extern "C" unsigned char lbl_804D3438[];
+class QObj { public: virtual void q0(); virtual void q1(); virtual void q2(); virtual int q3(int, void*); };
+struct Obj4 { int pad; QObj *o; };
 class DrawObject : public VObj {
 public:
     virtual void v22();
