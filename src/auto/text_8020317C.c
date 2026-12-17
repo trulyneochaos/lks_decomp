@@ -1,19 +1,19 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 #pragma cplusplus on
-#pragma name_mangling off
-extern void fn_80090740(void *, ...);
-extern void fn_8007288C(void *, ...);
-extern void fn_800E118C(void *, ...);
-extern void fn_80083F70(void *, ...);
+extern "C" {
+extern void fn_80090740(void *);
+extern void fn_8007288C(void *);
+extern void fn_800E118C(void *);
+extern void fn_80083F70(void *);
 extern int fn_8012EDDC(void);
-extern void fn_801813B0(void *, ...);
-extern void fn_8007347C(void *, ...);
-extern void fn_803C7660(void *, ...);
-extern void fn_8008FBA8(void *, ...);
-extern void dtor_8023C924(void *, ...);
-extern void __destroy_arr(void *, ...);
-extern void dtor_8007A154(void *, ...);
-extern void dtor_800728BC(void *, ...);
+extern void fn_801813B0(void *, void *);
+extern void fn_8007347C(void *, void *);
+extern void fn_803C7660(void *, int, int);
+extern void fn_8008FBA8(void *, void *);
+extern void dtor_8023C924(void *, short);
+extern void __destroy_arr(void *, void (*)(void *, int), int, int);
+extern void dtor_8007A154(void *, short);
+extern void dtor_800728BC(void *, short);
 typedef struct { char *name[4]; } ArgNames;
 typedef struct { float x, y, z; } Position;
 extern ArgNames lbl_80473A48;
@@ -29,14 +29,15 @@ extern char *fn_800733DC(int, void *);
 extern void dtor_801547FC(void *, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void fn_800C8910(void *, int, short, int, Position *, float, float);
+}
 
 // split_file divides it into the game's real files (file_status shows its range).
 
-int fn_8020317C(char *self)
+extern "C" int fn_8020317C(char *self)
 {
     int kind, index, flags, id;
     float x, y;
-    char obj[0x720] __attribute__((aligned(32)));
+    __declspec(align(32)) char obj[0x720];
     Position pos, copy;
     char *queue, *heap, *item;
 
@@ -138,11 +139,16 @@ int fn_8020317C(char *self)
         heap = queue + 0x10;
         item = fn_800733DC(0x720, heap);
         if (item) {
+            try {
             fn_80090740(item);
             *(void **)item = lbl_8049A5F4;
             fn_8007288C(item + 0x440);
             fn_800E118C(item + 0x464);
             fn_80083F70(item + 0x6e0);
+            } catch (...) {
+                fn_8007347C(item, heap);
+                fn_803C7660(0, 0, 0);
+            }
         }
         if (item) {
             memcpy(item, obj, 0x720);
