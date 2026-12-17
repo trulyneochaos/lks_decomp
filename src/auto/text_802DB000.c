@@ -36,6 +36,17 @@ static inline void vld3(float *o, const float *a)
     o[2] = a[2];
 }
 
+static inline void vst3(float *o, const float *a)
+{
+    ((v2sf *)o)[0] = ((const v2sf *)a)[0];
+    ((v2sf *)o)[1] = ((const v2sf *)a)[1];
+    o[2] = a[2];
+}
+
+typedef struct Part { unsigned char flag[4]; int delay; float pos[3]; float unk18; float vx, vy, vz; } Part;
+volatile float GXWGFifoPosition : 0xCC008000;
+volatile unsigned char GXWGFifoColor : 0xCC008000;
+
 extern void GXSetColorUpdate(int);
 extern void GXSetCullMode(int);
 extern void GXSetZMode(int, int, int);
@@ -84,7 +95,7 @@ extern unsigned char lbl_8055DD3A;
 extern unsigned char lbl_8055DD3B;
 extern unsigned char lbl_804864B8[];
 extern char lbl_805558D8;
-void fn_802DB000(char *p)
+void fn_802DB000(unsigned char *p)
 {
     char *cam;
     Vec3 eye, up, look, right, fwd, f, s, u;
@@ -154,22 +165,22 @@ void fn_802DB000(char *p)
         GXBegin(0x80, 0, 4);
         sx = lbl_8055DD3C;
         for (i = 0; i < 0x80; i++) {
-            e = p + i * 0x1c;
+            e = (char *)(p + i * 0x1c);
             if (*(int *)(e + 8) != 0) {
                 vsub3(&s.x, (float *)(e + 0x18), (float *)(e + 0xc));
                 vscale3(&s.x, &s.x, sx);
                 vadd3(&u.x, &s.x, (float *)(e + 0xc));
                 cc = lbl_804864B8;
-                ((float *)0xCC008000)[0] = *(float *)(e + 0xc);
-                ((float *)0xCC008000)[0] = *(float *)(e + 0x10);
-                ((float *)0xCC008000)[0] = *(float *)(e + 0x14);
-                ((float *)0xCC008000)[0] = u.x;
-                ((float *)0xCC008000)[0] = u.y;
-                ((float *)0xCC008000)[0] = u.z;
-                *(volatile unsigned char *)0xCC008000 = cc[0];
-                *(volatile unsigned char *)0xCC008000 = cc[1];
-                *(volatile unsigned char *)0xCC008000 = cc[2];
-                *(volatile unsigned char *)0xCC008000 = cc[3];
+                GXWGFifo_write(*(float *)(e + 0xc));
+                GXWGFifo_write(*(float *)(e + 0x10));
+                GXWGFifo_write(*(float *)(e + 0x14));
+                GXWGFifo_write(u.x);
+                GXWGFifo_write(u.y);
+                GXWGFifo_write(u.z);
+                GXWGFifo_write_u8(cc[0]);
+                GXWGFifo_write_u8(cc[1]);
+                GXWGFifo_write_u8(cc[2]);
+                GXWGFifo_write_u8(cc[3]);
             }
         }
     }
