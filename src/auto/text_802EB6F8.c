@@ -173,5 +173,4 @@ extern "C" void fn_802EB6F8(char *self)
     (void)s;
     (void)c;
 }
-extern "C" void fn_802EB6F9(void);
 #pragma cplusplus reset
