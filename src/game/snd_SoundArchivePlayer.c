@@ -267,11 +267,13 @@ extern char lbl_804AA140[];
 extern char lbl_804AA118[];
 extern char lbl_804AA180[];
 extern char lbl_804AA158[];
-int fn_8028D184(void *obj, void *arc, void *buf, void *length)
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
 {
-    char *self = obj;
+    char *self = (char *)obj;
     unsigned int size = (unsigned int)length;
-    unsigned int info[8], cur, end, next, i;
+    unsigned int info[6], cur, end, next, i;
     int ok;
     if (!arc) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x12b, lbl_8047D2B8 + 0x59);
     if (!buf) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x12c, lbl_8047D2B8 + 0x7d);
@@ -280,11 +282,12 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
     end = (unsigned int)buf + size;
     cur = (unsigned int)buf;
     if (!fn_8028D6BC(self, arc, &cur, end)) return 0;
-    next = (fn_80289EEC(arc) * 8 + 4 + cur + 3) & ~3;
+    next = fn_80289EEC(arc) * 8 + 4;
+    next = (next + cur + 3) & ~3;
     if ((int)(next - end) > 0) {
         ok = 0;
     } else {
-        S8028E1A4 *player = obj;
+        S8028E1A4 *player = (S8028E1A4 *)obj;
         player->a14 = (S8028E1A4_tbl *)cur;
         cur = next;
         player->a14->count = fn_80289EEC(arc);
@@ -297,6 +300,7 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
     if (!ok) return 0;
     if (fn_80289F44(arc, info)) {
         {
+            unsigned int next;
             unsigned int count = info[0];
             unsigned int bytes = count * 0x4c0;
             void *start = (void *)cur;
@@ -305,12 +309,11 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
                 ok = 0;
             } else {
                 unsigned int allocated;
-                void *volatile mutex;
                 if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA1C0, 0x43, lbl_804AA198);
-                mutex = self + 0x50;
-                OSLockMutex(mutex);
-                allocated = fn_80280390(self + 0x40, start, bytes, 0x4c0);
-                OSUnlockMutex(mutex);
+                {
+                    ArchivePlayerLock lock(self + 0x50);
+                    allocated = fn_80280390(self + 0x40, start, bytes, 0x4c0);
+                }
                 if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x1f4, lbl_8047D2B8 + 0x197);
                 cur = next;
                 ok = 1;
@@ -318,6 +321,7 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
             if (!ok) return 0;
         }
         {
+            unsigned int next;
             unsigned int count = info[2];
             unsigned int bytes = count * 0x10c0;
             void *start = (void *)cur;
@@ -326,12 +330,11 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
                 ok = 0;
             } else {
                 unsigned int allocated;
-                void *volatile mutex;
                 if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA140, 0x43, lbl_804AA118);
-                mutex = self + 0x78;
-                OSLockMutex(mutex);
-                allocated = fn_80280390(self + 0x68, start, bytes, 0x10c0);
-                OSUnlockMutex(mutex);
+                {
+                    ArchivePlayerLock lock(self + 0x78);
+                    allocated = fn_80280390(self + 0x68, start, bytes, 0x10c0);
+                }
                 if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x234, lbl_8047D2B8 + 0x197);
                 cur = next;
                 ok = 1;
@@ -339,6 +342,7 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
             if (!ok) return 0;
         }
         {
+            unsigned int next;
             unsigned int count = info[5];
             unsigned int bytes = count * 0x240;
             void *start = (void *)cur;
@@ -347,12 +351,11 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
                 ok = 0;
             } else {
                 unsigned int allocated;
-                void *volatile mutex;
                 if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA180, 0x43, lbl_804AA158);
-                mutex = self + 0xa0;
-                OSLockMutex(mutex);
-                allocated = fn_80280390(self + 0x90, start, bytes, 0x240);
-                OSUnlockMutex(mutex);
+                {
+                    ArchivePlayerLock lock(self + 0xa0);
+                    allocated = fn_80280390(self + 0x90, start, bytes, 0x240);
+                }
                 if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x214, lbl_8047D2B8 + 0x197);
                 cur = next;
                 ok = 1;
@@ -360,6 +363,7 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
             if (!ok) return 0;
         }
         {
+            unsigned int next;
             unsigned int count = info[1];
             unsigned int bytes = count * 0xf8;
             void *start = (void *)cur;
@@ -382,8 +386,7 @@ int fn_8028D184(void *obj, void *arc, void *buf, void *length)
     *(unsigned int *)(self + 0xe4) = size;
     return 1;
 }
-
-#pragma pop
+#pragma cplusplus off
 
 
 // --- auto/text_8028D184.c
@@ -660,6 +663,36 @@ void fn_8028E2F8(int a, int b, int c, int d, int e)
 
 // --- auto/text_8028F360.c
 #pragma push
+#pragma optimize_for_size off
+#pragma inline_depth(0)
+extern char lbl_804AA10C[];
+extern char lbl_804AA0E8[];
+extern char lbl_804A9780[];
+extern char lbl_804A975C[];
+extern char lbl_804AA0DC[];
+extern char lbl_804AA0B8[];
+extern char lbl_804AA0AC[];
+extern char lbl_804AA088[];
+extern char lbl_804AA04C[];
+extern char lbl_804AA028[];
+extern char lbl_804AA07C[];
+extern char lbl_804AA058[];
+extern float lbl_8055D0E8;
+extern double lbl_8055D0F0;
+extern int fn_8027CDC0(int);
+extern void fn_80279E34(void *, int);
+extern int fn_80289F7C(char *, int, int, int, void *, int);
+extern int fn_80282ECC(int);
+extern void fn_80285B3C(void *, void *, void *, void *);
+extern void fn_80285FBC(void *, int);
+extern void fn_80286040(void *, unsigned char);
+extern void fn_80286048(void *, unsigned char);
+extern void fn_80285BDC(void *, void *, int, void *, int);
+extern void fn_80285C64(void *, void *, int, int, int);
+int fn_80283E10(void *, void *);
+int fn_80283F70(void *);
+int fn_80283FC8(void *, void *, void *);
+int fn_80281DB0(int, void *, void *);
 
 #pragma pop
 
