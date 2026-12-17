@@ -20,42 +20,6 @@ extern unsigned short fn_800721E4(void *);
 
 #pragma use_lmw_stmw on
 
-static inline int check_ptr(void *ptr, int line, const char *msg)
-{
-    unsigned int v = (unsigned int)ptr;
-    int r4 = 1, r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1;
-    unsigned int t;
-
-    t = v & 0xff000000u;
-    if ((unsigned int)(t + 0x80000000u) != 0) {
-        if ((unsigned int)((v & 0xff800000u) + 0x7f000000u) != 0)
-            r9 = 0;
-    }
-    if (r9 != 0) {
-        if ((unsigned int)((v & 0xf8000000u) + 0x70000000u) != 0)
-            r8 = 0;
-    }
-    if (r8 != 0) {
-        if ((unsigned int)(t + 0x40000000u) != 0)
-            r7 = 0;
-    }
-    if (r7 != 0) {
-        if ((unsigned int)((v & 0xff800000u) + 0x3f000000u) != 0)
-            r6 = 0;
-    }
-    if (r6 != 0) {
-        if ((unsigned int)((v & 0xf8000000u) + 0x30000000u) != 0)
-            r5 = 0;
-    }
-    if (r5 != 0) {
-        if ((unsigned int)((v & 0xffffc000u) + 0x20000000u) != 0)
-            r4 = 0;
-    }
-    if (r4 == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80497B34, line, msg, ptr);
-    return 0;
-}
-
 #define PTR_CHECK(PTR, FILE, LINE, MSG, L1, L2, L3, L4, L5, L6)                   \
     {                                                                             \
         unsigned int a = (unsigned int)(PTR);                                     \
@@ -100,11 +64,11 @@ void *fn_80068A54(char *self)
     *(float *)(self + 0x7c) = lbl_80558898;
     *(int *)(self + 0x8c) = -1;
     font = fn_8006C9F0();
-    PTR_CHECK(self, lbl_80497B34, 0x41, lbl_80497B00, a1, a2, a3, a4, a5, a6);
-    PTR_CHECK(font, lbl_80497AF0, 0x42, lbl_80497AB8, c1, c2, c3, c4, c5, c6);
+    check_ptr(self, 0x41, lbl_80497B00);
+    check_ptr(font, 0x42, lbl_80497AB8);
     *(void **)(self + 0x48) = font;
     SetFontSize__Q34nw4r2ut10CharWriterFff(self, lbl_8055889C, lbl_8055889C);
-    PTR_CHECK(self, lbl_804976A7, 0x5d, lbl_80497674, d1, d2, d3, d4, d5, d6);
+    check_ptr(self, 0x5d, lbl_80497674);
     *(int *)(self + 0x88) = 0;
     *(float *)(self + 0x54) = lbl_805588A0;
     *(int *)(self + 0x8c) = 0xff;
