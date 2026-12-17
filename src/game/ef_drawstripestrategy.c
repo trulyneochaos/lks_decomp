@@ -104,6 +104,55 @@ int fn_8036016C(void* a, void* b) { return *(unsigned char*)((char*)b + 0xb2) & 
 void fn_803609A8(void) {
 }
 
+void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
+                 char *ptcl, char *context, float a, float b, float c)
+{
+    char *dst = dstva;
+    if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
+          ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)info & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18b, lbl_804904A0 + 0x55, dst);
+    if (!((((((((((((((unsigned)pManager & 0xff000000U) == 0x80000000U ||
+          ((unsigned)pManager & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)pManager & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)pManager & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)pManager & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)pManager & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)pManager & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18c, lbl_804904A0 + 0x87, pManager);
+    if (!((((((((((((((unsigned)ptcl & 0xff000000U) == 0x80000000U ||
+          ((unsigned)ptcl & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18d, lbl_804904A0 + 0xbd, ptcl);
+    if (!((((((((((((((unsigned)context & 0xff000000U) == 0x80000000U ||
+          ((unsigned)context & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)context & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)context & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)context & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)context & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)context & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18e, lbl_804904A0 + 0xee, context);
+    {
+        float mtx[12];
+        float v[3];
+        ((void (*)(float *, char *, char *))context)(mtx, pManager, ptcl);
+        if (((unsigned)pManager & 0xf8000000U) == 0x90000000U ||
+            ((unsigned)pManager & 0xff800000U) == 0x81000000U) {
+            PSVECCrossProduct((const float *)(ptcl + 0xc8), mtx, v);
+        } else {
+            PSVECCrossProduct((const float *)(pManager + 0xcc), mtx, v);
+        }
+    }
+}
+
 void fn_803613B4(void *unused, float *m0, float *m1, unsigned flags, int count, float *pts)
 {
     int i;
@@ -445,6 +494,7 @@ void fn_80365094(float *out, char *info, char *ctx, char *manager)
 
 // --- auto/text_80363E9C.c
 #pragma push
+int fn_80363e9c_probe(void) { return 1; }
 extern char lbl_804904A0[];
 void Panic__Q24nw4r2dbFPCciPCce(char*, int, char*, ...);
 void fn_80350020();
