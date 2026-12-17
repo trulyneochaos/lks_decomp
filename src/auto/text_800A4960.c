@@ -110,20 +110,48 @@ typedef struct {
 } Obj1;
 
 typedef struct {
-    char pad0[0x38];
-    Vec3 dir;
-    char pad44[0xc];
-    float nx, ny, nz;
-    char pad5c[0xc];
+    Vec3 dir;          /* 0x00 */
+    char pad0c[0xc];
+    float nx, ny, nz;  /* 0x18 */
+    float gap[6];
 } Out;
 
 typedef struct {
-    char pad0[0x5c];
+    char pad0[0x38];
     Vec3 dir;
-    char pad68[0x8];
+} Slot3;
+
+typedef struct {
+    void *a;
+    void *b;
+    void *c;
+    char padc[0xc];
+    Vec3 dir;
+    char pad1c[0x1c];
+    Vec3 a2b;
+    char pad3c[0x4c];
+} Slot2;
+
+typedef struct {
+    char pad0[8];
+    Vec3 pos;
+    Vec3 center;
+    float field10;
+    void *item;
+} ResEx;
+
+typedef struct {
+    void *a;
+    void *b;
+    char padc[0xc];
+    Vec3 dir;
+    char pad1c[0x24];
     float nx, ny, nz;
-    char pad78[0xc];
-} Out2;
+    float nx2, ny2, nz2;
+    int *unk54;
+    int *unk58;
+    int unk5c;
+} Obj1b;
 
 static inline float VecMag(const Vec3 *v)
 {
