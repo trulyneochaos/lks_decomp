@@ -36,6 +36,7 @@ typedef struct {
     short cond;
     short condval;
     int unk_20;
+    int pad_24;
     void *next;
     int unk_28;
     unsigned char pad4[0x30 - 0x2c];
@@ -52,7 +53,7 @@ void fn_8013810C(char *self, void *object, unsigned short key, int *out, int rec
     Entry *head[8];
     Entry *found[8];
     Entry *p;
-    int i;
+    unsigned int i;
 
     flags = (char *)fn_8005FE94(0) + 0x32030;
     state = fn_80099334();
@@ -61,11 +62,11 @@ void fn_8013810C(char *self, void *object, unsigned short key, int *out, int rec
     *out = 0;
     table = (char *)fn_8005FE94(0) - 0x1de0;
 
-    memset(head, 0, sizeof(head));
-    memset(found, 0, sizeof(found));
+    memset(head, 0, 0x20);
+    memset(found, 0, 0x20);
 
     e = *(Entry **)self;
-    for (i = 0; i < *(int *)(self + 4); i++, e++) {
+    for (i = 0; i < (unsigned int)*(int *)(self + 4); i++, e = (Entry *)((char *)e + 0x30)) {
         int id = e->cond_id;
         int ok;
         int j;
@@ -75,16 +76,12 @@ void fn_8013810C(char *self, void *object, unsigned short key, int *out, int rec
         if (id == 0xff || id == 0xfe || id == 0xfd)
             continue;
         if (e->min < e->max) {
-            if (value < e->min)
-                continue;
-            if (value > e->max)
+            if (value >= e->min || value <= e->max)
+                ;
+            else
                 continue;
         } else {
-            if (value < e->min && value > 0.0f && value < 24.0f)
-                ;
-            else if (value > e->max)
-                continue;
-            else if (value < e->min)
+            if (value >= e->min || (value == 24.0f || value == 0.0f) || value > e->max)
                 continue;
         }
         if (e->unk_04 >= 0 && e->unk_04 != 0xffff && e->unk_04 != key)
@@ -108,38 +105,43 @@ void fn_8013810C(char *self, void *object, unsigned short key, int *out, int rec
         if (!ok)
             continue;
 
-        {
-            int cond = e->cond;
-            if (cond > 0) {
-                int res = 0;
-                switch (cond) {
-                case 1:
-                    if (e->unk_18 >= 0) {
-                        int r = fn_8014D380(object, e->unk_18);
-                        if (e->condval == 0 && r == 0)
-                            res = 1;
-                        else if (e->condval == 1 && r == 1)
-                            res = 1;
+        ok = 0;
+        if (e->cond > 0) {
+            switch (e->cond) {
+            case 1:
+                if (e->unk_18 >= 0) {
+                    int r = fn_8014D380(object, e->unk_18);
+                    if (e->condval == 0) {
+                        if (r == 0)
+                            ok = 1;
                     }
-                    break;
-                case 2:
-                    if (fn_8014D96C(object, (short)e->unk_18, (unsigned char)e->condval) != 0)
-                        res = 1;
-                    break;
-                case 8:
-                    if (e->unk_18 >= 0) {
-                        int r = fn_8014D5C0(object, e->unk_18);
-                        if (e->condval == 0 && r == 0)
-                            res = 1;
-                        else if (e->condval == 1 && r == 1)
-                            res = 1;
+                    if (e->condval == 1) {
+                        if (r == 1)
+                            ok = 1;
                     }
-                    break;
                 }
-                if (!res)
-                    continue;
+                break;
+            case 2:
+                if (fn_8014D96C(object, e->unk_18, (unsigned char)e->condval) != 0)
+                    ok = 1;
+                break;
+            case 8:
+                if (e->unk_18 >= 0) {
+                    int r = fn_8014D5C0(object, e->unk_18);
+                    if (e->condval == 0) {
+                        if (r == 0)
+                            ok = 1;
+                    }
+                    if (e->condval == 1) {
+                        if (r == 1)
+                            ok = 1;
+                    }
+                }
+                break;
             }
         }
+        if (!ok)
+            continue;
 
         e->unk_28 = 0;
         if (head[e->unk_16] != 0) {
@@ -148,7 +150,7 @@ void fn_8013810C(char *self, void *object, unsigned short key, int *out, int rec
         } else {
             head[e->unk_16] = e;
         }
-        found[e->unk_16] += 1;
+        found[e->unk_16] = (Entry *)((char *)found[e->unk_16] + 1);
     }
 
     for (i = 0; i < 8; i++) {
@@ -186,8 +188,7 @@ void fn_8013810C(char *self, void *object, unsigned short key, int *out, int rec
                         goto done;
                     }
                     p2++;
-                    n2--;
-                } while (n2 != 0);
+                } while (--n2);
                 if (*out != 0)
                     OSReport(lbl_804671BE + 0x8e, *(short *)*out);
                 else
