@@ -47,7 +47,7 @@ void fn_8024A4A4(char *self)
     float f;
 
     *(unsigned char *)(self + 0x3c4) = 0;
-    fn_800EC560(self + 0xc, *(int *)(self + 0x5e4));
+    fn_800EC560(self + 0xc, *(u32 *)(self + 0x5e4));
     if (fn_8011360C(self) == 0) {
         if (*(unsigned char *)(self + 0x2cd) != 0) {
             if (fn_802ED91C(self + 0x2c0) == 0) {
