@@ -44,7 +44,7 @@ static inline int getArg(int *q, int ok, int *out, int fallback, int two)
 static inline int getArgV(int *q, int ok, int fallback)
 {
     int type = q[0];
-    if (type == 0)
+    if (type == ok)
         return q[1];
     {
         NameTbl *tp = &lbl_80473548;
