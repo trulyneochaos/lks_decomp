@@ -58,7 +58,7 @@ extern void *fn_801BC458(void);
 extern void fn_801BC8A4(void *, void *);
 extern void fn_801BC8D4(void *, int);
 extern int fn_80066BA8(void *, void *);
-extern float fn_80065040(void *);
+extern float fn_80065040(char *);
 extern void fn_8005B5B4(void *, void *);
 extern void *fn_801C7C0C(void);
 extern int fn_8022BCB0(void);
