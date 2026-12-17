@@ -24,7 +24,7 @@ extern void fn_802A06F4(BlendState *, void *);
 extern void fn_802A0830(BlendState *, int);
 extern void fn_802A0838(BlendState *, BlendState *, float);
 extern void fn_802A1750(BlendState *, BlendState *);
-extern BlendResult fn_802A0778(BlendState *);
+extern void fn_802A0778(BlendResult *, BlendState *);
 extern void fn_801B3B64(void *, float);
 extern int fn_801B40A4(void *);
 extern int fn_801B40B8(void *);
@@ -74,7 +74,11 @@ void fn_801AF6A4(void)
         }
         fn_802A0830(&dst, value);
         fn_802A0838(&dst, &src, lbl_805578E8 * lbl_805578EC);
-        *(BlendResult *)base = fn_802A0778(&dst);
+        {
+            BlendResult result;
+            fn_802A0778(&result, &dst);
+            *(BlendResult *)base = result;
+        }
         fn_801B3664(part, base);
         lbl_805578E8++;
         break;
@@ -100,7 +104,11 @@ void fn_801AF6A4(void)
         }
         fn_802A0830(&dst, value);
         fn_802A0838(&dst, &src, lbl_8055B848 - lbl_805578E8 * lbl_805578EC);
-        *(BlendResult *)base = fn_802A0778(&dst);
+        {
+            BlendResult result;
+            fn_802A0778(&result, &dst);
+            *(BlendResult *)base = result;
+        }
         fn_801B3664(part, base);
         lbl_805578E8++;
         break;
@@ -126,7 +134,11 @@ void fn_801AF6A4(void)
         }
         fn_802A0830(&dst, value);
         fn_802A1750(&dst, &src);
-        *(BlendResult *)base = fn_802A0778(&dst);
+        {
+            BlendResult result;
+            fn_802A0778(&result, &dst);
+            *(BlendResult *)base = result;
+        }
         fn_801B3664(part, base);
         break;
     }
