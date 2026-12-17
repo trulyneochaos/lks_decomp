@@ -2202,6 +2202,103 @@ void __AXGetAuxCOutput(unsigned int* out)
     *out = (unsigned int)&__AXBufferAuxC[__AXAuxDspReadPosition * 0x480];
 }
 
+void __AXProcessAux(void)
+{
+    char *base = (char *)__AXBufferAuxA;
+    char *a = base;
+    char *b = base + 0x1200;
+    char *c = base + 0x2400;
+    unsigned int pos;
+
+    __AXAuxADspWrite = (unsigned int)(a + __AXAuxDspWritePosition * 0x600);
+    __AXAuxBDspWrite = (unsigned int)(b + __AXAuxDspWritePosition * 0x600);
+    __AXAuxADspRead = (unsigned int)(a + __AXAuxDspReadPosition * 0x600);
+    __AXAuxBDspRead = (unsigned int)(b + __AXAuxDspReadPosition * 0x600);
+    __AXAuxCDspWrite = (unsigned int)(c + __AXAuxDspWritePosition * 0x480);
+    __AXAuxCDspRead = (unsigned int)(c + __AXAuxDspReadPosition * 0x480);
+
+    if (__AXCallbackAuxA != 0) {
+        if ((unsigned int)__AXClMode == 2u) {
+            char *p = a + __AXAuxCpuReadWritePosition * 0x600;
+            void *block[4];
+            block[0] = p;
+            block[1] = p + 0x180;
+            block[2] = p + 0x300;
+            block[3] = p + 0x480;
+            DCInvalidateRange(block, 0x600);
+            ((AXCallbackAux)__AXCallbackAuxA)(block, __AXContextAuxA);
+            DCFlushRangeNoSync(block[0], 0x600);
+        } else {
+            char *p = a + __AXAuxCpuReadWritePosition * 0x600;
+            void *block[3];
+            block[0] = p;
+            block[1] = p + 0x180;
+            block[2] = p + 0x300;
+            DCInvalidateRange(block, 0x480);
+            ((AXCallbackAux)__AXCallbackAuxA)(block, __AXContextAuxA);
+            DCFlushRangeNoSync(block[0], 0x480);
+        }
+    } else if (((unsigned char *)&__clearAuxA)[__AXAuxCpuReadWritePosition] != 0) {
+        char *p = a + __AXAuxCpuReadWritePosition * 0x600;
+        memset(p, 0, 0x600);
+        DCFlushRange(p, 0x600);
+        ((unsigned char *)&__clearAuxA)[__AXAuxCpuReadWritePosition] = 0;
+    }
+
+    if (__AXCallbackAuxB != 0) {
+        if ((unsigned int)__AXClMode == 2u) {
+            char *p = b + __AXAuxCpuReadWritePosition * 0x600;
+            void *block[4];
+            block[0] = p;
+            block[1] = p + 0x180;
+            block[2] = p + 0x300;
+            block[3] = p + 0x480;
+            DCInvalidateRange(block, 0x600);
+            ((AXCallbackAux)__AXCallbackAuxB)(block, __AXContextAuxB);
+            DCFlushRangeNoSync(block[0], 0x600);
+        } else {
+            char *p = b + __AXAuxCpuReadWritePosition * 0x600;
+            void *block[3];
+            block[0] = p;
+            block[1] = p + 0x180;
+            block[2] = p + 0x300;
+            DCInvalidateRange(block, 0x480);
+            ((AXCallbackAux)__AXCallbackAuxB)(block, __AXContextAuxB);
+            DCFlushRangeNoSync(block[0], 0x480);
+        }
+    } else if (((unsigned char *)&__clearAuxB)[__AXAuxCpuReadWritePosition] != 0) {
+        char *p = b + __AXAuxCpuReadWritePosition * 0x600;
+        memset(p, 0, 0x600);
+        DCFlushRange(p, 0x600);
+        ((unsigned char *)&__clearAuxB)[__AXAuxCpuReadWritePosition] = 0;
+    }
+
+    if (__AXCallbackAuxC != 0) {
+        if ((unsigned int)__AXClMode != 2u) {
+            char *p = c + __AXAuxCpuReadWritePosition * 0x480;
+            void *block[3];
+            block[0] = p;
+            block[1] = p + 0x180;
+            block[2] = p + 0x300;
+            DCInvalidateRange(block, 0x480);
+            ((AXCallbackAux)__AXCallbackAuxC)(block, __AXContextAuxC);
+            DCFlushRangeNoSync(block[0], 0x480);
+        }
+    } else if (((unsigned char *)&__clearAuxC)[__AXAuxCpuReadWritePosition] != 0) {
+        char *p = c + __AXAuxCpuReadWritePosition * 0x480;
+        memset(p, 0, 0x480);
+        DCFlushRange(p, 0x480);
+        ((unsigned char *)&__clearAuxC)[__AXAuxCpuReadWritePosition] = 0;
+    }
+
+    pos = __AXAuxDspWritePosition;
+    __AXAuxDspWritePosition = (pos + 1) % 3;
+    pos = __AXAuxDspReadPosition;
+    __AXAuxDspReadPosition = (pos + 1) % 3;
+    pos = __AXAuxCpuReadWritePosition;
+    __AXAuxCpuReadWritePosition = (pos + 1) % 3;
+}
+
 void AXRegisterAuxACallback(unsigned int a, unsigned int b)
 {
     int enabled = OSDisableInterrupts();
@@ -2793,6 +2890,204 @@ extern unsigned long __AXNumVoices;
 unsigned long __AXGetNumVoices(void)
 {
     return __AXNumVoices;
+}
+
+void __AXServiceVPB(void *voice)
+{
+    AXVPB_T *vpb = voice;
+    char *dst;
+    char *src;
+    unsigned int sync;
+    unsigned int *buffer;
+    
+    __AXNumVoices++;
+    dst = (char *)(__AXPB + vpb->index * 0x140);
+    src = (char *)&vpb->pb;
+    sync = vpb->sync;
+    if (!sync) {
+        *(unsigned short *)(src + 0x10) = *(unsigned short *)(dst + 0x10);
+        *(unsigned short *)(src + 0x6a) = *(unsigned short *)(dst + 0x6a);
+        *(unsigned short *)(src + 0x7a) = *(unsigned short *)(dst + 0x7a);
+        *(unsigned short *)(src + 0x7c) = *(unsigned short *)(dst + 0x7c);
+        return;
+    }
+    if (sync & 0x80000000) {
+        memcpy(dst, src, 0x140);
+        return;
+    }
+    if (sync & 0x1) {
+        *(unsigned short *)(dst + 0x8) = *(unsigned short *)(src + 0x8);
+        *(unsigned short *)(dst + 0xa) = *(unsigned short *)(src + 0xa);
+    }
+    if (sync & 0x2) {
+        *(unsigned int *)(dst + 0xc) = *(unsigned int *)(src + 0xc);
+    }
+    if (sync & 0x4) {
+        *(unsigned short *)(dst + 0x10) = *(unsigned short *)(src + 0x10);
+    } else {
+        *(unsigned short *)(src + 0x10) = *(unsigned short *)(dst + 0x10);
+    }
+    if (sync & 0x8) {
+        *(unsigned short *)(dst + 0x12) = *(unsigned short *)(src + 0x12);
+    }
+    if (sync & 0x10) {
+        memcpy(dst + 0x14, src + 0x14, 0x30);
+    }
+    if (sync & 0x40) {
+        *(unsigned short *)(dst + 0x4e) = *(unsigned short *)(src + 0x4e);
+        *(unsigned short *)(dst + 0x50) = *(unsigned short *)(src + 0x50);
+    } else if (sync & 0x20) {
+        *(unsigned short *)(dst + 0x44) = *(unsigned short *)(src + 0x44);
+        *(unsigned short *)(dst + 0x46) = *(unsigned short *)(src + 0x46);
+        *(unsigned short *)(dst + 0x48) = *(unsigned short *)(src + 0x48);
+        *(unsigned short *)(dst + 0x4a) = *(unsigned short *)(src + 0x4a);
+        *(unsigned short *)(dst + 0x4c) = *(unsigned short *)(src + 0x4c);
+        *(unsigned short *)(dst + 0x4e) = *(unsigned short *)(src + 0x4e);
+        *(unsigned short *)(dst + 0x50) = *(unsigned short *)(src + 0x50);
+        buffer = vpb->itdBuffer;
+        buffer[0] = 0;
+        buffer[1] = 0;
+        buffer[2] = 0;
+        buffer[3] = 0;
+        buffer[4] = 0;
+        buffer[5] = 0;
+        buffer[6] = 0;
+        buffer[7] = 0;
+        buffer[8] = 0;
+        buffer[9] = 0;
+        buffer[10] = 0;
+        buffer[11] = 0;
+        buffer[12] = 0;
+        buffer[13] = 0;
+        buffer[14] = 0;
+        buffer[15] = 0;
+    }
+    if (sync & 0x80) {
+        memcpy(dst + 0x52, src + 0x52, 0x18);
+    }
+    if (sync & 0x200) {
+        *(unsigned short *)(src + 0x6a) = *(unsigned short *)(dst + 0x6a);
+        *(short *)(dst + 0x6c) = *(short *)(src + 0x6c);
+    } else if (sync & 0x100) {
+        *(unsigned short *)(dst + 0x6a) = *(unsigned short *)(src + 0x6a);
+        *(short *)(dst + 0x6c) = *(short *)(src + 0x6c);
+    }
+    if (sync & 0x7800) {
+        if (sync & 0x800) {
+            *(unsigned short *)(dst + 0x6e) = *(unsigned short *)(src + 0x6e);
+        }
+        if (sync & 0x1000) {
+            *(unsigned int *)(dst + 0x72) = *(unsigned int *)(src + 0x72);
+        }
+        if (sync & 0x2000) {
+            *(unsigned int *)(dst + 0x76) = *(unsigned int *)(src + 0x76);
+        }
+        if (sync & 0x4000) {
+            *(unsigned int *)(dst + 0x7a) = *(unsigned int *)(src + 0x7a);
+        } else {
+            *(unsigned int *)(src + 0x7a) = *(unsigned int *)(dst + 0x7a);
+        }
+    } else if (sync & 0x400) {
+        *(unsigned int *)(dst + 0x6e) = *(unsigned int *)(src + 0x6e);
+        *(unsigned int *)(dst + 0x72) = *(unsigned int *)(src + 0x72);
+        *(unsigned int *)(dst + 0x76) = *(unsigned int *)(src + 0x76);
+        *(unsigned int *)(dst + 0x7a) = *(unsigned int *)(src + 0x7a);
+    } else {
+        *(unsigned short *)(src + 0x7a) = *(unsigned short *)(dst + 0x7a);
+        *(unsigned short *)(src + 0x7c) = *(unsigned short *)(dst + 0x7c);
+    }
+    if (sync & 0x8000) {
+        *(unsigned int *)(dst + 0x7e) = *(unsigned int *)(src + 0x7e);
+        *(unsigned int *)(dst + 0x82) = *(unsigned int *)(src + 0x82);
+        *(unsigned int *)(dst + 0x86) = *(unsigned int *)(src + 0x86);
+        *(unsigned int *)(dst + 0x8a) = *(unsigned int *)(src + 0x8a);
+        *(unsigned int *)(dst + 0x8e) = *(unsigned int *)(src + 0x8e);
+        *(unsigned int *)(dst + 0x92) = *(unsigned int *)(src + 0x92);
+        *(unsigned int *)(dst + 0x96) = *(unsigned int *)(src + 0x96);
+        *(unsigned int *)(dst + 0x9a) = *(unsigned int *)(src + 0x9a);
+        *(unsigned int *)(dst + 0x9e) = *(unsigned int *)(src + 0x9e);
+        *(unsigned int *)(dst + 0xa2) = *(unsigned int *)(src + 0xa2);
+    }
+    if (sync & 0x20000) {
+        *(unsigned short *)(dst + 0xa6) = *(unsigned short *)(src + 0xa6);
+        *(unsigned short *)(dst + 0xa8) = *(unsigned short *)(src + 0xa8);
+    } else if (sync & 0x10000) {
+        *(unsigned short *)(dst + 0xa6) = *(unsigned short *)(src + 0xa6);
+        *(unsigned short *)(dst + 0xa8) = *(unsigned short *)(src + 0xa8);
+        *(unsigned short *)(dst + 0xaa) = *(unsigned short *)(src + 0xaa);
+        *(unsigned short *)(dst + 0xac) = *(unsigned short *)(src + 0xac);
+        *(unsigned short *)(dst + 0xae) = *(unsigned short *)(src + 0xae);
+        *(unsigned short *)(dst + 0xb0) = *(unsigned short *)(src + 0xb0);
+        *(unsigned short *)(dst + 0xb2) = *(unsigned short *)(src + 0xb2);
+    }
+    if (sync & 0x40000) {
+        *(unsigned short *)(dst + 0xb4) = *(unsigned short *)(src + 0xb4);
+        *(unsigned short *)(dst + 0xb6) = *(unsigned short *)(src + 0xb6);
+        *(unsigned short *)(dst + 0xb8) = *(unsigned short *)(src + 0xb8);
+    }
+    if (sync & 0x100000) {
+        *(unsigned short *)(dst + 0xbe) = *(unsigned short *)(src + 0xbe);
+        *(unsigned short *)(dst + 0xc0) = *(unsigned short *)(src + 0xc0);
+    } else if (sync & 0x80000) {
+        *(unsigned short *)(dst + 0xba) = *(unsigned short *)(src + 0xba);
+        *(unsigned short *)(dst + 0xbc) = *(unsigned short *)(src + 0xbc);
+        *(unsigned short *)(dst + 0xbe) = *(unsigned short *)(src + 0xbe);
+        *(unsigned short *)(dst + 0xc0) = *(unsigned short *)(src + 0xc0);
+    }
+    if (sync & 0x400000) {
+        *(unsigned short *)(dst + 0xcc) = *(unsigned short *)(src + 0xcc);
+        *(unsigned short *)(dst + 0xce) = *(unsigned short *)(src + 0xce);
+        *(unsigned short *)(dst + 0xd0) = *(unsigned short *)(src + 0xd0);
+        *(unsigned short *)(dst + 0xd2) = *(unsigned short *)(src + 0xd2);
+        *(unsigned short *)(dst + 0xd4) = *(unsigned short *)(src + 0xd4);
+    } else if (sync & 0x200000) {
+        *(unsigned short *)(dst + 0xc2) = *(unsigned short *)(src + 0xc2);
+        *(unsigned short *)(dst + 0xc4) = *(unsigned short *)(src + 0xc4);
+        *(unsigned short *)(dst + 0xc6) = *(unsigned short *)(src + 0xc6);
+        *(unsigned short *)(dst + 0xc8) = *(unsigned short *)(src + 0xc8);
+        *(unsigned short *)(dst + 0xca) = *(unsigned short *)(src + 0xca);
+        *(unsigned short *)(dst + 0xcc) = *(unsigned short *)(src + 0xcc);
+        *(unsigned short *)(dst + 0xce) = *(unsigned short *)(src + 0xce);
+        *(unsigned short *)(dst + 0xd0) = *(unsigned short *)(src + 0xd0);
+        *(unsigned short *)(dst + 0xd2) = *(unsigned short *)(src + 0xd2);
+        *(unsigned short *)(dst + 0xd4) = *(unsigned short *)(src + 0xd4);
+    }
+    if (sync & 0x800000) {
+        *(unsigned short *)(dst + 0xd6) = *(unsigned short *)(src + 0xd6);
+    }
+    if (sync & 0x1000000) {
+        *(unsigned short *)(dst + 0xd8) = *(unsigned short *)(src + 0xd8);
+    }
+    if (sync & 0x2000000) {
+        memcpy(dst + 0xda, src + 0xda, 0x20);
+    }
+    if (sync & 0x4000000) {
+        memcpy(dst + 0xfa, src + 0xfa, 0x10);
+    }
+    if (sync & 0x8000000) {
+        memcpy(dst + 0x10a, src + 0x10a, 0xa);
+    }
+    if (sync & 0x20000000) {
+        *(unsigned short *)(dst + 0x118) = *(unsigned short *)(src + 0x118);
+        *(unsigned short *)(dst + 0x11a) = *(unsigned short *)(src + 0x11a);
+    } else if (sync & 0x40000000) {
+        *(unsigned short *)(dst + 0x11e) = *(unsigned short *)(src + 0x11e);
+        *(unsigned short *)(dst + 0x120) = *(unsigned short *)(src + 0x120);
+        *(unsigned short *)(dst + 0x122) = *(unsigned short *)(src + 0x122);
+        *(unsigned short *)(dst + 0x124) = *(unsigned short *)(src + 0x124);
+        *(unsigned short *)(dst + 0x126) = *(unsigned short *)(src + 0x126);
+    } else if (sync & 0x10000000) {
+        *(unsigned short *)(dst + 0x114) = *(unsigned short *)(src + 0x114);
+        *(unsigned short *)(dst + 0x116) = *(unsigned short *)(src + 0x116);
+        *(unsigned short *)(dst + 0x118) = *(unsigned short *)(src + 0x118);
+        *(unsigned short *)(dst + 0x11a) = *(unsigned short *)(src + 0x11a);
+        *(unsigned short *)(dst + 0x11c) = *(unsigned short *)(src + 0x11c);
+        *(unsigned short *)(dst + 0x11e) = *(unsigned short *)(src + 0x11e);
+        *(unsigned short *)(dst + 0x120) = *(unsigned short *)(src + 0x120);
+        *(unsigned short *)(dst + 0x122) = *(unsigned short *)(src + 0x122);
+        *(unsigned short *)(dst + 0x124) = *(unsigned short *)(src + 0x124);
+        *(unsigned short *)(dst + 0x126) = *(unsigned short *)(src + 0x126);
+    }
 }
 
 extern unsigned long __AXPB, __AXITD, __AXVPB, __AXMaxVoices;
