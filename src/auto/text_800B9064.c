@@ -6,7 +6,7 @@ extern float lbl_80461E28[7];
 extern unsigned int lbl_80461E44[7];
 extern float lbl_80559474;
 extern void *fn_80056288(void *);
-extern int fn_80158654(void);
+extern char *fn_80158654(void);
 extern int fn_8015C960(char *);
 extern int fn_80113578(void *, char *);
 extern char *strstr(const char *, const char *);
@@ -23,13 +23,11 @@ void fn_800B9064(char *arg)
     char buf[0x100];
     float d1[8];
     unsigned int id1[8];
-    float d2[8];
-    unsigned int id2[8];
     float dist[4];
     char str[0x100];
     void *p;
     unsigned int i, j, n;
-    float d;
+    float d, dn;
     unsigned int id;
     char *s;
     char *r;
@@ -49,23 +47,19 @@ void fn_800B9064(char *arg)
         if (p == 0)
             continue;
         (*(void (**)(void *, float *))(*(int *)p + 0x18))(p, dist);
+        PSVECSubtract(dist, d1, dist);
         d = PSVECMag(dist);
         if (d > lbl_80559474)
             continue;
         fn_80113578(p, str);
         s = str;
-        for (;;) {
-            r = strstr(s, lbl_80461E90 + 0x24a);
-            if (r == 0)
-                break;
-            if (*r == 0x2f) {
-                s = r + 1;
-                continue;
+        r = strstr(s, lbl_80461E90 + 0x24a);
+        if (r != 0) {
+            if (*r != 0x2f) {
+                r = strstr(s, lbl_80461E90 + 0x24c);
+                if (r != 0)
+                    *r = 0;
             }
-            r = strstr(s, lbl_80461E90 + 0x24c);
-            if (r != 0)
-                *r = 0;
-            break;
         }
         s = r + 1;
         fn_80158654();
@@ -74,7 +68,6 @@ void fn_800B9064(char *arg)
             continue;
         if (id >= 0xff000000)
             continue;
-        d = d;
         for (n = 0; n < 8; n++) {
             if (n > i)
                 break;
