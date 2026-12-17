@@ -314,8 +314,7 @@ void fn_80447EA4(VObj *o)
     o->v21();
 }
 
-struct V2 { float x, y; };
-
+typedef V2x V2;
 extern "C" void fn_80442D7C(V2 *out, int a, int b);
 
 extern "C" void fn_80447D7C(V4 *out, int unused, int type, int *p)
