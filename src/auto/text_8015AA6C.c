@@ -40,11 +40,9 @@ static inline void wait_active(char *self, int k)
             if (*(int *)*(void **)(base + 0x1894) == 0)
                 ok = 1;
         }
-        if (!ok) {
-            OSSleepTicks(0x10624DD3u / 0x4000u);
-            continue;
-        }
-        break;
+        if (ok)
+            break;
+        OSSleepTicks(0x10624DD3u / 0x4000u);
     }
 }
 
