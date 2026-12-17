@@ -18,11 +18,21 @@ typedef struct var_t {
     int unk8;
 } var_t;
 
+typedef struct vm_ctx {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkC;
+    int unk10;
+    int unk14;
+    int unk18;
+} vm_ctx;
+
 typedef struct VM {
     Var *unk0;
     Var *unk4;
     Var *unk8;
-    int unkC;
+    vm_ctx *unkC;
     int unk10;
     char *unk14;
     var_t *unk18;
