@@ -40,6 +40,118 @@ struct ScnMdlSimpleV {
 // --- auto/text_8031CDC0.c
 #pragma push
 extern void __dl__FPv(void *);
+#pragma push
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+extern "C" char lbl_804983EC[], lbl_804983D2[], lbl_8049844C[], lbl_80498426[];
+extern "C" char lbl_80498481[], lbl_80498467[], lbl_8049845C[], lbl_8048C3AC[];
+extern "C" int lbl_805550CF, lbl_80556C0C, lbl_80556C00;
+extern "C" char *fn_8031E6AC(char *, void *, char **, void *, void *, void *, void *, void *, unsigned, unsigned);
+extern "C" char *MEMAllocFromAllocator(void *, unsigned);
+extern "C" void *memset(void *, int, unsigned);
+extern "C" void fn_803C7660(void *, void *, int);
+extern "C" char *fn_8031C55C(void *allocator, unsigned *size, char **model, int views)
+{
+    char *volatile info1, *volatile info2, *volatile info3, *volatile info4;
+    char *copy;
+    unsigned pos, attr, world, normal, count, tex;
+    char *volatile temp1, *volatile temp2, *volatile temp3, *volatile temp4;
+    if (!*model) return 0;
+    if (!views) views = 1;
+    else if (views > 16) views = 16;
+    char *p = 0;
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983EC, 0x72, lbl_804983D2, &lbl_805550CF, &lbl_80556C0C);
+    char *ptr1 = *model + 0x4c;
+    temp1 = ptr1;
+    if ((unsigned)ptr1 & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
+    ptr1 = temp1;
+    info1 = ptr1;
+    if (!ptr1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
+    char *node = info1;
+    if (!node)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
+    unsigned n = *(unsigned *)(info1 + *(int *)(node + 0x24));
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983EC, 0x72, lbl_804983D2, &lbl_805550CF, &lbl_80556C0C);
+    char *ptr2 = *model + 0x4c;
+    temp2 = ptr2;
+    if ((unsigned)ptr2 & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
+    ptr2 = temp2;
+    info2 = ptr2;
+    if (!ptr2)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
+    count = *(unsigned *)(info2 + 0x1c);
+    world = n * 48, attr = n * 4;
+    pos = views * ((count * 48 + 31) & ~31);
+    normal = count * 36;
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983EC, 0x72, lbl_804983D2, &lbl_805550CF, &lbl_80556C0C);
+    char *ptr3 = *model + 0x4c;
+    temp3 = ptr3;
+    if ((unsigned)ptr3 & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
+    ptr3 = temp3;
+    info3 = ptr3;
+    if (!ptr3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
+    normal = (unsigned char)info3[0x20] ? views * ((normal + 31) & ~31) : 0;
+    if (!*model)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804983EC, 0x72, lbl_804983D2, &lbl_805550CF, &lbl_80556C0C);
+    char *ptr4 = *model + 0x4c;
+    temp4 = ptr4;
+    if ((unsigned)ptr4 & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049844C, 0x39, lbl_80498426);
+    ptr4 = temp4;
+    info4 = ptr4;
+    if (!ptr4)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498481, 0x39, lbl_80498467, lbl_8049845C, &lbl_80556C00);
+    tex = (unsigned char)info4[0x21] ? pos : 0;
+    unsigned a = (0x140 + world + 31) & ~31;
+    unsigned b = (a + attr + 31) & ~31;
+    unsigned c = (b + pos + 31) & ~31;
+    unsigned d = (c + normal + 31) & ~31;
+    unsigned total = (d + tex + 31) & ~31;
+    if (size) {
+        unsigned x = (unsigned)size;
+        int valid = 1, v5 = 1, v4 = 1, v3 = 1, v2 = 1, v1 = 1;
+        if ((x & 0xff000000) != 0x80000000 && (x & 0xff800000) != 0x81000000) v1 = 0;
+        if (!v1 && (x & 0xf8000000) != 0x90000000) v2 = 0;
+        if (!v2 && (x & 0xff000000) != 0xc0000000) v3 = 0;
+        if (!v3 && (x & 0xff800000) != 0xc1000000) v4 = 0;
+        if (!v4 && (x & 0xf8000000) != 0xd0000000) v5 = 0;
+        if (!v5 && (x & 0xffffc000) != 0xe0000000) valid = 0;
+        if (!valid)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x57, lbl_8048C3AC + 0x13, size);
+        *size = total;
+    }
+    if (allocator) {
+        char *mem = MEMAllocFromAllocator(allocator, total);
+        p = mem;
+        if ((unsigned)mem & 31)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_8048C3AC, 0x62, lbl_8048C3AC + 0x47);
+        if (!p) return 0;
+        memset(p, 0, total);
+        if (p) {
+            try {
+                void *t = tex ? p + d : 0;
+                void *nm = normal ? p + c : 0;
+                copy = *model;
+                fn_8031E6AC(p, allocator, &copy, p + 0x140, p + a, p + b,
+                            nm, t, views, count);
+            } catch (...) {
+                fn_803C7660(0, 0, 0);
+            }
+        }
+    }
+    return p;
+}
+#pragma pop
+
 void *__dt__Q34nw4r3g3d16FuncObjCalcWorldFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
@@ -184,6 +296,13 @@ extern "C" void ScnMdlSimple_CalcViewMtx(char *self, void *mtx, int arg3)
 
 // --- auto/text_8031D0A0.c
 #pragma push
+typedef void (*CalcFn)(char *, char *, char *, int, int, void *, int *, char *);
+#define WOFF(s) (*(unsigned char *)((s) + 0x105) * ((*(unsigned short *)((s) + 0x106) * 0x30 + 0x1f) & ~0x1f))
+#define NOFF(s) (*(unsigned char *)((s) + 0x105) * ((*(unsigned short *)((s) + 0x106) * 0x24 + 0x1f) & ~0x1f))
+#define CALCARGS(s) *(char **)((s) + 0xf8) + WOFF(s), \
+    *(char **)((s) + 0xfc) ? *(char **)((s) + 0xfc) + NOFF(s) : 0, \
+    *(char **)((s) + 0xf0), *(int *)((s) + 0xf4), *(unsigned short *)((s) + 0x106), info, &tmp, \
+    *(char **)((s) + 0x100) ? *(char **)((s) + 0x100) + WOFF(s) : 0
 
 #pragma pop
 
