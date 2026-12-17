@@ -23,6 +23,8 @@ extern void fn_800D7704(void*, void*);
 extern void fn_800D718C(void*);
 extern unsigned int fn_80072160(char*, float);
 
+typedef struct { char b[0x40]; } SBuf;
+
 #define CHECK_ARG(v, field, kind, slot, ret) \
     if (*(int*)(p + field) == kind) { \
         v = *(void**)(p + slot); \
