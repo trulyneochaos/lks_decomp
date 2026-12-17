@@ -692,6 +692,23 @@ int fn_80283E10(void *, void *);
 int fn_80283F70(void *);
 int fn_80283FC8(void *, void *, void *);
 int fn_80281DB0(int, void *, void *);
+extern char lbl_804AA10C[];
+typedef struct W8028F360 { unsigned short f0; unsigned short pad[2]; } W8028F360;
+typedef struct A8028F360 { int f0; int f4; int f8; char *fc; unsigned char f10; int f14; int f18; int f1c; } A8028F360;
+typedef struct R8028F360 {
+    int f8;
+    int fc;
+    unsigned char f10;
+    char pad[3];
+    int f14;
+    int f18;
+    int f1c;
+    char pad2[4];
+    int f24;
+    char pad3[0x10];
+    int f38;
+    void *f3c;
+} R8028F360;
 
 #pragma pop
 
