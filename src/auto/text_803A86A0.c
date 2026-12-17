@@ -1419,6 +1419,27 @@ void defaultOptionalCommandChecker(void)
 {
 }
 
+static inline void StampBusy(unsigned int command, unsigned int offset, unsigned int length)
+{
+    extern unsigned char __ErrorInfo[0x80];
+    int level;
+    unsigned int i;
+
+    level = OSDisableInterrupts();
+    if (CommandInfoCounter_80557E80 >= 5) {
+        CommandInfoCounter_80557E80 = 0;
+    }
+    i = CommandInfoCounter_80557E80;
+    *(unsigned int *)((char *)__ErrorInfo + i * 0x14 + 0x1c) = command;
+    i = CommandInfoCounter_80557E80;
+    *(unsigned int *)((char *)__ErrorInfo + i * 0x14 + 0x20) = offset;
+    i = CommandInfoCounter_80557E80;
+    *(unsigned int *)((char *)__ErrorInfo + i * 0x14 + 0x24) = length;
+    *(unsigned int *)((char *)__ErrorInfo + CommandInfoCounter_80557E80 * 0x14 + 0x2c) = OSGetTick();
+    CommandInfoCounter_80557E80 = CommandInfoCounter_80557E80 + 1;
+    OSRestoreInterrupts(level);
+}
+
 void stateReadingFST(void)
 {
     extern unsigned char __ErrorInfo[0x80];
