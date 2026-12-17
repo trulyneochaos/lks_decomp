@@ -14,7 +14,7 @@ extern const f32 lbl_8055A358;
 extern void OSReport(const char *, ...);
 extern void fn_800EBB6C(void *);
 extern int fn_80106DF0(void *);
-extern void fn_80394314b(f32, void *, int);
+extern void fn_80394314(f32, void *, int);
 extern void fn_802529F8(void *, int);
 extern void *fn_800AEE70(void);
 extern void *fn_800B3CE4(void *, int);
