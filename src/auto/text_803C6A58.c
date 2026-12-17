@@ -9,7 +9,7 @@ typedef int s32;
 
 typedef struct ExcEntry { u32 start; u32 size; u32 offset; } ExcEntry;
 typedef struct ExcTab { ExcEntry *table; ExcEntry *tableEnd; u32 base; u32 unk_0xc; u32 data; u32 unk_0x14; u32 unk_0x18; } ExcTab;
-typedef struct ExcOut { u32 base; u32 start; u32 range; u32 d; u32 data; u32 unk_0x14; u32 action; } ExcOut;
+typedef struct ExcOut { u32 base; u32 action; u32 start; u32 d; u32 data; u32 unk_0x14; } ExcOut;
 
 typedef struct Ins {
     u8 op;
