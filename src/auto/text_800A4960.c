@@ -116,11 +116,9 @@ typedef struct {
     int unk44;
     int unk48;
     int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
+    Mtx mtx;      /* 0x3c */
+    Mtx mtx2;     /* 0xa0 */
+    int unk104;
 } Obj0;
 
 typedef struct {
