@@ -3524,6 +3524,148 @@ void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, in
     __IntrBlkMsgInt(a, b, len, buf, 1, e, f, 1);
 }
 
+int __CtrlMsgInt(int fd, int bm, int req, int val, int idx, unsigned long len, void *buf, int cb, int arg, unsigned char async)
+{
+    char *msg = lbl_804CE658;
+    void **ctx;
+    int ret, err;
+    void **vec;
+    unsigned char *p1, *p2, *p3;
+    unsigned short *p4, *p5, *p6;
+
+    if ((!buf && len) || ((unsigned)buf & 0x1f)) {
+        USB_ERR(msg + 0x340);
+        ret = -4;
+        goto done;
+    }
+    vec = iosAllocAligned(hId_80557478, 0xe0, 32);
+    if (!vec)
+        USB_ERR(msg + 0x154, hId_80557478, 0xe0, vec);
+    p1 = iosAllocAligned(hId_80557478, 32, 32);
+    if (!p1)
+        USB_ERR(msg + 0x154, hId_80557478, 32, p1);
+    p2 = iosAllocAligned(hId_80557478, 32, 32);
+    if (!p2)
+        USB_ERR(msg + 0x154, hId_80557478, 32, p2);
+    p3 = iosAllocAligned(hId_80557478, 32, 32);
+    if (!p3)
+        USB_ERR(msg + 0x154, hId_80557478, 32, p3);
+    p4 = iosAllocAligned(hId_80557478, 32, 32);
+    if (!p4)
+        USB_ERR(msg + 0x154, hId_80557478, 32, p4);
+    p5 = iosAllocAligned(hId_80557478, 32, 32);
+    if (!p5)
+        USB_ERR(msg + 0x154, hId_80557478, 32, p5);
+    p6 = iosAllocAligned(hId_80557478, 32, 32);
+    if (!p6)
+        USB_ERR(msg + 0x154, hId_80557478, 32, p6);
+    if (!p1 || !p2 || !p3 || !p4 || !p5 || !p6 || !vec) {
+        USB_ERR(msg + 0x35c);
+        ret = -22;
+        goto cleanup;
+    }
+    *p1 = bm;
+    *p2 = req;
+    *p4 = val;
+    *p5 = idx;
+    *p6 = len;
+    *p3 = 0;
+    vec[0] = p1;
+    vec[1] = (void *)1;
+    vec[2] = p2;
+    vec[3] = (void *)1;
+    vec[4] = p4;
+    vec[5] = (void *)2;
+    vec[6] = p5;
+    vec[7] = (void *)2;
+    vec[8] = p6;
+    vec[9] = (void *)2;
+    vec[10] = p3;
+    vec[11] = (void *)1;
+    vec[12] = buf;
+    vec[13] = (void *)len;
+    DCFlushRange(p1, 32);
+    DCFlushRange(p2, 32);
+    DCFlushRange(p3, 32);
+    DCFlushRange(p4, 32);
+    DCFlushRange(p5, 32);
+    DCFlushRange(p6, 32);
+    DCFlushRange(vec, 0xe0);
+    if (!async) {
+        ret = IOS_Ioctlv(fd, 0, 6, 1, (unsigned int *)vec);
+        goto cleanup;
+    }
+    ctx = iosAllocAligned(hId_80557478, 128, 32);
+    if (!ctx)
+        USB_ERR(msg + 0x154, hId_80557478, 128, ctx);
+    if (!ctx) {
+        USB_ERR(msg + 0x37c);
+        ret = -22;
+        goto cleanup;
+    }
+    memset(ctx, 0, 128);
+    ctx[0] = (void *)cb;
+    ctx[2] = (void *)arg;
+    USB_LOG(msg + 0x3a4, cb, arg);
+    ctx[13] = (void *)7;
+    ctx[5] = p1;
+    ctx[6] = p2;
+    ctx[7] = p4;
+    ctx[8] = p5;
+    ctx[9] = p6;
+    ctx[10] = p3;
+    ctx[11] = vec;
+    ctx[16] = buf;
+    *(unsigned short *)&ctx[17] = len;
+    ret = fn_803E217C(fd, 0, 6, 1, (unsigned int *)vec, (int (*)(int, void *))_intrBlkCtrlIsoCb, ctx);
+    USB_LOG(msg + 0x3c8, ret);
+    if (ret >= 0)
+        goto done;
+    if (ctx) {
+        err = iosFree(hId_80557478, ctx);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, ctx, err);
+    }
+cleanup:
+    if (p1) {
+        err = iosFree(hId_80557478, p1);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, p1, err);
+    }
+    if (p2) {
+        err = iosFree(hId_80557478, p2);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, p2, err);
+    }
+    if (p4) {
+        err = iosFree(hId_80557478, p4);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, p4, err);
+    }
+    if (p5) {
+        err = iosFree(hId_80557478, p5);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, p5, err);
+    }
+    if (p6) {
+        err = iosFree(hId_80557478, p6);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, p6, err);
+    }
+    if (p3) {
+        err = iosFree(hId_80557478, p3);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, p3, err);
+    }
+    if (vec) {
+        err = iosFree(hId_80557478, vec);
+        if (err < 0)
+            USB_ERR(msg + 0x108, hId_80557478, vec, err);
+    }
+done:
+    return ret;
+}
+
 void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i)
 {
     DCFlushRange(buf, len);
@@ -5756,6 +5898,9 @@ void __parse_dpd_data(int chan, DpdReport **report, unsigned int mode, unsigned 
 }
 }
 extern int OSDisableInterrupts();
+extern unsigned char _recv_3e[];
+extern unsigned char _recv_3f[];
+extern float lbl_8055F7A8;
 void __a1_30_data_type(int a, unsigned char *data)
 {
     int enabled;
