@@ -78,8 +78,8 @@ void fn_80227BA4(Vec3_80227BA4 *pos, char *self, int *lightSet)
 
     base = *(Vec *)lightSet;
     scene = (char *)fn_80059AB4() + 0x1fbc;
-    res = (char *)(*(int *)(scene + 4) + 0x2878);
-    lightObj = *(char **)(res + 4);
+    res = *(char **)(scene + 4);
+    lightObj = *(char **)(res + 0x2878);
     fn_80064F98(scene);
     p = (char *)fn_80064F98(scene);
     idx = *(int *)(p + 0x20);
