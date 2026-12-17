@@ -37,7 +37,33 @@ static inline int getArg(int *q, int ok, int *out, int fallback, int two)
             lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);
         OSReport(lbl_80555040);
-        *out = fallback;
+        return fallback;
+    }
+}
+
+int fn_801EF400(int *self)
+{
+    int a, b, c, d;
+    unsigned char ba, bb, bd, bc;
+    void *obj;
+
+    getArg(self, 0, &a, 0, 1);
+    if (fn_800B4654(fn_800AEE70(), 0) == 0) {
+        OSReport(lbl_80473558, a);
         return 0;
     }
+    obj = fn_800EC4AC(0);
+    if (obj == 0)
+        return 0;
+    getArg(self + 2, 0, &b, 0, 1);
+    ba = getArg(self + 4, 0, &c, 0, 0);
+    bb = getArg(self + 6, 0, &c, 0, 0);
+    bd = getArg(self + 8, 0, &d, 0, 0);
+    bc = getArg(self + 0xa, 0, &d, 0, 0);
+    ((unsigned char *)&a)[0] = ba;
+    ((unsigned char *)&a)[1] = bb;
+    ((unsigned char *)&a)[2] = bd;
+    ((unsigned char *)&a)[3] = bc;
+    fn_8005148C(obj, (const unsigned char *)&a);
+    return 1;
 }
