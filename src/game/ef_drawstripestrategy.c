@@ -546,12 +546,12 @@ extern char lbl_804904A0[];
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf_80364230 __attribute__((mode(V2SF)));
-static inline void fn_80364230_vsub(float *out, const float *a, const float *b)
+static inline void fn_80365094_vsubx(float *out, const float *b, const float *a)
 {
     ((v2sf_80364230 *)out)[0] = ((const v2sf_80364230 *)a)[0] - ((const v2sf_80364230 *)b)[0];
     ((v2sf_80364230 *)out)[1] = ((const v2sf_80364230 *)a)[1] - ((const v2sf_80364230 *)b)[1];
 }
-static inline int fn_80364230_norm(float *v)
+static inline int fn_80365094_normx(float *v, float *rr)
 {
     float len;
     int ok = 0;
@@ -565,6 +565,7 @@ static inline int fn_80364230_norm(float *v)
         v[2] *= r;
         ok = 1;
     }
+    *rr = r;
     return ok;
 }
 #pragma pop
