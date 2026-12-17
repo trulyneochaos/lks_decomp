@@ -17,12 +17,13 @@ struct Mgr8019FABC {
 };
 
 extern char lbl_8047027B[];
-extern char lbl_8055B594[];
-extern const float lbl_8055B5B0;
-extern const float lbl_8055B5B4;
-extern const float lbl_8055B5B8;
-extern const float lbl_8055B5BC;
-extern const double lbl_8055B5C0;
+extern unsigned char lbl_8055B594, lbl_8055B595, lbl_8055B596, lbl_8055B597;
+extern unsigned char lbl_8055B5A3, lbl_8055B5A4, lbl_8055B5A5;
+extern float lbl_8055B5B0;
+extern float lbl_8055B5B4;
+extern float lbl_8055B5B8;
+extern float lbl_8055B5BC;
+extern double lbl_8055B5C0;
 
 void fn_8004AF20(void *dst);
 void fn_8004BDB4(void *dst, void *str);
