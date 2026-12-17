@@ -19,6 +19,12 @@ typedef struct S8028E04C {
     S8028E04C_o *a18;
 } S8028E04C;
 extern char lbl_8047D2B8[];
+extern char lbl_804AA10C[];
+extern char lbl_804AA0DC[];
+extern char lbl_804AA0B8[];
+extern char lbl_804A9780[];
+extern char lbl_804A975C[];
+extern char lbl_804AA0E8[];
 struct W8028F360 { unsigned short f0; unsigned short pad[2]; };
 struct A8028F360 { int f0; int f4; int f8; char *fc; unsigned char f10; int f14; int f18; int f1c; };
 struct R8028F360 {
