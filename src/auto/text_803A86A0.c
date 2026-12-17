@@ -2658,7 +2658,7 @@ void cbForStateDownRotation(unsigned int intType)
     extern char DummyCommandBlock_804F6A20[];
     extern char CurrDiskID_804F6AC0[];
     extern void cbForStoreErrorCode2(void);
-    extern void cbForStateGettingError(void);
+    extern void cbForStateGettingError();
     extern void cbForStateCoverClosed(unsigned int);
     extern void stateCoverClosed_CMD(void);
     extern void stateBusy_803AB678(unsigned int);
