@@ -60,28 +60,28 @@ void fn_80069474(char *self)
     case 2:
         a = *(float *)(self + 0x70);
         b = *(float *)(self + 0x74);
-        check_ptr(self, 0xf9, lbl_80497B88);
+        PTR_CHECK(self, lbl_80497BBC, 0xf9, lbl_80497B88, e1, e2, e3, e4, e5, e6);
         *(float *)(self + 0x2c) = a;
         *(float *)(self + 0x30) = b;
         break;
     case 1:
         a = (*(float *)(self + 0x70) + *(float *)(self + 0x78)) * lbl_805588B0;
         b = *(float *)(self + 0x74);
-        check_ptr(self, 0xf9, lbl_80497B88);
+        PTR_CHECK(self, lbl_80497BBC, 0xf9, lbl_80497B88, g1, g2, g3, g4, g5, g6);
         *(float *)(self + 0x2c) = a;
         *(float *)(self + 0x30) = b;
         break;
     case 0:
         a = *(float *)(self + 0x78);
         b = *(float *)(self + 0x74);
-        check_ptr(self, 0xf9, lbl_80497B88);
+        PTR_CHECK(self, lbl_80497BBC, 0xf9, lbl_80497B88, h1, h2, h3, h4, h5, h6);
         *(float *)(self + 0x2c) = a;
         *(float *)(self + 0x30) = b;
         break;
     }
     a = *(float *)(self + 0x80);
     b = *(float *)(self + 0x84);
-    check_ptr(self, 0x10c, lbl_80497BCC);
+    PTR_CHECK(self, lbl_80497C00, 0x10c, lbl_80497BCC, k1, k2, k3, k4, k5, k6);
     *(float *)(self + 0x2c) += a;
     *(float *)(self + 0x30) += b;
     fn_80458518(self);
