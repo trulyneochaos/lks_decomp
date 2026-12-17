@@ -9,6 +9,8 @@ typedef int (*GetIdFn)();
 #pragma cplusplus on
 extern void fn_80343FE4(void* dst, void* src);
 #pragma cplusplus reset
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_802618F0(void* arg0, void* arg1)
 {
     char* self = arg1;
