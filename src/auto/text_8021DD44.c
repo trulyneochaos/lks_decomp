@@ -45,7 +45,6 @@ extern void fn_8017FE34(int, int);
 extern void fn_800C15D4(void *, int);
 extern void fn_801A113C(void *, int);
 extern void OSReport(const char *, ...);
-#pragma use_lmw_stmw on
 void fn_8021DD44(char *self)
 {
     void *obj;
