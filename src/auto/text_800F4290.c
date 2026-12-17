@@ -19,7 +19,8 @@ extern void *fn_800728E4(void *heap, int *block, int size, int flag);
 extern void fn_800721F4(void *y, void *handle, void *v);
 extern void fn_8009AD34(void *p);
 extern void fn_8009AFAC(void *p, void *handle);
-extern void fn_80102544(void *self, void *a, Vec *v, void *c, void *d);
+extern void fn_80102544(void *self, void *a, Vec *v, void *c, int d);
+extern void *memset(void *dst, int c, unsigned int n);
 extern void fn_8010265C(void *self, void *a, Vec *v, void *c, int d);
 extern void sprintf(char *buf, const char *fmt, ...);
 extern void fn_80103390(void *self, void *other, void *p);
@@ -78,6 +79,9 @@ int fn_800F4290(char *self, void *a, void *b, char *info, char *loader)
     int *tbl;
     int f;
     char fbuf[0x20];
+    Vec vv;
+    int *sz;
+    int sz2;
 
     if (a == 0 || info == 0)
         return 0;
@@ -97,7 +101,13 @@ int fn_800F4290(char *self, void *a, void *b, char *info, char *loader)
     fn_8009AFAC(buf, v);
     st = self + 0x5d8;
     if (*(int *)(buf + 4) != 0) {
-        fn_80102544(st, self + 0x5b4, (Vec *)0, *(void **)(info + 0x78), 0);
+        int dw = *(int *)(info + 0x70);
+        int dh = *(int *)(info + 0x78);
+        vv = *(Vec *)0;
+        vv.x = (dw - (dw < 0)) >> 1;
+        vv.z = (dh - (dh < 0)) >> 1;
+        vv.y = 0;
+        fn_8010265C(self + 0x5d8, self + 0x5b4, &vv, *(void **)(info + 4), 65535);
         fn_80103390(st, self + 0x5b4, *(void **)(buf + 4));
         *(u8 *)(st + 0x360) = 8;
     }
@@ -157,5 +167,37 @@ int fn_800F4290(char *self, void *a, void *b, char *info, char *loader)
                 fn_800FB748(p, (void *)tbl[i], 0);
         }
     }
+    if (id - 0x27e9 <= 1) {
+        p = (char *)fn_801009C0(st);
+        tbl = (int *)lbl_8046513C;
+        names = (char *)lbl_80465228;
+        q = *(void **)(st + 0x9b0);
+        for (j = 0; j < 6; j++) {
+            int ok = fn_8005631C(lbl_80557568, tbl[0]) != 0;
+            if (ok)
+                sprintf(fbuf, names + 0x3c, (void *)tbl[1]);
+            if (ok) {
+                fn_800FB748(p, (void *)tbl[1], 1);
+                fn_800FB748(p, (void *)tbl[2], 0);
+                fn_800A371C(q, fbuf, 1);
+            } else {
+                fn_800FB748(p, (void *)tbl[1], 0);
+                fn_800FB748(p, (void *)tbl[2], 1);
+                fn_800A371C(q, fbuf, 0);
+            }
+            tbl += 3;
+        }
+    }
+    fn_800F4FD0(self, self + 0x5b4);
+    for (i = 0; i < 0x13; i++)
+        fn_800F4EB0(self, i, 0);
+    fn_801046FC(st);
+    fn_801047F0(st);
+    *(u8 *)(st + 0xa1) = (*(u8 *)(st + 0xa1) & ~4) | 4;
+    p = (char *)fn_801009C0(st);
+    obj = (char *)fn_800FB238(p);
+    (*(void (**)(char *, int, int))(*(char **)obj + 0x20))(obj, 0x30001, 0);
+    *(int *)(self + 0x5a8) = 2;
+    __destroy_arr(buf + 4, dtor_8004CD58, 8, 10);
     return 1;
 }
