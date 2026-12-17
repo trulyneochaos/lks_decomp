@@ -69,7 +69,7 @@ extern "C" float lbl_8055E178;
 extern "C" double lbl_8055E180;
 extern "C" double lbl_8055E188;
 
-extern "C" void fn_802EB6F8(char *self)
+void fn_802EB6F8(char *self)
 {
     char *res;
     void *h;
@@ -173,4 +173,5 @@ extern "C" void fn_802EB6F8(char *self)
     (void)s;
     (void)c;
 }
+extern "C" void fn_zz_anchor(char *self);
 #pragma cplusplus reset
