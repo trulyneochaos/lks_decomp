@@ -99,6 +99,20 @@ void* fn_80350E5C(void* object)
 }
 
 extern char lbl_804B03E4[], lbl_804B03BC[];
+extern char lbl_804B0324[], lbl_804B02EC[], lbl_804B03A8[], lbl_804B0374[];
+extern float lbl_8055EA68;
+extern float lbl_8055EA84;
+extern void fn_8037FB6C(float *, float *);
+#define CHK(p, ok) do { \
+    int v5 = 1, v4 = 1, v3 = 1, v2 = 1, v1 = 1, v0 = 1; \
+    if (!(((unsigned)(p) & 0xFF000000) == 0x80000000 || ((unsigned)(p) & 0xFF800000) == 0x81000000)) v0 = 0; \
+    if (!(v0 || ((unsigned)(p) & 0xF8000000) == 0x90000000)) v1 = 0; \
+    if (!(v1 || ((unsigned)(p) & 0xFF000000) == 0xC0000000)) v2 = 0; \
+    if (!(v2 || ((unsigned)(p) & 0xFF800000) == 0xC1000000)) v3 = 0; \
+    if (!(v3 || ((unsigned)(p) & 0xF8000000) == 0xD0000000)) v4 = 0; \
+    if (!(v4 || ((unsigned)(p) & 0xFFFFC000) == 0xE0000000)) v5 = 0; \
+    ok = v5; \
+} while (0)
 extern float lbl_8055EA80;
 extern void GXGetProjectionv(float *);
 extern void PSMTXMultVec(void *, void *, void *);
