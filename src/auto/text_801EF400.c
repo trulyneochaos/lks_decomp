@@ -87,8 +87,7 @@ int fn_801EF400(int *self)
         fn_8005148C(obj, bytes);
     }
     if (self[4] == 1) {
-        float f = *(float *)&self[5];
-        fn_800514D4(obj, f);
+        fn_800514D4(obj, *(float *)&self[5]);
     } else {
         getArg(self + 4, 1, &a, 0, 0);
         fn_800514D4(obj, lbl_8055BF74);
