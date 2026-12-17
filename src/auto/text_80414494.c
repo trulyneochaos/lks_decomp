@@ -87,7 +87,7 @@ extern const char *lbl_804D2268[];
 extern unsigned char *fn_80434D60(void);
 extern void fn_804361B0(void *, void *);
 extern int fn_8043C6CC(void *);
-extern int __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, unsigned char);
+
 extern void OSRegisterShutdownFunction(void *);
 extern int WUDInit(void);
 extern void __dl__FPv(void *);
