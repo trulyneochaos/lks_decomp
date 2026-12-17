@@ -679,11 +679,74 @@ void fn_803031C4(char *self, int tag, char *file, char *what)
         break;
     }
 }
-#pragma pop
 
+#pragma cplusplus on
+extern "C" unsigned short fn_80303FC8(void *);
+extern "C" int fn_80337CD8(void *);
+extern "C" void fn_8030402C(unsigned char *, void *, void *, void *, void *, void *);
+#pragma use_lmw_stmw on
+extern "C" char *MEMAllocFromAllocator(void *, unsigned);
+extern "C" void fn_803C7660(int, int, int);
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" char *fn_80303B6C(void *allocator, unsigned *size, void **anim, void **model, int cache)
+{
+    if (!*anim || !*model) return 0;
+    unsigned count = fn_80303FC8(anim);
+    unsigned mats = fn_80337CD8(model);
+    unsigned bytes = (cache ? count : 0) * 0x44;
+    unsigned total = bytes + mats * 2 + 0x34;
+    if (size) {
+        if (!(((((((((unsigned)size & 0xff000000U) == 0x80000000U || ((unsigned)size & 0xff800000U) == 0x81000000U ? 1 : 0) || ((unsigned)size & 0xf8000000U) == 0x90000000U ? 1 : 0) || ((unsigned)size & 0xff000000U) == 0xc0000000U ? 1 : 0) || ((unsigned)size & 0xff800000U) == 0xc1000000U ? 1 : 0) || ((unsigned)size & 0xf8000000U) == 0xd0000000U ? 1 : 0) || ((unsigned)size & 0xffffc000U) == 0xe0000000U ? 1 : 0)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x226, lbl_80489DFF + 0x3cb, (const char *)size);
+        *size = total;
+    }
+    if (!allocator) return 0;
+    if (!(((((((((unsigned)allocator & 0xff000000U) == 0x80000000U || ((unsigned)allocator & 0xff800000U) == 0x81000000U ? 1 : 0) || ((unsigned)allocator & 0xf8000000U) == 0x90000000U ? 1 : 0) || ((unsigned)allocator & 0xff000000U) == 0xc0000000U ? 1 : 0) || ((unsigned)allocator & 0xff800000U) == 0xc1000000U ? 1 : 0) || ((unsigned)allocator & 0xf8000000U) == 0xd0000000U ? 1 : 0) || ((unsigned)allocator & 0xffffc000U) == 0xe0000000U ? 1 : 0)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x22f, lbl_80489DFF + 0x17e, (const char *)allocator);
+    char *mem = MEMAllocFromAllocator(allocator, total);
+    if (!mem) return 0;
+    if (!(((((((((unsigned)mem & 0xff000000U) == 0x80000000U || ((unsigned)mem & 0xff800000U) == 0x81000000U ? 1 : 0) || ((unsigned)mem & 0xf8000000U) == 0x90000000U ? 1 : 0) || ((unsigned)mem & 0xff000000U) == 0xc0000000U ? 1 : 0) || ((unsigned)mem & 0xff800000U) == 0xc1000000U ? 1 : 0) || ((unsigned)mem & 0xf8000000U) == 0xd0000000U ? 1 : 0) || ((unsigned)mem & 0xffffc000U) == 0xe0000000U ? 1 : 0)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x239, lbl_80489DFF + 0x3ff, (const char *)mem);
+    char *results = cache ? mem + 0x34 : 0;
+    char *bindings = mem + bytes + 0x34;
+    if ((unsigned)mem & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x23d, lbl_80489DFF + 0x431, (const char *)mem);
+    if ((unsigned)results & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x23e, lbl_80489DFF + 0x4ab, (const char *)results);
+    if ((unsigned)bindings & 1)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x23f, lbl_80489DFF + 0x4f5, (const char *)bindings);
+    if (mem) {
+        void *copy = *anim;
+        try {
+            fn_8030402C((unsigned char *)mem, allocator, &copy, bindings, (void *)mats, results);
+        } catch (...) {
+            throw;
+        }
+    }
+    return mem;
+}
 // --- auto/text_803033EC.c
 #pragma push
-
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern char lbl_80489DFF[];
+extern char lbl_804AE2FC[];
+extern char lbl_804AE428[];
+extern char lbl_804AE45B[];
+extern char *MEMAllocFromAllocator(void *, unsigned long);
+extern int fn_80337CD8(void *);
+extern void fn_80301AFC(void *self, void *a, void *b, void *c, void *d, void *e);
+extern void fn_80301680(int, int, int);
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+static inline int ISV803033EC(const void *p)
+{
+    unsigned long v = (unsigned long)p;
+    return ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
+           ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
+           ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
+           ((v & 0xFFFFC000) == 0xE0000000);
+}
 #pragma pop
 
 // --- auto/text_803038B4.c
