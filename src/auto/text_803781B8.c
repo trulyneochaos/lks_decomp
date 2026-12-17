@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern const float lbl_8055ECC0, lbl_8055ECC4, lbl_8055ECC8, lbl_8055ECCC, lbl_8055ECB8;
+extern float lbl_8055ECC0, lbl_8055ECC4, lbl_8055ECC8, lbl_8055ECCC, lbl_8055ECB8;
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
