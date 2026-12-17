@@ -151,6 +151,7 @@ int fn_803011A4(unsigned char *self, int matId);
 int fn_803012FC(unsigned char *self, int matId)
 {
     unsigned int v = (unsigned int)self;
+    int max;
     int valid = ((v & 0xFF000000) == 0x80000000) || ((v & 0xFF800000) == 0x81000000) ||
         ((v & 0xF8000000) == 0x90000000) || ((v & 0xFF000000) == 0xC0000000) ||
         ((v & 0xFF800000) == 0xC1000000) || ((v & 0xF8000000) == 0xD0000000) ||
@@ -158,8 +159,9 @@ int fn_803012FC(unsigned char *self, int matId)
     if (!valid) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x44, lbl_80489DFF + 0x12, (const char *)self);
     }
-    if (matId > *(int *)(self + 0x10) - 1) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x45, lbl_80489DFF + 0x45, (const char *)matId);
+    max = *(int *)(self + 0x10) - 1;
+    if (matId > max) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x45, lbl_80489DFF + 0x45, (const char *)matId, (const char *)max);
     }
     return ((*(unsigned short *)(*(char **)(self + 0x14) + matId * 2) >> 15) & 1) == 0;
 }
@@ -692,6 +694,35 @@ void fn_803031C4(char *self, int tag, char *file, char *what)
         *(int *)(self + 4) = (int)what;
         break;
     }
+}
+
+void *fn_803033EC(void *alloc, unsigned long *size, int **res, int count, int *model)
+{
+    unsigned long n, bytes, total;
+    char *mem;
+    if (!*res)
+        return 0;
+    n = fn_80337CD8(res);
+    bytes = (n * 2 + 0x20) & ~3;
+    total = (bytes + count * 4 + 3) & ~3;
+    if (model) {
+        PTRCHK_803033EC((unsigned long)model, 0x1cf, 0x3cb);
+        *(int *)model = (int)total;
+    }
+    if (!alloc)
+        return 0;
+    PTRCHK_803033EC((unsigned long)alloc, 0x1d8, 0x17e);
+    mem = MEMAllocFromAllocator(alloc, (unsigned)total);
+    if (!mem)
+        return 0;
+    PTRCHK_803033EC((unsigned long)mem, 0x1e2, 0x3ff);
+    if ((unsigned long)mem & 3) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x1e3, lbl_80489DFF + 0x431, mem);
+    }
+    fn_80301AFC(mem, alloc, mem + 0x20, mem + bytes, (int)n, count);
+    *(void **)mem = lbl_804AE2FC;
+    PTRCHK_803033EC((unsigned long)mem, 0xaf, 0x3ff);
+    return mem;
 }
 
 #pragma cplusplus on
