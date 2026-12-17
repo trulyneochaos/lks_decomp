@@ -356,6 +356,7 @@ void fn_803613B4(void *unused, float *m0, float *m1, unsigned flags, int count, 
     }
 }
 
+extern float lbl_8055EB64;
 extern float lbl_8055EB40;
 extern float lbl_8055EB44;
 extern float lbl_8055EB50;
