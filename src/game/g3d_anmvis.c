@@ -15,6 +15,7 @@ static inline int IsValidPtr2(const void *p)
            ((v & 0xFFFFC000) == 0xE0000000);
 }
 typedef void (*SetVisFn)(void *self, int a, int b);
+struct Unk8030A760Vt { void *pad[6]; int (*unk18)(void *); };
 #pragma pop
 
 // --- auto/text_8030A480.c
