@@ -60,3 +60,52 @@ typedef struct {
     char pad1[0x18];
     unsigned char c0, c1, c2, c3, c4;
 } Blob;
+
+#pragma cplusplus on
+extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+#pragma cplusplus on
+void fn_801BC9BC(char *self, V4 *arg, const V3 *pos, float f26)
+{
+    unsigned int i, n, q, idx;
+    unsigned int tmp[2];
+    char *p;
+
+    if (self[0x32c4] != 0) {
+        unsigned char b[4];
+        b[0] = (unsigned char)((unsigned int)(unsigned char)self[0x32c0] * 0x50000000u / 0x51ec7ae1u);
+        b[1] = (unsigned char)((unsigned int)(unsigned char)self[0x32c1] * 0x50000000u / 0x51ec7ae1u);
+        b[2] = (unsigned char)((unsigned int)(unsigned char)self[0x32c2] * 0x50000000u / 0x51ec7ae1u);
+        b[3] = (unsigned char)((unsigned int)(unsigned char)self[0x32c3] * 0x50000000u / 0x51ec7ae1u);
+        if (*(int *)((char *)arg + 0xe4) == 0) {
+            p = self;
+            for (i = 0; i < 3; i++) {
+                V4 *lst = fn_8007C188(p);
+                n = fn_80337CD8(&lst);
+                for (q = 0; q < n; q++) {
+                    V4 *v = fn_80337C4C(&lst, q);
+                    if (v == 0) {
+                        Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x26d, lbl_80497F58, lbl_80554F0C, lbl_80555E68);
+                    } else {
+                        idx = (unsigned int)((char *)v + 0x3f0);
+                        if (idx & 3)
+                            Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x1d1, lbl_80497F58);
+                        unsigned int tmp[2];
+                        tmp[0] = idx;
+                        tmp[1] = b[i];
+                        fn_8033560C(tmp, 0, tmp + 1);
+                        fn_80333470((unsigned int *)&v, 0);
+                    }
+                }
+                ((void (*)(char *))((void **)(*(void **)p))[7])(p);
+                ((void (*)(void *, int, void *))((void **)(*(void **)arg))[0xd])(arg, *(int *)((char *)arg + 0xe4), 0);
+                p += 0x138;
+            }
+            CalcView__Q34nw4r3g3d7ScnRootFv(arg);
+            fn_80321174(arg);
+            fn_80321480(arg);
+            fn_803215DC(arg);
+            fn_803214E0(arg);
+            fn_80321548(arg);
+        }
+    }
+}
