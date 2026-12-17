@@ -737,7 +737,7 @@ extern char lbl_804AE45B[];
 extern char *MEMAllocFromAllocator(void *, unsigned long);
 extern int fn_80337CD8(void *);
 extern void fn_80301AFC(void *self, void *a, void *b, void *c, void *d, void *e);
-extern void fn_80301680(int, int, int);
+extern void fn_803C7660(int, int, int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 static inline int ISV803033EC(const void *p)
 {
