@@ -66,7 +66,7 @@ int fn_801EF400(int *self)
     void *obj;
 
     getArg(self, 0, &a, 0, 1);
-    if (fn_800B4654(fn_800AEE70()) == 0) {
+    if (fn_800B4654(fn_800AEE70(), a) == 0) {
         OSReport(lbl_80473558 + 0x65);
         return 0;
     }
