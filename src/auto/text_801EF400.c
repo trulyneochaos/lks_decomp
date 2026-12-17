@@ -83,8 +83,6 @@ int fn_801EF400(int *self)
         return 0;
     getArg(self + 2, 0, &b, 0, 1);
     ba = getArgV(self + 4, 0, 0);
-    getArg(self + 2, 0, &b, 0, 1);
-    ba = getArgV(self + 4, 0, 0);
     bb = getArgV(self + 6, 0, 0);
     bd = getArgV(self + 8, 0, 0);
     bc = getArgV(self + 0xa, 0, 0);
