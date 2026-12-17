@@ -96,8 +96,8 @@ extern "C" void fn_802EB6F8(char *self)
         return;
     i = fn_8024291C(fn_8023E494(), *(int *)(self + 0x84));
     if (i > 8) {
-        f31 = (float)(fn_80191284(self + 0x18) - 8) / (float)(i - 8);
         fn_80164BD8(res, 1, lbl_80487457);
+        f31 = (float)(fn_80191284(self + 0x18) - 8) / (float)(i - 8);
         fn_80165BB0(res, (int *)&pos);
         fn_80092BD4(v, &pos);
         v[1] = v[1] - lbl_8055E158 * f31;
