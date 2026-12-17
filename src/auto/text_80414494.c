@@ -5900,8 +5900,8 @@ void __parse_dpd_data(int chan, DpdReport **report, unsigned int mode, unsigned 
 }
 }
 extern int OSDisableInterrupts();
-extern unsigned char _recv_3e[];
-extern unsigned char _recv_3f[];
+extern unsigned char _recv_3e[4];
+extern unsigned char _recv_3f[4];
 extern float lbl_8055F7A8;
 void __a1_30_data_type(int a, unsigned char *data)
 {
