@@ -66,19 +66,19 @@ static inline int nw4rDbCheckPtrG3D(const void *ptr)
     r10 = 0;
 d1:
     if (r10 != 0) {
-        if (((v & 0xf8000000u) + 0x70000000u) != 0) r9 = 0;
+        if ((v & 0xf8000000u) != 0x70000000u) r9 = 0;
     }
     if (r9 != 0) {
-        if (((v & 0xff000000u) + 0x40000000u) != 0) r8 = 0;
+        if ((v & 0xff000000u) != 0x40000000u) r8 = 0;
     }
     if (r8 != 0) {
-        if (((v & 0xff800000u) + 0x3f000000u) != 0) r7 = 0;
+        if ((v & 0xff800000u) != 0x3f000000u) r7 = 0;
     }
     if (r7 != 0) {
-        if (((v & 0xf8000000u) + 0x30000000u) != 0) r6 = 0;
+        if ((v & 0xf8000000u) != 0x30000000u) r6 = 0;
     }
     if (r6 != 0) {
-        if (((v & 0xffffc000u) + 0x20000000u) != 0) r5 = 0;
+        if ((v & 0xffffc000u) != 0x20000000u) r5 = 0;
     }
     return r5;
 }
