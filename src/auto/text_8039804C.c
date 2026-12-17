@@ -1074,31 +1074,52 @@ int InquiryCallback(int result, unsigned int *params)
     return 0;
 }
 
+extern char lbl_804B2308[];
+unsigned long OSGetMEM1ArenaHi(void);
+unsigned long OSGetMEM1ArenaLo(void);
 void ReportOSInfo_80398860(void)
 {
-    char *str = (char *)0x804B2308;
+    char *str = lbl_804B2308;
     unsigned int type;
     unsigned int a;
     unsigned int b;
+    unsigned long lo;
 
     OSReport(str + 0x48);
     OSReport(str + 0x58, str + 0x70, str + 0x7c);
     OSReport(str + 0x88);
     type = OSGetConsoleType();
-    switch ((type & 0xF0000000u) >> 28) {
+    switch (type & 0xF0000000u) {
     case 0:
         switch (type) {
         case 0x11: OSReport(str + 0x98); break;
         case 0x12: OSReport(str + 0xb0); break;
         case 0x20: OSReport(str + 0xcc); break;
-        default: OSReport(str + 0xe0); break;
+        case 0x100: OSReport((char *)0x80557054); break;
+        default: OSReport(str + 0xe8, type); break;
         }
         break;
-    case 1:
-        OSReport(str + 0xe0);
+    case 0x10000000: {
+        unsigned int idx = type - 0x10000008;
+        if (idx > 0x19) {
+            OSReport(str + 0xe8, type);
+        } else {
+            switch (idx) {
+            case 0: OSReport(str + 0xf4); break;
+            case 1: OSReport(str + 0x100); break;
+            case 2: OSReport(str + 0x10c); break;
+            case 3: OSReport(str + 0x118); break;
+            case 4: OSReport(str + 0x124); break;
+            case 5: OSReport(str + 0x130); break;
+            case 6: OSReport(str + 0x148, type); break;
+            case 7: OSReport(str + 0x164, (type & 0xFFFFFFF0) - 3); break;
+            default: OSReport((char *)0x8055705C, type); break;
+            }
+        }
         break;
-    case 2:
-        OSReport(str + 0xe0);
+    }
+    case 0x20000000:
+        OSReport(str + 0x118);
         break;
     default:
         OSReport(str + 0x118);
@@ -1113,6 +1134,162 @@ void ReportOSInfo_80398860(void)
         unsigned int r6 = ((b >> 16) & 0xF) + ((b >> 20) & 0xF) * 10;
         OSReport(str + 0x19c, (r4 + 0x7d0) & 0xFFFF, r5 & 0xFF, r6 & 0xFF, r4 & 0xFF, (b >> 12) & 0xF);
     }
+    {
+        unsigned int n;
+        n = __OSGetConsoleSimulatedMem2();
+        n = n + __OSGetConsoleSimulatedMem1();
+        OSReport(str + 0x1a8, n >> 20);
+    }
+    lo = OSGetMEM1ArenaHi();
+    OSReport(str + 0x1b8, OSGetMEM1ArenaLo(), lo);
+    lo = OSGetMEM2ArenaHi();
+    OSReport(str + 0x1d4, OSGetMEM2ArenaLo(), lo);
+}
+
+void OSInit(void)
+{
+    void __OSInitAlarm(void);
+    void __OSInitAudioSystem(void);
+    void __OSCacheInit(void);
+    void __OSContextInit(void);
+    void __OSInterruptInit(void);
+    void __OSModuleInit(void);
+    void __OSInitMemoryProtection(void);
+    void __OSInitSystemCall(void);
+    void __OSStartPlayRecord(void);
+    int OSEnableInterrupts(void);
+    int __OSInitSTM(void);
+    void __OSGetExecParams(void *);
+    void DCInvalidateRange(void *, unsigned int);
+    void OSSetMEM1ArenaLo(int);
+    void OSSetMEM1ArenaHi(int);
+    void OSSetMEM2ArenaLo(int);
+    void OSSetMEM2ArenaHi(int);
+    extern int AreWeInitialized_80557D1C, __DVDLongFileNameFlag, __OSInNandBoot, __OSInReboot, __OSIsGcam;
+    extern unsigned int *BI2DebugFlag_80557D44, BI2DebugFlagHolder_80557D40, __PADSpec;
+    extern long long __OSStartTime;
+    extern char *__OSVersion;
+    extern char __ArenaLo[], __ArenaHi[], _stack_addr[], __check_pad3_80004000[];
+    unsigned int *bi2;
+    unsigned int arena;
+    char *params = (char *)&__OSRebootParams;
+    char *messages = lbl_804B2308;
+
+    if (AreWeInitialized_80557D1C)
+        return;
+    AreWeInitialized_80557D1C = 1;
+    __OSStartTime = __OSGetSystemTime();
+    OSDisableInterrupts();
+    __OSGetExecParams(params);
+    PPCMtmmcr0(0);
+    PPCMtmmcr1(0);
+    PPCMtpmc1(0);
+    PPCMtpmc2(0);
+    PPCMtpmc3(0);
+    PPCMtpmc4(0);
+    PPCMthid4(0x83900000);
+    PPCDisableSpeculation();
+    PPCSetFpNonIEEEMode();
+    BootInfo_80557D48 = (void *)0x80000000;
+    BI2DebugFlag_80557D44 = 0;
+    __DVDLongFileNameFlag = 0;
+    bi2 = *(unsigned int **)0x800000f4;
+    if (bi2) {
+        BI2DebugFlag_80557D44 = bi2 + 3;
+        __PADSpec = bi2[9];
+        *(unsigned char *)0x800030e8 = bi2[3];
+        *(unsigned char *)0x800030e9 = __PADSpec;
+    } else if (((volatile unsigned int *)BootInfo_80557D48)[13]) {
+        BI2DebugFlagHolder_80557D40 = *(unsigned char *)0x800030e8;
+        BI2DebugFlag_80557D44 = &BI2DebugFlagHolder_80557D40;
+        __PADSpec = *(unsigned char *)0x800030e9;
+    }
+    __DVDLongFileNameFlag = 1;
+    arena = *(unsigned int *)0x8000310c;
+    if (!arena) {
+        if (!((unsigned int)__ArenaLo & 0x30000000)) {
+            arena = ((volatile unsigned int *)BootInfo_80557D48)[12] ? ((volatile unsigned int *)BootInfo_80557D48)[12] : (unsigned int)__ArenaLo;
+            if (!((volatile unsigned int *)BootInfo_80557D48)[12] && BI2DebugFlag_80557D44 && *BI2DebugFlag_80557D44 < 2)
+                arena = ((unsigned int)_stack_addr + 31) & ~31;
+        } else arena = (unsigned int)__check_pad3_80004000;
+    }
+    OSSetMEM1ArenaLo(arena);
+    arena = *(unsigned int *)0x80003110;
+    if (!arena) {
+        arena = ((volatile unsigned int *)BootInfo_80557D48)[13];
+        if (!arena) arena = (unsigned int)__ArenaHi;
+    }
+    OSSetMEM1ArenaHi(arena);
+    arena = *(unsigned int *)0x80003124;
+    if (arena) {
+        if (((unsigned int)__ArenaLo & 0x30000000) == 0x10000000) {
+            arena = (unsigned int)__ArenaLo;
+            if (BI2DebugFlag_80557D44 && *BI2DebugFlag_80557D44 < 2)
+                arena = ((unsigned int)_stack_addr + 31) & ~31;
+        } else if (arena >= 0x90000000 && arena < 0x90000800)
+            arena = 0x90000800;
+        OSSetMEM2ArenaLo(arena);
+    }
+    arena = *(unsigned int *)0x80003128;
+    if (arena) OSSetMEM2ArenaHi(arena);
+    __OSInitIPCBuffer();
+    OSExceptionInit();
+    __OSInitSystemCall();
+    __OSInitAlarm();
+    __OSModuleInit();
+    __OSInterruptInit();
+    __OSContextInit();
+    __OSCacheInit();
+    EXIInit();
+    SIInit();
+    __OSInitSram();
+    __OSThreadInit();
+    __OSInitAudioSystem();
+    PPCMthid2(PPCMfhid2() & ~0x40000000);
+    if (!__OSInIPL) __OSInitMemoryProtection();
+    ReportOSInfo_80398860();
+    OSReport("%s\n", __OSVersion);
+    if (BI2DebugFlag_80557D44 && *BI2DebugFlag_80557D44 >= 2)
+        EnableMetroTRKInterrupts();
+    if (!__OSInNandBoot && !__OSInReboot) {
+        ClearArena();
+        ClearMEM2Arena();
+    }
+    OSEnableInterrupts();
+    IPCCltInit();
+    if (!__OSInNandBoot && !__OSInReboot) {
+        __OSInitSTM();
+        SCInit();
+        while (SCCheckStatus() == 1) {}
+        __OSInitNet();
+    }
+    if (!__OSInIPL) {
+        switch (*(unsigned char *)0x8000315c) {
+        case 0x80: break;
+        case 0x81:
+            OSReport(messages + 0x258);
+            OSPanic("OS.c", 0x47e, messages + 0x2a8);
+            break;
+        }
+        switch (*(unsigned char *)0x8000315d) {
+        case 0x80: break;
+        case 0x81:
+            OSReport(messages + 0x2c0);
+            OSPanic("OS.c", 0x490, messages + 0x2a8);
+            break;
+        }
+        DVDInit();
+        if (__OSIsGcam)
+            *(unsigned short *)0x800030e6 = 0x9000;
+        else if (!*(unsigned short *)0x800030e6) {
+            DCInvalidateRange(params + 0x20, 32);
+            DVDInquiryAsync(params + 0x40, params + 0x20, InquiryCallback);
+        }
+        if ((__OSInIPL ? 0x40 : *(unsigned char *)0x80003184) == 0x80 && !__OSInReboot && !__DVDCheckDevice())
+            OSReturnToMenu();
+    }
+    if (!__OSInIPL && !__OSInNandBoot) __OSInitPlayTime();
+    if (!__OSInIPL && !__OSInNandBoot && !__OSInReboot) __OSStartPlayRecord();
 }
 
 void __OSDBIntegrator(void)
@@ -2362,6 +2539,102 @@ OSErrorHandler OSSetErrorHandler(unsigned short error, OSErrorHandler handler)
     OSRestoreInterrupts(enabled);
     return old;
 }
+
+void __OSUnhandledException(unsigned char error, OSContext *ctx, unsigned int dsisr, unsigned int dar)
+{
+    long long startTime;
+    long long time;
+    unsigned char* str = (unsigned char*)lbl_804B2BA0;
+    unsigned int msr;
+    unsigned int fpscr;
+    unsigned int* field;
+    int i;
+
+    startTime = OSGetTime();
+    if ((ctx->srr1 & 2) == 0) {
+        OSReport((char*)str + 0x5c, (int)error);
+        goto end;
+    }
+    if (error == 6 && (ctx->srr1 & 0x100000) && __OSErrorTable[16] != 0) {
+        error = 16;
+        msr = PPCMfmsr();
+        PPCMtmsr(msr | 0x2000);
+        if (*(OSContext **)0x800000D8 != 0) {
+            OSSaveFPUContext((int)*(OSContext **)0x800000D8, 0);
+            fpscr = PPCMffpscr();
+            PPCMtfpscr((fpscr & (0x60000000 - 0x701)) | (__OSFpscrEnableBits & 0xF8));
+        }
+        PPCMtmsr(msr);
+
+        if (*(OSContext **)0x800000D8 == ctx) {
+            OSDisableScheduler();
+            __OSErrorTable[16]((unsigned char)error, (void*)ctx, dsisr, dar);
+            field = (unsigned int*)((char*)ctx + 0x19c);
+            *field &= ~0x900;
+            *(OSContext **)0x800000D8 = 0;
+            field = (unsigned int*)((char*)ctx + 0x194);
+            *field &= ~0xE;
+            OSEnableScheduler();
+            __OSReschedule();
+        } else {
+            field = (unsigned int*)((char*)ctx + 0x19c);
+            *field &= ~0x900;
+            *(OSContext **)0x800000D8 = 0;
+        }
+        OSLoadContext((unsigned int*)ctx);
+    }
+
+    if (__OSErrorTable[error] != 0) {
+        OSDisableScheduler();
+        __OSErrorTable[error]((unsigned char)error, (void*)ctx, dsisr, dar);
+        OSEnableScheduler();
+        __OSReschedule();
+        OSLoadContext((unsigned int*)ctx);
+    } else {
+        if (error == 8) {
+            OSLoadContext((unsigned int*)ctx);
+        }
+    }
+
+    OSReport((char*)str + 0x7c, (int)error);
+    OSReport("\n");
+    OSDumpContext(ctx);
+    OSReport((char*)str + 0x94, dsisr, dar);
+    time = OSGetTime();
+    OSReport((char*)str + 0xc8, (unsigned int)(time >> 32), (unsigned int)time);
+
+    if ((unsigned int)error <= 0xf) {
+        i = error;
+        switch (i) {
+        case 6:
+            OSReport((char*)str + 0xd8, ctx->srr1, dar);
+            break;
+        case 7:
+            OSReport((char*)str + 0x138, ctx->srr1);
+            break;
+        case 9:
+            OSReport((char*)str + 0x184, ctx->srr1, dar);
+            break;
+        case 4:
+            OSReport((char*)str + 0x1e8, ctx->srr1, dar);
+            break;
+        default:
+            OSReport("\n");
+            break;
+        }
+    } else {
+        OSReport("\n");
+    }
+
+    OSReport((char*)str + 0x248, *(unsigned short*)0xCC005030, *(unsigned short*)0xCC005032);
+    OSReport((char*)str + 0x268, *(unsigned short*)0xCC005020, *(unsigned short*)0xCC005022);
+    OSReport((char*)str + 0x288, *(unsigned int*)0xCD006014);
+    OSReport((char*)str + 0x2a4, __OSLastInterrupt, __OSLastInterruptSrr0, __OSLastInterruptTime);
+    PPCHalt();
+end:
+    (void)startTime;
+}
+
 #pragma pop
 extern void* memset(void*, int, unsigned long);
 extern unsigned long strlen(const char*);
@@ -2546,6 +2819,63 @@ int __OSBootDol(int arg1, unsigned int arg2, char **argv)
     nargv[argc + 1] = 0;
     __OSBootDolSimple(-1, arg2, start, (const char **)nargv, argc + 1, end);
     return 0;
+}
+
+char *OSGetFontTexel(const char *, void *, int, int, int *);
+void ScreenReport(unsigned char *fb, int width, int height, unsigned char *color, int left, int y, int step, const char *str)
+{
+    unsigned int tex[72];
+    int advance;
+    int bottom = height - 24, right = width - 48;
+    unsigned char *dst;
+    int x;
+    unsigned int i, j;
+
+next:
+    if (bottom >= y) {
+        dst = fb + 2 * (left + y * width);
+        x = left;
+        while (*str) {
+            if (*str == '\n') {
+                y += step;
+                str++;
+                goto next;
+            }
+            if (right < x) {
+                y += step;
+                goto next;
+            }
+            for (i = 0; i < 24; i++) {
+                unsigned int offset = (i & 7) + (i >> 3) * 24;
+                tex[offset + 0] = 0;
+                tex[offset + 8] = 0;
+                tex[offset + 16] = 0;
+            }
+            str = OSGetFontTexel(str, tex, 0, 6, &advance);
+            for (i = 0; i < 24; i++) {
+                unsigned int offset = (i & 7) + (i >> 3) * 24;
+                for (j = 0; j < 24; j++) {
+                    int intensity = (tex[offset + (j & ~7)] >> ((7 - (j & 7)) * 4)) & 15;
+                    if (intensity) {
+                        unsigned char luma = color[0];
+                        int index = 2 * (j + i * width);
+                        dst[index] = 16 + luma * 239 * intensity / 255 / 15;
+                        if ((x + j) & 1) {
+                            int a = color[1], b = color[2];
+                            dst[index - 1] = a;
+                            dst[index + 1] = b;
+                        } else {
+                            int a = color[2], b = color[1];
+                            dst[index - 1] = a;
+                            dst[index + 1] = b;
+                        }
+                    }
+                }
+            }
+            x += advance;
+            dst += advance * 2;
+        }
+    }
 }
 
 #pragma global_optimizer off
@@ -2749,8 +3079,8 @@ unsigned int ReadFont(void* font, int sjis)
     unsigned char* p;
     unsigned char* src;
     unsigned char* dst;
-    unsigned int size;
-    unsigned int n;
+    int size;
+    int n;
     unsigned int w, ch, sheetSize, bpp;
     unsigned int offset;
 
@@ -2761,8 +3091,8 @@ unsigned int ReadFont(void* font, int sjis)
         while (size > 0) {
             n = size > 0x100 ? 0x100 : size;
             size -= n;
-            if (!__OSReadROM(p, n, (unsigned int)src))
-                return 0;
+            if (__OSReadROM(p, n, (unsigned int)src) == 0)
+                goto fail;
             src += n;
             p += n;
         }
@@ -2773,8 +3103,8 @@ unsigned int ReadFont(void* font, int sjis)
         while (size > 0) {
             n = size > 0x100 ? 0x100 : size;
             size -= n;
-            if (!__OSReadROM(p, n, (unsigned int)src))
-                return 0;
+            if (__OSReadROM(p, n, (unsigned int)src) == 0)
+                goto fail;
             src += n;
             p += n;
         }
@@ -2793,11 +3123,13 @@ unsigned int ReadFont(void* font, int sjis)
         bpp = lbl_8055EF2E;
         offset = GetFontCode(1, 0x54);
         ((unsigned short*)dst)[offset * 4 + 0] = w;
-        ((unsigned short*)dst)[offset * 4 + 1] = ch;
-        ((unsigned short*)dst)[offset * 4 + 2] = sheetSize;
-        ((unsigned short*)dst)[offset * 4 + 3] = bpp;
+        ((unsigned short*)dst)[offset * 4 + 2] = ch;
+        ((unsigned short*)dst)[offset * 4 + 4] = sheetSize;
+        ((unsigned short*)dst)[offset * 4 + 6] = bpp;
     }
     return 1;
+fail:
+    return 0;
 }
 
 typedef struct OSFontHeader OSFontHeader;
@@ -3385,6 +3717,116 @@ unsigned int __OSUnmaskInterrupts(unsigned int requested)
     OSRestoreInterrupts(enabled);
     return old;
 }
+
+void __OSDispatchInterrupt(unsigned char exception, OSContext* context)
+{
+    unsigned int cause;
+    unsigned int mask;
+    unsigned int pend;
+    unsigned int emu;
+    unsigned int prio;
+    void (*handler)(short, void*);
+    extern unsigned short InterruptPrioTable_804B3A40[];
+
+    cause = ((volatile unsigned int*)0xCC000000)[0x3000 / 4];
+    mask = ((volatile unsigned int*)0xCC000000)[0x3004 / 4];
+    cause &= ~0x8000;
+    if (cause == 0 || (cause & mask) == 0) {
+        OSLoadContext((unsigned int*)context);
+    }
+
+    emu = 0;
+    if (cause & 0x800000) {
+        unsigned short reg = *(volatile unsigned short*)0xCC00401E;
+        if (reg & 1)
+            emu |= 0x80000000;
+        if (reg & 2)
+            emu |= 0x40000000;
+        if (reg & 4)
+            emu |= 0x20000000;
+        if (reg & 8)
+            emu |= 0x10000000;
+        if (reg & 0x10)
+            emu |= 0x08000000;
+    }
+    if (cause & 0x04000000) {
+        unsigned short reg = *(volatile unsigned short*)0xCC00500A;
+        if (reg & 8)
+            emu |= 0x04000000;
+        if (reg & 0x20)
+            emu |= 0x02000000;
+        if (reg & 0x80)
+            emu |= 0x01000000;
+    }
+    if ((cause & 0x02000000) && (*(volatile unsigned int*)0xCD006C00 & 8))
+        emu |= 0x00800000;
+    if (cause & 0x01000000) {
+        unsigned int reg = *(volatile unsigned int*)0xCD006800;
+        if (reg & 2)
+            emu |= 0x00400000;
+        if (reg & 8)
+            emu |= 0x00200000;
+        if (reg & 0x800)
+            emu |= 0x00100000;
+        reg = *(volatile unsigned int*)0xCD006814;
+        if (reg & 2)
+            emu |= 0x00080000;
+        if (reg & 8)
+            emu |= 0x00040000;
+        if (reg & 0x800)
+            emu |= 0x00020000;
+        reg = *(volatile unsigned int*)0xCD006828;
+        if (reg & 2)
+            emu |= 0x00010000;
+        if (reg & 8)
+            emu |= 0x00008000;
+    }
+    if (cause & 0x00002000)
+        emu |= 0x20;
+    if (cause & 0x00001000)
+        emu |= 0x40;
+    if (cause & 0x00000800)
+        emu |= 0x1000;
+    if (cause & 0x00000400)
+        emu |= 0x2000;
+    if (cause & 0x00000200)
+        emu |= 0x80;
+    if (cause & 0x00000008)
+        emu |= 0x800;
+    if (cause & 0x00000004)
+        emu |= 0x400;
+    if (cause & 0x00000002)
+        emu |= 0x200;
+    if (cause & 0x00100000)
+        emu |= 0x4000;
+    if (cause & 0x00000001)
+        emu |= 0x100;
+    if (cause & 0x00004000)
+        emu |= 0x10;
+
+    pend = emu & ~(*(unsigned int*)0x800000C4 | *(unsigned int*)0x800000C8);
+    if (pend != 0) {
+        short* prioTable = (short*)&InterruptPrioTable_804B3A40;
+        while (!(pend & *prioTable))
+            prioTable++;
+        prio = 31 - __cntlzw(pend & *prioTable);
+        handler = InterruptHandlerTable_80557DB0[prio];
+        if (handler != 0) {
+            if (prio > 4) {
+                __OSLastInterrupt = prio;
+                __OSLastInterruptTime = OSGetTime();
+                __OSLastInterruptSrr0 = context->srr0;
+            }
+            OSDisableScheduler();
+            handler(prio, context);
+            OSEnableScheduler();
+            __OSReschedule();
+            OSLoadContext((unsigned int*)context);
+        }
+    }
+    OSLoadContext((unsigned int*)context);
+}
+
 #pragma optimize_for_size off
 void __OSModuleInit(void)
 {
@@ -4692,3 +5134,31 @@ typedef struct DecodeSrc {
     unsigned char *srcBase;
     unsigned char *srcPtr;
 } DecodeSrc;
+
+typedef struct FatalParam_Halt {
+    unsigned char fg[4];
+    unsigned char bg[4];
+    char *msg;
+} FatalParam_Halt;
+extern FatalParam_Halt FatalParam_804F1088;
+
+typedef struct HaltYUV {
+    unsigned char y, cb, cr, pad;
+} HaltYUV;
+
+static inline HaltYUV Halt_ToYUV(const unsigned char *c)
+{
+    HaltYUV out;
+    float y = 0.257f * c[0] + 0.504f * c[2] + 0.098f * c[1] + 16.0f + 0.5f;
+    float cb = -0.148f * c[0] - 0.291f * c[2] + 0.439f * c[1] + 128.0f + 0.5f;
+    float cr = 0.439f * c[0] - 0.368f * c[2] - 0.071f * c[1] + 128.0f + 0.5f;
+
+    if (y > 235.0f) y = 235.0f; else if (y < 16.0f) y = 16.0f;
+    if (cb > 240.0f) cb = 240.0f; else if (cb < 16.0f) cb = 16.0f;
+    if (cr > 240.0f) cr = 240.0f; else if (cr < 16.0f) cr = 16.0f;
+    out.y = (unsigned char)(int)y;
+    out.cb = (unsigned char)(int)cb;
+    out.cr = (unsigned char)(int)cr;
+    out.pad = 0;
+    return out;
+}
