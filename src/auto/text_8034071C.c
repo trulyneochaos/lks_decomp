@@ -16,7 +16,7 @@ extern int lbl_8048EDB0[];
 extern int lbl_8048EDC8[];
 extern float lbl_804E6D80[];
 extern char lbl_80557C68;
-extern char lbl_80556DD8;
+extern float lbl_80556DD8;
 extern char lbl_804D846C[];
 extern char lbl_8048EDFC[];
 extern float lbl_8055E700, lbl_8055E704, lbl_8055E708, lbl_8055E70C, lbl_8055E710;
@@ -45,6 +45,7 @@ void fn_8034071C(Obj *self)
     int idx;
     int obj;
     Vec4 v;
+    int t;
 
     ids[0] = lbl_8048EDB0[0];
     ids[1] = lbl_8048EDB0[1];
@@ -58,7 +59,7 @@ void fn_8034071C(Obj *self)
             continue;
         switch (self->state) {
         case 1:
-            fn_80164D88(obj, 0, &lbl_80556DD8, 1, lbl_8055E700);
+            fn_80164D88(obj, 0, lbl_80556DD8, 1, lbl_8055E700);
             self->state = 2;
             if (ids[i] == 0x7e) {
                 if (!lbl_80557C68) {
@@ -113,33 +114,33 @@ void fn_8034071C(Obj *self)
                     lbl_804E6D80[0x45] = lbl_8055E70C;
                     __register_global_object(lbl_804E6D80 + 0x42, dtor_8005CB14, lbl_804E6D80 + 27);
                     lbl_80557C68 = 1;
-                }
-                memset(used, 0, 10);
-                for (j = 0; j < 10; j++) {
-                    sprintf((char *)&v, lbl_8048EDFC, j);
-                    if (lbl_804D846C[0x3c] == 0 && j >= 6) {
-                        fn_80164BD8((void *)obj, 0, (char *)&v);
-                    } else {
-                        if (j < 6) {
-                            idx = fn_8012EDDC() % 6;
+                    memset(used, 0, 10);
+                    for (j = 0; j < 10; j++) {
+                        sprintf((char *)&v, lbl_8048EDFC, j);
+                        if (lbl_804D846C[0x3c] == 0 && j >= 6) {
+                            fn_80164BD8((void *)obj, 0, (char *)&v);
                         } else {
-                            idx = fn_8012EDDC() % 4 + 6;
-                        }
-                        while (used[idx] != 0) {
                             if (j < 6) {
                                 idx = fn_8012EDDC() % 6;
                             } else {
                                 idx = fn_8012EDDC() % 4 + 6;
                             }
+                            while (used[idx] != 0) {
+                                if (j < 6) {
+                                    idx = fn_8012EDDC() % 6;
+                                } else {
+                                    idx = fn_8012EDDC() % 4 + 6;
+                                }
+                            }
+                            v = *(Vec4 *)(lbl_804E6D80 + 0x1e + idx * 4);
+                            t = fn_8012EDDC();
+                            v.y = v.y + ((float)(t % (unsigned int)(int)(v.x - v.w)) - 88.0f);
+                            t = fn_8012EDDC();
+                            v.x = v.x + ((float)(t % (unsigned int)(int)(v.z - v.y)) - 88.0f);
+                            v.w = lbl_8055E730;
+                            fn_80164F58((void *)obj, &v, (char *)&v);
+                            used[idx] = 1;
                         }
-                        v = *(Vec4 *)(lbl_804E6D80 + 0x1e + idx * 4);
-                        fn_8012EDDC();
-                        v.y = v.y + ((float)(fn_8012EDDC() % (unsigned int)(int)(v.x - v.w)) - 88.0f);
-                        fn_8012EDDC();
-                        v.x = v.x + ((float)(fn_8012EDDC() % (unsigned int)(int)(v.z - v.y)) - 88.0f);
-                        v.w = lbl_8055E730;
-                        fn_80164F58((void *)obj, &v, (char *)&v);
-                        used[idx] = 1;
                     }
                 }
             }
