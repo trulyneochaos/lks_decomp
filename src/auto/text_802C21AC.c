@@ -14,7 +14,7 @@ extern int fn_800683D8(void);
 extern int fn_801B6330(void);
 extern void *fn_8005631C(void *mgr, int id);
 extern int fn_8004B504(void);
-extern void fn_801CBBC4(void);
+extern void *fn_801CBBC4(void);
 extern int fn_801CC394(void *a, int b, int c);
 extern int fn_801CC000(void *a, int b, int c, int d);
 extern int fn_801CC67C(void *a, int b);
