@@ -18,7 +18,7 @@ extern "C" int fn_8024291C(void *, int);
 extern "C" void *fn_80242950(void *, void *);
 extern "C" int fn_80164BD8(void *, int, char *);
 extern "C" int fn_80191284(void *);
-extern "C" void fn_80165BB0(void *, int *);
+extern "C" void fn_80165BB0(void *, void *);
 extern "C" void fn_80092BD4(void *, void *);
 extern "C" int fn_80164F58(void *, void *, char *);
 extern "C" void fn_80166BFC(void *, int, int);
