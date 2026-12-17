@@ -31,19 +31,20 @@ typedef struct VM {
 } VM;
 
 #define STACK_POP(val) do {                                                      \
-        Var *p_ = self->unk8 - 1;                                                \
-        self->unk8 = p_;                                                         \
+        Var *p_ = self->unk8;                                                    \
+        self->unk8 = (Var *)((char *)p_ - 8);                                    \
         (val) = *p_;                                                             \
-        *(int *)self->unk8 = 0;                                                  \
-        *(int *)((char *)self->unk8 + 4) = 0;                                    \
+        p_->type = 0;                                                            \
+        p_->unk4 = 0;                                                            \
     } while (0)
 
 #define STACK_PUSH(val) do {                                                     \
         Var *q_ = self->unk8;                                                    \
-        *q_ = (val);                                                             \
+        q_->type = 3;                                                            \
+        q_->unk4 = (int)(val);                                                   \
         self->unk8 = q_ + 1;                                                     \
         {                                                                        \
-            int n_ = self->unk8 - self->unk0;                                    \
+            int n_ = (int)(self->unk8 - self->unk0);                             \
             if (self->unk154 < n_)                                               \
                 self->unk154 = n_;                                               \
         }                                                                        \
