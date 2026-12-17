@@ -11,6 +11,46 @@ typedef struct Pango {
     f32 x, y, z, w;
 } Pango;
 
+typedef struct Pango2 {
+    f32 x, y, z, w, x2, y2, z2, w2;
+} Pango2;
+
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf __attribute__((mode(V2SF)));
+#pragma pop
+
+static inline void PSVECAddPair(f32 *dst, f32 x, f32 y, f32 z, f32 s)
+{
+    v2sf a;
+    v2sf b;
+    v2sf c;
+    f32 *d = dst;
+
+    a = *(v2sf *)&x;
+    a = a * s;
+    *(v2sf *)&d[0] = *(v2sf *)&d[0] + a;
+    b = *(v2sf *)&z;
+    b = b * s;
+    c = *(v2sf *)&d[0];
+    c = *(v2sf *)&d[0];
+}
+
+static inline void fn_800A17BC_sub(f32 *dst, const f32 *v, f32 s)
+{
+    volatile v2sf tmp;
+    v2sf a, b;
+
+    *(v2sf *)&tmp = *(const v2sf *)&v[0];
+    *(v2sf *)&tmp = *(const v2sf *)&tmp * s;
+    a = *(const v2sf *)&dst[0];
+    *(v2sf *)&dst[0] = a + *(const v2sf *)&tmp;
+    b = *(const v2sf *)&v[2];
+    b = b * s;
+    *(v2sf *)&dst[2] = *(const v2sf *)&dst[2] + b;
+}
+
 
 typedef struct Obj800A17BC {
     u8 unk0[4];
@@ -55,13 +95,13 @@ void fn_800A17BC(Obj800A17BC *self, Vec *in, f32 val, f32 unused)
     s32 i;
 
     if (self->unk4) {
-        f32 *p1 = (f32 *)((u8 *)self + 0x3c);
-        f32 *p2 = (f32 *)((u8 *)self + 0x64);
+        Pango *p1 = (Pango *)(self->unk3C);
+        Pango *p2 = (Pango *)(self->unk64);
         for (i = 0; i <= self->unk8; i++) {
-            fn_800A0C30(p1);
-            fn_800A0C30(p2);
-            p1 += 0x20;
-            p2 += 0x20;
+            fn_800A0C30((f32 *)p1);
+            fn_800A0C30((f32 *)p2);
+            p1++;
+            p2++;
         }
     }
     if (val > lbl_80559218) {
@@ -135,13 +175,13 @@ void fn_800A17BC(Obj800A17BC *self, Vec *in, f32 val, f32 unused)
         }
     }
     {
-        f32 *p1 = (f32 *)((u8 *)self + 0xbc);
-        f32 *p2 = (f32 *)((u8 *)self + 0xe4);
+        Pango *p1 = (Pango *)((u8 *)self + 0xbc);
+        Pango *p2 = (Pango *)((u8 *)self + 0xe4);
         for (i = 1; i <= self->unk8; i++) {
             fn_800A0C90(p1, in, lbl_80559234, lbl_80559238);
             fn_800A0C90(p2, in, lbl_80559234, lbl_80559238);
-            p1 += 0x20;
-            p2 += 0x20;
+            p1++;
+            p2++;
         }
     }
     for (i = 0; i < 4; i++) {
@@ -173,22 +213,16 @@ void fn_800A17BC(Obj800A17BC *self, Vec *in, f32 val, f32 unused)
         }
     }
     if (self->unk8 >= 0) {
-        f32 *p1 = (f32 *)((u8 *)self + 0x3c);
-        f32 *p2 = (f32 *)((u8 *)self + 0x64);
-        f32 *p3 = (f32 *)((u8 *)self + 0x0c);
+        Pango *p1 = (Pango *)((u8 *)self + 0x3c);
+        Pango *p2 = (Pango *)((u8 *)self + 0x64);
+        u8 *p3 = (u8 *)self + 0x0c;
         for (i = 0; i <= self->unk8; i++) {
-            Vec t;
             fn_800A0C4C((u8 *)p1);
             fn_800A0C4C((u8 *)p2);
-            t.x = p3[0];
-            t.y = p3[1];
-            t.z = p3[2];
-            p3[0] = t.x;
-            p3[1] = t.y;
-            p3[2] = t.z;
-            p1 += 0x2c;
-            p2 += 0x2c;
-            p3 += 0x2c;
+            *(Pango *)p3 = *(Pango *)((u8 *)p1 + 4);
+            p1++;
+            p2++;
+            p3 += 0x80;
         }
     }
 }
