@@ -25,7 +25,7 @@ extern unsigned int fn_80072160(char*, float);
 
 #define CHECK_ARG(v, field, kind, slot, ret) \
     if (*(int*)(p + field) == kind) { \
-        v = *(int*)(p + slot); \
+        v = *(void**)(p + slot); \
     } else { \
         const char** q = lbl_804734A0; \
         const char* names[4]; \
