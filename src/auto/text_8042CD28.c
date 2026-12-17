@@ -3310,6 +3310,7 @@ typedef struct _THPFileInfo {
 } THPFileInfo;
 extern THPFileInfo* __THPInfo;
 void __THPHuffDecodeDCTCompY();
+void __THPHuffDecodeDCTCompU(THPFileInfo *, s16 *);
 void __THPHuffDecodeDCTCompV(THPFileInfo *info, s16 *dst);
 extern int __cntlzw(unsigned int);
 extern const u8 __THPJpegNaturalOrder_80495928[80];
