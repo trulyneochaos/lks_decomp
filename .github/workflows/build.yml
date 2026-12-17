@@ -27,6 +27,7 @@ jobs:
     steps:
       # Checkout the repository
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -34,27 +35,34 @@ jobs:
 
       # Set Git config
       - name: Git config
+        id: git-config
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       # Normalize file mod times
       - name: Restore timestamps
+        id: restore-timestamps
         run: |
           uv run https://raw.githubusercontent.com/MestreLion/git-tools/refs/tags/v2022.12/git-restore-mtime \
               --merge --commit-time
 
       # Copy the original files to the workspace
       - name: Prepare
+        id: prepare
         run: cp -a /orig .
 
       # Build the project
       - name: Build
+        id: mwcc-build
+        shell: bash
         run: |
-          python configure.py --map --version ${{ matrix.version }} \
-              --binutils /binutils --compilers /compilers
-          ninja all_source progress build/${{ matrix.version }}/report.json
+          set -o pipefail
+          (python configure.py --map --version ${{ matrix.version }} \
+              --binutils /binutils --compilers /compilers &&
+           ninja all_source progress build/${{ matrix.version }}/report.json) 2>&1 | tee mwcc-build.log
 
       # Upload map files
       - name: Upload map
+        id: map-upload
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.version }}_maps
@@ -62,6 +70,7 @@ jobs:
 
       # Upload progress report
       - name: Upload report
+        id: progress-upload
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.version }}_report
@@ -70,6 +79,7 @@ jobs:
       # Run tests and compare against an immutable historical snapshot.
       # The baseline is regenerated when checker semantics change.
       - name: Test Clang audit
+        id: abi-tests
         run: uv run --no-project --with libclang==18.1.1 python tools/test_abi_check.py -v
 
       - name: Restore ABI baseline
@@ -80,6 +90,7 @@ jobs:
           key: abi-v2-${{ matrix.version }}-0f78586a715559daced394cc62a88ee746b77d1f-${{ hashFiles('tools/abi_check.py') }}-clang18.1.1
 
       - name: Checkout historical ABI baseline
+        id: abi-baseline-checkout
         if: steps.abi-baseline.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
@@ -89,6 +100,7 @@ jobs:
           persist-credentials: false
 
       - name: Generate historical ABI baseline
+        id: abi-baseline-generate
         if: steps.abi-baseline.outputs.cache-hit != 'true'
         working-directory: .abi-baseline
         run: |
@@ -101,7 +113,12 @@ jobs:
 
       # Source-semantic audit has its own debt baseline. It does not reset ABI debt.
       - name: Test Clang source audit
+        id: source-tests
         run: uv run --no-project --with libclang==18.1.1 python tools/test_source_check.py -v
+
+      - name: Test Clopus report
+        id: report-tests
+        run: python tools/test_clopus_report.py -v
 
       - name: Restore source audit baseline
         id: source-baseline
@@ -111,6 +128,7 @@ jobs:
           key: source-v1-${{ matrix.version }}-7b3b3d756692ef0d8353caac54ae71c81f518fa7-${{ hashFiles('tools/source_check.py', 'tools/abi_check.py') }}-clang18.1.1
 
       - name: Checkout historical source baseline
+        id: source-baseline-checkout
         if: steps.source-baseline.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
@@ -120,6 +138,7 @@ jobs:
           persist-credentials: false
 
       - name: Generate source audit baseline
+        id: source-baseline-generate
         if: steps.source-baseline.outputs.cache-hit != 'true'
         working-directory: .source-baseline
         run: |
@@ -136,6 +155,7 @@ jobs:
           uv run --no-project --with libclang==18.1.1 python tools/abi_check.py --baseline abi-baseline.json --strict
 
       - name: Upload ABI report
+        id: abi-upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -146,11 +166,13 @@ jobs:
           if-no-files-found: warn
 
       - name: Clang source zero-debt gate
+        id: source-gate
         # Still produce the source report when the ABI gate rejects a change.
         if: ${{ !cancelled() && (success() || steps.abi-gate.outcome == 'failure') }}
         run: uv run --no-project --with libclang==18.1.1 python tools/source_check.py --baseline source-baseline.json --strict
 
       - name: Upload source audit report
+        id: source-upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -158,6 +180,40 @@ jobs:
           path: |
             source-report.json
             source-baseline.json
+          if-no-files-found: warn
+
+      # Always produce an agent-readable reason report, even after a failed gate.
+      - name: Generate Clopus failure report
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        env:
+          CLOPUS_CHECKOUT: ${{ steps.checkout.outcome }}
+          CLOPUS_GIT_CONFIG: ${{ steps.git-config.outcome }}
+          CLOPUS_RESTORE_TIMESTAMPS: ${{ steps.restore-timestamps.outcome }}
+          CLOPUS_PREPARE: ${{ steps.prepare.outcome }}
+          CLOPUS_MAP_UPLOAD: ${{ steps.map-upload.outcome }}
+          CLOPUS_PROGRESS_UPLOAD: ${{ steps.progress-upload.outcome }}
+          CLOPUS_ABI_UPLOAD: ${{ steps.abi-upload.outcome }}
+          CLOPUS_SOURCE_UPLOAD: ${{ steps.source-upload.outcome }}
+          CLOPUS_MWCC_BUILD: ${{ steps.mwcc-build.outcome }}
+          CLOPUS_ABI_TESTS: ${{ steps.abi-tests.outcome }}
+          CLOPUS_ABI_CACHE: ${{ steps.abi-baseline.outcome }}
+          CLOPUS_ABI_CHECKOUT: ${{ steps.abi-baseline-checkout.outcome }}
+          CLOPUS_ABI_BASELINE: ${{ steps.abi-baseline-generate.outcome }}
+          CLOPUS_SOURCE_TESTS: ${{ steps.source-tests.outcome }}
+          CLOPUS_REPORT_TESTS: ${{ steps.report-tests.outcome }}
+          CLOPUS_SOURCE_CACHE: ${{ steps.source-baseline.outcome }}
+          CLOPUS_SOURCE_CHECKOUT: ${{ steps.source-baseline-checkout.outcome }}
+          CLOPUS_SOURCE_BASELINE: ${{ steps.source-baseline-generate.outcome }}
+          CLOPUS_ABI_GATE: ${{ steps.abi-gate.outcome }}
+          CLOPUS_SOURCE_GATE: ${{ steps.source-gate.outcome }}
+        run: python tools/clopus_report.py
+
+      - name: Upload Clopus failure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_clopus_report
+          path: clopus-report/
           if-no-files-found: warn
 
 

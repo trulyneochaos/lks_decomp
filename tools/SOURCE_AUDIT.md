@@ -77,3 +77,20 @@ intentional).
   source change; a checksum using original fallback objects is not proof that
   reconstructed functions match. Add native sanitizer harnesses only for
   audited, independently testable functions.
+
+## Manager Clopus: failure report
+
+Each Build run produces a Markdown job summary and an artifact named
+`RO3EXJ_clopus_report` (when checkout succeeded). Download with:
+
+```sh
+gh run download RUN_ID -n RO3EXJ_clopus_report
+```
+
+Read `clopus-report.json` first: it contains the actual CI stage outcomes,
+all currently blocking ABI symbols with conflicting signatures/locations,
+all blocking source findings with caller/callee evidence, coverage regression
+units and a bounded compiler diagnostic excerpt when MWCC fails. The Markdown
+summary and Actions annotations show selected examples without flooding logs.
+Use the original ABI/source artifacts for full report-only candidates. The
+reporter runs after failed gates and does not modify or suppress their exit codes.
