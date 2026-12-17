@@ -10,6 +10,7 @@ extern float lbl_805574C0;
 extern const float lbl_8055F7CC;
 extern float kp_acc_horizon_pw;
 extern float lbl_8055F7C0;
+extern float lbl_8055F7C4;
 
 
 extern int WPADRead(int chan, void *buf);
@@ -3475,7 +3476,9 @@ void fn_80429D50(unsigned char *self, unsigned char *data)
         limit = -limit;
         if (v < limit) goto clamp1;
     } else {
-        if (v > limit) goto clamp1;
+        if (!(v > limit)) goto inside1;
+        goto clamp1;
+inside1: ;
     }
     limit = v;
 clamp1:
@@ -3486,7 +3489,9 @@ clamp1:
         limit = -limit;
         if (v < limit) goto clamp2;
     } else {
-        if (v > limit) goto clamp2;
+        if (!(v > limit)) goto inside2;
+        goto clamp2;
+inside2: ;
     }
     limit = v;
 clamp2:
@@ -3497,7 +3502,9 @@ clamp2:
         limit = -limit;
         if (v < limit) goto clamp3;
     } else {
-        if (v > limit) goto clamp3;
+        if (!(v > limit)) goto inside3;
+        goto clamp3;
+inside3: ;
     }
     limit = v;
 clamp3:
@@ -3523,7 +3530,9 @@ clamp3:
         limit = -limit;
         if (v < limit) goto clamp4;
     } else {
-        if (v > limit) goto clamp4;
+        if (!(v > limit)) goto inside4;
+        goto clamp4;
+inside4: ;
     }
     limit = v;
 clamp4:
@@ -3534,7 +3543,9 @@ clamp4:
         limit = -limit;
         if (v < limit) goto clamp5;
     } else {
-        if (v > limit) goto clamp5;
+        if (!(v > limit)) goto inside5;
+        goto clamp5;
+inside5: ;
     }
     limit = v;
 clamp5:
@@ -3545,7 +3556,9 @@ clamp5:
         limit = -limit;
         if (v < limit) goto clamp6;
     } else {
-        if (v > limit) goto clamp6;
+        if (!(v > limit)) goto inside6;
+        goto clamp6;
+inside6: ;
     }
     limit = v;
 clamp6:
