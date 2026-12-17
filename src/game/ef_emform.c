@@ -27,7 +27,9 @@ int *fn_8034B4DC(int unused, unsigned int idx)
     case 8:
     case 9:
     case 10:
+    default:
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048F684, 0x41, lbl_8048F684 + 0xe);
+        break;
     }
     return 0;
 }
