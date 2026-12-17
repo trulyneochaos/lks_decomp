@@ -39,28 +39,33 @@ typedef struct {
 } Pair;
 extern int fn_801B7460(Pair *, Pair *);
 extern void qsort(void *, int, int, void *);
+#define alloca __builtin_alloca
 
 void fn_801B748C(char *self)
 {
     unsigned char n;
     int i;
     int j;
-    Pair tbl[256];
-    void *a;
-    void *b;
+    Pair tbl[64];
+    void *p_ret1;
+    void *p_ret2;
     char *name;
-    int kind;
     int found;
-    int flag;
     int rv;
     float fv;
+    int flag;
+    int k;
+    char buf[0x1b8];
+    float vec[12];
 
-    a = (void *)fn_80059AB4();
-    b = (void *)fn_802BC3A8();
+    p_ret1 = (void *)fn_80059AB4();
+    p_ret2 = (void *)fn_802BC3A8();
     n = fn_8008234C((const unsigned char *)self);
     for (i = 0; i < n; i++) {
+        tbl[i].p = p_ret1;
         tbl[i].q = self + 0xa28 + i * 0x1c;
     }
+    qsort(tbl, n, 8, (void *)fn_801B7460);
     for (j = 0; j < n; j++) {
         Pair *slot = &tbl[j];
         name = slot->q + 3;
@@ -107,9 +112,34 @@ void fn_801B748C(char *self)
                 if (fn_80090AD4(lbl_804718A4 + 0x33, name) == 0) {
                     flag = 1;
                     fn_801B4544();
-                    rv = ((int *)lbl_804A54C0)[(fn_801B6320((void *)fn_801B4544()) == 8) ? 0 : 0];
+                    rv = (int)fn_8014544();
+                    if (fn_801B6320((void *)fn_801B4544()) == 8) {
+                        k = 1;
+                    } else {
+                        k = 0;
+                    }
+                    rv = ((int *)lbl_804A54C0)[k * 0x40 + 0];
                 }
             }
+        }
+        if (found == 1) {
+            fn_801B79F0(self, (char *)slot);
+        } else if (found == 2) {
+            void *o;
+            fn_802C3EE0(buf + 0);
+            if (*(short *)(slot->q + 0xa) == lbl_8055AA38) {
+                o = fn_80153EB4((void *)fn_8015371C(), *(short *)(slot->q + 8));
+                ((void (*)(void *, void *))(*(void ***)o)[12])(o, vec);
+                fn_802C5318(buf + 0, vec);
+                fn_802C52B4(buf + 0, *(short *)(slot->q + 0xa), (void *)rv);
+                fn_802C4BBC(buf + 0, 0);
+                __destroy_arr(buf + 0x11c, (void *)dtor_8004B794, 4, 1);
+                dtor_801B6E84(buf + 0x90, 0);
+            }
+        } else if (found == 3) {
+            fn_802B657C((void *)rv, 1.0f, 1.0f);
+        } else {
+            fn_802B657C((void *)rv, fv, lbl_8055B958);
         }
     }
 }
