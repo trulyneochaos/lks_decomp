@@ -49,7 +49,7 @@ extern int EXIDeselect(int chan);
 extern int EXIUnlock(int chan);
 extern int EXILock(int chan, int dev, void* callback);
 extern void GXAbortFrame(void);
-extern int Halt(void*);
+extern void Halt(void);
 
 // --- auto/text_80397E00.c
 typedef struct OSCtxFPU { unsigned int gpr[32]; } OSCtxFPU;
