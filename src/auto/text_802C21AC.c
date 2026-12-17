@@ -31,7 +31,7 @@ extern int fn_800B4A88(void);
 extern int fn_800B48F0(void);
 extern void fn_802C1700(void *self, int a);
 extern void *fn_80079C94(void *p, int a);
-extern void *fn_80169180(void);
+extern char *fn_80169180(void);
 extern void fn_802124EC(void *p, int a);
 extern void fn_80212668(void *p, float f);
 extern int fn_80166CB8(void *p, int a);
