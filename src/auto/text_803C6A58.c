@@ -35,9 +35,8 @@ typedef struct Ctx {
     u8 pad_000[0x200];
     u32 slots[0x20];
     u32 pad_280[2];
-    u32 val;
     u32 p288;
-    u32 pad_28c[3];
+    u32 pad_28c[2];
     u32 p298;
     u32 p29c;
     u32 p2a0;
