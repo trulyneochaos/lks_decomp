@@ -50,8 +50,8 @@ static inline int check_B0CC(u32 self, int line, const char *msg)
         if ((u32)((self & 0x3fffc000) + 0x20000000) != 0) a = 0;
     }
     if (a == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, msg);
-    return 0;
+        return 0;
+    return 1;
 }
 
 #pragma optimize_for_size on
