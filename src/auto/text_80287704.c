@@ -2,10 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct Unk80287704 {
     char pad0[0x7d];
-    unsigned char unk7d;
-    char pad7e;
     unsigned char unk_7f;
-    char pad80[0x38];
+    char pad7e[0x38];
+    unsigned char unk7d;
     unsigned char unk_b7;
     char padb8[5];
     unsigned char unk_bd;
