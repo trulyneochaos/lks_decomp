@@ -23,7 +23,7 @@ extern void fn_800514D4(void *, float);
 static inline int getArg(int *q, int ok, int *out, int fallback, int two)
 {
     int type = q[0];
-    if (type == 0) {
+    if (type == ok) {
         *out = q[1];
         return 1;
     } else {
