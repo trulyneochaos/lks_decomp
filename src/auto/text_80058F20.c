@@ -33,9 +33,9 @@ void fn_80058F64(char *self, float *v)
         return;
     if (*(int *)(self + 0xa0) != 1)
         return;
-    z = v[2];
-    y = v[1];
     x = v[0];
+    y = v[1];
+    z = v[2];
     *(float *)(self + 0x78) = x;
     *(float *)(self + 0x7c) = y;
     *(float *)(self + 0x80) = z;
