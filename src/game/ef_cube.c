@@ -6,7 +6,7 @@
 extern char lbl_8048F43C[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void fn_8037F898(float *, const float *);
-extern void fn_80371CB4(void *, void *, void *, void *, float *, float *);
+extern void fn_80371CB4(void *, void *, void *, void *, float *, float *, float *);
 extern unsigned short fn_8037230C(void *, float, unsigned short, char *);
 extern const float lbl_8055E880;
 extern const float lbl_8055E884;
