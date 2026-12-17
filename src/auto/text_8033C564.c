@@ -24,7 +24,7 @@ extern int strlen(const char *);
 extern void fn_801CAF1C(void *, void *, void *, int);
 extern void fn_801C2FC8(void *, void *);
 extern void fn_80164C74(void *, int, float);
-extern void fn_80164D88(void *, int, int, int, float);
+extern void fn_80164D88(void *, int, void *, int, float);
 extern void fn_801C7960(void *);
 extern void fn_801C2064(void *);
 extern void fn_80164BD8(void *, int, void *);
