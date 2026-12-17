@@ -31,15 +31,17 @@ static inline int CheckPtr(unsigned v)
     int ok = 1;
     if ((v & 0xff000000u) == 0x80000000u) ok = ok;
 }
-static inline int CheckPtrW(unsigned v)
+extern Vec3 VEC3NormV(Vec3 v);
+static inline Vec3 VEC3Norm2(Vec3 v)
 {
-    int ok = 1;
-    if (!((v & 0xff000000u) == 0x80000000u)) {
-        if (!((v & 0xff800000u) == 0x81000000u)) ok = 0;
+    float len;
+    float r;
+    len = v.x * v.x + v.y * v.y + v.z * v.z;
+    if (len >= lbl_8055EAD8) {
+        r = FrSqrt__Q24nw4r4mathFf(len);
+        v.x *= r;
+        v.y *= r;
+        v.z *= r;
     }
-    if (!ok) {
-        if (!((v & 0xf8000000u) == 0x90000000u)) ok = 0;
-        else ok = 0;
-    }
-    return ok;
+    return v;
 }
