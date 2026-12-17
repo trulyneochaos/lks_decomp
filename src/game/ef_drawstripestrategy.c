@@ -19,7 +19,7 @@ extern float lbl_8055EB54;
 extern float lbl_8055EB58, lbl_8055EB60;
 extern float lbl_804E79C0[], lbl_804E79D8[];
 extern void mtx34_rotate_vec3(float *, const float *, const float *);
-extern void PSMTXConcat(const float *, float *, float *);
+extern void PSMTXConcat(const float *, const float *, float *);
 extern void fn_8037FB6C(float *, float *, float);
 typedef struct { float x, y, z; } Vec3d;
 static inline float VEC3LenSq_impl(Vec3d v)
