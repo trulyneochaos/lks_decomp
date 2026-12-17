@@ -72,7 +72,7 @@ int fn_801EF400(int *self)
         OSReport(lbl_80473558 + 0x65);
         return 0;
     }
-    obj = fn_800EC4AC(self);
+    obj = fn_800EC4AC();
     if (obj == 0)
         return 0;
     getArg(self + 2, 0, &b, 0, 1);
