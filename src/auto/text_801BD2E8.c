@@ -47,7 +47,12 @@ void fn_801BD2E8(char *self)
     if (fn_800F2C9C(base - 0x7e0, buf) == 0)
         OSReport(lbl_80471B9D + 0x5b, lbl_80471B9D, 0x7b, lbl_804A5878, buf);
     str = fn_801BD484();
-    copy_paths(paths, (const int *)lbl_80471B58);
+    {
+        int *ps = paths;
+        const int *src = (const int *)lbl_80471B58;
+        for (i = 0; i < 7; i++)
+            ps[i] = src[i];
+    }
     names[0] = lbl_80555E98;
     names[1] = lbl_80555E9C;
     names[2] = lbl_80555EA0;
