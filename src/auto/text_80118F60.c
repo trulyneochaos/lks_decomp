@@ -51,16 +51,6 @@ public:
 };
 #pragma cplusplus reset
 
-static int subS1(char *self, int a, int b, int c)
-{
-    int t = a;
-    a = b;
-    b = t;
-    c = b;
-    fn_80394314(c, self, a);
-    return 0;
-}
-
 static void sub18F60(char *self, int a, int b)
 {
     u8 c = *(u8 *)(self + 0xec5);
