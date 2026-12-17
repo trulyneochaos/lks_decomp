@@ -63,6 +63,7 @@ struct S8033C {
 };
 
 #define CALL0(o, off) ((int (*)(void *))(*(void **)(*(char **)(o) + (off))))(o)
+#define CALLV0(o, off) ((void (*)(void *))(*(void **)(*(char **)(o) + (off))))(o)
 #define CALL1(o, off, a) ((int (*)(void *, void *))(*(void **)(*(char **)(o) + (off))))(o, a)
 
 #pragma use_lmw_stmw on
@@ -75,7 +76,9 @@ void fn_8033C564(char *arg0)
     void *r31;
     float f1 = lbl_8055E604[0];
     float f0 = lbl_8055E630[0];
-    char buf[0x258];
+    char buf[0x250];
+    float vec[4];
+    float vec2[3];
     int i;
 
     if (!fn_80166BC4(s->p78))
@@ -87,9 +90,9 @@ void fn_8033C564(char *arg0)
         return;
     fn_80169180();
     r27 = fn_80190C38();
-    r28 = fn_80190C30(s->pad + 0x18);
+    r28 = fn_80190C30(&s->p6c);
     r28 = s->p98 * r28;
-    r30 = fn_80191284(s->pad + 0x18) + r28;
+    r30 = fn_80191284(&s->p6c) + r28;
 
     switch (s->p84) {
     case 0:
@@ -118,14 +121,14 @@ void fn_8033C564(char *arg0)
         break;
     case 2:
         if (s->p94 > s->p98) {
-            if (fn_80190C30(s->pad + 0x18) == 0) {
-                fn_80271B5C(s->pad + 0x18, 0, s->p94, 1, 0, 1, 1);
+            if (fn_80190C30(&s->p6c) == 0) {
+                fn_80271B5C(&s->p6c, 0, s->p94, 1, 0, 1, 1);
             } else {
-                fn_80271B5C(s->pad + 0x18, 0, s->p94 - s->p98, 1, 0, 1, 1);
+                fn_80271B5C(&s->p6c, 0, s->p94 - s->p98, 1, 0, 1, 1);
             }
-            fn_80271F10(s->pad + 0x18, 0, 2, 1, 0, 1, 1);
+            fn_80271F10(&s->p6c, 0, 2, 1, 0, 1, 1);
         } else {
-            fn_80271B5C(s->pad + 0x18, 0, 0, 1, 0, 1, 1);
+            fn_80271B5C(&s->p6c, 0, 0, 1, 0, 1, 1);
         }
         break;
     case 3:
@@ -148,13 +151,13 @@ void fn_8033C564(char *arg0)
         {
             int x = s->p90;
             s->p90 = x + 1;
-            fn_8004CCE0(&f0, f0, f0, f0);
-            if (fn_8029FA08(s, 0, s->p7c, 0, 3, 0, &f0, f1) == 0)
+            fn_8004CCE0(vec, f0, f0, f0);
+            if (fn_8029FA08(s, 0, s->p7c, 0, 3, 0, vec, f1) == 0)
                 return;
             s->p84 = 4;
-            memset(buf, 0, 0x258);
-            fn_801CAF1C(buf, &s->slots[r30 * 0x129 + 0x12c], buf, 0x258);
-            fn_801C2FC8(s->obj, buf);
+            memset(vec2, 0, 0x258);
+            fn_801CAF1C(buf, &s->slots[r30 * 0x129 + 0x12c], vec2, 0x258);
+            fn_801C2FC8(s->obj, vec2);
         }
         return;
     case 6:
@@ -181,9 +184,9 @@ void fn_8033C564(char *arg0)
                                 CALL0(s->obj, 0x48);
                             }
                         } else {
-                            memset(buf, 0, 0x258);
-                            fn_801CAF1C(buf, (void *)s->slots[r30 * 0x129 + s->idx * 2], buf, 0x258);
-                            fn_801C2FC8(s->obj, buf);
+                            memset(vec2, 0, 0x258);
+                            fn_801CAF1C(buf, (void *)s->slots[r30 * 0x129 + s->idx * 2], vec2, 0x258);
+                            fn_801C2FC8(s->obj, vec2);
                         }
                     }
                 }
@@ -199,8 +202,8 @@ void fn_8033C564(char *arg0)
         return;
     default:
         fn_80164BD8(r31, 1, lbl_80556DA0);
-        fn_8004CCE0(&f0, f0, f0, f0);
-        fn_8029FA08(s, 0, s->p7c, 0, 3, 0, &f0, f1);
+        fn_8004CCE0(vec, f0, f0, f0);
+        fn_8029FA08(s, 0, s->p7c, 0, 3, 0, vec, f1);
         s->p84 = 0;
         return;
     }
