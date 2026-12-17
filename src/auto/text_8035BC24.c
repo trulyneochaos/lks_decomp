@@ -14,12 +14,12 @@ static inline int nw4rDbCheckPtr(const void *ptr)
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
 
     if ((v & 0xff000000u) == 0x80000000u) ok1 = 0;
-    if (ok1 && (v & 0xff800000u) == 0x81000000u) ok2 = 0;
-    if (ok2 && (v & 0xf8000000u) == 0x90000000u) ok3 = 0;
-    if (ok3 && (v & 0xff000000u) == 0xc0000000u) ok4 = 0;
-    if (ok4 && (v & 0xff800000u) == 0xc1000000u) ok5 = 0;
-    if (ok5 && (v & 0xf8000000u) == 0xd0000000u) ok6 = 0;
-    if (ok6 && (v & 0xffffc000u) == 0xe0000000u) ok1 = 0;
+    if (ok1 && (v & 0xff800000u) == 0x81000000u) { ok2 = 0; }
+    if (ok2 && (v & 0xf8000000u) == 0x90000000u) { ok3 = 0; }
+    if (ok3 && (v & 0xff000000u) == 0xc0000000u) { ok4 = 0; }
+    if (ok4 && (v & 0xff800000u) == 0xc1000000u) { ok5 = 0; }
+    if (ok5 && (v & 0xf8000000u) == 0xd0000000u) { ok6 = 0; }
+    if (ok6 && (v & 0xffffc000u) == 0xe0000000u) { ok1 = 0; }
     return ok1;
 }
 
