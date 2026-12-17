@@ -5,6 +5,9 @@ typedef void (*BtmSecCb)(unsigned char *, void *, unsigned char);
 extern void btm_process_inq_complete(unsigned char status);
 extern void btm_process_remote_name(unsigned char *, unsigned char *, unsigned short, unsigned char);
 extern void btm_acl_role_changed(unsigned char, unsigned char *, unsigned char);
+int l2c_link_hci_qos_violation(unsigned short id);
+void l2c_link_role_changed(void *id, unsigned char value);
+void l2c_pin_code_request(void *key);
 
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
