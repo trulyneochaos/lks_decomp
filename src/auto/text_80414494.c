@@ -87,7 +87,7 @@ extern const char *lbl_804D2268[];
 extern unsigned char *fn_80434D60(void);
 extern void fn_804361B0(void *, void *);
 extern int fn_8043C6CC(void *);
-extern void __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, int);
+extern int __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, unsigned char);
 extern void OSRegisterShutdownFunction(void *);
 extern int WUDInit(void);
 extern void __dl__FPv(void *);
@@ -5454,6 +5454,117 @@ int WPADiHIDParser(void *p, unsigned char *event)
     return result;
 }
 
+extern void WPADiClearQueue(unsigned char *p);
+extern int fn_8041D6B8(void *, unsigned int, unsigned char, int);
+extern int WPADiSendWriteDataCmd(unsigned char *queue, unsigned char cmd, unsigned int addr, int callback);
+extern int WPADiSendReadData(unsigned char *queue, void *p_buf, unsigned short len, unsigned int addr, int callback);
+extern void abortInitExtension(int chan, int result);
+extern void getDevConfig(int, int);
+extern void getExtConfig(int, int);
+extern void getExtType(int, int);
+extern int getGameInfo(int, int, int);
+extern void WPADiDecode(int, void *, unsigned short, unsigned short);
+void __a1_20_status_report(int chan, unsigned char *data)
+{
+    char *messages = (char *)__a1_input_reports_array;
+    unsigned char *cb;
+    unsigned char *p;
+    unsigned char *q;
+    int enabled, result, i;
+    unsigned char zero;
+    void (*callback)(int, int);
+
+    DEBUGPrint(messages + 0x408);
+    enabled = OSDisableInterrupts();
+    cb = _wpdcb[(unsigned char)chan];
+    if (*(int *)(cb + 0x8dc) == 0) {
+        OSRestoreInterrupts(enabled);
+        return;
+    }
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    zero = 0;
+    for (i = 0; i < 0x60; i += 8) {
+        p[i] = zero;
+        (p + i)[1] = zero;
+        (p + i)[2] = zero;
+        (p + i)[3] = zero;
+        (p + i)[4] = zero;
+        (p + i)[5] = zero;
+        (p + i)[6] = zero;
+        (p + i)[7] = zero;
+    }
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    result = *(int *)(cb + 0x840);
+    *(int *)(cb + 0x848) = (data[1] >> 7) & 1;
+    *(int *)(cb + 0x838) = (data[3] >> 4) & 1;
+    *(int *)(cb + 0x83c) = (data[3] >> 3) & 1;
+    *(int *)(cb + 0x840) = (data[3] >> 2) & 1;
+    *(int *)(cb + 0x844) = data[3] & 1;
+    cb[0x84d] = data[3] >> 4;
+    cb[0x84e] = 0;
+    cb[0x84f] = data[5] & 0xf0;
+    if (data[6] >= 0x55) {
+        cb[0x84c] = 4;
+    } else if (data[6] >= 0x44) {
+        cb[0x84c] = 3;
+    } else if (data[6] >= 0x33) {
+        cb[0x84c] = 2;
+    } else if (data[6] >= 3) {
+        cb[0x84c] = 1;
+    } else {
+        cb[0x84c] = 0;
+    }
+    if (*(int *)(cb + 0x840) != 0) {
+        if (result == 0) {
+            DEBUGPrint(messages + 0x41c);
+            _retryCnt_805583E8[(unsigned char)chan] = 0;
+            q = _wpdcb[(unsigned char)chan];
+            callback = *(void (**)(int, int))(cb + 0x8a0);
+            WPADiClearQueue(q + 0x5ec);
+            fn_8041D6B8(q + 0x5ec, *(int *)(q + 0x8b8), q[0x98e], (int)abortInitExtension);
+            q[0x98d] = 1;
+            WPADiSendWriteDataCmd(q + 0x5ec, 0x55, 0x4a4f0, (int)abortInitExtension);
+            WPADiSendWriteDataCmd(q + 0x5ec, 0x00, 0x4a4fb, (int)abortInitExtension);
+            WPADiSendReadData(q + 0x5ec, q + 0x934, 6, 0x4a4fa, (int)abortInitExtension);
+            cb[0x911] = 0;
+            cb[0x8c1] = 0xff;
+            cb[0x8c2] = 0;
+            if (callback != 0) {
+                callback(chan, 0xff);
+            }
+        } else {
+            DEBUGPrint(messages + 0x434);
+        }
+    } else {
+        cb[0x8c1] = 0;
+        cb[0x8c2] = 0;
+        WPADiClearQueue(cb + 0x5ec);
+        fn_8041D6B8(cb + 0x5ec, *(int *)(cb + 0x8b8), cb[0x98e], 0);
+        if (result != 0) {
+            callback = *(void (**)(int, int))(cb + 0x8a0);
+            if (callback != 0) {
+                callback(chan, 0);
+            }
+        } else {
+            DEBUGPrint(messages + 0x44c);
+        }
+    }
+    if (*(int *)(cb + 0x850) != 0) {
+        memcpy(cb + 0x838, *(void **)(cb + 0x850), 0x18);
+        *(int *)(cb + 0x850) = 0;
+    }
+    callback = *(void (**)(int, int))(cb + 0x89c);
+    if (callback != 0 && cb[0x8c0] != 0) {
+        callback(chan, 0);
+        *(int *)(cb + 0x89c) = 0;
+    }
+    ((signed char *)p)[0x29] = -2;
+    p[0x28] = cb[0x8c1];
+    cb[0x8c0] = 0;
+    cb[0x8c8] = (unsigned char)(__cntlzw(cb[0x8c8]) >> 5);
+    OSRestoreInterrupts(enabled);
+}
+
 void getDevConfig(int,int);
 void getExtConfig(int,int);
 void WPADiDecode(int,void *,unsigned short,unsigned short);
@@ -5469,21 +5580,21 @@ void __a1_21_user_data(int chan, unsigned char *data)
     short offset;
     int result, i;
     int zero;
-    void (*callback)(int,int);
+    void (*callback)(int, int);
 
     enabled = OSDisableInterrupts();
     cb = _wpdcb[(unsigned char)chan];
-    p = cb + 0xa0 + cb[0x8c8] * 0x60;
     zero = 0;
-    for (i = 0; i < 0x60; i+=8) {
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    for (i = 0; i < 0x60; i += 8) {
         p[i] = zero;
-        (p+i)[1] = zero;
-        (p+i)[2] = zero;
-        (p+i)[3] = zero;
-        (p+i)[4] = zero;
-        (p+i)[5] = zero;
-        (p+i)[6] = zero;
-        (p+i)[7] = zero;
+        (p + i)[1] = zero;
+        (p + i)[2] = zero;
+        (p + i)[3] = zero;
+        (p + i)[4] = zero;
+        (p + i)[5] = zero;
+        (p + i)[6] = zero;
+        (p + i)[7] = zero;
     }
     *(unsigned short *)p = ((data[2] << 8) | data[1]) & 0x9f1f;
     size = (data[3] >> 4) + 1;
@@ -5491,10 +5602,10 @@ void __a1_21_user_data(int chan, unsigned char *data)
     if (data[3] & 15) {
         DEBUGPrint(messages + 0x464);
         (*(int *)(cb + 0x97c)) = -1;
-        callback = (*(void (**)(int,int))(cb + 0x89c));
+        callback = (*(void (**)(int, int))(cb + 0x89c));
         if (callback) {
-            if (!(*(void (**)(int,int))(cb + 0x8a0)) || (*(void (**)(int,int))(cb + 0x8a0)) != callback) callback(chan,-3);
-            (*(void (**)(int,int))(cb + 0x89c)) = 0;
+            if (!(*(void (**)(int, int))(cb + 0x8a0)) || (*(void (**)(int, int))(cb + 0x8a0)) != callback) callback(chan, -3);
+            (*(void (**)(int, int))(cb + 0x89c)) = 0;
         }
         (*(int *)(cb + 0x8bc)) = 0;
     }
@@ -5502,7 +5613,7 @@ void __a1_21_user_data(int chan, unsigned char *data)
     high = (*(unsigned int *)(cb + 0x978)) >> 16;
     offset = addr - base;
     if (addr >= base && addr <= base + (*(unsigned short *)(cb + 0x980))) {
-        memcpy((*(unsigned char **)(cb + 0x974)) + offset, data+6, size);
+        memcpy((*(unsigned char **)(cb + 0x974)) + offset, data + 6, size);
         if (base + (*(unsigned short *)(cb + 0x980)) == addr + size) {
             DEBUGPrint(messages + 0x47c, (*(unsigned int *)(cb + 0x978)));
             DEBUGPrint(messages + 0x490, (*(unsigned short *)(cb + 0x980)));
@@ -5511,21 +5622,21 @@ void __a1_21_user_data(int chan, unsigned char *data)
             DEBUGPrint(messages + 0x4ac, cb[0x98d]);
             if (high == 0x4a4) {
                 DEBUGPrint(messages + 0x4b8);
-                if ((unsigned char)(cb[0x98d]-2) <= 1) {
+                if ((unsigned char)(cb[0x98d] - 2) <= 1) {
                     DEBUGPrint(messages + 0x4d8);
                     DEBUGPrint(messages + 0x4e4, size, base);
-                    WPADiDecode(chan,(*(unsigned char **)(cb + 0x974)),size,base);
+                    WPADiDecode(chan, (*(unsigned char **)(cb + 0x974)), size, base);
                 }
             }
             if ((!(*(unsigned int *)(cb + 0x978)) && !(*(int *)(cb + 0x8e0))) || ((*(unsigned int *)(cb + 0x978)) == 0x176c && (*(int *)(cb + 0x8e0)) == 1))
-                getDevConfig(chan,result);
-            if ((*(unsigned int *)(cb + 0x978)) == 0x4a40020) getExtConfig(chan,result);
-            if ((*(unsigned int *)(cb + 0x978)) == 0x4a400fa) getExtType(chan,result);
-            if ((*(unsigned int *)(cb + 0x978)) == 0x2a) getGameInfo(chan,result,0);
-            if ((*(unsigned int *)(cb + 0x978)) == 0x62) getGameInfo(chan,result,1);
-            if ((*(void (**)(int,int))(cb + 0x89c))) {
-                (*(void (**)(int,int))(cb + 0x89c))(chan,result);
-                (*(void (**)(int,int))(cb + 0x89c)) = 0;
+                getDevConfig(chan, result);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x4a40020) getExtConfig(chan, result);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x4a400fa) getExtType(chan, result);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x2a) getGameInfo(chan, result, 0);
+            if ((*(unsigned int *)(cb + 0x978)) == 0x62) getGameInfo(chan, result, 1);
+            if ((*(void (**)(int, int))(cb + 0x89c))) {
+                (*(void (**)(int, int))(cb + 0x89c))(chan, result);
+                (*(void (**)(int, int))(cb + 0x89c)) = 0;
             }
             (*(int *)(cb + 0x8bc)) = 0;
         }
