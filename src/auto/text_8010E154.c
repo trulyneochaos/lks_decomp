@@ -19,3 +19,4 @@ struct UnkE154 {
 extern int OSReport(const char *fmt, ...);
 extern void fn_80073208(void *p);
 extern int fn_8010DF48(void *self, int a, int b, int c, int d, int e);
+extern double sqrt(double x);
