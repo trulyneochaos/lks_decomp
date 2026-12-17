@@ -64,6 +64,20 @@ typedef struct HaltYUV {
     unsigned char y, cb, cr, pad;
 } HaltYUV;
 
+#define Halt_YUV(out, c) \
+    do { \
+        float y_ = 0.257f * (c)[0] + 0.504f * (c)[2] + 0.098f * (c)[1] + 16.0f + 0.5f; \
+        float cb_ = -0.148f * (c)[0] - 0.291f * (c)[2] + 0.439f * (c)[1] + 128.0f + 0.5f; \
+        float cr_ = 0.439f * (c)[0] - 0.368f * (c)[2] - 0.071f * (c)[1] + 128.0f + 0.5f; \
+        if (y_ > 235.0f) y_ = 235.0f; else if (y_ < 16.0f) y_ = 16.0f; \
+        if (cb_ > 240.0f) cb_ = 240.0f; else if (cb_ < 16.0f) cb_ = 16.0f; \
+        if (cr_ > 240.0f) cr_ = 240.0f; else if (cr_ < 16.0f) cr_ = 16.0f; \
+        (out).y = (unsigned char)(int)y_; \
+        (out).cb = (unsigned char)(int)cb_; \
+        (out).cr = (unsigned char)(int)cr_; \
+        (out).pad = 0; \
+    } while (0)
+
 #pragma always_inline on
 static inline HaltYUV Halt_ToYUV(const unsigned char *c)
 {
