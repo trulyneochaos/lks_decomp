@@ -2,8 +2,15 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void *lbl_80557568;
 extern char lbl_80461E90[];
-typedef struct { float d; unsigned int id; } Pair;
+typedef struct { float x, y, z, w; } Vec4;
+typedef struct { Vec4 v; float d; unsigned int id; } Pair;
 typedef struct { Pair p[7]; } Table;
+static inline void sub4(const Vec4 *a, const Vec4 *b, Vec4 *o)
+{
+    o->x = a->x - b->x;
+    o->y = a->y - b->y;
+    o->z = a->z - b->z;
+}
 extern float lbl_80461E28[7];
 extern unsigned int lbl_80461E44[7];
 extern Table lbl_80461E60;
