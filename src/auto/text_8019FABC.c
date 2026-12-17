@@ -26,7 +26,7 @@ extern float lbl_8055B5BC;
 extern double lbl_8055B5C0;
 
 void fn_8004AF20(void *dst);
-void fn_8004BDB4(void *dst, void *str);
+void *fn_8004BDB4(void *dst, void *str);
 void fn_80062088(void *dst, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 void fn_80068E30(void *obj, void *img);
 void fn_80068FB0(void *obj, void *c);
