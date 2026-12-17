@@ -40,6 +40,13 @@ typedef struct {
     void *f810;
 } MapCtx;
 
+static inline void VSub(Vec3 *dst, const Vec3 *a, const Vec3 *b)
+{
+    dst->x = a->x - b->x;
+    dst->y = a->y - b->y;
+    dst->z = a->z - b->z;
+}
+
 #define GetPos(o, out) ((void (*)(void *, void *))(*(void ***)(o))[6])((o), (out))
 #define SetSome(o, a) ((void (*)(void *, int))(*(void ***)(o))[3])((o), (a))
 void do_event(void *a, void *b, int c, float d);
@@ -62,67 +69,66 @@ extern float PSVECMag(const void *v);
 void fn_802C9BA8(char *self, char *arg)
 {
     S9BA8 *s = (S9BA8 *)self;
-    int a = -1;
-    int b = -1;
-    int sel = 0;
-    int f28 = 0, f27 = 0, f25 = 0;
-    int f29 = 0;
+    int sel = -1;
+    int f28, f27, f25, f29;
     void *g;
     Mob *m27, *m28;
     Mob *mob;
-    char *obj;
+    void *ev;
     float f31, f30;
     Vec3 tmp;
+    Vec3 p;
     unsigned char b1, b2;
-    int i, j;
+    int id, k;
+    void *tx;
+    MapEnt tbl2[0x32];
 
     if (s->flags == 0)
         return;
 
-    if (*(int *)(arg + 4) == 1) {
-        a = *(short *)(arg + 8);
+    if (*(unsigned int *)(arg + 4) == 1) {
+        sel = *(short *)(arg + 8);
         m27 = (Mob *)fn_80056614(&lbl_80557568, 0xa);
         m28 = (Mob *)fn_80056614(&lbl_80557568, 0x11);
-        b = m28->f406;
-        a = m27->f406;
         f31 = lbl_8055DA9C;
-        f30 = lbl_8055DA9C;
+        f30 = f31;
+        id = m28->f406;
+        k = m27->f406;
         g = fn_8005631C(&lbl_80557568, 1);
-        ((void (*)(void *, void *))(*(void ***)g)[6])(g, &tmp);
+        GetPos(g, &p);
         if (m27 != 0) {
-            ((void (*)(void *, void *))(*(void ***)m27)[6])(m27, &tmp);
-            tmp.x = tmp.x - tmp.x;
-            tmp.y = tmp.y - tmp.y;
-            tmp.z = tmp.z - tmp.z;
+            GetPos(m27, &tmp);
+            tmp.x -= p.x;
+            tmp.y -= p.y;
+            tmp.z -= p.z;
             f31 = PSVECMag(&tmp);
         }
         if (m28 != 0) {
-            ((void (*)(void *, void *))(*(void ***)m28)[6])(m28, &tmp);
-            tmp.x = tmp.x - tmp.x;
-            tmp.y = tmp.y - tmp.y;
-            tmp.z = tmp.z - tmp.z;
+            GetPos(m28, &tmp);
+            tmp.x -= p.x;
+            tmp.y -= p.y;
+            tmp.z -= p.z;
             f30 = PSVECMag(&tmp);
         }
         if (f31 > 40.0f)
-            a = -1;
+            k = -1;
         if (f30 > 40.0f)
-            b = -1;
-        if (a >= 0 && b >= 0) {
-            if (f31 < f30) {
+            id = -1;
+        if (k >= 0 && id >= 0) {
+            if (f31 < f30)
                 sel = 0xa;
-            } else {
+            else
                 sel = 0x11;
-            }
-        } else if (a >= 0) {
+        } else if (k >= 0) {
             sel = 0xa;
-        } else if (b >= 0) {
+        } else if (id >= 0) {
             sel = 0x11;
         }
     }
 
-    f28 = 0; f27 = 0; f25 = 0;
+    f28 = 0; f27 = 0; f25 = 0; f29 = 0;
     fn_80158654();
-    obj = (char *)fn_8015DFE0();
+    ev = fn_8015DFE0();
 
     switch (s->state) {
     case 0:
@@ -130,10 +136,10 @@ void fn_802C9BA8(char *self, char *arg)
         if (sel >= 0) {
             mob = (Mob *)fn_80056614(&lbl_80557568, sel);
             if (mob != 0 && fn_8004B4C4(mob) != 0) {
-                a = mob->f406;
+                id = mob->f406;
                 s->state = 1;
                 s->id = sel;
-                s->f10 = a;
+                s->f10 = id;
                 f29 = 1;
             }
         }
@@ -150,10 +156,57 @@ void fn_802C9BA8(char *self, char *arg)
         }
         break;
     default:
-        ((void (*)(void *, int))(*(void ***)obj)[7])(obj, 0);
+        SetSome(ev, 0);
         s->state = 0;
         break;
     }
 
-    (void)i; (void)j; (void)f29;
+    if (s->state == 1) {
+        mob = (Mob *)fn_80056614(&lbl_80557568, s->id);
+        if (f25) {
+            if (mob->f406 != s->f10) {
+                s->state = 2;
+                f29 = 0;
+                f27 = 0;
+            }
+        }
+        if (f27 && *(int *)((char *)ev + 0x8c) == 0) {
+            if (s->id == 0xa) {
+                mob->f406 = -1;
+                s->f10 = -1;
+            }
+            f29 = 1;
+        }
+        if (f29 && s->f10 >= 0) {
+            if (s->id == 0x11) {
+                if (s->f10 <= 100) {
+                    MapCtx *ctx = (MapCtx *)fn_8015DFE0();
+                    (void)fn_80158654();
+                    if (s->f10 < 0)
+                        tx = *(void **)((char *)ctx + 0x810);
+                    else if ((unsigned int)s->f10 < *(unsigned int *)((char *)ctx + 0x910))
+                        tx = *(void **)((char *)ctx + 0x810 + s->f10 * 4);
+                    else
+                        tx = *(void **)((char *)ctx + 0x810);
+                    do_event(ev, tx, 1, lbl_8055DA70);
+                } else {
+                    tx = ((void **)lbl_804AC768)[s->f10 - 100];
+                    do_event(ev, tx, 1, lbl_8055DA70);
+                }
+            } else {
+                for (k = 0; k < 0x32; k++)
+                    tbl2[k] = ((MapEnt *)lbl_804AC890)[k];
+                for (k = 0; k < 0x32; k++) {
+                    if (tbl2[k].key == s->f10) {
+                        do_event(ev, tbl2[k].val, 1, lbl_8055DA70);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (f28) {
+        GetPos(mob, &p);
+        GetPos(ev, &p);
+    }
 }
