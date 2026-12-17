@@ -39,14 +39,14 @@ typedef struct {
 } Pair;
 extern int fn_801B7460(Pair *, Pair *);
 extern void qsort(void *, int, int, void *);
-#define alloca __builtin_alloca
+extern void *alloca(int);
 
 void fn_801B748C(char *self)
 {
     unsigned char n;
     int i;
     int j;
-    Pair tbl[64];
+    Pair *tbl;
     void *p_ret1;
     void *p_ret2;
     char *name;
@@ -61,6 +61,7 @@ void fn_801B748C(char *self)
     p_ret1 = (void *)fn_80059AB4();
     p_ret2 = (void *)fn_802BC3A8();
     n = fn_8008234C((const unsigned char *)self);
+    tbl = (Pair *)alloca(0x800);
     for (i = 0; i < n; i++) {
         tbl[i].p = p_ret1;
         tbl[i].q = self + 0xa28 + i * 0x1c;
