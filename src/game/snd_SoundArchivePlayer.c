@@ -667,6 +667,7 @@ void fn_8028E2F8(int a, int b, int c, int d, int e)
 #pragma inline_depth(0)
 extern char lbl_804AA0E8[];
 extern char lbl_804A9780[];
+char *lbl_804AA10C;
 extern char lbl_804A975C[];
 extern char lbl_804AA0DC[];
 extern char lbl_804AA0B8[];
