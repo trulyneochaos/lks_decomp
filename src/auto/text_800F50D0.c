@@ -23,6 +23,7 @@ extern int fn_80317F38(void *, void *, int);
 extern int fn_80317A24(void *);
 extern void *fn_80333878(void *, int);
 extern void fn_80333470(void *, int);
+extern int fn_8033C2248_placeholder(void *);
 extern void *fn_800F2C74(char *, unsigned int);
 extern void GXInitTexObj(void *, int, int, int, int, int, int);
 extern int GXGetTexObjFmt(void *);
@@ -46,7 +47,7 @@ extern char lbl_80555774;
 #pragma use_lmw_stmw on
 void fn_800F50D0(char *self)
 {
-    unsigned int i;
+    int i;
     int off;
     unsigned int n;
     char *p;
@@ -55,16 +56,16 @@ void fn_800F50D0(char *self)
     unsigned short id;
     char *mgr;
     int v;
-    unsigned int fmt;
-    char *t;
-    unsigned int w, ht, mm;
-    int *dst;
-    int *im;
+    int *texobj;
+    int *t;
     char buf[0x60];
-    int arr[8];
-    int s2[8];
+    int arr[0x10];
+    Quad q[3];
+    char *q0[6];
+    char *s0[6];
+    int flag;
     unsigned int j;
-    int unk;
+    int *dd;
 
     off = 0;
     for (i = 0; i < 0x13; i++) {
@@ -77,21 +78,48 @@ void fn_800F50D0(char *self)
             } else {
                 fn_800721F4(*(void **)(p + 0x44), (void *)fn_800A224C((void *)h), (int)n);
                 fn_800F5650(self, i);
-                h = fn_800F733C(self + 0xf90, 0x2134, i, (void **)(arr), 1);
+                h = fn_800F733C(self + 0xf90, 0x2134, i, (void **)arr, 1);
                 if (h == 0) {
-                    h = fn_800F733C(self + 0xf90, 0x2135, i, (void **)(arr), 1);
+                    h = fn_800F733C(self + 0xf90, 0x2135, i, (void **)arr, 1);
                 }
                 if (h != 0 && arr[0] != 0) {
-                    im = (int *)fn_8007E62C((char *)arr[0] + 0x10);
+                    int *im = (int *)fn_8007E62C((char *)arr[0] + 0x10);
                     if (im != 0) {
-                        id = fn_802393F8(fn_8005FE94(0) + 0x35de4, 0);
+                        id = fn_802393F8((int)fn_8005FE94(0) + 0x35de4, 0);
                         mgr = (char *)fn_802CC0A0();
-                        v = (int)fn_802E86C4(mgr + 0x2dc, mgr + 0x2e0, id);
-                        sel = 0;
+                        fn_802E86C4(lbl_80465228, mgr + 0x2dc, id);
+                        q[0] = *(Quad *)(self + 0x14);
+                        q[1] = *(Quad *)(self + 0x1c);
+                        q[2] = *(Quad *)(self + 0x24);
+                        sel = *(int *)(self + 0x2c);
                         if (sel <= 6) {
                             switch (sel) {
                             case 0: sprintf(buf, lbl_80465228 + 0x1ae); break;
-                            default: break;
+                            case 1: sprintf(buf, lbl_80465228 + 0x1bc); break;
+                            case 2: sprintf(buf, lbl_80465228 + 0x1c7); break;
+                            case 3: sprintf(buf, lbl_80465228 + 0x1d5); break;
+                            case 4: sprintf(buf, lbl_80465228 + 0x1e4); break;
+                            case 5: sprintf(buf, lbl_80465228 + 0x1f1); break;
+                            case 6: sprintf(buf, lbl_80465228 + 0x1ff); break;
+                            }
+                        }
+                        v = im[0xec / 4];
+                        h = (int)fn_80337AA0(&v, buf);
+                        if (h != 0) {
+                            fn_80317F38(arr, im, *(int *)(h + 0xc));
+                            if (arr[0] != 0) {
+                                texobj = (int *)fn_80317A24(arr);
+                                v = (int)fn_80333878(&texobj, 0);
+                                t = (int *)fn_800F2C74(self, 0);
+                                if (t != 0) {
+                                    int fmt = GXGetTexObjFmt(t);
+                                    void *a = (void *)fn_803C2248(t);
+                                    unsigned int w = GXGetTexObjWidth(t);
+                                    unsigned int ht = GXGetTexObjHeight(t);
+                                    unsigned int mm = GXGetTexObjMipMap(t);
+                                    GXInitTexObj((void *)v, (int)a, w, ht, fmt, mm, 0);
+                                    fn_80333470(&texobj, 0);
+                                }
                             }
                         }
                     }
@@ -99,18 +127,6 @@ void fn_800F50D0(char *self)
             }
         }
         off += 0x4c;
-    }
-    for (i = 0; i < 0x13; i++) {
-        p = self + i * 0x4c;
-        h = *(int *)(p + 0x48);
-        if (h != 0) {
-            if (*(int *)(h + 0x80) == 3) {
-                *(int *)(h + 0x80) = 4;
-                *(int *)(p + 0x48) = 0;
-            } else if (*(int *)(h + 0x80) == 0) {
-                *(int *)(p + 0x48) = 0;
-            }
-        }
     }
     fn_8008B3B8();
 }
