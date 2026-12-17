@@ -28,6 +28,7 @@ typedef struct {
 
 #pragma use_lmw_stmw on
 extern char lbl_80477B08[];
+#pragma optimize_for_size on
 extern void OSReport(const char *, ...);
 extern int fn_802B5A8C(void *);
 extern void fn_802B3458(void *, void *, void *, int);
@@ -44,7 +45,7 @@ typedef struct {
 } MgrMain;
 
 #pragma use_lmw_stmw on
-int fn_8023FC5C(Mgr2 *self)
+int fn_8023FC5C(MgrMain *self)
 {
     u16 *tab;
     int i;
@@ -53,50 +54,29 @@ int fn_8023FC5C(Mgr2 *self)
     int c;
     int n;
     u16 id;
-    u32 buf[0x10];
+    u8 buf[0x1c];
+    u8 *slot;
+    int k;
+    u16 *t;
+    u32 cnt;
 
     OSReport(lbl_80477B08 + 0x1c6);
     tab = (u16 *)self->unk_0x1f1c;
     a = 0;
     b = 0;
     c = 0;
-    for (i = 0; i < 75; i++) {
-        u16 *p;
-        p = tab + i * 6;
-        if (p[0x11] == 0) {
-            a++;
-        } else if (p[0x10] >= 0x3e8) {
-            b++;
-            if (p[0x11] == 0xff) {
-                c++;
+    t = tab;
+    for (cnt = 75; cnt != 0; cnt--) {
+        for (k = 0; k < 4; k++) {
+            if (t[0x11] == 0) {
+                a++;
+            } else if (t[0x10] >= 0x3e8) {
+                b++;
+                if (t[0x11] == 0xff) {
+                    c++;
+                }
             }
-        }
-        p += 6;
-        if (p[0x11] == 0) {
-            a++;
-        } else if (p[0x10] >= 0x3e8) {
-            b++;
-            if (p[0x11] == 0xff) {
-                c++;
-            }
-        }
-        p += 6;
-        if (p[0x11] == 0) {
-            a++;
-        } else if (p[0x10] >= 0x3e8) {
-            b++;
-            if (p[0x11] == 0xff) {
-                c++;
-            }
-        }
-        p += 6;
-        if (p[0x11] == 0) {
-            a++;
-        } else if (p[0x10] >= 0x3e8) {
-            b++;
-            if (p[0x11] == 0xff) {
-                c++;
-            }
+            t += 6;
         }
     }
     OSReport(lbl_80477B08 + 0x1e2, b);
@@ -113,14 +93,15 @@ int fn_8023FC5C(Mgr2 *self)
     }
     if (c != 0) {
         for (i = 0; i < 300; i++) {
-            if (tab[i * 6 + 0x11] != 0 && tab[i * 6 + 0x10] >= 0x3e8 && tab[i * 6 + 0x11] == 0xff) {
+            t = tab + i * 18;
+            if (t[0x11] != 0 && t[0x10] >= 0x3e8 && t[0x11] == 0xff) {
                 n = i;
                 break;
             }
         }
     } else if (a != 0) {
         for (i = 0; i < 30; i++) {
-            if (tab[i * 6 + 0x11] == 0) {
+            if (tab[i * 18 + 0x11] == 0) {
                 n = i;
                 break;
             }
@@ -134,7 +115,13 @@ int fn_8023FC5C(Mgr2 *self)
     if (id < 0x3e8) {
         return 0;
     }
-    fn_802B3458(self->unk_0x1f1c, self->unk_0x1f1c, self->unk_0x1f1c, id - 0x3e8);
-    buf[0] = 0;
+    fn_802B3458(buf, self->unk_0x1f1c, self->unk_0x1f1c + (id - 0x3e8) * 0x24 + 0xe30, id - 0x3e8);
+    slot = self->unk_0x1f1c + n * 0x24;
+    *(u16 *)(slot + 0x20) = id;
+    *(u16 *)(slot + 0x22) = 1;
+    fn_80059AB4();
+    fn_8005E180();
+    *(int *)(slot + 0x24) = fn_800994B4();
+    self->unk_0x14[0]++;
     return id;
 }
