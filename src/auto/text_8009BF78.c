@@ -39,6 +39,7 @@ extern void *fn_80095E60(void *p);
 extern float fn_800911EC(void *p, float x);
 extern float fn_80091204(void *p, float x);
 extern void fn_80091108(void *self, void *b);
+float vb[4];
 extern void fn_802D7DF0(void);
 extern void fn_800651A8(void);
 extern int fn_800683D8(void);
