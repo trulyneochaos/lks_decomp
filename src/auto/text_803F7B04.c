@@ -3197,14 +3197,14 @@ void btm_sec_link_key_notification(unsigned char *bda, unsigned char *key, int k
 extern unsigned char* btm_find_dev(void* key);
 extern unsigned char* btm_sec_alloc_dev(void* key);
 extern void btsnd_hcic_link_key_req_reply(void* bd_addr, void* link_key);
-extern char lbl_804CF000[];
+extern char lbl_804CB000[];
 void btm_sec_link_key_request(unsigned char *p_bda)
 {
     unsigned char *p_dev_rec = btm_find_dev(p_bda);
     unsigned char (*cb)(unsigned char *, unsigned char *);
     unsigned char key[0x10];
     if (btm_cb[0x27c0] >= 4)
-        ((void (*)(int, const char *, int, int, int, int, int, int))LogMsg_6)(0xd0003, lbl_804CF000,
+        ((void (*)(int, const char *, int, int, int, int, int, int))LogMsg_6)(0xd0003, lbl_804CB000,
             p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
     if (p_dev_rec != 0) {
         if (p_dev_rec[0x76] & 0x10) {
