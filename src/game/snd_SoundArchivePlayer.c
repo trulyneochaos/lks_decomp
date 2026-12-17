@@ -654,6 +654,14 @@ void fn_8028E2F8(int a, int b, int c, int d, int e)
 {
     fn_8028E30C(a, b, c, 0, 0, d, e);
 }
+
+#pragma optimize_for_size off
+#pragma inline_depth(0)
+int fn_8028F360(char *self, char *sound, int a, int b, int mode, int a8, int a9, int a10, int a11)
+{
+    return 0;
+}
+
 #pragma pop
 
 // --- auto/text_8028E30C.c
@@ -694,7 +702,7 @@ int fn_80283FC8(void *, void *, void *);
 int fn_80281DB0(int, void *, void *);
 extern char lbl_804AA10C[];
 typedef struct W8028F360 { unsigned short f0; unsigned short pad[2]; } W8028F360;
-typedef struct A8028F360 { int f0; int f4; int f8; char *fc; unsigned char f10; int f14; int f18; int f1c; } A8028F360;
+struct A8028F360 { int f0; int f4; int f8; char *fc; unsigned char f10; int f14; int f18; int f1c; };
 typedef struct R8028F360 {
     int f8;
     int fc;
