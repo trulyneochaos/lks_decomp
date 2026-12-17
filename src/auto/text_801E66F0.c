@@ -23,8 +23,7 @@ extern void fn_800D7704(void*, void*);
 extern void fn_800D718C(void*);
 extern unsigned int fn_80072160(char*, float);
 
-int* g_saved_cb;
-int g_saved_cb2;
+
 
 typedef struct { char b[0x40]; } SBuf;
 
