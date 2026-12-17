@@ -32,7 +32,7 @@ static inline Ent *findEnt(Mgr *m, int id)
     return 0;
 }
 
-static Obj *findSlot(Mgr *m, u32 key)
+static inline Obj *findSlot(Mgr *m, u32 key)
 {
     int i;
     if (key == 0xffffffff) return 0;
