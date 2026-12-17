@@ -29,7 +29,7 @@ extern "C" void fn_801A2268();
 extern "C" void fn_802CC0A0();
 extern "C" void OSReport(const char *);
 extern "C" int rand();
-extern "C" void dtor_80099A6C();
+extern "C" void dtor_80099A6C(void *, int);
 extern "C" int CDPMenuKingdomPlanDataBase_GetElemVal(int, int);
 extern "C" char lbl_80476DBC[];
 extern unsigned int lbl_8055B88C;
