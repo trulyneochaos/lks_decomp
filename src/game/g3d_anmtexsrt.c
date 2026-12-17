@@ -1142,6 +1142,7 @@ float fn_80308DB4(unsigned char *self)
 #pragma optimize_for_size on
 extern int __fpclassifyf(float);
 extern void fn_803098DC(void *);
+extern void fn_802F89E0(float *, float);
 #pragma inline_depth off
 void fn_80308EC8(unsigned char *self, float v)
 {
