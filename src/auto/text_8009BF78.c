@@ -59,6 +59,7 @@ typedef float v2sf_8009BF78 __attribute__((mode(V2SF)));
 typedef float v4f_8009BF78 __attribute__((ext_vector_type(4)));
 
 #define PS_ADD(p, q) (*(v4f_8009BF78 *)(p) + *(v4f_8009BF78 *)(q))
+typedef struct PSVec { float x, y, z, w; } PSVec;
 
 void fn_8009BF78(char *self, char *cam)
 {
