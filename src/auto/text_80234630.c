@@ -34,7 +34,7 @@ extern "C" int CDPMenuKingdomPlanDataBase_GetElemVal(int, int);
 extern "C" char lbl_80476DBC[];
 extern unsigned int lbl_8055B88C;
 #pragma pop
-#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
 
 int fn_80234630(char *arg0, char *arg1)
 {
