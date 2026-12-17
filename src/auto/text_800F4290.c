@@ -53,11 +53,12 @@ extern char lbl_8049C090[];
 extern char lbl_8046513C[];
 extern char lbl_80557568[];
 
-int fn_800F4290(char *self, void *a, void *b, DummyInfo *info, char *loader)
+#pragma use_lmw_stmw on
+
+int fn_800F4290(char *self, void *a, void *b, char *info, char *loader)
 {
     void *r;
     void *v;
-    int ret;
     char *st;
     int i;
     char *p;
@@ -71,20 +72,14 @@ int fn_800F4290(char *self, void *a, void *b, DummyInfo *info, char *loader)
     u16 *nt;
     char *names;
     char *e;
-    int *msg;
-    int *tt;
-    char fbuf[0x20];
-    int f;
-    int n;
     char *obj;
-    u8 *sb;
-    int t;
     int *tbl;
-    char *pack;
+    int f;
+    char fbuf[0x20];
 
     if (a == 0 || info == 0)
         return 0;
-    *(int *)(self + 0x5ac) = info->id;
+    *(int *)(self + 0x5ac) = *(int *)(info + 4);
     r = (*(void *(*)(char *, int, int))(*(char **)loader + 0x10))(loader, 0x500000, 0);
     if (r == 0) {
         OSReport(lbl_80465228);
@@ -100,8 +95,8 @@ int fn_800F4290(char *self, void *a, void *b, DummyInfo *info, char *loader)
     fn_8009AFAC(buf, v);
     st = self + 0x5d8;
     if (*(int *)(buf + 4) != 0) {
-        fn_80102544(st, self + 0x5b4, (Vec *)0, info->names, 0);
-        fn_80103390(st, self + 0x5b4, 0);
+        fn_80102544(st, self + 0x5b4, (Vec *)0, *(void **)(info + 0x78), 0);
+        fn_80103390(st, self + 0x5b4, *(void **)(buf + 4));
         *(u8 *)(st + 0x360) = 8;
     }
     if (*(int *)(buf + 0x10) != 0) {
@@ -117,10 +112,10 @@ int fn_800F4290(char *self, void *a, void *b, DummyInfo *info, char *loader)
     }
     names = (char *)fn_800651A8() + 0x12ac;
     fn_8010FCB0(names);
-    if (*(int *)(buf + 0x3c) != 0) {
+    if (*(int *)(buf + 0x38) != 0) {
         fn_8010F790(fbuf);
         fn_8010FCD0(names, self + 0x5b4, 2);
-        fn_8010FED0(*(void **)(buf + 0x3c), names, self + 0x5b4, fbuf);
+        fn_8010FED0(*(void **)(buf + 0x38), names, self + 0x5b4, fbuf);
     }
     q = fn_801BB5A8();
     if (q != 0) {
@@ -130,6 +125,35 @@ int fn_800F4290(char *self, void *a, void *b, DummyInfo *info, char *loader)
     if (obj != 0) {
         fn_801BB9C0(q, 1, self + 0x5b4, fbuf, 0);
     }
-
+    id = *(int *)(self + 0x5ac);
+    if (id == 0x2742 || id == 0x274e) {
+        p = (char *)fn_801009C0(st);
+        nt = (u16 *)lbl_8055A058;
+        if (id == 0x274e) {
+            nt = (u16 *)lbl_8055A05C;
+        }
+        e = (char *)fn_8005FE94(0) + 0x32030;
+        found = 0;
+        for (i = 0; i < 4; i++) {
+            int x = nt[i];
+            if (x == -2)
+                continue;
+            if (x == -1) {
+                found = i;
+                break;
+            }
+            if (fn_80181F60(e, x) != 0) {
+                found = i;
+                break;
+            }
+        }
+        tbl = (int *)lbl_8049C090;
+        for (i = 0; i < 4; i++) {
+            if (i == found)
+                fn_800FB748(p, (void *)tbl[i], 1);
+            else
+                fn_800FB748(p, (void *)tbl[i], 0);
+        }
+    }
     return 1;
 }
