@@ -4,6 +4,7 @@
 #pragma use_lmw_stmw on
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 typedef struct {
     u8 pad00[0x18];
@@ -59,27 +60,27 @@ int fn_800C3890(S800C3890 *self)
     int id;
     char *base;
     int ret;
+    int r28v;
+    int r27v;
 
-    obj = fn_8005631C(&lbl_80557568, 1);
+    obj = fn_8005631C(lbl_80557568, 1);
     if (obj == 0)
         return 1;
 
     if (self->state != 0x64) {
         id = self->f28;
-        if ((unsigned)(id + 1) != 0x10000) {
+        if (((unsigned int)id | 1) != 0x67fffe) {
             if (self->f3c == 0)
                 return 1;
-            if (!fn_800B3CE4(fn_800AEE70(), (void *)id)) {
+            if (fn_800B3CE4(fn_800AEE70(), (void *)id) == 0)
                 self->state = 0x64;
-            } else if (fn_80119B7C() == 0) {
+            else if (fn_80119B7C() == 0)
                 self->state = 0x64;
-            }
         } else {
             self->state = 0x64;
         }
-        if (((int (*)(void *))(*(void ***)obj)[0xd4 / 4])(obj) < 1) {
+        if (((int (*)(void *))(*(void ***)obj)[0xd4 / 4])(obj) < 1)
             self->state = 0x64;
-        }
         {
             int entries[4];
             fn_8008FDF4(entries);
@@ -87,13 +88,18 @@ int fn_800C3890(S800C3890 *self)
             if (entries[1] != 0)
                 self->state = 0x64;
         }
-        if (fn_800BA3B4() != 0) {
+        if (fn_800BA3B4() != 0)
             self->state = 0x64;
-        }
     }
 
+    {
+        void *p = 0;
+        if (self->f24 != 0)
+            p = (void *)fn_80105020(self);
+        r28v = (int)p;
+    }
     base = fn_80169180() + 0x6a7c;
-    ret = fn_800AE170();
+    r27v = fn_800AE170();
 
     switch (self->state) {
     case 0:
@@ -112,13 +118,14 @@ int fn_800C3890(S800C3890 *self)
         } else {
             self->state = self->state + 1;
         }
-        {
-            int r27;
-            r27 = self->f3c;
-            if (self->f24 != 0)
-                OSReport(lbl_8046361D + 0x4d9, id);
-            if (fn_80053C18(fn_8020A620(), id)) {
-            }
+        self->f3c = r27v;
+        if (self->f24 != 0)
+            OSReport(lbl_8046361D + 0x4d9, id);
+        if (fn_80053C18(fn_8020A620(), id) != 0) {
+            int r29 = *(short *)((char *)fn_80053C18(fn_8020A620(), id) + 0x22);
+            if (self->state == 1 && r29 == 0)
+                return 1;
+            r27v = r29;
         }
         break;
     case 0xa:
