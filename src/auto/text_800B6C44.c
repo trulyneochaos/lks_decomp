@@ -37,10 +37,14 @@ static inline Ent *findEnt(Mgr *m, int id)
 
 static inline Obj *findSlot(Mgr *m, u32 key)
 {
-    int i;
+    int i, j;
+    Obj **p = m->slots;
     if (key == 0xffffffff) return 0;
-    for (i = 0; i < 64; i++) {
-        if (m->slots[i] != 0 && key == m->slots[i]->unk_18) return m->slots[i];
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 8; j++) {
+            if (*p != 0 && key == (*p)->unk_18) return *p;
+            p++;
+        }
     }
     return 0;
 }
