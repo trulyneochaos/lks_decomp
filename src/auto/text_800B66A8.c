@@ -3,9 +3,9 @@
 #pragma cplusplus on
 extern char *lbl_805576A8;
 extern "C" void fn_801143C8(void *r, int v);
-extern void fn_800EC560(char *self, int a2);
-extern void fn_803955B4(void *p);
-extern void fn_8011DC88(void *self, int v);
+extern "C" void fn_800EC560(char *self, int a2);
+extern "C" void fn_803955B4(void *p);
+extern "C" void fn_8011DC88(void *self, int v);
 
 struct Obj800B66A8 {
     virtual void v0();
