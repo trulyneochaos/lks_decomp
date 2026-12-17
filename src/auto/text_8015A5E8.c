@@ -9,7 +9,10 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern char lbl_804D9398[];
 extern const char lbl_804985B0[], lbl_8049858C[];
-extern void OSSleepTicks(int);
+extern void OSSleepTicks(long long);
+extern unsigned int lbl_800000F8;
+#define OS_MSEC_TO_TICKS(x) ((x) * ((lbl_800000F8 >> 2) / 1000))
+#define OS_USEC_TO_TICKS(x) ((x) * ((lbl_800000F8 >> 2) / 125000) / 8)
 extern void fn_8007347C(void *, void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void *, void *);
