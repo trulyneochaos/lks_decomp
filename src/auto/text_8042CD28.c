@@ -3470,6 +3470,84 @@ static inline int __THPGetBits(THPFileInfo *info, int n)
     return (s16)v;
 }
 #pragma always_inline reset
+#define THP_DECODE_SYM(info, tab, sym) \
+    do { \
+        u32 cnt_ = (info)->cnt; \
+        u32 cur_ = (info)->currByte; \
+        int idx_, code_ = 0, len_, slow_ = 0; \
+        if (cnt_ <= 0x1c) { \
+            idx_ = (cur_ << (cnt_ + 4)) >> 27; \
+            sym = (tab)->quick[idx_]; \
+            if (sym != 0xff) { \
+                (info)->cnt = cnt_ + (tab)->increment[idx_]; \
+            } else { \
+                code_ = idx_; cnt_ += 5; slow_ = 1; \
+            } \
+        } else if (cnt_ == 0x21) { \
+            (info)->c += 4; \
+            cur_ = *(u32 *)(info)->c; \
+            (info)->currByte = cur_; \
+            idx_ = cur_ >> 27; \
+            sym = (tab)->quick[idx_]; \
+            if (sym != 0xff) { \
+                (info)->cnt = (tab)->increment[idx_] + 1; \
+            } else { \
+                code_ = idx_; cnt_ = 6; slow_ = 1; \
+            } \
+        } else if (cnt_ == 0x20) { \
+            u32 hi_ = (cur_ << 4) & 0x1f; \
+            (info)->c += 4; \
+            cur_ = *(u32 *)(info)->c; \
+            (info)->currByte = cur_; \
+            idx_ = hi_ | (cur_ >> 28); \
+            sym = (tab)->quick[idx_]; \
+            (info)->cnt = (tab)->increment[idx_]; \
+            if (sym == 0xff) { code_ = idx_; cnt_ = 5; slow_ = 1; } \
+        } else { \
+            idx_ = (cur_ << (cnt_ + 4)) >> 27; \
+            sym = (tab)->quick[idx_]; \
+            (info)->cnt = cnt_ + (tab)->increment[idx_]; \
+            if (sym == 0xff || (info)->cnt > 0x21) { code_ = idx_; cnt_ += 5; slow_ = 1; } \
+        } \
+        if (slow_) { \
+            len_ = 5; \
+            do { \
+                if (cnt_ == 0x21) { \
+                    (info)->c += 4; \
+                    cur_ = *(u32 *)(info)->c; \
+                    (info)->currByte = cur_; \
+                    cnt_ = 1; \
+                } \
+                code_ = (code_ << 1) | ((cur_ >> (32 - cnt_)) & 1); \
+                cnt_++; \
+                len_++; \
+            } while (code_ > (tab)->maxCode[len_]); \
+            (info)->cnt = cnt_; \
+            sym = (tab)->Vij[(tab)->valPtr[len_] + code_]; \
+        } \
+    } while (0)
+#define THP_GET_BITS(info, n, out) \
+    do { \
+        u32 cnt_ = (info)->cnt; \
+        u32 cur_ = (info)->currByte; \
+        int avail_ = 0x21 - cnt_; \
+        u32 v_; \
+        if ((n) > avail_) { \
+            u32 next_; \
+            (info)->c += 4; \
+            next_ = *(u32 *)(info)->c; \
+            (info)->currByte = next_; \
+            v_ = (cur_ << (cnt_ - 1)) + (next_ >> avail_); \
+            (info)->cnt = (n) - avail_ + 1; \
+        } else { \
+            v_ = cur_ << (cnt_ - 1); \
+            (info)->cnt = cnt_ + (n); \
+        } \
+        v_ >>= 32 - (n); \
+        if (__cntlzw((s16)v_) > 32 - (n)) \
+            v_ += (-1 << (n)) + 1; \
+        out = (s16)v_; \
+    } while (0)
 void __THPPrepBitStream(void)
 {
     int i, j, k;
