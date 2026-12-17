@@ -1600,6 +1600,11 @@ int __OSStateEventHandler(int event, void *arg)
 
 void PlayRecordCallback_803A403C(int, int);
 typedef struct {
+    unsigned char pad[0x80];
+    unsigned char cmdBlock[0x100];
+} PlayRecordBufx;
+extern char PlayRecordFileName[];
+typedef struct {
     unsigned int checkSum;
     unsigned short titleName[2][21];
     long long playStartTime;
@@ -1643,7 +1648,6 @@ void __OSStopPlayRecord(void)
     unsigned int sum;
     long long startTime;
     long long ticks;
-    long long limit;
     int diff;
 
     enabled = OSDisableInterrupts();
@@ -1658,10 +1662,12 @@ void __OSStopPlayRecord(void)
     if (PlayRecordState_805570D0 == 4) {
         OSCancelAlarm((OSAlarm *)(PlayRecordWork_804F1BC0.alarm));
         OSRestoreInterrupts(enabled);
-        pr->playTime = OSGetTime();
+        *(long long *)&PlayRecordWork_804F1BC0.alarm[0x30 - 0x30 + 0x30 - 0x30];
+        startTime = OSGetTime();
+        pr->playTime = startTime;
         sum = 0;
-        p = (unsigned int *)&pr->titleName[0][0];
-        for (i = 0; i < 0x1f; i++) {
+        p = (unsigned int *)(PlayRecordWork_804F1BC0.pad + 4);
+        for (i = 0x1f; i > 0; i--) {
             sum += *p++;
         }
         pr->checkSum = sum;
@@ -1678,7 +1684,6 @@ void __OSStopPlayRecord(void)
     startTime = OSGetTime();
     if (!PlayRecordTerminated_80557E1C) {
         ticks = OSGetTime();
-        limit = __OSGetSystemTime() - startTime;
         diff = (long long)(((unsigned int)__OSGetSystemTime() >> 2) / 300U) * 500 - (unsigned int)ticks;
         if (diff > 0) {
             PlayRecordState_805570D0 = 8;
