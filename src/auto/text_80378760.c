@@ -16,14 +16,9 @@ extern void PSMTXMultVec(float m[3][4], float *src, float *dst);
 #pragma ppc_ps on
 static inline void lerp3(float *a, float *b, float *out, float t)
 {
-    ((v2sf *)out)[0] = ((const v2sf *)b)[0] + (((const v2sf *)a)[0] - ((const v2sf *)b)[0]) * t;
-    out[2] = b[2] + (a[2] - b[2]) * t;
-}
-
-static inline void scale3(float *a, float *b, float *out, float t)
-{
-    ((v2sf *)out)[0] = ((const v2sf *)b)[0] + (((const v2sf *)a)[0] - ((const v2sf *)b)[0]) * t;
-    out[2] = out[0] * out[0] + out[1] * out[1] + out[2] * out[2];
+    ((v2sf *)out)[0] = ((const v2sf *)a)[0] - ((const v2sf *)b)[0];
+    ((v2sf *)out)[0] = ((const v2sf *)out)[0] * t + ((const v2sf *)b)[0];
+    out[2] = (a[2] - b[2]) * t + b[2];
 }
 
 #pragma pop
