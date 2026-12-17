@@ -15,7 +15,7 @@ extern void *fn_8032D5A0(void *p, unsigned int idx);
 extern void fn_803D4D30(void);
 extern void PSMTXIdentity(float *m);
 extern void PSMTXMultVec(float *mtx, float *src, float *dst);
-extern void PSVECMag(float *v);
+extern float PSVECMag(float *v);
 extern void PSVECNormalize(float *src, float *dst);
 extern void PSVECCrossProduct(float *a, float *b, float *c);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(float *m, float x, float y, float z);
