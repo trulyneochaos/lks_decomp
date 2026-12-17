@@ -32,7 +32,21 @@ static inline int CheckPtr(unsigned v)
     if ((v & 0xff000000u) == 0x80000000u) ok = ok;
 }
 extern Vec3 VEC3NormV(Vec3 v);
-extern void NW4R_PTR_ASSERT_impl(const char *file, int line, const char *msg, unsigned p);
+static inline void NW4R_PTR_ASSERT_impl(const char *file, int line, const char *msg, unsigned p)
+{
+    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1, ok7 = 1;
+    if (!((p & 0xff000000u) == 0x80000000u)) {
+        if (!((p & 0xff800000u) == 0x81000000u)) ok7 = 0;
+    }
+    if (!ok7 && !((p & 0xf8000000u) == 0x90000000u)) ok6 = 0;
+    if (!ok6 && !((p & 0xff000000u) == 0xc0000000u)) ok5 = 0;
+    if (!ok5 && !((p & 0xff800000u) == 0xc1000000u)) ok4 = 0;
+    if (!ok4 && !((p & 0xf8000000u) == 0xd0000000u)) ok3 = 0;
+    if (!ok3 && !((p & 0xffffc000u) == 0xe0000000u)) ok2 = 0;
+    if (!ok2)
+        Panic__Q24nw4r2dbFPCciPCce(file, line, msg, p);
+}
+#define NW4R_PTR_ASSERT(addr, line, msg) NW4R_PTR_ASSERT_impl(lbl_80490014, (line), lbl_80490014 + (msg), (unsigned)(addr))
 static inline Vec3 VEC3Norm2(Vec3 v)
 {
     float len;
