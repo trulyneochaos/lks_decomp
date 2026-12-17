@@ -8,6 +8,11 @@
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 typedef unsigned long u32;
+extern int fn_80337CD8(void *);
+extern char *MEMAllodAllocFromAllocator(void *, unsigned);
+extern char *MEMAllocFromAllocator(void *, unsigned);
+extern void fn_80301AFC(void *, void *, void *, void *, int, int);
+extern char lbl_804AE2FC[];
 #pragma inline_depth off
 static inline int IsValidPtrAT(const void *p)
 {
