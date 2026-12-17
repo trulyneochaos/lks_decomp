@@ -3469,6 +3469,7 @@ static inline int __THPGetBits(THPFileInfo *info, int n)
         v += (-1 << n) + 1;
     return (s16)v;
 }
+#pragma always_inline reset
 void __THPPrepBitStream(void)
 {
     int i, j, k;
