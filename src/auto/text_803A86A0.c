@@ -1419,7 +1419,7 @@ void defaultOptionalCommandChecker(void)
 {
 }
 
-static inline void StampBusy(unsigned int command, unsigned int offset, unsigned int length)
+static inline __attribute__((always_inline)) void StampBusy(unsigned int command, unsigned int offset, unsigned int length)
 {
     extern unsigned char __ErrorInfo[0x80];
     int level;
@@ -2161,6 +2161,155 @@ void stateReady(void)
     } else {
         ((DVDCommandBlock*)executing_80557F10)->state = 1;
         stateBusy_803AB678((unsigned int)executing_80557F10);
+    }
+}
+
+void stateBusy_803AB678(unsigned int arg)
+{
+    DVDCommandBlock2 *block = (DVDCommandBlock2 *)arg;
+    extern char DummyCommandBlock_804F6A20[];
+    extern char CurrDiskID_804F6AC0[];
+    extern void (*checkOptionalCommand_80557110)(DVDCommandBlock2 *, void *);
+    extern void cbForStateBusy(unsigned int);
+    extern void DVDLowSeek(unsigned int, void (*)(unsigned int));
+    extern int DVDLowReadDiskID(void *, void (*)(unsigned int));
+    extern int DVDLowInquiry();
+    extern int DVDLowAudioBufferConfig();
+    extern int DVDLowUnencryptedRead();
+    extern int DVDLowClosePartition();
+    extern void DVDLowSetMaximumRotation(int, void (*)(unsigned int));
+    extern int DVDLowGetNoDiscBufferSizes();
+    extern int DVDLowGetNoDiscOpenPartitionParams();
+    unsigned int len;
+
+    LastState = (unsigned int)stateBusy_803AB678;
+    switch (block->state) {
+    case 2:
+    case 3:
+    case 5:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+        StampBusy(block->state, block->offset, block->length);
+        break;
+    }
+    switch (block->state) {
+    case 5:
+        DVDLowClearCoverInterrupt(0);
+        block->currTransferSize = 0x20;
+        DVDLowReadDiskID(block->addr, cbForStateBusy);
+        break;
+    case 1:
+    case 4:
+        if (block->length == 0) {
+            DVDCommandBlock2 *cur = (DVDCommandBlock2 *)executing_80557F10;
+            executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
+            cur->command = 0;
+            if (cur->callback)
+                ((void (*)(int, DVDCommandBlock2 *))cur->callback)(0, cur);
+            stateReady();
+        } else {
+            DVDLowClearCoverInterrupt(0);
+            len = block->length - block->transferredSize;
+            if (len > 0x80000) len = 0x80000;
+            block->currTransferSize = len;
+            StampBusy(block->state, block->offset + (block->transferredSize >> 2), len);
+            DVDLowRead((char *)block->addr + block->transferredSize, block->currTransferSize,
+                       block->offset + (block->transferredSize >> 2), cbForStateBusy);
+        }
+        break;
+    case 2:
+        DVDLowClearCoverInterrupt(0);
+        DVDLowSeek(block->offset, cbForStateBusy);
+        break;
+    case 3:
+        DVDLowStopMotor(0, 0, (void (*)(void))cbForStateBusy);
+        break;
+    case 15:
+        DVDLowStopMotor(0, 0, (void (*)(void))cbForStateBusy);
+        break;
+    case 13:
+        DVDLowClearCoverInterrupt(0);
+        DVDLowAudioBufferConfig(block->offset, block->length, cbForStateBusy);
+        break;
+    case 14:
+        DVDLowClearCoverInterrupt(0);
+        block->currTransferSize = 0x20;
+        DVDLowInquiry(block->addr, cbForStateBusy);
+        break;
+    case 16:
+        DVDLowClearCoverInterrupt(0);
+        DVDLowStopMotor(0, 0, (void (*)(void))cbForStateBusy);
+        break;
+    case 24:
+        DVDLowSetSpinupFlag(1);
+        DVDLowReset((void (*)(void))cbForStateBusy);
+        break;
+    case 26:
+        if (block->length == 0) {
+            DVDCommandBlock2 *cur = (DVDCommandBlock2 *)executing_80557F10;
+            executing_80557F10 = (unsigned int)DummyCommandBlock_804F6A20;
+            cur->command = 0;
+            if (cur->callback)
+                ((void (*)(int, DVDCommandBlock2 *))cur->callback)(0, cur);
+            stateReady();
+        } else {
+            DVDLowClearCoverInterrupt(0);
+            len = block->length - block->transferredSize;
+            if (len > 0x80000) len = 0x80000;
+            block->currTransferSize = len;
+            StampBusy(block->state, block->offset + (block->transferredSize >> 2), len);
+            DVDLowUnencryptedRead((char *)block->addr + block->transferredSize, block->currTransferSize,
+                       block->offset + (block->transferredSize >> 2), cbForStateBusy);
+        }
+        break;
+    case 27:
+        DVDLowClearCoverInterrupt(0);
+        DVDLowOpenPartition(block->offset, 0, 0, 0, block->addr, cbForStateBusy);
+        break;
+    case 28:
+        DVDLowClearCoverInterrupt(0);
+        DVDLowClosePartition(cbForStateBusy);
+        break;
+    case 29:
+        DVDLowPrepareCoverRegister((void (*)(void))cbForStateBusy);
+        break;
+    case 30:
+        DVDLowPrepareCoverRegister((void (*)(void))cbForStateBusy);
+        break;
+    case 32:
+        DVDLowClearCoverInterrupt(0);
+        DVDLowSetMaximumRotation(0x20000, cbForStateBusy);
+        break;
+    case 34:
+        DVDLowClearCoverInterrupt(0);
+        block->addr = CurrDiskID_804F6AC0;
+        block->currTransferSize = 0x20;
+        DVDLowReadDiskID(CurrDiskID_804F6AC0, cbForStateBusy);
+        break;
+    case 36:
+        DVDLowClearCoverInterrupt(0);
+        {
+            char *p = (char *)block->addr;
+            if (*(int *)(p + 0x3a0) == 0 && *(int *)(p + 0x4dc0) == 0)
+                DVDLowGetNoDiscBufferSizes(block->offset, p + 0x3a0, p + 0x4dc0, cbForStateBusy);
+            else
+                DVDLowGetNoDiscOpenPartitionParams(block->offset, p, p + 0x3a0, p + 0x3c0, p + 0x4dc0,
+                                                   p + 0x4de0, p + 0x5de0, p + 0x5e00, cbForStateBusy);
+        }
+        break;
+    case 42:
+        DVDLowClearCoverInterrupt(0);
+        {
+            char *p = (char *)block->addr;
+            DVDLowOpenPartitionWithTmdAndTicketView(block->offset, p + 0x2c0, *(int *)(p + 0x3a0), p + 0x3c0,
+                                                    *(int *)(p + 0x4dc0), p + 0x4de0, cbForStateBusy);
+        }
+        break;
+    default:
+        checkOptionalCommand_80557110(block, cbForStateBusy);
+        break;
     }
 }
 
