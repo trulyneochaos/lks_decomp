@@ -31,6 +31,6 @@ extern "C" void OSReport();
 extern "C" void rand();
 extern "C" void dtor_80099A6C();
 extern "C" int CDPMenuKingdomPlanDataBase_GetElemVal();
-extern "C" void lbl_80476DBC();
+extern "C" char lbl_80476DBC[];
 extern unsigned int lbl_8055B88C;
 #pragma pop
