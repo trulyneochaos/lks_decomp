@@ -43,25 +43,28 @@ void fn_801ACD30(char *self)
 {
     void *a;
     void *b;
+    int b2;
     void *id;
     int i;
     char buf[0x168];
-    int sel;
+    int tmp;
 
     fn_80169180();
     a = fn_801A0F14();
-    fn_80166CB8(*(void **)(self + 0x78), 15);
-    b = fn_801BD27C();
+    b2 = fn_80166CB8(*(void **)(self + 0x78), 15);
+    b = (void *)fn_801BD27C();
     fn_80169180();
     fn_802124EC(fn_80190C38(), 1);
     i = fn_80191284(self + 0x1278);
-    sel = *(int *)(self + 0x1270);
-    switch (sel) {
+    switch (*(int *)(self + 0x1270)) {
     case 0:
         if (fn_80341F48(a) != 0) break;
         fn_801AC80C(buf, (void *)fn_801AC7F8(b));
-        if (fn_80079CF8(lbl_804D8578, 0, 4) != 0) {
-            if (*(int *)(buf + i * 0x48) != 0) {
+        if (fn_80079CF8(lbl_804D8578, 0, 5) != 0) {
+            *(int *)(self + 0x10) = 1;
+            fn_8019DF38();
+        } else if (fn_80079CF8(lbl_804D8578, 0, 4) != 0) {
+            if (*(int *)(buf + fn_80191284(self + 0x1278) * 0x48) != 0) {
                 *(int *)(self + 0x1270) = 1;
                 fn_80341D28(a, 0);
                 fn_80271AFC(self + 0x18);
@@ -80,7 +83,7 @@ void fn_801ACD30(char *self)
         }
         break;
     case 1:
-        if (*(int *)(buf + i * 0x48) != 0 && fn_80079CF8(lbl_804D8578, 0, 8) != 0) {
+        if (*(int *)(buf + fn_80191284(self + 0x1278) * 0x48) != 0 && fn_80079CF8(lbl_804D8578, 0, 8) != 0) {
             *(int *)(self + 0x1270) = 2;
             fn_80341D28(a, 0);
             fn_80271AFC(self + 0x18);
@@ -97,14 +100,18 @@ void fn_801ACD30(char *self)
                 if (fn_80341F48(a) != 0)
                     fn_80341D68(a);
             } else if (fn_80079CF8(lbl_804D8578, 0, 4) != 0) {
-                if ((int)id == 0) {
+                switch ((int)id) {
+                case 0:
                     *(int *)(self + 0x1270) = 3;
-                } else if ((int)id == 1) {
+                    break;
+                case 1:
                     if (fn_80341F48(a) != 0)
                         fn_80341D68(a);
                     *(int *)(self + 0x1270) = 0;
-                } else {
+                    break;
+                default:
                     OSReport(lbl_80471076 + 0x134, lbl_80471076 + 0x58, 0x26b, lbl_804A513F, id);
+                    break;
                 }
             }
         }
@@ -117,14 +124,18 @@ void fn_801ACD30(char *self)
                 if (fn_80341F48(a) != 0)
                     fn_80341D68(a);
             } else if (fn_80079CF8(lbl_804D8578, 0, 4) != 0) {
-                if ((int)id == 0) {
+                switch ((int)id) {
+                case 0:
                     *(int *)(self + 0x1270) = 5;
-                } else if ((int)id == 1) {
+                    break;
+                case 1:
                     *(int *)(self + 0x10) = 0;
                     if (fn_80341F48(a) != 0)
                         fn_80341D68(a);
-                } else {
+                    break;
+                default:
                     OSReport(lbl_80471076 + 0x134, lbl_80471076 + 0x58, 0x288, lbl_804A513F, id);
+                    break;
                 }
             }
         }
@@ -135,8 +146,7 @@ void fn_801ACD30(char *self)
             fn_802EE2D8();
             fn_802EE31C();
             if (id != 0) {
-                i = fn_80191284(self + 0x1278);
-                fn_801BDBA4(id, i);
+                fn_801BDBA4(id, fn_80191284(self + 0x1278));
                 fn_8019C0B4(fn_8019BAA0(), 0x14);
                 *(int *)(self + 0x1270) = 4;
                 if (fn_80341F48(a) != 0)
@@ -153,8 +163,7 @@ void fn_801ACD30(char *self)
             fn_802EE2D8();
             fn_802EE31C();
             if (id != 0) {
-                i = fn_80191284(self + 0x1278);
-                fn_801BE31C(id, i);
+                fn_801BE31C(id, fn_80191284(self + 0x1278));
                 fn_801BD9D0(id);
                 *(int *)(self + 0x1270) = 6;
                 if (fn_80341F48(a) != 0)
