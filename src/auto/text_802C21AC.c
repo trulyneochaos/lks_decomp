@@ -10,7 +10,7 @@ extern int fn_80079C30(void *p, int a);
 extern int fn_80079C5C(void *p, int a);
 extern int fn_801B4544(void);
 extern void *fn_800651A8(void);
-extern int fn_800683D8(void *p);
+extern int fn_800683D8(void);
 extern int fn_801B6330(void);
 extern void *fn_8005631C(void *mgr, int id);
 extern int fn_8004B504(void);
