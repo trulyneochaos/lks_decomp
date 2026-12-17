@@ -680,11 +680,6 @@ void fn_803031C4(char *self, int tag, char *file, char *what)
     }
 }
 
-void* fn_803033EC(void* p, int flag)
-{
-    return p;
-}
-
 #pragma cplusplus on
 extern "C" unsigned short fn_80303FC8(void *);
 extern "C" int fn_80337CD8(void *);
