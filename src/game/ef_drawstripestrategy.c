@@ -184,6 +184,9 @@ void fn_803613B4(void *unused, float *m0, float *m1, unsigned flags, int count, 
 
 extern float lbl_8055EB40;
 extern float lbl_8055EB44;
+extern float lbl_8055EB50;
+extern float lbl_8055EB54;
+extern char lbl_804B0A74[], lbl_804B0A40[], lbl_804B0324[], lbl_804B02EC[];
 void fn_803609AC(char *self, void *dst, char *info, char *pManager, char *ptcl, char *context, float a, float b, float c);
 void fn_803613B4();
 void fn_80361840(char *self, char *info, char *pManager)
