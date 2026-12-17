@@ -36,7 +36,7 @@ static inline Obj *findSlot(Mgr *m, u32 key)
 {
     int i;
     if (key == 0xffffffff) return 0;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < 64; i++) {
         if (m->slots[i] != 0 && key == m->slots[i]->unk_18) return m->slots[i];
     }
     return 0;
