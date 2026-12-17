@@ -18,7 +18,8 @@ typedef struct {
     char event[1];
 } BlendWork;
 
-extern char lbl_804DEB88[], lbl_80471328[];
+extern BlendWork lbl_804DEB88[];
+extern char lbl_80471328[];
 extern char *lbl_805578E0;
 extern int lbl_805578D8, lbl_805578E4;
 extern unsigned char lbl_805578DC, lbl_805578DD, lbl_805578DE, lbl_805578F0;
@@ -49,11 +50,13 @@ extern void fn_802ED09C(void *);
 
 void fn_801AF6A4(void)
 {
-    register char *base = lbl_804DEB88;
+    BlendWork *base = (BlendWork *)lbl_804DEB88;
     BlendState src, dst;
-    char *obj = lbl_805578E0;
-    char *part = obj + 0x1c;
     int value;
+    char *part;
+    char *obj;
+    obj = lbl_805578E0;
+    part = obj + 0x1c;
     fn_8008A6C4();
     switch (lbl_805578D8) {
     case 6: case 7: case 8:
@@ -84,9 +87,9 @@ void fn_801AF6A4(void)
         {
             BlendResult result;
             fn_802A0778(&result, &dst);
-            *(BlendResult *)base = result;
+            base->result = result;
         }
-        fn_801B3664(part, base);
+        fn_801B3664(part, &base->result);
         lbl_805578E8++;
         break;
     case 19:
@@ -114,9 +117,9 @@ void fn_801AF6A4(void)
         {
             BlendResult result;
             fn_802A0778(&result, &dst);
-            *(BlendResult *)base = result;
+            base->result = result;
         }
-        fn_801B3664(part, base);
+        fn_801B3664(part, &base->result);
         lbl_805578E8++;
         break;
     case 20:
@@ -144,9 +147,9 @@ void fn_801AF6A4(void)
         {
             BlendResult result;
             fn_802A0778(&result, &dst);
-            *(BlendResult *)base = result;
+            base->result = result;
         }
-        fn_801B3664(part, base);
+        fn_801B3664(part, &base->result);
         break;
     }
     fn_801B3B64(obj, lbl_8055B820);
@@ -201,14 +204,14 @@ void fn_801AF6A4(void)
         }
         lbl_805578F0 = 0;
     }
-    fn_802B9B60(base + 0x2c);
-    if (fn_802ED1F8(base + 0x15c, 3)) {
+    fn_802B9B60(base->state);
+    if (fn_802ED1F8(base->event, 3)) {
         *(unsigned *)(fn_80059E4C() + 0x84) |= 4;
         fn_80097A64()[0x194] = 0;
     }
-    if (fn_802ED1F8(base + 0x15c, 0)) {
+    if (fn_802ED1F8(base->event, 0)) {
         *(unsigned *)(fn_80059E4C() + 0x84) &= ~4;
         fn_80097A64()[0x194] = 1;
     }
-    fn_802ED09C(base + 0x15c);
+    fn_802ED09C(base->event);
 }
