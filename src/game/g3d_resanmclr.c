@@ -17,7 +17,7 @@ extern char lbl_804ADDB7[];
 extern char lbl_804ADD9D[];
 extern char lbl_804ADD8C[];
 extern char lbl_804ADD54[];
-extern char lbl_80556C6C[];
+extern char *const lbl_80556C6C;
 extern char lbl_80556A40[];
 extern char lbl_80556C68[];
 extern char lbl_80498544[];
