@@ -1604,7 +1604,7 @@ typedef struct {
     unsigned char cmdBlock[0x100];
 } PlayRecordBufx;
 extern int PlayRecordStart;
-extern int PlayRecordStart2;
+extern long long lbl_80557E28;
 extern char PlayRecordFileName[];
 typedef struct {
     unsigned int checkSum;
@@ -1624,6 +1624,166 @@ extern PlayRecordWork PlayRecordWork_804F1BC0;
 void PlayRecordAlarmCallback(void)
 {
     PlayRecordCallback_803A403C(0, 0);
+}
+
+void PlayRecordCallback_803A403C(int result, int unused)
+{
+    unsigned char buf[0x80];
+    PlayRecordBufx cmdBlock;
+    int err;
+    int i;
+    unsigned int sum;
+    long long startTime;
+    int *startLo = (int *)0x80557E2C;
+    int *startHi = (int *)0x80557E28;
+
+    (void)startLo;
+    (void)startHi;
+    PlayRecordLastError_80557E24 = result;
+    if (PlayRecordTerminate_80557E18) {
+        PlayRecordTerminated_80557E1C = 1;
+        return;
+    }
+    if (!PlayRecordRetry_80557E20) {
+        switch (PlayRecordState_805570D0) {
+        case 0:
+            PlayRecordState_805570D0 = 1;
+            break;
+        case 1:
+            if (result == -10) {
+                PlayRecordRetry_80557E20 = 1;
+                OSCreateAlarm((int *)cmdBlock.pad);
+                OSSetAlarm((void *)cmdBlock.pad, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
+                return;
+            }
+            if (result == 0) {
+                if (!PlayRecordGet_80557E10) {
+                    PlayRecordState_805570D0 = 2;
+                } else {
+                    PlayRecordState_805570D0 = 4;
+                }
+            } else {
+                PlayRecordError_80557E14 = 1;
+                PlayRecordState_805570D0 = 7;
+                return;
+            }
+            break;
+        case 2:
+            if (result == 0x80) {
+                PlayRecordGet_80557E10 = 1;
+                startTime = *(long long *)&buf[0x60];
+                *startLo = startTime;
+                *startHi = startTime >> 32;
+                PlayRecordState_805570D0 = 3;
+            } else {
+                PlayRecordError_80557E14 = 1;
+                PlayRecordState_805570D0 = 6;
+            }
+            break;
+        case 3:
+            if (result == 0) {
+                PlayRecordState_805570D0 = 4;
+            } else {
+                PlayRecordError_80557E14 = 1;
+                PlayRecordState_805570D0 = 6;
+            }
+            break;
+        case 4:
+            PlayRecordState_805570D0 = 5;
+            break;
+        case 5:
+            if (result == 0x80) {
+                long long ticks = OSGetTime();
+                if ((((long long)(*(unsigned int *)0x800000F8 >> 2) / 300) * 500 - ticks)) {
+                    PlayRecordState_805570D0 = 6;
+                } else {
+                    PlayRecordState_805570D0 = 3;
+                }
+            } else {
+                PlayRecordError_80557E14 = 1;
+                PlayRecordState_805570D0 = 6;
+            }
+            break;
+        case 6:
+            if (PlayRecordError_80557E14) {
+                PlayRecordState_805570D0 = 7;
+                return;
+            }
+            if (result == 0) {
+                startTime = *(long long *)&buf[0x60];
+                *startHi = startTime >> 32;
+                *startLo = startTime;
+                PlayRecordState_805570D0 = 1;
+            } else {
+                PlayRecordState_805570D0 = 7;
+                PlayRecordError_80557E14 = 1;
+                return;
+            }
+            break;
+        default:
+            PlayRecordState_805570D0 = 7;
+            PlayRecordError_80557E14 = 1;
+            return;
+        }
+    }
+    PlayRecordRetry_80557E20 = 0;
+    err = 0;
+    switch (PlayRecordState_805570D0) {
+    case 1:
+        err = NANDOpenAsync(PlayRecordFileName, (char *)buf, 3, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        break;
+    case 2:
+        err = NANDReadAsync((char *)buf, (char *)&PlayRecordWork_804F1BC0, 0x80, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        break;
+    case 3:
+        err = NANDSeekAsync((char *)buf, 0, 0, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        break;
+    case 4:
+        OSCreateAlarm((int *)cmdBlock.pad);
+        OSSetAlarm((void *)cmdBlock.pad, (long long)(*(unsigned int *)0x800000F8 >> 2) / 60 * 60, (void *)PlayRecordAlarmCallback);
+        break;
+    case 5:
+        *(long long *)&buf[0x60] = OSGetTime();
+        sum = 0;
+        {
+            unsigned int *p = (unsigned int *)buf + 1;
+            for (i = 0x1f; i > 0; i--)
+                sum += *p++;
+        }
+        *(unsigned int *)buf = sum;
+        err = NANDWriteAsync((char *)buf, (char *)&PlayRecordWork_804F1BC0, 0x80, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        break;
+    case 6:
+        err = NANDCloseAsync((char *)buf, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        break;
+    }
+    if (err != 0) {
+        if (err == -3) {
+            OSCreateAlarm((int *)cmdBlock.pad);
+            OSSetAlarm((void *)cmdBlock.pad, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
+            PlayRecordRetry_80557E20 = 1;
+        } else {
+            PlayRecordError_80557E14 = 1;
+            switch (PlayRecordState_805570D0) {
+            case 1:
+            case 2:
+            case 3:
+            case 6:
+                PlayRecordState_805570D0 = 6;
+                err = NANDCloseAsync((char *)buf, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+                if (err == -3) {
+                    PlayRecordRetry_80557E20 = 1;
+                    OSCreateAlarm((int *)cmdBlock.pad);
+                    OSSetAlarm((void *)cmdBlock.pad, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
+                }
+                break;
+            default:
+                break;
+            }
+            PlayRecordState_805570D0 = 7;
+        }
+    }
+    PlayRecordLastError_80557E24 = err;
 }
 
 void __OSStartPlayRecord(void)
