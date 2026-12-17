@@ -33,7 +33,8 @@ extern float lbl_8055CB20;
 extern float lbl_8055CB74;
 extern float lbl_8055CB7C;
 extern double lbl_8055CBB8;
-extern float cos(float);
+extern double cos(double);
+typedef struct { float x, y, z; } Vec3;
 
 #pragma cplusplus on
 #define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
