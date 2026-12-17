@@ -23,7 +23,7 @@ static Ent *findEnt(Mgr *m, int id)
 {
     Ent *e = m->ents;
     int i;
-    for (i = 0; i < 30; i++) {
+    for (i = 0; i < 27; i++) {
         if (e->id != 0 && id == e->id) return e;
         e++;
     }
@@ -53,7 +53,7 @@ void fn_800B6C44(Mgr *this)
         if (e->id != 0 && (o = e->obj) != 0) {
             if (o->vt[0xd4 / 4](o) <= 0) {
                 if (e->unk_684 == 0) fn_80120CDC((Ent *)e, 1);
-                fn_800B5228(this, **o->unk_3bc, 1);
+                fn_800B5228(this, **(int **)&o->unk_3bc, 1);
             }
         }
         e++;
