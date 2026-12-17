@@ -52,3 +52,84 @@ extern char lbl_8055A05C[];
 extern char lbl_8049C090[];
 extern char lbl_8046513C[];
 extern char lbl_80557568[];
+
+int fn_800F4290(char *self, void *a, void *b, DummyInfo *info, char *loader)
+{
+    void *r;
+    void *v;
+    int ret;
+    char *st;
+    int i;
+    char *p;
+    int j;
+    char buf[0x40];
+    int flag;
+    char *str;
+    int id;
+    void *q;
+    int found;
+    u16 *nt;
+    char *names;
+    char *e;
+    int *msg;
+    int *tt;
+    char fbuf[0x20];
+    int f;
+    int n;
+    char *obj;
+    u8 *sb;
+    int t;
+    int *tbl;
+    char *pack;
+
+    if (a == 0 || info == 0)
+        return 0;
+    *(int *)(self + 0x5ac) = info->id;
+    r = (*(void *(*)(char *, int, int))(*(char **)loader + 0x10))(loader, 0x500000, 0);
+    if (r == 0) {
+        OSReport(lbl_80465228);
+    } else {
+        fn_800728E4(self + 0x5b4, r, 0x500000, 1);
+    }
+    v = (*(void *(*)(char *, void *, int))(*(char **)(self + 0x5d4) + 0x10))(self + 0x5b4, b, 0);
+    if (v == 0) {
+        OSReport(lbl_80465228 + 0x2c);
+    }
+    fn_800721F4(v, a, b);
+    fn_8009AD34(buf);
+    fn_8009AFAC(buf, v);
+    st = self + 0x5d8;
+    if (*(int *)(buf + 4) != 0) {
+        fn_80102544(st, self + 0x5b4, (Vec *)0, info->names, 0);
+        fn_80103390(st, self + 0x5b4, 0);
+        *(u8 *)(st + 0x360) = 8;
+    }
+    if (*(int *)(buf + 0x10) != 0) {
+        fn_801048D8(st, *(void **)(buf + 0x10), *(void **)(buf + 0x14), self + 0x102c);
+    }
+    fn_8010FCB0(self + 0x1054);
+    if (*(int *)(buf + 0x18) != 0) {
+        fn_8010FCD0(self + 0x1054, self + 0x5b4, 0x20);
+    }
+    fn_80104AC8(st, *(void **)(buf + 0x18), *(void **)(buf + 0x1c), self + 0x1054);
+    if (*(int *)(buf + 0x20) != 0) {
+        fn_80104BE4(st, *(void **)(buf + 0x20), *(void **)(buf + 0x24));
+    }
+    names = (char *)fn_800651A8() + 0x12ac;
+    fn_8010FCB0(names);
+    if (*(int *)(buf + 0x3c) != 0) {
+        fn_8010F790(fbuf);
+        fn_8010FCD0(names, self + 0x5b4, 2);
+        fn_8010FED0(*(void **)(buf + 0x3c), names, self + 0x5b4, fbuf);
+    }
+    q = fn_801BB5A8();
+    if (q != 0) {
+        fn_801BBA58(q, 1, 0);
+    }
+    obj = (char *)fn_801BB908(v, b, fbuf, 0x40);
+    if (obj != 0) {
+        fn_801BB9C0(q, 1, self + 0x5b4, fbuf, 0);
+    }
+
+    return 1;
+}
