@@ -1,2 +1,36 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+#define EXTERN_ASM extern "C"
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_802345F8(void *self, int a, int b);
+extern "C" int fn_80234458();
+extern "C" int fn_80234298();
+extern "C" int fn_80232BEC();
+extern "C" void fn_80234B14();
+extern "C" int fn_80234CC8();
+extern "C" int fn_80234DD4();
+extern "C" void fn_802322A0();
+extern "C" void fn_8023A920();
+extern "C" void fn_8023AD60();
+extern "C" int fn_8023AD68();
+extern "C" int fn_8023BEA8();
+extern "C" void fn_8023E494();
+extern "C" int fn_80242A80();
+extern "C" void fn_802231E8();
+extern "C" void fn_8009973C();
+extern "C" void fn_800543C4();
+extern "C" void fn_8005FE94();
+extern "C" void fn_80059AB4();
+extern "C" void fn_8005E180();
+extern "C" void fn_80198F30();
+extern "C" int fn_801917E0();
+extern "C" void fn_801A2268();
+extern "C" void fn_802CC0A0();
+extern "C" void OSReport();
+extern "C" void rand();
+extern "C" void dtor_80099A6C();
+extern "C" int CDPMenuKingdomPlanDataBase_GetElemVal();
+extern "C" void lbl_80476DBC();
+extern unsigned int lbl_8055B88C;
+#pragma pop
