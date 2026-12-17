@@ -1604,9 +1604,15 @@ typedef struct {
     unsigned char cmdBlock[0x100];
 } PlayRecordBufx;
 extern int PlayRecordStart;
-extern long long lbl_80557E28;
+extern int lbl_80557E28;
+extern int lbl_80557E2C;
 extern char PlayRecordFileName[];
 typedef struct { unsigned char b[0x80]; } NandFileInfoX;
+typedef struct {
+    unsigned char pad[0x80];
+    unsigned char alarm[0x30];
+    char fileName[0x80];
+} PlayRecordWork2;
 typedef struct { unsigned char b[0x100]; } NandCmdBlockX;
 typedef struct {
     unsigned int checkSum;
@@ -1630,17 +1636,14 @@ void PlayRecordAlarmCallback(void)
 
 void PlayRecordCallback_803A403C(int result, int unused)
 {
-    unsigned char buf[0x80];
-    PlayRecordBufx cmdBlock;
+    NandFileInfoX fileInfo;
+    NandCmdBlockX cmdBlock;
+    PlayRecord *pr = (PlayRecord *)&fileInfo;
     int err;
     int i;
     unsigned int sum;
     long long startTime;
-    int *startLo = (int *)0x80557E2C;
-    int *startHi = (int *)0x80557E28;
 
-    (void)startLo;
-    (void)startHi;
     PlayRecordLastError_80557E24 = result;
     if (PlayRecordTerminate_80557E18) {
         PlayRecordTerminated_80557E1C = 1;
@@ -1654,8 +1657,8 @@ void PlayRecordCallback_803A403C(int result, int unused)
         case 1:
             if (result == -10) {
                 PlayRecordRetry_80557E20 = 1;
-                OSCreateAlarm((int *)cmdBlock.pad);
-                OSSetAlarm((void *)cmdBlock.pad, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
+                OSCreateAlarm((int *)&cmdBlock);
+                OSSetAlarm((void *)&cmdBlock, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
                 return;
             }
             if (result == 0) {
@@ -1673,9 +1676,8 @@ void PlayRecordCallback_803A403C(int result, int unused)
         case 2:
             if (result == 0x80) {
                 PlayRecordGet_80557E10 = 1;
-                startTime = *(long long *)&buf[0x60];
-                *startLo = startTime;
-                *startHi = startTime >> 32;
+                startTime = *(long long *)&pr->gameCode[0];
+                lbl_80557E28 = startTime;
                 PlayRecordState_805570D0 = 3;
             } else {
                 PlayRecordError_80557E14 = 1;
@@ -1712,9 +1714,8 @@ void PlayRecordCallback_803A403C(int result, int unused)
                 return;
             }
             if (result == 0) {
-                startTime = *(long long *)&buf[0x60];
-                *startHi = startTime >> 32;
-                *startLo = startTime;
+                startTime = *(long long *)&pr->gameCode[0];
+                lbl_80557E28 = startTime;
                 PlayRecordState_805570D0 = 1;
             } else {
                 PlayRecordState_805570D0 = 7;
@@ -1732,37 +1733,37 @@ void PlayRecordCallback_803A403C(int result, int unused)
     err = 0;
     switch (PlayRecordState_805570D0) {
     case 1:
-        err = NANDOpenAsync(PlayRecordFileName, (char *)buf, 3, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        err = NANDOpenAsync(PlayRecordFileName, (char *)&fileInfo, 3, PlayRecordCallback_803A403C, (char *)&cmdBlock);
         break;
     case 2:
-        err = NANDReadAsync((char *)buf, (char *)&PlayRecordWork_804F1BC0, 0x80, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        err = NANDReadAsync((char *)&fileInfo, (char *)&PlayRecordWork_804F1BC0, 0x80, PlayRecordCallback_803A403C, (char *)&cmdBlock);
         break;
     case 3:
-        err = NANDSeekAsync((char *)buf, 0, 0, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        err = NANDSeekAsync((char *)&fileInfo, 0, 0, PlayRecordCallback_803A403C, (char *)&cmdBlock);
         break;
     case 4:
-        OSCreateAlarm((int *)cmdBlock.pad);
-        OSSetAlarm((void *)cmdBlock.pad, (long long)(*(unsigned int *)0x800000F8 >> 2) / 60 * 60, (void *)PlayRecordAlarmCallback);
+        OSCreateAlarm((int *)&cmdBlock);
+        OSSetAlarm((void *)&cmdBlock, (long long)(*(unsigned int *)0x800000F8 >> 2) / 60 * 60, (void *)PlayRecordAlarmCallback);
         break;
     case 5:
-        *(long long *)&buf[0x60] = OSGetTime();
+        pr->playTime = OSGetTime();
         sum = 0;
         {
-            unsigned int *p = (unsigned int *)buf + 1;
+            unsigned int *p = (unsigned int *)&pr->gameCode[0] - 0x18;
             for (i = 0x1f; i > 0; i--)
                 sum += *p++;
         }
-        *(unsigned int *)buf = sum;
-        err = NANDWriteAsync((char *)buf, (char *)&PlayRecordWork_804F1BC0, 0x80, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        pr->checkSum = sum;
+        err = NANDWriteAsync((char *)&fileInfo, (char *)&PlayRecordWork_804F1BC0, 0x80, PlayRecordCallback_803A403C, (char *)&cmdBlock);
         break;
     case 6:
-        err = NANDCloseAsync((char *)buf, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+        err = NANDCloseAsync((char *)&fileInfo, PlayRecordCallback_803A403C, (char *)&cmdBlock);
         break;
     }
     if (err != 0) {
         if (err == -3) {
-            OSCreateAlarm((int *)cmdBlock.pad);
-            OSSetAlarm((void *)cmdBlock.pad, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
+            OSCreateAlarm((int *)&cmdBlock);
+            OSSetAlarm((void *)&cmdBlock, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
             PlayRecordRetry_80557E20 = 1;
         } else {
             PlayRecordError_80557E14 = 1;
@@ -1772,11 +1773,11 @@ void PlayRecordCallback_803A403C(int result, int unused)
             case 3:
             case 6:
                 PlayRecordState_805570D0 = 6;
-                err = NANDCloseAsync((char *)buf, PlayRecordCallback_803A403C, (char *)cmdBlock.cmdBlock);
+                err = NANDCloseAsync((char *)&fileInfo, PlayRecordCallback_803A403C, (char *)&cmdBlock);
                 if (err == -3) {
                     PlayRecordRetry_80557E20 = 1;
-                    OSCreateAlarm((int *)cmdBlock.pad);
-                    OSSetAlarm((void *)cmdBlock.pad, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
+                    OSCreateAlarm((int *)&cmdBlock);
+                    OSSetAlarm((void *)&cmdBlock, *(unsigned int *)0x800000F8 >> 2, (void *)PlayRecordAlarmCallback);
                 }
                 break;
             default:
