@@ -51,6 +51,16 @@ public:
 };
 #pragma cplusplus reset
 
+static int subS1(char *self, int a, int b, int c)
+{
+    int t = a;
+    a = b;
+    b = t;
+    c = b;
+    fn_80394314(c, self, a);
+    return 0;
+}
+
 static void sub18F60(char *self, int a, int b)
 {
     u8 c = *(u8 *)(self + 0xec5);
@@ -64,71 +74,65 @@ static void sub18F60(char *self, int a, int b)
 }
 void fn_80118F60(char *self)
 {
-    int i;
+    int i, j;
     char *o;
     char *e;
 
     fn_800EBB6C(self + 0xc);
-    if (*(void **)(self + 0xaf0) != 0) {
-        if ((*(int (**)(void *))(*(void ***)self + 0xd))(self) == 0)
-            goto done;
-    } else {
-        goto done;
-    }
-    switch (*(int *)(self + 0x754)) {
-    case 0:
-        {
-            f32 f = (*(f32 (**)(void *))(*(void ***)self + 0x37))(self);
-            if (*(void **)(self + 0xcb8) != 0) {
-                int n = fn_80106DF0(*(char **)(self + 0xaf0) + 0xc);
-                for (i = 0; i < *(u16 *)(self + 0xc28); i++) {
-                    int idx;
-                    if (n > 3)
-                        idx = *(s8 *)(self + 0xcae + (n - 4));
-                    else
-                        idx = 0;
-                    idx++;
-                    fn_80394314(f, self, idx);
-                }
-            }
-            if ((*(int (**)(void *))(*(void ***)self + 0x35))(self) < 1
-                && (*(u32 *)(self + 0x220) & 0x10000)) {
-                *(int *)(self + 0x754) = 0xc8;
-                *(u8 *)(self + 0xafc) = 0;
-                fn_802529F8(self, 0x12);
-                *(u8 *)(self + 0x374) = 1;
-                o = fn_800AEE70();
-                i = 0;
-                while (i < *(s8 *)(self + 0xc09)) {
-                    void *h = fn_800B3CE4(o, *(int *)(self + 0xc0c + i * 4));
-                    if (h != 0)
-                        (*(void (**)(void *))(*(void ***)h + 0x48))(h);
-                    i++;
-                }
-            }
-        }
-        break;
-    case 0xc8:
-        o = fn_800AEE70();
-        switch (*(u8 *)(self + 0xafc)) {
+    if (*(void **)(self + 0xaf0) != 0
+        && (*(int (**)(void *))(*(void ***)self + 0xd))(self) != 0) {
+        switch (*(int *)(self + 0x754)) {
         case 0:
-        case 1:
-        case 3:
-            fn_80392E54(self, *(u8 *)(self + 0xec5) + 1,
-                        *(s8 *)(self + 0xec6), *(u8 *)(self + 0xec5) + 1);
-            if (*(s8 *)(self + 0xec6) > *(u8 *)(self + 1));
-            if (*(s8 *)(self + 0xec6) > *(s32 *)(self + 0));
+            {
+                f32 f = (*(f32 (**)(void *))(*(void ***)self + 0x37))(self);
+                if (*(void **)(self + 0xcb8) != 0) {
+                    int n = fn_80106DF0(*(char **)(self + 0xaf0) + 0xc);
+                    j = 0;
+                    if (n > 3)
+                        j = *(s8 *)(self + 0xcae + (n - 4));
+                    for (i = 0; i < *(u16 *)(self + 0xc28); i++) {
+                        n = j + 1;
+                        j++;
+                        if (i >= n)
+                            n = 0;
+                        fn_80394314(f, self, n);
+                    }
+                }
+                if ((*(int (**)(void *))(*(void ***)self + 0x35))(self) < 1
+                    && (*(u32 *)(self + 0x220) & 0x10000) != 0) {
+                    *(int *)(self + 0x754) = 0xc8;
+                    *(u8 *)(self + 0xafc) = 0;
+                    fn_802529F8(self, 0x12);
+                    *(u8 *)(self + 0x374) = 1;
+                    o = fn_800AEE70();
+                    for (i = 0; i < *(s8 *)(self + 0xc09); i++) {
+                        void *h = fn_800B3CE4(o, *(int *)(self + 0xc0c + i * 4));
+                        if (h != 0)
+                            (*(void (**)(void *))(*(void ***)h + 0x48))(h);
+                    }
+                }
+            }
             break;
-        case 2:
-            break;
-        default:
+        case 0xc8:
+            o = fn_800AEE70();
+            switch (*(u8 *)(self + 0xafc)) {
+            case 0:
+                sub18F60(self, *(u8 *)(self + 0xec5) + 1, *(s8 *)(self + 0xec6));
+                break;
+            case 1:
+                fn_80119480(self);
+                break;
+            case 2:
+                fn_80119630(self);
+                break;
+            case 3:
+                if (fn_802ED91C(self + 0xb00) != 0)
+                    *(u8 *)(self + 0xafc) += 1;
+                break;
+            }
             break;
         }
-        break;
-    default:
-        break;
     }
-done:
     if (*(void **)(self + 0xaf0) != 0
         && (*(int (**)(void *))(*(void ***)self + 0xd))(*(void **)(self + 0xaf0)) != 0) {
         fn_801046FC(*(void **)(self + 0xaf0));
@@ -139,9 +143,7 @@ done:
     (*(void (**)(void *))(*(void ***)self + 0x48))(self);
     e = *(char **)(self + 0xcb8);
     if (e != 0) {
-        i = 0;
-        while (i < *(u16 *)(self + 0xc28)) {
-            o = 0;
+        for (i = 0; i < *(u16 *)(self + 0xc28); i++, e += 0x160) {
             switch (*(s8 *)(e + 0x14c)) {
             case 0:
             case 1:
@@ -150,7 +152,7 @@ done:
                 if (*(f32 *)(e + 0x150) > lbl_8055A338) {
                     int id = *(int *)(e + 0x158);
                     if (id + 1 != 0x10000 && *(u8 *)(e + 0x156) == 2) {
-                        void *h = fn_800B4654(o, id);
+                        void *h = fn_800B4654(fn_800AEE70(), id);
                         if (h != 0) {
                             OSReport(lbl_804661C8 + 0x3b, *(int *)(e + 0x158),
                                      *(u8 *)(e + 0x156));
@@ -162,25 +164,21 @@ done:
                 }
                 break;
             }
-            i++;
-            e += 0x160;
         }
-        *(u8 *)(self + 0xc08) = 0;
-        for (i = 0; i < *(u16 *)(self + 0xc28); i++) {
-            if (*(u8 *)(self + 0xcb8 + i * 0x160 + 0x14d) == 3) {
-                *(u8 *)(self + 0xc08) = 1;
-                break;
+        if (*(void **)(self + 0x6ec + 0x5cc) != 0) {
+            *(u8 *)(self + 0xc08) = 0;
+            for (i = 0; i < *(u16 *)(self + 0xc28); i++) {
+                if (*(u8 *)(*(char **)(self + 0xcb8) + i * 0x160 + 0x14d) == 3) {
+                    *(u8 *)(self + 0xc08) = 1;
+                    break;
+                }
             }
         }
     }
-    if (fn_80117EAC(self, lbl_8055A354)) {
-        fn_80392E54(self, *(u8 *)(self + 0xec5) + 1, *(s8 *)(self + 0xec6),
-                    *(u8 *)(self + 0xec5) + 1);
-    }
-    if (fn_80117EAC(self, lbl_8055A358)) {
-        fn_80392E54(self, *(u8 *)(self + 0xec5) + 1, *(s8 *)(self + 0xec6),
-                    *(u8 *)(self + 0xec5) + 1);
-    }
+    if (fn_80117EAC(self, lbl_8055A354))
+        sub18F60(self, *(u8 *)(self + 0xec5) + 1, *(s8 *)(self + 0xec6));
+    if (fn_80117EAC(self, lbl_8055A358))
+        sub18F60(self, *(u8 *)(self + 0xec5) + 1, *(s8 *)(self + 0xec6));
     if (fn_80117F2C(self, lbl_8055A354))
         *(u8 *)(self + 0xec5) -= 1;
     if (fn_80117F2C(self, lbl_8055A358))
