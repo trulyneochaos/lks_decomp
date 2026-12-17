@@ -33,8 +33,8 @@ extern char lbl_804A5430[];
 extern char lbl_804A5420[];
 extern short lbl_8055AA38;
 extern float lbl_8055B958;
-extern int fn_801B7460();
 typedef struct {
     int *p;
     char *q;
 } Pair;
+extern int fn_801B7460(Pair *, Pair *);
