@@ -18,6 +18,11 @@ typedef struct var_t {
     int unk8;
 } var_t;
 
+typedef struct Arg {
+    int unk0;
+    int unk4;
+} Arg;
+
 typedef struct arg_t {
     int unk0;
     int unk4;
