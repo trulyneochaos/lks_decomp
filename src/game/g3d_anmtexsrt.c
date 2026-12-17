@@ -776,7 +776,10 @@ int fn_80307738(unsigned char *self, int *res)
 
 extern void fn_80305D14(unsigned char *self);
 void fn_80305D14(unsigned char *self);
-void fn_80307930(unsigned char *self)
+#pragma cplusplus on
+extern "C" void fn_80305D14(unsigned char *);
+extern "C" char lbl_8048A4CF[];
+extern "C" void fn_80307930(unsigned char *self)
 {
     int i;
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
@@ -797,17 +800,12 @@ void fn_80307930(unsigned char *self)
     if (!ok6)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x174, lbl_8048A4CF + 0x12, self);
     for (i = 0; i < *(int *)(self + 0x18); ++i) {
-        unsigned char *obj = (*(unsigned char ***)(self + 0x1c))[i];
+        ObjV13 *obj = (*(ObjV13 ***)(self + 0x1c))[i];
         if (obj)
-            ((void (*)(unsigned char *))(*(void ***)obj)[0xd])(obj);
+            obj->a11();
     }
     fn_80305D14(self);
 }
-
-#pragma push
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-#pragma cplusplus on
 extern "C" void fn_80307A88(unsigned char *self, int idx, const char *p, unsigned short *res)
 {
     unsigned long q = (unsigned long)self;
