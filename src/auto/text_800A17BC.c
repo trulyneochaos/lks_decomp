@@ -38,7 +38,7 @@ extern f32 lbl_80559234, lbl_80559238;
 extern s32 lbl_80461730[5];
 extern void fn_800A0C30(f32 *p);
 extern void fn_800A0C4C(u8 *p);
-extern void fn_800A0C90(Mtx m, const Vec *v, f32 s, f32 t);
+extern void fn_800A0C90(void *m, const Vec *v, f32 s, f32 t);
 extern void fn_800A0DE4(u8 *p);
 extern void fn_800A0F84(u8 *p);
 extern void fn_80072780(Vec *a, Vec *b);
