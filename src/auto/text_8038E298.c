@@ -6,4 +6,6 @@ extern char lbl_80497BBC[];
 extern char lbl_80497B88[];
 extern float lbl_8055EDD0;
 extern float lbl_80556FD0;
+typedef struct { float x, y, z, w; } Vec4;
+extern void fn_8038BDB4(Vec4 *out, float a, char *b, char *c, int d, int *e);
 
