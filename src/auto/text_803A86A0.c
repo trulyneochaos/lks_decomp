@@ -1654,7 +1654,7 @@ void cbForStateReadingPartitionInfo(unsigned int intType)
 {
     extern int MotorState_80557EF0;
     extern void CoverAlarmHandler(void);
-    extern void cbForStateGettingError(void);
+    extern void cbForStateGettingError();
     extern volatile unsigned int CommandInfoCounter_80557E80;
     unsigned char *base = __DVDTicketViewBuffer_804F1F00;
     int valid;
