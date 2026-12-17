@@ -13,7 +13,7 @@ extern void fn_800E8DC4(Vec3 *, Vec3 *, void *);
 extern void fn_800ECDCC(Vec3 *);
 extern void fn_800ED08C(Vec3 *, Vec3 *, Vec3 *, void *, int);
 extern void fn_80116CFC(void *);
-extern void fn_802ED91C(void *);
+extern int fn_802ED91C(void *);
 extern void fn_802EDA18(void *, float);
 extern float FrSqrt__Q24nw4r4mathFf(float);
 extern float PSVECMag(const Vec3 *);
