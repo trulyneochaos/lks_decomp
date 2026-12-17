@@ -75,11 +75,11 @@ int fn_80074924(VM *self, Var *arg)
 {
     Var a, b, r;
 
-    if (self->unk8 < self->unk0 + arg->type * 2) {
+    if (self->unk8 <= self->unk0 + self->unkC->unk8 * 2) {
         VM_ERROR(lbl_8045F69C + 0xc8);
     }
     STACK_POP(a);
-    if (self->unk8 >= self->unk0 + (int)((char *)self->unk18 + 8) * 2) {
+    if (self->unk8 > self->unk0 + self->unkC->unk8 * 2) {
         VM_ERROR(lbl_8045F69C + 0xdd);
     }
     STACK_POP(b);
