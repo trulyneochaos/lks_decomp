@@ -450,6 +450,27 @@ float FrSqrt__Q24nw4r4mathFf(float);
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf_80365094 __attribute__((mode(V2SF)));
+static inline void fn_80365094_vsub(float *out, const float *a, const float *b)
+{
+    ((v2sf_80365094 *)out)[0] = ((const v2sf_80365094 *)a)[0] - ((const v2sf_80365094 *)b)[0];
+    ((v2sf_80365094 *)out)[1] = ((const v2sf_80365094 *)a)[1] - ((const v2sf_80365094 *)b)[1];
+}
+static inline int fn_80365094_norm(float *v, float *rr)
+{
+    float len;
+    int ok = 0;
+    float r;
+    len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (len >= lbl_8055EB50) {
+        r = FrSqrt__Q24nw4r4mathFf(len);
+        v[0] *= r;
+        v[1] *= r;
+        v[2] *= r;
+        ok = 1;
+    }
+    *rr = r;
+    return ok;
+}
 #pragma pop
 void fn_80365094(float *out, char *info, char *ctx, char *manager)
 {
