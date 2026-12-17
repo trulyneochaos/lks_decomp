@@ -59,23 +59,17 @@ extern "C" void fn_800B66A8(char *self, int id)
 
     e = *(char **)(self + 0x77e4);
     for (i = 0; i < 0x1e; i++, e += 0x6c8) {
-        if (*(int *)(e + 0x288) != 0) {
-            if (id == *(int *)(e + 0x288)) {
-                goto found;
-            }
+        if (*(int *)(e + 0x288) != 0 && id == *(int *)(e + 0x288)) {
+            goto found;
         }
     }
     e = *(char **)(self + 0x77e8);
-    if (e != 0) {
-        if (id == *(int *)(e + 0x288)) {
-            goto found;
-        }
+    if (e != 0 && id == *(int *)(e + 0x288)) {
+        goto found;
     }
     e = *(char **)(self + 0x77ec);
-    if (e != 0) {
-        if (id == *(int *)(e + 0x288)) {
-            goto found;
-        }
+    if (e != 0 && id == *(int *)(e + 0x288)) {
+        goto found;
     }
     e = 0;
 found:
