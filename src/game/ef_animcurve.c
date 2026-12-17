@@ -32,9 +32,27 @@ static inline int fn_80366F14_IsValid(unsigned int p)
     return a;
 }
 #pragma use_lmw_stmw on
-void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e)
+void fn_80366F14(int p, int *a, int *b, int *c, int *d, int *e)
 {
-    *a = 0;
+    extern char lbl_80490758[];
+    extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+    if (!fn_80366F14_IsValid((unsigned int)p))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x72, lbl_80490758 + 0x1ad, p);
+    if (!fn_80366F14_IsValid((unsigned int)a))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x73, lbl_80490758 + 0x11, a);
+    if (!fn_80366F14_IsValid((unsigned int)b))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x74, lbl_80490758 + 0x1e1, b);
+    if (!fn_80366F14_IsValid((unsigned int)c))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x75, lbl_80490758 + 0x213, c);
+    if (!fn_80366F14_IsValid((unsigned int)d))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x76, lbl_80490758 + 0x248, d);
+    if (!fn_80366F14_IsValid((unsigned int)e))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x77, lbl_80490758 + 0x282, e);
+    *a = p;
+    *b = p + 0x20;
+    *c = *b + *(int *)(*a + 0xc);
+    *d = *c + *(int *)(*a + 0x10);
+    *e = *d + *(int *)(*a + 0x14);
 }
 #pragma pop
 
