@@ -20,7 +20,6 @@ typedef struct CmdFuncInfo
     unsigned char unk_b;
 } CmdFuncInfo;
 
-extern int fn_800781B4(CmdFuncInfo *info, char *data, int size);
 
 typedef struct CmdArg
 {
