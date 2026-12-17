@@ -13,6 +13,13 @@ int fn_801A2050(void *, int, int);
 #pragma use_lmw_stmw on
 typedef struct { Pair p[4]; } Pair4;
 
+static inline void copyPairs(Pair *d, const Pair *s)
+{
+    Pair *e = d + 4;
+    while (d < e)
+        *d++ = *s++;
+}
+
 int fn_80234DD4(int a)
 {
     Pair tbl[4];
