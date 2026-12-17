@@ -10,7 +10,7 @@ int fn_802D7728(void);
 unsigned long fn_8005FE94(void);
 void *fn_801C7C0C(void);
 int fn_80181F60(char *, int);
-char *fn_801C8120(char *, unsigned int, int);
+void *fn_801C8120(char *, int, int);
 void fn_801C8194(char *, char *, unsigned int);
 void fn_801C8154(char *, char *, unsigned int);
 int fn_802B7998(void);
