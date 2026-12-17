@@ -13,13 +13,13 @@ static inline int nw4rDbCheckPtr(const void *ptr)
     unsigned int v = (unsigned int)ptr;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
 
-    if (((v + 0x80000000u) & 0xff000000u) == 0) ok1 = 0;
-    if (ok1 && ((v & 0xff800000u) + 0x7f000000u) == 0) ok2 = 0;
-    if (ok2 && ((v & 0xf8000000u) + 0x70000000u) == 0) ok3 = 0;
-    if (ok3 && ((v + 0x40000000u) & 0xff000000u) == 0) ok4 = 0;
-    if (ok4 && ((v & 0xff800000u) + 0x3f000000u) == 0) ok5 = 0;
-    if (ok5 && ((v & 0xf8000000u) + 0x30000000u) == 0) ok6 = 0;
-    if (ok6 && ((v & 0xffffc000u) + 0x20000000u) == 0) ok1 = 0;
+    if ((v & 0xff000000u) == 0x80000000u) ok1 = 0;
+    if (ok1 && (v & 0xff800000u) == 0x81000000u) ok2 = 0;
+    if (ok2 && (v & 0xf8000000u) == 0x90000000u) ok3 = 0;
+    if (ok3 && (v & 0xff000000u) == 0xc0000000u) ok4 = 0;
+    if (ok4 && (v & 0xff800000u) == 0xc1000000u) ok5 = 0;
+    if (ok5 && (v & 0xf8000000u) == 0xd0000000u) ok6 = 0;
+    if (ok6 && (v & 0xffffc000u) == 0xe0000000u) ok1 = 0;
     return ok1;
 }
 
@@ -49,52 +49,54 @@ static inline int VEC3Norm(Vec3 *v)
     return 0;
 }
 
+#pragma push
+#pragma sdata2_threshold 0
 void fn_8035BC24(char *out, char *a, char *b)
 {
     char *p;
     char *q;
+    int idx;
     Vec3 tmp1, tmp2, tmp3;
 
     NW4R_DB_ASSERT(out, 0x541, 0x21b);
     NW4R_DB_ASSERT(a, 0x542, 0x52);
     NW4R_DB_ASSERT(b, 0x543, 0x24f);
 
-    p = *(char **)(*(char **)a + (unsigned short)0x42 + 0);
+    idx = *(unsigned short *)(*(char **)a + 0x42);
+    p = *(char **)(b + idx);
     for (;;) {
         if (p == 0 || *(int *)(p + 0xc) == 1)
             break;
-        p = *(char **)(p + (unsigned short)0x42 + 0);
+        p = *(char **)(p + idx);
     }
     if (p == 0) {
         p = *(char **)(*(char **)a + 0x3c);
         for (;;) {
             if (p == 0 || *(int *)(p + 0xc) == 1)
                 break;
-            p = *(char **)(p + (unsigned short)0x42 + 0);
+            p = *(char **)(p + idx);
         }
     }
-    q = *(char **)((unsigned short)0x42 + (char *)b + 4);
+    q = *(char **)(b + idx + 4);
     for (;;) {
         if (q == 0 || *(int *)(q + 0xc) == 1)
             break;
-        q = *(char **)((unsigned short)0x42 + (char *)q + 4);
+        q = *(char **)(q + idx + 4);
     }
     if (q == 0) {
         q = *(char **)(*(char **)b + 0x38);
         for (;;) {
             if (q == 0 || *(int *)(q + 0xc) == 1)
                 break;
-            q = *(char **)((unsigned short)0x42 + (char *)q + 4);
+            q = *(char **)(q + idx + 4);
         }
     }
 
-    VEC3Sub(&tmp1, (Vec3 *)(p + 0x1000 - 0x1000 + 0xac), (Vec3 *)(a + 0xac));
-    if (VEC3Norm(&tmp1)) {
-        (void)tmp3;
-    } else {
-        VEC3Sub(&tmp1, (Vec3 *)(q + 0xac), (Vec3 *)(a + 0xac));
-        VEC3Norm(&tmp1);
-    }
+    VEC3Sub(&tmp1, (Vec3 *)(p + 0xac), (Vec3 *)(a + 0xac));
+    VEC3Norm(&tmp1);
+    VEC3Sub(&tmp1, (Vec3 *)(q + 0xac), (Vec3 *)(a + 0xac));
+    VEC3Norm(&tmp1);
     VEC3Sub(&tmp2, (Vec3 *)(p + 0xac), (Vec3 *)(b + 0xac));
     VEC3Sub(&tmp3, (Vec3 *)(q + 0xac), (Vec3 *)(b + 0xac));
 }
+#pragma pop
