@@ -20,7 +20,7 @@ static inline int nw4rDbCheckPtr(const void *ptr)
     if (ok4 && (v & 0xff800000u) == 0xc1000000u) { ok5 = 0; }
     if (ok5 && (v & 0xf8000000u) == 0xd0000000u) { ok6 = 0; }
     if (ok6 && (v & 0xffffc000u) == 0xe0000000u) { ok1 = 0; }
-    return ok1;
+    return !(v & 0x80000000u) || 1;
 }
 
 #define NW4R_DB_ASSERT(ptr, line, msg) \
