@@ -60,14 +60,14 @@ static inline int nw4rDbCheckPtrG3D(const void *ptr)
     unsigned int v = (unsigned int)ptr;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
 
-    if (ok1 && (((v >> 24) << 24) + 0x80000000u) == 0) ok2 = 0;
-    if (ok2 && (((v >> 23) << 23) + 0x7f000000u) == 0) ok3 = 0;
-    if (ok3 && (((v >> 27) << 27) + 0x70000000u) == 0) ok4 = 0;
-    if (ok4 && (((v & 0xff000000u) + 0x40000000u)) == 0) ok5 = 0;
-    if (ok5 && (((v >> 23) << 23) + 0x3f000000u) == 0) ok6 = 0;
-    if (ok6 && (((v >> 27) << 27) + 0x30000000u) == 0) ok1 = 0;
-    if (ok1 && (((v >> 14) << 14) + 0x20000000u) == 0) ok2 = 0;
-    return ok2;
+    if ((((v >> 24) << 24) + 0x80000000u) == 0) ok1 = 0;
+    if (ok1 && (((v >> 23) << 23) + 0x7f000000u) == 0) ok2 = 0;
+    if (ok2 && (((v >> 27) << 27) + 0x70000000u) == 0) ok3 = 0;
+    if (ok3 && (((v & 0xff000000u) + 0x40000000u)) == 0) ok4 = 0;
+    if (ok4 && (((v >> 23) << 23) + 0x3f000000u) == 0) ok5 = 0;
+    if (ok5 && (((v >> 27) << 27) + 0x30000000u) == 0) ok6 = 0;
+    if (ok6 && (((v >> 14) << 14) + 0x20000000u) == 0) ok1 = 0;
+    return ok1;
 }
 
 static inline void *AssertMtxG3D(void *p, int n)
