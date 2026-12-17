@@ -4,7 +4,6 @@
 extern int sprintf(char *, const char *, ...);
 extern int fn_802D7728(void);
 extern int fn_800F2C9C(char *, char *);
-extern int fn_800F2C84(char *, char *);
 extern char *fn_801BD484(void);
 extern void fn_802CC0A0(void);
 extern char *fn_801BD540(void *);
