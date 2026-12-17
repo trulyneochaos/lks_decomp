@@ -463,12 +463,20 @@ def compare(report, baseline):
             'removed_units': sorted(set(baseline['unit_status']) - set(report['unit_status']))}
 
 
+def strict_blockers(report):
+    """Current debt is blocking, regardless of whether the baseline contains it."""
+    regression = report.get('regression', {})
+    return {'high_confidence_findings': sum(report['gate_candidates'].values()),
+            'coverage_regressions': len(regression.get('coverage_regressions', [])),
+            'new_unparsed_units': len(regression.get('new_unparsed_units', []))}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--database', default='compile_commands.json')
     p.add_argument('--output', default='source-report.json')
     p.add_argument('--baseline')
-    p.add_argument('--strict', action='store_true')
+    p.add_argument('--strict', action='store_true', help='reject all high-confidence gate candidates and coverage regressions')
     p.add_argument('--jobs', type=int, default=min(8, os.cpu_count() or 1))
     opts = p.parse_args()
     if opts.strict and not opts.baseline or opts.jobs < 1:
@@ -491,6 +499,7 @@ def main():
         raise SystemExit('Source audit parsed zero units in configured language')
     if baseline is not None:
         report['regression'] = compare(report, baseline)
+    report['strict_blockers'] = strict_blockers(report)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
     message = '\n'.join([f"Coverage: {report['coverage']}", f"Memory/portability findings: {report['counts']}",
@@ -498,11 +507,12 @@ def main():
         f"Gate candidates: {sum(report['gate_candidates'].values())}"])
     if baseline is not None:
         message += '\n' + '; '.join(f'{k}: {sum(v.values()) if isinstance(v, dict) else len(v)}' for k,v in report['regression'].items())
+    message += '\nZero-debt blockers: ' + str(report['strict_blockers'])
     print(message)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
             f.write('### Clang source-semantic candidate audit\n\n```\n' + message + '\n```\n')
-    if opts.strict and any(report['regression'][k] for k in ('new_findings', 'coverage_regressions', 'new_unparsed_units')):
+    if opts.strict and any(report['strict_blockers'].values()):
         raise SystemExit(1)
 
 

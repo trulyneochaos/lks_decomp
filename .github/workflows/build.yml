@@ -130,7 +130,7 @@ jobs:
           python configure.py --map --version ${{ matrix.version }} --binutils /binutils --compilers /compilers
           uv run --no-project --with libclang==18.1.1 python ../tools/source_check.py --output ../source-baseline.json
 
-      - name: Clang ABI regression gate
+      - name: Clang ABI zero-debt gate
         id: abi-gate
         run: |
           uv run --no-project --with libclang==18.1.1 python tools/abi_check.py --baseline abi-baseline.json --strict
@@ -145,7 +145,7 @@ jobs:
             abi-baseline.json
           if-no-files-found: warn
 
-      - name: Clang source regression gate
+      - name: Clang source zero-debt gate
         # Still produce the source report when the ABI gate rejects a change.
         if: ${{ !cancelled() && (success() || steps.abi-gate.outcome == 'failure') }}
         run: uv run --no-project --with libclang==18.1.1 python tools/source_check.py --baseline source-baseline.json --strict

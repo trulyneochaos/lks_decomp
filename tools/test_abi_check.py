@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from abi_check import aggregate, classify, command, compare, inspect
+from abi_check import aggregate, classify, command, compare, inspect, strict_blockers
 from clang import cindex
 
 if os.environ.get('LIBCLANG_FILE'):
@@ -33,6 +33,17 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(len(new['gate_candidates']), 1)
         self.assertEqual(len(compare(new, old)['new_high_risk_pairs']), 1)
         self.assertEqual(compare(new, new)['new_high_risk_pairs'], [])
+
+    def test_strict_gate_never_grandfathers(self):
+        a = self.unit('a.c', 'int f(int);')
+        b = self.unit('b.c', 'float f(int);')
+        report = self.report(a, b)
+        report['regression'] = compare(report, report)
+        self.assertEqual(report['regression']['new_high_risk_pairs'], [])
+        self.assertEqual(strict_blockers(report)['high_risk_pairs'], 1)
+        clean = self.report(a)
+        clean['regression'] = compare(clean, clean)
+        self.assertFalse(any(strict_blockers(clean).values()))
 
     def test_word_pointer_and_unprototyped(self):
         a = self.unit('a.c', 'void f(void *); void g();')

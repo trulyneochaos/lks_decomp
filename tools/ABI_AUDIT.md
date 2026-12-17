@@ -14,9 +14,9 @@ uv run --no-project --with libclang==18.1.1 python tools/abi_check.py --baseline
 GitHub Actions builds and verifies MWCC normally, then runs the synthetic tests,
 creates/caches a historical baseline at
 `0f78586a715559daced394cc62a88ee746b77d1f` with the same checker, and compares the
-current report with that baseline. Both JSON reports are uploaded to the
-RO3EXJ_abi artifact. The baseline is pinned, not self-updating: revisit it after
-a reviewed remediation batch to ratchet down the remaining debt.
+current report with that baseline for diagnostics and coverage regression checks.
+Both JSON reports are uploaded to the RO3EXJ_abi artifact. The baseline does not
+exempt any high-risk pair from strict enforcement.
 
 ## Interpret the report
 
@@ -39,10 +39,13 @@ a reviewed remediation batch to ratchet down the remaining debt.
   or actual vtable slots.
 - `inline_candidates`: distinct token hashes of external inline/in-class
   definitions. This is a source spelling check, not macro-expanded ODR proof.
-- `regression`: the strict gate rejects new normally-parsed C-linkage P0 shape
-  pairs, previously normally-parsed TUs becoming unparsed/approximate, and new
-  unparsed/approximate TUs. Removed units are reported for review, since TU
-  merges/deletions may be legitimate. Existing debt is not a failure.
+- `regression`: historical delta, including new normally parsed C-linkage P0
+  shape pairs and reduced coverage. Removed units are reported for review.
+- `strict_blockers`: the strict gate rejects **all** current normally parsed
+  C-linkage P0 shape pairs, previously normally parsed TUs becoming
+  unparsed/approximate, and new unparsed/approximate TUs. Known defects are not
+  grandfathered. Existing unsupported parse modes are evidence gaps, not
+  proof of semantic defects; they still appear in `coverage`.
 
 Clang's GNU98/GNU99 compatibility mode and declspec support are analysis-only.
 MWCC-only syntax, recursive include search, pragma language changes, packing,

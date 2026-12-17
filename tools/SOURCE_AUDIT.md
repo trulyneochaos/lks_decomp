@@ -17,9 +17,9 @@ uv run --no-project --with libclang==18.1.1 python tools/source_check.py --basel
 CI caches a baseline of the merged ABI-audit commit
 `7b3b3d756692ef0d8353caac54ae71c81f518fa7` using the same source checker and Clang.
 It uploads the current and baseline JSON as `RO3EXJ_source_audit`. The existing
-ABI baseline and gate remain unchanged. A baseline is a debt inventory, not a
-waiver of safety; ratchet the pinned SHA only after reviewing a remediation batch.
-Do not regenerate it from the current PR to silence regressions.
+ABI baseline and gate remain unchanged. A baseline provides trend and coverage-regression information only. It does
+not waive any existing high-confidence finding. Do not regenerate it from the
+current PR to silence coverage regressions.
 
 ## Findings and policy
 
@@ -44,9 +44,12 @@ global declarations; other SDK reference headers are not merged into this
 inventory. Function bodies are inspected in implementation files only.
 
 `gate_candidates` is a count of stable rule/function/evidence fingerprints,
-independent of checkout path and source line. The strict comparison rejects
-new gate occurrences and newly unparsed or approximate units, not existing
-debt. Removed units are reported for review (TU merges may be intentional).
+independent of checkout path and source line. The strict gate rejects **all current gate occurrences**, whether present in
+the baseline or newly detected, and newly unparsed or approximate units.
+`strict_blockers` reports these counts; `regression` remains diagnostic.
+Existing parse gaps are explicitly reported as unknown coverage, not
+confirmed defects. Removed units are reported for review (TU merges may be
+intentional).
 
 ## Limits and audit triage
 

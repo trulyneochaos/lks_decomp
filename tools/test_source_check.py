@@ -2,7 +2,7 @@
 from pathlib import Path
 import tempfile
 import unittest
-from source_check import inspect, aggregate, compare
+from source_check import inspect, aggregate, compare, strict_blockers
 
 
 class SourceAuditTest(unittest.TestCase):
@@ -37,6 +37,16 @@ class SourceAuditTest(unittest.TestCase):
         old = self.report(a, safe)
         self.assertEqual(old['gate_candidates'], {})
         self.assertEqual(sum(compare(r, old)['new_findings'].values()), 1)
+
+    def test_strict_gate_never_grandfathers(self):
+        a = self.unit('a.c', 'extern void *memset(void *,int,unsigned long); void f(void){int x;memset(&x,0,12);}')
+        report = self.report(a)
+        report['regression'] = compare(report, report)
+        self.assertEqual(report['regression']['new_findings'], {})
+        self.assertEqual(strict_blockers(report)['high_confidence_findings'], 1)
+        clean = self.report(self.unit('a.c', 'void f(void) {}'))
+        clean['regression'] = compare(clean, clean)
+        self.assertFalse(any(strict_blockers(clean).values()))
 
     def test_direct_memcpy_bounds_and_safe_one_past(self):
         a = self.unit('a.c', 'extern void *memcpy(void *,const void *,unsigned long); void f(void) { char p[4], q[8]; memcpy(p,q,8); char *end=p+4; }')
