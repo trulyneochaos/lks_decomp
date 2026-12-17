@@ -104,7 +104,7 @@ extern float lbl_8055EA68;
 extern float lbl_8055EA84;
 extern void fn_8037FB6C(float *, float *);
 #define CHK(p, ok) do { \
-    int v5 = 1, v4 = 1, v3 = 1, v2 = 1, v1 = 1, v0 = 1; \
+    int v4 = 1, v3 = 1, v2 = 1, v1 = 1, v0 = 1, v5 = 1; \
     if (!(((unsigned)(p) & 0xFF000000) == 0x80000000 || ((unsigned)(p) & 0xFF800000) == 0x81000000)) v0 = 0; \
     if (!(v0 || ((unsigned)(p) & 0xF8000000) == 0x90000000)) v1 = 0; \
     if (!(v1 || ((unsigned)(p) & 0xFF000000) == 0xC0000000)) v2 = 0; \
@@ -267,6 +267,79 @@ float *fn_80351A18(float *self, float *out)
     out[1] = y;
     out[2] = z;
     return out;
+}
+
+void fn_80351B74(float *out, char *self, int mode)
+{
+    float v[3];
+    float a[2], b[2], c[2];
+    int ok;
+    CHK(self, ok);
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048FB4C, 0xe8, lbl_8048FB4C + 0x12b, self);
+    CHK(v, ok);
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0324, 0xe0, lbl_804B02EC, v);
+    v[0] = *(float *)(self + 0x40);
+    v[1] = *(float *)(self + 0x44);
+    v[2] = *(float *)(self + 0x48);
+    if (*(unsigned char *)(self + 0x9a) != 0)
+        v[0] = v[0] + lbl_8055EA84 * (float)*(unsigned char *)(self + 0x9a);
+    if (*(unsigned char *)(self + 0x9b) != 0)
+        v[1] = v[1] + lbl_8055EA84 * (float)*(unsigned char *)(self + 0x9b);
+    if (*(unsigned char *)(self + 0x9c) != 0)
+        v[2] = v[2] + lbl_8055EA84 * (float)*(unsigned char *)(self + 0x9c);
+    self = *(char **)(self + 0xc8);
+    ok = (((unsigned)v & 0xFF000000) == 0x80000000 || ((unsigned)v & 0xFF800000) == 0x81000000 ||
+          ((unsigned)v & 0xF8000000) == 0x90000000 || ((unsigned)v & 0xFF000000) == 0xC0000000 ||
+          ((unsigned)v & 0xFF800000) == 0xC1000000 || ((unsigned)v & 0xF8000000) == 0xD0000000 ||
+          ((unsigned)v & 0xFFFFC000) == 0xE0000000) ? 1 : 0;
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B03A8, 0x240, lbl_804B0374, v);
+    v[0] += *(float *)(self + 0x60);
+    v[1] += *(float *)(self + 0x64);
+    v[2] += *(float *)(self + 0x68);
+    a[1] = lbl_8055EA80; a[0] = lbl_8055EA68;
+    b[1] = lbl_8055EA80; b[0] = lbl_8055EA68;
+    c[1] = lbl_8055EA80; c[0] = lbl_8055EA68;
+    switch (mode) {
+    case 0:
+        if (lbl_8055EA80 != v[0]) fn_8037FB6C(&a[1], &a[0]);
+        out[1] = lbl_8055EA80; out[0] = lbl_8055EA68; out[2] = lbl_8055EA80; out[3] = lbl_8055EA80;
+        out[4] = lbl_8055EA80; out[5] = a[0]; out[6] = -a[1]; out[7] = lbl_8055EA80;
+        out[8] = lbl_8055EA80; out[9] = a[1]; out[10] = a[0]; out[11] = lbl_8055EA80;
+        break;
+    case 1:
+        if (lbl_8055EA80 != v[1]) fn_8037FB6C(&b[1], &b[0]);
+        out[0] = b[0]; out[1] = lbl_8055EA80; out[2] = b[1]; out[3] = lbl_8055EA80;
+        out[4] = lbl_8055EA80; out[5] = lbl_8055EA68; out[6] = lbl_8055EA80; out[7] = lbl_8055EA80;
+        out[8] = -b[1]; out[9] = lbl_8055EA80; out[10] = b[0]; out[11] = lbl_8055EA80;
+        break;
+    case 2:
+        if (lbl_8055EA80 != v[2]) fn_8037FB6C(&c[1], &c[0]);
+        out[0] = c[0]; out[1] = -c[1]; out[2] = lbl_8055EA80; out[3] = lbl_8055EA80;
+        out[4] = c[1]; out[5] = c[0]; out[6] = lbl_8055EA80; out[7] = lbl_8055EA80;
+        out[8] = lbl_8055EA80; out[9] = lbl_8055EA80; out[10] = lbl_8055EA68; out[11] = lbl_8055EA80;
+        break;
+    default: {
+        float sx, cx, sy, cy, sz, cz;
+        if (lbl_8055EA80 != v[0]) fn_8037FB6C(&a[1], &a[0]);
+        if (lbl_8055EA80 != v[1]) fn_8037FB6C(&b[1], &b[0]);
+        if (lbl_8055EA80 != v[2]) fn_8037FB6C(&c[1], &c[0]);
+        sx = a[1]; cx = a[0]; sy = b[1]; cy = b[0]; sz = c[1]; cz = c[0];
+        out[8] = -sy;
+        out[3] = lbl_8055EA80; out[7] = lbl_8055EA80; out[11] = lbl_8055EA80;
+        out[6] = cx*sy*sz - sx*cz;
+        out[1] = sx*sy*cz - cx*sz;
+        out[2] = cx*sy*cz + sx*sz;
+        out[5] = sx*sy*sz + cx*cz;
+        out[10] = cx*cy;
+        out[4] = cy*sz;
+        out[0] = cy*cz;
+        out[9] = cy*sx;
+        break;
+    }
+    }
 }
 
 #pragma pop
