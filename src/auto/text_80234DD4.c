@@ -5,7 +5,7 @@ typedef struct {
     unsigned int val;
 } Pair;
 
-extern const Pair lbl_80476D9C[4];
+extern Pair lbl_80476D9C[4];
 int fn_8005FE94(int);
 int fn_801917E0(void *, int);
 void fn_80232BEC(int, int, int);
