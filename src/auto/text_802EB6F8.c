@@ -112,7 +112,7 @@ extern "C" void fn_802EB6F8(char *self)
         return;
     h = fn_8019BAA0();
     fn_801917EC();
-    comp = (Component *)fn_801917F4(fn_8019BAA0());
+    comp = (Component *)fn_801917F4(h);
     fn_80165E6C();
     fn_80190E50(&p, &pos2);
     fn_8006F764(lbl_804D6FC8, 0);
