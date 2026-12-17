@@ -108,6 +108,8 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
                  char *ptcl, char *context, float a, float b, float c)
 {
     char *dst = dstva;
+    float mtx[12];
+    float v[3];
     if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
           ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)info & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -140,16 +142,12 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)context & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)context & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18e, lbl_804904A0 + 0xee, context);
-    {
-        float mtx[12];
-        float v[3];
-        ((void (*)(float *, char *, char *))context)(mtx, pManager, ptcl);
-        if (((unsigned)pManager & 0xf8000000U) == 0x90000000U ||
-            ((unsigned)pManager & 0xff800000U) == 0x81000000U) {
-            PSVECCrossProduct((const float *)(ptcl + 0xc8), mtx, v);
-        } else {
-            PSVECCrossProduct((const float *)(pManager + 0xcc), mtx, v);
-        }
+    ((void (*)(float *, char *, char *))context)(mtx, pManager, ptcl);
+    if (((unsigned)pManager & 0xf8000000U) == 0x90000000U ||
+        ((unsigned)pManager & 0xff800000U) == 0x81000000U) {
+        PSVECCrossProduct((const float *)(ptcl + 0xc8), mtx, v);
+    } else {
+        PSVECCrossProduct((const float *)(pManager + 0x9c) + 0xc, mtx, v);
     }
 }
 
@@ -394,6 +392,11 @@ void (*fn_80363E9C(void *self, unsigned char **p))()
 
 extern float lbl_8055EB58;
 float FrSqrt__Q24nw4r4mathFf(float);
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf_80365094 __attribute__((mode(V2SF)));
+#pragma pop
 void fn_80365094(float *out, char *info, char *ctx, char *manager)
 {
     char *pm;
