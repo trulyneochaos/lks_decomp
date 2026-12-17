@@ -42,6 +42,14 @@ static inline void checkAux(int aux)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, aux, 0, 3);
     }
 }
+static inline void checkEntry(void)
+{
+    if (!lbl_80557AA0) {
+        fn_80272834(lbl_804DF8D0);
+        __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        lbl_80557AA0 = 1;
+    }
+}
 
 SoundHandleHolder *fn_8027185C(void);
 void fn_80274048(void **handles, int aux)
