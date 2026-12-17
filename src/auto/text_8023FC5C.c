@@ -34,10 +34,17 @@ extern void fn_802B3458(void *, void *, void *, int);
 extern void fn_80059AB4(void);
 extern void fn_8005E180(void);
 extern int fn_800994B4(void);
+typedef struct {
+    u8 pad[0x1f1c];
+    u8 unk_0x1f1c[0x24 * 300];
+    u8 unk_0x3e2c[0x67e4 - 0x3e2c];
+    u8 unk_0x67e4[0x6a00 - 0x67e4];
+} MgrMain;
+
 #pragma use_lmw_stmw on
 int fn_8023FC5C(Mgr2 *self)
 {
-    u8 *tab;
+    u16 *tab;
     int i;
     int a;
     int b;
@@ -47,45 +54,45 @@ int fn_8023FC5C(Mgr2 *self)
     u32 buf[0x10];
 
     OSReport(lbl_80477B08 + 0x1c6);
-    tab = self->unk_0x1f1c;
+    tab = (u16 *)self->unk_0x1f1c;
     a = 0;
     b = 0;
     c = 0;
     for (i = 0; i < 75; i++) {
-        u8 *e;
-        e = tab + i * 4;
-        if (*(u16 *)(e + 0x22) == 0) {
+        u16 *p;
+        p = tab + i * 6;
+        if (p[0x11] == 0) {
             a++;
-        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+        } else if (p[0x10] >= 0x3e8) {
             b++;
-            if (*(u16 *)(e + 0x22) == 0xff) {
+            if (p[0x11] == 0xff) {
                 c++;
             }
         }
-        e = tab + i * 4 + 0xc;
-        if (*(u16 *)(e + 0x22) == 0) {
+        p += 6;
+        if (p[0x11] == 0) {
             a++;
-        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+        } else if (p[0x10] >= 0x3e8) {
             b++;
-            if (*(u16 *)(e + 0x22) == 0xff) {
+            if (p[0x11] == 0xff) {
                 c++;
             }
         }
-        e = tab + i * 4 + 0x18;
-        if (*(u16 *)(e + 0x22) == 0) {
+        p += 6;
+        if (p[0x11] == 0) {
             a++;
-        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+        } else if (p[0x10] >= 0x3e8) {
             b++;
-            if (*(u16 *)(e + 0x22) == 0xff) {
+            if (p[0x11] == 0xff) {
                 c++;
             }
         }
-        e = tab + i * 4 + 0x24;
-        if (*(u16 *)(e + 0x22) == 0) {
+        p += 6;
+        if (p[0x11] == 0) {
             a++;
-        } else if (*(u16 *)(e + 0x20) >= 0x3e8) {
+        } else if (p[0x10] >= 0x3e8) {
             b++;
-            if (*(u16 *)(e + 0x22) == 0xff) {
+            if (p[0x11] == 0xff) {
                 c++;
             }
         }
@@ -104,15 +111,14 @@ int fn_8023FC5C(Mgr2 *self)
     }
     if (c != 0) {
         for (i = 0; i < 300; i++) {
-            u8 *e = tab + i * 0xc - 0x24;
-            if (*(u16 *)(e + 0x22) != 0 && *(u16 *)(e + 0x20) >= 0x3e8 && *(u16 *)(e + 0x22) == 0xff) {
+            if (tab[i * 6 + 0x11] != 0 && tab[i * 6 + 0x10] >= 0x3e8 && tab[i * 6 + 0x11] == 0xff) {
                 n = i;
                 break;
             }
         }
     } else if (a != 0) {
         for (i = 0; i < 30; i++) {
-            if (*(u16 *)(tab + i * 0xc + 0x22) == 0) {
+            if (tab[i * 6 + 0x11] == 0) {
                 n = i;
                 break;
             }
