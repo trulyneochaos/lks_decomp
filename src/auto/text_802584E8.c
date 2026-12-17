@@ -135,11 +135,11 @@ static inline void update_actor_only(char *o)
 
 static inline float to_float(unsigned int v)
 {
-    unsigned int tmp[2];
+    volatile unsigned int tmp[2];
 
     tmp[0] = v;
     tmp[1] = 0x43300000;
-    return (float)(*(double *)tmp - lbl_8055CBB8);
+    return (float)(*(volatile double *)tmp - lbl_8055CBB8);
 }
 
 static inline void state10(char *self)
