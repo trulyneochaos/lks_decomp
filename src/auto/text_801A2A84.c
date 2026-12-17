@@ -27,6 +27,16 @@ int fn_801A2768();
 int fn_8017FA20();
 int fn_8018034C();
 typedef void (*Fn)(void);
+static void copy_entries(short *dst, short *src)
+{
+    int i;
+    for (i = 0; i < 12; i++) {
+        dst[i] = src[i * 2 + 1];
+    }
+    for (i = 0; i < 12; i++) {
+        dst[i + 12] = src[i * 2 + 2];
+    }
+}
 struct S {
     unsigned char f0;
     unsigned char pad[3];
@@ -38,42 +48,40 @@ struct S {
 int fn_801A2A84(char *self, char *arg)
 {
     char *base;
-    char *obj;
+    struct S *obj;
     int i, j;
-    unsigned int u, v;
-    int type;
+    int n, type;
     int c;
     short tbl[12];
-    unsigned short tbl2[12];
+    short tbl2[12];
 
     base = fn_8005FE94(0);
-    u = *(unsigned int *)(arg + 0x28);
-    if (u + 1u == 0xffffu) {
-        fn_80181F4C(fn_801A2F08(base), u, 1);
-        OSReport(lbl_8047027B + 0x272, *(int *)(arg + 0x28));
+    n = *(unsigned int *)(arg + 0x28);
+    if (n + 1u == 0xffffu) {
+        fn_80181F4C(fn_801A2F08(base), n, 1);
+        OSReport(lbl_8047027B + 0x272, n);
     }
     if (fn_801917E0(base, 0x384) == 0) {
         if (fn_801917E0(base, 0x385) != 0) {
             fn_80181F4C(fn_801A2F08(base), 0x32b, 0);
         }
     }
-    obj = fn_801A2A7C(fn_80191278(base));
+    obj = (struct S *)fn_801A2A7C(fn_80191278(base));
     type = *(int *)(arg + 0x2c);
     memcpy(tbl, lbl_80470238 + 2, 0x30);
-    v = 0;
+    memcpy(tbl2, lbl_80470238 + 4, 0x30);
     for (i = 0; i < 12; i++) {
         if (*(unsigned int *)(arg + 0x28) == (unsigned int)tbl[i]) {
-            v = tbl2[i];
+            if (tbl2[i] == 0) {
+                fn_80341E30(fn_801A0F14(fn_80169180()));
+            }
             break;
         }
-    }
-    if (v == 0) {
-        fn_80341E30(fn_801A0F14(fn_80169180()));
     }
     switch (type) {
     case 0:
         OSReport(lbl_8047027B + 0x283, lbl_8047027B + 0x218, lbl_804A4E34, *(int *)(arg + 0x30));
-        *(unsigned char *)obj = *(int *)(arg + 0x30);
+        obj->f0 = *(int *)(arg + 0x30);
         break;
     case 1:
         OSReport(lbl_8047027B + 0x2aa, lbl_8047027B + 0x218, lbl_804A4E34, *(int *)(arg + 0x34), *(int *)(arg + 0x30));
@@ -81,11 +89,11 @@ int fn_801A2A84(char *self, char *arg)
         break;
     case 2:
         OSReport(lbl_8047027B + 0x2e8, lbl_8047027B + 0x218, lbl_804A4E34, *(int *)(arg + 0x34));
-        *(int *)(obj + 4) += *(int *)(arg + 0x34);
+        obj->f4 += *(int *)(arg + 0x34);
         break;
     case 3:
         OSReport(lbl_8047027B + 0x313, lbl_8047027B + 0x218, lbl_804A4E34, *(int *)(arg + 0x34));
-        *(int *)(obj + 8) += *(int *)(arg + 0x34);
+        obj->f8 += *(int *)(arg + 0x34);
         if (*(int *)(arg + 0x34) != 0) {
             char *h = (char *)fn_80198F30();
             int cnt = fn_80057CB0(h, 0xfa, 0x3021);
@@ -100,7 +108,7 @@ int fn_801A2A84(char *self, char *arg)
         break;
     case 4:
         OSReport(lbl_8047027B + 0x33c, lbl_8047027B + 0x218, lbl_804A4E34, *(int *)(arg + 0x34));
-        *(int *)(obj + 0xc) += *(int *)(arg + 0x34);
+        obj->fc += *(int *)(arg + 0x34);
         break;
     case 5:
         OSReport(lbl_8047027B + 0x365, lbl_8047027B + 0x218, lbl_804A4E34, *(int *)(arg + 0x30), *(int *)(arg + 0x34));
@@ -131,7 +139,7 @@ int fn_801A2A84(char *self, char *arg)
         break;
     }
     if (fn_8017FA20() != 0) {
-        fn_80181F70(fn_801A2F08(fn_8005FE94(0)), 5, (signed char)v);
+        fn_80181F70(fn_801A2F08(fn_8005FE94(0)), 5, (signed char)i);
         fn_8018034C(fn_8017FA20(), 0xb);
     }
     return 0;
