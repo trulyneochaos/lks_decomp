@@ -3309,6 +3309,8 @@ typedef struct _THPFileInfo {
     u8* dLC[3];
 } THPFileInfo;
 extern THPFileInfo* __THPInfo;
+void __THPHuffDecodeDCTCompY();
+extern int __cntlzw(unsigned int);
 
  int ARCCloseDir(void)
 {
