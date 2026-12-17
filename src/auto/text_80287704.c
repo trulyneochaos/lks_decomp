@@ -4,7 +4,7 @@ typedef struct Unk80287704 {
     char pad0[0x7d];
     unsigned char unk7d;
     char pad7e;
-    unsigned char unk7f;
+    unsigned char unk_7f;
     char pad80[0x38];
     unsigned char unk_b7;
     char padb8[5];
