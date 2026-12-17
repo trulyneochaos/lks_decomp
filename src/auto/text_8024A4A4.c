@@ -3,7 +3,8 @@
 
 extern unsigned short fn_8034616C(void *);
 extern void fn_80346198(void *, int);
-extern void fn_800EC560(char *, int);
+typedef unsigned int u32;
+extern void fn_800EC560(char *, u32);
 extern signed char fn_8011360C(void *);
 extern int fn_80113614(void *);
 extern int fn_801227F8(void *);
