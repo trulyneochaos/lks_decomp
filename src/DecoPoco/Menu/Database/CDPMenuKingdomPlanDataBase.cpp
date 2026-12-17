@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 // DB units are C code whose member spellings are unmangled
 // (GetKingdomPlanElementTextType__25CDPMenuKingdomPlanDataBaseFii).
-/* file is plain C, member spellings unmangled */
+#pragma cplusplus on
 #include "DecoPoco/CPackInfo.hpp"
 #pragma push
 #pragma name_mangling off
