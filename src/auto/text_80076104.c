@@ -19,7 +19,7 @@ typedef struct Var {
 typedef struct VM {
     Var *unk0;
     Var *unk4;
-    char *unk8;
+    Var *unk8;
     int unkC;
     int unk10;
     char *unk14;
