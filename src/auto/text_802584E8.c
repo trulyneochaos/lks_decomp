@@ -111,21 +111,34 @@ static inline float to_float(unsigned int v)
     return (float)(*(double *)tmp - lbl_8055CBB8);
 }
 
+static inline void state10(char *self)
+{
+    int *handle;
+
+    if (has_handle(self)) {
+        *(unsigned short *)(self + 0x5f0) = 0x10;
+        if (self != 0) {
+            handle = (int *)(self + 0xc);
+            fn_80113614(self);
+            fn_8012280C((int *)(self + 0x38), (int)&handle);
+        }
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_802584E8(char *self)
 {
     float f31;
     int n;
-    int found;
-    int i;
-    int hit;
+    float k;
 
     f31 = (lbl_8055CB84 * *(float *)(self + 0x2a0)) * *(float *)(self + 0x6ac);
     n = __cntlzw(fn_80231438(self + 0x5ec)) >> 5;
+    k = (lbl_8055CB84 * *(float *)(self + 0x2a8)) * to_float(n);
     *(float *)(self + 0x3c8) = *(float *)(self + 0x638);
     *(float *)(self + 0x3cc) = *(float *)(self + 0x63c);
     *(float *)(self + 0x3d0) = *(float *)(self + 0x640);
-    if (((lbl_8055CB84 * *(float *)(self + 0x2a8)) * to_float(n)) * *(float *)(self + 0x6ac) >= lbl_8055CB7C) {
+    if ((k * *(float *)(self + 0x6ac)) >= lbl_8055CB7C) {
         *(unsigned char *)(self + 0x3c4) = 1;
         *(float *)(self + 0x4c4) = fn_800ECE24(self + 0x4b4, self + 0x638, *(float *)(self + 0x4c4));
     }
@@ -155,9 +168,7 @@ extern "C" void fn_802584E8(char *self)
             } else {
                 clear_lock(self, 9);
             }
-            if (has_handle(self)) {
-                set_state22(self, 0x10);
-            }
+            state10(self);
         }
     }
     if (fn_800ED1DC(self + 0x4b4, self + 0x638) != 0) {
@@ -169,8 +180,6 @@ extern "C" void fn_802584E8(char *self)
         } else {
             clear_lock(self, 0x12);
         }
-        if (has_handle(self)) {
-            set_state22(self, 0x10);
-        }
+        state10(self);
     }
 }
