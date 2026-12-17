@@ -21,9 +21,10 @@ extern void mtx34_rotate_vec3(float *out, const float *mtx, const float *v);
 static inline void CheckValidLight(void *p)
 {
     unsigned int r = (unsigned int)p;
+    unsigned int t;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
-    if (((r & 0xFE000000u) + 0x80000000u) == 0) goto ok1;
-    if (((r & 0xFFFFFE00u) + 0x7F000000u) == 0) goto ok1;
+    if ((r & 0xFF000000u) == 0x80000000u) goto ok1;
+    if ((t = r & 0xFF800000u) == 0x7F000000u) goto ok1;
     ok1 = 0;
 ok1:
     if (ok1 == 0) goto n1;
