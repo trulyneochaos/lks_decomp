@@ -112,6 +112,10 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
     char *dst = dstva;
     float mtx[12];
     float v[3];
+    float w[3];
+    float s;
+    float tmp[13];
+
     if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
           ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)info & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -119,7 +123,7 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)info & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
           ((unsigned)info & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)info & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18b, lbl_804904A0 + 0x55, dst);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18b, lbl_804904A0 + 0x50, dst);
     if (!((((((((((((((unsigned)pManager & 0xff000000U) == 0x80000000U ||
           ((unsigned)pManager & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)pManager & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -127,7 +131,7 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)pManager & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
           ((unsigned)pManager & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)pManager & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18c, lbl_804904A0 + 0x87, pManager);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18c, lbl_804904A0 + 0x81, pManager);
     if (!((((((((((((((unsigned)ptcl & 0xff000000U) == 0x80000000U ||
           ((unsigned)ptcl & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)ptcl & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -135,7 +139,7 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)ptcl & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
           ((unsigned)ptcl & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)ptcl & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18d, lbl_804904A0 + 0xbd, ptcl);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18d, lbl_804904A0 + 0xb7, ptcl);
     if (!((((((((((((((unsigned)context & 0xff000000U) == 0x80000000U ||
           ((unsigned)context & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)context & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -143,14 +147,59 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)context & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
           ((unsigned)context & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)context & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18e, lbl_804904A0 + 0xee, context);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18e, lbl_804904A0 + 0xec, context);
+
     ((void (*)(float *, char *, char *))context)(mtx, pManager, ptcl);
-    if (((unsigned)pManager & 0xf8000000U) == 0x90000000U ||
-        ((unsigned)pManager & 0xff800000U) == 0x81000000U) {
+
+    if (!((((((((((((((unsigned)ptcl & 0xff000000U) == 0x80000000U ||
+          ((unsigned)ptcl & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0A74, 0xae, lbl_804B0A40, ptcl);
+
+    if ((*(unsigned int *)(info + 0xc) & 2) == 0)
         PSVECCrossProduct((const float *)(ptcl + 0xc8), mtx, v);
+    else
+        PSVECCrossProduct((const float *)(pManager + 0xcc), mtx, v);
+
+    s = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    if (s >= lbl_8055EB50) {
+        float k = FrSqrt__Q24nw4r4mathFf(s);
+        v[0] *= k;
+        v[1] *= k;
+        v[2] *= k;
     } else {
-        PSVECCrossProduct((const float *)(pManager + 0x9c) + 0xc, mtx, v);
+        v[0] = *(float *)(ptcl + 0xbc);
+        v[1] = *(float *)(ptcl + 0xc0);
+        v[2] = *(float *)(ptcl + 0xc4);
     }
+    PSVECCrossProduct(mtx, v, w);
+    {
+        float k;
+        s = w[0] * w[0] + w[1] * w[1] + w[2] * w[2];
+        if (s >= lbl_8055EB50) {
+            k = FrSqrt__Q24nw4r4mathFf(s);
+            w[0] *= k;
+            w[1] *= k;
+            w[2] *= k;
+        }
+    }
+    *(float *)(ptcl + 0xcc) = w[0];
+    *(float *)(ptcl + 0xd0) = w[1];
+    *(float *)(ptcl + 0xd4) = w[2];
+
+    tmp[0] = *(float *)(ptcl + 0x40);
+    tmp[1] = *(float *)(ptcl + 0x44);
+    tmp[2] = *(float *)(ptcl + 0x48);
+    if (*(unsigned char *)(ptcl + 0x9a) != 0)
+        tmp[0] += lbl_8055EB54 * (float)*(unsigned char *)(ptcl + 0x9a);
+    if (*(unsigned char *)(ptcl + 0x9b) != 0)
+        tmp[1] += lbl_8055EB54 * (float)*(unsigned char *)(ptcl + 0x9b);
+    if (*(unsigned char *)(ptcl + 0x9c) != 0)
+        tmp[2] += lbl_8055EB54 * (float)*(unsigned char *)(ptcl + 0x9c);
 }
 
 void fn_803613B4(void *unused, float *m0, float *m1, unsigned flags, int count, float *pts)
@@ -401,26 +450,6 @@ float FrSqrt__Q24nw4r4mathFf(float);
 #pragma paired on
 #pragma ppc_ps on
 typedef float v2sf_80365094 __attribute__((mode(V2SF)));
-static inline void fn_80365094_vsub(float *out, const float *a, const float *b)
-{
-    ((v2sf_80365094 *)out)[0] = ((const v2sf_80365094 *)a)[0] - ((const v2sf_80365094 *)b)[0];
-    ((v2sf_80365094 *)out)[1] = ((const v2sf_80365094 *)a)[1] - ((const v2sf_80365094 *)b)[1];
-}
-static inline int fn_80365094_norm(float *v)
-{
-    float len;
-    int ok = 0;
-    float r;
-    len = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-    if (len >= lbl_8055EB50) {
-        r = FrSqrt__Q24nw4r4mathFf(len);
-        v[0] *= r;
-        v[1] *= r;
-        v[2] *= r;
-        ok = 1;
-    }
-    return ok;
-}
 #pragma pop
 void fn_80365094(float *out, char *info, char *ctx, char *manager)
 {
