@@ -30,8 +30,10 @@ static inline int IsValidPtr(const void *p)
 {
     u32 v = (u32)p;
     int c6 = 1, c5 = 1, c4 = 1, c3 = 1, c2 = 1, c1 = 1;
-    if ((v & 0xff000000) != 0x80000000 && (v & 0xff800000) != 0x7f000000)
-        c6 = 0;
+    if ((v & 0xff000000) != 0x80000000) {
+        if ((v & 0xff800000) != 0x7f000000)
+            c6 = 0;
+    }
     if (c6) {
         if ((v & 0xf8000000) != 0x70000000)
             c5 = 0;
