@@ -99,17 +99,13 @@ static inline int bg_check(char *o)
     return 0;
 }
 
-#define XB0 (*(double *)&(double){0})
-
-static inline float to_float(unsigned int b)
+static inline float to_float(unsigned int v)
 {
-    union {
-        unsigned int w[2];
-        double d;
-    } c;
-    c.w[1] = 0x43300000;
-    c.w[0] = b;
-    return (float)(c.d - lbl_8055CBB8);
+    unsigned int tmp[2];
+
+    tmp[0] = v;
+    tmp[1] = 0x43300000;
+    return (float)(*(double *)tmp - lbl_8055CBB8);
 }
 
 #pragma cplusplus on
