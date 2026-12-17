@@ -8,7 +8,8 @@
 
 // --- auto/text_80365D00.c
 #pragma push
-
+void fn_80365D00(unsigned int flags, unsigned char *curve, int target, int idx,
+                 unsigned int *out, unsigned short *out16, unsigned char *out8, int *out2);
 #pragma pop
 
 // --- auto/text_80366598.c
