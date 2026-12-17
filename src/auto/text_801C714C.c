@@ -16,7 +16,6 @@ void fn_801C8154(char *, char *, unsigned int);
 int fn_802B7998(void);
 int fn_802B79E8(void);
 int fn_802D7730(int, char *);
-int fn_802D7730(int, char *);
 int fn_802B7C20(void);
 int fn_802B7C70(void);
 int fn_802B7FA0(void);
