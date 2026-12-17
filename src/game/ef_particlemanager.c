@@ -400,10 +400,12 @@ chk7:
 
 static inline void fn_803770D4_scale(unsigned char *c, char *self)
 {
-    int c0 = c[0];
-    int c1 = c[1];
-    int c2 = c[2];
-    int c3 = c[3];
+    int c3, c2, c1, c0;
+
+    c0 = c[0];
+    c1 = c[1];
+    c2 = c[2];
+    c3 = c[3];
 
     c[0] = (unsigned char)((c0 * (unsigned char)self[0x6d] + 0x80) >> 8);
     c[1] = (unsigned char)((c1 * (unsigned char)self[0x6e] + 0x80) >> 8);
@@ -464,7 +466,7 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
     unsigned char *mc = (unsigned char *)c;
-    fn_803770D4_Vec3 v;
+    float v[4];
 
     fn_803770D4_check(a, 0x333, lbl_80491764 + 0x475, a);
     fn_803770D4_check(b, 0x334, lbl_80491764 + 0x4a6, b);
@@ -481,14 +483,15 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
         } else {
             float mag;
 
-            PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), &v.x);
-            fn_803770D4_sub(&v, &v, (const fn_803770D4_Vec3 *)(self + 0x7c));
-            mag = PSVECMag(&v.x);
+            PSMTXMultVec((const void *)lbl_804F0B38, (const float *)(a + 0xac), v);
+            ((fn_803770D4_v2sf *)v)[0] = ((fn_803770D4_v2sf *)v)[0] - ((const fn_803770D4_v2sf *)(self + 0x7c))[0];
+            v[2] -= *(float *)(self + 0x84);
+            mag = PSVECMag(v);
             if (mag > *(float *)(self + 0x78)) {
                 fn_803770D4_scale(mb, self);
                 fn_803770D4_scale(mc, self);
             } else {
-                int it;
+                int it, mb0, mb1, mb2, mb3, mc0, mc1, mc2, mc3;
                 unsigned short c0;
                 unsigned short c1;
                 unsigned short c2;
@@ -499,16 +502,26 @@ void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
                 c1 = (unsigned short)((((unsigned char *)self)[114] << 8) + it * ((unsigned char)self[110] - (unsigned char)self[114]));
                 c2 = (unsigned short)((((unsigned char *)self)[115] << 8) + it * ((unsigned char)self[111] - (unsigned char)self[115]));
                 c3 = (unsigned short)((((unsigned char *)self)[116] << 8) + it * ((unsigned char)self[112] - (unsigned char)self[116]));
-                mb[0] = (unsigned char)((mb[0] * c0 + 0x80) >> 16);
-                mb[1] = (unsigned char)((mb[1] * c1 + 0x80) >> 16);
-                mb[2] = (unsigned char)((mb[2] * c2 + 0x80) >> 16);
-                mb[3] = (unsigned char)((mb[3] * c3 + 0x80) >> 16);
-                mc[0] = (unsigned char)((mc[0] * c0 + 0x80) >> 16);
-                mc[1] = (unsigned char)((mc[1] * c1 + 0x80) >> 16);
-                mc[2] = (unsigned char)((mc[2] * c2 + 0x80) >> 16);
-                mc[3] = (unsigned char)((mc[3] * c3 + 0x80) >> 16);
+                mb0 = mb[0];
+                mb1 = mb[1];
+                mb2 = mb[2];
+                mb3 = mb[3];
+                mb[0] = (unsigned char)((mb0 * c0 + 0x80) >> 16);
+                mb[1] = (unsigned char)((mb1 * c1 + 0x80) >> 16);
+                mb[2] = (unsigned char)((mb2 * c2 + 0x80) >> 16);
+                mb[3] = (unsigned char)((mb3 * c3 + 0x80) >> 16);
+                mc0 = mc[0];
+                mc1 = mc[1];
+                mc2 = mc[2];
+                mc3 = mc[3];
+                mc[0] = (unsigned char)((mc0 * c0 + 0x80) >> 16);
+                mc[1] = (unsigned char)((mc1 * c1 + 0x80) >> 16);
+                mc[2] = (unsigned char)((mc2 * c2 + 0x80) >> 16);
+                mc[3] = (unsigned char)((mc3 * c3 + 0x80) >> 16);
             }
         }
+        break;
+    default:
         break;
     }
 }
