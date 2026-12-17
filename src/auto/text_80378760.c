@@ -11,21 +11,40 @@ typedef struct { char pad[0x2a]; unsigned char axis; unsigned short flags; } S;
 extern float lbl_8055ECB8, lbl_8055ECC0, lbl_8055ECC4, lbl_8055ECC8, lbl_8055ECD0;
 extern void PSMTXMultVec(float m[3][4], float *src, float *dst);
 
+#pragma push
+#pragma paired on
+#pragma ppc_ps on
 static inline void lerp3(float *a, float *b, float *out, float t)
 {
     ((v2sf *)out)[0] = ((const v2sf *)b)[0] + (((const v2sf *)a)[0] - ((const v2sf *)b)[0]) * t;
     out[2] = b[2] + (a[2] - b[2]) * t;
 }
 
+static inline void scale3(float *a, float *b, float *out, float t)
+{
+    ((v2sf *)out)[0] = ((const v2sf *)b)[0] + (((const v2sf *)a)[0] - ((const v2sf *)b)[0]) * t;
+    out[2] = out[0] * out[0] + out[1] * out[1] + out[2] * out[2];
+}
+
+#pragma pop
+
 static inline float do_axis(float *a, float *b, float *d, float *e, float *out, int i, S *s, float m[3][4], float *r, int sign)
 {
     float t;
-    if (__fabs(b[i]) < lbl_8055ECC8 && __fabs(a[i]) < lbl_8055ECC8)
+    float len;
+    if (fabs(b[i]) < lbl_8055ECC8 && fabs(a[i]) < lbl_8055ECC8)
         return lbl_8055ECC4;
-    if (sign > 0 ? (b[i] > lbl_8055ECC0 && a[i] < lbl_8055ECC8)
-                 : (b[i] < lbl_8055ECC0 && a[i] > lbl_8055ECC8)) {
-        t = -b[i] / d[i];
-        lerp3(a, b, out, t);
+    if (sign > 0) {
+        if (!(b[i] > lbl_8055ECC0 && a[i] < lbl_8055ECC8))
+            return lbl_8055ECC4;
+    } else {
+        if (!(b[i] < lbl_8055ECC0 && a[i] > lbl_8055ECC8))
+            return lbl_8055ECC4;
+    }
+    t = -b[i] / d[i];
+    lerp3(a, b, out, t);
+    len = out[0] * out[0] + out[1] * out[1] + out[2] * out[2];
+    if (len < lbl_8055ECD0) {
         if (s->flags & 2) {
             e[i] *= lbl_8055ECB8;
             d[i] *= lbl_8055ECB8;
@@ -40,3 +59,19 @@ static inline float do_axis(float *a, float *b, float *d, float *e, float *out, 
     return lbl_8055ECC4;
 }
 
+float fn_80378760(float m[3][4], S *s, float *a, float *b, int mode, float *d, float *e, float *out, float *r)
+{
+    switch (s->axis) {
+    case 0:
+        return do_axis(a, b, d, e, out, 1, s, m, r, 1);
+    case 1:
+        return do_axis(a, b, d, e, out, 1, s, m, r, 1);
+    case 2:
+        do_axis(a, b, d, e, out, 2, s, m, r, 1);
+        do_axis(a, b, d, e, out, 2, s, m, r, 0);
+        return do_axis(a, b, d, e, out, 0, s, m, r, 1);
+    default:
+        do_axis(a, b, d, e, out, 0, s, m, r, 0);
+        return lbl_8055ECC4;
+    }
+}
