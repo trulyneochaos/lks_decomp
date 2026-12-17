@@ -75,7 +75,7 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
     }
 }
 
-static void free_voice(char *self, char *voice)
+static inline __attribute__((always_inline)) void free_voice(char *self, char *voice)
 {
     int outer;
     int inner;
