@@ -8,6 +8,9 @@ extern int fn_8023146C(void*);
 typedef int (*GetIdFn)();
 #pragma cplusplus on
 extern void fn_80343FE4(void* dst, void* src);
+#pragma push
+#pragma use_lmw_stmw on
+#pragma optimize_for_size on
 void fn_802618F0(void* arg0, void* arg1)
 {
     char* self = (char*)arg1;
