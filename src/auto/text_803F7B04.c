@@ -3202,7 +3202,7 @@ void btm_sec_link_key_request(unsigned char *p_bda)
 {
     unsigned char *p_dev_rec = btm_find_dev(p_bda);
     unsigned char (*cb)(unsigned char *, unsigned char *);
-    unsigned char key[0x20];
+    unsigned char key[0x10];
     if (btm_cb[0x27c0] >= 4)
         ((void (*)(int, const char *, int, int, int, int, int, int))LogMsg_6)(0xd0003, lbl_804CF000,
             p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
@@ -3437,6 +3437,185 @@ void* btm_read_trusted_mask(void* key) {
     unsigned char* p = btm_find_dev(key);
     if (p != 0) return p + 0x10;
     return 0;
+}
+
+extern char lbl_804CB2B8[];
+void btu_hcif_command_status_evt(unsigned char *p);
+void btu_hcif_link_key_notification_evt(unsigned char *p);
+void btu_hcif_command_complete_evt(unsigned char *p, unsigned short evt_len);
+void btu_hcif_connection_comp_evt(unsigned char *p);
+void btu_hcif_connection_request_evt(unsigned char* p);
+void btu_hcif_qos_setup_comp_evt(unsigned char *p);
+void btu_hcif_esco_connection_comp_evt(unsigned char *p);
+void btu_hcif_process_event(unsigned char *p_msg)
+{
+    unsigned char *p = p_msg + *(unsigned short *)(p_msg + 4);
+    unsigned int hci_evt_code = p[8];
+    unsigned int hci_evt_len = p[9];
+
+    if (btm_cb[0x64e] == 0 && hci_evt_code != 0xe && hci_evt_code != 0xf)
+        return;
+    switch (hci_evt_code) {
+    case 1:
+        btm_process_inq_complete(p[0xa]);
+        break;
+    case 2:
+        btm_process_inq_results(p + 0xa, 0);
+        break;
+    case 0x22:
+        btm_process_inq_results(p + 0xa, 1);
+        break;
+    case 3:
+        btu_hcif_connection_comp_evt(p + 0xa);
+        break;
+    case 4:
+        btu_hcif_connection_request_evt(p + 0xa);
+        break;
+    case 5: {
+        unsigned char reason = p[0xd];
+        unsigned short handle = (p[0xb] + (p[0xc] << 8)) & 0xfff;
+        if (!(unsigned char)l2c_link_hci_disc_comp(handle, reason)) {
+            btm_sco_removed(handle, reason);
+            btm_sec_disconnected(handle, reason);
+        }
+        break;
+    }
+    case 6:
+        btm_sec_auth_complete((unsigned short)(p[0xb] + (p[0xc] << 8)), p[0xa]);
+        break;
+    case 7: {
+        unsigned char status = p[0xa];
+        unsigned char *bdn = p + 0x11;
+        unsigned char bd[6];
+        bd[5] = p[0xb];
+        bd[4] = p[0xc];
+        bd[3] = p[0xd];
+        bd[2] = p[0xe];
+        bd[1] = p[0xf];
+        bd[0] = p[0x10];
+        btm_process_remote_name(bd, bdn, (unsigned short)(hci_evt_len - 7), status);
+        btm_sec_rmt_name_request_complete(bd, bdn, status);
+        break;
+    }
+    case 8: {
+        unsigned char status = p[0xa];
+        unsigned char enc = p[0xd];
+        unsigned short handle = p[0xb] + (p[0xc] << 8);
+        btm_acl_encrypt_change(handle, status, enc);
+        btm_sec_encrypt_change(handle, status, enc);
+        break;
+    }
+    case 0xa:
+        btm_sec_mkey_comp_event((unsigned short)(p[0xb] + (p[0xc] << 8)), p[0xa], p[0xd]);
+        break;
+    case 0xb:
+        btm_read_remote_features_complete(p + 0xa);
+        break;
+    case 0xc:
+        btm_read_remote_version_complete(p + 0xa);
+        break;
+    case 0xd:
+        btu_hcif_qos_setup_comp_evt(p + 0xa);
+        break;
+    case 0xe:
+        btu_hcif_command_complete_evt(p + 0xa, hci_evt_len);
+        break;
+    case 0xf:
+        btu_hcif_command_status_evt(p + 0xa);
+        break;
+    case 0x10:
+        LogMsg_0(0x70000, lbl_804CB2B8);
+        if ((unsigned char)BTM_IsDeviceUp())
+            BTM_DeviceReset(0);
+        break;
+    case 0x12: {
+        unsigned char status = p[0xa];
+        unsigned char bd[6];
+        unsigned char role;
+        bd[5] = p[0xb];
+        bd[4] = p[0xc];
+        bd[3] = p[0xd];
+        bd[2] = p[0xe];
+        bd[1] = p[0xf];
+        bd[0] = p[0x10];
+        role = p[0x11];
+        if (status == 0) {
+            l2c_link_role_changed(bd, role);
+            btm_acl_role_changed(status, bd, role);
+        }
+        break;
+    }
+    case 0x13:
+        l2c_link_process_num_completed_pkts(p + 0xa);
+        break;
+    case 0x14: {
+        unsigned char status = p[0xa];
+        unsigned short handle = p[0xb] + (p[0xc] << 8);
+        unsigned char mode = p[0xd];
+        unsigned short interval = p[0xe] + (p[0xf] << 8);
+        btm_sco_chk_pend_unpark(status, handle, mode);
+        btm_pm_proc_mode_change(status, handle, mode, interval);
+        hidd_pm_proc_mode_change(status, mode, interval);
+        break;
+    }
+    case 0x15:
+        if (p[0xa] != 0) {
+            p[9] = 1;
+            btm_return_link_keys_evt(p + 9);
+        }
+        break;
+    case 0x16: {
+        unsigned char bd[6];
+        bd[5] = p[0xa];
+        bd[4] = p[0xb];
+        bd[3] = p[0xc];
+        bd[2] = p[0xd];
+        bd[1] = p[0xe];
+        bd[0] = p[0xf];
+        l2c_pin_code_request(bd);
+        btm_sec_pin_code_request(bd);
+        break;
+    }
+    case 0x17: {
+        unsigned char bd[6];
+        bd[5] = p[0xa];
+        bd[4] = p[0xb];
+        bd[3] = p[0xc];
+        bd[2] = p[0xd];
+        bd[1] = p[0xe];
+        bd[0] = p[0xf];
+        btm_sec_link_key_request(bd);
+        break;
+    }
+    case 0x18:
+        btu_hcif_link_key_notification_evt(p + 0xa);
+        break;
+    case 0x1c:
+        if (p[0xa] == 0) {
+            unsigned short handle = (p[0xb] + (p[0xc] << 8)) & 0xfff;
+            unsigned short offset = p[0xd] + (p[0xe] << 8);
+            btm_process_clk_off_comp_evt(handle, offset);
+            btm_sec_update_clock_offset(handle, offset);
+        }
+        break;
+    case 0x1e:
+        l2c_link_hci_qos_violation((p[0xa] + (p[0xb] << 8)) & 0xfff);
+        break;
+    case 0x21:
+        break;
+    case 0x2c:
+        btu_hcif_esco_connection_comp_evt(p + 0xa);
+        break;
+    case 0x2d:
+        btm_esco_proc_conn_chg(p[0xa], (unsigned short)(p[0xb] + (p[0xc] << 8)), p[0xd], p[0xe],
+                               (unsigned short)(p[0xf] + (p[0x10] << 8)),
+                               (unsigned short)(p[0x11] + (p[0x12] << 8)));
+        break;
+    case 0xef:
+    case 0xff:
+        btm_vendor_specific_evt(p + 0xa, (void *)hci_evt_len);
+        break;
+    }
 }
 
 void btu_hcif_send_cmd(unsigned char *p)
