@@ -39,11 +39,12 @@ extern "C" void fn_8010FCD0(FCD0Mgr *self, void *heap, unsigned int count)
     unsigned int i;
     int n;
 
-    self->count = count;
-    if (count != 0) {
-        self->array = (FCD0Node *)new (heap) CtorEntry[count];
-    } else {
+    if (count == 0) {
+        self->count = count;
         self->array = 0;
+    } else {
+        self->count = count;
+        self->array = (FCD0Node *)new (heap) CtorEntry[count];
     }
     n = (int)self->count;
     node = self->array;
