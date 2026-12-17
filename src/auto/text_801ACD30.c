@@ -77,9 +77,6 @@ void fn_801ACD30(char *self)
                 fn_801BF720(b, 0x10);
                 fn_802A32A8();
             }
-        } else if (fn_80079CF8(lbl_804D8578, 0, 5) != 0) {
-            *(int *)(self + 0x10) = 1;
-            fn_8019DF38();
         }
         break;
     case 1:
