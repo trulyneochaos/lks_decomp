@@ -58,7 +58,12 @@ extern char lbl_80312284_s24[];
 static inline int nw4rDbCheckPtrG3D(const void *ptr)
 {
     unsigned int v = (unsigned int)ptr;
-    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
+    int ok1 = 1;
+    int ok2 = 1;
+    int ok3 = 1;
+    int ok4 = 1;
+    int ok5 = 1;
+    int ok6 = 1;
 
     if ((unsigned int)(((v >> 24) << 24) + 0x80000000u) == 0) ok1 = 0;
     if (ok1 && (unsigned int)(((v >> 23) << 23) + 0x7f000000u) == 0) ok2 = 0;
