@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/ci/clang-abi-audit'
     container:
       image: ghcr.io/trulyneochaos/lks_decomp-build:main
       credentials:
@@ -83,6 +83,7 @@ jobs:
   # `progress` branch, which the README embeds. A separate job, so the token
   # that can write to the repository never runs inside the private build image.
   treemap:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     needs: build
     runs-on: ubuntu-latest
     permissions:
