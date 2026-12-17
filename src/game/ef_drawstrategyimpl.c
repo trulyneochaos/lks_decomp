@@ -56,6 +56,27 @@
 
 #pragma pop
 
+extern void fn_803717D4(void *, void *);
+extern void CalcGlobalMtx__Q34nw4r2ef15ParticleManagerFPQ34nw4r4math5MTX34(void *, void *);
+extern void PSMTXInverse(void *, void *);
+extern void PSMTXMultVec(void *, void *, void *);
+extern void mtx34_rotate_vec3(void *, void *, void *);
+extern float FrSqrt__Q24nw4r4mathFf(float);
+extern float lbl_8055EB10;
+extern float lbl_8055EB38;
+#define CHK(p, line, off) do { \
+    unsigned a_ = (unsigned)(p); \
+    int v4 = 1, v3 = 1, v2 = 1, v1 = 1, v5 = 1, v0 = 1; \
+    if (!((a_ & 0xFF000000) == 0x80000000 || (a_ & 0xFF800000) == 0x81000000)) v0 = 0; \
+    if (!(v0 || (a_ & 0xF8000000) == 0x90000000)) v1 = 0; \
+    if (!(v1 || (a_ & 0xFF000000) == 0xC0000000)) v2 = 0; \
+    if (!(v2 || (a_ & 0xFF800000) == 0xC1000000)) v3 = 0; \
+    if (!(v3 || (a_ & 0xF8000000) == 0xD0000000)) v4 = 0; \
+    if (!(v4 || (a_ & 0xFFFFC000) == 0xE0000000)) v5 = 0; \
+    if (!v5) Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, line, lbl_804902C0 + off, p); \
+} while (0)
+extern char lbl_804902C0[];
+extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 char *fn_8035F194(char *);
 char *fn_8035F2CC(char *);
 typedef void (*strategy_fn)(void);
@@ -266,8 +287,9 @@ extern void GXSetChanAmbColor(int, GXColor);
 void fn_8035CFC4(char* self, unsigned char* chan, unsigned char* col)
 {
     int i;
-    unsigned char n;
-    unsigned char m;
+    int n;
+    int m;
+    int a;
 
     *(int*)(self + 0xb0) = -1;
     *(int*)(self + 0xb4) = -1;
@@ -276,12 +298,18 @@ void fn_8035CFC4(char* self, unsigned char* chan, unsigned char* col)
         GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
     } else {
         if (chan[0x60] == 1) {
-            GXSetChanCtrl(0, 1, 0, 0, *(unsigned int*)(col + 0x64), 0, col[0x6c] ? 1 : 2);
+            a = 2;
+            if (col[0x6c] != 0)
+                a = 1;
+            GXSetChanCtrl(0, 1, 0, 0, *(unsigned int*)(col + 0x64), 0, a);
         } else {
             GXSetChanCtrl(0, 0, 0, 0, 0, 0, 2);
         }
         if (chan[0x68] == 1) {
-            GXSetChanCtrl(2, 1, 0, 0, *(unsigned int*)(col + 0x68), 0, col[0x6c] ? 1 : 2);
+            a = 2;
+            if (col[0x6c] != 0)
+                a = 1;
+            GXSetChanCtrl(2, 1, 0, 0, *(unsigned int*)(col + 0x68), 0, a);
         } else {
             GXSetChanCtrl(2, 0, 0, 0, 0, 0, 2);
         }
