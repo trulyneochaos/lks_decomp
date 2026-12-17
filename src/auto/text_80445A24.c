@@ -354,5 +354,3 @@ extern "C" int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc
 extern "C" void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(int, int);
 extern "C" void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(V2*, V2*, int, V2 (*)[4], void*, int);
 extern "C" unsigned char lbl_804D3438[];
-class QObj { public: virtual void q0(); virtual void q1(); virtual void q2(); virtual int q3(int, void*); };
-struct Obj4 { int pad; QObj *o; };
