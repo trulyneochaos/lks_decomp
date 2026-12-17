@@ -60,11 +60,12 @@ static inline int nw4rDbCheckPtrG3D(const void *ptr)
     unsigned int v = (unsigned int)ptr;
     int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r5 = 1;
 
-    if ((v & 0xff000000u) != 0x80000000u) {
-        if ((v & 0xff800000u) != 0x81000000u) goto d1;
-    }
-    r10 = 0;
-d1:
+    do {
+        if ((v & 0xff000000u) != 0x80000000u) {
+            if ((v & 0xff800000u) != 0x81000000u) break;
+        }
+        r10 = 0;
+    } while (0);
     if (r10 != 0) {
         if ((v & 0xf8000000u) != 0x70000000u) r9 = 0;
     }
