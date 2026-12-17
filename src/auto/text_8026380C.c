@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma push
+#pragma paired on
+typedef float v2sfx __attribute__((vector_size(8)));
+#pragma pop
+#pragma push
 #pragma ppc_ps on
 typedef float v2sf __attribute__((mode(V2SF)));
 #pragma pop
