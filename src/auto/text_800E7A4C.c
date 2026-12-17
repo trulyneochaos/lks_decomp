@@ -43,7 +43,7 @@ extern void fn_800E7670(void *);
 extern float PSVECMag(const void *);
 extern void C_VECReflect(Vec *, Vec *, Vec *);
 extern void PSVECNormalize(Vec *, Vec *);
-void **fn_800A4064(Vec *, Vec *, Vec *, Vec *, void *, void **, int);
+void **fn_800A4064(Vec *, Vec *, Vec *, Vec *, int *, void **, int);
 
 int fn_800E7A4C(Vec *a, Vec *b, char *c, float unk, int n)
 {
@@ -52,11 +52,11 @@ int fn_800E7A4C(Vec *a, Vec *b, char *c, float unk, int n)
     void *hit;
     int found = 0;
 
-    *(int *)((char *)&buf + 0x30) = 2;
-    *(int *)((char *)&buf + 0x34) = 1;
-    *(float *)((char *)&buf + 0x38) = lbl_805556C0;
-    *(float *)((char *)&buf + 0x48) = lbl_80559EB0;
-    *(float *)((char *)&buf + 0x4c) = lbl_80559EB4;
+    buf.f30 = 2;
+    buf.f34 = 1;
+    buf.f38 = lbl_805556C0;
+    buf.v48.y = lbl_80559EB0;
+    buf.v48.z = lbl_80559EB4;
     fn_800E7670((char *)&buf + 0x30);
     if (c == 0) {
         c = (char *)&buf;
@@ -68,14 +68,15 @@ int fn_800E7A4C(Vec *a, Vec *b, char *c, float unk, int n)
         float s29 = lbl_80559EC4;
         float s31 = lbl_80559EC8;
         for (i = 3; i != 0; i--) {
-            Vec d;
-            Vec e;
             Vec f;
             Vec g;
+            Vec t;
             float m;
-            PSVECSubtract(b, a, &d);
-            PSVECMag(&d);
-            hit = fn_800A4064(a, b, &buf.v58, &f, &lbl_80557704, (void **)lbl_804D9AF8, 2);
+            t.x = b->x - a->x;
+            t.y = b->y - a->y;
+            t.z = b->z - a->z;
+            PSVECMag(&t);
+            hit = fn_800A4064(a, b, &buf.v58, &f, &lbl_80557704, (void **)lbl_804D9AF8, 0);
             if (hit != 0) {
                 f.x = f.x * s27;
                 f.y = f.y * s27;
@@ -83,10 +84,12 @@ int fn_800E7A4C(Vec *a, Vec *b, char *c, float unk, int n)
                 a->x = a->x + f.x;
                 a->y = a->y + f.y;
                 a->z = a->z + f.z;
-                PSVECSubtract(b, a, &e);
-                m = PSVECMag(&e);
+                t.x = b->x - a->x;
+                t.y = b->y - a->y;
+                t.z = b->z - a->z;
+                m = PSVECMag(&t);
                 if (s29 < m) {
-                    C_VECReflect(&e, &f, &g);
+                    C_VECReflect(&t, &f, &g);
                     PSVECNormalize(&g, &g);
                     g.x = g.x * m;
                     g.y = g.y * m;
@@ -108,13 +111,9 @@ int fn_800E7A4C(Vec *a, Vec *b, char *c, float unk, int n)
                     a->z = a->z * s31;
                 }
             }
-            e.x = d.x - a->x;
-            e.y = d.y - a->y;
-            e.z = d.z - a->z;
-            e.x = e.x + b->x;
-            e.y = e.y + b->y;
-            e.z = e.z + b->z;
-            buf.v58 = e;
+            buf.v3c.x = b->x - a->x;
+            buf.v3c.y = b->y - a->y;
+            buf.v3c.z = b->z - a->z;
             found |= (int)hit;
         }
         if (found != 0) {
@@ -134,18 +133,20 @@ int fn_800E7A4C(Vec *a, Vec *b, char *c, float unk, int n)
         return 0;
     }
     {
-        Vec f;
-        PSVECSubtract(b, a, &f);
-        PSVECMag(&f);
+        Vec z;
+        z.x = b->x - a->x;
+        z.y = b->y - a->y;
+        z.z = b->z - a->z;
+        PSVECMag(&z);
         hit = fn_800A4064(a, b, &buf.v58, 0, 0, (void **)lbl_804D9AF8, 0);
         if (hit != 0) {
-            Vec z;
-            z.x = 0.0f;
-            z.y = 0.0f;
-            z.z = 0.0f;
-            a->x = a->x + z.x;
-            a->y = a->y + z.y;
-            a->z = a->z + z.z;
+            Vec f;
+            f.x = 0.0f;
+            f.y = 0.0f;
+            f.z = 0.0f;
+            a->x = a->x + f.x;
+            a->y = a->y + f.y;
+            a->z = a->z + f.z;
             a->y = a->y - unk;
             buf.f68 = *(int *)((char *)hit + 8);
             buf.f85 = 1;
