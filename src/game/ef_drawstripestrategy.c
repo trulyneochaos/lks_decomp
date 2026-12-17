@@ -22,6 +22,38 @@ extern void mtx34_rotate_vec3(float *, const float *, const float *);
 extern void PSMTXConcat(const float *, const float *, float *);
 extern void fn_8037FB6C(float *, float *, float);
 typedef struct { float x, y, z; } Vec3d;
+typedef struct { float x, y, z, w; } Vec4d;
+static inline Vec4d VEC3Vec4(const Vec3d *v, float w)
+{
+    Vec4d r;
+    r.x = v->x; r.y = v->y; r.z = v->z; r.w = w;
+    return r;
+}
+static inline Vec3d VEC4Vec3(const Vec4d *v)
+{
+    Vec3d r;
+    r.x = v->x; r.y = v->y; r.z = v->z;
+    return r;
+}
+static inline void VEC3Cross_impl(Vec3d *out, const Vec3d *a, const Vec3d *b)
+{
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+static inline Vec3d VEC3Norm_impl(Vec3d v)
+{
+    float len;
+    float r;
+    len = v.x * v.x + v.y * v.y + v.z * v.z;
+    if (len >= lbl_8055EB50) {
+        r = FrSqrt__Q24nw4r4mathFf(len);
+        v.x *= r;
+        v.y *= r;
+        v.z *= r;
+    }
+    return v;
+}
 static inline float VEC3LenSq_impl(Vec3d v)
 {
     return v.x * v.x + v.y * v.y + v.z * v.z;
