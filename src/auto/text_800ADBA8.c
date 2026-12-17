@@ -8,8 +8,8 @@ typedef struct Unk800ADBA8 {
 
 int fn_800ADBA8(Unk800ADBA8 *a, Unk800ADBA8 *b)
 {
-    unsigned int va = a->unk_50;
-    unsigned int vb = b->unk_50;
+    volatile unsigned int va = a->unk_50;
+    volatile unsigned int vb = b->unk_50;
 
     if (va < vb)
         return -1;
