@@ -3524,7 +3524,9 @@ void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, in
     __IntrBlkMsgInt(a, b, len, buf, 1, e, f, 1);
 }
 
-int __CtrlMsgInt(int fd, int bm, int req, int val, int idx, unsigned long len, void *buf, int cb, int arg, unsigned char async)
+extern int __CtrlMsgInt(int, int, int, unsigned short, unsigned short, unsigned long, void *, int, int, unsigned char);
+extern void __sthbrx(unsigned short, void *, int);
+int __CtrlMsgInt(int fd, int bm, int req, unsigned short val, unsigned short idx, unsigned long len, void *buf, int cb, int arg, unsigned char async)
 {
     char *msg = lbl_804CE658;
     void **ctx;
