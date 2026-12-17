@@ -63,7 +63,7 @@ static inline int getArgV(int *q, int ok, int fallback)
 
 int fn_801EF400(int *self)
 {
-    int a, b;
+    int a, b, b2;
     unsigned char ba, bb, bd, bc;
     void *obj;
 
@@ -94,7 +94,7 @@ int fn_801EF400(int *self)
     if (self[4] == 1) {
         fn_800514D4(obj, *(float *)&self[5]);
     } else {
-        a = getArgV(self + 4, 1, 0);
+        getArg(self + 4, 1, &b2, 0, 0);
         fn_800514D4(obj, lbl_8055BF74);
     }
     return 1;
