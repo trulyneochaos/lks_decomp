@@ -408,7 +408,7 @@ void fn_80365094(float *out, char *info, char *ctx, char *manager)
 
 #pragma pop
 
-// --- auto/text_803613B4.c
+// --- auto/text_803609AC.c
 #pragma push
 
 #pragma pop
