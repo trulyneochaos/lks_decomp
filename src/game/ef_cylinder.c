@@ -16,21 +16,14 @@ extern void fn_80349F98(void *, void *, void *, int, unsigned, float *, void *, 
 
 static inline int fn_8034A6D4_ptrok(unsigned int v)
 {
-    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
-    unsigned t1 = (v & 0xff000000u) + 0x80000000u;
-    unsigned t2 = (v & 0xff800000u) + 0x7f000000u;
-    unsigned t3 = (v & 0xf8000000u) + 0x70000000u;
-    unsigned t4 = (v & 0xff000000u) + 0x40000000u;
-    unsigned t5 = (v & 0xff800000u) + 0x3f000000u;
-    unsigned t6 = (v & 0xf8000000u) + 0x30000000u;
-    unsigned t7 = (v & 0xffffc000u) + 0x20000000u;
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
 
-    if (t1 != 0 && t2 != 0) ok6 = 0;
-    if (!ok6 && t3 != 0) ok5 = 0;
-    if (!ok5 && t4 != 0) ok4 = 0;
-    if (!ok4 && t5 != 0) ok3 = 0;
-    if (!ok3 && t6 != 0) ok2 = 0;
-    if (!ok2 && t7 != 0) ok1 = 0;
+    if (((v & 0xff000000u) + 0x80000000u) != 0u && ((v & 0xff800000u) + 0x7f000000u) != 0u) ok6 = 0;
+    if (!ok6 && ((v & 0xf8000000u) + 0x70000000u) != 0u) ok5 = 0;
+    if (!ok5 && ((v & 0xff000000u) + 0x40000000u) != 0u) ok4 = 0;
+    if (!ok4 && ((v & 0xff800000u) + 0x3f000000u) != 0u) ok3 = 0;
+    if (!ok3 && ((v & 0xf8000000u) + 0x30000000u) != 0u) ok2 = 0;
+    if (!ok2 && ((v & 0xffffc000u) + 0x20000000u) != 0u) ok1 = 0;
     return ok1;
 }
 
