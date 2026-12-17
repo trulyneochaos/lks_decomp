@@ -41,7 +41,7 @@ static inline void wait_active(char *self, int k)
                 ok = 1;
         }
         if (ok)
-            break;
+            return;
         OSSleepTicks(0x10624DD3u / 0x4000u);
     }
 }
