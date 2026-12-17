@@ -55,7 +55,7 @@ extern void fn_80079C94(void *p, int a);
 extern void fn_8006333C(void *p, int a);
 extern void fn_8006319C(void *p);
 extern int fn_80072CAC(void *p);
-extern void fn_8021E808(void);
+extern int fn_8021E808(void);
 extern int fn_8021EB20(int x);
 extern void OSSetIdleFunction(void *p, void *q, int a);
 extern void fn_802EE2D8(void);
@@ -83,21 +83,27 @@ extern char fn_80063F74[];
 extern char fn_80064114[];
 void fn_800611CC(unsigned char *self)
 {
-    unsigned char *s = self;
     char *d = lbl_804D6F38;
+    unsigned short *w;
+    int v;
+    void *p;
+    float f;
+    int a;
+    int b;
+    int c;
 
-    s[0x1a4] = 0xff;
-    s[0x1a0] = 0;
-    s[0x1a8] = lbl_8055880C;
-    *(int *)(s + 0x6c) = 8;
-    *(int *)(s + 0x70) = -1;
-    *(int *)(s + 0x74) = 0;
-    *(int *)(s + 0x8c) = 0;
-    *(int *)(s + 0x90) = 0x3b6;
-    *(int *)(s + 0x94) = 0x11;
-    s[0x9a] = 1;
-    *(int *)(s + 0xa0) = 0;
-    *(int *)(s + 0x19c) = 0;
+    *(int *)(self + 0x1a4) = -1;
+    *(int *)(self + 0x1a0) = 0;
+    *(float *)(self + 0x1a8) = lbl_8055880C;
+    *(int *)(self + 0x6c) = 8;
+    *(int *)(self + 0x70) = -1;
+    *(int *)(self + 0x74) = 0;
+    *(int *)(self + 0x8c) = 0;
+    *(int *)(self + 0x90) = 0x3b6;
+    *(int *)(self + 0x94) = 0x11;
+    self[0x9a] = 1;
+    *(int *)(self + 0xa0) = 0;
+    *(int *)(self + 0x19c) = 0;
     *(int *)d = 0;
     d[9] = 0;
     d[8] = 0;
@@ -105,16 +111,119 @@ void fn_800611CC(unsigned char *self)
     lbl_805575AC = 0;
     lbl_805575AD = 0;
     lbl_805575BC = (int)OSGetStackPointer();
-    lbl_805575C0 = (int)(s + 0x1ac);
+    lbl_805575C0 = (int)(self + 0x1ac);
     fn_801C419C();
     fn_802D7684();
-    {
-        int x = fn_802D7718();
-        fn_802D7720(x & 0xff);
-        fn_802D7728();
-        {
-            int v = fn_802D7728();
-            v = v & 0xff;
-        }
+    fn_802D7720(fn_802D7718() & 0xff);
+    fn_802D7728();
+    v = fn_802D7728() & 0xff;
+    if (v != 5 && v >= 1 && (v < 3 || v >= 5)) {
+        fn_802D7720(1);
     }
+    self[0xa4] = 1;
+    fn_8006FCF8(self + 0x38);
+    *(short *)(self + 0x42) = 0x280;
+    *(short *)(self + 0x44) = 0x1e0;
+    *(short *)(self + 0x46) = 0x1e0;
+    *(short *)(self + 0x48) = 0x2c7;
+    *(short *)(self + 0x4a) = 0x1e0;
+    *(short *)(self + 0x4c) = 4;
+    *(short *)(self + 0x4e) = 0;
+    fn_8006FD38(lbl_804D846C);
+    b = VIGetScanMode();
+    *(int *)(self + 0x38) = 0;
+    *(int *)(self + 0x3c) = 2;
+    if (b != 2) {
+        *(int *)(self + 0x38) = 8;
+    }
+    OSReport(lbl_8045E9A7 + 0x26, b);
+    OSReport(lbl_8045E9A7 + 0x36, *(int *)(self + 0x38));
+    fn_8006FDE4(lbl_804D846C, self + 0x38);
+    LytInit();
+    self[0x98] = 0;
+    self[0x99] = 0;
+    fn_803A397C(fn_80063F2C);
+    OSSetPowerCallback(fn_80063F50);
+    v = fn_80072160(lbl_804D846C, lbl_80558810);
+    *(int *)(self + 0x5c) = v;
+    f = (float)*(int *)(self + 0x3c) - 1.0;
+    lbl_805575A8 = f;
+    fn_800720A4(lbl_804D846C, *(int *)(self + 0x3c));
+    f = fn_80072130(lbl_804D846C) * lbl_80558808;
+    fn_80084C98(f);
+    fn_80071850(lbl_804D846C, self);
+    fn_800718E8(lbl_804D846C, self + 0x24);
+    fn_80072F54(self, 0x6000, -0x80);
+    fn_803270EC();
+    VIEnableDimming(1);
+    fn_8006E120(lbl_804D6FBC, 0, lbl_8045E9A7 + 0x51);
+    fn_8006E198(lbl_804D6FBC, self + 0x24);
+    fn_8006E390(lbl_804D6FBC, 0);
+    fn_801BD00C(self + 0x24);
+    fn_801BD27C();
+    fn_801BD284();
+    fn_802EF168();
+    fn_802EF174(0);
+    p = fn_802EF168();
+    *(int *)((char *)p + 0xcc) = 0;
+    fn_802EF168();
+    fn_802F06C0(0, 0);
+    p = fn_800733DC(0x3c, self);
+    if (p != 0) {
+        fn_8005F18C();
+    } else {
+        fn_8007347C(p, self);
+        fn_803C7660(0, 0, 0);
+    }
+    lbl_805575C4 = (int)p;
+    lbl_804D6D58[0] = (int)p;
+    lbl_804D6D58[1] = (int)p;
+    p = fn_800733DC(0xa8, self + 0x24);
+    if (p != 0) {
+        fn_801C09EC();
+    } else {
+        fn_8007347C(p, self + 0x24);
+        fn_803C7660(0, 0, 0);
+    }
+    lbl_804D6D58[2] = (int)p;
+    fn_801C0814(self + 0x24);
+    fn_80090F34(self + 0x24);
+    fn_80242F30(self + 0x24);
+    c = ((int (*)(void *, int))(*(void **)(*(int *)(self + 0x44) + 0xc)))(self + 0x24, 0x3000);
+    fn_80242FC4();
+    fn_8024302C(p, (void *)c, 0x3000, 0x580);
+    fn_80156FC8(self + 0x24);
+    fn_801BB484(self + 0x24);
+    fn_801BC358(self + 0x24);
+    fn_801C7B28(self + 0x24);
+    *(int *)(lbl_804D6D58[2] + 0x90) = 0;
+    fn_80079EB0(lbl_804D8578);
+    fn_80079CA8(lbl_804D8578, 0);
+    fn_80079CA8(lbl_804D8578, 1);
+    fn_80079C94(lbl_804D8578, 0);
+    fn_80079C94(lbl_804D8578, 1);
+    fn_8006333C(self, 1);
+    fn_8006319C(self);
+    *(int *)(self + 0x70) = 0;
+    *(int *)(self + 0x80) = 0x30;
+    a = fn_80072CAC(self);
+    *(int *)(self + 0x7c) = a - *(int *)(self + 0x80);
+    *(int *)(self + 0x88) = 0x60;
+    a = fn_80072CAC(self + 0x24);
+    b = a - *(int *)(self + 0x88);
+    *(int *)(self + 0x84) = b;
+    *(int *)(self + 0x6c) = 8;
+    self[0x9a] = 0;
+    lbl_805575B0 = (b - 0xa0 + 0x1f) & ~0x1f;
+    *(int *)(lbl_804D6D58[2] + 0x84) = (int)fn_80063F74;
+    fn_8021E808();
+    c = (int)((char *)fn_8021E808 + 0x18000);
+    a = lbl_805575B0 - c;
+    fn_8021EB20(a);
+    lbl_805575B4[0] = a - 0x10 + 0x10000;
+    lbl_805575B4[1] = 0xf;
+    OSSetIdleFunction(fn_80064114, lbl_805575B4, 0x10000);
+    *(int *)(self + 0x9c) = 0;
+    fn_802EE2D8();
+    fn_802EE2E4();
 }
