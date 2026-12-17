@@ -41,6 +41,23 @@ static inline int getArg(int *q, int ok, int *out, int fallback, int two)
     }
 }
 
+static inline int getArgV(int *q, int ok, int fallback)
+{
+    int type = q[0];
+    if (type == ok)
+        return q[1];
+    {
+        NameTbl t = lbl_80473548;
+        char buf[0x40];
+        sprintf(buf, lbl_8049D6D8, t.s[type]);
+        if (lbl_805575D8 != 0)
+            lbl_805575D8(lbl_805575DC, buf);
+        OSReport(lbl_8049D6C8, buf);
+        OSReport(lbl_80555040);
+        return fallback;
+    }
+}
+
 int fn_801EF400(int *self)
 {
     int a, b, c, d;
