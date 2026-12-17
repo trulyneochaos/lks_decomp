@@ -17,4 +17,6 @@ typedef struct Unk800743A4 {
     char pad[0x145 - 0x20];
     unsigned char flag145;
     unsigned char flag146;
+    char pad2[0x154 - 0x147];
+    int max;
 } Unk800743A4;
