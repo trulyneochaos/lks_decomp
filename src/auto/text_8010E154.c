@@ -21,6 +21,9 @@ extern void fn_80073208(void *p);
 extern int fn_8010DF48(void *self, int a, int b, int c, int d, int e);
 extern double sqrt(double x);
 extern const double lbl_8055A278;
+extern void fn_80073194(void *p);
+
+#pragma use_lmw_stmw on
 
 void fn_8010E154(UnkE154 *self, int a, int b, int c)
 {
@@ -37,9 +40,8 @@ void fn_8010E154(UnkE154 *self, int a, int b, int c)
     for (w = 0; w < self->unk18; w++) {
         for (i = 0; i < self->unk1c; i++) {
             p = self->unk14 + w * self->unk1c + i;
-            if ((*p >> 4) == a && (*p & 0xf)) {
+            if ((*p >> 4) == a && ((*p & 0xf) & 0xf) == 1)
                 cnt++;
-            }
         }
     }
     if (cnt == 0)
@@ -76,9 +78,9 @@ void fn_8010E154(UnkE154 *self, int a, int b, int c)
                     if (nt < 0 || nl < 0 || nr > self->unk18 || nb > b) {
                         ok = 0;
                     } else {
-                        int x, y;
-                        for (x = nt; x < nr; x++) {
-                            for (y = nl; y < nb; y++) {
+                        unsigned int x, y;
+                        for (x = nt; (int)x < nr; x++) {
+                            for (y = nl; (int)y < nb; y++) {
                                 p = self->unk14 + x * b + y;
                                 if ((*p & 0xf) && (*p >> 4) != a) {
                                     ok = 0;
@@ -97,7 +99,7 @@ void fn_8010E154(UnkE154 *self, int a, int b, int c)
                     }
                 }
                 if (d >= 4) {
-                    int y, x;
+                    int x, y;
                     for (x = t; x < r; x++) {
                         for (y = l; y < bt; y++) {
                             p = self->unk14 + x * b + y;
