@@ -4,8 +4,8 @@
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_802345F8(void *self, int a, int b);
-extern "C" int fn_80234458();
-extern "C" int fn_80234298();
+extern "C" int fn_80234458(void *, int, int);
+extern "C" int fn_80234298(void *, int, int);
 extern "C" int fn_80232BEC();
 extern "C" int fn_80234B14(int, int);
 extern "C" int fn_80234CC8(void *);
