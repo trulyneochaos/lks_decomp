@@ -2899,6 +2899,7 @@ void __AXServiceVPB(void *voice)
     char *src;
     unsigned int sync;
     unsigned int *buffer;
+    int i;
     
     __AXNumVoices++;
     dst = (char *)(__AXPB + vpb->index * 0x140);
@@ -2945,22 +2946,9 @@ void __AXServiceVPB(void *voice)
         *(unsigned short *)(dst + 0x4e) = *(unsigned short *)(src + 0x4e);
         *(unsigned short *)(dst + 0x50) = *(unsigned short *)(src + 0x50);
         buffer = vpb->itdBuffer;
-        buffer[0] = 0;
-        buffer[1] = 0;
-        buffer[2] = 0;
-        buffer[3] = 0;
-        buffer[4] = 0;
-        buffer[5] = 0;
-        buffer[6] = 0;
-        buffer[7] = 0;
-        buffer[8] = 0;
-        buffer[9] = 0;
-        buffer[10] = 0;
-        buffer[11] = 0;
-        buffer[12] = 0;
-        buffer[13] = 0;
-        buffer[14] = 0;
-        buffer[15] = 0;
+        for (i = 16; i; i--) {
+            *buffer++ = 0;
+        }
     }
     if (sync & 0x80) {
         memcpy(dst + 0x52, src + 0x52, 0x18);
