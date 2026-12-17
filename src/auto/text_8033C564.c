@@ -38,8 +38,8 @@ extern float lbl_8055E604[];
 extern float lbl_8055E630[];
 
 struct S8033C {
-    char pad[0x18];
-    char unk18[0x60];
+    char pad[0x6c];
+    char unk18[0x0c];
     void *p78;
     int p7c;
     int p80;
