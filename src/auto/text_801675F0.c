@@ -8,7 +8,8 @@ typedef struct {
     char buf2[0x100];
 } Frame801675F0;
 
-typedef struct { char *p[3]; } T3_801675F0;
+typedef struct { int h; } H1_801675F0;
+typedef struct { int a, b, c; } S3_801675F0;
 
 extern void *fn_8008B3B8(void);
 extern int fn_8008B0CC(void *, char *, int *, int *);
@@ -43,25 +44,28 @@ extern char *lbl_8055AC88;
 extern char *lbl_8055AC8C;
 extern char *lbl_8055AC90;
 extern char *lbl_8046B1AC;
+extern int areUnique2__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(void *, void *);
 #pragma use_lmw_stmw on
 int fn_801675F0(char *self)
 {
-    char *mgr;
-    char *ptr;
+    unsigned int i;
+    unsigned int j;
     int size;
     int out;
     int handle;
-    int i;
     char *fname;
     char *data;
     int len;
     char *obj;
-    int r;
     char *rel;
-    char *names2[2];
+    char *mgr;
     char *names3[3];
     char *names1[2];
-    Frame801675F0 f;
+    char *names2[2];
+    char fnamebuf[0x200];
+    char buf[0x100];
+    char outbuf[0x100];
+    char *next;
 
     mgr = (char *)fn_8008B3B8();
     handle = 0;
@@ -69,28 +73,28 @@ int fn_801675F0(char *self)
     if (mgr == 0) {
         return 0;
     }
-    sprintf(f.buf, lbl_8046BDD1 + 0x3c8, lbl_80555BB8, fn_802D7728(), fn_802D7728() & 0xff,
+    sprintf(fnamebuf, lbl_8046BDD1 + 0x3c8, lbl_80555BB8, fn_802D7728(), fn_802D7728() & 0xff,
             lbl_8046BDD1 + 0x3d2);
-    if (fn_8008B0CC(mgr, f.buf, &handle, &out) != 0) {
-        __ct__9CPackInfoFv(f.buf);
-        if (SetPackFile__9CPackInfoFPc(f.buf, (char *)handle, out) == 0) {
-            OSReport(lbl_8046BDD1 + 0x3e1, lbl_8046BDD1 + 0x31, 0x3d7, lbl_804A27CC, f.buf);
-            __dt__9CPackInfoFv(f.buf, -1);
+    if (fn_8008B0CC(mgr, fnamebuf, &handle, &out) != 0) {
+        __ct__9CPackInfoFv(outbuf);
+        if (SetPackFile__9CPackInfoFPc(outbuf, (char *)handle, out) == 0) {
+            OSReport(lbl_8046BDD1 + 0x3e1, lbl_8046BDD1 + 0x31, 0x3d7, lbl_804A27CC, fnamebuf);
+            __dt__9CPackInfoFv(outbuf, -1);
             return 0;
         }
-        SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(f.buf, f.buf);
-        __ct__Q29CPackInfo16PackHeaderAccessFv(f.pad);
-        while (areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(f.buf, f.buf) != 0) {
-            size = GetFileSize__Q29CPackInfo16PackHeaderAccessFv(f.buf);
-            fname = GetFileName__Q29CPackInfo16PackHeaderAccessFv(f.buf);
-            len = GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(f.buf);
+        SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(buf, outbuf);
+        __ct__Q29CPackInfo16PackHeaderAccessFv(next);
+        while (areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(buf, &next) != 0) {
+            size = GetFileSize__Q29CPackInfo16PackHeaderAccessFv(buf);
+            fname = GetFileName__Q29CPackInfo16PackHeaderAccessFv(buf);
+            len = GetFileNameLength__Q29CPackInfo16PackHeaderAccessFv(buf);
             size = fn_80167040(size);
-            data = (char *)0;
+            data = (char *)(*(void *(*)(void *, int))(*(char **)(self + 0x980) + 0xc))(self + 0x960, size);
             if (data == 0) {
                 OSReport(lbl_8046BDD1 + 0x442, lbl_8046BDD1 + 0x31, 0x3e7, lbl_804A27CC, size, fname);
-                __dt__Q29CPackInfo16PackHeaderAccessFv(f.pad, -1);
-                __dt__Q29CPackInfo16PackHeaderAccessFv(f.buf, -1);
-                __dt__9CPackInfoFv(f.buf, -1);
+                __dt__Q29CPackInfo16PackHeaderAccessFv(next, -1);
+                __dt__Q29CPackInfo16PackHeaderAccessFv(buf, -1);
+                __dt__9CPackInfoFv(outbuf, -1);
                 return 0;
             }
             memcpy(data, fname, len);
@@ -122,39 +126,39 @@ int fn_801675F0(char *self)
                 if (obj == 0) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_8046BDD1 + 0x31, 0x408, lbl_8046BDD1 + 0x4a8);
                 }
-                sprintf(f.buf2, lbl_8046BDD1 + 0x528, fn_802D7728(), lbl_8046BDD1 + 0x52d);
-                fn_80163950(obj, self + 4, 0x7a, data, lbl_8046BDD1 + 0x53b, f.buf2, 3, self + 0x960);
+                sprintf(fnamebuf, lbl_8046BDD1 + 0x528, fn_802D7728(), lbl_8046BDD1 + 0x52d);
+                fn_80163950(obj, self + 4, 0x7a, data, lbl_8046BDD1 + 0x53b, fnamebuf, 3, self + 0x960);
                 fn_8016472C(obj, self + 4, lbl_8046BDD1 + 0x543, 0, lbl_8055AC60);
                 fn_8016472C(obj, self + 4, lbl_8046BDD1 + 0x556, 1, lbl_8055AC60);
                 fn_8016472C(obj, self + 4, lbl_8046BDD1 + 0x56a, 2, lbl_8055AC60);
             } else {
                 OSReport(lbl_8046BDD1 + 0x57d, lbl_8046BDD1 + 0x31, 0x411, lbl_804A27CC, fname);
-                __dt__Q29CPackInfo16PackHeaderAccessFv(f.pad, -1);
-                __dt__Q29CPackInfo16PackHeaderAccessFv(f.buf, -1);
-                __dt__9CPackInfoFv(f.buf, -1);
+                __dt__Q29CPackInfo16PackHeaderAccessFv(next, -1);
+                __dt__Q29CPackInfo16PackHeaderAccessFv(buf, -1);
+                __dt__9CPackInfoFv(outbuf, -1);
                 return 0;
             }
-            AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(f.buf, 0);
-            if (areUnique__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(f.buf, f.buf) != 0) {
+            AdvanceHeader__Q29CPackInfo16PackHeaderAccessFv(buf, 0);
+            if (areUnique2__Q29CPackInfo16PackHeaderAccessFQ29CPackInfo16PackHeaderAccess(buf, &next) != 0) {
                 continue;
             }
-            __dt__Q29CPackInfo16PackHeaderAccessFv(f.pad, -1);
-            __dt__Q29CPackInfo16PackHeaderAccessFv(f.buf, -1);
-            __dt__9CPackInfoFv(f.buf, -1);
-            OSReport(lbl_8046BDD1 + 0x5d1, lbl_8046BDD1 + 0x31, 0x419, lbl_804A27CC, f.buf);
+            __dt__Q29CPackInfo16PackHeaderAccessFv(next, -1);
+            __dt__Q29CPackInfo16PackHeaderAccessFv(buf, -1);
+            __dt__9CPackInfoFv(outbuf, -1);
+            OSReport(lbl_8046BDD1 + 0x5d1, lbl_8046BDD1 + 0x31, 0x419, lbl_804A27CC, fnamebuf);
             return 0;
         }
     }
     rel = fn_80167B78();
     names1[0] = lbl_8055AC8C;
     names1[1] = lbl_8055AC90;
-    for (i = 0; i < 2; i++) {
+    for (j = 0; j < 2; j++) {
         obj = fn_80166ED8(self);
         if (obj == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8046BDD1 + 0x31, 0x428, lbl_8046BDD1 + 0x4a8);
         }
-        sprintf(f.buf2, lbl_8046BDD1 + 0x528, fn_802D7728(), lbl_8046BDD1 + 0x616);
-        fn_80163950(obj, self + 4, (int)names1[i], rel, lbl_8046BDD1 + 0x62c, f.buf2, 2, self + 0x960);
+        sprintf(fnamebuf, lbl_8046BDD1 + 0x528, fn_802D7728(), lbl_8046BDD1 + 0x616);
+        fn_80163950(obj, self + 4, (int)names1[j], rel, lbl_8046BDD1 + 0x62c, fnamebuf, 2, self + 0x960);
         fn_8016472C(obj, self + 4, lbl_8046BDD1 + 0x63c, 0, lbl_8055AC60);
         fn_8016472C(obj, self + 4, lbl_8046BDD1 + 0x657, 1, lbl_8055AC60);
     }
