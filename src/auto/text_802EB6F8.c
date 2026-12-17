@@ -50,6 +50,8 @@ extern "C" void fn_8009CF94(void *, int);
 extern "C" unsigned int __cvt_fp2unsigned(float);
 extern "C" void fn_8019EC10(void *, int, int, int, int);
 extern "C" void *fn_80169180(void);
+extern "C" void fn_8004BDB4(void *, void *);
+extern "C" float atan2f(float, float);
 extern "C" void *fn_801A0F0C(void *);
 extern "C" void *fn_801A0F14(void *);
 extern "C" void memset(void *, int, int);
