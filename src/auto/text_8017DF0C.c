@@ -29,6 +29,7 @@ extern void fn_802B228C(void *);
 extern void fn_802B2308(void *);
 extern int fn_802B2384(void);
 extern int fn_802B1D2C(void *);
+extern void fn_802AFF3C(void *, int, float, float, float, int, float, float, float, float, float, int);
 int fn_8017DF0C(char *self)
 {
     char *t = fn_802AF3BC();
