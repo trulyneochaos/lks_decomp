@@ -3229,7 +3229,7 @@ static inline int WUDiZero16(void *a, void *b)
     return i;
 }
 extern void WUDiGetRegisteredDevice(void);
-extern void WUDSecurityCallback(void);
+extern void WUDSecurityCallback(unsigned char, unsigned char *);
 void InitHandler(void)
 {
     int state;
@@ -3366,6 +3366,7 @@ void InitCore(void)
     base[0x6e6] = 0;
     OSRestoreInterrupts(level);
 }
+#pragma inline reset
 #pragma global_optimizer reset
 int WUDInit(void)
 {
