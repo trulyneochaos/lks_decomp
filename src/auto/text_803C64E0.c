@@ -12,4 +12,4 @@ typedef struct Ctx {
     u32 p284;
     u32 p288;
 } Ctx;
-typedef struct ExcOut { u32 base; u32 action; } ExcOut;
+typedef struct ExcOut { u32 action; u32 base; } ExcOut;
