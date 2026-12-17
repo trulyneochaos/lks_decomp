@@ -11,6 +11,13 @@ typedef struct {
     int a, b, c, d, e, f, g, h;
 } BlendResult;
 
+typedef struct {
+    BlendResult result;
+    char pad[12];
+    char state[0x130];
+    char event[1];
+} BlendWork;
+
 extern char lbl_804DEB88[], lbl_80471328[];
 extern char *lbl_805578E0;
 extern int lbl_805578D8, lbl_805578E4;
@@ -42,7 +49,7 @@ extern void fn_802ED09C(void *);
 
 void fn_801AF6A4(void)
 {
-    char *base = lbl_804DEB88;
+    register char *base = lbl_804DEB88;
     BlendState src, dst;
     char *obj = lbl_805578E0;
     char *part = obj + 0x1c;
