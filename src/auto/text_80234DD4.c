@@ -13,10 +13,9 @@ int fn_801A2050(void *, int, int);
 #pragma use_lmw_stmw on
 void copy(Pair *d, const Pair *s)
 {
-    *d++ = *s++;
-    *d++ = *s++;
-    *d++ = *s++;
-    *d++ = *s++;
+    int i;
+    for (i = 0; i < 4; i++)
+        d[i] = s[i];
 }
 
 int fn_80234DD4(int a)
