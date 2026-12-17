@@ -29,7 +29,7 @@ struct Sequence {
 };
 extern "C" {
 extern char lbl_80466E70[];
-extern unsigned char lbl_8055A808;
+extern const unsigned char lbl_8055A808;
 void OSReport(const char *, ...);
 void *fn_801321E8(void *, unsigned short, unsigned short);
 int fn_80132240(void *, unsigned short);
@@ -81,13 +81,12 @@ static inline void clearSequence(Sequence *s)
         s->action->destroy(-1);
     }
     s->state.reset(0);
-    int count = lbl_8055A808;
     s->action = 0;
     s->id = 0xffff;
     s->index = 0;
     s->unk120 = 0;
     s->pending = 0;
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < lbl_8055A808; i++)
         s->slots[i][0] = 0;
 }
 
