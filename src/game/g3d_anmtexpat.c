@@ -734,7 +734,7 @@ extern "C" char lbl_80489DFF[];
 extern char lbl_804AE2FC[];
 extern char lbl_804AE428[];
 extern char lbl_804AE45B[];
-extern char *MEMAllocFromAllocator(void *, unsigned long);
+extern "C" char *MEMAllocFromAllocator(void *, unsigned);
 extern "C" int fn_80337CD8(void *);
 extern "C" void fn_80301AFC(void *self, void *a, void *b, void *c, void *d, void *e);
 extern "C" void fn_803C7660(int, int, int);
