@@ -25,7 +25,7 @@ struct Obj800B66A8 {
     virtual void v14();
     virtual void v15();
     virtual void v16();
-    virtual int v17();
+    virtual unsigned int v17();
     virtual void v18();
     virtual void v19();
     virtual void v20();
@@ -45,12 +45,12 @@ struct Obj800B66A8 {
     virtual void v34();
     virtual void v35();
     virtual void v36();
-    virtual unsigned int v37();
+    virtual void v37();
     virtual void v38();
     virtual void v39(int);
 };
 
-extern "C" void fn_800B66A8(char *self, unsigned int id)
+extern "C" void fn_800B66A8(char *self, int id)
 {
     char *e;
     int i;
@@ -59,17 +59,23 @@ extern "C" void fn_800B66A8(char *self, unsigned int id)
 
     e = *(char **)(self + 0x77e4);
     for (i = 0; i < 0x1e; i++, e += 0x6c8) {
-        if (*(int *)(e + 0x288) != 0 && id == *(unsigned int *)(e + 0x288)) {
-            goto found;
+        if (*(int *)(e + 0x288) != 0) {
+            if (id == *(int *)(e + 0x288)) {
+                goto found;
+            }
         }
     }
     e = *(char **)(self + 0x77e8);
-    if (e != 0 && id == *(unsigned int *)(e + 0x288)) {
-        goto found;
+    if (e != 0) {
+        if (id == *(int *)(e + 0x288)) {
+            goto found;
+        }
     }
     e = *(char **)(self + 0x77ec);
-    if (e != 0 && id == *(unsigned int *)(e + 0x288)) {
-        goto found;
+    if (e != 0) {
+        if (id == *(int *)(e + 0x288)) {
+            goto found;
+        }
     }
     e = 0;
 found:
@@ -78,51 +84,52 @@ found:
         if ((unsigned int)(key + 0x10000) == 0xffff) {
             found = 0;
         } else {
-            found = 0;
             s = lbl_805576A8;
             for (i = 0; i < 8; i++, s += 0x20) {
                 char *o = *(char **)(s + 0x76e4);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + i * 4);
-                    break;
+                    goto search_done;
                 }
                 o = *(char **)(s + 0x76e8);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + (i + 1) * 4);
-                    break;
+                    goto search_done;
                 }
                 o = *(char **)(s + 0x76ec);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + (i + 2) * 4);
-                    break;
+                    goto search_done;
                 }
                 o = *(char **)(s + 0x76f0);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + (i + 3) * 4);
-                    break;
+                    goto search_done;
                 }
                 o = *(char **)(s + 0x76f4);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + (i + 4) * 4);
-                    break;
+                    goto search_done;
                 }
                 o = *(char **)(s + 0x76f8);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + (i + 5) * 4);
-                    break;
+                    goto search_done;
                 }
                 o = *(char **)(s + 0x76fc);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + (i + 6) * 4);
-                    break;
+                    goto search_done;
                 }
                 o = *(char **)(s + 0x7700);
                 if (o != 0 && key == *(unsigned int *)(o + 0x18)) {
                     found = *(int *)(s + 0x76e4 + (i + 7) * 4);
-                    break;
+                    goto search_done;
                 }
             }
+            found = 0;
         }
+    search_done:
         if (found != 0) {
             fn_801143C8(e, *(int *)(e + 0xc));
             fn_800EC560(e, -1);
@@ -130,17 +137,23 @@ found:
     }
     e = *(char **)(self + 0x77e4);
     for (i = 0; i < 0x1e; i++, e += 0x6c8) {
-        if (*(int *)(e + 0x288) != 0 && id == *(unsigned int *)(e + 0x288)) {
-            goto found2;
+        if (*(int *)(e + 0x288) != 0) {
+            if (id == *(int *)(e + 0x288)) {
+                goto found2;
+            }
         }
     }
     e = *(char **)(self + 0x77e8);
-    if (e != 0 && id == *(unsigned int *)(e + 0x288)) {
-        goto found2;
+    if (e != 0) {
+        if (id == *(int *)(e + 0x288)) {
+            goto found2;
+        }
     }
     e = *(char **)(self + 0x77ec);
-    if (e != 0 && id == *(unsigned int *)(e + 0x288)) {
-        goto found2;
+    if (e != 0) {
+        if (id == *(int *)(e + 0x288)) {
+            goto found2;
+        }
     }
     e = 0;
 found2:
