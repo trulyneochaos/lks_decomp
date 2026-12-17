@@ -3,8 +3,9 @@
 typedef struct Unk80287704 {
     char pad0[0x7d];
     unsigned char unk7d;
-    char pad7e[0x100];
+    char pad7e;
     unsigned char unk_7f;
+    char pad80[0x37];
     unsigned char unk_b7;
     char padb8[5];
     unsigned char unk_bd;
