@@ -14,12 +14,12 @@ extern void _restgpr_27();
 #pragma inline_max_size 255
 static inline void NW4R_PTR_CHECK(unsigned int a, int line, const char *msg, unsigned int val)
 {
-    int r5 = 1;
-    int r6 = 1;
-    int r7 = 1;
-    int r8 = 1;
-    int r9 = 1;
     int r10 = 1;
+    int r9 = 1;
+    int r8 = 1;
+    int r7 = 1;
+    int r6 = 1;
+    int r5 = 1;
     if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
     r10 = 0;
