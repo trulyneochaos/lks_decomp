@@ -12,6 +12,7 @@ public:
 };
 struct V4 { float x0, y0, x1, y1; };
 struct V2x { float x, y; };
+typedef V2x V2;
 class DrawObject : public VObj {
 public:
     virtual void v22();
