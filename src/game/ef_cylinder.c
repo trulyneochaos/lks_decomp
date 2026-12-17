@@ -16,7 +16,7 @@ extern void fn_80349F98(void *, void *, void *, int, unsigned, float *, void *, 
 
 static inline int fn_8034A6D4_ptrok(unsigned int v)
 {
-    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
+    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
 
     if (((v & 0xff000000u) + 0x80000000u) != 0 && ((v & 0xff800000u) + 0x7f000000u) != 0) ok6 = 0;
     if (!ok6 && ((v & 0xf8000000u) + 0x70000000u) != 0) ok5 = 0;
