@@ -14,12 +14,12 @@ extern void _restgpr_27();
 #pragma inline_max_size 255
 static inline void NW4R_PTR_CHECK(unsigned int a, int line, const char *msg, unsigned int val)
 {
-    int r10 = 1;
-    int r9 = 1;
-    int r8 = 1;
-    int r7 = 1;
-    int r6 = 1;
     int r5 = 1;
+    int r6 = 1;
+    int r7 = 1;
+    int r8 = 1;
+    int r9 = 1;
+    int r10 = 1;
     if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
     r10 = 0;
@@ -108,40 +108,13 @@ j7:
 
 void fn_8038E298(Vec4 *out, char *a, unsigned int c, int d, float f)
 {
-    unsigned int v;
     float zero;
     int flag;
+    int n;
     Vec4 tmp;
-    v = (unsigned int)a;
-    if (((v & 0xff000000u) + 0x80000000u) == 0u) goto ok1;
-    if (((v & 0xff800000u) + 0x7f000000u) == 0u) goto ok1;
-    if (((v & 0xf8000000u) + 0x70000000u) == 0u) goto ok1;
-    if (((v & 0xff000000u) + 0x40000000u) == 0u) goto ok1;
-    if (((v & 0xff800000u) + 0x3f000000u) == 0u) goto ok1;
-    if (((v & 0xf8000000u) + 0x30000000u) == 0u) goto ok1;
-    if (((v & 0xffffc000u) + 0x20000000u) == 0u) goto ok1;
-    Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0xe7, lbl_80493414 + 0x167, a);
-ok1:
-    v = (unsigned int)out;
-    if (((v & 0xff000000u) + 0x80000000u) == 0u) goto ok2;
-    if (((v & 0xff800000u) + 0x7f000000u) == 0u) goto ok2;
-    if (((v & 0xf8000000u) + 0x70000000u) == 0u) goto ok2;
-    if (((v & 0xff000000u) + 0x40000000u) == 0u) goto ok2;
-    if (((v & 0xff800000u) + 0x3f000000u) == 0u) goto ok2;
-    if (((v & 0xf8000000u) + 0x30000000u) == 0u) goto ok2;
-    if (((v & 0xffffc000u) + 0x20000000u) == 0u) goto ok2;
-    Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0xe8, lbl_80493414 + 0x20b, out);
-ok2:
-    v = (unsigned int)c;
-    if (((v & 0xff000000u) + 0x80000000u) == 0u) goto ok3;
-    if (((v & 0xff800000u) + 0x7f000000u) == 0u) goto ok3;
-    if (((v & 0xf8000000u) + 0x70000000u) == 0u) goto ok3;
-    if (((v & 0xff000000u) + 0x40000000u) == 0u) goto ok3;
-    if (((v & 0xff800000u) + 0x3f000000u) == 0u) goto ok3;
-    if (((v & 0xf8000000u) + 0x30000000u) == 0u) goto ok3;
-    if (((v & 0xffffc000u) + 0x20000000u) == 0u) goto ok3;
-    Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0xe9, lbl_80493414 + 0x1a1, c);
-ok3:
+    NW4R_PTR_CHECK((unsigned int)a, 0xe7, lbl_80493414 + 0x167, (unsigned int)a);
+    NW4R_PTR_CHECK((unsigned int)out, 0xe8, lbl_80493414 + 0x20b, (unsigned int)out);
+    NW4R_PTR_CHECK(c, 0xe9, lbl_80493414 + 0x1a1, c);
     if (d < 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0xea, lbl_80493414 + 0x1d3, d, 0);
     zero = lbl_8055EDD0;
@@ -149,13 +122,16 @@ ok3:
     out->z = zero;
     out->y = zero;
     out->w = zero;
-    v = (unsigned int)a;
     flag = 1;
-    if (((v & 0xff000000u) + 0x80000000u) != 0u && ((v & 0xff800000u) + 0x7f000000u) != 0u
-        && ((v & 0xf8000000u) + 0x70000000u) != 0u && ((v & 0xff000000u) + 0x40000000u) != 0u
-        && ((v & 0xff800000u) + 0x3f000000u) != 0u && ((v & 0xf8000000u) + 0x30000000u) != 0u
-        && ((v & 0xffffc000u) + 0x20000000u) != 0u)
-        flag = 0;
+    if ((((unsigned int)a & 0xff000000u) + 0x80000000u) != 0u) goto ok4;
+    if ((((unsigned int)a & 0xff800000u) + 0x7f000000u) != 0u) goto ok4;
+    if ((((unsigned int)a & 0xf8000000u) + 0x70000000u) != 0u) goto ok4;
+    if ((((unsigned int)a & 0xff000000u) + 0x40000000u) != 0u) goto ok4;
+    if ((((unsigned int)a & 0xff800000u) + 0x3f000000u) != 0u) goto ok4;
+    if ((((unsigned int)a & 0xf8000000u) + 0x30000000u) != 0u) goto ok4;
+    if ((((unsigned int)a & 0xffffc000u) + 0x20000000u) != 0u) goto ok4;
+    flag = 0;
+ok4:
     if (!flag)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80497BBC, 0xf9, lbl_80497B88, a);
     *(float *)(a + 0x2c) = lbl_8055EDD0;
@@ -164,16 +140,29 @@ ok3:
     tmp.w = lbl_8055EDD0;
     tmp.x = lbl_8055EDD0;
     tmp.y = lbl_8055EDD0;
-    fn_8038BDB4(&tmp, f, a, (float *)c, 0, &flag);
-    out->x = tmp.x;
-    out->y = tmp.y;
-    out->z = tmp.z;
-    out->w = tmp.w;
-    if (flag) {
-        fn_8038BDB4(&tmp, f, a, &lbl_80556FD0, 1, &flag);
+    n = fn_8038BDB4(&tmp, f, a, (float *)c, 0, &flag);
+    if (out->x < tmp.x)
         out->x = tmp.x;
+    if (out->y < tmp.y)
         out->y = tmp.y;
+    if (out->z > tmp.z)
         out->z = tmp.z;
+    if (out->w > tmp.w)
         out->w = tmp.w;
+    while (n > 0) {
+        c += n * 2;
+        d -= n;
+        if (flag) {
+            fn_8038BDB4(&tmp, f, a, &lbl_80556FD0, 1, &flag);
+            if (out->x < tmp.x)
+                out->x = tmp.x;
+            if (out->y < tmp.y)
+                out->y = tmp.y;
+            if (out->z > tmp.z)
+                out->z = tmp.z;
+            if (out->w > tmp.w)
+                out->w = tmp.w;
+        }
+        n = fn_8038BDB4(&tmp, f, a, (float *)c, 0, &flag);
     }
 }
