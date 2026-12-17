@@ -81,17 +81,20 @@ int fn_801EF400(int *self)
     bd = getArgV(self + 8, 0, 0);
     bc = getArgV(self + 0xa, 0, 0);
     {
-        unsigned char bytes[4];
-        bytes[0] = ba;
-        bytes[1] = bb;
-        bytes[2] = bd;
-        bytes[3] = bc;
-        fn_8005148C(obj, bytes);
+        union {
+            unsigned char b[4];
+            int i;
+        } bytes;
+        bytes.b[0] = ba;
+        bytes.b[1] = bb;
+        bytes.b[2] = bd;
+        bytes.b[3] = bc;
+        fn_8005148C(obj, bytes.b);
     }
     if (self[4] == 1) {
         fn_800514D4(obj, *(float *)&self[5]);
     } else {
-        getArg(self + 4, 1, &a, 0, 0);
+        a = getArgV(self + 4, 1, 0);
         fn_800514D4(obj, lbl_8055BF74);
     }
     return 1;
