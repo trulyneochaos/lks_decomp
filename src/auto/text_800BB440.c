@@ -66,7 +66,7 @@ public:
     virtual int vf19(int);
     virtual void vf20();
 };
-int fn_800BB440(char *self, char *arg1)
+extern "C" int fn_800BB440(char *self, char *arg1)
 {
     void *obj;
     void *o2;
