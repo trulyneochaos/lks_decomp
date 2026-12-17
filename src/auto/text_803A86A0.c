@@ -2791,7 +2791,7 @@ void stateCoverClosed_CMD(void)
 
 extern unsigned int NumInternalRetry;
 extern void cbForStoreErrorCode2(void);
-extern void cbForStateGettingError(void);
+extern void cbForStateGettingError();
 extern void stateCheckID(void);
 extern void cbForStoreErrorCode1(void);
 extern unsigned int NumInternalRetry_80557E98;
