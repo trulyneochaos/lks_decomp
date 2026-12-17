@@ -70,18 +70,19 @@ extern "C" int fn_800BBC90(char *self)
 {
   Camera935E0 *camera;
   void *q;
-  unsigned char b70;
   unsigned char b78;
+  unsigned char b70;
   int n74;
   unsigned char t21;
   unsigned char t20;
   int t24;
   unsigned int out;
+  float pos[3];
+  float v44[3];
+  float v14[3];
   int r44[3];
   float v20[3];
-  float v2c[8];
-  float v14[3];
-  float v44[3];
+  float v2c[3];
   camera = (Camera935E0 *) fn_8005631C(lbl_80557568, *((int *) (self + 0x2c)));
   if (camera == 0)
   {
@@ -103,43 +104,46 @@ extern "C" int fn_800BBC90(char *self)
       t21 = (*((unsigned char *) (self + 0x21))) + (*((unsigned char *) (self + 0x29)));
       t20 = (*((unsigned char *) (self + 0x20))) + (*((unsigned char *) (self + 0x28)));
       if (t21 >= 0x3c)
-      {
-        t21 = t21 - 0x3c;
-        t20++;
-      }
+    {
+      t21 = t21 - 0x3c;
+      t20 = (t20 + 1) & 255;
+    }
+      t24 = *(int *)(self + 0x24);
       if (t20 >= 0x18)
-      {
-        t20 = t20 - 0x18;
-        t24++;
-      }
+    {
+      t20 = t20 - 0x18;
+      t24++;
+    }
       fn_8009973C(q, &n74, &out);
-      if (((unsigned int) n74) > t24)
-      {
-        *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
-        break;
-      }
-      if (b70 > t20)
-      {
-        *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
-        break;
-      }
-      if (b78 >= t21)
-      {
-        *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
-      }
+      if ((out) > t24)
+    {
+      *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
+      break;
+    }
+      if (out < t24) break;
+      if (b78 > t20)
+    {
+      *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
+      break;
+    }
+      if (b78 < t20) break;
+      if (b70 >= t21)
+    {
+      *((unsigned char *) (self + 0x18)) = (*((unsigned char *) (self + 0x18))) + 1;
+    }
       break;
 
     case 2:
       *((unsigned char *) (self + 0x18)) = 0xc8;
-      camera->vf6(v44);
+      camera->vf4(v44);
       fn_80059AB4();
       q = fn_8005E1B8();
-      ((Camera935E0 *) q)->vf6(v20);
-      fn_80059BA8(v14, v20, v44);
+      ((Camera935E0 *) q)->vf4(pos);
+      fn_80059BA8(v14, pos, v44);
       if (PSVECMag(v14) < lbl_805594A8)
-      {
-        fn_801ADC54(0x14);
-      }
+    {
+      fn_801ADC54(0x14);
+    }
       break;
 
     case 10:
@@ -155,23 +159,23 @@ extern "C" int fn_800BBC90(char *self)
 
     case 201:
       if (camera->vf15() != 0)
-      {
-        camera->vf14(lbl_8046361D + 0x158, 0x11);
-        camera->vf6((float *) r44);
-        v20[0] = ((float *) r44)[0];
-        v20[1] = ((float *) r44)[1];
-        v20[2] = ((float *) r44)[2];
-        fn_80157ADC(v2c, fn_801571A4(), lbl_8046361D + 0x167, v20, 0);
-        camera->vf13(lbl_80559488, lbl_805594AC);
-        *((unsigned char *) (self + 0x18)) = 0xca;
-      }
+    {
+      camera->vf14(lbl_8046361D + 0x158, 0x11);
+      camera->vf4((float *) r44);
+      ((int *)v20)[0] = r44[0];
+      ((int *)v20)[1] = r44[1];
+      ((int *)v20)[2] = r44[2];
+      fn_80157ADC(v2c, fn_801571A4(), lbl_8046361D + 0x167, v20, 0);
+      camera->vf13(lbl_80559488, lbl_805594AC);
+      *((unsigned char *) (self + 0x18)) = 0xca;
+    }
       break;
 
     case 202:
       if (camera->vf17() != 0)
-      {
-        return 1;
-      }
+    {
+      return 1;
+    }
       break;
 
   }
