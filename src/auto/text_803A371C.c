@@ -1603,6 +1603,8 @@ typedef struct {
     unsigned char pad[0x80];
     unsigned char cmdBlock[0x100];
 } PlayRecordBufx;
+extern int PlayRecordStart;
+extern int PlayRecordStart2;
 extern char PlayRecordFileName[];
 typedef struct {
     unsigned int checkSum;
