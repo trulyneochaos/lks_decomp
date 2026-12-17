@@ -53,6 +53,18 @@ jobs:
               --binutils /binutils --compilers /compilers
           ninja all_source progress build/${{ matrix.version }}/report.json
 
+      # Analyze source separately from MWCC; initial rollout is reporting-only.
+      - name: Clang ABI audit
+        run: |
+          uv run --no-project --with libclang==18.1.1 python tools/abi_check.py
+
+      - name: Upload ABI report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_abi
+          path: abi-report.json
+          if-no-files-found: error
+
       # Upload map files
       - name: Upload map
         uses: actions/upload-artifact@v4
