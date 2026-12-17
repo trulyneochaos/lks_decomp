@@ -53,7 +53,7 @@ struct S8033C {
     int pa0;
     char pad2[0x400];
     int slots[0x35d];
-    char pad3[0x40A8];
+    int pad3[0x102a];
     int idx;
     int idx2;
     char pad4[4];
