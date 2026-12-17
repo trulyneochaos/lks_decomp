@@ -34,20 +34,20 @@ extern "C" int CDPMenuKingdomPlanDataBase_GetElemVal(int, int);
 extern "C" char lbl_80476DBC[];
 extern unsigned int lbl_8055B88C;
 #pragma pop
-#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
 
 int fn_80234630(char *arg0, char *arg1)
 {
-    int v7c, v78, v74, v70, v6c, v68, v64, v60;
+    volatile int v7c, v78, v74, v70, v6c, v68, v64, v60;
     int v84;
-    int v5c, v58, v54, v50, v4c, v48, v44, v40, v3c, v38, v34, v30, v2c, v28, v24, v20, v1c, v18, v14, v10, v80;
-    char v8;
+    volatile int v5c, v58, v54, v50, v4c, v48, v44, v40, v3c, v38, v34, v30, v2c, v28, v24, v20, v1c, v18, v14, v10, v80;
+    volatile char v8;
     int r;
 
     v7c = fn_8005FE94(0);
     fn_80059AB4();
-    fn_802231E8(&v84, fn_8005E180());
-    fn_8009973C(&v84, &v78, &v74);
+    fn_802231E8((void *)&v84, fn_8005E180());
+    fn_8009973C((void *)&v84, (int *)&v78, (int *)&v74);
     fn_80198F30();
     v70 = fn_800543C4(0);
     v6c = 0;
@@ -66,29 +66,29 @@ int fn_80234630(char *arg0, char *arg1)
     v50 = 0x1005 + 0x25;
     v4c = 0x1005 + 0x27;
     v48 = 0x1005 + 0x26;
-    v44 = v5c + rand() % 15 + 0x2d;
+    v44 = 0x1005 + rand() % 15 + 0x2d;
     r = rand();
-    v40 = v5c + ((r << 1) >> 1) + 0x4b;
+    v40 = 0x1005 + r + 0x4b;
     v3c = 0x144a;
     v38 = 0x144b;
     v34 = 0;
     if (fn_801917E0(fn_8005FE94(0), 0xa0d) != 0) {
-        v58 += 2;
-        v50 += 5;
-        v4c += 5;
-        v48 += 5;
-        v44 += 0xf;
-        v40 += 2;
-        v3c += 2;
-        v38 += 2;
+        v58 = v58 + 2;
+        v50 = v50 + 5;
+        v4c = v4c + 5;
+        v48 = v48 + 5;
+        v44 = v44 + 0xf;
+        v40 = v40 + 2;
+        v3c = v3c + 2;
+        v38 = v38 + 2;
         v34 = 1;
         fn_80232BEC(arg0, v58 + rand(), arg1);
-        fn_80234B14(v78, v74);
-        fn_802345F8(arg0, 1, fn_80234B14(v78, v74) + 1);
+        r = fn_80234B14(v78, v74);
+        fn_802345F8(arg0, 1, r + 1);
         fn_80232BEC(arg0, v54, arg1);
         v8 = fn_80234CC8(arg0);
         fn_8023A920();
-        if (fn_8023BEA8(0, &v30) != 0) {
+        if (fn_8023BEA8(0, (void *)&v30) != 0) {
             v2c = v30 + 0x100f;
             fn_80232BEC(arg0, v2c, (void *)-1);
             goto done;
@@ -104,10 +104,9 @@ int fn_80234630(char *arg0, char *arg1)
                 fn_80232BEC(arg0, v3c, (void *)v20);
             }
             v24 = v38;
-            v20++;
+            v20 = v20 + 1;
         } while (v20 < 0xc);
-        v1c = 0;
-        if (v1c < 2) {
+        for (v1c = 0; v1c < 2; v1c++) {
             v18 = CDPMenuKingdomPlanDataBase_GetElemVal(v28, v1c);
             for (v14 = 0; v14 < (unsigned)v18; v14++) {
                 v24 = fn_80234458(arg0, v1c, v14);
@@ -115,7 +114,6 @@ int fn_80234630(char *arg0, char *arg1)
                     fn_80232BEC(arg0, v24 + v34, arg1);
                 }
             }
-            v1c++;
         }
         goto done;
     }
@@ -151,6 +149,6 @@ int fn_80234630(char *arg0, char *arg1)
         fn_80232BEC(arg0, v40, arg1);
     }
 done:
-    dtor_80099A6C(&v84, -1);
+    dtor_80099A6C((void *)&v84, -1);
     return v80;
 }
