@@ -58,23 +58,29 @@ extern char lbl_80312284_s24[];
 static inline int nw4rDbCheckPtrG3D(const void *ptr)
 {
     unsigned int v = (unsigned int)ptr;
-    int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
+    int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r5 = 1;
 
-    if (v & 0xff000000u) {
-        if ((v & 0xff800000u) != 0x81000000u)
-            ok6 = 0;
+    if (((v & 0xff000000u) + 0x80000000u) != 0) {
+        if (((v & 0xff800000u) + 0x7f000000u) != 0) goto d1;
     }
-    if (ok6 && (v & 0xf8000000u) != 0x70000000u)
-        ok5 = 0;
-    if (ok5 && (v & 0xff000000u) != 0x40000000u)
-        ok4 = 0;
-    if (ok4 && (v & 0xff800000u) != 0x3f000000u)
-        ok3 = 0;
-    if (ok3 && (v & 0xf8000000u) != 0x30000000u)
-        ok2 = 0;
-    if (ok2 && (v & 0xffffc000u) != 0x20000000u)
-        ok1 = 0;
-    return ok1;
+    r10 = 0;
+d1:
+    if (r10 != 0) {
+        if (((v & 0xf8000000u) + 0x70000000u) != 0) r9 = 0;
+    }
+    if (r9 != 0) {
+        if (((v & 0xff000000u) + 0x40000000u) != 0) r8 = 0;
+    }
+    if (r8 != 0) {
+        if (((v & 0xff800000u) + 0x3f000000u) != 0) r7 = 0;
+    }
+    if (r7 != 0) {
+        if (((v & 0xf8000000u) + 0x30000000u) != 0) r6 = 0;
+    }
+    if (r6 != 0) {
+        if (((v & 0xffffc000u) + 0x20000000u) != 0) r5 = 0;
+    }
+    return r5;
 }
 
 static inline void *AssertMtxG3D(void *p, int n)
@@ -249,6 +255,37 @@ extern char lbl_80497250[];
 extern char lbl_8048B7D0[];
 extern char lbl_80554F24;
 extern char lbl_80556B54;
+void fn_80312284(char *out, unsigned int resv, unsigned int idx)
+{
+    unsigned char *res = (unsigned char *)resv;
+
+    if (!nw4rDbCheckPtrG3D(out))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0xc9, lbl_8048B7D0 + 0x61);
+    if (!nw4rDbCheckPtrG3D(res))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B7D0, 0xca, lbl_8048B7D0 + 0x95);
+
+    *(void **)(out + 0) = AssertMtxG3D(*(void **)(res + 8), idx);
+    *(void **)(out + 4) = AssertTexG3D(*(void **)(res + 0xc), idx);
+    *(void **)(out + 0x28) = AssertTlutG3D(*(void **)(res + 0x10), idx);
+    *(void **)(out + 0x1c) = AssertVtxPosG3D(*(void **)(res + 0x14), idx);
+    *(void **)(out + 8) = AssertVtxNrmG3D(*(void **)(res + 0x18), idx);
+    *(void **)(out + 0x24) = AssertVtxClrG3D(*(void **)(res + 0x1c), idx);
+    *(void **)(out + 0x10) = AssertVtxTexG3D(*(void **)(res + 0x20), idx);
+    *(void **)(out + 0x14) = AssertResMdlG3D(*(void **)(res + 0x24), idx);
+    *(void **)(out + 0x18) = AssertResMatG3D(*(void **)(res + 0x28), idx);
+    *(void **)(out + 0x20) = AssertResTexG3D(*(void **)(res + 0x2c), idx);
+    *(void **)(out + 0xc) = AssertResTlutG3D(*(void **)(res + 0x30), idx);
+    if (res[0] & 1) {
+        *(void **)(out + 0x2c) = 0;
+        *(void **)(out + 0x30) = 0;
+        *(void **)(out + 0x34) = 0;
+    } else {
+        *(int *)(out + 0x2c) = *(int *)(res + 0x34);
+        *(int *)(out + 0x30) = *(int *)(res + 0x38);
+        *(int *)(out + 0x34) = *(int *)(res + 0x3c);
+    }
+}
+
 void fn_803127EC(unsigned int *self, unsigned char *unk, int count, int flags)
 {
     unsigned int buf[5];
