@@ -101,8 +101,15 @@ extern char lbl_804B0DB8[];
 int fn_803739C8(char *self, unsigned int p)
 {
     char *node;
+    int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
 
-    if (fn_803739C8_check((unsigned int)p) != 0) {
+    if (!((p & 0xff000000u) == 0x80000000u || (p & 0xff800000u) == 0x7f000000u)) ok6 = 0;
+    if (ok6 && (p & 0xf8000000u) != 0x70000000u) ok5 = 0;
+    if (ok5 && (p & 0xc0000000u) != 0x40000000u) ok4 = 0;
+    if (ok4 && (p & 0xff800000u) != 0x3f000000u) ok3 = 0;
+    if (ok3 && (p & 0xf8000000u) != 0x30000000u) ok2 = 0;
+    if (ok2 && (p & 0xffffc000u) != 0x20000000u) ok1 = 0;
+    if (ok1) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80491764, 0x39, lbl_80491764 + 0x17, p);
     }
     node = *(char **)(p + 0xc8);
@@ -337,12 +344,12 @@ extern const float lbl_8055ECB4;
 
 static inline void fn_803770D4_check(unsigned int a, int line, const char *msg, unsigned int val)
 {
-    int r10 = 1;
-    int r9 = 1;
-    int r8 = 1;
-    int r7 = 1;
-    int r6 = 1;
     int r5 = 1;
+    int r6 = 1;
+    int r7 = 1;
+    int r8 = 1;
+    int r9 = 1;
+    int r10 = 1;
 
     if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
         goto chk2;
@@ -444,9 +451,8 @@ typedef float fn_803770D4_v2sf2 __attribute__((mode(V2SF)));
 #pragma ppc_ps on
 #pragma aligned on
 typedef volatile fn_803770D4_v2sf fn_803770D4_v2sfv;
-#pragma push
-#pragma paired on
 #pragma ppc_ps on
+#pragma paired on
 void fn_803770D4(char *self, unsigned int a, unsigned int b, unsigned int c)
 {
     unsigned char *mb = (unsigned char *)b;
