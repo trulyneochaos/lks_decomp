@@ -224,7 +224,7 @@ void fn_80369750(unsigned int *out, int key, int stride, int a, int b, int upper
 
 // --- auto/text_80369234.c
 #pragma push
-
+extern void fn_80365D00(int, int, int, int, int, int, int, int);
 #pragma pop
 
 // --- auto/text_80369750.c
