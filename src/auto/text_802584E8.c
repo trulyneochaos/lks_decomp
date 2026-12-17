@@ -156,8 +156,8 @@ extern "C" void fn_802584E8(char *self)
         return;
     }
     if (lbl_8055CB14 == f31) {
-        if (has_valid(self)) {
-            fn_8011F768((char *)*(int *)(self + 0x18), *(int *)(self + 0x18));
+        if (bg_check(self)) {
+            fn_8011F768(self + 0x18, *(int *)(self + 0x18));
         } else {
             clear_lock(self, 0x12);
         }
