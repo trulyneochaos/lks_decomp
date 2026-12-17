@@ -728,9 +728,7 @@ extern "C" char *fn_80303B6C(void *allocator, unsigned *size, void **anim, void 
 }
 // --- auto/text_803033EC.c
 #pragma push
-#pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma cplusplus reset
 extern char lbl_80489DFF[];
 extern char lbl_804AE2FC[];
 extern char lbl_804AE428[];
