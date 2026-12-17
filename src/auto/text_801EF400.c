@@ -60,13 +60,13 @@ static inline int getArgV(int *q, int ok, int fallback)
 
 int fn_801EF400(int *self)
 {
-    int a, b, c, d;
+    int a, b;
     unsigned char ba, bb, bd, bc;
     void *obj;
 
     getArg(self, 0, &a, 0, 1);
     if (fn_800B4654(fn_800AEE70(), 0) == 0) {
-        OSReport(lbl_80473558, a);
+        OSReport(lbl_80473558 + 0x65);
         return 0;
     }
     obj = fn_800EC4AC(self);
