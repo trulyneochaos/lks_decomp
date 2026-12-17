@@ -27,6 +27,8 @@ typedef struct arg_t {
     int unk0;
     int unk4;
     int type;
+    int _pad;
+    int _pad2;
 } arg_t;
 
 typedef struct vm_ctx {
@@ -82,51 +84,62 @@ typedef struct VM {
         }                                                                        \
     } while (0)
 
-int fn_80074924(VM *self, Var *arg)
+int fn_80074924(VM *self, arg_t *arg)
 {
     Var a, b, r;
     char *p;
+    arg_t *slot;
+    Arg *e;
+    char *stack = (char *)self->unk0;
     int idx = arg->type;
-    char *q = (char *)self->unk18;
+    int mode = arg->type;
 
     if (idx == 3 || idx >= 5) {
-        goto fail;
+        goto done;
     }
-    p = (char *)self->unk8;
-    if (p >= (char *)(self->unk0 + self->unk18->unk8 * 2)) {
+    if ((char *)self->unk8 <= stack + mode * 8) {
         VM_ERROR(lbl_8045F69C + 0xc8);
     }
+    p = (char *)self->unk8;
     self->unk8 = (Var *)(p - 8);
     a = *(Var *)p;
     *(int *)p = 0;
     *(int *)(p + 4) = 0;
-    p = (char *)self->unk8;
-    if (p > (char *)(self->unk0 + self->unk18->unk8 * 2)) {
+    if ((char *)self->unk8 <= stack + mode * 8) {
         VM_ERROR(lbl_8045F69C + 0xdd);
     }
+    p = (char *)self->unk8;
     self->unk8 = (Var *)(p - 8);
     b = *(Var *)p;
     *(int *)p = 0;
     *(int *)(p + 4) = 0;
-    switch (a.type) {
+    if ((char *)self->unk8 <= stack + mode * 8) {
+        VM_ERROR(lbl_8045F69C + 0xf1);
+    }
+    slot = (arg_t *)((char *)self->unkC + mode * 8);
+    if ((char *)self->unk8 <= stack + mode * 8) {
+        VM_ERROR(lbl_8045F69C + 0xc8);
+    }
+    switch (b.type) {
     case 1:
-        self->unk8 = (Var *)((char *)self->unk8 + 8);
-        if (self->unk154 < (int)(self->unk8 - self->unk0))
-            self->unk154 = (int)(self->unk8 - self->unk0);
         break;
-    case 2:
+    case 4:
+        self->unkC = 0;
+        STACK_POP(r);
         break;
     case 3:
         STACK_POP(r);
         break;
-    case 4:
-        STACK_POP(r);
-        break;
     default:
-    fail:
         VM_ERROR(lbl_8045F69C + 0x12f);
         break;
     }
-    self->unkC = (vm_ctx *)(self->unk154 + (int)self->unk10);
-    return *(int *)lbl_8045F54C + (int)self->unk10 + arg->type;
+    self->unk8 = (Var *)(self->unk8 + mode);
+    if (self->unk8 >= self->unk0 + 8) {
+        if (self->unk154 < (int)(self->unk8 - self->unk0))
+            self->unk154 = (int)(self->unk8 - self->unk0);
+    }
+done:
+    e = &((Arg *)lbl_8045F54C)[idx];
+    return e->unk0 + (int)self->unk10;
 }
