@@ -76,6 +76,7 @@ extern "C" void fn_802EB6F8(char *self)
     char *res;
     void *h;
     Component *comp;
+    void *frame;
     unsigned int i;
     float f31, f30, f29, f28;
     float pos[2];
@@ -163,9 +164,9 @@ extern "C" void fn_802EB6F8(char *self)
     else
         fn_8019ED18(comp, lbl_8055E178);
     fn_8009CF94(comp, 0);
-    fn_801CAF1C(buf, fn_80242950(fn_8023E494(), self + 0x80), &buf2, 0x258);
+    fn_801CAF1C(&buf2[0x4], fn_80242950(fn_8023E494(), self + 0x80), &buf2, 0x258);
     fn_8019EB78(h, &buf2);
-    fn_8019EB00(h, pos2);
+    fn_8019EB00(h, &p[0]);
     fn_8019EC10(h, __cvt_fp2unsigned(f29), __cvt_fp2unsigned(f31),
                __cvt_fp2unsigned(f28), __cvt_fp2unsigned(f30));
     ((Component *)fn_801A0F0C(fn_80169180()))->Done();
