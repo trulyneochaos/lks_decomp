@@ -7,7 +7,7 @@ typedef struct Ent Ent;
 typedef struct Mgr Mgr;
 typedef struct VT { char p0[0x44]; u32 (*f44)(void *); char p1[0x54]; int (*f9c)(void *, int); char p2[0x34]; int (*fd4)(void *); } VT;
 struct Obj { union { int (**vt)(); VT *v; }; char pad[0x8]; int unk_c; char pad2[0x8]; u32 unk_18; char pad3[0x3a0]; int **unk_3bc; };
-struct Ent { int (**vt)(); char pad0[0xc]; Obj *obj; char pad1[0x1f4]; u32 unk_208; char pad5[0x8]; u32 unk_214; char pad2[0x70]; int id; char pad3[0x3f8]; u8 unk_684; char pad4[0x43]; };
+struct Ent { union { int (**vt)(); VT *v; }; char pad0[0xc]; Obj *obj; char pad1[0x1f4]; u32 unk_208; char pad5[0x8]; u32 unk_214; char pad2[0x70]; int id; char pad3[0x3f8]; u8 unk_684; char pad4[0x43]; };
 struct Mgr { char pad[0x76e4]; Obj *slots[64]; Ent *ents; Ent *ent1; Ent *ent2; };
 extern char *fn_80059AB4(void);
 extern void fn_800904A0(void *, int);
