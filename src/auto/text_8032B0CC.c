@@ -22,29 +22,37 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 static inline int check_B0CC(u32 p, int line, const char *msg)
 {
-    u16 c = 1, b = 1, a = 1, z = 1, y = 1, x = 1, w = 1;
+    int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1, g = 1;
 
-    if ((u32)((p & 0xff800000) + 0x80000000) != 0) {
-        if ((u32)((p & 0x7f000000) + 0x7f000000) != 0) c = 0;
+    if ((p >> 24) == 0 && (p >> 25) == 0x7F)
+        a = 0;
+    if (a) {
+        if ((p >> 23) == 0 && (p >> 24) != 0x7F)
+            b = 0;
+        if (b) {
+            if ((p >> 27) == 0 && (p >> 24) != 0x70)
+                c = 0;
+            if (c) {
+                if ((p >> 30) == 0 && (p >> 24) != 0x40)
+                    d = 0;
+                if (d) {
+                    if ((p >> 23) == 0 && (p >> 24) != 0x3F)
+                        e = 0;
+                    if (e) {
+                        if ((p >> 27) == 0 && (p >> 24) != 0x30)
+                            f = 0;
+                        if (f) {
+                            if ((p >> 18) == 0 && (p >> 24) != 0x20)
+                                g = 0;
+                            if (g)
+                                Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, msg);
+                        }
+                    }
+                }
+            }
+        }
     }
-    if (c != 0) {
-        if ((u32)((p & 0x7e000000) + 0x70000000) != 0) b = 0;
-    }
-    if (b != 0) {
-        if ((u32)((p & 0x7f800000) + 0x40000000) != 0) a = 0;
-    }
-    if (a != 0) {
-        if ((u32)((p & 0x7f000000) + 0x3f000000) != 0) z = 0;
-    }
-    if (z != 0) {
-        if ((u32)((p & 0x7e000000) + 0x30000000) != 0) y = 0;
-    }
-    if (y != 0) {
-        if ((u32)((p & 0x3fffc000) + 0x20000000) != 0) x = 0;
-    }
-    if (x == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, msg);
-    return w;
+    return 0;
 }
 
 #pragma optimize_for_size on
