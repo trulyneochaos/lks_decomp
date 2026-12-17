@@ -730,7 +730,7 @@ extern "C" char *fn_80303B6C(void *allocator, unsigned *size, void **anim, void 
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern char lbl_80489DFF[];
+extern "C" char lbl_80489DFF[];
 extern char lbl_804AE2FC[];
 extern char lbl_804AE428[];
 extern char lbl_804AE45B[];
