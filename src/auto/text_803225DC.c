@@ -22,32 +22,32 @@ static inline void CheckValidLight(void *p)
 {
     unsigned int r = (unsigned int)p;
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
-    if (((r & 0xFF000000u) + 0x80000000u) == 0 || ((r & 0xFF800000u) + 0x7F000000u) == 0) goto chk1;
+    if (((r & 0xFF000000u) + 0x80000000u) != 0 && ((r & 0xFF800000u) + 0x7F000000u) != 0) goto chk1;
     ok1 = 0;
 chk1:
-    if (ok1) goto done;
+    if (ok1) goto next;
     if (((r & 0xF8000000u) + 0x70000000u) == 0) goto chk2;
     ok2 = 0;
 chk2:
-    if (ok2) goto done;
+    if (ok2) goto next;
     if (((r & 0xC0000000u) + 0x40000000u) == 0) goto chk3;
     ok3 = 0;
 chk3:
-    if (ok3) goto done;
+    if (ok3) goto next;
     if (((r & 0xFF800000u) + 0x3F000000u) == 0) goto chk4;
     ok4 = 0;
 chk4:
-    if (ok4) goto done;
+    if (ok4) goto next;
     if (((r & 0xF8000000u) + 0x30000000u) == 0) goto chk5;
     ok5 = 0;
 chk5:
-    if (ok5) goto done;
+    if (ok5) goto next;
     if (((r & 0xFFFFC000u) + 0x20000000u) == 0) goto chk6;
     ok6 = 0;
 chk6:
-    if (ok6) goto done;
+    if (ok6) goto next;
     Panic__Q24nw4r2dbFPCciPCce(lbl_8048C9C8, 0x33, lbl_8048C9C8 + 0xe, p);
-done:
+next:
     return;
 }
 
