@@ -32,9 +32,9 @@ extern "C" void dtor_8004B298(void *, int);
 extern "C" void fn_80164BD8(void *, int, const char *);
 extern "C" void *fn_80165BB0(void *, const char *);
 extern "C" void fn_80164F58(void *, void *, const char *);
-#pragma cplusplus reset
+#pragma cplusplus on
 #pragma optimize_for_size on
-void fn_8019FF80(unsigned char *p, void *ui, char *draw, unsigned char alpha, float *scale)
+extern "C" void fn_8019FF80(unsigned char *p, void *ui, Draw8019FF80 *draw, unsigned char alpha, float *scale)
 {
     char name[64], buf[64];
     float pos[3], point[3], temp[3];
@@ -53,12 +53,10 @@ void fn_8019FF80(unsigned char *p, void *ui, char *draw, unsigned char alpha, fl
     if (*(unsigned int *)(p + fn_80191284(p+0x18)*0x55c + 0x114) < 1) {
         fn_80165C98(temp, ui, lbl_8047027B+0x65);
         fn_8004BDB4(pos, temp);
-        (*(void (***)(char *,float,float))(draw+0x9c))[3](draw,pos[0],pos[1]);
+        draw->SetPos(pos[0],pos[1]);
         fn_80068E30(draw,fn_8019B69C(fn_8019BAA0(),0x95));
-        (*(void (***)(char *))(draw+0x9c))[5](draw);
+        draw->Draw();
     }
-    {
-
     for (i=0; i<count; i++) {
         text[0] = lbl_8055B5CC;
         text[1] = lbl_8055B5D0;
@@ -94,11 +92,10 @@ void fn_8019FF80(unsigned char *p, void *ui, char *draw, unsigned char alpha, fl
                 fn_8029F09C(draw, *(int *)(p + i*0x1c + fn_80191284(p+0x18)*0x55c + 0x130), point,0,1,1,scale[0],scale[1]);
                 fn_8019E7AC(draw,scale[0],scale[1]);
             }
-            (*(void (***)(char *,float,float))(draw+0x9c))[3](draw,point[0],point[1]);
+            draw->SetPos(point[0],point[1]);
             fn_80068E30(draw,text[j]);
-            (*(void (***)(char *))(draw+0x9c))[5](draw);
+            draw->Draw();
         }
-    }
     }
     if (count > 3) {
         fn_80164BD8(ui,1,lbl_8047027B+0x73);
