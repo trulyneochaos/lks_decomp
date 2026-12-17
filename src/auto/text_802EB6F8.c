@@ -173,5 +173,4 @@ void fn_802EB6F8(char *self)
     (void)s;
     (void)c;
 }
-extern "C" void fn_zz_anchor(char *self);
 #pragma cplusplus reset
