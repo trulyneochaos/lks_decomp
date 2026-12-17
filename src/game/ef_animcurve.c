@@ -272,18 +272,11 @@ void fn_80369750(unsigned int *out, int key, int stride, int a, int b, int upper
 // --- auto/text_80369234.c
 #pragma push
 #pragma inline_depth(0)
-static inline int fn_80369234_CheckPtr(unsigned int p)
-{
-    int f, e, d, c, b, a;
-    a = 1; b = 1; c = 1; d = 1; e = 1; f = 1;
-    if (!((p & 0xFF000000) == 0x80000000 || (p & 0xFF800000) == 0x81000000)) f = 0;
-    if (f == 0 && (p & 0xF8000000) != 0x90000000) e = 0;
-    if (e == 0 && (p & 0xFF000000) != 0xC0000000) d = 0;
-    if (d == 0 && (p & 0xFF800000) != 0xC1000000) c = 0;
-    if (c == 0 && (p & 0xF8000000) != 0xD0000000) b = 0;
-    if (b == 0 && (p & 0xFFFFC000) != 0xE0000000) a = 0;
-    return a;
-}
+#define fn_80369234_CheckPtr(p) \
+    ((int)(((p) & 0xFF000000) == 0x80000000 || ((p) & 0xFF800000) == 0x81000000 || \
+           ((p) & 0xF8000000) == 0x90000000 || ((p) & 0xFF000000) == 0xC0000000 || \
+           ((p) & 0xFF800000) == 0xC1000000 || ((p) & 0xF8000000) == 0xD0000000 || \
+           ((p) & 0xFFFFC000) == 0xE0000000))
 #pragma pop
 
 // --- auto/text_80369750.c
