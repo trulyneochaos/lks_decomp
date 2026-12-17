@@ -58,8 +58,8 @@ void fn_8019FABC(char *self, char *arg, struct Mgr8019FABC *mgr, int arg4, float
     fn_80164BD8(self, 0, lbl_8047027B + 0x73);
     fn_8004AF20(&v2);
     fn_80165C98(&v, arg, lbl_8047027B + 0x7e);
-    fn_80062088(&c1, lbl_8055B594[0], lbl_8055B594[1], lbl_8055B594[2], arg4);
-    fn_80062088(&c2, lbl_8055B594[15], lbl_8055B594[16], lbl_8055B594[17], arg4);
+    fn_80062088(&c1, 0x41, 0x1b, 0x02, arg4);
+    fn_80062088(&c2, 0xee, 0xd9, 0xaa, arg4);
     fn_80062088(&c3, 0x64, 0x64, 0x64, arg4);
     fn_80062088(&c4, 0, 0, 0, arg4);
 
