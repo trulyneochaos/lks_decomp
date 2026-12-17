@@ -30,7 +30,7 @@ extern char lbl_8049821F[];
 extern char lbl_804981F9[];
 extern char lbl_80554F0C[];
 extern char lbl_80555E68[];
-extern char lbl_80555E6C[];
+extern unsigned int lbl_80555E6C;
 extern float lbl_8055BA2C;
 extern float lbl_8055BA30;
 extern float lbl_8055BA34;
