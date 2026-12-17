@@ -23,6 +23,11 @@ typedef struct
 
 typedef struct
 {
+    float x, y, z, w;
+} Vec4;
+
+typedef struct
+{
     unsigned int mEmitterCounter;
     unsigned char mUnk0;
     unsigned char mUnk1;
