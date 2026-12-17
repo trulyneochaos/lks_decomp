@@ -35,6 +35,15 @@ static inline void copyPairs2(Pair *d, const Pair *s)
     *d = *s;
 }
 
+static void copyMem(void *d, const void *s, unsigned int n)
+{
+    unsigned int *dp = (unsigned int *)d;
+    const unsigned int *sp = (const unsigned int *)s;
+    unsigned int count = n;
+    while (count--)
+        *dp++ = *sp++;
+}
+
 int fn_80234DD4(int a)
 {
     Pair tbl[4];
