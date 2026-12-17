@@ -86,6 +86,7 @@ extern void fn_800E7248(void *);
 
 extern void *lbl_80557568;
 extern float lbl_80558784;
+extern float lbl_80558780;
 extern float lbl_80558774;
 extern float lbl_805587A4;
 extern float lbl_805587A0;
