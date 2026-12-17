@@ -15,9 +15,12 @@ typedef struct { Pair p[4]; } Pair4;
 
 static inline void copyPairs(Pair *d, const Pair *s)
 {
-    Pair *e = d + 4;
-    while (d < e)
-        *d++ = *s++;
+    int i;
+    for (i = 0; i < 4; i++) {
+        *d = *s;
+        d++;
+        s++;
+    }
 }
 
 int fn_80234DD4(int a)
