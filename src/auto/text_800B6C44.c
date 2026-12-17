@@ -23,10 +23,12 @@ extern char *lbl_805576A8;
 static inline Ent *findEnt(Mgr *m, int id)
 {
     Ent *e = m->ents;
-    u32 i;
-    for (i = 0; i < 27; i++) {
-        if (e->id != 0 && id == e->id) return e;
-        e++;
+    u32 i, j;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 9; j++) {
+            if (e->id != 0 && id == e->id) return e;
+            e++;
+        }
     }
     if (m->ent1 != 0 && id == m->ent1->id) return m->ent1;
     if (m->ent2 != 0 && id == m->ent2->id) return m->ent2;
@@ -53,7 +55,7 @@ void fn_800B6C44(Mgr *this)
     for (i = 0; i < 30; i++) {
         Obj *o;
         if (e->id != 0 && (o = e->obj) != 0) {
-            if (o->vt[0xd4 / 4](o) <= 0) {
+            if (o->v->fd4(o) <= 0) {
                 if (e->unk_684 == 0) fn_80120CDC((Ent *)e, 1);
                 fn_800B5228(this, **(int **)&o->unk_3bc, 1);
             }
@@ -63,7 +65,7 @@ void fn_800B6C44(Mgr *this)
     fn_800B7248(this, 1);
     e = this->ents;
     for (i = 0; i < 30; i++) {
-        if (e->id != 0 && e->obj->vt[0xd4 / 4](e->obj) >= 1 && !(e->unk_214 & 0x10000)) {
+        if (e->id != 0 && e->obj->v->fd4(e->obj) >= 1 && !(e->unk_214 & 0x10000)) {
             int key = e->id;
             Ent *f = findEnt(this, key);
             if (f != 0) {
@@ -75,7 +77,7 @@ void fn_800B6C44(Mgr *this)
                     fn_803955B4(g);
                     fn_8011DC88(g, -1);
                 }
-                if ((u32)f->vt[0x44 / 4](f) != 0x3ea) f->vt[0x9c / 4](f, 0x3e9);
+                if (f->v->f44(f) != 0x3ea) f->v->f9c(f, 0x3e9);
             }
         }
         e++;
