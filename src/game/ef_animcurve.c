@@ -19,17 +19,6 @@ void fn_80365D00(unsigned int flags, unsigned char *curve, int target, int idx,
 
 // --- auto/text_80366F14.c
 #pragma push
-#pragma push
-#pragma use_lmw_stmw off
-void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e)
-{
-    *a = 0;
-    *b = 0;
-    *c = 0;
-    *d = 0;
-    *e = 0;
-}
-#pragma pop
 static inline int fn_80366F14_IsValid(unsigned int p)
 {
     int f, e, d, c, b, a;
@@ -41,6 +30,11 @@ static inline int fn_80366F14_IsValid(unsigned int p)
     if (c == 0 && (p & 0xF8000000) != 0xD0000000) b = 0;
     if (b == 0 && (p & 0xFFFFC000) != 0xE0000000) a = 0;
     return a;
+}
+#pragma use_lmw_stmw on
+void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e)
+{
+    *a = 0;
 }
 #pragma pop
 
@@ -183,13 +177,28 @@ void fn_80369234(unsigned char *curve, unsigned char *target, unsigned short *ou
     unsigned char tmp[4];
     unsigned short *p;
     int idx;
+    int f0, f1, f2, f3, f4, f5;
 
-    if (((unsigned int)curve & 0xFF000000) != 0x80000000 && ((unsigned int)curve & 0xFF800000) != 0x81000000)
-        if (((unsigned int)curve & 0xF8000000) != 0x90000000)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x676, lbl_80490758 + 0x141, curve);
-    if (((unsigned int)target & 0xFF000000) != 0x80000000 && ((unsigned int)target & 0xFF800000) != 0x81000000)
-        if (((unsigned int)target & 0xF8000000) != 0x90000000)
-            Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x677, lbl_80490758 + 0x338, target);
+    f0 = 1; f1 = 1; f2 = 1; f3 = 1; f4 = 1; f5 = 1;
+    if ((((unsigned int)curve & 0xff000000u) != 0x80000000u) && (((unsigned int)curve & 0xff800000u) != 0x81000000u)) f0 = 0;
+    if (!f0 && (((unsigned int)curve & 0xf8000000u) != 0x90000000u)) f1 = 0;
+    if (!f1 && (((unsigned int)curve & 0xff000000u) != 0xc0000000u)) f2 = 0;
+    if (!f2 && (((unsigned int)curve & 0xff800000u) != 0xc1000000u)) f3 = 0;
+    if (!f3 && (((unsigned int)curve & 0xf8000000u) != 0xd0000000u)) f4 = 0;
+    if (!f4 && (((unsigned int)curve & 0xffffc000u) != 0xe0000000u)) f5 = 0;
+    if (!f5)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x676, lbl_80490758 + 0x141, curve);
+    f0 = 1; f1 = 1; f2 = 1; f3 = 1; f4 = 1; f5 = 1;
+    if ((((unsigned int)target & 0xff000000u) != 0x80000000u) && (((unsigned int)target & 0xff800000u) != 0x81000000u)) f0 = 0;
+    if (!f0 && (((unsigned int)target & 0xf8000000u) != 0x90000000u)) f1 = 0;
+    if (!f1 && (((unsigned int)target & 0xff000000u) != 0xc0000000u)) f2 = 0;
+    if (!f2 && (((unsigned int)target & 0xff800000u) != 0xc1000000u)) f3 = 0;
+    if (!f3 && (((unsigned int)target & 0xf8000000u) != 0xd0000000u)) f4 = 0;
+    if (!f4 && (((unsigned int)target & 0xffffc000u) != 0xe0000000u)) f5 = 0;
+    if (!f5)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x677, lbl_80490758 + 0x338, target);
+    if (idx >= 0x10000)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x131, lbl_80490758 + 0x118);
     fn_80366F14((int)curve, &a, &b, &c, &d, &e);
     fn_80365D00(0, 0, 0, 0, 0, 0, 0, 0);
     p = (unsigned short *)(b + 4);
