@@ -69,7 +69,7 @@ extern "C" float lbl_8055E178;
 extern "C" double lbl_8055E180;
 extern "C" double lbl_8055E188;
 
-void fn_802EB6F8(char *self)
+extern "C" void fn_802EB6F8(char *self)
 {
     char *res;
     void *h;
