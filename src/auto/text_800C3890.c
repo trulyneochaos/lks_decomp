@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef struct {
     u8 pad00[0x18];
     u8 state;
-    u8 pad19[0xb];
+    u8 pad19b[0xb];
     int f24;
     int f28;
     u8 pad2c[0x10];
