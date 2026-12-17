@@ -2,10 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void *lbl_80557568;
 extern char lbl_80461E90[];
-extern float lbl_80461E28[7];
-extern unsigned int lbl_80461E44[7];
 typedef struct { float d; unsigned int id; } Pair;
 typedef struct { Pair p[7]; } Table;
+extern float lbl_80461E28[7];
+extern unsigned int lbl_80461E44[7];
 extern Table lbl_80461E60;
 extern float lbl_80559474;
 extern void *fn_80056288(void *);
