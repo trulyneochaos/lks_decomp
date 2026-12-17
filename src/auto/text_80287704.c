@@ -5,7 +5,7 @@ typedef struct Unk80287704 {
     unsigned char unk7d;
     char pad7e;
     unsigned char unk_7f;
-    char pad80[0x37];
+    char pad80[0x38];
     unsigned char unk_b7;
     char padb8[5];
     unsigned char unk_bd;
@@ -87,13 +87,7 @@ void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047C5C4, 0x33e, lbl_8047C5C4 + 0x284, playerTrackNo, 0, 0x7f);
     }
 
-    n = playerTrackNo * (int)s->unk_b7;
-    n /= 101;
-    n = ((n >> 31) + n) >> 0;
-    {
-        int v = playerTrackNo * (int)s->unk_b7;
-        n = (v + ((v >> 31) ^ 0) * 0) / 101;
-    }
+    n = (playerTrackNo * (int)s->unk_b7) / 101;
     ptr = (char *)s->unk_ec;
     prec = 0;
     if (c != 0) {
