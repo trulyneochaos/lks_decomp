@@ -75,9 +75,46 @@ void fn_802777D8(unsigned char *param_1, unsigned char *param_2, unsigned int pa
     }
 }
 
-extern void AXSetVoiceState(void *, int);
-extern void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(void *, void *);
-extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
+static void free_voice(char *self, char *voice)
+{
+    int outer;
+    int inner;
+    char *it;
+    char *link;
+
+    if (*(void **)voice != 0) {
+        if (*(unsigned short *)(*(char **)voice + 0x38) == 1)
+            AXSetVoiceState(*(void **)voice, 0);
+    }
+    if (*(void **)(voice + 0x38) != 0)
+        ((void (*)(char *, int, void *))*(void **)(voice + 0x38))(voice, 0, *(void **)(voice + 0x3c));
+    outer = OSDisableInterrupts();
+    if (voice == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0xd4, lbl_80479C00 + 0x5b);
+    if (*(void **)voice != 0)
+        AXFreeVoice(*(void **)voice);
+    if (voice == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80479C00, 0x9a, lbl_80479C00 + 0x81);
+    fn_802747F4(voice, -1);
+    inner = OSDisableInterrupts();
+    if (*(unsigned char *)(voice + 0x1d) != 0) {
+        if (voice == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+        link = voice + 0x40;
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self + 0x18, link);
+    } else {
+        if (voice == 0)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+        link = voice + 0x40;
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(self, link);
+    }
+    if (voice == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8DF4, 0x233, lbl_804A8DD0);
+    it = self + 0x10;
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(self + 0xc, &it, link);
+    OSRestoreInterrupts(inner);
+    OSRestoreInterrupts(outer);
+}
 void fn_802778B4(char *self)
 {
     char *voice;
