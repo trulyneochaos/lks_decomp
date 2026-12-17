@@ -22,7 +22,7 @@ extern char *lbl_805576A8;
 static Ent *findEnt(Mgr *m, int id)
 {
     Ent *e = m->ents;
-    int i;
+    u32 i;
     for (i = 0; i < 27; i++) {
         if (e->id != 0 && id == e->id) return e;
         e++;
