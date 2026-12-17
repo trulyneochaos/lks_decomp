@@ -32,7 +32,7 @@ static inline float do_axis(float *a, float *b, float *d, float *e, float *out, 
 {
     float t;
     float len;
-    if (fabs(b[i]) < lbl_8055ECC8 && fabs(a[i]) < lbl_8055ECC8)
+    if (__fabs(b[i]) < lbl_8055ECC8 && __fabs(a[i]) < lbl_8055ECC8)
         return lbl_8055ECC4;
     if (sign > 0) {
         if (!(b[i] > lbl_8055ECC0 && a[i] < lbl_8055ECC8))
