@@ -4,6 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { float a; float b; } pairf;
+typedef struct { double d; } dbl;
 typedef struct Ctx {
     u8 pad_000[0x200];
     u32 slots[0x20];
