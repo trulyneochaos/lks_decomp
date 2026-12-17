@@ -66,6 +66,7 @@ extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXBegin(int, int, int);
 extern void PSVECNormalize(Vec3 *, Vec3 *);
 extern void PSVECCrossProduct(Vec3 *, Vec3 *, Vec3 *);
+
 extern void fn_80059AB4(void);
 extern void *fn_80095E60(void);
 extern void fn_8005928C(void *, void *);
