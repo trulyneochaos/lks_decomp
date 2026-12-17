@@ -65,6 +65,8 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXBegin(int, int, int);
+extern void GXWGFifo_write(float);
+extern void GXWGFifo_write_u8(unsigned char);
 extern void PSVECNormalize(Vec3 *, Vec3 *);
 extern void PSVECCrossProduct(Vec3 *, Vec3 *, Vec3 *);
 
