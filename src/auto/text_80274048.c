@@ -24,13 +24,24 @@ typedef struct SoundHandle {
     char pad2[0x178];
 } SoundHandle;
 void fn_8028F170(SoundHandle *, int, void *, int, int, void *);
-static void checkAux(int);
 void fn_80272834(void *);
 void __register_global_object(void *, void *, void *);
 void __dt__Q44nw4r3snd6detail9AxManagerFv(void *, int);
 void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int OSGetTick(void);
 void *memset(void *, int, unsigned int);
+static void checkAux(int aux)
+{
+    int ok;
+
+    ok = 0;
+    if (aux >= 0 && aux < 3) {
+        ok = 1;
+    }
+    if (ok == 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, aux, 0, 3);
+    }
+}
 
 SoundHandleHolder *fn_8027185C(void);
 void fn_80274048(void **handles, int aux)
