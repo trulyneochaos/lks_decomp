@@ -2,11 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct {
-    int a;
-    int b;
-    int c;
-    int d;
+    int a, b, c, d;
 } Quad;
+
+typedef struct {
+    int a, b;
+} Pair;
 
 extern unsigned int fn_800A2254(void);
 extern unsigned int fn_800A224C(void *);
@@ -66,8 +67,11 @@ void fn_800F50D0(char *self)
     unsigned int w;
     unsigned int ht;
     unsigned int mm;
+    char *g;
+    int flag;
 
     off = 0;
+    flag = 1;
     for (i = 0; i < 0x13; i++) {
         p = self + off;
         h = *(int *)(p + 0x48);
@@ -88,7 +92,7 @@ void fn_800F50D0(char *self)
                     if (im != 0) {
                         id = fn_802393F8((int)fn_8005FE94(0) + 0x35de4, 0);
                         mgr = (char *)fn_802CC0A0();
-                        fn_8024E0C0_placeholder(v, mgr + 0x2dc, id);
+                        fn_802E86C4((void *)0x18, mgr + 0x2dc, id);
                         sel = *(int *)(self + 0x2c);
                         if ((unsigned int)sel <= 6) {
                             switch (sel) {
@@ -109,7 +113,7 @@ void fn_800F50D0(char *self)
                         fn_80317F38(arr, im, *(int *)(h + 0xc));
                         if (arr[0] != 0) {
                             texobj = (int *)fn_80317A24(arr);
-                            v = (int)fn_80333878(&texobj, 0);
+                            fn_80333878(&texobj, 0);
                             t = (int *)fn_800F2C74(self, 0);
                             if (t != 0) {
                                 fmt = GXGetTexObjFmt(t);
@@ -126,48 +130,25 @@ void fn_800F50D0(char *self)
                             OSReport(lbl_80465228 + 0x25c, buf, w, sel);
                         }
                     }
+                    if (sel == 0) {
+                        fn_800FB748(p, lbl_80465228 + 0x2b7, 0);
+                        fn_800FB748(p, lbl_80465228 + 0x2c1, 0);
+                        fn_800FB748(p, lbl_80465228 + 0x2c7, 1);
+                    } else {
+                        fn_800FB748(p, lbl_80465228 + 0x2b7, 1);
+                        fn_800FB748(p, lbl_80465228 + 0x2c1, 1);
+                        fn_800FB748(p, lbl_80465228 + 0x2c7, 0);
+                    }
+                } else {
+                    OSReport(lbl_80465228 + 0x2cd, i, h);
                 }
             }
         }
         off += 0x4c;
     }
-    {
-        char *q0[6];
-        char *s0[6];
-        int k;
-        int flag = 0;
-        int r;
-
-        q0[0] = *(char **)(lbl_804651CC);
-        q0[1] = *(char **)(lbl_804651CC + 4);
-        q0[2] = *(char **)(lbl_804651CC + 8);
-        q0[3] = *(char **)(lbl_804651CC + 12);
-        q0[4] = *(char **)(lbl_804651CC + 16);
-        q0[5] = *(char **)(lbl_804651CC + 20);
-        s0[0] = *(char **)(lbl_80465210 + 0);
-        s0[1] = *(char **)(lbl_80465210 + 4);
-        s0[2] = *(char **)(lbl_80465210 + 8);
-        s0[3] = *(char **)(lbl_80465210 + 12);
-        s0[4] = *(char **)(lbl_80465210 + 16);
-        s0[5] = *(char **)(lbl_80465210 + 20);
-        for (k = 0; k < 6; k++) {
-            if (flag == 0) {
-                if (sel == k) {
-                    fn_800FB748(texobj, q0[k], 1);
-                    if (s0[k] != 0) {
-                        fn_800FB748(texobj, s0[k], 1);
-                    }
-                } else {
-                    fn_800FB748(texobj, q0[k], 0);
-                    if (s0[k] != 0) {
-                        fn_800FB748(texobj, s0[k], 0);
-                    }
-                }
-            }
-        }
-    }
+    off = 0;
     for (i = 0; i < 0x13; i++) {
-        p = self + i * 0x4c;
+        p = self + off;
         h = *(int *)(p + 0x48);
         if (h != 0) {
             if (*(int *)(h + 0x80) == 3) {
@@ -177,6 +158,9 @@ void fn_800F50D0(char *self)
                 *(int *)(p + 0x48) = 0;
             }
         }
+        off += 0x4c;
     }
-    fn_8008B3B8();
+    g = fn_8008B3B8();
+    (*(void (**)(char *))(*(int *)(g + 8) + 0x10))(g);
+    self[0x5a4] = 0;
 }
