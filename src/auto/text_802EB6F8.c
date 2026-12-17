@@ -142,9 +142,9 @@ extern "C" void fn_802EB6F8(char *self)
     if (f28 < lbl_8055E164) {
         f30 = f30 + f28;
     }
-    if (p[0] >= lbl_8055E168 && p[0] <= lbl_8055E16C && fn_80164300(lbl_804D846C) != 0) {
-        f29 = f29 * lbl_8055E170;
+    if (p[0] <= lbl_8055E16C && p[0] >= lbl_8055E168 && fn_80164300(lbl_804D846C) != 0) {
         f31 = f31 * lbl_8055E170;
+        f29 = f29 * lbl_8055E170;
     }
     fn_80062088(&buf[0x6], 0xfa, 0xe9, 0xc8, 0xff);
     fn_80062088(&buf2[0], 0, 0, 0, 0xff);
@@ -152,6 +152,7 @@ extern "C" void fn_802EB6F8(char *self)
     fn_8019E7AC(comp, lbl_8055E15C * p[0], lbl_8055E15C * p[1]);
     fn_8004BDB4(pos2, &p[0]);
     f31 = (float)fn_80191284(self + 0x18);
+    f28 = pos2[1] - lbl_8055E174 * f31;
     fn_8016534C(&v[1], &buf[0x6]);
     fn_80069040(comp, &v[1]);
     dtor_8004B298(&v[1], -1);
@@ -167,8 +168,8 @@ extern "C" void fn_802EB6F8(char *self)
     fn_801CAF1C(&buf2[0x4], fn_80242950(fn_8023E494(), self + 0x80), &buf2, 0x258);
     fn_8019EB78(h, &buf2);
     fn_8019EB00(h, &p[0]);
-    fn_8019EC10(h, __cvt_fp2unsigned(f29), __cvt_fp2unsigned(f31),
-               __cvt_fp2unsigned(f28), __cvt_fp2unsigned(f30));
+    fn_8019EC10(h, __cvt_fp2unsigned(f30), __cvt_fp2unsigned(f29),
+               __cvt_fp2unsigned(f31), __cvt_fp2unsigned(f28));
     ((Component *)fn_801A0F0C(fn_80169180()))->Done();
     ((Component *)fn_801A0F14(fn_80169180()))->Done();
     dtor_8004B298(&buf2[0], -1);
