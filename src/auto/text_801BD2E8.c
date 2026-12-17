@@ -6,7 +6,7 @@ extern int fn_802D7728(void);
 extern int fn_800F2C9C(char *, char *);
 extern char *fn_801BD484(void);
 extern void fn_802CC0A0(void);
-extern char *fn_801BD540(void *);
+extern char *fn_801BD540();
 extern void *fn_803427E4(void *);
 extern int fn_803427EC(void *);
 extern void fn_801BEAC4();
