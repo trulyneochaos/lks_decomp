@@ -17,7 +17,7 @@ extern int fn_8016D254(char *, int);
 extern void *fn_800FFBE0(char *, int);
 extern char *fn_800651A8(void);
 extern int fn_8016E0DC(void *, int);
-extern void fn_8016D730(void);
+extern void *fn_8016D730(void);
 extern void fn_801057B0(void *, void *);
 extern int fn_8010701C(void *);
 extern void fn_80107014(void *);
