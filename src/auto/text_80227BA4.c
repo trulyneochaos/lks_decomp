@@ -128,7 +128,7 @@ void fn_80227BA4(Vec3_80227BA4 *pos, char *self, int *lightSet)
         } else if (dot < lbl_8055C800) {
             ang = lbl_8055C708;
         } else {
-            ang = fn_803D4D30__Fv();
+            ang = fn_803D4D30(&tmp, dot);
         }
         PSVECCrossProduct(&dir1, &dir2, &tmp);
         if (tmp.z < 0.0f) {
