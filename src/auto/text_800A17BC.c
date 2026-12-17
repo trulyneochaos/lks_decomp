@@ -11,7 +11,6 @@ typedef struct Pango {
     f32 x, y, z, w;
 } Pango;
 
-static inline f32 fn_800A0C30_dummy(f32 *p) { return p[1]; }
 
 typedef struct Obj800A17BC {
     u8 unk0[4];
