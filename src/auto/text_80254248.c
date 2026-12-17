@@ -3,8 +3,8 @@
 extern void *fn_800AEE70(void);
 extern char *fn_800B3E78(void *, unsigned int);
 extern int fn_800ECDB4(void *, float);
-extern int fn_800ECE24(void *, float *);
-extern int fn_800ED1DC(void *, float *);
+extern float fn_800ECE24(void *, void *);
+extern int fn_800ED1DC(void *, void *);
 extern void fn_80085084(void *, float);
 extern int fn_80114D54(char *);
 extern int fn_80113614(char *);
@@ -107,3 +107,112 @@ static inline void send_state(char *o, int v)
     fn_80346198(o + 0x5d8, v);
 }
 
+extern "C" void fn_80254248(char *self)
+{
+    float f31;
+    float f[3];
+
+    switch ((unsigned short)fn_8034616C(self + 0x5d8)) {
+    case 8:
+        fn_80259B6C(self);
+        break;
+    case 9:
+        if (fn_802ED91C(self + 0x294)) {
+            if (((*(unsigned int *)(self + 0x214)) + 0x10000) & 0xffff) {
+                if (has_valid(self)) {
+                    f31 = fn_803440F4(self);
+                } else {
+                    f31 = *(float *)(self + 0x654);
+                }
+                if (has_valid(self)) {
+                    fn_80344094(f, self);
+                } else {
+                    f[0] = *(float *)(self + 0x50c);
+                    f[1] = *(float *)(self + 0x510);
+                    f[2] = *(float *)(self + 0x514);
+                }
+                if (fn_800ED1DC(self + 0x4b4, f)) {
+                    if (fn_80231BD4(*(unsigned short *)(self + 0x658))) {
+                        send_state(self, 0x27);
+                    } else {
+                        switch (fn_802313C4(self + 0x5ec)) {
+                        case 0:
+                            send_state(self, 0xa);
+                            break;
+                        case 1:
+                            send_state(self, 8);
+                            break;
+                        }
+                    }
+                    *(unsigned char *)(self + 0xa48) = 0;
+                }
+            }
+        }
+        break;
+    case 10:
+        if (fn_802ED934(self + 0x604)) {
+            fn_802EDA24(self + 0x5f8);
+        }
+        if (fn_80231BD4(*(unsigned short *)(self + 0x658))) {
+            float d[3];
+            d[0] = *(float *)(self + 0x4b4);
+            d[1] = *(float *)(self + 0x4b8);
+            d[2] = *(float *)(self + 0x4bc);
+            fn_800ECDB4(self + 0x5f8, *(float *)(self + 0xa44));
+            f[0] = d[0] + *(float *)(self + 0x5f8);
+            f[1] = d[1] + *(float *)(self + 0x5fc);
+            f[2] = d[2] + *(float *)(self + 0x600);
+            *(float *)(self + 0x3c8) = f[0];
+            *(float *)(self + 0x3cc) = f[1];
+            *(float *)(self + 0x3d0) = f[2];
+            if (*(float *)(self + 0x2a8) * (float)fn_80231438(self + 0x5ec) * *(float *)(self + 0x4c4) * *(float *)(self + 0x6ac) >= lbl_8055CB7C) {
+                *(unsigned char *)(self + 0x3c4) = 1;
+                *(float *)(self + 0x4c4) = fn_800ECE24(self + 0x4b4, f);
+            }
+        }
+        if (fn_802ED91C(self + 0x5f8)) {
+            send_state(self, 0xb);
+        }
+        break;
+    case 11:
+        if (*(int *)(self + 0x6b4) == 1) {
+            send_state(self, 0x14);
+        }
+        break;
+    case 12: {
+        float a = 1.0f - *(float *)(self + 0x298) / *(float *)(self + 0x294);
+        f31 = lbl_8055CB1C * (lbl_80556334 - lbl_80556330 + a * (lbl_80556334 - lbl_80556330) + lbl_80556330) * 0.5f;
+        f31 = f31 * (lbl_8055CB20 - lbl_8055CB20 * cos(lbl_8055CB74 * a)) + lbl_8055CB18;
+        *(float *)(self + 0x868) = f31;
+        *(float *)(self + 0x86c) = f31;
+        *(float *)(self + 0x870) = f31;
+        if (fn_802ED91C(self + 0x294)) {
+            send_state(self, 0xb);
+        }
+        break;
+    }
+    case 13:
+        if (fn_80114D54(self)) {
+            send_state(self, 6);
+        }
+        if (fn_802ED934(self + 0x604)) {
+            fn_802EDA24(self + 0x5f8);
+        }
+        if (!fn_802ED91C(self + 0x5f8)) {
+            fn_80085084(self, lbl_8055CB14);
+            {
+                void *c = (void *)((void *(*)(char *))(*(void ***)self)[0x50 / 4])(self);
+                ((void (*)(char *, void *, int))(*(void ***)self)[0x38 / 4])(self, c, 0);
+            }
+        }
+        break;
+    case 14:
+        handle_state(self, 0xe);
+        break;
+    case 15:
+        fn_80259928(self);
+        break;
+    default:
+        break;
+    }
+}
