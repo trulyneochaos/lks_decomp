@@ -8,11 +8,8 @@ extern int fn_80077EB8();
 
 typedef struct Var {
     int type;
-    union {
-        int i;
-        float f;
-        char *s;
-    } v;
+    int unk4;
+    int unk8;
 } Var;
 
 typedef struct var_t {
@@ -62,3 +59,34 @@ typedef struct VM {
             }                                                                    \
         }                                                                        \
     } while (0)
+
+int fn_80074924(VM *self, Var *arg)
+{
+    Var a, b, r;
+
+    if (self->unk8 > self->unk0 + *(int *)((char *)self->unk18 + 8) * 2) {
+        VM_ERROR(lbl_8045F69C + 0xc8);
+    }
+    STACK_POP(a);
+    if (self->unk8 > self->unk0 + *(int *)((char *)self->unk18 + 8) * 2) {
+        VM_ERROR(lbl_8045F69C + 0xd1);
+    }
+    STACK_POP(b);
+    switch (a.type) {
+    case 1:
+        break;
+    case 2:
+        self->unkC = 0;
+        break;
+    case 3:
+        STACK_POP(r);
+        break;
+    case 4:
+        self->unkC = 0;
+        STACK_POP(r);
+        break;
+    default:
+        break;
+    }
+    return *(int *)((char *)&lbl_8045F54C[arg->type]) + (int)self->unk10;
+}
