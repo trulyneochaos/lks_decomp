@@ -58,3 +58,173 @@ struct Obj8012AC54 {
     int unkBC;
     int *unkC0;
 };
+extern "C" void fn_8012AC54(Obj8012AC54 *self);
+
+void fn_8012AC54(Obj8012AC54 *self)
+{
+    float f31;
+    float fl;
+    float mtx[12];
+    float v[3];
+    int i;
+    char *c0;
+
+    if ((*(int (***)(void *))self)[4](self) == 0) {
+        return;
+    }
+    if ((*(int (***)(void *))self)[13](self) == 0) {
+        return;
+    }
+    if (self->unk10 == 0) {
+        return;
+    }
+    fl = self->unk14;
+    f31 = fl * self->unk24;
+    switch (self->unkF) {
+    case 0x5A:
+        if (self->unk50 == 0) {
+            break;
+        }
+        if (lbl_80557798 == 0) {
+            lbl_804DE290[0] = lbl_8055A6A0;
+            lbl_804DE290[1] = lbl_8055A6A0;
+            lbl_804DE290[2] = lbl_8055A6A0;
+            lbl_80557798 = 1;
+        }
+        lbl_804DE290[1] = lbl_8055A6AC * f31;
+        MTX34RotXYZFIdx(mtx, lbl_8055A6B0 * lbl_804DE290[0], lbl_8055A6B0 * lbl_804DE290[1], lbl_8055A6B0 * lbl_804DE290[2]);
+        PSMTXConcat((float *)(self + 0x54), mtx, (float *)self->unk50);
+        break;
+    case 0x5B:
+        if (self->unk50 == 0) {
+            break;
+        }
+        if (lbl_80557798 == 0) {
+            lbl_804DE290[0] = lbl_8055A6A0;
+            lbl_804DE290[1] = lbl_8055A6A0;
+            lbl_804DE290[2] = lbl_8055A6A0;
+            lbl_80557798 = 1;
+        }
+        lbl_804DE290[1] = lbl_8055A6AC * f31;
+        MTX34RotXYZFIdx(mtx, lbl_8055A6B0 * lbl_804DE290[0], lbl_8055A6B0 * lbl_804DE290[1], lbl_8055A6B0 * lbl_804DE290[2]);
+        PSMTXConcat((float *)(self + 0x54), mtx, (float *)self->unk50);
+        if (self->unk84 != 0) {
+            if (lbl_80557798 == 0) {
+                lbl_804DE290[0] = lbl_8055A6A0;
+                lbl_804DE290[1] = lbl_8055A6A0;
+                lbl_804DE290[2] = lbl_8055A6A0;
+                lbl_80557798 = 1;
+            }
+            lbl_804DE290[1] = lbl_8055A6AC * (-f31);
+            MTX34RotXYZFIdx(mtx, lbl_8055A6B0 * lbl_804DE290[0], lbl_8055A6B0 * lbl_804DE290[1], lbl_8055A6B0 * lbl_804DE290[0] == 0 ? lbl_8055A6B0 * lbl_804DE290[1] : lbl_8055A6B0 * lbl_804DE290[1]);
+            PSMTXConcat((float *)(self + 0x88), mtx, (float *)self->unk84);
+        }
+        break;
+    case 0x5C:
+        if (self->unk50 == 0) {
+            break;
+        }
+        if (lbl_80557799 == 0) {
+            lbl_804DE29C[0] = lbl_8055A6A0;
+            lbl_804DE29C[1] = lbl_8055A6A0;
+            lbl_804DE29C[2] = lbl_8055A6A0;
+            lbl_80557799 = 1;
+        }
+        lbl_804DE29C[1] = lbl_8055A6B4 * f31;
+        PSMTXTransApply((float *)(self + 0x54), (float *)self->unk50, lbl_804DE29C[0], lbl_804DE29C[1], lbl_804DE29C[2]);
+        break;
+    case 0x5D:
+        if (self->unk50 == 0) {
+            break;
+        }
+        if (lbl_8055779A == 0) {
+            lbl_804DE2A8[0] = lbl_8055A6A4;
+            lbl_804DE2A8[1] = lbl_8055A6A0;
+            lbl_804DE2A8[2] = lbl_8055A6A4;
+            lbl_8055779A = 1;
+        }
+        lbl_804DE2A8[1] = lbl_8055A6A4 - f31;
+        PSMTXScaleApply((float *)(self + 0x54), (float *)self->unk50, lbl_804DE2A8[0], lbl_804DE2A8[1], lbl_804DE2A8[2]);
+        break;
+    case 0x5F:
+        if (self->unk50 == 0) {
+            break;
+        }
+        if (lbl_80557798 == 0) {
+            lbl_804DE290[0] = lbl_8055A6A0;
+            lbl_804DE290[1] = lbl_8055A6A0;
+            lbl_804DE290[2] = lbl_8055A6A0;
+            lbl_80557798 = 1;
+        }
+        lbl_804DE290[1] = lbl_8055A6AC * f31;
+        MTX34RotXYZFIdx(mtx, lbl_8055A6B0 * lbl_804DE290[0], lbl_8055A6B0 * lbl_804DE290[1], lbl_8055A6B0 * lbl_804DE290[2]);
+        PSMTXConcat((float *)(self + 0x54), mtx, (float *)self->unk50);
+        break;
+    }
+    if (self->unk50 != 0) {
+        self->unk50[3] = self->unk60;
+        self->unk50[7] = self->unk70;
+        self->unk50[11] = self->unk80;
+    }
+    if (self->unk28 != 0) {
+        PSMTXIdentity(mtx);
+        mtx[11] = f31;
+        fn_800A2C48((void *)self->unk28, self->unk4C, mtx);
+        fn_800A2F74((void *)self->unk28);
+    }
+    if (self->unkB8 != 0 && fn_8007C0BC((void *)self->unkB8) != 0) {
+        void *p = fn_8007C1F8((void *)self->unkB8, (void *)self->unkBC);
+        unsigned char b1;
+        unsigned char b2;
+        fn_80099774(fn_80099334(), &b1, &b2);
+        if (b1 >= 7 && b1 < 0x12) {
+            i = (int)p;
+            fn_8012A46C((void *)fn_8007E62C((void *)self->unkB8), &i, 0);
+        } else if (p != 0) {
+            i = (int)p;
+            fn_8012A46C((void *)fn_8007E62C((void *)self->unkB8), &i, 1);
+        }
+    }
+    switch (self->unkF) {
+    case 0x5A:
+        v[0] = lbl_8055A6A4;
+        v[1] = lbl_8055A6A4;
+        v[2] = self->unk14;
+        if (self->unkC0 != 0 && self->unkC0[0] != 0) {
+            PSMTXScale(mtx, v[0], v[1], v[2]);
+            c0 = (char *)self->unkC0;
+            PSMTXConcat((float *)(c0 + 4), mtx, (float *)self->unkC0[0]);
+            self->unk50[0];
+            *(float *)(self->unkC0[0] + 0xc) = *(float *)(c0 + 0x10);
+            *(float *)(self->unkC0[0] + 0x1c) = *(float *)(c0 + 0x20);
+            *(float *)(self->unkC0[0] + 0x2c) = *(float *)(c0 + 0x30);
+        }
+        break;
+    case 0x5C:
+        v[0] = self->unk14;
+        v[1] = lbl_8055A6A4;
+        v[2] = self->unk14;
+        if (self->unkC0 != 0 && self->unkC0[0] != 0) {
+            PSMTXScale(mtx, v[0], v[1], v[2]);
+            c0 = (char *)self->unkC0;
+            PSMTXConcat((float *)(c0 + 4), mtx, (float *)self->unkC0[0]);
+            *(float *)(self->unkC0[0] + 0xc) = *(float *)(c0 + 0x10);
+            *(float *)(self->unkC0[0] + 0x1c) = *(float *)(c0 + 0x20);
+            *(float *)(self->unkC0[0] + 0x2c) = *(float *)(c0 + 0x30);
+        }
+        break;
+    case 0x5E:
+        v[0] = lbl_8055A6A4;
+        v[1] = lbl_8055A6A4;
+        v[2] = self->unk14;
+        if (self->unkC0 != 0 && self->unkC0[0] != 0) {
+            PSMTXScale(mtx, v[0], v[1], v[2]);
+            c0 = (char *)self->unkC0;
+            PSMTXConcat((float *)(c0 + 4), mtx, (float *)self->unkC0[0]);
+            *(float *)(self->unkC0[0] + 0xc) = *(float *)(c0 + 0x10);
+            *(float *)(self->unkC0[0] + 0x1c) = *(float *)(c0 + 0x20);
+            *(float *)(self->unkC0[0] + 0x2c) = *(float *)(c0 + 0x30);
+        }
+        break;
+    }
+}
