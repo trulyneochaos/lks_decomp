@@ -5,9 +5,9 @@ extern const char lbl_8045F9D0[];
 
 typedef struct CmdFuncInfoList
 {
-    int count;
     char *name;
     void *func;
+    int flags;
 } CmdFuncInfoList;
 
 typedef struct CmdFuncInfo
@@ -39,7 +39,7 @@ int fn_800781B4(CmdFuncInfo *info, char *data, int size)
     CmdArg args[0x41];
     char line[0x100];
     char tok[0x100];
-    int result;
+    int result = 0;
     char *p;
     int count;
     int i;
@@ -47,10 +47,14 @@ int fn_800781B4(CmdFuncInfo *info, char *data, int size)
     unsigned long long r;
     int ret;
 
-    result = 0;
-    if (info == 0 || data == 0)
+    if (info->entries == 0 || info->count == 0)
     {
         strcpy(line, &lbl_8045F9D0[0x4d]);
+        goto out;
+    }
+    if (data == 0)
+    {
+        strcpy(line, &lbl_8045F9D0[0x61]);
         goto out;
     }
     p = data;
