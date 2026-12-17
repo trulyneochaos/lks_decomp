@@ -3668,7 +3668,7 @@ done:
     return ret;
 }
 
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, unsigned short d, unsigned short e, unsigned long len, void *buf, int h, int i)
+void IUSB_WriteCtrlMsgAsync(int a, int b, int c, unsigned short d, unsigned short e, unsigned short len, void *buf, int h, int i)
 {
     DCFlushRange(buf, len);
     __CtrlMsgInt(a, b, c, d, e, len, buf, h, i, 1);
@@ -6087,15 +6087,19 @@ void __a1_3e_data_type(int chan, unsigned char *data)
 {
     unsigned char *cb;
     unsigned char *p;
-    int i, j;
+    unsigned char *q;
+    int i;
     unsigned char b;
 
     cb = _wpdcb[(unsigned char)chan];
     p = cb + 0xa0 + cb[0x8c8] * 0x60;
     if (_recv_3e[chan] == 0 && _recv_3f[chan] == 0) {
-        for (i = 0; i < 6; i++)
-            for (j = 0; j < 8; j++)
-                p[i * 8 + j] = 0;
+        q = p;
+        for (i = 0; i < 6; i++) {
+            q[0] = 0; q[1] = 0; q[2] = 0; q[3] = 0;
+            q[4] = 0; q[5] = 0; q[6] = 0; q[7] = 0;
+            q += 8;
+        }
         *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
         {
             unsigned int m = *(unsigned int *)(cb + 0x8b8);
