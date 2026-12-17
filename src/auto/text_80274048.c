@@ -30,7 +30,7 @@ void __dt__Q44nw4r3snd6detail9AxManagerFv(void *, int);
 void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 int OSGetTick(void);
 void *memset(void *, int, unsigned int);
-static void checkAux(int aux)
+static inline void checkAux(int aux)
 {
     int ok;
 
@@ -111,16 +111,7 @@ void fn_80274048(void **handles, int aux)
         __register_global_object(mgr, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
-    {
-        int ok;
-        ok = 0;
-        if (aux >= 0 && aux < 3) {
-            ok = 1;
-        }
-        if (ok == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, aux, 0, 3);
-        }
-    }
+    checkAux(aux);
     if (*(int *)(mgr + aux * 12 + 0xb4) == 0) {
         for (i = 0; i < n; i++) {
             (void)memset(arr[i], 0, 0x180);
@@ -138,16 +129,7 @@ void fn_80274048(void **handles, int aux)
         __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
-    {
-        int ok;
-        ok = 0;
-        if (aux >= 0 && aux < 3) {
-            ok = 1;
-        }
-        if (ok == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, aux, 0, 3);
-        }
-    }
+    checkAux(aux);
     {
         SoundHandle **pp;
         SoundHandle **endp;
@@ -170,16 +152,7 @@ void fn_80274048(void **handles, int aux)
                 __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
                 lbl_80557AA0 = 1;
             }
-            {
-                int ok;
-                ok = 0;
-                if (aux >= 0 && aux < 3) {
-                    ok = 1;
-                }
-                if (ok == 0) {
-                    Panic__Q24nw4r2dbFPCciPCce(lbl_804A8D30, 0x9e, lbl_804A8CF8, aux, 0, 3);
-                }
-            }
+            checkAux(aux);
         }
     }
     if (!lbl_80557AA0) {
