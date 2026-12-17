@@ -40,37 +40,40 @@ static inline void wait_active(char *self, int k)
             if (*(int *)*(void **)(base + 0x1894) == 0)
                 ok = 1;
         }
-        if (!ok)
+        if (!ok) {
             OSSleepTicks(0x10624DD3u / 0x4000u);
-        else
-            break;
+            continue;
+        }
+        break;
     }
 }
 
 static inline void release_slot(char *self, int k)
 {
-    char *entry = self + k * 0x78;
-    char *amba = self + k * 0x24;
+    char *slot = self + k * 0x78;
+    char *p;
+    char *p24;
 
-    if (*(void **)(entry + 0x420)) {
-        fn_8007347C(*(void **)(entry + 0x420), self + 0x1068);
-        *(void **)(entry + 0x420) = 0;
+    if (*(void **)(slot + 0x420)) {
+        fn_8007347C(*(void **)(slot + 0x420), self + 0x1068);
+        *(void **)(slot + 0x420) = 0;
     }
-    if (*(void **)(entry + 0x48c)) {
-        fn_8007347C(*(void **)(entry + 0x48c), self + 0x1068);
-        *(void **)(entry + 0x48c) = 0;
+    if (*(void **)(slot + 0x48c)) {
+        fn_8007347C(*(void **)(slot + 0x48c), self + 0x1068);
+        *(void **)(slot + 0x48c) = 0;
     }
-    if (*(char **)(entry + 0x41c)) {
-        if (!(amba + 0x8c4))
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804985B0, 0x233, lbl_8049858C, lbl_804985B0);
-        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(entry + 0x41c) + 12, amba + 0x8c0);
-        fn_8007347C(*(void **)(entry + 0x41c), self + 0x1068);
-        *(void **)(entry + 0x41c) = 0;
+    if (*(char **)(slot + 0x41c)) {
+        if (!(slot + 0x4ac))
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804985B0, 0x233, lbl_8049858C);
+        Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(*(char **)(slot + 0x41c) + 12, slot + 0x4a8);
+        fn_8007347C(*(void **)(slot + 0x41c), self + 0x1068);
+        *(void **)(slot + 0x41c) = 0;
     }
     if (*(int *)(self + k * 4 + 0x1308)) {
         fn_800809D8(lbl_804D9398, (u8)(k + 8), 0);
         fn_80080820(lbl_804D9398, (u8)(k + 8));
-        fn_80072A80(amba + 0x1f4);
+        p24 = self + k * 0x24;
+        fn_80072A80(p24 + 0x188c);
         *(int *)(self + k * 4 + 0x1308) = 0;
     }
     fn_802A56AC(self + 0x173c, k);
