@@ -94,8 +94,9 @@ extern void PSMTXMultVec(const Mtx, const Vec3 *, Vec3 *);
 extern float FrSqrt__Q24nw4r4mathFf(float);
 extern void PSVECNormalize(const Vec3 *, Vec3 *);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern int fn_800A4590(Result *res, Slot *slots, int n, Obj *obj);
-extern int fn_800A4E24(Obj *obj, Vec3 *pt, Slot *slots, int maxCount, float radius);
+extern int fn_800A4590(Result *res, Slot *slots, int n, Obj800A4960 *obj);
+extern int fn_800A4E24(Obj800A4960 *obj, Vec3 *pt, Slot *slots, int maxCount, float radius);
+extern void *memcpy(void *dst, const void *src, unsigned long n);
 
 static inline float VecMag(const Vec3 *v)
 {
