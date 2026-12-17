@@ -71,6 +71,16 @@ extern int lbl_805575C4;
 extern unsigned char lbl_805575AC;
 extern unsigned char lbl_805575AD;
 extern char lbl_804D6F38[];
+extern float lbl_80558810;
+extern unsigned short lbl_804D846C[];
+extern char lbl_8045E9A7[];
+extern char lbl_804D6FBC[];
+extern int lbl_804D6D58[3];
+extern unsigned short lbl_804D8578[];
+extern char fn_80063F2C[];
+extern char fn_80063F50[];
+extern char fn_80063F74[];
+extern char fn_80064114[];
 void fn_800611CC(unsigned char *self)
 {
     unsigned char *s = self;
