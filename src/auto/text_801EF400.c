@@ -79,8 +79,6 @@ int fn_801EF400(int *self)
     if (fn_800EC4AC() == 0)
         return 0;
     obj = fn_800EC4AC();
-    if (obj == 0)
-        return 0;
     getArg(self + 2, 0, &b, 0, 1);
     ba = getArgV(self + 4, 0, 0);
     bb = getArgV(self + 6, 0, 0);
