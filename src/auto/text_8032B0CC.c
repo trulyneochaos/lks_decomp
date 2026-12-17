@@ -17,13 +17,81 @@ extern void *fn_802F92A8(void *self, unsigned int v);
 typedef void (*fn_8032B0CC_fn)(void *, unsigned char *, void *, float);
 extern fn_8032B0CC_fn lbl_8048D100[];
 
-#define PTRCHK_B0CC(q, line, off) { \
-    int b5 = 1, b6 = 1, b7 = 1, b8 = 1, b9 = 1, b10 = 1; \
-    unsigned long hi = (unsigned long)(q) & 0xFF000000; \
-    if (hi != 0x80000000 && ((unsigned long)(q) & 0xFF800000) != 0x81000000) b10 = 0; \
-    if (!b10 && ((unsigned long)(q) & 0xF8000000) != 0x90000000) b9 = 0; \
-    if (!b9 && hi != 0xC0000000) b8 = 0; \
-    if (!b8 && ((unsigned long)(q) & 0xFF800000) != 0xC1000000) b7 = 0; \
-    if (!b7 && ((unsigned long)(q) & 0xF8000000) != 0xD0000000) b6 = 0; \
-    if (!b6 && ((unsigned long)(q) & 0xFFFFC000) != 0xE0000000) b5 = 0; \
-    if (!b5) Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, lbl_8048D120 + off, (void *)(q)); }
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+static inline int check_B0CC(u32 p, int line, const char *msg)
+{
+    u16 c = 1, b = 1, a = 1, z = 1, y = 1, x = 1, w = 1;
+
+    if ((u32)((p & 0xff800000) + 0x80000000) != 0) {
+        if ((u32)((p & 0x7f000000) + 0x7f000000) != 0) c = 0;
+    }
+    if (c != 0) {
+        if ((u32)((p & 0x7e000000) + 0x70000000) != 0) b = 0;
+    }
+    if (b != 0) {
+        if ((u32)((p & 0x7f800000) + 0x40000000) != 0) a = 0;
+    }
+    if (a != 0) {
+        if ((u32)((p & 0x7f000000) + 0x3f000000) != 0) z = 0;
+    }
+    if (z != 0) {
+        if ((u32)((p & 0x7e000000) + 0x30000000) != 0) y = 0;
+    }
+    if (y != 0) {
+        if ((u32)((p & 0x3fffc000) + 0x20000000) != 0) x = 0;
+    }
+    if (x == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, line, msg);
+    return w;
+}
+
+#pragma optimize_for_size on
+void fn_8032B0CC(char *self, unsigned char *out, unsigned int idx, float frame)
+{
+    unsigned short h;
+    int ok;
+    void *p;
+    unsigned int off;
+
+    PTRCHK_B0CC(self, 0x47a, 0x1e5);
+    PTRCHK_B0CC(out, 0x47b, 0x218);
+    ok = 0;
+    if (__fpclassifyf(frame) > 2 && __fpclassifyf(frame) != 1)
+        ok = 1;
+    if (!ok)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048D120, 0x47c, lbl_8048D120 + 0x24e, frame);
+    if (*(void **)self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50, lbl_80498C44, lbl_80556C64);
+    if (*(int *)(*(char **)self + 0x10) != 0)
+        p = (void *)(*(char **)self + *(int *)(*(char **)self + 0x10));
+    else
+        p = 0;
+    p = (void *)(*(unsigned int *)fn_802F92A8(&p, (unsigned int)p));
+    if (p != 0) {
+        if ((int)idx < 0 || idx > *(unsigned int *)((char *)p + 4) - 1) {
+            if (p == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556C60);
+            Panic__Q24nw4r2dbFPCciPCce(lbl_804ADD8C, 0x2a, lbl_804ADD54, idx, 0, *(unsigned int *)((char *)p + 4) - 1);
+            h = 0;
+        } else {
+            if (p == 0)
+                Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556C60);
+            off = *(unsigned int *)((char *)p + (idx + 1) * 0x10 + 4);
+            if (off != 0)
+                p = (char *)p + off;
+            else
+                p = 0;
+            h = 0;
+        }
+    } else {
+        h = 0;
+    }
+    PTRCHK_B0CC(p, 0x47f, 0x28c);
+    if (*(void **)self == 0)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80498C6C, 0x27, lbl_80498C50, lbl_80498C44, lbl_80556C64);
+    off = *(unsigned int *)((char *)p + 4);
+    lbl_8048D100[(off >> 12) & 7](self + 0x20, out, p, frame);
+}
+#pragma optimize_for_size reset
