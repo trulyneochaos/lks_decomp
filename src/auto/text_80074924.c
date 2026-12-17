@@ -89,5 +89,5 @@ int fn_80074924(VM *self, Var *arg)
     default:
         break;
     }
-    return *(int *)((char *)&lbl_8045F54C[arg->type]) + (int)self->unk10;
+    return *(int *)((char *)lbl_8045F54C + arg->type * 0) + (int)self->unk0 + (int)self->unk10;
 }
