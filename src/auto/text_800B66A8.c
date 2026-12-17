@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #pragma cplusplus on
 extern char *lbl_805576A8;
-extern void fn_801143C8(void *r, int v);
+extern "C" void fn_801143C8(void *r, int v);
 extern void fn_800EC560(char *self, int a2);
 extern void fn_803955B4(void *p);
 extern void fn_8011DC88(void *self, int v);
