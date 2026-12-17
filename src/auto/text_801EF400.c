@@ -94,7 +94,7 @@ int fn_801EF400(int *self)
     if (self[4] == 1) {
         fn_800514D4(obj, *(float *)&self[5]);
     } else {
-        a = getArgV(self + 4, 1, 0);
+        getArgsArg(self, &a);
         fn_800514D4(obj, lbl_8055BF74);
     }
     return 1;
