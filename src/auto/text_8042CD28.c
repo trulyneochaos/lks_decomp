@@ -3310,6 +3310,7 @@ typedef struct _THPFileInfo {
 } THPFileInfo;
 extern THPFileInfo* __THPInfo;
 void __THPHuffDecodeDCTCompY();
+void __THPHuffDecodeDCTCompV(THPFileInfo *info, s16 *dst);
 extern int __cntlzw(unsigned int);
 extern const u8 __THPJpegNaturalOrder_80495928[80];
 
@@ -3549,6 +3550,53 @@ void __THPDecompressiMCURowNxN(void) {
     __THPInfo->dLC[0] += yPixelSize * 8;
     __THPInfo->dLC[1] += yPixelSize * 4;
     __THPInfo->dLC[2] += yPixelSize * 4;
+}
+
+void __THPHuffDecodeDCTCompY(THPFileInfo *info, s16 *dst)
+{
+    u8 *ydc = (u8 *)Ydchuff;
+    u8 *yac = (u8 *)Yachuff;
+    u32 cnt = info->cnt;
+    u32 cur = info->currByte;
+    int sym, k, code, len, val;
+    int i;
+
+    for (i = 0; i < 0x80 / 4; i++)
+        ((u32 *)dst)[i] = 0;
+    code = (cur << (cnt + 4)) >> 27;
+    if (cnt <= 0x1c && ydc[code] != 0xff) {
+        sym = ydc[code];
+        cnt += ydc[0x20 + code];
+    } else {
+        len = 5;
+        code = 0;
+        sym = 0;
+        cnt += 5;
+        while (code > *(int *)(ydc + 0x58 + (len - 5) * 4))
+            len++;
+        sym = ((u8 *)*(int *)(ydc + 0x8c + len * 4))[*(int *)(ydc + 0x40) + code];
+    }
+    val = 0;
+    if (sym != 0) {
+        val = (cur << (cnt - 1)) >> (32 - sym);
+        cnt += sym;
+        if (__cntlzw((s16)val) <= 32 - sym)
+            val += (-1 << sym) + 1;
+    }
+    info->components[0].predDC += val;
+    dst[0] = info->components[0].predDC;
+    for (k = 1; k < 64; k++) {
+        sym = yac[(cur << (cnt + 4)) >> 27];
+        if ((sym & 0xf) == 0) {
+            if (sym == 0xf)
+                k += 0xf;
+            continue;
+        }
+        k += sym >> 4;
+        dst[__THPJpegNaturalOrder_80495928[k]] = sym & 0xf;
+    }
+    info->cnt = cnt;
+    info->currByte = cur;
 }
 
 void __THPDecompressiMCURow512x448(void) {
