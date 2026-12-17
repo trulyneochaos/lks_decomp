@@ -25,7 +25,7 @@ extern void fn_80084174(void *, void *);
 extern void fn_80059BA8(void *, void *, void *);
 extern void fn_8004BDB4(void *, void *);
 extern int fn_80083FF0(void *);
-extern void fn_80157AA0(void *, void *, void *, int, void *);
+extern void fn_80157AA0(void *, void *, int, int, void *);
 extern void __as__Q34nw4r2ef10HandleBaseFRCQ34nw4r2ef10HandleBase(void *, void *);
 extern int fn_801B57F8(void);
 extern void fn_800563E4(void *, void *);
