@@ -3666,7 +3666,7 @@ done:
     return ret;
 }
 
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i)
+void IUSB_WriteCtrlMsgAsync(int a, int b, int c, unsigned short d, unsigned short e, unsigned long len, void *buf, int h, int i)
 {
     DCFlushRange(buf, len);
     __CtrlMsgInt(a, b, c, d, e, len, buf, h, i, 1);
@@ -6079,6 +6079,125 @@ end:
 #pragma global_optimizer reset
 void __a1_3d_data_type(void)
 {
+}
+
+void __a1_3e_data_type(int chan, unsigned char *data)
+{
+    unsigned char *cb;
+    unsigned char *p;
+    int i, j;
+    unsigned char b;
+
+    cb = _wpdcb[(unsigned char)chan];
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    if (_recv_3e[chan] == 0 && _recv_3f[chan] == 0) {
+        for (i = 0; i < 6; i++)
+            for (j = 0; j < 8; j++)
+                p[i * 8 + j] = 0;
+        *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+        {
+            unsigned int m = *(unsigned int *)(cb + 0x8b8);
+            if (m == 0 || m == 1 || m == 9)
+                p[0x29] = 0;
+            else
+                p[0x29] = -4;
+        }
+        p[0x28] = cb[0x8c1];
+        *(int *)(cb + 0x848) = 0;
+        *(short *)(p + 2) = (short)((((short)(data[3] << 2)) & ~3) | (short)((data[1] >> 5) & 2)) - *(short *)(cb + 0x874);
+        *(short *)(p + 6) |= (short)((((short)(data[2] << 3)) & ~0xff) | (short)((data[1] << 1) & 0xc0));
+        *(short *)(p + 8) = (short)(data[4] | ((data[6] << 4) & 0x300));
+        *(short *)(p + 10) = 0x2ff - (short)(data[5] | ((data[6] << 2) & 0x300));
+        *(short *)(p + 0x32) = (short)((((data[0xb] << 8) | data[0xc]) & 0x3ff) << 6);
+        p[0x34] = data[6] & 0xf;
+        b = data[7]; *(short *)(p + 0x2a) = ((signed char)b == -1) ? 0 : b;
+        b = data[8]; *(short *)(p + 0x2c) = ((signed char)b == -1) ? 0 : b;
+        b = data[9]; *(short *)(p + 0x2e) = ((signed char)b == -1) ? 0 : b;
+        *(short *)(p + 0x2a) = *(short *)(p + 0x2a) << 3;
+        *(short *)(p + 0x2c) = 0x2ff - (*(short *)(p + 0x2c) << 3);
+        b = data[10];
+        *(short *)(p + 0x30) = 0x2ff - ((short)(((signed char)b == -1) ? 0 : b) << 3);
+        *(short *)(p + 0x2e) = *(short *)(p + 0x2e) << 3;
+        *(short *)(p + 0xc) = (short)(int)(lbl_8055F7A8 * (float)(signed char)p[0x34] * (float)(signed char)p[0x34]);
+        if (*(short *)(p + 0xc) == 0 || *(short *)(p + 8) == 0x3ff || *(short *)(p + 10) == 0x2ff || p[0x34] == 0xf) {
+            *(short *)(p + 8) = 0;
+            *(short *)(p + 10) = 0x2ff;
+            *(short *)(p + 0xc) = 0;
+            *(short *)(p + 0x32) = 0;
+            p[0x34] = 0;
+        }
+        p[0xe] = 0;
+        *(short *)(p + 0x10) = (short)(data[0xd] | ((data[0xf] << 4) & 0x300));
+        *(short *)(p + 0x12) = 0x2ff - (short)(data[0xe] | ((data[0xf] << 2) & 0x300));
+        *(short *)(p + 0x3e) = (short)((((data[0x14] << 8) | data[0x15]) & 0x3ff) << 6);
+        p[0x40] = data[0xf] & 0xf;
+        b = data[0x10]; *(short *)(p + 0x36) = ((signed char)b == -1) ? 0 : b;
+        b = data[0x11]; *(short *)(p + 0x38) = ((signed char)b == -1) ? 0 : b;
+        b = data[0x12]; *(short *)(p + 0x3a) = ((signed char)b == -1) ? 0 : b;
+        b = data[0x13];
+        *(short *)(p + 0x14) = (short)(int)(lbl_8055F7A8 * (float)(signed char)p[0x40] * (float)(signed char)p[0x40]);
+        *(short *)(p + 0x36) = *(short *)(p + 0x36) << 3;
+        *(short *)(p + 0x38) = 0x2ff - (*(short *)(p + 0x38) << 3);
+        *(short *)(p + 0x3a) = *(short *)(p + 0x3a) << 3;
+        *(short *)(p + 0x3c) = 0x2ff - ((short)(((signed char)b == -1) ? 0 : b) << 3);
+        if (*(short *)(p + 0x14) == 0 || *(short *)(p + 0x10) == 0x3ff || *(short *)(p + 0x12) == 0x2ff || p[0x40] == 0xf) {
+            *(short *)(p + 0x10) = 0;
+            *(short *)(p + 0x12) = 0x2ff;
+            *(short *)(p + 0x14) = 0;
+            *(short *)(p + 0x3e) = 0;
+            p[0x40] = 0;
+        }
+        p[0x16] = 1;
+    }
+    OSDisableInterrupts();
+    _recv_3e[chan] = 1;
+    if (_recv_3f[chan] != 0) {
+        *(short *)(p + 6) = *(short *)(p + 6) - *(short *)(cb + 0x878);
+        cb[0x8c8] = (unsigned char)(cb[0x8c8] == 0);
+        _recv_3f[chan] = 0;
+        _recv_3e[chan] = 0;
+    }
+    OSRestoreInterrupts(0);
+}
+
+void __a1_3f_data_type(int chan, unsigned char *data)
+{
+    int enabled;
+    unsigned char *cb;
+    unsigned char *p;
+    int i;
+    short v;
+
+    cb = _wpdcb[chan];
+    p = cb + 0xa0 + cb[0x8c8] * 0x60;
+    if (_recv_3e[chan] == 0 && _recv_3f[chan] == 0) {
+        for (i = 0; i < 6; i++) {
+            *(unsigned long long *)(p + i * 8) = 0;
+        }
+    }
+    *(unsigned short *)p = (unsigned short)(((data[2] << 8) | data[1]) & 0x9f1f);
+    {
+        unsigned int m = *(unsigned int *)(cb + 0x8b8);
+        if (m == 0 || m == 1 || m == 9) p[0x29] = 0;
+        else p[0x29] = 0xfc;
+    }
+    p[0x28] = cb[0x8c1];
+    *(unsigned int *)(cb + 0x848) = 0;
+    *(short *)(p + 4) = (short)((((data[3] << 2) & ~3) | ((data[1] >> 5) & 2)) - *(short *)(cb + 0x876));
+    *(short *)(p + 6) |= (short)(((data[1] >> 1) & 0xc) | ((data[2] << 1) & 0x30));
+    *(short *)(p + 0x18) = (short)(data[4] | ((data[6] << 4) & 0x300));
+    *(short *)(p + 0x1a) = (short)(0x2ff - (short)(data[5] | ((data[6] << 2) & 0x300)));
+    *(short *)(p + 0x4a) = (short)((((data[0xb] << 8) | data[0xc]) << 6) & 0xffc0);
+    p[0x4c] = data[6] & 0xf;
+    enabled = OSDisableInterrupts();
+    _recv_3f[chan] = 1;
+    if (_recv_3e[chan] != 0 && _recv_3f[chan] != 0) {
+        *(short *)(p + 6) -= *(short *)(cb + 0x878);
+        cb[0x8c8] = (cb[0x8c8] == 0);
+        _recv_3f[chan] = 0;
+        _recv_3e[chan] = 0;
+    }
+    OSRestoreInterrupts(enabled);
 }
 
 void __a1_unused_report(void)
