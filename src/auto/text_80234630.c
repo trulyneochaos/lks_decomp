@@ -27,7 +27,7 @@ extern "C" void fn_80198F30();
 extern "C" int fn_801917E0(int, int);
 extern "C" int fn_801A2268();
 extern "C" void fn_802CC0A0();
-extern "C" void OSReport(const char *);
+extern "C" void OSReport(const char *, ...);
 extern "C" int rand();
 extern "C" void dtor_80099A6C(void *, int);
 extern "C" int CDPMenuKingdomPlanDataBase_GetElemVal(int, int);
@@ -54,8 +54,7 @@ int fn_80234630(char *arg0, char *arg1)
     v68 = 0;
     v64 = fn_8023A920();
     v68 = fn_8023AD60();
-    v60 = 0;
-    for (; v60 < (unsigned)v68; v60++) {
+    for (v60 = 0; v60 < (unsigned)v68; v60++) {
         v6c = fn_8023AD68(v64, v60);
         if (v6c == 0) {
             OSReport(lbl_80476DBC + 0x224);
