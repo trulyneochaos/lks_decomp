@@ -3311,6 +3311,7 @@ typedef struct _THPFileInfo {
 extern THPFileInfo* __THPInfo;
 void __THPHuffDecodeDCTCompY();
 extern int __cntlzw(unsigned int);
+extern const u8 __THPJpegNaturalOrder_80495928[80];
 
  int ARCCloseDir(void)
 {
