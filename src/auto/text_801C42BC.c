@@ -4,7 +4,7 @@
 #pragma cplusplus on
 extern "C" void fn_801C1E50(void *);
 extern "C" void *fn_801C7C0C(void);
-extern "C" void fn_801C7E7C(void *, void *);
+extern "C" void fn_801C7E7C(char *);
 extern "C" void fn_801C9258(void *, void *);
 extern "C" void fn_801C91DC(void *, int, void *);
 extern "C" void fn_801C2F60(void *, void *);
