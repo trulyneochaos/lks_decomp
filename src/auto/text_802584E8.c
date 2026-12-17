@@ -115,6 +115,24 @@ static inline int bg_check(char *o)
     return 0;
 }
 
+static inline void update_actor(char *o)
+{
+    if (bg_check(o)) {
+        fn_8011F768(o + 0x18, *(int *)(o + 0x18));
+    } else {
+        clear_lock(o, 0x12);
+    }
+}
+
+static inline void update_actor_only(char *o)
+{
+    if (bg_check(o)) {
+        fn_8011F768(o + 0x18, *(int *)(o + 0x18));
+    } else {
+        clear_lock(o, 0x12);
+    }
+}
+
 static inline float to_float(unsigned int v)
 {
     unsigned int tmp[2];
