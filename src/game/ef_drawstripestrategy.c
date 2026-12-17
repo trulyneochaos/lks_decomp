@@ -517,7 +517,6 @@ void fn_80365094(float *out, char *info, char *ctx, char *manager)
 
 // --- auto/text_80363E9C.c
 #pragma push
-int fn_80363e9c_probe(void) { return 1; }
 extern char lbl_804904A0[];
 void Panic__Q24nw4r2dbFPCciPCce(char*, int, char*, ...);
 void fn_80350020();
