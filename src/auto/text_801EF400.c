@@ -69,14 +69,14 @@ int fn_801EF400(int *self)
         OSReport(lbl_80473558, a);
         return 0;
     }
-    obj = fn_800EC4AC(0);
+    obj = fn_800EC4AC(self);
     if (obj == 0)
         return 0;
     getArg(self + 2, 0, &b, 0, 1);
-    ba = getArg(self + 4, 0, &c, 0, 0);
-    bb = getArg(self + 6, 0, &c, 0, 0);
-    bd = getArg(self + 8, 0, &d, 0, 0);
-    bc = getArg(self + 0xa, 0, &d, 0, 0);
+    ba = getArgV(self + 4, 0, 0);
+    bb = getArgV(self + 6, 0, 0);
+    bd = getArgV(self + 8, 0, 0);
+    bc = getArgV(self + 0xa, 0, 0);
     ((unsigned char *)&a)[0] = ba;
     ((unsigned char *)&a)[1] = bb;
     ((unsigned char *)&a)[2] = bd;
