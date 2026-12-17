@@ -15,6 +15,7 @@ void fn_8036460C();
 extern float lbl_8055EB50;
 extern float FrSqrt__Q24nw4r4mathFf(float);
 extern char lbl_804B0A74[], lbl_804B0A40[], lbl_804B0324[], lbl_804B02EC[];
+extern float lbl_8055EB54;
 
 // --- auto/text_8035FD34.c
 #pragma push
