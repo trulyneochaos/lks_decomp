@@ -41,6 +41,23 @@ static inline void VEC3Cross_impl(Vec3d *out, const Vec3d *a, const Vec3d *b)
     out->y = a->z * b->x - a->x * b->z;
     out->z = a->x * b->y - a->y * b->x;
 }
+#define NW4R_PTR_ASSERT_AT(p, line, msg) \
+    do { if (!((((((((((((((unsigned)(p) & 0xff000000U) == 0x80000000U || \
+          ((unsigned)(p) & 0xff800000U) == 0x81000000U) ? 1 : 0) || \
+          ((unsigned)(p) & 0xf8000000U) == 0x90000000U) ? 1 : 0) || \
+          ((unsigned)(p) & 0xff000000U) == 0xc0000000U) ? 1 : 0) || \
+          ((unsigned)(p) & 0xff800000U) == 0xc1000000U) ? 1 : 0) || \
+          ((unsigned)(p) & 0xf8000000U) == 0xd0000000U) ? 1 : 0) || \
+          ((unsigned)(p) & 0xffffc000U) == 0xe0000000U) ? 1 : 0)) \
+          Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, (line), lbl_804904A0 + (msg), (p)); } while (0)
+static inline float VEC3Sq(const Vec3d *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+static inline void VEC3ScaleInPlace(Vec3d *v, float s)
+{
+    v->x *= s; v->y *= s; v->z *= s;
+}
 static inline Vec3d VEC3Norm_impl(Vec3d v)
 {
     float len;
