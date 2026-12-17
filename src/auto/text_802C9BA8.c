@@ -58,6 +58,10 @@ typedef struct {
     void *f810;
 } MapCtx;
 
+typedef struct { void *f0; } obj_t;
+static inline void dt_v18(obj_t *o, void *out) { ((void (*)(obj_t *, void *))(*(void ***)o)[6])(o, out); }
+static inline void dt_v0c(obj_t *o, int a) { ((void (*)(obj_t *, int))(*(void ***)o)[3])(o, a); }
+
 static inline void VSub(Vec3 *dst, const Vec3 *a, const Vec3 *b)
 {
     dst->x = a->x - b->x;
