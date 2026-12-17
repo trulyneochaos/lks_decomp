@@ -58,30 +58,25 @@ extern char lbl_80312284_s24[];
 static inline int nw4rDbCheckPtrG3D(const void *ptr)
 {
     unsigned int v = (unsigned int)ptr;
-    int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r5 = 1;
+    int ok0 = 1, ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1;
 
-    do {
-        if ((v & 0xff000000u) != 0x80000000u) {
-            if ((v & 0xff800000u) != 0x81000000u) break;
-        }
-        r10 = 0;
-    } while (0);
-    if (r10 && (v & 0xf8000000u) != 0x70000000u) {
-        r9 = 0;
+    if (((v & 0xff000000u) + 0x80000000u) != 0) {
+        if (((v & 0xff800000u) + 0x7f000000u) != 0)
+            goto done;
     }
-    if (r9 && (v & 0xff000000u) != 0x40000000u) {
-        r8 = 0;
-    }
-    if (r8 && (v & 0xff800000u) != 0x3f000000u) {
-        r7 = 0;
-    }
-    if (r7 && (v & 0xf8000000u) != 0x30000000u) {
-        r6 = 0;
-    }
-    if (r6 && (v & 0x20000000u) != 0x0) {
-        r5 = 0;
-    }
-    return r5;
+    ok0 = 0;
+done:
+    if (ok0 && (v & 0xf8000000u) != 0x70000000u)
+        ok1 = 0;
+    if (ok1 && (v & 0xff000000u) != 0x40000000u)
+        ok2 = 0;
+    if (ok2 && (v & 0xff800000u) != 0x3f000000u)
+        ok3 = 0;
+    if (ok3 && (v & 0xf8000000u) != 0x30000000u)
+        ok4 = 0;
+    if (ok4 && (v & 0xffffc000u) != 0x20000000u)
+        ok5 = 0;
+    return ok5;
 }
 
 static inline void *AssertMtxG3D(void *p, int n)
