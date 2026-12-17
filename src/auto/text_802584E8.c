@@ -76,12 +76,15 @@ static inline void set_state22(char *o, unsigned short v)
 
 static inline int has_handle(char *o)
 {
-    if (*(int *)(o + 0x5ec) == 0) return 0;
-    {
-        int (*fp)(void *) = *(int (**)(void *))((char *)*(int **)(o + 0xc) + 0x98);
-        if (fp(o + 0xc) != 0) return 0;
+    int (*fp)(void *);
+
+    if (*(int *)(o + 0x5ec) != 0) {
+        fp = *(int (**)(void *))((char *)*(int **)(o + 0xc) + 0x98);
+        if (fp(o + 0xc) == 0 && fn_801227F8((void **)(o + 0x38)) != 0) {
+            return 1;
+        }
     }
-    return fn_801227F8((void **)(o + 0x38)) != 0;
+    return 0;
 }
 
 static inline void clear_lock(char *o, int v)
