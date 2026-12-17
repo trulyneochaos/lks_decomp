@@ -52,6 +52,4 @@ typedef struct
     unsigned char pad[0x18];
     void *vtable;
 } Child;
-
-extern void (*lbl_8048F6D4[])(void);
 #pragma pop
