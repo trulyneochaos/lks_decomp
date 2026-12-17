@@ -45,16 +45,36 @@ typedef struct {
 } Ent006C;
 
 typedef struct {
-    Mtx mtx;          /* 0x00 */
-    Vec3 out;         /* 0x30 */
-    Vec3 unk3c;       /* 0x3c */
-    void *unk4c;      /* 0x4c */
-    void *obj;        /* 0x50 */
-    Ite *item;        /* 0x54 */
-    Mtx in;           /* 0x58 */
-    char pad88[0x4];
-    Vec3 unk74;       /* 0x74 */
+    char pad0[0xc];
+    void *unk0c;      /* 0x0c */
+    void *obj;        /* 0x10 */
+    void *unk14;      /* 0x14 */
 } Slot;
+
+typedef struct {
+    Mtx mtx;          /* 0x00 */
+    Mtx mtx2;         /* 0x30 */
+    Mtx mtx3;         /* 0x60 */
+    char pad90[0x10];
+    int unkA0;        /* 0xa0 */
+    int unkB0;        /* 0xb0 */
+    int unkC0;        /* 0xc0 */
+    char padD0[0x10];
+    void *unkE0;
+} Ent800A4960;
+
+typedef struct {
+    Mtx mtx;          /* 0x00 */
+    Mtx mtx2;         /* 0x30 */
+    char pad60[0x40];
+    void *unkA0;
+} Obj800A4960;
+
+typedef struct {
+    Vec3 a;           /* 0x00 */
+    Vec3 b;           /* 0x0c */
+    int c;            /* 0x18 */
+} Res800A4960;
 
 typedef struct {
     char pad0[8];
