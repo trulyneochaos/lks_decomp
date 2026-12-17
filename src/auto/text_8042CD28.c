@@ -3384,6 +3384,89 @@ extern THPHuffmanTab* Vdchuff;
 extern THPHuffmanTab* Yachuff;
 extern THPHuffmanTab* Uachuff;
 extern THPHuffmanTab* Vachuff;
+extern void __dcbz(void *, int);
+static inline u32 __THPNextWord(THPFileInfo *info)
+{
+    info->c += 4;
+    info->currByte = *(u32 *)info->c;
+    return info->currByte;
+}
+static inline int __THPDecodeSym(THPFileInfo *info, THPHuffmanTab *tab)
+{
+    u32 cnt = info->cnt;
+    u32 cur = info->currByte;
+    int idx, code, len, sym;
+    if (cnt <= 0x1c) {
+        idx = (cur << (cnt + 4)) >> 27;
+        sym = tab->quick[idx];
+        if (sym != 0xff) {
+            info->cnt = cnt + tab->increment[idx];
+            return sym;
+        }
+        code = idx;
+        cnt += 5;
+    } else if (cnt == 0x21) {
+        cur = __THPNextWord(info);
+        idx = cur >> 27;
+        sym = tab->quick[idx];
+        if (sym != 0xff) {
+            info->cnt = tab->increment[idx] + 1;
+            return sym;
+        }
+        code = idx;
+        cnt = 6;
+    } else if (cnt == 0x20) {
+        u32 hi = (cur << 4) & 0x1f;
+        cur = __THPNextWord(info);
+        idx = hi | (cur >> 28);
+        sym = tab->quick[idx];
+        info->cnt = tab->increment[idx];
+        if (sym != 0xff)
+            return sym;
+        code = idx;
+        cnt = 5;
+    } else {
+        idx = (cur << (cnt + 4)) >> 27;
+        sym = tab->quick[idx];
+        info->cnt = cnt + tab->increment[idx];
+        if (sym != 0xff && info->cnt <= 0x21)
+            return sym;
+        code = idx;
+        cnt += 5;
+    }
+    len = 5;
+    do {
+        if (cnt == 0x21) {
+            cur = __THPNextWord(info);
+            cnt = 1;
+        }
+        code = (code << 1) | ((cur >> (32 - cnt)) & 1);
+        cnt++;
+        len++;
+    } while (code > tab->maxCode[len]);
+    info->cnt = cnt;
+    return tab->Vij[tab->valPtr[len] + code];
+}
+static inline int __THPGetBits(THPFileInfo *info, int n)
+{
+    u32 cnt = info->cnt;
+    u32 cur = info->currByte;
+    int avail = 0x21 - cnt;
+    u32 v;
+    if (n > avail) {
+        u32 next = *(u32 *)(info->c += 4);
+        info->currByte = next;
+        v = (cur << (cnt - 1)) + (next >> avail);
+        info->cnt = n - avail + 1;
+    } else {
+        v = cur << (cnt - 1);
+        info->cnt = cnt + n;
+    }
+    v >>= 32 - n;
+    if (__cntlzw((s16)v) > 32 - n)
+        v += (-1 << n) + 1;
+    return (s16)v;
+}
 void __THPPrepBitStream(void)
 {
     int i, j, k;
@@ -3585,6 +3668,53 @@ void __THPHuffDecodeDCTCompY(THPFileInfo *info, s16 *dst)
     }
     info->components[0].predDC += val;
     dst[0] = info->components[0].predDC;
+    for (k = 1; k < 64; k++) {
+        sym = yac[(cur << (cnt + 4)) >> 27];
+        if ((sym & 0xf) == 0) {
+            if (sym == 0xf)
+                k += 0xf;
+            continue;
+        }
+        k += sym >> 4;
+        dst[__THPJpegNaturalOrder_80495928[k]] = sym & 0xf;
+    }
+    info->cnt = cnt;
+    info->currByte = cur;
+}
+
+void __THPHuffDecodeDCTCompV(THPFileInfo *info, s16 *dst)
+{
+    u8 *ydc = (u8 *)Vdchuff;
+    u8 *yac = (u8 *)Vachuff;
+    u32 cnt = info->cnt;
+    u32 cur = info->currByte;
+    int sym, k, code, len, val;
+    int i;
+
+    for (i = 0; i < 0x80 / 4; i++)
+        ((u32 *)dst)[i] = 0;
+    code = (cur << (cnt + 4)) >> 27;
+    if (cnt <= 0x1c && ydc[code] != 0xff) {
+        sym = ydc[code];
+        cnt += ydc[0x20 + code];
+    } else {
+        len = 5;
+        code = 0;
+        sym = 0;
+        cnt += 5;
+        while (code > *(int *)(ydc + 0x58 + (len - 5) * 4))
+            len++;
+        sym = ((u8 *)*(int *)(ydc + 0x8c + len * 4))[*(int *)(ydc + 0x40) + code];
+    }
+    val = 0;
+    if (sym != 0) {
+        val = (cur << (cnt - 1)) >> (32 - sym);
+        cnt += sym;
+        if (__cntlzw((s16)val) <= 32 - sym)
+            val += (-1 << sym) + 1;
+    }
+    info->components[2].predDC += val;
+    dst[0] = info->components[2].predDC;
     for (k = 1; k < 64; k++) {
         sym = yac[(cur << (cnt + 4)) >> 27];
         if ((sym & 0xf) == 0) {
