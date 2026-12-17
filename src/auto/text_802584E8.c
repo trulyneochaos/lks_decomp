@@ -74,6 +74,31 @@ static inline void set_state22(char *o, unsigned short v)
     }
 }
 
+static inline int has_handle(char *o)
+{
+    if (*(int *)(o + 0x5ec) == 0) return 0;
+    {
+        int (*fp)(void *) = *(int (**)(void *))((char *)*(int **)(o + 0xc) + 0x98);
+        if (fp(o + 0xc) != 0) return 0;
+    }
+    return fn_801227F8((void **)(o + 0x38)) != 0;
+}
+
+static inline void clear_lock(char *o, int v)
+{
+    *(unsigned char *)(o + 0x570) = 0;
+    *(int *)(o + 0x248) = -1;
+    fn_80346198(o + 0x5d8, v);
+}
+
+static inline int bg_check(char *o)
+{
+    if (fn_800B4654(fn_800AEE70(), *(int *)(o + 0x214)) != 0) {
+        return fn_80231408(o + 0x5ec) != 0;
+    }
+    return 0;
+}
+
 #pragma cplusplus on
 extern "C" void fn_802584E8(char *self)
 {
