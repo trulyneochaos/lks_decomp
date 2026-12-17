@@ -18,31 +18,13 @@ static inline int fn_8034A6D4_ptrok(unsigned int v)
 {
     int ok1 = 1, ok2 = 1, ok3 = 1, ok4 = 1, ok5 = 1, ok6 = 1;
 
-    if (((v & 0xff000000u) + 0x80000000u) == 0) goto c2;
-    if (((v & 0xff800000u) + 0x7f000000u) == 0) goto c2;
-    ok6 = 0;
-c2:
-    if (ok6) goto c3;
-    if (((v & 0xf8000000u) + 0x70000000u) == 0) goto c3;
-    ok5 = 0;
-c3:
-    if (ok5) goto c4;
-    if (((v & 0xff000000u) + 0x40000000u) == 0) goto c4;
-    ok4 = 0;
-c4:
-    if (ok4) goto c5;
-    if (((v & 0xff800000u) + 0x3f000000u) == 0) goto c5;
-    ok3 = 0;
-c5:
-    if (ok3) goto c6;
-    if (((v & 0xf8000000u) + 0x30000000u) == 0) goto c6;
-    ok2 = 0;
-c6:
-    if (ok2) goto c7;
-    if (((v & 0xffffc000u) + 0x20000000u) == 0) goto c7;
-    ok1 = 0;
-c7:
-    return (ok1 != 0);
+    if (((v & 0xff000000u) + 0x80000000u) != 0 && ((v & 0xff800000u) + 0x7f000000u) != 0) ok6 = 0;
+    if (!ok6 && ((v & 0xf8000000u) + 0x70000000u) != 0) ok5 = 0;
+    if (!ok5 && ((v & 0xff000000u) + 0x40000000u) != 0) ok4 = 0;
+    if (!ok4 && ((v & 0xff800000u) + 0x3f000000u) != 0) ok3 = 0;
+    if (!ok3 && ((v & 0xf8000000u) + 0x30000000u) != 0) ok2 = 0;
+    if (!ok2 && ((v & 0xffffc000u) + 0x20000000u) != 0) ok1 = 0;
+    return ok1;
 }
 
 #define CYL_ASSERT(line, ptr, off) \
