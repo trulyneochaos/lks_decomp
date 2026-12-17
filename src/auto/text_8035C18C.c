@@ -3,6 +3,38 @@
 
 typedef struct { float x, y, z; } Vec;
 
+extern float FrSqrt__Q24nw4r4mathFf(float);
+
+static inline void VEC3Cross(Vec *out, const Vec *a, const Vec *b)
+{
+    out->x = a->y * b->z - a->z * b->y;
+    out->y = a->z * b->x - a->x * b->z;
+    out->z = a->x * b->y - a->y * b->x;
+}
+
+static inline float VEC3LenSq(const Vec *v)
+{
+    return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+static inline void VEC3Sub(Vec *out, const Vec *a, const Vec *b)
+{
+    out->x = a->x - b->x;
+    out->y = a->y - b->y;
+    out->z = a->z - b->z;
+}
+
+static inline void VEC3Norm(Vec *v)
+{
+    float sq = VEC3LenSq(v);
+    if (sq >= 4.0f) {
+        float s = FrSqrt__Q24nw4r4mathFf(sq);
+        v->x *= s;
+        v->y *= s;
+        v->z *= s;
+    }
+}
+
 static inline int nw4rDbCheckPtr(const void *ptr)
 {
     unsigned int v = (unsigned int)ptr;
