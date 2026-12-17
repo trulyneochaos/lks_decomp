@@ -11,7 +11,100 @@ extern int fn_8038BDB4(Vec4 *out, float a, char *b, float *c, int d, int *e);
 extern void _savegpr_27();
 extern void _restgpr_27();
 #pragma use_lmw_stmw on
-static int cond1, cond2, cond3, cond4, cond5, cond6, cond7;
+#pragma inline_max_size 255
+static inline void NW4R_PTR_CHECK(unsigned int a, int line, const char *msg, unsigned int val)
+{
+    int r10 = 1;
+    int r9 = 1;
+    int r8 = 1;
+    int r7 = 1;
+    int r6 = 1;
+    int r5 = 1;
+    if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
+        goto chk2;
+    r10 = 0;
+chk2:
+    if (r10 != 0)
+        goto chk3;
+    if ((a & 0xF8000000) == 0x90000000u)
+        goto chk3;
+    r9 = 0;
+chk3:
+    if (r9 != 0)
+        goto chk4;
+    if ((a & 0xFF000000) == 0xC0000000u)
+        goto chk4;
+    r8 = 0;
+chk4:
+    if (r8 != 0)
+        goto chk5;
+    if ((a & 0xFF800000) == 0xC1000000u)
+        goto chk5;
+    r7 = 0;
+chk5:
+    if (r7 != 0)
+        goto chk6;
+    if ((a & 0xF8000000) == 0xD0000000u)
+        goto chk6;
+    r6 = 0;
+chk6:
+    if (r6 != 0)
+        goto chk7;
+    if ((a & 0xFFFFC000) == 0xE0000000u)
+        goto chk7;
+    r5 = 0;
+chk7:
+    if (r5 != 0)
+        return;
+    Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, line, msg, val);
+}
+static inline void NW4R_PTR_CHECK2(char *file, int line, const char *msg, unsigned int a, unsigned int val)
+{
+    int r10 = 1;
+    int r9 = 1;
+    int r8 = 1;
+    int r7 = 1;
+    int r6 = 1;
+    int r5 = 1;
+    int r4 = 1;
+    if ((a & 0xFF000000) == 0x80000000u || (a & 0xFF800000) == 0x81000000u)
+        goto j2;
+    r10 = 0;
+j2:
+    if (r10 != 0)
+        goto j3;
+    if ((a & 0xF8000000) == 0x90000000u)
+        goto j3;
+    r9 = 0;
+j3:
+    if (r9 != 0)
+        goto j4;
+    if ((a & 0xFF000000) == 0xC0000000u)
+        goto j4;
+    r8 = 0;
+j4:
+    if (r8 != 0)
+        goto j5;
+    if ((a & 0xFF800000) == 0xC1000000u)
+        goto j5;
+    r7 = 0;
+j5:
+    if (r7 != 0)
+        goto j6;
+    if ((a & 0xF8000000) == 0xD0000000u)
+        goto j6;
+    r6 = 0;
+j6:
+    if (r6 != 0)
+        goto j7;
+    if ((a & 0xFFFFC000) == 0xE0000000u)
+        goto j7;
+    r5 = 0;
+j7:
+    if (r5 != 0)
+        return;
+    Panic__Q24nw4r2dbFPCciPCce(file, line, msg, val);
+}
 
 void fn_8038E298(Vec4 *out, char *a, unsigned int c, int d, float f)
 {
