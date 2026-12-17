@@ -15,6 +15,7 @@ extern void fn_80137BDC(void *, void *, char);
 extern void fn_801380A4(void *, int, void *);
 extern void OSReport(const char *, ...);
 extern char lbl_804671BE[];
+extern void fn_8013810C(char *, void *, unsigned short, int *, int);
 
 typedef struct {
     short id;
