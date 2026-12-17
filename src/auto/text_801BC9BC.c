@@ -89,7 +89,6 @@ void fn_801BC9BC(char *self, V4 *arg, const V3 *pos, float f26)
                         idx = (unsigned int)((char *)v + 0x3f0);
                         if (idx & 3)
                             Panic__Q24nw4r2dbFPCciPCce(lbl_80497F78, 0x1d1, lbl_80497F58);
-                        unsigned int tmp[2];
                         tmp[0] = idx;
                         tmp[1] = b[i];
                         fn_8033560C(tmp, 0, tmp + 1);
