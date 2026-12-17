@@ -19,6 +19,17 @@ void fn_80365D00(unsigned int flags, unsigned char *curve, int target, int idx,
 
 // --- auto/text_80366F14.c
 #pragma push
+#pragma push
+#pragma use_lmw_stmw off
+void fn_80366F14(int key, int *a, int *b, int *c, int *d, int *e)
+{
+    *a = 0;
+    *b = 0;
+    *c = 0;
+    *d = 0;
+    *e = 0;
+}
+#pragma pop
 static inline int fn_80366F14_IsValid(unsigned int p)
 {
     int f, e, d, c, b, a;
