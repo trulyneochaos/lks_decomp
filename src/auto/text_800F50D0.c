@@ -38,6 +38,7 @@ extern void OSReport(const char *, ...);
 extern void sprintf(char *, const char *, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_80465228[];
+extern char lbl_80465184[];
 extern char lbl_804651CC[];
 extern char lbl_80465210[];
 extern char lbl_8049C0BA[];
@@ -69,8 +70,8 @@ void fn_800F50D0(char *self)
     unsigned int mm;
     char *g;
     int flag;
-    unsigned int q[6];
-    unsigned int s[6];
+    Pair q[3];
+    Pair s[3];
     int k;
     int r;
 
@@ -96,6 +97,7 @@ void fn_800F50D0(char *self)
                         id = fn_802393F8((int)fn_8005FE94(0) + 0x35de4, 0);
                         mgr = (char *)fn_802CC0A0();
                         fn_802E86C4((void *)0x18, mgr + 0x2dc, id);
+                        memcpy(q, lbl_804651CC, 0x18);
                         sel = *(int *)(self + 0x2c);
                         if ((unsigned int)sel <= 6) {
                             switch (sel) {
@@ -133,27 +135,18 @@ void fn_800F50D0(char *self)
                                 OSReport(lbl_80465228 + 0x25c, buf, w, sel);
                             }
                         }
-                        k = 0;
-                        do {
-                            q[k] = *(unsigned int *)(lbl_804651CC + k * 4);
-                            k++;
-                        } while (k < 6);
-                        k = 0;
-                        do {
-                            s[k] = *(unsigned int *)(lbl_80465210 + k * 4);
-                            k++;
-                        } while (k < 6);
-                        for (k = 0; k < 6; k++) {
+                        memcpy(s, lbl_80465210, 0x18);
+                        for (k = 0; k < 3; k++) {
                             if (flag == 0) {
-                                if (sel == k) {
-                                    fn_800FB748(texobj, (char *)q[k], 1);
-                                    if (s[k] != 0) {
-                                        fn_800FB748(texobj, (char *)s[k], 1);
+                                if (sel == k * 2) {
+                                    fn_800FB748(texobj, q[k].a, 1);
+                                    if (s[k].a != 0) {
+                                        fn_800FB748(texobj, s[k].a, 1);
                                     }
                                 } else {
-                                    fn_800FB748(texobj, (char *)q[k], 0);
-                                    if (s[k] != 0) {
-                                        fn_800FB748(texobj, (char *)s[k], 0);
+                                    fn_800FB748(texobj, q[k].a, 0);
+                                    if (s[k].a != 0) {
+                                        fn_800FB748(texobj, s[k].a, 0);
                                     }
                                 }
                             }
