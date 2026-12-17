@@ -16,8 +16,6 @@ struct CtorEntry {
     CtorEntry();
     ~CtorEntry();
 };
-CtorEntry::CtorEntry() {}
-CtorEntry::~CtorEntry() {}
 
 struct FCD0Node {
     int unk0;
@@ -47,12 +45,12 @@ extern "C" void fn_8010FCD0(FCD0Mgr *self, void *heap, unsigned int count)
     } else {
         self->array = 0;
     }
+    n = (int)self->count;
+    node = self->array;
     self->unk_c = 0;
     self->unk_8 = 0;
     self->tail = 0;
     self->head = 0;
-    n = (int)self->count;
-    node = self->array;
     for (i = 0; (int)i < n; i++) {
         if (self->tail == 0) {
             self->tail = node;
