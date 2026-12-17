@@ -80,7 +80,7 @@ int fn_80282194(char *self, char *name)
     char *src;
     char *s;
 
-    if (self[0x1d8]) {
+    if (self[0x1d8] != 0) {
         r = NANDClose(self + 0x14c);
         if (r != 0)
             Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0xaa, lbl_8047BA5C + 0x19, r);
@@ -88,13 +88,12 @@ int fn_80282194(char *self, char *name)
         Shutdown__Q34nw4r3snd12SoundArchiveFv(self);
     }
     r = NANDOpen2(name, self + 0x14c, 1);
-    if (r) {
+    if (r != 0) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x58, lbl_8047BA5C + 0x3a, r);
         return 0;
     }
     self[0x1d8] = 1;
-    r = fn_80282744(self);
-    if (!r) {
+    if (fn_80282744(self) == 0) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x61, lbl_8047BA5C + 0x4f);
         return 0;
     }
@@ -328,14 +327,16 @@ int fn_80282A6C(void *self, int param_2, int param_3)
 {
     char *p = (char *)self;
     unsigned int total;
+    unsigned int pos;
     int result;
 
     if (param_2 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047BA5C, 0x199, lbl_8047BA5C + 0x22f);
     }
+    pos = *(unsigned int *)(p + 0x18);
     total = *(unsigned int *)(p + 0x170) + *(unsigned int *)(p + 0x174);
-    if (*(int *)(p + 0x18) + param_3 < total) {
-        param_3 = ((total - *(int *)(p + 0x18)) + 0x1f) & ~0x1f;
+    if (pos + param_3 > total) {
+        param_3 = ((total - pos) + 0x1f) & ~0x1f;
     }
     result = Read__Q34nw4r2ut14NandFileStreamFPvUl(p, param_2, param_3);
     DCStoreRange(param_2, param_3);
