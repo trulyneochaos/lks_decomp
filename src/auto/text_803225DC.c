@@ -66,6 +66,13 @@ static inline float *fn_803262D4(void)
     return (float *)(lbl_804E5240 + 4);
 }
 
+static inline float *GetLightObjDir(int idx)
+{
+    if (idx < 0 || idx >= 0x80)
+        return 0;
+    return (float *)(lbl_804E2814 + idx * 0x44 + 0x2c);
+}
+
 void fn_803225DC(float *mtx, int idx, int dir)
 {
     float v[3];
