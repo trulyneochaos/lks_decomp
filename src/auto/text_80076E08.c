@@ -9,6 +9,7 @@ typedef float f32;
 typedef double f64;
 
 extern char lbl_8045F69C[];
+extern double lbl_80558960[];
 extern const int lbl_8045F54C[];
 extern int OSReport(const char *, ...);
 extern void exit(int);
@@ -85,20 +86,21 @@ int fn_80076E08(Machine *self, Var *arg)
 {
     Var a, b, t;
     int res;
+    int op = arg->v.i;
 
-    if (self->sp > (char *)(self->base + *(int *)((char *)self->unk18 + 8) * 2)) {
+    if (self->sp > (char *)self->base + *(int *)((char *)self->unk18 + 8) * 8) {
         vm_error(self, lbl_8045F69C + 0xdd);
     }
     pop_zero(self, &a, &b);
-    if (self->sp > (char *)(self->base + *(int *)((char *)self->unk18 + 8) * 2)) {
+    if (self->sp > (char *)self->base + *(int *)((char *)self->unk18 + 8) * 8) {
         vm_error(self, lbl_8045F69C + 0xdd);
     }
     pop_zero(self, &a, &b);
     pop_zero(self, &a, &b);
 
-    res = 0;
     if (a.type == 0) {
-        switch (arg->v.i) {
+        res = 0;
+        switch (op) {
         case 0: res = a.v.i < b.v.i; break;
         case 1: res = a.v.i <= b.v.i; break;
         case 2: res = a.v.i > b.v.i; break;
@@ -106,10 +108,11 @@ int fn_80076E08(Machine *self, Var *arg)
         case 4: res = a.v.i == b.v.i; break;
         case 5: res = a.v.i != b.v.i; break;
         case 6: res = a.v.i && b.v.i; break;
-        case 7: res = !a.v.i || b.v.i; break;
+        case 7: res = !a.v.i && b.v.i; break;
         }
     } else if (a.type == 1) {
-        switch (arg->v.i) {
+        res = 0;
+        switch (op) {
         case 0: res = a.v.f > b.v.f; break;
         case 1: res = a.v.f >= b.v.f; break;
         case 2: res = a.v.f < b.v.f; break;
