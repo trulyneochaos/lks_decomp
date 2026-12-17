@@ -4,7 +4,7 @@
 #pragma cplusplus on
 class SelfObj {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void v1();
     virtual void *v4(int); virtual void *v5(int); virtual void *v6(void *);
 };
 #pragma cplusplus off
@@ -31,7 +31,8 @@ extern void fn_803583A0(float *, float *);
 extern void fn_80192B14(float *, float *);
 extern void fn_8007F50C(float *, float *, float *);
 extern float *fn_80358368(float *, float *, float *, float);
-void fn_80357D74(char *self, char *arg, int count, int flag, int a, int b)
+#pragma cplusplus on
+extern "C" void fn_80357D74(char *self, char *arg, int count, int flag, int a, int b)
 {
     unsigned int p = (unsigned int)arg;
     int ok6 = 1, ok5 = 1, ok4 = 1, ok3 = 1, ok2 = 1, ok1 = 1;
@@ -61,11 +62,11 @@ void fn_80357D74(char *self, char *arg, int count, int flag, int a, int b)
     if (!ok6)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80490014, 0x236, lbl_80490014 + 0xf5, arg);
     group = *(char **)arg;
-    obj = fn_80350E5C(*(void **)(group + 0x24));
-    context = ((void *(*)(void *, void *))(*(void ** volatile *)self)[6])(self, group);
+    obj = (char *)fn_80350E5C(*(void **)(group + 0x24));
+    context = ((SelfObj *)self)->v6(group);
     reverse = fn_80357848(self, obj);
-    first = ((void *(*)(void *, int))(*(void ** volatile *)self)[4])(self, reverse);
-    next = ((void *(*)(void *, int))(*(void ** volatile *)self)[5])(self, reverse);
+    first = (char *(*)(char *))((SelfObj *)self)->v4(reverse);
+    next = (char *(*)(char *, char *))((SelfObj *)self)->v5(reverse);
     scale = lbl_8055EB00 * *(signed char *)(obj + 0xa9);
     base = fn_80358320(*(char **)arg);
     if (!base)
