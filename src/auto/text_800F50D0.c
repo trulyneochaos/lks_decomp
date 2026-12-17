@@ -6,7 +6,7 @@ typedef struct {
 } Quad;
 
 typedef struct {
-    int a, b;
+    char *a, *b;
 } Pair;
 
 extern unsigned int fn_800A2254(void);
@@ -50,7 +50,7 @@ void fn_800F50D0(char *self)
 {
     int i;
     int off;
-    int n;
+    unsigned int n;
     char *p;
     int h;
     int sel;
@@ -62,22 +62,25 @@ void fn_800F50D0(char *self)
     int *im;
     int v;
     unsigned short id;
-    int fmt;
+    unsigned int fmt;
     void *a;
     unsigned int w;
     unsigned int ht;
     unsigned int mm;
     char *g;
     int flag;
+    unsigned int q[6];
+    unsigned int s[6];
+    int k;
+    int r;
 
     off = 0;
-    flag = 1;
     for (i = 0; i < 0x13; i++) {
         p = self + off;
         h = *(int *)(p + 0x48);
         if (h != 0 && *(int *)(h + 0x80) == 3) {
             n = fn_800A2254();
-            if ((unsigned int)n > 0x14000u) {
+            if (n > 0x14000u) {
                 OSReport(lbl_80465228 + 0x145, lbl_80465228 + 0x79, 0x453, lbl_8049C0BA,
                          n, 0x14000);
             } else {
@@ -105,39 +108,65 @@ void fn_800F50D0(char *self)
                             case 6: sprintf(buf, lbl_80465228 + 0x1ff); break;
                             }
                         }
-                        h = (int)fn_80337AA0(&v, buf);
-                        if (h == 0) {
+                        r = (int)fn_80337AA0(&arr[0], buf);
+                        if (r == 0) {
                             Panic__Q24nw4r2dbFPCciPCce(lbl_80497136, 0x26d, lbl_8049711C,
                                                        &lbl_80554F0C, &lbl_80555774);
-                        }
-                        fn_80317F38(arr, im, *(int *)(h + 0xc));
-                        if (arr[0] != 0) {
-                            texobj = (int *)fn_80317A24(arr);
-                            fn_80333878(&texobj, 0);
-                            t = (int *)fn_800F2C74(self, 0);
-                            if (t != 0) {
-                                fmt = GXGetTexObjFmt(t);
-                                a = (void *)fn_803C2248(t);
-                                w = GXGetTexObjWidth(t);
-                                ht = GXGetTexObjHeight(t);
-                                mm = GXGetTexObjMipMap(t);
-                                GXInitTexObj((void *)v, (int)a, w, ht, fmt, mm, 0);
-                                fn_80333470(&texobj, 0);
-                            } else {
-                                OSReport(lbl_80465228 + 0x20b, buf, w, sel);
-                            }
                         } else {
-                            OSReport(lbl_80465228 + 0x25c, buf, w, sel);
+                            fn_80317F38(arr, im, *(int *)(r + 0xc));
+                            if (arr[0] != 0) {
+                                texobj = (int *)fn_80317A24(arr);
+                                t = (int *)fn_80333878(&texobj, 0);
+                                t = (int *)fn_800F2C74(self, 0);
+                                if (t != 0) {
+                                    fmt = GXGetTexObjFmt(t);
+                                    a = (void *)fn_803C2248(t);
+                                    w = GXGetTexObjWidth(t);
+                                    ht = GXGetTexObjHeight(t);
+                                    mm = GXGetTexObjMipMap(t);
+                                    GXInitTexObj((void *)0xc, (int)a, w, ht, fmt, mm, 0);
+                                    fn_80333470(&texobj, 0);
+                                } else {
+                                    OSReport(lbl_80465228 + 0x20b, buf, w, sel);
+                                }
+                            } else {
+                                OSReport(lbl_80465228 + 0x25c, buf, w, sel);
+                            }
                         }
-                    }
-                    if (sel == 0) {
-                        fn_800FB748(p, lbl_80465228 + 0x2b7, 0);
-                        fn_800FB748(p, lbl_80465228 + 0x2c1, 0);
-                        fn_800FB748(p, lbl_80465228 + 0x2c7, 1);
-                    } else {
-                        fn_800FB748(p, lbl_80465228 + 0x2b7, 1);
-                        fn_800FB748(p, lbl_80465228 + 0x2c1, 1);
-                        fn_800FB748(p, lbl_80465228 + 0x2c7, 0);
+                        k = 0;
+                        do {
+                            q[k] = *(unsigned int *)(lbl_804651CC + k * 4);
+                            k++;
+                        } while (k < 6);
+                        k = 0;
+                        do {
+                            s[k] = *(unsigned int *)(lbl_80465210 + k * 4);
+                            k++;
+                        } while (k < 6);
+                        for (k = 0; k < 6; k++) {
+                            if (flag == 0) {
+                                if (sel == k) {
+                                    fn_800FB748(texobj, (char *)q[k], 1);
+                                    if (s[k] != 0) {
+                                        fn_800FB748(texobj, (char *)s[k], 1);
+                                    }
+                                } else {
+                                    fn_800FB748(texobj, (char *)q[k], 0);
+                                    if (s[k] != 0) {
+                                        fn_800FB748(texobj, (char *)s[k], 0);
+                                    }
+                                }
+                            }
+                        }
+                        if (flag == 0) {
+                            fn_800FB748(texobj, lbl_80465228 + 0x2b7, 0);
+                            fn_800FB748(texobj, lbl_80465228 + 0x2c1, 0);
+                            fn_800FB748(texobj, lbl_80465228 + 0x2c7, 1);
+                        } else {
+                            fn_800FB748(texobj, lbl_80465228 + 0x2b7, 1);
+                            fn_800FB748(texobj, lbl_80465228 + 0x2c1, 1);
+                            fn_800FB748(texobj, lbl_80465228 + 0x2c7, 0);
+                        }
                     }
                 } else {
                     OSReport(lbl_80465228 + 0x2cd, i, h);
@@ -146,6 +175,7 @@ void fn_800F50D0(char *self)
         }
         off += 0x4c;
     }
+    flag = 1;
     off = 0;
     for (i = 0; i < 0x13; i++) {
         p = self + off;
@@ -156,11 +186,13 @@ void fn_800F50D0(char *self)
                 *(int *)(p + 0x48) = 0;
             } else if (*(int *)(h + 0x80) == 0) {
                 *(int *)(p + 0x48) = 0;
+            } else {
+                flag = 0;
             }
         }
         off += 0x4c;
     }
     g = fn_8008B3B8();
     (*(void (**)(char *))(*(int *)(g + 8) + 0x10))(g);
-    self[0x5a4] = 0;
+    self[0x5a4] = flag;
 }
