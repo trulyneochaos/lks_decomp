@@ -18,9 +18,6 @@ extern "C" char lbl_80499793[];
 extern "C" char lbl_804997C6[];
 extern "C" char lbl_80499747[];
 extern "C" char lbl_80499782[];
-static void *tbl0[] = {
-    (void *)0, (void *)0, (void *)0, (void *)0,
-};
 extern "C" void fn_801C83D4(void); extern "C" void fn_801C83FC(void); extern "C" void fn_801C845C(void);
 extern "C" void fn_801C84A4(void); extern "C" void fn_801C84FC(void); extern "C" void fn_801C8518(void);
 extern "C" void fn_801C8574(void); extern "C" void fn_801C85C0(void); extern "C" void fn_801C86CC(void);
