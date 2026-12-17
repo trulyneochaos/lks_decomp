@@ -16,6 +16,7 @@ typedef struct {
 } S800C3890;
 
 extern char lbl_8046361D[];
+extern void *lbl_80557568;
 extern char lbl_804D8578[];
 extern int lbl_805553F6;
 extern int OSReport();
