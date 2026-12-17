@@ -170,6 +170,41 @@ float fn_80368734(unsigned int flags, float t, float p0, float p1)
     return lbl_8055EB78;
 }
 
+extern void fn_80369750(unsigned int *out, int key, int stride, int a, int b, int upper);
+extern void fn_80369938(unsigned char *dst, const volatile unsigned char *src);
+extern unsigned int fn_80367798(int a, int b, int c, int d);
+#pragma push
+#pragma use_lmw_stmw on
+void fn_80369234(unsigned char *curve, unsigned char *target, unsigned short *out,
+                 unsigned int *out4, int *out8, int *next)
+{
+    int a, b, c, d, e;
+    unsigned short n;
+    unsigned char tmp[4];
+    unsigned short *p;
+    int idx;
+
+    if (((unsigned int)curve & 0xFF000000) != 0x80000000 && ((unsigned int)curve & 0xFF800000) != 0x81000000)
+        if (((unsigned int)curve & 0xF8000000) != 0x90000000)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x676, lbl_80490758 + 0x141, curve);
+    if (((unsigned int)target & 0xFF000000) != 0x80000000 && ((unsigned int)target & 0xFF800000) != 0x81000000)
+        if (((unsigned int)target & 0xF8000000) != 0x90000000)
+            Panic__Q24nw4r2dbFPCciPCce(lbl_80490758, 0x677, lbl_80490758 + 0x338, target);
+    fn_80366F14((int)curve, &a, &b, &c, &d, &e);
+    fn_80365D00(0, 0, 0, 0, 0, 0, 0, 0);
+    p = (unsigned short *)(b + 4);
+    n = *(unsigned short *)b;
+    fn_80369750(out4, 0, 0x10, 0, 0, 0);
+    tmp[0] = 0;
+    tmp[1] = 0;
+    tmp[2] = 0;
+    tmp[3] = 0;
+    *out = 0;
+    *out4 = 0;
+    *next = 0;
+}
+#pragma pop
+
 extern char lbl_804B0C90[];
 extern char lbl_804B0CC6[];
 #pragma push
@@ -236,7 +271,18 @@ void fn_80369750(unsigned int *out, int key, int stride, int a, int b, int upper
 
 // --- auto/text_80369234.c
 #pragma push
-
+static inline int fn_80369234_CheckPtr(unsigned int p)
+{
+    int f, e, d, c, b, a;
+    a = 1; b = 1; c = 1; d = 1; e = 1; f = 1;
+    if (!((p & 0xFF000000) == 0x80000000 || (p & 0xFF800000) == 0x81000000)) f = 0;
+    if (f == 0 && (p & 0xF8000000) != 0x90000000) e = 0;
+    if (e == 0 && (p & 0xFF000000) != 0xC0000000) d = 0;
+    if (d == 0 && (p & 0xFF800000) != 0xC1000000) c = 0;
+    if (c == 0 && (p & 0xF8000000) != 0xD0000000) b = 0;
+    if (b == 0 && (p & 0xFFFFC000) != 0xE0000000) a = 0;
+    return a;
+}
 #pragma pop
 
 // --- auto/text_80369750.c
