@@ -115,11 +115,121 @@ typedef struct {
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_80491604[];
+extern double ceil(double);
 extern float fn_80451410(float);
 extern float lbl_8055EC30;
 extern double lbl_8055EC40;
 extern float lbl_8055EC68;
 extern float lbl_8055EC6C;
+void fn_80372630(ef_particle_Data80372630 *dst, ef_particle_Man80372630 *pm, ef_particle_Res80372630 *pd)
+{
+    int r10 = 1, r9 = 1, r8 = 1, r7 = 1, r6 = 1, r5 = 1, r4;
+    unsigned int p = (unsigned int)pd, q;
+    ef_particle_Data80372630 *pd2 = (ef_particle_Data80372630 *)pd;
+    int i;
+    ef_particle_Data80372630 *src;
+    float f2;
+    unsigned char *base;
+
+    if (((p & 0xFF000000u) + 0x80000000u) != 0) {
+        if (((p & 0xFFFFFE00u) + 0x7F000000u) != 0) goto ok1;
+    }
+    r10 = 0;
+ok1:
+    if (r10 != 0) {
+        if ((p & 0xF8000000u) != 0x70000000u) r9 = 0;
+    }
+    if (r9 != 0) {
+        if ((p & 0xC0800000u) != 0x40000000u) r8 = 0;
+    }
+    if (r8 != 0) {
+        if ((p & 0xFFFFFE00u) != 0x3F000000u) r7 = 0;
+    }
+    if (r7 != 0) {
+        if ((p & 0xF8000000u) != 0x30000000u) r6 = 0;
+    }
+    if (r6 != 0) {
+        if ((p & 0xFFFFC000u) != 0x20000000u) r5 = 0;
+    }
+    if (r5 != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491604, 0x37, lbl_80491604 + 0x10, pd);
+    }
+
+    q = (unsigned int)pm;
+    r4 = 1; r9 = 1; r8 = 1; r7 = 1; r6 = 1; r5 = 1;
+    if (((q & 0xFF000000u) + 0x80000000u) != 0) {
+        if (((q & 0xFFFFFE00u) + 0x7F000000u) != 0) goto ok2;
+    }
+    r9 = 0;
+ok2:
+    if (r9 != 0) {
+        if ((q & 0xF8000000u) != 0x70000000u) r8 = 0;
+    }
+    if (r8 != 0) {
+        if ((q & 0xC0800000u) != 0x40000000u) r7 = 0;
+    }
+    if (r7 != 0) {
+        if ((q & 0xFFFFFE00u) != 0x3F000000u) r6 = 0;
+    }
+    if (r6 != 0) {
+        if ((q & 0xF8000000u) != 0x30000000u) r5 = 0;
+    }
+    if (r5 != 0) {
+        if ((q & 0xFFFFC000u) != 0x20000000u) r4 = 0;
+    }
+    if (r4 != 0) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80491604, 0x38, lbl_80491604 + 0x42, pm);
+    }
+
+    src = pd2;
+    for (i = 0; i < 0x28; i++) {
+        ((unsigned char *)dst)[i] = ((unsigned char *)src)[i];
+    }
+
+    for (i = 0; i < 3; i++) {
+        base = (unsigned char *)pd2;
+        f2 = *(float *)((unsigned char *)pd2 + 0x7c + i * 4);
+        if (*(unsigned char *)(base + 0x79 + i) != 0) {
+            unsigned int seed = ((ef_particle_Man80372630 *)pm)->unk_20->unk_ec;
+            float a, b;
+
+            seed = seed * 0x343fd + 0x269ec3;
+            ((ef_particle_Man80372630 *)pm)->unk_20->unk_ec = seed;
+            a = (float)(seed >> 16);
+            seed = seed * 0x343fd + 0x269ec3;
+            ((ef_particle_Man80372630 *)pm)->unk_20->unk_ec = seed;
+            b = (float)(seed >> 16);
+            f2 = f2 + ((b * (2.0f - 1.0f * (a / 65536.0f))) / 100.0f);
+            f2 = (float)((int)ceil(f2 / 3.1415927f * 128.0f - 0.5f));
+            ((unsigned char *)dst)[0x7a + i] = (unsigned char)f2;
+        }
+    }
+
+    dst->unk_2c = src->unk_2c;
+    dst->unk_30 = src->unk_30;
+    dst->unk_44 = src->unk_44;
+    dst->unk_50 = src->unk_50;
+    dst->unk_54 = src->unk_54;
+    dst->unk_34 = src->unk_34;
+    dst->unk_38 = src->unk_38;
+    dst->unk_48 = src->unk_48;
+    dst->unk_58 = src->unk_58;
+    dst->unk_5c = src->unk_5c;
+    dst->unk_3c = src->unk_3c;
+    dst->unk_40 = src->unk_40;
+    dst->unk_4c = src->unk_4c;
+    dst->unk_60 = src->unk_60;
+    dst->unk_64 = src->unk_64;
+    dst->unk_68 = src->unk_68;
+    dst->unk_6c = src->unk_6c;
+    dst->unk_70 = src->unk_70;
+    dst->unk_74 = src->unk_74;
+    dst->unk_76 = src->unk_76;
+    dst->unk_77 = src->unk_77;
+    dst->unk_78 = src->unk_78;
+    dst->unk_7d = 0;
+}
+
 unsigned char fn_80373714(void *self)
 {
     ef_particle_Emitter *emitter = ((ef_particle_Manager *)self)->unk_24;
