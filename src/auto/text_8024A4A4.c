@@ -26,7 +26,7 @@ extern void fn_8024AC2C(void *);
 extern void fn_80264E90(void *);
 extern void fn_80254828(void *);
 extern void fn_8025A2C0(void *);
-extern void fn_80231884(void *);
+extern float fn_80231884(void *);
 extern const unsigned int lbl_80478468[8];
 extern const unsigned int lbl_80478488[3];
 extern char lbl_80478494[];
