@@ -65,14 +65,13 @@ extern float FrSqrt__Q24nw4r4mathFf(float);
 extern float lbl_8055EB10;
 extern float lbl_8055EB38;
 #define CHK(p, line, off) do { \
-    unsigned a_ = (unsigned)(p); \
     int v4 = 1, v3 = 1, v2 = 1, v1 = 1, v5 = 1, v0 = 1; \
-    if (!((a_ & 0xFF000000) == 0x80000000 || (a_ & 0xFF800000) == 0x81000000)) v0 = 0; \
-    if (!(v0 || (a_ & 0xF8000000) == 0x90000000)) v1 = 0; \
-    if (!(v1 || (a_ & 0xFF000000) == 0xC0000000)) v2 = 0; \
-    if (!(v2 || (a_ & 0xFF800000) == 0xC1000000)) v3 = 0; \
-    if (!(v3 || (a_ & 0xF8000000) == 0xD0000000)) v4 = 0; \
-    if (!(v4 || (a_ & 0xFFFFC000) == 0xE0000000)) v5 = 0; \
+    if (!(((unsigned)(p) & 0xFF000000) == 0x80000000 || ((unsigned)(p) & 0xFF800000) == 0x81000000)) v0 = 0; \
+    if (!(v0 || ((unsigned)(p) & 0xF8000000) == 0x90000000)) v1 = 0; \
+    if (!(v1 || ((unsigned)(p) & 0xFF000000) == 0xC0000000)) v2 = 0; \
+    if (!(v2 || ((unsigned)(p) & 0xFF800000) == 0xC1000000)) v3 = 0; \
+    if (!(v3 || ((unsigned)(p) & 0xF8000000) == 0xD0000000)) v4 = 0; \
+    if (!(v4 || ((unsigned)(p) & 0xFFFFC000) == 0xE0000000)) v5 = 0; \
     if (!v5) Panic__Q24nw4r2dbFPCciPCce(lbl_804902C0, line, lbl_804902C0 + off, p); \
 } while (0)
 extern char lbl_804902C0[];
@@ -397,5 +396,64 @@ void* fn_8035F564(char* self, char* node)
         next = *(char**)(next + offset);
     }
     return next;
+}
+
+char *fn_8035F6A4(char *self, char *a, char *b)
+{
+    float v[3];
+    float t[3];
+    char *q;
+    float sq;
+    CHK(b, 0x48d, 0xde);
+    *(char **)(self + 4) = a;
+    *(char **)self = b;
+    CHK(*(char **)(b + 0x20), 0x492, 0x10f);
+    fn_803717D4(*(char **)(b + 0x20), self + 8);
+    CalcGlobalMtx__Q34nw4r2ef15ParticleManagerFPQ34nw4r4math5MTX34(b, self + 0x38);
+    PSMTXInverse(self + 0x38, self + 0x68);
+    v[0] = *(float *)(self + 0xc);
+    v[1] = *(float *)(self + 0x1c);
+    v[2] = *(float *)(self + 0x2c);
+    mtx34_rotate_vec3(self + 0x68, v, v);
+    sq = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
+    if (sq >= lbl_8055EB38) {
+        float r = FrSqrt__Q24nw4r4mathFf(sq);
+        v[0] *= r; v[1] *= r; v[2] *= r;
+    } else {
+        v[0] = 0; v[1] = lbl_8055EB10; v[2] = 0;
+    }
+    *(float *)(self + 0x98) = v[0];
+    *(float *)(self + 0x9c) = v[1];
+    *(float *)(self + 0xa0) = v[2];
+    t[0] = *(float *)(self + 0x14);
+    t[1] = *(float *)(self + 0x24);
+    t[2] = *(float *)(self + 0x34);
+    PSMTXMultVec(self + 0x68, t, t);
+    *(float *)(self + 0xa4) = t[0];
+    *(float *)(self + 0xa8) = t[1];
+    *(float *)(self + 0xac) = t[2];
+    CHK(*(char **)(b + 0x24), 0x4ac, 0x14c);
+    q = *(char **)(b + 0x24) + 0x9c;
+    CHK(q, 0x4af, 0x188);
+    switch (q[0xae]) {
+    case 5: case 7: {
+        float w[3];
+        w[0] = *(float *)(self + 0x6c);
+        w[1] = *(float *)(self + 0x7c);
+        w[2] = *(float *)(self + 0x8c);
+        sq = w[0]*w[0] + w[1]*w[1] + w[2]*w[2];
+        if (sq >= lbl_8055EB38) {
+            float r = FrSqrt__Q24nw4r4mathFf(sq);
+            w[0] *= r; w[1] *= r; w[2] *= r;
+        } else {
+            w[0] = 0; w[1] = lbl_8055EB10; w[2] = 0;
+        }
+        *(float *)(self + 0xb0) = w[0];
+        *(float *)(self + 0xb4) = w[1];
+        *(float *)(self + 0xb8) = w[2];
+        break;
+    }
+    }
+    return self;
 }
 
