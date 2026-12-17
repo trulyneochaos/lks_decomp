@@ -33,6 +33,7 @@ static inline void vld3(float *o, const float *a)
 {
     ((v2sf *)o)[0] = ((const v2sf *)a)[0];
     ((v2sf *)o)[1] = ((const v2sf *)a)[1];
+    o[2] = a[2];
 }
 
 extern void GXSetColorUpdate(int);
@@ -107,9 +108,7 @@ void fn_802DB000(char *p)
         right.z = 1.0f;
         fn_80058F20(cam, &eye);
         fn_80058E8C(cam, &look);
-        f.x = eye.x - look.x;
-        f.y = eye.y - look.y;
-        f.z = eye.z - look.z;
+        vsub3(&f.x, &eye.x, &look.x);
         PSVECNormalize(&f, &f);
         PSVECCrossProduct(&fwd, &f, &right);
         PSVECCrossProduct(&f, &right, &up);
@@ -155,16 +154,16 @@ void fn_802DB000(char *p)
         for (i = 0; i < 0x80; i++) {
             e = p + i * 0x1c;
             if (*(int *)(e + 8) != 0) {
-                s.x = (*(Vec3 *)(e + 0x18)).x - (*(Vec3 *)(e + 0xc)).x;
-                s.y = (*(Vec3 *)(e + 0x18)).y - (*(Vec3 *)(e + 0xc)).y;
-                s.z = (*(Vec3 *)(e + 0x18)).z - (*(Vec3 *)(e + 0xc)).z;
-                u.x = (*(Vec3 *)(e + 0xc)).x + s.x * sx;
-                u.y = (*(Vec3 *)(e + 0xc)).y + s.y * sx;
-                u.z = (*(Vec3 *)(e + 0xc)).z + s.z * sx;
+                vsub3(&s.x, (float *)(e + 0x18), (float *)(e + 0xc));
+                vscale3(&s.x, &s.x, sx);
+                vadd3(&u.x, &s.x, (float *)(e + 0xc));
                 cc = lbl_804864B8;
                 ((float *)0xCC008000)[0] = *(float *)(e + 0xc);
                 ((float *)0xCC008000)[0] = *(float *)(e + 0x10);
                 ((float *)0xCC008000)[0] = *(float *)(e + 0x14);
+                ((float *)0xCC008000)[0] = u.x;
+                ((float *)0xCC008000)[0] = u.y;
+                ((float *)0xCC008000)[0] = u.z;
                 *(volatile unsigned char *)0xCC008000 = cc[0];
                 *(volatile unsigned char *)0xCC008000 = cc[1];
                 *(volatile unsigned char *)0xCC008000 = cc[2];
