@@ -16,6 +16,12 @@ extern int fn_8015C358(char *, unsigned int);
 extern void fn_802BE66C(void *);
 extern float PSVECMag(const void *);
 void PSVECSubtract(const void *, const void *, void *);
+static inline void sub3(const float *a, const float *b, float *o)
+{
+    o[0] = a[0] - b[0];
+    o[1] = a[1] - b[1];
+    o[2] = a[2] - b[2];
+}
 
 
 void fn_800B9064(char *arg)
