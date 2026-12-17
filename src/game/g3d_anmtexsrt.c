@@ -854,6 +854,53 @@ extern "C" void fn_80307A88(unsigned char *self, int idx, const char *p, unsigne
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+extern "C" void fn_803063C0(void *, void *, void *, void *, int, int);
+extern "C" void fn_803C7660(void *, void *, void *);
+extern char lbl_804AE4DC[];
+extern "C" void *fn_80307CB0(void *arg1, void *model, int **res, int id)
+{
+    unsigned long n, count, bytes, total;
+    char *mem, *bindings;
+    if (!*res)
+        return 0;
+    n = ((unsigned int (*)(int **))fn_8030887C)(res);
+    count = fn_80337CD8(model);
+    bytes = n * 2 + 0x20;
+    total = (bytes & ~3) + id * 4 + 3;
+    total &= ~3;
+    if (model) {
+        PTRCHK_9630((unsigned long)model, 0x1d2, 0x3cb);
+        *(int *)model = n;
+    }
+    if (arg1) {
+        PTRCHK_9630((unsigned long)arg1, 0x1db, 0x17e);
+    } else {
+        return 0;
+    }
+    mem = (char *)MEMAllocFromAllocator(arg1, total);
+    if (!mem)
+        return 0;
+    PTRCHK_9630((unsigned long)mem, 0x1e5, 0x3ff);
+    if ((unsigned long)mem & 3)
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8048A4CF, 0x1e6, lbl_8048A4CF + 0x431, mem);
+    bindings = mem + (bytes & ~3);
+    if (mem) {
+        fn_803063C0(mem, arg1, mem + 0x20, bindings, count, id);
+        *(void **)mem = lbl_804AE4DC;
+        PTRCHK_9630((unsigned long)mem, 0xb0, 0x3c);
+        return mem;
+    }
+    fn_803C7660(0, 0, 0);
+    return mem;
+}
+#pragma cplusplus reset
+#pragma pop
+
+#pragma push
+#pragma inline_depth off
+#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma cplusplus on
 extern "C" void fn_80308178(unsigned char *self, int *a, int matId)
 {
     int i;
@@ -1094,6 +1141,7 @@ float fn_80308DB4(unsigned char *self)
 #pragma inline_depth off
 #pragma optimize_for_size on
 extern int __fpclassifyf(float);
+extern void fn_803098DC(void *);
 #pragma inline_depth off
 void fn_80308EC8(unsigned char *self, float v)
 {
