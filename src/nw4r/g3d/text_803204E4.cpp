@@ -16,8 +16,8 @@ struct unkClass {
     unkClassVtbl *vtable;  /* +0x00 */
 };
 
-extern const char *fn_803204E4_(void *self);
-const char *fn_803204E4(unkClass *self)
+extern "C" const char *fn_803204E4_(void *self);
+extern "C" const char *fn_803204E4(unkClass *self)
 {
     return self->vtable->fn_14(self) + 4;
 }

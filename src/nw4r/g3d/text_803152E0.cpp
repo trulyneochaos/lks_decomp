@@ -17,29 +17,44 @@ typedef struct {
 } GXRenderModeObj;
 
 // --- auto/text_803152E0.c
-#pragma push
+extern "C" {
 extern GXRenderModeObj GXNtsc480IntDf;
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 extern GXRenderModeObj GXMpal480IntDf;
-
-#pragma pop
-
-int VIGetTvFormat(void);
-void Enable__Q34nw4r2ut2LCFv(void);
-void Disable__Q34nw4r2ut2LCFv(void);
-void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* msg, ...);
-void fn_803263E4(void);
 extern const char* lbl_80556B78;
 extern const char lbl_8048BA70[];
+int VIGetTvFormat(void);
+void fn_803263E4(void);
 void OSRegisterVersion(const char* version);
-void fn_803152E0(int arg)
+}
+
+namespace nw4r {
+namespace ut {
+namespace LC {
+
+void Enable();
+void Disable();
+
+} // namespace LC
+} // namespace ut
+} // namespace nw4r
+
+namespace nw4r {
+namespace db {
+
+void Panic(const char* file, int line, const char* msg, ...);
+
+} // namespace db
+} // namespace nw4r
+
+extern "C" void fn_803152E0(int arg)
 {
     OSRegisterVersion(lbl_80556B78);
     if (arg != 0) {
-        Enable__Q34nw4r2ut2LCFv();
+        nw4r::ut::LC::Enable();
     } else {
-        Disable__Q34nw4r2ut2LCFv();
+        nw4r::ut::LC::Disable();
     }
     *(volatile unsigned int*)0xE4 = 0x04000004;
     *(volatile unsigned int*)0xE5 = 0x05000005;
@@ -54,7 +69,7 @@ void fn_803152E0(int arg)
     case 2:
     case 5:
     default:
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048BA70, 0x55, lbl_8048BA70 + 0xd);
+        nw4r::db::Panic(lbl_8048BA70, 0x55, lbl_8048BA70 + 0xd);
         break;
     }
     fn_803263E4();
