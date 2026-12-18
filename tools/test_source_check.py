@@ -139,6 +139,8 @@ class SourceAuditTest(unittest.TestCase):
         r = self.report(a,b)
         self.assertEqual(r['counts']['GLOBAL001'], 1)
         self.assertEqual(len(r['local_external_declarations']), 1)
+        self.assertIn('C:x', r['header_inventory'])
+        self.assertEqual(len(r['global_inventory']['C:x']), 2)
 
     def test_cpp_member_body(self):
         a = self.unit('a.cpp', 'struct A{void f(){int x; *(int*)((char*)&x+8)=1;}};', 'c++')

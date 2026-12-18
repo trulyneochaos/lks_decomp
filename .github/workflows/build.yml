@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/ci/clang-abi-audit' || github.ref == 'refs/heads/ci/source-semantic-audit'
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/ci/clang-abi-audit' || github.ref == 'refs/heads/ci/source-semantic-audit' || github.ref == 'refs/heads/ci/integrity-audit'
     container:
       image: ghcr.io/trulyneochaos/lks_decomp-build:main
       credentials:
@@ -120,6 +120,10 @@ jobs:
         id: report-tests
         run: python tools/test_clopus_report.py -v
 
+      - name: Test integrity audit
+        id: integrity-tests
+        run: python tools/test_integrity_audit.py -v
+
       - name: Restore source audit baseline
         id: source-baseline
         uses: actions/cache@v4
@@ -182,6 +186,149 @@ jobs:
             source-baseline.json
           if-no-files-found: warn
 
+      # Preserve the original match floor even if a failed commit is pushed.
+      - name: Restore matching reference
+        id: match-cache
+        if: ${{ !cancelled() && steps.mwcc-build.outcome == 'success' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            match-baseline-report.json
+            match-baseline-symbols.txt
+          key: match-v1-${{ matrix.version }}-1ceb25688cf59dda2ae8eaced7f2eb6c94c3c9e0
+
+      - name: Checkout immutable matching reference
+        id: match-checkout
+        if: ${{ !cancelled() && steps.mwcc-build.outcome == 'success' && steps.match-cache.outputs.cache-hit != 'true' }}
+        uses: actions/checkout@v4
+        with:
+          ref: 1ceb25688cf59dda2ae8eaced7f2eb6c94c3c9e0
+          path: .match-baseline
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Generate immutable matching reference
+        id: match-baseline
+        if: ${{ !cancelled() && steps.match-checkout.outcome == 'success' }}
+        working-directory: .match-baseline
+        run: |
+          set -eu
+          cp -a /orig .
+          python configure.py --map --version ${{ matrix.version }} --binutils /binutils --compilers /compilers
+          ninja all_source progress build/${{ matrix.version }}/report.json
+          cp build/${{ matrix.version }}/report.json ../match-baseline-report.json
+          cp config/${{ matrix.version }}/symbols.txt ../match-baseline-symbols.txt
+
+      - name: Save matching reference even when other gates fail
+        if: ${{ !cancelled() && steps.match-baseline.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            match-baseline-report.json
+            match-baseline-symbols.txt
+          key: match-v1-${{ matrix.version }}-1ceb25688cf59dda2ae8eaced7f2eb6c94c3c9e0
+
+      - name: Select previous matching reference
+        id: previous-ref
+        if: ${{ !cancelled() && steps.mwcc-build.outcome == 'success' }}
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          if [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            ref="$BEFORE"
+          else
+            ref="$(git rev-parse HEAD^)"
+          fi
+          echo "sha=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Restore previous matching reference
+        id: previous-cache
+        if: ${{ !cancelled() && steps.previous-ref.outcome == 'success' && steps.previous-ref.outputs.sha != '1ceb25688cf59dda2ae8eaced7f2eb6c94c3c9e0' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            previous-report.json
+            previous-symbols.txt
+          key: match-previous-v1-${{ matrix.version }}-${{ steps.previous-ref.outputs.sha }}
+
+      - name: Checkout previous matching reference
+        id: previous-checkout
+        if: ${{ !cancelled() && steps.previous-cache.outcome == 'success' && steps.previous-cache.outputs.cache-hit != 'true' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.previous-ref.outputs.sha }}
+          path: .match-previous
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Generate previous matching reference
+        id: previous-build
+        if: ${{ !cancelled() && steps.previous-checkout.outcome == 'success' }}
+        working-directory: .match-previous
+        run: |
+          set -eu
+          cp -a /orig .
+          python configure.py --map --version ${{ matrix.version }} --binutils /binutils --compilers /compilers
+          ninja all_source progress build/${{ matrix.version }}/report.json
+          cp build/${{ matrix.version }}/report.json ../previous-report.json
+          cp config/${{ matrix.version }}/symbols.txt ../previous-symbols.txt
+
+      - name: Save previous matching reference
+        if: ${{ !cancelled() && steps.previous-build.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            previous-report.json
+            previous-symbols.txt
+          key: match-previous-v1-${{ matrix.version }}-${{ steps.previous-ref.outputs.sha }}
+
+      - name: Integrity zero-debt gate
+        id: integrity-gate
+        if: ${{ !cancelled() && steps.mwcc-build.outcome == 'success' }}
+        shell: bash
+        run: |
+          previous=()
+          if [[ "${{ steps.previous-ref.outputs.sha }}" != '1ceb25688cf59dda2ae8eaced7f2eb6c94c3c9e0' ]]; then
+            previous=(--previous-report previous-report.json --previous-symbols previous-symbols.txt)
+          fi
+          python tools/integrity_audit.py "${previous[@]}" \
+            --report build/${{ matrix.version }}/report.json \
+            --baseline-report match-baseline-report.json \
+            --symbols config/${{ matrix.version }}/symbols.txt \
+            --baseline-symbols match-baseline-symbols.txt \
+            --splits config/${{ matrix.version }}/splits.txt \
+            --dol orig/${{ matrix.version }}/sys/main.dol \
+            --objdiff objdiff.json --ninja build.ninja --elf build/${{ matrix.version }}/main.elf \
+            --abi abi-report.json --source source-report.json \
+            --assertions config/${{ matrix.version }}/layout_assertions.json --strict
+
+      - name: Upload integrity report
+        id: integrity-upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_integrity_audit
+          path: integrity-report.json
+          if-no-files-found: warn
+
+      - name: Prepare next matching reference
+        id: match-next
+        if: ${{ !cancelled() && steps.mwcc-build.outcome == 'success' }}
+        run: |
+          cp build/${{ matrix.version }}/report.json previous-report.json
+          cp config/${{ matrix.version }}/symbols.txt previous-symbols.txt
+
+      - name: Cache current matching report for next push
+        if: ${{ !cancelled() && steps.match-next.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            previous-report.json
+            previous-symbols.txt
+          key: match-previous-v1-${{ matrix.version }}-${{ github.sha }}
+
       # Always produce an agent-readable reason report, even after a failed gate.
       - name: Generate Clopus failure report
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
@@ -206,6 +353,16 @@ jobs:
           CLOPUS_SOURCE_BASELINE: ${{ steps.source-baseline-generate.outcome }}
           CLOPUS_ABI_GATE: ${{ steps.abi-gate.outcome }}
           CLOPUS_SOURCE_GATE: ${{ steps.source-gate.outcome }}
+          CLOPUS_INTEGRITY_TESTS: ${{ steps.integrity-tests.outcome }}
+          CLOPUS_MATCH_CACHE: ${{ steps.match-cache.outcome }}
+          CLOPUS_MATCH_CHECKOUT: ${{ steps.match-checkout.outcome }}
+          CLOPUS_MATCH_BASELINE: ${{ steps.match-baseline.outcome }}
+          CLOPUS_PREVIOUS_REF: ${{ steps.previous-ref.outcome }}
+          CLOPUS_PREVIOUS_CACHE: ${{ steps.previous-cache.outcome }}
+          CLOPUS_PREVIOUS_CHECKOUT: ${{ steps.previous-checkout.outcome }}
+          CLOPUS_PREVIOUS_BUILD: ${{ steps.previous-build.outcome }}
+          CLOPUS_INTEGRITY_GATE: ${{ steps.integrity-gate.outcome }}
+          CLOPUS_INTEGRITY_UPLOAD: ${{ steps.integrity-upload.outcome }}
         run: python tools/clopus_report.py
 
       - name: Upload Clopus failure report
@@ -216,6 +373,23 @@ jobs:
           path: clopus-report/
           if-no-files-found: warn
 
+
+  native-ub:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/ci/integrity-audit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run native ASan and UBSan harnesses
+        run: python3 tools/native_ub_check.py
+      - name: Upload native sanitizer results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native_ub_report
+          path: native-ub-report.json
+          if-no-files-found: warn
 
   # Render the units treemap from the build's report and publish it to the
   # `progress` branch, which the README embeds. A separate job, so the token
@@ -261,3 +435,4 @@ jobs:
           git add treemap.svg
           git commit -q -m "Update treemap (${GITHUB_SHA::7})"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" progress
+

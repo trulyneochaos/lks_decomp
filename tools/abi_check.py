@@ -189,6 +189,7 @@ def inspect(entry):
 def aggregate(results):
     variants = defaultdict(dict)
     records = defaultdict(lambda: defaultdict(set))
+    exact_records = defaultdict(lambda: defaultdict(set))
     inlines = defaultdict(lambda: defaultdict(set))
     statuses, failures = {}, {}
     for item in results:
@@ -208,6 +209,8 @@ def aggregate(results):
             v['definitions'].update(info['definitions'])
         for key, layout, loc in item['records']:
             records[key][layout].add(loc)
+            if status == "exact_mode":
+                exact_records[key][layout].add(loc)
         for key, digest, loc in item['inline']:
             inlines[key][digest].add(loc)
     conflicts = {}
@@ -232,6 +235,7 @@ def aggregate(results):
             'symbols': len(variants), 'signature_candidates': conflicts, 'gate_candidates': sorted(high),
             'diagnostic_counts': dict(Counter(e.split('error:')[-1].strip() for es in failures.values() for e in es)),
             'record_candidates': {k: {layout: sorted(locs) for layout, locs in v.items()} for k, v in records.items() if len(v) > 1},
+            'record_inventory': {k: [{'layout': json.loads(layout), 'locations': sorted(locs), 'exact_locations': sorted(exact_records[k][layout])} for layout, locs in sorted(v.items())] for k, v in records.items()},
             'inline_candidates': {k: {h: sorted(locs) for h, locs in v.items()} for k, v in inlines.items() if len(v) > 1}}
 
 
