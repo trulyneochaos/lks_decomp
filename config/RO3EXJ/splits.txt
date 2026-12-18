@@ -52443,249 +52443,249 @@ game/ef_emform.c:
 	extabindex  start:0x800496E0 end:0x800496EC
 	.text       start:0x8034B4DC end:0x8034B56C
 
-nw4r/ef/emform/ef_emform.c:
+nw4r/ef/emform/ef_emform.cpp:
 	.text       start:0x8034B56C end:0x8034B5C4
 	.ctors      start:0x8045C184 end:0x8045C188
 
-nw4r/ef/text_8034B5C4.c:
+nw4r/ef/text_8034B5C4.cpp:
 	extab       start:0x8002B3BC end:0x8002B3C4
 	extabindex  start:0x800496EC end:0x800496F8
 	.text       start:0x8034B5C4 end:0x8034BBAC
 
-nw4r/ef/text_8034BBAC.c:
+nw4r/ef/text_8034BBAC.cpp:
 	extab       start:0x8002B3C4 end:0x8002B3CC
 	extabindex  start:0x800496F8 end:0x80049704
 	.text       start:0x8034BBAC end:0x8034C1C4
 
-nw4r/ef/text_8034C1C4.c:
+nw4r/ef/text_8034C1C4.cpp:
 	extab       start:0x8002B3CC end:0x8002B3D4
 	extabindex  start:0x80049704 end:0x80049710
 	.text       start:0x8034C1C4 end:0x8034CC9C
 
-nw4r/ef/text_8034CC9C.c:
+nw4r/ef/text_8034CC9C.cpp:
 	extab       start:0x8002B3D4 end:0x8002B3DC
 	extabindex  start:0x80049710 end:0x8004971C
 	.text       start:0x8034CC9C end:0x8034D580
 
-nw4r/ef/text_8034D580.c:
+nw4r/ef/text_8034D580.cpp:
 	extab       start:0x8002B3DC end:0x8002B3E4
 	extabindex  start:0x8004971C end:0x80049728
 	.text       start:0x8034D580 end:0x8034D5BC
 
-nw4r/ef/text_8034D5BC.c:
+nw4r/ef/text_8034D5BC.cpp:
 	extab       start:0x8002B3E4 end:0x8002B3EC
 	extabindex  start:0x80049728 end:0x80049734
 	.text       start:0x8034D5BC end:0x8034D5FC
 
-nw4r/ef/text_8034D5FC.c:
+nw4r/ef/text_8034D5FC.cpp:
 	extab       start:0x8002B3EC end:0x8002B41C
 	extabindex  start:0x80049734 end:0x8004977C
 	.text       start:0x8034D5FC end:0x80350020
 
-nw4r/ef/text_80350020.c:
+nw4r/ef/text_80350020.cpp:
 	extab       start:0x8002B41C end:0x8002B424
 	extabindex  start:0x8004977C end:0x80049788
 	.text       start:0x80350020 end:0x803501EC
 
-nw4r/ef/drawstrategy/ef_drawbillboardstrategy.c:
+nw4r/ef/drawstrategy/ef_drawbillboardstrategy.cpp:
 	extab       start:0x8002B424 end:0x8002B444
 	extabindex  start:0x80049788 end:0x800497B8
 	.text       start:0x803501EC end:0x8035067C
 
-nw4r/ef/text_8035067C.c:
+nw4r/ef/text_8035067C.cpp:
 	extab       start:0x8002B444 end:0x8002B44C
 	extabindex  start:0x800497B8 end:0x800497C4
 	.text       start:0x8035067C end:0x803506B8
 
-nw4r/ef/drawstrategy/ef_drawdirectionalstrategy.c:
+nw4r/ef/drawstrategy/ef_drawdirectionalstrategy.cpp:
 	extab       start:0x8002B44C end:0x8002B4BC
 	extabindex  start:0x800497C4 end:0x8004986C
 	.text       start:0x803506B8 end:0x80353224
 
-nw4r/ef/text_80353224.c:
+nw4r/ef/text_80353224.cpp:
 	extab       start:0x8002B4BC end:0x8002B4C4
 	extabindex  start:0x8004986C end:0x80049878
 	.text       start:0x80353224 end:0x80353260
 
-nw4r/ef/text_80353260.c:
+nw4r/ef/text_80353260.cpp:
 	extab       start:0x8002B4C4 end:0x8002B4D4
 	extabindex  start:0x80049878 end:0x80049890
 	.text       start:0x80353260 end:0x8035436C
 
-nw4r/ef/text_8035436C.c:
+nw4r/ef/text_8035436C.cpp:
 	extab       start:0x8002B4D4 end:0x8002B4DC
 	extabindex  start:0x80049890 end:0x8004989C
 	.text       start:0x8035436C end:0x803543AC
 
-nw4r/ef/text_803543AC.c:
+nw4r/ef/text_803543AC.cpp:
 	extab       start:0x8002B4DC end:0x8002B4E4
 	extabindex  start:0x8004989C end:0x800498A8
 	.text       start:0x803543AC end:0x803543E8
 
-nw4r/ef/text_803543E8.c:
+nw4r/ef/text_803543E8.cpp:
 	extab       start:0x8002B4E4 end:0x8002B4EC
 	extabindex  start:0x800498A8 end:0x800498B4
 	.text       start:0x803543E8 end:0x80354D7C
 
-nw4r/ef/text_80354D7C.c:
+nw4r/ef/text_80354D7C.cpp:
 	extab       start:0x8002B4EC end:0x8002B4F4
 	extabindex  start:0x800498B4 end:0x800498C0
 	.text       start:0x80354D7C end:0x80354DBC
 
-nw4r/ef/text_80354DBC.c:
+nw4r/ef/text_80354DBC.cpp:
 	extab       start:0x8002B4F4 end:0x8002B4FC
 	extabindex  start:0x800498C0 end:0x800498CC
 	.text       start:0x80354DBC end:0x80354DF8
 
-nw4r/ef/text_80354DF8.c:
+nw4r/ef/text_80354DF8.cpp:
 	extab       start:0x8002B4FC end:0x8002B504
 	extabindex  start:0x800498CC end:0x800498D8
 	.text       start:0x80354DF8 end:0x80355560
 
-nw4r/ef/text_80355560.c:
+nw4r/ef/text_80355560.cpp:
 	extab       start:0x8002B504 end:0x8002B50C
 	extabindex  start:0x800498D8 end:0x800498E4
 	.text       start:0x80355560 end:0x803555A0
 
-nw4r/ef/text_803555A0.c:
+nw4r/ef/text_803555A0.cpp:
 	extab       start:0x8002B50C end:0x8002B514
 	extabindex  start:0x800498E4 end:0x800498F0
 	.text       start:0x803555A0 end:0x803555DC
 
-nw4r/ef/text_803555DC.c:
+nw4r/ef/text_803555DC.cpp:
 	extab       start:0x8002B514 end:0x8002B51C
 	extabindex  start:0x800498F0 end:0x800498FC
 	.text       start:0x803555DC end:0x80355ED8
 
-nw4r/ef/text_80355ED8.c:
+nw4r/ef/text_80355ED8.cpp:
 	extab       start:0x8002B51C end:0x8002B524
 	extabindex  start:0x800498FC end:0x80049908
 	.text       start:0x80355ED8 end:0x803567F8
 
-nw4r/ef/text_803567F8.c:
+nw4r/ef/text_803567F8.cpp:
 	.text       start:0x803567F8 end:0x80356828
 
-nw4r/ef/text_80356828.c:
+nw4r/ef/text_80356828.cpp:
 	extab       start:0x8002B524 end:0x8002B52C
 	extabindex  start:0x80049908 end:0x80049914
 	.text       start:0x80356828 end:0x80356AE0
 
-nw4r/ef/text_80356AE0.c:
+nw4r/ef/text_80356AE0.cpp:
 	.text       start:0x80356AE0 end:0x80356B18
 
-nw4r/ef/text_80356B18.c:
+nw4r/ef/text_80356B18.cpp:
 	extab       start:0x8002B52C end:0x8002B534
 	extabindex  start:0x80049914 end:0x80049920
 	.text       start:0x80356B18 end:0x80356D00
 
-nw4r/ef/text_80356D00.c:
+nw4r/ef/text_80356D00.cpp:
 	extab       start:0x8002B534 end:0x8002B53C
 	extabindex  start:0x80049920 end:0x8004992C
 	.text       start:0x80356D00 end:0x803571B4
 
-nw4r/ef/text_803571B4.c:
+nw4r/ef/text_803571B4.cpp:
 	.text       start:0x803571B4 end:0x803571B8
 
-nw4r/ef/text_803571B8.c:
+nw4r/ef/text_803571B8.cpp:
 	extab       start:0x8002B53C end:0x8002B544
 	extabindex  start:0x8004992C end:0x80049938
 	.text       start:0x803571B8 end:0x803573B4
 
-nw4r/ef/text_803573B4.c:
+nw4r/ef/text_803573B4.cpp:
 	.text       start:0x803573B4 end:0x80357414
 
-nw4r/ef/text_80357414.c:
+nw4r/ef/text_80357414.cpp:
 	extab       start:0x8002B544 end:0x8002B54C
 	extabindex  start:0x80049938 end:0x80049944
 	.text       start:0x80357414 end:0x80357848
 
-nw4r/ef/text_80357848.c:
+nw4r/ef/text_80357848.cpp:
 	.text       start:0x80357848 end:0x8035786C
 
-nw4r/ef/text_8035786C.c:
+nw4r/ef/text_8035786C.cpp:
 	extab       start:0x8002B54C end:0x8002B554
 	extabindex  start:0x80049944 end:0x80049950
 	.text       start:0x8035786C end:0x80357D74
 
-nw4r/ef/text_80357D74.c:
+nw4r/ef/text_80357D74.cpp:
 	extab       start:0x8002B554 end:0x8002B55C
 	extabindex  start:0x80049950 end:0x8004995C
 	.text       start:0x80357D74 end:0x80358320
 
-nw4r/ef/drawstrategy/ef_drawsmoothstripestrategy.c:
+nw4r/ef/drawstrategy/ef_drawsmoothstripestrategy.cpp:
 	.text       start:0x80358320 end:0x803583DC
 
-nw4r/ef/text_803583DC.c:
+nw4r/ef/text_803583DC.cpp:
 	extab       start:0x8002B55C end:0x8002B564
 	extabindex  start:0x8004995C end:0x80049968
 	.text       start:0x803583DC end:0x803587C8
 
-nw4r/ef/text_803587C8.c:
+nw4r/ef/text_803587C8.cpp:
 	extab       start:0x8002B564 end:0x8002B56C
 	extabindex  start:0x80049968 end:0x80049974
 	.text       start:0x803587C8 end:0x80358C68
 
-nw4r/ef/text_80358C68.c:
+nw4r/ef/text_80358C68.cpp:
 	extab       start:0x8002B56C end:0x8002B574
 	extabindex  start:0x80049974 end:0x80049980
 	.text       start:0x80358C68 end:0x803592E4
 
-nw4r/ef/text_803592E4.c:
+nw4r/ef/text_803592E4.cpp:
 	extab       start:0x8002B574 end:0x8002B57C
 	extabindex  start:0x80049980 end:0x8004998C
 	.text       start:0x803592E4 end:0x80359CB0
 
-nw4r/ef/text_80359CB0.c:
+nw4r/ef/text_80359CB0.cpp:
 	extab       start:0x8002B57C end:0x8002B584
 	extabindex  start:0x8004998C end:0x80049998
 	.text       start:0x80359CB0 end:0x8035ACF4
 
-nw4r/ef/text_8035ACF4.c:
+nw4r/ef/text_8035ACF4.cpp:
 	extab       start:0x8002B584 end:0x8002B58C
 	extabindex  start:0x80049998 end:0x800499A4
 	.text       start:0x8035ACF4 end:0x8035AF94
 
-nw4r/ef/text_8035AF94.c:
+nw4r/ef/text_8035AF94.cpp:
 	extab       start:0x8002B58C end:0x8002B594
 	extabindex  start:0x800499A4 end:0x800499B0
 	.text       start:0x8035AF94 end:0x8035B328
 
-nw4r/ef/text_8035B328.c:
+nw4r/ef/text_8035B328.cpp:
 	extab       start:0x8002B594 end:0x8002B59C
 	extabindex  start:0x800499B0 end:0x800499BC
 	.text       start:0x8035B328 end:0x8035B704
 
-nw4r/ef/text_8035B704.c:
+nw4r/ef/text_8035B704.cpp:
 	extab       start:0x8002B59C end:0x8002B5A4
 	extabindex  start:0x800499BC end:0x800499C8
 	.text       start:0x8035B704 end:0x8035BC24
 
-nw4r/ef/text_8035BC24.c:
+nw4r/ef/text_8035BC24.cpp:
 	extab       start:0x8002B5A4 end:0x8002B5AC
 	extabindex  start:0x800499C8 end:0x800499D4
 	.text       start:0x8035BC24 end:0x8035C18C
 
-nw4r/ef/text_8035C18C.c:
+nw4r/ef/text_8035C18C.cpp:
 	extab       start:0x8002B5AC end:0x8002B5B4
 	extabindex  start:0x800499D4 end:0x800499E0
 	.text       start:0x8035C18C end:0x8035C660
 
-nw4r/ef/text_8035C660.c:
+nw4r/ef/text_8035C660.cpp:
 	extab       start:0x8002B5B4 end:0x8002B5BC
 	extabindex  start:0x800499E0 end:0x800499EC
 	.text       start:0x8035C660 end:0x8035C6A0
 
-nw4r/ef/drawstrategy/ef_drawstrategybuilder.c:
+nw4r/ef/drawstrategy/ef_drawstrategybuilder.cpp:
 	extab       start:0x8002B5BC end:0x8002B5CC
 	extabindex  start:0x800499EC end:0x80049A04
 	.text       start:0x8035C6A0 end:0x8035C8C4
 
-nw4r/ef/drawstrategy/ef_drawstrategyimpl.c:
+nw4r/ef/drawstrategy/ef_drawstrategyimpl.cpp:
 	extab       start:0x8002B5CC end:0x8002B624
 	extabindex  start:0x80049A04 end:0x80049A88
 	.text       start:0x8035C8C4 end:0x8035FC70
 
-nw4r/ef/drawstrategy/ef_drawstrategyimpl_8035FC70.c:
+nw4r/ef/drawstrategy/ef_drawstrategyimpl_8035FC70.cpp:
 	.text       start:0x8035FC70 end:0x8035FCF8
 	.ctors      start:0x8045C188 end:0x8045C18C
 
@@ -52722,35 +52722,35 @@ game/ef_draworder.c:
 	extabindex  start:0x80049C44 end:0x80049C68
 	.text       start:0x8036B9EC end:0x8036C16C
 
-nw4r/ef/ef_effect.c:
+nw4r/ef/ef_effect.cpp:
 	extab       start:0x8002B764 end:0x8002B7D4
 	extabindex  start:0x80049C68 end:0x80049D10
 	.text       start:0x8036C16C end:0x8036D80C
 
-nw4r/ef/text_8036D80C.c:
+nw4r/ef/text_8036D80C.cpp:
 	extab       start:0x8002B7D4 end:0x8002B7DC
 	extabindex  start:0x80049D10 end:0x80049D1C
 	.text       start:0x8036D80C end:0x8036D894
 
-nw4r/ef/text_8036D894.c:
+nw4r/ef/text_8036D894.cpp:
 	.text       start:0x8036D894 end:0x8036D8A0
 
-nw4r/ef/ef_effectsystem.c:
+nw4r/ef/ef_effectsystem.cpp:
 	extab       start:0x8002B7DC end:0x8002B850
 	extabindex  start:0x80049D1C end:0x80049D94
 	.text       start:0x8036D8A0 end:0x8036E5C4
 
-nw4r/ef/text_8036E5C4.c:
+nw4r/ef/text_8036E5C4.cpp:
 	extab       start:0x8002B850 end:0x8002B858
 	extabindex  start:0x80049D94 end:0x80049DA0
 	.text       start:0x8036E5C4 end:0x8036E648
 
-nw4r/ef/text_8036E648.c:
+nw4r/ef/text_8036E648.cpp:
 	extab       start:0x8002B858 end:0x8002B860
 	extabindex  start:0x80049DA0 end:0x80049DAC
 	.text       start:0x8036E648 end:0x8036E6D0
 
-nw4r/ef/text_8036E6D0.c:
+nw4r/ef/text_8036E6D0.cpp:
 	extab       start:0x8002B860 end:0x8002B868
 	extabindex  start:0x80049DAC end:0x80049DB8
 	.text       start:0x8036E6D0 end:0x8036E7F8
@@ -52761,17 +52761,17 @@ nw4r/ef/ef_emitter.cpp:
 	extabindex  start:0x80049DB8 end:0x80049DD0
 	.text       start:0x8036E7F8 end:0x8036E890
 
-nw4r/ef/ef_emitter_8036E890.c:
+nw4r/ef/ef_emitter_8036E890.cpp:
 	extab       start:0x8002B878 end:0x8002B920
 	extabindex  start:0x80049DD0 end:0x80049EB4
 	.text       start:0x8036E890 end:0x80371BD8
 
-nw4r/ef/text_80371BD8.c:
+nw4r/ef/text_80371BD8.cpp:
 	extab       start:0x8002B920 end:0x8002B928
 	extabindex  start:0x80049EB4 end:0x80049EC0
 	.text       start:0x80371BD8 end:0x80371CB4
 
-nw4r/ef/text_80371CB4.c:
+nw4r/ef/text_80371CB4.cpp:
 	extab       start:0x8002B928 end:0x8002B938
 	extabindex  start:0x80049EC0 end:0x80049ED8
 	.text       start:0x80371CB4 end:0x80372504
@@ -52779,73 +52779,73 @@ nw4r/ef/text_80371CB4.c:
 nw4r/ef/ef_handle.cpp:
 	.text       start:0x80372504 end:0x803725D0
 
-nw4r/ef/text_803725D0.c:
+nw4r/ef/text_803725D0.cpp:
 	.text       start:0x803725D0 end:0x803725E0
 
-nw4r/ef/text_803725E0.c:
+nw4r/ef/text_803725E0.cpp:
 	extab       start:0x8002B938 end:0x8002B940
 	extabindex  start:0x80049ED8 end:0x80049EE4
 	.text       start:0x803725E0 end:0x80372620
 
-nw4r/ef/text_80372620.c:
+nw4r/ef/text_80372620.cpp:
 	.text       start:0x80372620 end:0x80372630
 
-nw4r/ef/text_80372630.c:
+nw4r/ef/text_80372630.cpp:
 	extab       start:0x8002B940 end:0x8002B958
 	extabindex  start:0x80049EE4 end:0x80049F08
 	.text       start:0x80372630 end:0x80373960
 
-nw4r/ef/ef_particlemanager.c:
+nw4r/ef/ef_particlemanager.cpp:
 	extab       start:0x8002B958 end:0x8002B9B0
 	extabindex  start:0x80049F08 end:0x80049F8C
 	.text       start:0x80373960 end:0x803777B0
 
-nw4r/ef/text_803777B0.c:
+nw4r/ef/text_803777B0.cpp:
 	.text       start:0x803777B0 end:0x803777B4
 	.ctors      start:0x8045C190 end:0x8045C194
 
-nw4r/ef/ef_postfield.c:
+nw4r/ef/ef_postfield.cpp:
 	extab       start:0x8002B9B0 end:0x8002B9F0
 	extabindex  start:0x80049F8C end:0x80049FEC
 	.text       start:0x803777B4 end:0x80378760
 
-nw4r/ef/text_80378760.c:
+nw4r/ef/text_80378760.cpp:
 	extab       start:0x8002B9F0 end:0x8002B9F8
 	extabindex  start:0x80049FEC end:0x80049FF8
 	.text       start:0x80378760 end:0x80378CD8
 
-nw4r/ef/text_80378CD8.c:
+nw4r/ef/text_80378CD8.cpp:
 	extab       start:0x8002B9F8 end:0x8002BA00
 	extabindex  start:0x80049FF8 end:0x8004A004
 	.text       start:0x80378CD8 end:0x80379354
 
-nw4r/ef/text_80379354.c:
+nw4r/ef/text_80379354.cpp:
 	extab       start:0x8002BA00 end:0x8002BA08
 	extabindex  start:0x8004A004 end:0x8004A010
 	.text       start:0x80379354 end:0x80379B80
 
-nw4r/ef/text_80379B80.c:
+nw4r/ef/text_80379B80.cpp:
 	extab       start:0x8002BA08 end:0x8002BA10
 	extabindex  start:0x8004A010 end:0x8004A01C
 	.text       start:0x80379B80 end:0x8037A298
 
-nw4r/ef/text_8037A298.c:
+nw4r/ef/text_8037A298.cpp:
 	extab       start:0x8002BA10 end:0x8002BA20
 	extabindex  start:0x8004A01C end:0x8004A034
 	.text       start:0x8037A298 end:0x8037AF6C
 
-nw4r/ef/ef_resource.c:
+nw4r/ef/ef_resource.cpp:
 	extab       start:0x8002BA20 end:0x8002BAB0
 	extabindex  start:0x8004A034 end:0x8004A10C
 	.text       start:0x8037AF6C end:0x8037D600
 
-nw4r/ef/ef_resource_8037D600.c:
+nw4r/ef/ef_resource_8037D600.cpp:
 	extab       start:0x8002BAB0 end:0x8002BAB8
 	extabindex  start:0x8004A10C end:0x8004A118
 	.text       start:0x8037D600 end:0x8037D650
 	.ctors      start:0x8045C194 end:0x8045C198
 
-nw4r/ef/ef_util.c:
+nw4r/ef/ef_util.cpp:
 	extab       start:0x8002BAB8 end:0x8002BB08
 	extabindex  start:0x8004A118 end:0x8004A190
 	.text       start:0x8037D650 end:0x803801A8
