@@ -246,13 +246,21 @@ def compare(report, baseline):
             'new_unparsed_units': sorted(k for k, status in report['unit_status'].items() if k not in baseline['unit_status'] and status != 'exact_mode')}
 
 
+def strict_blockers(report):
+    """Current debt is blocking, regardless of whether the baseline contains it."""
+    regression = report.get('regression', {})
+    return {'high_risk_pairs': len(report['gate_candidates']),
+            'coverage_regressions': len(regression.get('coverage_regressions', [])),
+            'new_unparsed_units': len(regression.get('new_unparsed_units', []))}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--database', default='compile_commands.json')
     parser.add_argument('--output', default='abi-report.json')
     parser.add_argument('--jobs', type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument('--baseline', help='JSON report produced by this checker on known historical source')
-    parser.add_argument('--strict', action='store_true', help='reject new P0 candidates and newly unparsed units versus baseline')
+    parser.add_argument('--strict', action='store_true', help='reject all P0 gate candidates and coverage regressions (no debt grandfathering)')
     opts = parser.parse_args()
     if opts.strict and not opts.baseline:
         parser.error('--strict requires --baseline')
@@ -279,6 +287,7 @@ def main():
         raise SystemExit('Audit parsed zero units in their configured language')
     if baseline is not None:
         report['regression'] = compare(report, baseline)
+    report['strict_blockers'] = strict_blockers(report)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
     message = '\n'.join([f"Units: {report['units']}; coverage: {report['coverage']}",
@@ -286,11 +295,12 @@ def main():
         f"Record candidates: {len(report['record_candidates'])}; inline spelling candidates: {len(report['inline_candidates'])}"])
     if baseline is not None:
         message += '\n' + '; '.join(f'{k}: {len(v)}' for k, v in report['regression'].items())
+    message += '\nZero-debt blockers: ' + str(report['strict_blockers'])
     print(message)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
             f.write('### Clang ABI candidate audit\n\n```\n' + message + '\n```\n')
-    if opts.strict and any(report['regression'][k] for k in ('new_high_risk_pairs', 'coverage_regressions', 'new_unparsed_units')):
+    if opts.strict and any(report['strict_blockers'].values()):
         raise SystemExit(1)
 
 
