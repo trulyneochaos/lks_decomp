@@ -41624,38 +41624,38 @@ nw4r/snd/text_802807D4.c:
 nw4r/snd/text_80280958.c:
 	.text       start:0x80280958 end:0x802809B8
 
-nw4r/snd/text_802809B8.c:
+nw4r/snd/text_802809B8.cpp:
 	extab       start:0x80021D84 end:0x80021DA4
 	extabindex  start:0x80042A2C end:0x80042A5C
 	.text       start:0x802809B8 end:0x80281E68
 
-nw4r/snd/text_80281E68.c:
+nw4r/snd/text_80281E68.cpp:
 	extab       start:0x80021DA4 end:0x80021DAC
 	extabindex  start:0x80042A5C end:0x80042A68
 	.text       start:0x80281E68 end:0x80281EA4
 
-nw4r/snd/text_80281EA4.c:
+nw4r/snd/text_80281EA4.cpp:
 	.text       start:0x80281EA4 end:0x80281EB8
 
-nw4r/snd/text_80281EB8.c:
+nw4r/snd/text_80281EB8.cpp:
 	extab       start:0x80021DAC end:0x80021DB4
 	extabindex  start:0x80042A68 end:0x80042A74
 	.text       start:0x80281EB8 end:0x80281F10
 
-nw4r/snd/text_80281F10.c:
+nw4r/snd/text_80281F10.cpp:
 	extab       start:0x80021DB4 end:0x80021DE0
 	extabindex  start:0x80042A74 end:0x80042A80
 	.text       start:0x80281F10 end:0x80281FB4
 
-nw4r/snd/text_80281FB4.c:
+nw4r/snd/text_80281FB4.cpp:
 	extab       start:0x80021DE0 end:0x80021DE8
 	extabindex  start:0x80042A80 end:0x80042A8C
 	.text       start:0x80281FB4 end:0x8028203C
 
-nw4r/snd/text_8028203C.c:
+nw4r/snd/text_8028203C.cpp:
 	.text       start:0x8028203C end:0x80282058
 
-nw4r/snd/text_80282058.c:
+nw4r/snd/text_80282058.cpp:
 	extab       start:0x80021DE8 end:0x80021DF0
 	extabindex  start:0x80042A8C end:0x80042A98
 	.text       start:0x80282058 end:0x80282098
@@ -41665,7 +41665,7 @@ nw4r/snd/snd_NandSoundArchive.cpp:
 	extabindex  start:0x80042A98 end:0x80042AA4
 	.text       start:0x80282098 end:0x802820E4
 
-nw4r/snd/text_802820E4.c:
+nw4r/snd/text_802820E4.cpp:
 	extab       start:0x80021E0C end:0x80021ECC
 	extabindex  start:0x80042AA4 end:0x80042B1C
 	.text       start:0x802820E4 end:0x80282C28
@@ -41675,27 +41675,27 @@ nw4r/snd/snd_PlayerHeap.c:
 	extabindex  start:0x80042B1C end:0x80042B40
 	.text       start:0x80282C28 end:0x80282DC8
 
-nw4r/snd/text_80282DC8.c:
+nw4r/snd/text_80282DC8.cpp:
 	extab       start:0x80021F08 end:0x80021F10
 	extabindex  start:0x80042B40 end:0x80042B4C
 	.text       start:0x80282DC8 end:0x80282E48
 
-nw4r/snd/text_80282E48.c:
+nw4r/snd/text_80282E48.cpp:
 	extab       start:0x80021F10 end:0x80021F3C
 	extabindex  start:0x80042B4C end:0x80042B58
 	.text       start:0x80282E48 end:0x80282ECC
 
-nw4r/snd/text_80282ECC.c:
+nw4r/snd/text_80282ECC.cpp:
 	extab       start:0x80021F3C end:0x80021F44
 	extabindex  start:0x80042B58 end:0x80042B64
 	.text       start:0x80282ECC end:0x80282F1C
 
-nw4r/snd/text_80282F1C.c:
+nw4r/snd/text_80282F1C.cpp:
 	extab       start:0x80021F44 end:0x80021F4C
 	extabindex  start:0x80042B64 end:0x80042B70
 	.text       start:0x80282F1C end:0x80282F98
 
-nw4r/snd/text_80282F98.c:
+nw4r/snd/text_80282F98.cpp:
 	extab       start:0x80021F4C end:0x80021F54
 	extabindex  start:0x80042B70 end:0x80042B7C
 	.text       start:0x80282F98 end:0x80283018
@@ -41705,17 +41705,17 @@ nw4r/snd/snd_RemoteSpeaker.c:
 	extabindex  start:0x80042B7C end:0x80042B88
 	.text       start:0x80283018 end:0x80283098
 
-nw4r/snd/text_80283098.c:
+nw4r/snd/text_80283098.cpp:
 	extab       start:0x80021F5C end:0x80021F88
 	extabindex  start:0x80042B88 end:0x80042B94
 	.text       start:0x80283098 end:0x80283154
 
-nw4r/snd/text_80283154.c:
+nw4r/snd/text_80283154.cpp:
 	extab       start:0x80021F88 end:0x80021F90
 	extabindex  start:0x80042B94 end:0x80042BA0
 	.text       start:0x80283154 end:0x80283194
 
-nw4r/snd/text_80283194.c:
+nw4r/snd/text_80283194.cpp:
 	extab       start:0x80021F90 end:0x80021FBC
 	extabindex  start:0x80042BA0 end:0x80042BAC
 	.text       start:0x80283194 end:0x8028323C
@@ -41725,12 +41725,12 @@ nw4r/snd/snd_RemoteSpeaker_8028323C.c:
 	extabindex  start:0x80042BAC end:0x80042BDC
 	.text       start:0x8028323C end:0x80283A0C
 
-nw4r/snd/text_80283A0C.c:
+nw4r/snd/text_80283A0C.cpp:
 	extab       start:0x80022050 end:0x8002207C
 	extabindex  start:0x80042BDC end:0x80042BE8
 	.text       start:0x80283A0C end:0x80283A58
 
-nw4r/snd/text_80283A58.c:
+nw4r/snd/text_80283A58.cpp:
 	extab       start:0x8002207C end:0x800220A8
 	extabindex  start:0x80042BE8 end:0x80042BF4
 	.text       start:0x80283A58 end:0x80283ACC
@@ -41740,7 +41740,7 @@ nw4r/snd/snd_RemoteSpeakerManager.c:
 	extabindex  start:0x80042BF4 end:0x80042C30
 	.text       start:0x80283ACC end:0x80283E10
 
-nw4r/snd/text_80283E10.c:
+nw4r/snd/text_80283E10.cpp:
 	extab       start:0x800220D0 end:0x800220E8
 	extabindex  start:0x80042C30 end:0x80042C54
 	.text       start:0x80283E10 end:0x802840BC
@@ -41748,108 +41748,108 @@ nw4r/snd/text_80283E10.c:
 nw4r/snd/snd_SeqPlayer_802840BC.c:
 	.text       start:0x802840BC end:0x80284108
 
-nw4r/snd/text_80284108.c:
+nw4r/snd/text_80284108.cpp:
 	extab       start:0x800220E8 end:0x800220F0
 	extabindex  start:0x80042C54 end:0x80042C60
 	.text       start:0x80284108 end:0x80284250
 
-nw4r/snd/text_80284250.c:
+nw4r/snd/text_80284250.cpp:
 	extab       start:0x800220F0 end:0x800220F8
 	extabindex  start:0x80042C60 end:0x80042C6C
 	.text       start:0x80284250 end:0x80284290
 
-nw4r/snd/text_80284290.c:
+nw4r/snd/text_80284290.cpp:
 	extab       start:0x800220F8 end:0x80022100
 	extabindex  start:0x80042C6C end:0x80042C78
 	.text       start:0x80284290 end:0x802842D0
 
-nw4r/snd/text_802842D0.c:
+nw4r/snd/text_802842D0.cpp:
 	extab       start:0x80022100 end:0x80022108
 	extabindex  start:0x80042C78 end:0x80042C84
 	.text       start:0x802842D0 end:0x80284310
 
-nw4r/snd/text_80284310.c:
+nw4r/snd/text_80284310.cpp:
 	extab       start:0x80022108 end:0x800221A0
 	extabindex  start:0x80042C84 end:0x80042C90
 	.text       start:0x80284310 end:0x802844D4
 
-nw4r/snd/text_802844D4.c:
+nw4r/snd/text_802844D4.cpp:
 	extab       start:0x800221A0 end:0x800221A8
 	extabindex  start:0x80042C90 end:0x80042C9C
 	.text       start:0x802844D4 end:0x802845F4
 
-nw4r/snd/text_802845F4.c:
+nw4r/snd/text_802845F4.cpp:
 	extab       start:0x800221A8 end:0x800222EC
 	extabindex  start:0x80042C9C end:0x80042CA8
 	.text       start:0x802845F4 end:0x802848FC
 
-nw4r/snd/text_802848FC.c:
+nw4r/snd/text_802848FC.cpp:
 	extab       start:0x800222EC end:0x80022318
 	extabindex  start:0x80042CA8 end:0x80042CB4
 	.text       start:0x802848FC end:0x802849A4
 
-nw4r/snd/text_802849A4.c:
+nw4r/snd/text_802849A4.cpp:
 	extab       start:0x80022318 end:0x80022344
 	extabindex  start:0x80042CB4 end:0x80042CC0
 	.text       start:0x802849A4 end:0x80284A18
 
-nw4r/snd/text_80284A18.c:
+nw4r/snd/text_80284A18.cpp:
 	extab       start:0x80022344 end:0x800223DC
 	extabindex  start:0x80042CC0 end:0x80042CCC
 	.text       start:0x80284A18 end:0x80284BA0
 
-nw4r/snd/text_80284BA0.c:
+nw4r/snd/text_80284BA0.cpp:
 	extab       start:0x800223DC end:0x80022408
 	extabindex  start:0x80042CCC end:0x80042CD8
 	.text       start:0x80284BA0 end:0x80284C34
 
-nw4r/snd/text_80284C34.c:
+nw4r/snd/text_80284C34.cpp:
 	extab       start:0x80022408 end:0x80022424
 	extabindex  start:0x80042CD8 end:0x80042CE4
 	.text       start:0x80284C34 end:0x80284D04
 
-nw4r/snd/text_80284D04.c:
+nw4r/snd/text_80284D04.cpp:
 	extab       start:0x80022424 end:0x8002242C
 	extabindex  start:0x80042CE4 end:0x80042CF0
 	.text       start:0x80284D04 end:0x80284D80
 
-nw4r/snd/text_80284D80.c:
+nw4r/snd/text_80284D80.cpp:
 	.text       start:0x80284D80 end:0x80284D94
 
-nw4r/snd/text_80284D94.c:
+nw4r/snd/text_80284D94.cpp:
 	extab       start:0x8002242C end:0x80022434
 	extabindex  start:0x80042CF0 end:0x80042CFC
 	.text       start:0x80284D94 end:0x80284E4C
 
-nw4r/snd/text_80284E4C.c:
+nw4r/snd/text_80284E4C.cpp:
 	extab       start:0x80022434 end:0x800224F4
 	extabindex  start:0x80042CFC end:0x80042D08
 	.text       start:0x80284E4C end:0x80285054
 
-nw4r/snd/text_80285054.c:
+nw4r/snd/text_80285054.cpp:
 	.text       start:0x80285054 end:0x80285074
 
-nw4r/snd/text_80285074.c:
+nw4r/snd/text_80285074.cpp:
 	extab       start:0x800224F4 end:0x80022564
 	extabindex  start:0x80042D08 end:0x80042D14
 	.text       start:0x80285074 end:0x802851F0
 
-nw4r/snd/text_802851F0.c:
+nw4r/snd/text_802851F0.cpp:
 	extab       start:0x80022564 end:0x8002256C
 	extabindex  start:0x80042D14 end:0x80042D20
 	.text       start:0x802851F0 end:0x802852A0
 
-nw4r/snd/text_802852A0.c:
+nw4r/snd/text_802852A0.cpp:
 	extab       start:0x8002256C end:0x800225D4
 	extabindex  start:0x80042D20 end:0x80042D2C
 	.text       start:0x802852A0 end:0x802853D8
 
-nw4r/snd/text_802853D8.c:
+nw4r/snd/text_802853D8.cpp:
 	extab       start:0x800225D4 end:0x80022644
 	extabindex  start:0x80042D2C end:0x80042D38
 	.text       start:0x802853D8 end:0x80285678
 
-nw4r/snd/text_80285678.c:
+nw4r/snd/text_80285678.cpp:
 	extab       start:0x80022644 end:0x800226B4
 	extabindex  start:0x80042D38 end:0x80042D44
 	.text       start:0x80285678 end:0x80285998
@@ -41857,73 +41857,73 @@ nw4r/snd/text_80285678.c:
 nw4r/snd/snd_SeqPlayer_80285998.c:
 	.text       start:0x80285998 end:0x802859D4
 
-nw4r/snd/text_802859D4.c:
+nw4r/snd/text_802859D4.cpp:
 	extab       start:0x800226B4 end:0x800226D0
 	extabindex  start:0x80042D44 end:0x80042D50
 	.text       start:0x802859D4 end:0x80285A70
 
-nw4r/snd/text_80285A70.c:
+nw4r/snd/text_80285A70.cpp:
 	extab       start:0x800226D0 end:0x800226D8
 	extabindex  start:0x80042D50 end:0x80042D5C
 	.text       start:0x80285A70 end:0x80285AB0
 
-nw4r/snd/text_80285AB0.c:
+nw4r/snd/text_80285AB0.cpp:
 	extab       start:0x800226D8 end:0x800226E0
 	extabindex  start:0x80042D5C end:0x80042D68
 	.text       start:0x80285AB0 end:0x80285B08
 
-nw4r/snd/text_80285B08.c:
+nw4r/snd/text_80285B08.cpp:
 	extab       start:0x800226E0 end:0x800226E8
 	extabindex  start:0x80042D68 end:0x80042D74
 	.text       start:0x80285B08 end:0x80285B3C
 
-nw4r/snd/text_80285B3C.c:
+nw4r/snd/text_80285B3C.cpp:
 	extab       start:0x800226E8 end:0x800226F0
 	extabindex  start:0x80042D74 end:0x80042D80
 	.text       start:0x80285B3C end:0x80285BDC
 
-nw4r/snd/text_80285BDC.c:
+nw4r/snd/text_80285BDC.cpp:
 	extab       start:0x800226F0 end:0x800226F8
 	extabindex  start:0x80042D80 end:0x80042D8C
 	.text       start:0x80285BDC end:0x80285C64
 
-nw4r/snd/text_80285C64.c:
+nw4r/snd/text_80285C64.cpp:
 	extab       start:0x800226F8 end:0x80022700
 	extabindex  start:0x80042D8C end:0x80042D98
 	.text       start:0x80285C64 end:0x80285D58
 
-nw4r/snd/text_80285D58.c:
+nw4r/snd/text_80285D58.cpp:
 	extab       start:0x80022700 end:0x80022708
 	extabindex  start:0x80042D98 end:0x80042DA4
 	.text       start:0x80285D58 end:0x80285E28
 
-nw4r/snd/text_80285E28.c:
+nw4r/snd/text_80285E28.cpp:
 	extab       start:0x80022708 end:0x80022734
 	extabindex  start:0x80042DA4 end:0x80042DB0
 	.text       start:0x80285E28 end:0x80285F50
 
-nw4r/snd/text_80285F50.c:
+nw4r/snd/text_80285F50.cpp:
 	extab       start:0x80022734 end:0x8002273C
 	extabindex  start:0x80042DB0 end:0x80042DBC
 	.text       start:0x80285F50 end:0x80285FBC
 
-nw4r/snd/text_80285FBC.c:
+nw4r/snd/text_80285FBC.cpp:
 	extab       start:0x8002273C end:0x80022744
 	extabindex  start:0x80042DBC end:0x80042DC8
 	.text       start:0x80285FBC end:0x80286040
 
-nw4r/snd/text_80286040.c:
+nw4r/snd/text_80286040.cpp:
 	.text       start:0x80286040 end:0x80286050
 
-nw4r/snd/text_80286050.c:
+nw4r/snd/text_80286050.cpp:
 	extab       start:0x80022744 end:0x80022770
 	extabindex  start:0x80042DC8 end:0x80042DD4
 	.text       start:0x80286050 end:0x8028618C
 
-nw4r/snd/text_8028618C.c:
+nw4r/snd/text_8028618C.cpp:
 	.text       start:0x8028618C end:0x802861A8
 
-nw4r/snd/text_802861A8.c:
+nw4r/snd/text_802861A8.cpp:
 	extab       start:0x80022770 end:0x80022778
 	extabindex  start:0x80042DD4 end:0x80042DE0
 	.text       start:0x802861A8 end:0x802862C0
@@ -41935,88 +41935,88 @@ nw4r/snd/snd_SeqSound_80286330.c:
 	.text       start:0x80286330 end:0x8028633C
 	.ctors      start:0x8045C144 end:0x8045C148
 
-nw4r/snd/text_8028633C.c:
+nw4r/snd/text_8028633C.cpp:
 	.text       start:0x8028633C end:0x80286374
 
-nw4r/snd/text_80286374.c:
+nw4r/snd/text_80286374.cpp:
 	extab       start:0x80022778 end:0x80022780
 	extabindex  start:0x80042DE0 end:0x80042DEC
 	.text       start:0x80286374 end:0x802863F0
 
-nw4r/snd/text_802863F0.c:
+nw4r/snd/text_802863F0.cpp:
 	extab       start:0x80022780 end:0x80022788
 	extabindex  start:0x80042DEC end:0x80042DF8
 	.text       start:0x802863F0 end:0x80286480
 
-nw4r/snd/text_80286480.c:
+nw4r/snd/text_80286480.cpp:
 	extab       start:0x80022788 end:0x8002281C
 	extabindex  start:0x80042DF8 end:0x80042E04
 	.text       start:0x80286480 end:0x80286590
 
-nw4r/snd/text_80286590.c:
+nw4r/snd/text_80286590.cpp:
 	extab       start:0x8002281C end:0x80022824
 	extabindex  start:0x80042E04 end:0x80042E10
 	.text       start:0x80286590 end:0x8028673C
 
-nw4r/snd/text_8028673C.c:
+nw4r/snd/text_8028673C.cpp:
 	.text       start:0x8028673C end:0x80286768
 
-nw4r/snd/text_80286768.c:
+nw4r/snd/text_80286768.cpp:
 	extab       start:0x80022824 end:0x800228B8
 	extabindex  start:0x80042E10 end:0x80042E1C
 	.text       start:0x80286768 end:0x80286844
 
-nw4r/snd/text_80286844.c:
+nw4r/snd/text_80286844.cpp:
 	extab       start:0x800228B8 end:0x800228C0
 	extabindex  start:0x80042E1C end:0x80042E28
 	.text       start:0x80286844 end:0x80286884
 
-nw4r/snd/text_80286884.c:
+nw4r/snd/text_80286884.cpp:
 	extab       start:0x800228C0 end:0x800228EC
 	extabindex  start:0x80042E28 end:0x80042E34
 	.text       start:0x80286884 end:0x80286958
 
-nw4r/snd/text_80286958.c:
+nw4r/snd/text_80286958.cpp:
 	extab       start:0x800228EC end:0x80022918
 	extabindex  start:0x80042E34 end:0x80042E40
 	.text       start:0x80286958 end:0x80286AD8
 
-nw4r/snd/text_80286AD8.c:
+nw4r/snd/text_80286AD8.cpp:
 	extab       start:0x80022918 end:0x80022944
 	extabindex  start:0x80042E40 end:0x80042E4C
 	.text       start:0x80286AD8 end:0x80286BB4
 
-nw4r/snd/text_80286BB4.c:
+nw4r/snd/text_80286BB4.cpp:
 	extab       start:0x80022944 end:0x80022970
 	extabindex  start:0x80042E4C end:0x80042E58
 	.text       start:0x80286BB4 end:0x80286C54
 
-nw4r/snd/text_80286C54.c:
+nw4r/snd/text_80286C54.cpp:
 	extab       start:0x80022970 end:0x8002299C
 	extabindex  start:0x80042E58 end:0x80042E64
 	.text       start:0x80286C54 end:0x80287304
 
-nw4r/snd/text_80287304.c:
+nw4r/snd/text_80287304.cpp:
 	extab       start:0x8002299C end:0x800229C8
 	extabindex  start:0x80042E64 end:0x80042E70
 	.text       start:0x80287304 end:0x80287374
 
-nw4r/snd/text_80287374.c:
+nw4r/snd/text_80287374.cpp:
 	extab       start:0x800229C8 end:0x80022A04
 	extabindex  start:0x80042E70 end:0x80042E7C
 	.text       start:0x80287374 end:0x802874F0
 
-nw4r/snd/text_802874F0.c:
+nw4r/snd/text_802874F0.cpp:
 	extab       start:0x80022A04 end:0x80022AD4
 	extabindex  start:0x80042E7C end:0x80042E88
 	.text       start:0x802874F0 end:0x80287670
 
-nw4r/snd/text_80287670.c:
+nw4r/snd/text_80287670.cpp:
 	extab       start:0x80022AD4 end:0x80022ADC
 	extabindex  start:0x80042E88 end:0x80042E94
 	.text       start:0x80287670 end:0x80287704
 
-nw4r/snd/text_80287704.c:
+nw4r/snd/text_80287704.cpp:
 	extab       start:0x80022ADC end:0x80022B2C
 	extabindex  start:0x80042E94 end:0x80042EA0
 	.text       start:0x80287704 end:0x80287BD8
@@ -42036,7 +42036,7 @@ nw4r/snd/snd_Sound3DActor_80287F44.c:
 	extabindex  start:0x80042EC4 end:0x80042ED0
 	.text       start:0x80287F44 end:0x80287FCC
 
-nw4r/snd/text_80287FCC.c:
+nw4r/snd/text_80287FCC.cpp:
 	extab       start:0x80022B5C end:0x80022B8C
 	extabindex  start:0x80042ED0 end:0x80042F18
 	.text       start:0x80287FCC end:0x80288C70
@@ -42044,53 +42044,53 @@ nw4r/snd/text_80287FCC.c:
 nw4r/snd/snd_Sound3DEngine.c:
 	.text       start:0x80288C70 end:0x80288CA0
 
-nw4r/snd/text_80288CA0.c:
+nw4r/snd/text_80288CA0.cpp:
 	extab       start:0x80022B8C end:0x80022BA4
 	extabindex  start:0x80042F18 end:0x80042F3C
 	.text       start:0x80288CA0 end:0x802892AC
 
-nw4r/snd/text_802892AC.c:
+nw4r/snd/text_802892AC.cpp:
 	.text       start:0x802892AC end:0x802892B4
 
-nw4r/snd/text_802892B4.c:
+nw4r/snd/text_802892B4.cpp:
 	extab       start:0x80022BA4 end:0x80022BAC
 	extabindex  start:0x80042F3C end:0x80042F48
 	.text       start:0x802892B4 end:0x802892F4
 
-nw4r/snd/text_802892F4.c:
+nw4r/snd/text_802892F4.cpp:
 	extab       start:0x80022BAC end:0x80022BC8
 	extabindex  start:0x80042F48 end:0x80042F54
 	.text       start:0x802892F4 end:0x80289368
 
-nw4r/snd/text_80289368.c:
+nw4r/snd/text_80289368.cpp:
 	extab       start:0x80022BC8 end:0x80022BD0
 	extabindex  start:0x80042F54 end:0x80042F60
 	.text       start:0x80289368 end:0x802894FC
 
-nw4r/snd/text_802894FC.c:
+nw4r/snd/text_802894FC.cpp:
 	extab       start:0x80022BD0 end:0x80022BD8
 	extabindex  start:0x80042F60 end:0x80042F6C
 	.text       start:0x802894FC end:0x8028954C
 
-nw4r/snd/text_8028954C.c:
+nw4r/snd/text_8028954C.cpp:
 	extab       start:0x80022BD8 end:0x80022BE0
 	extabindex  start:0x80042F6C end:0x80042F78
 	.text       start:0x8028954C end:0x802895B0
 
-nw4r/snd/text_802895B0.c:
+nw4r/snd/text_802895B0.cpp:
 	extab       start:0x80022BE0 end:0x80022BE8
 	extabindex  start:0x80042F78 end:0x80042F84
 	.text       start:0x802895B0 end:0x80289618
 
-nw4r/snd/text_80289618.c:
+nw4r/snd/text_80289618.cpp:
 	extab       start:0x80022BE8 end:0x80022BF0
 	extabindex  start:0x80042F84 end:0x80042F90
 	.text       start:0x80289618 end:0x8028967C
 
-nw4r/snd/text_8028967C.c:
+nw4r/snd/text_8028967C.cpp:
 	.text       start:0x8028967C end:0x802896D8
 
-nw4r/snd/text_802896D8.c:
+nw4r/snd/text_802896D8.cpp:
 	extab       start:0x80022BF0 end:0x80022C00
 	extabindex  start:0x80042F90 end:0x80042FA8
 	.text       start:0x802896D8 end:0x80289864
@@ -42103,13 +42103,13 @@ nw4r/snd/snd_Sound3DManager_80289924.c:
 	extabindex  start:0x80042FA8 end:0x80042FB4
 	.text       start:0x80289924 end:0x802899E4
 
-nw4r/snd/text_802899E4.c:
+nw4r/snd/text_802899E4.cpp:
 	extab       start:0x80022C08 end:0x80022C10
 	extabindex  start:0x80042FB4 end:0x80042FC0
 	.text       start:0x802899E4 end:0x80289A2C
 	.ctors      start:0x8045C148 end:0x8045C14C
 
-nw4r/snd/text_80289A2C.c:
+nw4r/snd/text_80289A2C.cpp:
 	.text       start:0x80289A2C end:0x80289A44
 
 nw4r/snd/snd_SoundActor.c:
@@ -42135,52 +42135,52 @@ auto/text_80289EFC.c:
 nw4r/snd/snd_SoundArchiveFile.c:
 	.text       start:0x8028A4EC end:0x8028A510
 
-nw4r/snd/text_8028A510.c:
+nw4r/snd/text_8028A510.cpp:
 	extab       start:0x80022CB0 end:0x80022CB8
 	extabindex  start:0x80043068 end:0x80043074
 	.text       start:0x8028A510 end:0x8028A670
 
-nw4r/snd/text_8028A670.c:
+nw4r/snd/text_8028A670.cpp:
 	extab       start:0x80022CB8 end:0x80022CC0
 	extabindex  start:0x80043074 end:0x80043080
 	.text       start:0x8028A670 end:0x8028A790
 
-nw4r/snd/text_8028A790.c:
+nw4r/snd/text_8028A790.cpp:
 	extab       start:0x80022CC0 end:0x80022CC8
 	extabindex  start:0x80043080 end:0x8004308C
 	.text       start:0x8028A790 end:0x8028A814
 
-nw4r/snd/text_8028A814.c:
+nw4r/snd/text_8028A814.cpp:
 	extab       start:0x80022CC8 end:0x80022CD0
 	extabindex  start:0x8004308C end:0x80043098
 	.text       start:0x8028A814 end:0x8028A96C
 
-nw4r/snd/text_8028A96C.c:
+nw4r/snd/text_8028A96C.cpp:
 	extab       start:0x80022CD0 end:0x80022CD8
 	extabindex  start:0x80043098 end:0x800430A4
 	.text       start:0x8028A96C end:0x8028AAD8
 
-nw4r/snd/text_8028AAD8.c:
+nw4r/snd/text_8028AAD8.cpp:
 	extab       start:0x80022CD8 end:0x80022CE0
 	extabindex  start:0x800430A4 end:0x800430B0
 	.text       start:0x8028AAD8 end:0x8028AC50
 
-nw4r/snd/text_8028AC50.c:
+nw4r/snd/text_8028AC50.cpp:
 	extab       start:0x80022CE0 end:0x80022CE8
 	extabindex  start:0x800430B0 end:0x800430BC
 	.text       start:0x8028AC50 end:0x8028AD5C
 
-nw4r/snd/text_8028AD5C.c:
+nw4r/snd/text_8028AD5C.cpp:
 	extab       start:0x80022CE8 end:0x80022CF0
 	extabindex  start:0x800430BC end:0x800430C8
 	.text       start:0x8028AD5C end:0x8028AE88
 
-nw4r/snd/text_8028AE88.c:
+nw4r/snd/text_8028AE88.cpp:
 	extab       start:0x80022CF0 end:0x80022CF8
 	extabindex  start:0x800430C8 end:0x800430D4
 	.text       start:0x8028AE88 end:0x8028AF84
 
-nw4r/snd/text_8028AF84.c:
+nw4r/snd/text_8028AF84.cpp:
 	extab       start:0x80022CF8 end:0x80022D00
 	extabindex  start:0x800430D4 end:0x800430E0
 	.text       start:0x8028AF84 end:0x8028B074
