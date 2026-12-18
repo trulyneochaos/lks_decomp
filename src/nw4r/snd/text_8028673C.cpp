@@ -1,0 +1,22 @@
+// nw4r/snd/text_8028673C.cpp: native C++.
+
+typedef struct {
+    char pad[0x50];
+    int a;
+    int b;
+} S8028673C;
+
+extern "C" void fn_8028673C(S8028673C* p, int param_2, int param_3)
+{
+    int sum = param_2 + param_3;
+    p->a = param_2;
+    p->b = sum;
+}
+
+extern "C" void fn_8028674C(char* p)
+{
+    *(char*)(p + 0x7e) = 0;
+    *(char*)(p + 0x74) = 0;
+    *(int*)(p + 0x78) = 0;
+    *(char*)(p + 0x05) = 1;
+}
