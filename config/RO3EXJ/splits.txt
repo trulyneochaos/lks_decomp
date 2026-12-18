@@ -52858,52 +52858,52 @@ nw4r/lyt/lyt_animation.cpp:
 	extabindex  start:0x8004A190 end:0x8004A19C
 	.text       start:0x8038041C end:0x803804F4
 
-nw4r/lyt/lyt_animation_803804F4.c:
+nw4r/lyt/lyt_animation_803804F4.cpp:
 	extab       start:0x8002BB10 end:0x8002BB60
 	extabindex  start:0x8004A19C end:0x8004A214
 	.text       start:0x803804F4 end:0x803816D4
 
-nw4r/lyt/text_803816D4.c:
+nw4r/lyt/text_803816D4.cpp:
 	extab       start:0x8002BB60 end:0x8002BB68
 	extabindex  start:0x8004A214 end:0x8004A220
 	.text       start:0x803816D4 end:0x80381970
 
-nw4r/lyt/text_80381970.c:
+nw4r/lyt/text_80381970.cpp:
 	extab       start:0x8002BB68 end:0x8002BB70
 	extabindex  start:0x8004A220 end:0x8004A22C
 	.text       start:0x80381970 end:0x80381B90
 
-nw4r/lyt/text_80381B90.c:
+nw4r/lyt/text_80381B90.cpp:
 	extab       start:0x8002BB70 end:0x8002BB78
 	extabindex  start:0x8004A22C end:0x8004A238
 	.text       start:0x80381B90 end:0x80381C98
 
-nw4r/lyt/text_80381C98.c:
+nw4r/lyt/text_80381C98.cpp:
 	extab       start:0x8002BB78 end:0x8002BB80
 	extabindex  start:0x8004A238 end:0x8004A244
 	.text       start:0x80381C98 end:0x80381D88
 
-nw4r/lyt/text_80381D88.c:
+nw4r/lyt/text_80381D88.cpp:
 	extab       start:0x8002BB80 end:0x8002BB88
 	extabindex  start:0x8004A244 end:0x8004A250
 	.text       start:0x80381D88 end:0x80381E64
 
-nw4r/lyt/text_80381E64.c:
+nw4r/lyt/text_80381E64.cpp:
 	extab       start:0x8002BB88 end:0x8002BB90
 	extabindex  start:0x8004A250 end:0x8004A25C
 	.text       start:0x80381E64 end:0x80381FC0
 
-nw4r/lyt/text_80381FC0.c:
+nw4r/lyt/text_80381FC0.cpp:
 	extab       start:0x8002BB90 end:0x8002BB98
 	extabindex  start:0x8004A25C end:0x8004A268
 	.text       start:0x80381FC0 end:0x80382164
 
-nw4r/lyt/text_80382164.c:
+nw4r/lyt/text_80382164.cpp:
 	extab       start:0x8002BB98 end:0x8002BBA0
 	extabindex  start:0x8004A268 end:0x8004A274
 	.text       start:0x80382164 end:0x80382224
 
-nw4r/lyt/text_80382224.c:
+nw4r/lyt/text_80382224.cpp:
 	.text       start:0x80382224 end:0x8038222C
 
 nw4r/lyt/lyt_arcResourceAccessor.cpp:
@@ -52911,54 +52911,54 @@ nw4r/lyt/lyt_arcResourceAccessor.cpp:
 	extabindex  start:0x8004A274 end:0x8004A28C
 	.text       start:0x8038222C end:0x8038232C
 
-nw4r/lyt/text_8038232C.c:
+nw4r/lyt/text_8038232C.cpp:
 	extab       start:0x8002BBB0 end:0x8002BBB8
 	extabindex  start:0x8004A28C end:0x8004A298
 	.text       start:0x8038232C end:0x803823C8
 
-nw4r/lyt/text_803823C8.c:
+nw4r/lyt/text_803823C8.cpp:
 	extab       start:0x8002BBB8 end:0x8002BBC0
 	extabindex  start:0x8004A298 end:0x8004A2A4
 	.text       start:0x803823C8 end:0x80382450
 
-nw4r/lyt/text_80382450.c:
+nw4r/lyt/text_80382450.cpp:
 	extab       start:0x8002BBC0 end:0x8002BBC8
 	extabindex  start:0x8004A2A4 end:0x8004A2B0
 	.text       start:0x80382450 end:0x80382504
 
-nw4r/lyt/text_80382504.c:
+nw4r/lyt/text_80382504.cpp:
 	extab       start:0x8002BBC8 end:0x8002BBD0
 	extabindex  start:0x8004A2B0 end:0x8004A2BC
 	.text       start:0x80382504 end:0x803825AC
 
-nw4r/lyt/text_803825AC.c:
+nw4r/lyt/text_803825AC.cpp:
 	extab       start:0x8002BBD0 end:0x8002BBD8
 	extabindex  start:0x8004A2BC end:0x8004A2C8
 	.text       start:0x803825AC end:0x803825E8
 
-nw4r/lyt/text_803825E8.c:
+nw4r/lyt/text_803825E8.cpp:
 	extab       start:0x8002BBD8 end:0x8002BBE0
 	extabindex  start:0x8004A2C8 end:0x8004A2D4
 	.text       start:0x803825E8 end:0x80382640
 
-nw4r/lyt/text_80382640.c:
+nw4r/lyt/text_80382640.cpp:
 	.text       start:0x80382640 end:0x8038264C
 
-nw4r/lyt/text_8038264C.c:
+nw4r/lyt/text_8038264C.cpp:
 	.text       start:0x8038264C end:0x80382658
 	.ctors      start:0x8045C198 end:0x8045C19C
 
-nw4r/lyt/text_80382658.c:
+nw4r/lyt/text_80382658.cpp:
 	extab       start:0x8002BBE0 end:0x8002BBE8
 	extabindex  start:0x8004A2D4 end:0x8004A2E0
 	.text       start:0x80382658 end:0x80382680
 
-nw4r/lyt/text_80382680.c:
+nw4r/lyt/text_80382680.cpp:
 	extab       start:0x8002BBE8 end:0x8002BBF0
 	extabindex  start:0x8004A2E0 end:0x8004A2EC
 	.text       start:0x80382680 end:0x803826A8
 
-nw4r/lyt/lyt_common.c:
+nw4r/lyt/lyt_common.cpp:
 	extab       start:0x8002BBF0 end:0x8002BC18
 	extabindex  start:0x8004A2EC end:0x8004A328
 	.text       start:0x803826A8 end:0x80382B30
@@ -52968,85 +52968,85 @@ nw4r/lyt/lyt_common_80382B30.cpp:
 	extabindex  start:0x8004A328 end:0x8004A340
 	.text       start:0x80382B30 end:0x80383230
 
-nw4r/lyt/text_80383230.c:
+nw4r/lyt/text_80383230.cpp:
 	extab       start:0x8002BC28 end:0x8002BC58
 	extabindex  start:0x8004A340 end:0x8004A34C
 	.text       start:0x80383230 end:0x80383320
 
-nw4r/lyt/lyt_drawInfo.c:
+nw4r/lyt/lyt_drawInfo.cpp:
 	extab       start:0x8002BC58 end:0x8002BC7C
 	extabindex  start:0x8004A34C end:0x8004A364
 	.text       start:0x80383320 end:0x803833D4
 
-nw4r/lyt/text_803833D4.c:
+nw4r/lyt/text_803833D4.cpp:
 	extab       start:0x8002BC7C end:0x8002BC84
 	extabindex  start:0x8004A364 end:0x8004A370
 	.text       start:0x803833D4 end:0x8038342C
 
-nw4r/lyt/text_8038342C.c:
+nw4r/lyt/text_8038342C.cpp:
 	extab       start:0x8002BC84 end:0x8002BCAC
 	extabindex  start:0x8004A370 end:0x8004A37C
 	.text       start:0x8038342C end:0x803835B0
 
-nw4r/lyt/text_803835B0.c:
+nw4r/lyt/text_803835B0.cpp:
 	extab       start:0x8002BCAC end:0x8002BCB4
 	extabindex  start:0x8004A37C end:0x8004A388
 	.text       start:0x803835B0 end:0x8038369C
 
-nw4r/lyt/text_8038369C.c:
+nw4r/lyt/text_8038369C.cpp:
 	extab       start:0x8002BCB4 end:0x8002BCBC
 	extabindex  start:0x8004A388 end:0x8004A394
 	.text       start:0x8038369C end:0x803837C0
 
-nw4r/lyt/lyt_group.c:
+nw4r/lyt/lyt_group.cpp:
 	extab       start:0x8002BCBC end:0x8002BCC4
 	extabindex  start:0x8004A394 end:0x8004A3A0
 	.text       start:0x803837C0 end:0x80383838
 
-nw4r/lyt/text_80383838.c:
+nw4r/lyt/text_80383838.cpp:
 	extab       start:0x8002BCC4 end:0x8002BCCC
 	extabindex  start:0x8004A3A0 end:0x8004A3AC
 	.text       start:0x80383838 end:0x80383904
 
-nw4r/lyt/lyt_init.c:
+nw4r/lyt/lyt_init.cpp:
 	extab       start:0x8002BCCC end:0x8002BCD4
 	extabindex  start:0x8004A3AC end:0x8004A3B8
 	.text       start:0x80383904 end:0x80383958
 
-nw4r/lyt/text_80383958.c:
+nw4r/lyt/text_80383958.cpp:
 	extab       start:0x8002BCD4 end:0x8002BCDC
 	extabindex  start:0x8004A3B8 end:0x8004A3C4
 	.text       start:0x80383958 end:0x80383BB4
 
-nw4r/lyt/text_80383BB4.c:
+nw4r/lyt/text_80383BB4.cpp:
 	.text       start:0x80383BB4 end:0x80383BBC
 
-nw4r/lyt/text_80383BBC.c:
+nw4r/lyt/text_80383BBC.cpp:
 	extab       start:0x8002BCDC end:0x8002BCE4
 	extabindex  start:0x8004A3C4 end:0x8004A3D0
 	.text       start:0x80383BBC end:0x80383CC0
 
-nw4r/lyt/lyt_layout.c:
+nw4r/lyt/lyt_layout.cpp:
 	extab       start:0x8002BCE4 end:0x8002BE20
 	extabindex  start:0x8004A3D0 end:0x8004A430
 	.text       start:0x80383CC0 end:0x80384F60
 
-nw4r/lyt/text_80384F60.c:
+nw4r/lyt/text_80384F60.cpp:
 	extab       start:0x8002BE20 end:0x8002BE28
 	extabindex  start:0x8004A430 end:0x8004A43C
 	.text       start:0x80384F60 end:0x80385058
 
-nw4r/lyt/text_80385058.c:
+nw4r/lyt/text_80385058.cpp:
 	extab       start:0x8002BE28 end:0x8002BE30
 	extabindex  start:0x8004A43C end:0x8004A448
 	.text       start:0x80385058 end:0x80385254
 
-nw4r/lyt/text_80385254.c:
+nw4r/lyt/text_80385254.cpp:
 	extab       start:0x8002BE30 end:0x8002BE38
 	extabindex  start:0x8004A448 end:0x8004A454
 	.text       start:0x80385254 end:0x803852AC
 
-nw4r/lyt/lyt_material.c:
+nw4r/lyt/lyt_material.cpp:
 	extab       start:0x8002BE38 end:0x8002BEC8
 	extabindex  start:0x8004A454 end:0x8004A4B4
 	.text       start:0x803852AC end:0x8038831C
@@ -53061,249 +53061,249 @@ homebuttonLib/nw4hbm/lyt/lyt_arcResourceAccessor.c:
 	extabindex  start:0x8004A4C0 end:0x8004A4CC
 	.text       start:0x803883E4 end:0x8038845C
 
-nw4r/lyt/lyt_material_8038845C.c:
+nw4r/lyt/lyt_material_8038845C.cpp:
 	extab       start:0x8002BED8 end:0x8002BEE8
 	extabindex  start:0x8004A4CC end:0x8004A4E4
 	.text       start:0x8038845C end:0x80388504
 
-nw4r/lyt/text_80388504.c:
+nw4r/lyt/text_80388504.cpp:
 	extab       start:0x8002BEE8 end:0x8002BEF0
 	extabindex  start:0x8004A4E4 end:0x8004A4F0
 	.text       start:0x80388504 end:0x803885C8
 
-nw4r/lyt/lyt_pane.c:
+nw4r/lyt/lyt_pane.cpp:
 	extab       start:0x8002BEF0 end:0x8002BEF8
 	extabindex  start:0x8004A4F0 end:0x8004A4FC
 	.text       start:0x803885C8 end:0x80388700
 
-nw4r/lyt/text_80388700.c:
+nw4r/lyt/text_80388700.cpp:
 	extab       start:0x8002BEF8 end:0x8002BF00
 	extabindex  start:0x8004A4FC end:0x8004A508
 	.text       start:0x80388700 end:0x80388894
 
-nw4r/lyt/text_80388894.c:
+nw4r/lyt/text_80388894.cpp:
 	extab       start:0x8002BF00 end:0x8002BF08
 	extabindex  start:0x8004A508 end:0x8004A514
 	.text       start:0x80388894 end:0x80388954
 
-nw4r/lyt/text_80388954.c:
+nw4r/lyt/text_80388954.cpp:
 	.text       start:0x80388954 end:0x80388964
 
-nw4r/lyt/text_80388964.c:
+nw4r/lyt/text_80388964.cpp:
 	extab       start:0x8002BF08 end:0x8002BF10
 	extabindex  start:0x8004A514 end:0x8004A520
 	.text       start:0x80388964 end:0x803889E4
 
-nw4r/lyt/text_803889E4.c:
+nw4r/lyt/text_803889E4.cpp:
 	extab       start:0x8002BF10 end:0x8002BF18
 	extabindex  start:0x8004A520 end:0x8004A52C
 	.text       start:0x803889E4 end:0x80388A74
 
-nw4r/lyt/text_80388A74.c:
+nw4r/lyt/text_80388A74.cpp:
 	.text       start:0x80388A74 end:0x80388A80
 
-nw4r/lyt/text_80388A80.c:
+nw4r/lyt/text_80388A80.cpp:
 	extab       start:0x8002BF18 end:0x8002BF20
 	extabindex  start:0x8004A52C end:0x8004A538
 	.text       start:0x80388A80 end:0x80388B60
 
-nw4r/lyt/text_80388B60.c:
+nw4r/lyt/text_80388B60.cpp:
 	extab       start:0x8002BF20 end:0x8002BF28
 	extabindex  start:0x8004A538 end:0x8004A544
 	.text       start:0x80388B60 end:0x80388C24
 
-nw4r/lyt/text_80388C24.c:
+nw4r/lyt/text_80388C24.cpp:
 	extab       start:0x8002BF28 end:0x8002BF30
 	extabindex  start:0x8004A544 end:0x8004A550
 	.text       start:0x80388C24 end:0x80388F40
 
-nw4r/lyt/text_80388F40.c:
+nw4r/lyt/text_80388F40.cpp:
 	extab       start:0x8002BF30 end:0x8002BF38
 	extabindex  start:0x8004A550 end:0x8004A55C
 	.text       start:0x80388F40 end:0x80388FDC
 
-nw4r/lyt/text_80388FDC.c:
+nw4r/lyt/text_80388FDC.cpp:
 	.text       start:0x80388FDC end:0x80388FE0
 
-nw4r/lyt/text_80388FE0.c:
+nw4r/lyt/text_80388FE0.cpp:
 	extab       start:0x8002BF38 end:0x8002BF40
 	extabindex  start:0x8004A55C end:0x8004A568
 	.text       start:0x80388FE0 end:0x80389084
 
-nw4r/lyt/text_80389084.c:
+nw4r/lyt/text_80389084.cpp:
 	extab       start:0x8002BF40 end:0x8002BF48
 	extabindex  start:0x8004A568 end:0x8004A574
 	.text       start:0x80389084 end:0x80389180
 
-nw4r/lyt/text_80389180.c:
+nw4r/lyt/text_80389180.cpp:
 	extab       start:0x8002BF48 end:0x8002BF50
 	extabindex  start:0x8004A574 end:0x8004A580
 	.text       start:0x80389180 end:0x8038920C
 
-nw4r/lyt/text_8038920C.c:
+nw4r/lyt/text_8038920C.cpp:
 	extab       start:0x8002BF50 end:0x8002BF58
 	extabindex  start:0x8004A580 end:0x8004A58C
 	.text       start:0x8038920C end:0x803892AC
 
-nw4r/lyt/lyt_pane_803892AC.c:
+nw4r/lyt/lyt_pane_803892AC.cpp:
 	extab       start:0x8002BF58 end:0x8002BF88
 	extabindex  start:0x8004A58C end:0x8004A5D4
 	.text       start:0x803892AC end:0x80389754
 
-nw4r/lyt/text_80389754.c:
+nw4r/lyt/text_80389754.cpp:
 	extab       start:0x8002BF88 end:0x8002BF90
 	extabindex  start:0x8004A5D4 end:0x8004A5E0
 	.text       start:0x80389754 end:0x803897FC
 
-nw4r/lyt/text_803897FC.c:
+nw4r/lyt/text_803897FC.cpp:
 	.text       start:0x803897FC end:0x80389808
 	.ctors      start:0x8045C19C end:0x8045C1A0
 
-nw4r/lyt/lyt_picture.c:
+nw4r/lyt/lyt_picture.cpp:
 	extab       start:0x8002BF90 end:0x8002C028
 	extabindex  start:0x8004A5E0 end:0x8004A640
 	.text       start:0x80389808 end:0x80389FA4
 
-nw4r/lyt/lyt_picture_80389FA4.c:
+nw4r/lyt/lyt_picture_80389FA4.cpp:
 	.text       start:0x80389FA4 end:0x80389FB0
 	.ctors      start:0x8045C1A0 end:0x8045C1A4
 
-nw4r/lyt/lyt_resourceAccessor.c:
+nw4r/lyt/lyt_resourceAccessor.cpp:
 	extab       start:0x8002C028 end:0x8002C030
 	extabindex  start:0x8004A640 end:0x8004A64C
 	.text       start:0x80389FB0 end:0x8038A000
 
-nw4r/lyt/text_8038A000.c:
+nw4r/lyt/text_8038A000.cpp:
 	.text       start:0x8038A000 end:0x8038A008
 
-nw4r/lyt/text_8038A008.c:
+nw4r/lyt/text_8038A008.cpp:
 	extab       start:0x8002C030 end:0x8002C040
 	extabindex  start:0x8004A64C end:0x8004A664
 	.text       start:0x8038A008 end:0x8038A180
 
-nw4r/lyt/text_8038A180.c:
+nw4r/lyt/text_8038A180.cpp:
 	extab       start:0x8002C040 end:0x8002C048
 	extabindex  start:0x8004A664 end:0x8004A670
 	.text       start:0x8038A180 end:0x8038A384
 
-nw4r/lyt/lyt_texMap.c:
+nw4r/lyt/lyt_texMap.cpp:
 	extab       start:0x8002C048 end:0x8002C050
 	extabindex  start:0x8004A670 end:0x8004A67C
 	.text       start:0x8038A384 end:0x8038A3F4
 
-nw4r/lyt/text_8038A3F4.c:
+nw4r/lyt/text_8038A3F4.cpp:
 	extab       start:0x8002C050 end:0x8002C058
 	extabindex  start:0x8004A67C end:0x8004A688
 	.text       start:0x8038A3F4 end:0x8038A5FC
 
-nw4r/lyt/text_8038A5FC.c:
+nw4r/lyt/text_8038A5FC.cpp:
 	extab       start:0x8002C058 end:0x8002C060
 	extabindex  start:0x8004A688 end:0x8004A694
 	.text       start:0x8038A5FC end:0x8038A6F4
 
-nw4r/lyt/text_8038A6F4.c:
+nw4r/lyt/text_8038A6F4.cpp:
 	extab       start:0x8002C060 end:0x8002C068
 	extabindex  start:0x8004A694 end:0x8004A6A0
 	.text       start:0x8038A6F4 end:0x8038A7A8
 
-nw4r/lyt/text_8038A7A8.c:
+nw4r/lyt/text_8038A7A8.cpp:
 	extab       start:0x8002C068 end:0x8002C0FC
 	extabindex  start:0x8004A6A0 end:0x8004A6AC
 	.text       start:0x8038A7A8 end:0x8038ABB8
 
-nw4r/lyt/text_8038ABB8.c:
+nw4r/lyt/text_8038ABB8.cpp:
 	extab       start:0x8002C0FC end:0x8002C104
 	extabindex  start:0x8004A6AC end:0x8004A6B8
 	.text       start:0x8038ABB8 end:0x8038AD7C
 
-nw4r/lyt/text_8038AD7C.c:
+nw4r/lyt/text_8038AD7C.cpp:
 	extab       start:0x8002C104 end:0x8002C10C
 	extabindex  start:0x8004A6B8 end:0x8004A6C4
 	.text       start:0x8038AD7C end:0x8038ADEC
 
-nw4r/lyt/text_8038ADEC.c:
+nw4r/lyt/text_8038ADEC.cpp:
 	extab       start:0x8002C10C end:0x8002C114
 	extabindex  start:0x8004A6C4 end:0x8004A6D0
 	.text       start:0x8038ADEC end:0x8038AE78
 
-nw4r/lyt/text_8038AE78.c:
+nw4r/lyt/text_8038AE78.cpp:
 	extab       start:0x8002C114 end:0x8002C12C
 	extabindex  start:0x8004A6D0 end:0x8004A6DC
 	.text       start:0x8038AE78 end:0x8038AF08
 
-nw4r/lyt/text_8038AF08.c:
+nw4r/lyt/text_8038AF08.cpp:
 	extab       start:0x8002C12C end:0x8002C134
 	extabindex  start:0x8004A6DC end:0x8004A6E8
 	.text       start:0x8038AF08 end:0x8038AF94
 
-nw4r/lyt/text_8038AF94.c:
+nw4r/lyt/text_8038AF94.cpp:
 	extab       start:0x8002C134 end:0x8002C13C
 	extabindex  start:0x8004A6E8 end:0x8004A6F4
 	.text       start:0x8038AF94 end:0x8038AFFC
 
-nw4r/lyt/text_8038AFFC.c:
+nw4r/lyt/text_8038AFFC.cpp:
 	extab       start:0x8002C13C end:0x8002C144
 	extabindex  start:0x8004A6F4 end:0x8004A700
 	.text       start:0x8038AFFC end:0x8038B070
 
-nw4r/lyt/text_8038B070.c:
+nw4r/lyt/text_8038B070.cpp:
 	extab       start:0x8002C144 end:0x8002C21C
 	extabindex  start:0x8004A700 end:0x8004A70C
 	.text       start:0x8038B070 end:0x8038BAD4
 
-nw4r/lyt/text_8038BAD4.c:
+nw4r/lyt/text_8038BAD4.cpp:
 	extab       start:0x8002C21C end:0x8002C224
 	extabindex  start:0x8004A70C end:0x8004A718
 	.text       start:0x8038BAD4 end:0x8038BC48
 
-nw4r/lyt/text_8038BC48.c:
+nw4r/lyt/text_8038BC48.cpp:
 	extab       start:0x8002C224 end:0x8002C22C
 	extabindex  start:0x8004A718 end:0x8004A724
 	.text       start:0x8038BC48 end:0x8038BDB4
 
-nw4r/lyt/text_8038BDB4.c:
+nw4r/lyt/text_8038BDB4.cpp:
 	extab       start:0x8002C22C end:0x8002C26C
 	extabindex  start:0x8004A724 end:0x8004A730
 	.text       start:0x8038BDB4 end:0x8038D28C
 
-nw4r/lyt/text_8038D28C.c:
+nw4r/lyt/text_8038D28C.cpp:
 	extab       start:0x8002C26C end:0x8002C274
 	extabindex  start:0x8004A730 end:0x8004A73C
 	.text       start:0x8038D28C end:0x8038D338
 
-nw4r/lyt/text_8038D338.c:
+nw4r/lyt/text_8038D338.cpp:
 	extab       start:0x8002C274 end:0x8002C27C
 	extabindex  start:0x8004A73C end:0x8004A748
 	.text       start:0x8038D338 end:0x8038D3F4
 
-nw4r/lyt/lyt_textBox.c:
+nw4r/lyt/lyt_textBox.cpp:
 	extab       start:0x8002C27C end:0x8002C2A4
 	extabindex  start:0x8004A748 end:0x8004A784
 	.text       start:0x8038D3F4 end:0x8038D77C
 
-nw4r/lyt/text_8038D77C.c:
+nw4r/lyt/text_8038D77C.cpp:
 	extab       start:0x8002C2A4 end:0x8002C2D4
 	extabindex  start:0x8004A784 end:0x8004A790
 	.text       start:0x8038D77C end:0x8038E298
 
-nw4r/lyt/text_8038E298.c:
+nw4r/lyt/text_8038E298.cpp:
 	extab       start:0x8002C2D4 end:0x8002C2EC
 	extabindex  start:0x8004A790 end:0x8004A79C
 	.text       start:0x8038E298 end:0x8038E7D0
 
-nw4r/lyt/text_8038E7D0.c:
+nw4r/lyt/text_8038E7D0.cpp:
 	.text       start:0x8038E7D0 end:0x8038E7D8
 
-nw4r/lyt/text_8038E7D8.c:
+nw4r/lyt/text_8038E7D8.cpp:
 	.text       start:0x8038E7D8 end:0x8038E7E4
 	.ctors      start:0x8045C1A4 end:0x8045C1A8
 
-nw4r/lyt/text_8038E7E4.c:
+nw4r/lyt/text_8038E7E4.cpp:
 	extab       start:0x8002C2EC end:0x8002C2F4
 	extabindex  start:0x8004A79C end:0x8004A7A8
 	.text       start:0x8038E7E4 end:0x8038E870
 
-nw4r/lyt/lyt_window.c:
+nw4r/lyt/lyt_window.cpp:
 	extab       start:0x8002C2F4 end:0x8002C4B0
 	extabindex  start:0x8004A7A8 end:0x8004A88C
 	.text       start:0x8038E870 end:0x80391380

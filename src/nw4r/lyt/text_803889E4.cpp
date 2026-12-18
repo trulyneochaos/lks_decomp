@@ -1,0 +1,39 @@
+// text_803889E4.cpp: native C++ (AnimationLink attribute setter).
+extern "C" {
+extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
+extern char lbl_80493080[];
+}
+
+class Cls_803889E4 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v14(int, int);
+    char pad[0xb4];
+    unsigned char f_b8;
+};
+
+#pragma global_optimizer off
+extern "C" void fn_803889E4(Cls_803889E4* self, int idx, unsigned char value) {
+    if ((unsigned)idx >= 0x11) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80493080, 0x146, lbl_80493080 + 0xe3);
+    }
+    switch (idx) {
+    case 0x10:
+        self->f_b8 = value;
+        break;
+    default:
+        self->v14(idx, value);
+        break;
+    }
+}
