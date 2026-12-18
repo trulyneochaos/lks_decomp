@@ -41482,7 +41482,7 @@ auto/text_8027D548.c:
 	extabindex  start:0x800427E0 end:0x800427EC
 	.text       start:0x8027D548 end:0x8027D744
 
-nw4r/misc/DvdSoundArchive.c:
+nw4r/misc/DvdSoundArchive.cpp:
 	extab       start:0x80021ADC end:0x80021B94
 	extabindex  start:0x800427EC end:0x80042858
 	.text       start:0x8027D744 end:0x8027DE54
@@ -42122,7 +42122,7 @@ auto/text_80289D8C.c:
 	extabindex  start:0x80043014 end:0x80043020
 	.text       start:0x80289D8C end:0x80289DF4
 
-nw4r/misc/SoundArchive.c:
+nw4r/misc/SoundArchive.cpp:
 	extab       start:0x80022C80 end:0x80022C90
 	extabindex  start:0x80043020 end:0x80043038
 	.text       start:0x80289DF4 end:0x80289EFC
@@ -53056,7 +53056,7 @@ auto/text_8038831C.c:
 	extabindex  start:0x8004A4B4 end:0x8004A4C0
 	.text       start:0x8038831C end:0x803883E4
 
-homebuttonLib/nw4hbm/lyt/lyt_arcResourceAccessor.c:
+homebuttonLib/nw4hbm/lyt/lyt_arcResourceAccessor.cpp:
 	extab       start:0x8002BED0 end:0x8002BED8
 	extabindex  start:0x8004A4C0 end:0x8004A4CC
 	.text       start:0x803883E4 end:0x8038845C
@@ -54715,40 +54715,40 @@ RVL_SDK/thp/THPDec.c:
 RVL_SDK/thp/THPAudio.c:
 	.text       start:0x80430A70 end:0x80430F04
 
-homebuttonLib/HBMFrameController.c:
+homebuttonLib/HBMFrameController.cpp:
 	.text       start:0x80430F04 end:0x804310AC
 
-homebuttonLib/HBMAnmController.c:
+homebuttonLib/HBMAnmController.cpp:
 	.text       start:0x804310AC end:0x804311B8
 
-homebuttonLib/HBMGUIManager.c:
+homebuttonLib/HBMGUIManager.cpp:
 	.text       start:0x804311B8 end:0x8043284C
 
-homebuttonLib/HBMController.c:
+homebuttonLib/HBMController.cpp:
 	.text       start:0x8043284C end:0x80433330
 
-homebuttonLib/HBMRemoteSpk.c:
+homebuttonLib/HBMRemoteSpk.cpp:
 	.text       start:0x80433330 end:0x80433BFC
 
-homebuttonLib/HBMAxSound.c:
+homebuttonLib/HBMAxSound.cpp:
 	.text       start:0x80433BFC end:0x804346A0
 
-homebuttonLib/HBMCommon.c:
+homebuttonLib/HBMCommon.cpp:
 	.text       start:0x804346A0 end:0x804349E4
 
-homebuttonLib/HBMBase.c:
+homebuttonLib/HBMBase.cpp:
 	.text       start:0x804349E4 end:0x8043CB24
 
-homebuttonLib/nw4hbm/lyt/lyt_animation.c:
+homebuttonLib/nw4hbm/lyt/lyt_animation.cpp:
 	.text       start:0x8043CB24 end:0x8043D6C0
 
-homebuttonLib/nw4hbm/lyt/lyt_arcResourceAccessor_8043D6C0.c:
+homebuttonLib/nw4hbm/lyt/lyt_arcResourceAccessor_8043D6C0.cpp:
 	.text       start:0x8043D6C0 end:0x8043DA4C
 
-homebuttonLib/nw4hbm/lyt/lyt_bounding.c:
+homebuttonLib/nw4hbm/lyt/lyt_bounding.cpp:
 	.text       start:0x8043DA4C end:0x8043DB9C
 
-homebuttonLib/nw4hbm/lyt/lyt_bounding_8043DB9C.c:
+homebuttonLib/nw4hbm/lyt/lyt_bounding_8043DB9C.cpp:
 	.text       start:0x8043DB9C end:0x8043DBB0
 	.ctors      start:0x8045C1B4 end:0x8045C1B8
 
@@ -54757,14 +54757,14 @@ homebuttonLib/nw4hbm/lyt/lyt_common.cpp:
 	.rodata     start:0x80495D98 end:0x80495DA8
 	.bss        start:0x805541D8 end:0x80554200
 
-homebuttonLib/nw4hbm/lyt/lyt_drawInfo.c:
+homebuttonLib/nw4hbm/lyt/lyt_drawInfo.cpp:
 	.text       start:0x8043E9C4 end:0x8043EA40
 
 homebuttonLib/nw4hbm/lyt/lyt_group.cpp:
 	.text       start:0x8043EA40 end:0x8043EDAC
 	.data       start:0x804D3168 end:0x804D3190
 
-homebuttonLib/nw4hbm/lyt/lyt_layout.c:
+homebuttonLib/nw4hbm/lyt/lyt_layout.cpp:
 	.text       start:0x8043EDAC end:0x8043FA58
 
 homebuttonLib/nw4hbm/lyt/lyt_material.c:
@@ -54773,35 +54773,35 @@ homebuttonLib/nw4hbm/lyt/lyt_material.c:
 homebuttonLib/nw4hbm/lyt/lyt_pane.c:
 	.text       start:0x80442E8C end:0x80443DF0
 
-homebuttonLib/nw4hbm/lyt/lyt_pane_80443DF0.c:
+homebuttonLib/nw4hbm/lyt/lyt_pane_80443DF0.cpp:
 	.text       start:0x80443DF0 end:0x80443E00
 	.ctors      start:0x8045C1B8 end:0x8045C1BC
 
-homebuttonLib/nw4hbm/lyt/lyt_picture.c:
+homebuttonLib/nw4hbm/lyt/lyt_picture.cpp:
 	.text       start:0x80443E00 end:0x80444324
 
-homebuttonLib/nw4hbm/lyt/lyt_picture_80444324.c:
+homebuttonLib/nw4hbm/lyt/lyt_picture_80444324.cpp:
 	.text       start:0x80444324 end:0x80444338
 	.ctors      start:0x8045C1BC end:0x8045C1C0
 
-homebuttonLib/nw4hbm/text_80444338.c:
+homebuttonLib/nw4hbm/text_80444338.cpp:
 	.text       start:0x80444338 end:0x80444390
 
 homebuttonLib/nw4hbm/lyt/lyt_textBox.c:
 	.text       start:0x80444390 end:0x80445A10
 
-homebuttonLib/nw4hbm/lyt/lyt_textBox_80445A10.c:
+homebuttonLib/nw4hbm/lyt/lyt_textBox_80445A10.cpp:
 	.text       start:0x80445A10 end:0x80445A24
 	.ctors      start:0x8045C1C0 end:0x8045C1C4
 
-homebuttonLib/nw4hbm/lyt/lyt_window.c:
+homebuttonLib/nw4hbm/lyt/lyt_window.cpp:
 	.text       start:0x80445A24 end:0x80447EC0
 
-homebuttonLib/nw4hbm/lyt/lyt_window_80447EC0.c:
+homebuttonLib/nw4hbm/lyt/lyt_window_80447EC0.cpp:
 	.text       start:0x80447EC0 end:0x80447ED4
 	.ctors      start:0x8045C1C4 end:0x8045C1C8
 
-homebuttonLib/nw4hbm/math/math_triangular.c:
+homebuttonLib/nw4hbm/math/math_triangular.cpp:
 	.text       start:0x80447ED4 end:0x80448158
 
 homebuttonLib/nw4hbm/ut/ut_binaryFileFormat.cpp:
@@ -54810,7 +54810,7 @@ homebuttonLib/nw4hbm/ut/ut_binaryFileFormat.cpp:
 homebuttonLib/nw4hbm/ut/ut_CharStrmReader.cpp:
 	.text       start:0x804481CC end:0x804482DC
 
-homebuttonLib/nw4hbm/ut/ut_CharWriter.c:
+homebuttonLib/nw4hbm/ut/ut_CharWriter.cpp:
 	.text       start:0x804482DC end:0x80449DCC
 
 homebuttonLib/nw4hbm/ut/ut_Font.cpp:
@@ -54820,29 +54820,29 @@ homebuttonLib/nw4hbm/ut/ut_Font.cpp:
 homebuttonLib/nw4hbm/ut/ut_LinkList.cpp:
 	.text       start:0x80449E74 end:0x80449F6C
 
-nw4r/ut/ut_list.c:
+nw4r/ut/ut_list.cpp:
 	.text       start:0x80449F6C end:0x8044A0CC
 
-nw4r/ut/ut_ResFont.c:
+nw4r/ut/ut_ResFont.cpp:
 	.text       start:0x8044A0CC end:0x8044A3D0
 
-nw4r/ut/ut_ResFontBase.c:
+nw4r/ut/ut_ResFontBase.cpp:
 	.text       start:0x8044A3D0 end:0x8044A9A0
 
-homebuttonLib/nw4hbm/ut/ut_TagProcessorBase.c:
+homebuttonLib/nw4hbm/ut/ut_TagProcessorBase.cpp:
 	.text       start:0x8044A9A0 end:0x8044B170
 
-homebuttonLib/nw4hbm/ut/ut_TextWriterBase.c:
+homebuttonLib/nw4hbm/ut/ut_TextWriterBase.cpp:
 	.text       start:0x8044B170 end:0x8044CB5C
 
-homebuttonLib/nw4hbm/ut/ut_TextWriterBase_8044CB5C.c:
+homebuttonLib/nw4hbm/ut/ut_TextWriterBase_8044CB5C.cpp:
 	.text       start:0x8044CB5C end:0x8044CC00
 	.ctors      start:0x8045C1C8 end:0x8045C1CC
 
-homebuttonLib/sound/mix.c:
+homebuttonLib/sound/mix.cpp:
 	.text       start:0x8044CC00 end:0x8044E508
 
-homebuttonLib/sound/syn.c:
+homebuttonLib/sound/syn.cpp:
 	.text       start:0x8044E508 end:0x8044E964
 
 homebuttonLib/sound/synctrl.cpp:
@@ -54856,7 +54856,7 @@ homebuttonLib/sound/synmix.cpp:
 	.text       start:0x8044F1E0 end:0x8044F2F8
 	.data       start:0x804D5620 end:0x804D59B0
 
-homebuttonLib/sound/synpitch.c:
+homebuttonLib/sound/synpitch.cpp:
 	.text       start:0x8044F2F8 end:0x8044F568
 
 homebuttonLib/sound/synsample.cpp:
@@ -54881,13 +54881,13 @@ RVL_SDK/cx/CXUncompression.c:
 RVL_SDK/cx/CXSecureUncompression.c:
 	.text       start:0x804510BC end:0x804512D4
 
-nw4r/math/math_arithmetic.c:
+nw4r/math/math_arithmetic.cpp:
 	.text       start:0x804512D4 end:0x80451410
 
-nw4r/math/math_triangular.c:
+nw4r/math/math_triangular.cpp:
 	.text       start:0x80451410 end:0x804516E4
 
-nw4r/math/text_804516E4.c:
+nw4r/math/text_804516E4.cpp:
 	.text       start:0x804516E4 end:0x80451748
 
 nw4r/math/math_types.cpp:
@@ -54897,7 +54897,7 @@ nw4r/math/math_types.cpp:
 nw4r/math/math_geometry.cpp:
 	.text       start:0x80451B20 end:0x804525C4
 
-nw4r/math/math_geometry_804525C4.c:
+nw4r/math/math_geometry_804525C4.cpp:
 	.text       start:0x804525C4 end:0x804533FC
 
 nw4r/ut/ut_list_804533FC.cpp:
@@ -54912,48 +54912,48 @@ nw4r/ut/ut_binaryFileFormat.cpp:
 nw4r/ut/ut_CharStrmReader.cpp:
 	.text       start:0x80453878 end:0x80453988
 
-nw4r/ut/ut_TagProcessorBase.c:
+nw4r/ut/ut_TagProcessorBase.cpp:
 	.text       start:0x80453988 end:0x80454058
 
-nw4r/ut/text_80454058.c:
+nw4r/ut/text_80454058.cpp:
 	.text       start:0x80454058 end:0x80454068
 
-nw4r/ut/text_80454068.c:
+nw4r/ut/text_80454068.cpp:
 	.text       start:0x80454068 end:0x80454074
 	.ctors      start:0x8045C1CC end:0x8045C1D0
 
-nw4r/ut/ut_FileStream.c:
+nw4r/ut/ut_FileStream.cpp:
 	.text       start:0x80454074 end:0x804541CC
 
-nw4r/ut/ut_FileStream_804541CC.c:
+nw4r/ut/ut_FileStream_804541CC.cpp:
 	.text       start:0x804541CC end:0x804541D8
 	.ctors      start:0x8045C1D0 end:0x8045C1D4
 
-nw4r/ut/ut_DvdFileStream.c:
+nw4r/ut/ut_DvdFileStream.cpp:
 	.text       start:0x804541D8 end:0x804547A4
 
-nw4r/ut/ut_DvdFileStream_804547A4.c:
+nw4r/ut/ut_DvdFileStream_804547A4.cpp:
 	.text       start:0x804547A4 end:0x804547B0
 	.ctors      start:0x8045C1D4 end:0x8045C1D8
 
-nw4r/ut/ut_DvdLockedFileStream.c:
+nw4r/ut/ut_DvdLockedFileStream.cpp:
 	.text       start:0x804547B0 end:0x80454B44
 
-nw4r/ut/ut_DvdLockedFileStream_80454B44.c:
+nw4r/ut/ut_DvdLockedFileStream_80454B44.cpp:
 	.text       start:0x80454B44 end:0x80454B50
 	.ctors      start:0x8045C1D8 end:0x8045C1DC
 
-nw4r/ut/ut_NandFileStream.c:
+nw4r/ut/ut_NandFileStream.cpp:
 	.text       start:0x80454B50 end:0x804557DC
 
-nw4r/ut/ut_NandFileStream_804557DC.c:
+nw4r/ut/ut_NandFileStream_804557DC.cpp:
 	.text       start:0x804557DC end:0x804557E8
 	.ctors      start:0x8045C1DC end:0x8045C1E0
 
-nw4r/ut/ut_LockedCache.c:
+nw4r/ut/ut_LockedCache.cpp:
 	.text       start:0x804557E8 end:0x8045597C
 
-nw4r/ut/ut_LockedCache_8045597C.c:
+nw4r/ut/ut_LockedCache_8045597C.cpp:
 	.text       start:0x8045597C end:0x80455994
 	.ctors      start:0x8045C1E0 end:0x8045C1E4
 
@@ -54961,19 +54961,19 @@ nw4r/ut/ut_Font.cpp:
 	.text       start:0x80455994 end:0x80455A3C
 	.data       start:0x804D6990 end:0x804D69C0
 
-nw4r/ut/ut_ResFontBase_80455A3C.c:
+nw4r/ut/ut_ResFontBase_80455A3C.cpp:
 	.text       start:0x80455A3C end:0x80456154
 
-nw4r/ut/ut_ResFont_80456154.c:
+nw4r/ut/ut_ResFont_80456154.cpp:
 	.text       start:0x80456154 end:0x8045645C
 
-nw4r/ut/ut_CharWriter.c:
+nw4r/ut/ut_CharWriter.cpp:
 	.text       start:0x8045645C end:0x80457C18
 
-nw4r/ut/ut_TextWriterBase.c:
+nw4r/ut/ut_TextWriterBase.cpp:
 	.text       start:0x80457C18 end:0x8045BA9C
 
-nw4r/ut/ut_TextWriterBase_8045BA9C.c:
+nw4r/ut/ut_TextWriterBase_8045BA9C.cpp:
 	.text       start:0x8045BA9C end:0x8045BB20
 	.ctors      start:0x8045C1E4 end:0x8045C1E8
 
