@@ -54767,10 +54767,10 @@ homebuttonLib/nw4hbm/lyt/lyt_group.cpp:
 homebuttonLib/nw4hbm/lyt/lyt_layout.cpp:
 	.text       start:0x8043EDAC end:0x8043FA58
 
-homebuttonLib/nw4hbm/lyt/lyt_material.c:
+homebuttonLib/nw4hbm/lyt/lyt_material.cpp:
 	.text       start:0x8043FA58 end:0x80442E8C
 
-homebuttonLib/nw4hbm/lyt/lyt_pane.c:
+homebuttonLib/nw4hbm/lyt/lyt_pane.cpp:
 	.text       start:0x80442E8C end:0x80443DF0
 
 homebuttonLib/nw4hbm/lyt/lyt_pane_80443DF0.cpp:
@@ -54787,7 +54787,7 @@ homebuttonLib/nw4hbm/lyt/lyt_picture_80444324.cpp:
 homebuttonLib/nw4hbm/text_80444338.cpp:
 	.text       start:0x80444338 end:0x80444390
 
-homebuttonLib/nw4hbm/lyt/lyt_textBox.c:
+homebuttonLib/nw4hbm/lyt/lyt_textBox.cpp:
 	.text       start:0x80444390 end:0x80445A10
 
 homebuttonLib/nw4hbm/lyt/lyt_textBox_80445A10.cpp:
