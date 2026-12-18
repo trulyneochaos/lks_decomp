@@ -7,14 +7,12 @@ typedef struct Vec {
     float z;
 } Vec;
 
-float fn_80329F54(float **p)
+extern "C" float fn_80329F54(float **p)
 {
     return (*p)[1];
 }
 
-float fn_80329F60(float **p)
+extern "C" float fn_80329F60(float **p)
 {
     return **p;
 }
-
-

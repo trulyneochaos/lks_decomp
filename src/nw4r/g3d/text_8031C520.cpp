@@ -10,7 +10,7 @@ typedef struct Dispatch8031C520 {
     unsigned int (*unk_0x14)(void);
 } Dispatch8031C520;
 
-unsigned int fn_8031C520(void* self) {
+extern "C" unsigned int fn_8031C520(void* self) {
     unsigned int (*fn)(void*);
     fn = *(unsigned int (**)(void*))((char*)*(void**)self + 0x14);
     return fn(self) + 4;

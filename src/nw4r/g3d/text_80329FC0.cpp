@@ -2,8 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 typedef struct { int v : 12; } Bf;
-extern void fn_80329F04(short *);
-void fn_80329FC0(int **p)
+extern "C" void fn_80329F04(short *);
+extern "C" void fn_80329FC0(int **p)
 {
     short v;
     int *q = *p;

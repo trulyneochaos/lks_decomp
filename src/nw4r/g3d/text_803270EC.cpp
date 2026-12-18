@@ -5,8 +5,10 @@ typedef float __attribute__((vector_size(16), aligned(16))) vec4f;
 typedef __attribute__((altivec(vector__))) float vf4;
 
 #pragma paired on
+extern "C" {
 extern unsigned long lbl_80557C50;
 extern float dat_epsilon__Q34nw4r3g3d6detail_8055E4C8;
+}
 
 typedef struct { float x, y, z; } Vec;
 typedef float MTX34[3][4];
@@ -14,18 +16,37 @@ typedef float __attribute__((vector_size(8))) f32x2;
 
 static inline f32x2 ps_merge10(f32x2 a, f32x2 b)
 {
-    return __builtin_shufflevector(a, b, 2, 3);
+    f32x2 r;
+    const float* pa = (const float*)&a;
+    const float* pb = (const float*)&b;
+    float* pr = (float*)&r;
+    (void)pa;
+    pr[0] = pb[0];
+    pr[1] = pb[1];
+    return r;
 }
 static inline float ps_s0(f32x2 a) { return ((float *)&a)[0]; }
 static inline f32x2 ps_mul(f32x2 a, f32x2 b) { return a * b; }
 static inline f32x2 ps_nmsub(f32x2 a, f32x2 b, f32x2 c) { return c - a * b; }
 static inline f32x2 ps_merge00(f32x2 a, f32x2 b)
 {
-    return __builtin_shufflevector(a, b, 0, 2);
+    f32x2 r;
+    const float* pa = (const float*)&a;
+    const float* pb = (const float*)&b;
+    float* pr = (float*)&r;
+    pr[0] = pa[0];
+    pr[1] = pb[0];
+    return r;
 }
 static inline f32x2 ps_merge11(f32x2 a, f32x2 b)
 {
-    return __builtin_shufflevector(a, b, 1, 3);
+    f32x2 r;
+    const float* pa = (const float*)&a;
+    const float* pb = (const float*)&b;
+    float* pr = (float*)&r;
+    pr[0] = pa[1];
+    pr[1] = pb[1];
+    return r;
 }
 typedef float f32;
 
@@ -90,37 +111,50 @@ static inline int MTX34Inv(register MTX34* pOut, register const MTX34* pM)
 
 typedef float v4f __attribute__((ext_vector_type(4)));
 typedef float mtx[3][4];
-int CalcViewNrmMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX33PCQ34nw4r4math5MTX34(float *out, float *m);
 
-int CalcViewTexMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(float *out, const float *m);
+namespace nw4r {
+namespace math {
 
-int CalcInvWorldMtx__Q34nw4r3g3d6detailFPQ34nw4r4math5MTX34PCQ34nw4r4math5MTX34(MTX34* pOut, const MTX34* pM);
+struct MTX33;
+struct MTX34;
 
-void fn_803270EC(int arg0) {
+} // namespace math
+
+namespace g3d {
+namespace detail {
+
+int CalcViewNrmMtx(math::MTX33* out, const math::MTX34* m);
+int CalcViewTexMtx(math::MTX34* out, const math::MTX34* m);
+int CalcInvWorldMtx(math::MTX34* pOut, const math::MTX34* pM);
+
+} // namespace detail
+} // namespace g3d
+} // namespace nw4r
+
+extern "C" void fn_803270EC(int arg0) {
     lbl_80557C50 = arg0;
 }
 
-unsigned long fn_803270F4(void)
+extern "C" unsigned long fn_803270F4(void)
 {
     return lbl_80557C50;
 }
 
-unsigned long fn_803270FC(void) {
+extern "C" unsigned long fn_803270FC(void) {
     return lbl_80557C50 + 0x1800;
 }
 
-unsigned long fn_80327108(void)
+extern "C" unsigned long fn_80327108(void)
 {
     return lbl_80557C50;
 }
 
-unsigned long fn_80327110(void)
+extern "C" unsigned long fn_80327110(void)
 {
     return lbl_80557C50;
 }
 
-unsigned long fn_80327118(void)
+extern "C" unsigned long fn_80327118(void)
 {
     return lbl_80557C50;
 }
-

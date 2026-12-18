@@ -3,7 +3,7 @@
 
 struct V8 { float x, y, z, w, a, b, c, d; };
 struct V2 { float s, t; };
-void fn_80327974(float *p, float *q) {
+extern "C" void fn_80327974(float *p, float *q) {
     float b = q[1];
     float a = q[0];
     p[0] *= a;

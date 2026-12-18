@@ -2,7 +2,21 @@
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
 // --- auto/text_80315020.c
-#pragma push
+namespace nw4r {
+namespace db {
+
+void Panic(const char *file, int line, const char *msg, ...);
+
+} // namespace db
+} // namespace nw4r
+
+extern "C" {
+extern char lbl_8048B9D0[];
+extern void GXInitFogAdjTable(void *, int, int);
+extern void GXSetFogRangeAdj(unsigned char a, unsigned short b, void *c);
+extern void GXSetFog(int a, float f1, float f2, float f3, float f4, void *p);
+}
+
 typedef struct {
     unsigned int f_0;
     float f_4;
@@ -28,14 +42,11 @@ typedef struct {
     unsigned short f_2E;
 } Unk80315020;
 
-extern char lbl_8048B9D0[];
-void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
-
-void fn_80315020(Unk80315020 **self)
+extern "C" void fn_80315020(Unk80315020 **self)
 {
     Unk80315020 *p;
     if (*self == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x20, lbl_8048B9D0 + 0xc);
+        nw4r::db::Panic(lbl_8048B9D0, 0x20, lbl_8048B9D0 + 0xc);
     }
     p = *self;
     if (p != 0) {
@@ -63,22 +74,18 @@ void fn_80315020(Unk80315020 **self)
         p->f_2E = 0;
     }
 }
-#pragma pop
 
 // --- auto/text_803150D8.c
-#pragma push
-extern char lbl_8048B9D0[];
-extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
 typedef double Vec[6];
-double *fn_803150D8(double **param_1, double *param_2)
+extern "C" double *fn_803150D8(double **param_1, double *param_2)
 {
     double *src;
 
     if (((unsigned)param_2 & 3) != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x3d, lbl_8048B9D0 + 0x2c);
+        nw4r::db::Panic(lbl_8048B9D0, 0x3d, lbl_8048B9D0 + 0x2c);
     }
     if (*param_1 == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x3e, lbl_8048B9D0 + 0xc);
+        nw4r::db::Panic(lbl_8048B9D0, 0x3e, lbl_8048B9D0 + 0xc);
     }
     if (param_2 != 0) {
         src = *param_1;
@@ -94,19 +101,14 @@ double *fn_803150D8(double **param_1, double *param_2)
     }
     return 0;
 }
-#pragma pop
 
 // --- auto/text_803151A0.c
-#pragma push
-extern char lbl_8048B9D0[];
-extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
-extern void GXInitFogAdjTable(void *, int, int);
-void fn_803151A0(int *self, int a, unsigned short b, int c)
+extern "C" void fn_803151A0(int *self, int a, unsigned short b, int c)
 {
     int *obj;
 
     if (*self == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x81, lbl_8048B9D0 + 0xc);
+        nw4r::db::Panic(lbl_8048B9D0, 0x81, lbl_8048B9D0 + 0xc);
     }
     obj = (int *)*self;
     if (obj != 0) {
@@ -114,22 +116,17 @@ void fn_803151A0(int *self, int a, unsigned short b, int c)
         GXInitFogAdjTable((char *)obj + 0x1c, a, c);
     }
 }
-#pragma pop
 
 // --- auto/text_80315230.c
 #pragma push
-extern char lbl_8048B9D0[];
-extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, const char *msg, ...);
-extern void GXSetFogRangeAdj(unsigned char a, unsigned short b, void *c);
-extern void GXSetFog(int a, float f1, float f2, float f3, float f4, void *p);
 #pragma optimize_for_size on
-void fn_80315230(int **param_1)
+extern "C" void fn_80315230(int **param_1)
 {
     unsigned char local[4];
     int *p;
 
     if (param_1[0] == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8048B9D0, 0x8f, lbl_8048B9D0 + 0xc);
+        nw4r::db::Panic(lbl_8048B9D0, 0x8f, lbl_8048B9D0 + 0xc);
     }
     p = *param_1;
     if (p != 0) {

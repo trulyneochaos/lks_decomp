@@ -5,16 +5,25 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 
+extern "C" {
 extern char lbl_8049B9D8[];
 extern char lbl_8049B9B0[];
 extern char lbl_804ADDB7[];
 extern char lbl_804ADD9D[];
 extern char lbl_80556A40_s[];
-#define lbl_80556A40 (*(char **)&lbl_80556A40_s)
 extern char lbl_80556CA8_s[];
-#define lbl_80556CA8 (*(char **)&lbl_80556CA8_s)
-void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int fn_80330024(int **, int **);
+}
+#define lbl_80556A40 (*(char **)&lbl_80556A40_s)
+#define lbl_80556CA8 (*(char **)&lbl_80556CA8_s)
+
+namespace nw4r {
+namespace db {
+
+void Panic(const char *, int, const char *, ...);
+
+} // namespace db
+} // namespace nw4r
 
 typedef struct Unk80330280_0 {
     void *table;
@@ -35,7 +44,7 @@ typedef struct Unk80330280_3 {
     u32 table;
 } Unk80330280_3;
 
-void *fn_80330280(Unk80330280_0 *arg0, Unk80330280_1 *arg1)
+extern "C" void *fn_80330280(Unk80330280_0 *arg0, Unk80330280_1 *arg1)
 {
     Unk80330280_2 *v;
     Unk80330280_2 *t;
@@ -46,15 +55,15 @@ void *fn_80330280(Unk80330280_0 *arg0, Unk80330280_1 *arg1)
     void *key;
 
     if (arg1 == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
+        nw4r::db::Panic(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
     }
     if (arg0->table == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
+        nw4r::db::Panic(lbl_8049B9D8, 0x8f, lbl_8049B9B0);
     }
     n = arg1->unk0;
     base = (u8 *)arg1 + 4;
     if (*((u32 *)arg0->table) == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556CA8);
+        nw4r::db::Panic(lbl_804ADDB7, 0x54, lbl_804ADD9D, lbl_80556A40, lbl_80556CA8);
     }
     v = (Unk80330280_2 *)((u8 *)arg0->table + 8);
     key = (void *)((u8 *)arg0->table + v->unk6 * 16 + 8);

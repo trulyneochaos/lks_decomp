@@ -19,13 +19,21 @@ typedef struct ResDicNode {
     u32 stringOffset;
 } ResDicNode;
 
+extern "C" {
 extern char lbl_804AF590[];
 extern char lbl_804AF5B0[];
+extern ResDicNode *fn_80330280(ResDic *dic, ResName *name);
+}
 
-ResDicNode *fn_80330280(ResDic *dic, ResName *name);
-void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
+namespace nw4r {
+namespace db {
 
-u32 fn_803305B8(ResDic *self, ResName *name)
+void Panic(const char *file, int line, const char *msg, ...);
+
+} // namespace db
+} // namespace nw4r
+
+extern "C" u32 fn_803305B8(ResDic *self, ResName *name)
 {
     ResDicNode *node;
     ResName n;
@@ -34,7 +42,7 @@ u32 fn_803305B8(ResDic *self, ResName *name)
         node = fn_80330280(self, &n);
         if (node != 0) {
             if ((u32)node->stringOffset == 0) {
-                Panic__Q24nw4r2dbFPCciPCce(lbl_804AF5B0, 0x7b, lbl_804AF590);
+                nw4r::db::Panic(lbl_804AF5B0, 0x7b, lbl_804AF590);
             }
             return (u32)self->root + node->stringOffset;
         }

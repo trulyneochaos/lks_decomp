@@ -1,10 +1,10 @@
-#pragma cplusplus on
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
 class Obj8031C43C {
 public:
-    virtual void v0(); virtual void v1(int, int, void *);
+    virtual void v0();
+    virtual void v1(int, int, void *);
 };
 
 typedef struct {
@@ -13,8 +13,9 @@ typedef struct {
     Obj8031C43C *obj;
 } Self8031C43C;
 
-extern char lbl_804AEDD8[];
-extern void dtor_80320314(void *, int);
+extern "C" char lbl_804AEDD8[];
+extern "C" void dtor_80320314(void *, int);
+
 extern "C" void *fn_8031C43C(void *self)
 {
     Obj8031C43C *o;
