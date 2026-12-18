@@ -1,0 +1,31 @@
+extern "C" {
+// Code of main that had no source file yet: decomp.wtf gave it this one.
+// split_file divides it into the game's real files (file_status shows its range).
+
+extern void HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(void *, unsigned int *, unsigned int *);
+extern void fn_803BA0F8(void *);
+extern void fn_802726B0(void *, unsigned int, unsigned int);
+
+typedef struct StreamObj {
+    char pad0[0xc];
+    unsigned char flag;
+    char pad1[3];
+    unsigned int stream;
+    char pad2[0x18];
+    unsigned int tail;
+} StreamObj;
+
+void fn_8027F650(StreamObj *self)
+{
+    unsigned int a;
+    unsigned int b;
+
+    if (self->flag != 0) {
+        self->flag = 0;
+        HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(&self->stream, &a, &b);
+        fn_803BA0F8(&self->tail);
+        fn_802726B0(&self->stream, a, b);
+    }
+}
+
+}
