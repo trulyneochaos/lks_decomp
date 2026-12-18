@@ -76,6 +76,8 @@ class AuditTest(unittest.TestCase):
         b = self.unit('b.cpp', 'struct Thing { float y; int x; }; inline int f() { return 2; }', 'c++')
         report = self.report(a, b)
         self.assertTrue(report['record_candidates'])
+        self.assertTrue(report['record_inventory'])
+        self.assertTrue(all(v['exact_locations'] for vs in report['record_inventory'].values() for v in vs))
         self.assertTrue(report['inline_candidates'])
         self.assertEqual(report['gate_candidates'], [])
 

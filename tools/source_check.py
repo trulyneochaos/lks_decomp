@@ -335,6 +335,7 @@ def inspect(entry):
         if errors:
             return {'unit': unit, 'status': 'failed', 'errors': errors}
         findings, calls, effects, globals_, declarations, defined = [], [], [], [], [], set()
+        header_declarations = []
         paths = {}
         main_rel = relative(path, root)
         def visit(c):
@@ -346,6 +347,8 @@ def inspect(entry):
             main = rel == main_rel
             project_header = rel.startswith(('include/', 'src/')) and Path(rel).suffix.lower() in ('.h', '.hpp', '.hh', '.hxx')
             wrappers = (F.TRANSLATION_UNIT, F.LINKAGE_SPEC, F.NAMESPACE, F.UNEXPOSED_DECL)
+            if project_header and c.kind in (F.FUNCTION_DECL, F.VAR_DECL) and c.linkage == cx.LinkageKind.EXTERNAL:
+                header_declarations.append({"symbol": symbol(c, unit), "type": type_name(c.type, root), "location": loc(c, root), "status": status})
             if not main and not (project_header and c.kind == F.VAR_DECL):
                 if c.kind in wrappers:
                     for ch in c.get_children():
@@ -363,7 +366,7 @@ def inspect(entry):
                     if k:
                         effects.append(e)
                 elif c.kind == F.FUNCTION_DECL and k and c.linkage == cx.LinkageKind.EXTERNAL:
-                    declarations.append({'symbol': k, 'location': loc(c, root), 'kind': 'function'})
+                    declarations.append({'symbol': k, 'location': loc(c, root), 'kind': 'function', 'type': type_name(c.type, root), 'status': status})
                 return
             if c.kind == F.VAR_DECL and c.linkage == cx.LinkageKind.EXTERNAL:
                 # Avoid function-local variables and static data members.
@@ -375,12 +378,12 @@ def inspect(entry):
                     if main and c.is_definition():
                         defined.add(k)
                     if main and not c.is_definition() and c.storage_class == cx.StorageClass.EXTERN:
-                        declarations.append({'symbol': k, 'location': loc(c, root), 'kind': 'global'})
+                        declarations.append({'symbol': k, 'location': loc(c, root), 'kind': 'global', 'type': type_name(c.type, root), 'status': status})
             for ch in c.get_children():
                 visit(ch)
         visit(tu.cursor)
         return {'unit': unit, 'status': status, 'findings': findings, 'calls': calls, 'effects': effects,
-                'globals': globals_, 'local_declarations': [d for d in declarations if d['symbol'] not in defined]}
+                'globals': globals_, 'header_declarations': header_declarations, 'local_declarations': [d for d in declarations if d['symbol'] not in defined]}
     except (cx.TranslationUnitLoadError, OSError) as exc:
         return {'unit': unit, 'status': 'failed', 'errors': [str(exc).replace(str(root) + '/', '')]}
 
@@ -388,6 +391,7 @@ def inspect(entry):
 def aggregate(results):
     coverage, failures, effects, calls, findings, declarations = {}, {}, defaultdict(list), [], [], []
     globals_ = defaultdict(list)
+    headers = defaultdict(dict)
     for item in results:
         unit, status = item['unit'], item['status']
         if unit in coverage:
@@ -401,6 +405,8 @@ def aggregate(results):
         declarations.extend(item['local_declarations'])
         for e in item['effects']:
             effects[e['symbol']].append(e)
+        for h in item.get('header_declarations', []):
+            headers[h['symbol']][(h['location'],h['type'],h['status'])] = h
         for g in item['globals']:
             globals_[g['symbol']].append(g)
     for call in calls:
@@ -448,6 +454,8 @@ def aggregate(results):
             'findings': findings, 'counts': dict(Counter(f['rule'] for f in findings)),
             'gate_candidates': dict(Counter(fingerprint(f) for f in findings if f['gate'])),
             'global_conflicts': global_conflicts,
+            'global_inventory': {k: sorted({(v['location'],v['type'],v['status']):v for v in vs}.values(),key=lambda v:(v['location'],v['type'],v['status'])) for k,vs in globals_.items() if k},
+            'header_inventory': {k: [v for _,v in sorted(vs.items())] for k,vs in headers.items() if k},
             'local_external_declarations': sorted(declarations, key=lambda d: (d['symbol'], d['location']))}
 
 

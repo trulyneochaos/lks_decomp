@@ -27,8 +27,18 @@ STAGES = (
     ('abi_upload', 'ABI report upload'),
     ('source_gate', 'Source zero-debt gate'),
     ('source_upload', 'Source report upload'),
+    ('integrity_tests', 'Integrity tests'),
+    ('match_cache', 'Matching baseline cache'),
+    ('match_checkout', 'Matching baseline checkout'),
+    ('match_baseline', 'Matching baseline generation'),
+    ('previous_ref', 'Select previous reference'),
+    ('previous_cache', 'Previous reference cache'),
+    ('previous_checkout', 'Previous reference checkout'),
+    ('previous_build', 'Previous reference generation'),
+    ('integrity_gate', 'Integrity zero-debt gate'),
+    ('integrity_upload', 'Integrity report upload'),
 )
-REQUIRED = ('checkout', 'git_config', 'restore_timestamps', 'prepare', 'mwcc_build', 'abi_tests', 'source_tests', 'report_tests', 'abi_gate', 'source_gate')
+REQUIRED = ('checkout', 'git_config', 'restore_timestamps', 'prepare', 'mwcc_build', 'abi_tests', 'source_tests', 'report_tests', 'abi_gate', 'source_gate', 'integrity_tests', 'integrity_gate')
 
 
 def load(path):
@@ -110,7 +120,9 @@ def build_diagnostics(path):
     return matches[:40] or lines[-20:]
 
 
-def collect(stages, abi, source, missing, logs):
+def collect(stages, abi, source, missing, logs, integrity=None):
+    integrity = integrity or {}
+    ii = sorted((f for f in integrity.get("findings", []) if f.get("gate")), key=lambda f:(f["rule"],f["unit"]))
     ai = abi_items(abi)
     si = sorted((f for f in source.get('findings', []) if f.get('gate')),
                 key=lambda f: (f['rule'], f['function'], f['location']))
@@ -121,9 +133,10 @@ def collect(stages, abi, source, missing, logs):
               'source_blocking_occurrences': sum(source.get('gate_candidates', {}).values()),
               'source_rules': dict(Counter(f['rule'] for f in si)),
               'abi_coverage_regressions': len(agaps),
-              'source_coverage_regressions': len(sgaps)}
+              'source_coverage_regressions': len(sgaps), 'integrity_blockers': len(ii),
+              'integrity_rules': integrity.get('blockers', {})}
     blockers = any(counts[k] for k in ('abi_p0_shape_pairs', 'source_blocking_occurrences',
-                                      'abi_coverage_regressions', 'source_coverage_regressions'))
+                                      'abi_coverage_regressions', 'source_coverage_regressions', 'integrity_blockers'))
     if failed or blockers:
         status = 'failure'
     elif missing or any(stages.get(s) != 'success' for s in REQUIRED):
@@ -136,6 +149,7 @@ def collect(stages, abi, source, missing, logs):
             'abi_worklist': ai, 'source_worklist': si,
             'abi_coverage_worklist': agaps, 'source_coverage_worklist': sgaps,
             'source_finding_counts_all': source.get('counts', {}),
+            'integrity_worklist': ii, 'integrity_finding_counts_all': integrity.get('counts', {}),
             'local_external_declaration_count': len(source.get('local_external_declarations', [])),
             'global_conflict_count': len(source.get('global_conflicts', {}))}
 
@@ -163,6 +177,7 @@ def markdown(r):
     lines += ['', '## Blocking reasons', '',
               f"- ABI: **{c['abi_p0_shape_pairs']}** high-risk calling-shape pairs across **{c['abi_symbols']}** symbols.",
               f"- Source: **{c['source_blocking_occurrences']}** high-confidence findings.",
+              f"- Integrity: **{c['integrity_blockers']}** blockers; {md_text(c['integrity_rules'])}.",
               f"- Coverage: {c['abi_coverage_regressions']} ABI and {c['source_coverage_regressions']} source regressions (may overlap).",
               f"- MWCC compiler/linker diagnostics captured: {len(r['mwcc_diagnostics'])} lines.",
               f"- Source rules: {md_text(c['source_rules'])}.", '',
@@ -186,6 +201,10 @@ def markdown(r):
             lines.append('| ' + ' | '.join(md_text(v) for v in (x['symbol'], x['blocking_shape_pairs'],
                 f"{p.get('left','?')} vs {p.get('right','?')}", x['location'])) + ' |')
         lines.append('')
+    if r['integrity_worklist']:
+        lines += ['## Integrity blocker examples', '']
+        for f in r['integrity_worklist'][:12]:
+            lines.append('- ' + md_text(f"{f['rule']} — {f['unit']} — {f['location']}"))
     if r['abi_coverage_worklist'] or r['source_coverage_worklist']:
         lines += ['## Coverage regression examples', '']
         for g in (r['abi_coverage_worklist'] + r['source_coverage_worklist'])[:8]:
@@ -213,14 +232,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--abi', default='abi-report.json')
     p.add_argument('--source', default='source-report.json')
+    p.add_argument('--integrity', default='integrity-report.json')
     p.add_argument('--build-log', default='mwcc-build.log')
     p.add_argument('--out-dir', default='clopus-report')
     a = p.parse_args()
     stages = {k: os.environ.get('CLOPUS_' + k.upper(), 'unknown') for k,_ in STAGES}
     abi, ae = load(a.abi)
     source, se = load(a.source)
+    integrity, ie = load(a.integrity)
     logs = build_diagnostics(a.build_log) if stages['mwcc_build'] == 'failure' else []
-    r = collect(stages, abi, source, [x for x in (ae,se) if x], logs)
+    r = collect(stages, abi, source, [x for x in (ae,se,ie) if x], logs, integrity)
     d = Path(a.out_dir)
     d.mkdir(parents=True, exist_ok=True)
     (d / 'clopus-report.json').write_text(json.dumps(r, indent=2, sort_keys=True) + '\n')
