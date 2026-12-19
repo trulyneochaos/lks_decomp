@@ -25,6 +25,7 @@ Usage:
 """
 
 import argparse
+import ast
 import bisect
 import concurrent.futures
 import csv
@@ -81,6 +82,49 @@ C_KEYWORDS = {
     "volatile", "static", "inline", "__inline__", "__inline", "extern", "struct", "union", "enum",
     "__attribute__", "__declspec", "asm", "__asm", "register", "return", "sizeof",
 }
+
+
+def existing_flag_profiles(source):
+    """Index literal, top-level compiler profiles by their exact flag order.
+
+    Ignore reassigned or mutated profiles rather than guessing their value.
+    Never execute configure.py while discovering profiles.
+    """
+    tree = ast.parse(source)
+    candidates = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+            if isinstance(target, ast.Name) and target.id.startswith("cflags_ref_"):
+                try:
+                    value = ast.literal_eval(node.value)
+                except (ValueError, TypeError, SyntaxError):
+                    continue
+                if isinstance(value, list) and all(isinstance(v, str) for v in value):
+                    candidates[target.id] = tuple(value)
+    # A profile is reusable only if every reference is a direct read in an
+    # Object(cflags=...) keyword or its single defining assignment.
+    parents = {child: parent for parent in ast.walk(tree)
+               for child in ast.iter_child_nodes(parent)}
+    unsafe = set()
+    stores = defaultdict(int)
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Name) or node.id not in candidates:
+            continue
+        parent = parents.get(node)
+        if isinstance(node.ctx, ast.Store):
+            stores[node.id] += 1
+        elif not (isinstance(node.ctx, ast.Load)
+                  and isinstance(parent, ast.keyword) and parent.arg == "cflags"
+                  and isinstance(parents.get(parent), ast.Call)
+                  and isinstance(parents[parent].func, ast.Name)
+                  and parents[parent].func.id == "Object"):
+            unsafe.add(node.id)
+    result = {}
+    for name, flags in candidates.items():
+        if stores[name] == 1 and name not in unsafe:
+            result.setdefault(flags, name)
+    return result
 
 
 def log(msg):
@@ -1027,7 +1071,7 @@ class Importer:
         lines = out
         # generated flag lists and library blocks
         used = set(re.findall(r"^(cflags_ref_\w+) =", "\n".join(lines), re.M))
-        flag_names = {}
+        flag_names = existing_flag_profiles("\n".join(lines))
         flag_defs = []
         libs = defaultdict(list)
         for s, t, tu in cuts:
