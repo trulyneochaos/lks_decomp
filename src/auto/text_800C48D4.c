@@ -1,2 +1,42 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+typedef struct { float x, y, z; } Vec3;
+typedef struct { int capacity, count; void *items; char unk[0xd0]; } Query;
+typedef struct { unsigned char unk[24], state, pad[7]; Vec3 target; } Action;
+typedef int (*Method)();
+typedef Method **Actor;
+
+extern void *lbl_80557568;
+extern char lbl_8046361D[];
+extern float lbl_80559480;
+extern float lbl_805594C4;
+extern float lbl_80559708;
+extern float lbl_8055970C;
+extern float lbl_80559710;
+extern float lbl_80559714;
+extern Actor fn_8005631C(void *, int);
+extern Actor fn_80050844(Actor, int);
+extern char *fn_80059AB4(void);
+extern float Atan2FIdx__Q24nw4r4mathFff(float, float);
+extern float fn_8004E634(Actor);
+extern int fn_8008D1F8(float *, float, float, float, float);
+extern void fn_8004E590(Actor, float);
+extern void *fn_800B4654(int, int);
+extern int fn_8017FA20();
+extern int fn_801802D8();
+extern int fn_801802C8();
+extern int fn_800C48A8();
+extern int fn_8008FDF4();
+extern int fn_8008FF40();
+extern int fn_800AEE70();
+extern int fn_800B449C();
+extern int fn_800ECBAC();
+extern int fn_80059BA8();
+extern int fn_8004BDB4();
+extern int fn_80072780();
+extern int fn_8011FB9C();
+extern int fn_80090B8C();
+extern int fn_802B6570();
+extern int fn_801571A4();
+extern int fn_80157ADC();
+extern int fn_800ECBBC();
