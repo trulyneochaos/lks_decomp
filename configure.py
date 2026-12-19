@@ -899,7 +899,7 @@ cflags_import_cflags_ref_garigari_1 = [
     "-pool",
     "off",
     "-i lib/refs/Garigari/MetroTRK/include",
-    "-i lib/refs/Garigari/RVL_SDK/include",
+    "-i lib/RVL_SDK/include",
     "-lang=c",
 ]
 
@@ -924,7 +924,7 @@ cflags_import_cflags_ref_garigari_0 = [
     "-func_align 4",
     "-pool",
     "off",
-    "-i lib/refs/Garigari/RVL_SDK/include",
+    "-i lib/RVL_SDK/include",
     "-lang=c",
 ]
 
@@ -2625,7 +2625,7 @@ cflags_ref_garigari_0 = [
     "-func_align 4",
     "-pool",
     "off",
-    "-i lib/refs/Garigari/RVL_SDK/include",
+    "-i lib/RVL_SDK/include",
     "-lang=c",
 ]
 cflags_ref_garigari_1 = [
@@ -2650,7 +2650,7 @@ cflags_ref_garigari_1 = [
     "-pool",
     "off",
     "-i lib/refs/Garigari/MetroTRK/include",
-    "-i lib/refs/Garigari/RVL_SDK/include",
+    "-i lib/RVL_SDK/include",
     "-lang=c",
 ]
 cflags_ref_petari_9 = [

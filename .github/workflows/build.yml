@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/ci/clang-abi-audit' || github.ref == 'refs/heads/ci/source-semantic-audit' || github.ref == 'refs/heads/ci/integrity-audit'
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/devendor/garigari-types' || github.ref == 'refs/heads/ci/clang-abi-audit' || github.ref == 'refs/heads/ci/source-semantic-audit' || github.ref == 'refs/heads/ci/integrity-audit'
     container:
       image: ghcr.io/trulyneochaos/lks_decomp-build:main
       credentials:
@@ -375,7 +375,7 @@ jobs:
 
 
   native-ub:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/ci/integrity-audit'
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/devendor/garigari-types' || github.ref == 'refs/heads/ci/integrity-audit'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -395,7 +395,7 @@ jobs:
   # `progress` branch, which the README embeds. A separate job, so the token
   # that can write to the repository never runs inside the private build image.
   treemap:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.ref == 'refs/heads/devendor/garigari-types'
     needs: build
     runs-on: ubuntu-latest
     permissions:
