@@ -21,6 +21,7 @@ extern float lbl_804E79C0[], lbl_804E79D8[];
 extern void mtx34_rotate_vec3(float *, const float *, const float *);
 extern void PSMTXConcat(const float *, const float *, float *);
 extern void fn_8037FB6C(float *, float *, float);
+extern void PSVECCrossProduct(const float *, const float *, float *);
 typedef struct { float x, y, z; } Vec3d;
 typedef struct { float x, y, z, w; } Vec4d;
 static inline Vec4d VEC3Vec4(const Vec3d *v, float w)
