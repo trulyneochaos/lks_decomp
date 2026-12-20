@@ -1,9 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80235570(char *self) {
-    (void)self;
-}
 #include <string.h>
 extern void fn_800651A8(void);
 extern int fn_800683D8(void);
