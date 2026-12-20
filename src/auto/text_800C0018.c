@@ -3,7 +3,9 @@
 typedef struct {
     char pad0[0x18];
     unsigned char state;
-    char pad1[0x40];
+    char pad0b[8];
+    float f24;
+    char pad1[0x34];
     char pad2[0x30];
     char bits;
     char pad3[4];
