@@ -2818,6 +2818,29 @@ void __OSLaunchNextFirmware(void)
     ESP_DiGetTicketView(0, tview);
 }
 
+extern int ESP_DiGetTmd(void*, unsigned int*);
+extern void ESP_CloseLib(void);
+extern int OSPlayTimeIsLimited(void);
+extern int __OSGetPlayTime(void*, void*, int*);
+extern void __OSWriteExpiredFlag(void);
+extern void __OSReturnToMenuForError(void);
+extern void __OSHotResetForError(void);
+extern int DVDLowClosePartition(void*);
+extern int DVDLowUnencryptedRead(void*, unsigned int, unsigned int, void*);
+extern int DVDLowOpenPartition(unsigned int, int, int, int, void*, void*);
+extern int DVDLowOpenPartitionWithTmdAndTicketView(unsigned int, void*, unsigned int, void*, int, int, void*);
+extern int DVDLowReadDiskID(void*, void*);
+extern void DVDLowFinalize(void);
+extern void DVDLowInit(void);
+extern char lbl_804B2EC0[];
+extern char lbl_804B2EE4[];
+extern char id_804F0DA0[];
+#define DVD_WAIT(line) \
+    while (DVDLowIntType == 0) {} \
+    if (DVDLowIntType != 1) { \
+        OSReport(lbl_804B2EC0, DVDLowIntType, line); \
+        __OSReturnToMenuForError(); \
+    }
 extern int ESP_LaunchTitle(unsigned long long, int);
 extern int ESP_InitLib(void);
 void __OSLaunchMenu(void)
