@@ -72,43 +72,42 @@ extern void fn_800C0B00(void *);
 char *vt800C(char *o, int slot) { return (char *)*(char **)(*(char **)o + slot); }
 int vcall800C(char *o, int slot) { return ((int (*)(char *))(*(void ***)o)[slot / 4])(o); }
 char *vcall800Cp(char *o, int slot) { return ((char *(*)(char *))(*(void ***)o)[slot / 4])(o); }
-int vcall800C2(char *o, int slot, void *a, int b) { return ((int (*)(char *, void *, int))(*(void ***)o)[slot / 4])(o, a, b); }
-void vcall800C1(char *o, int slot, void *a) { ((void (*)(char *, void *))(*(void ***)o)[slot / 4])(o, a); }
+char *vcall800C2(char *o, int slot, void *a, int b) { return ((char *(*)(char *, void *, int))(*(void ***)o)[slot / 4])(o, a, b); }
+char *vcall800C1(char *o, int slot, void *a) { return ((char *(*)(char *, void *))(*(void ***)o)[slot / 4])(o, a); }
 
 int fn_800C0018(Obj800C *self, int arg)
 {
     char *o;
     char *mgr;
-    int i;
-    void *p;
     float v[8];
+    int i;
 
     o = fn_8005631C(lbl_80557568, 1);
     if (o == 0)
         return 1;
-    mgr = fn_80059AB4();
-    p = fn_80095E60();
-    if (vcall800C(o, 0x50) != 0 && fn_80090AD4(vcall800Cp(o, 0x50), lbl_8046361D + 0x37a) == 0 &&
+    fn_80059AB4();
+    mgr = fn_80095E60();
+    if (vcall800Cp(o, 0x50) != 0 && fn_80090AD4(vcall800Cp(o, 0x50), lbl_8046361D + 0x37a) == 0 &&
         vcall800C(o, 0x3c) != 0) {
         vcall800C2(o, 0x38, lbl_8046361D + 0x37f, 0x11);
     }
     fn_8004CCE0(v, lbl_80559488, lbl_80559488, lbl_80559488);
     fn_8005FE94(0);
-    mgr = mgr + 0x28f8;
     switch (self->state) {
     case 0: {
+        float t[8];
         vcall800C(o, 0x8c);
         fn_800E7670();
-        vcall800C1(o, 0x20, &v[0]);
-        fn_8004CCE0(&v[0], lbl_805594C0, lbl_80559488, lbl_805594C0);
-        fn_80050034(o, &v[0]);
-        fn_8004BDB4(&v[0], &v[5]);
-        v[3] = self->f24;
+        vcall800C1(o, 0x20, &t[3]);
+        fn_8004CCE0(t, lbl_805594C0, lbl_80559488, lbl_805594C0);
+        fn_80050034(o, t);
+        fn_8004BDB4(&t[3], t);
+        t[1] = self->f24;
         vcall800C1(o, 0x14, self + 0x24);
-        vcall800C1(o, 0x1c, v);
+        vcall800C1(o, 0x1c, &t[3]);
         vcall800C2(o, 0x38, lbl_8046361D + 0x37a, 0);
-        fn_8004CCE0(&v[0], lbl_80559488, lbl_80559488, lbl_80559488);
-        fn_8004BDB4(&v[0], lbl_804D6B80);
+        fn_8004CCE0(t, lbl_80559488, lbl_80559488, lbl_80559488);
+        fn_8004BDB4(t, lbl_804D6B80);
         fn_800C0668(0);
         self->state = 1;
         break;
@@ -119,6 +118,8 @@ int fn_800C0018(Obj800C *self, int arg)
         fn_80058E8C(mgr, &self->f90);
         self->bits = 1;
         self->state++;
+        break;
+    app:
         break;
     }
     return 0;
