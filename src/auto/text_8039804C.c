@@ -2806,9 +2806,16 @@ void __OSGetExecParams(void* params)
     }
 }
 
-extern int DVDLowIntType;
+extern volatile int DVDLowIntType;
 void callback(int arg0) {
     DVDLowIntType = arg0;
+}
+
+extern int ESP_DiGetTicketView(int, void*);
+void __OSLaunchNextFirmware(void)
+{
+    void* tview = OSAllocFromMEM1ArenaLo(0xe0, 0x20);
+    ESP_DiGetTicketView(0, tview);
 }
 
 extern int ESP_LaunchTitle(unsigned long long, int);
@@ -2967,6 +2974,7 @@ extern void VISetNextFrameBuffer(void *);
 extern void *memmove(void *, const void *, unsigned long);
 extern unsigned long VIGetRetraceCount(void);
 extern void PPCHalt(void);
+#pragma fp_contract off
 void Halt(void)
 {
     char *msg;
@@ -2987,7 +2995,7 @@ void Halt(void)
     OSLoadFont((OSFontHeader *)font, (void *)OSGetArenaLo());
     fb = OSAllocFromMEM1ArenaLo(0x96000, 0x20);
 
-    yuv = Halt_ToYUV(FatalParam_804F1088.bg);
+    Halt_YUV(yuv, FatalParam_804F1088.bg);
     p = fb;
     for (i = 0; i < 0x1e0; i++) {
         for (j = 0; j < 0x140; j++) {
@@ -3004,7 +3012,7 @@ void Halt(void)
     retrace = VIGetRetraceCount();
     while (VIGetRetraceCount() - retrace < 2) {}
 
-    fg = Halt_ToYUV(FatalParam_804F1088.fg);
+    Halt_YUV(fg, FatalParam_804F1088.fg);
     ScreenReport(fb, 0x280, 0x1e0, (unsigned char *)&fg, 0x30, 0x64, *(unsigned short *)(font + 0xe), FatalParam_804F1088.msg);
     DCFlushRange(fb, 0x96000);
     VISetBlack(0);
@@ -3015,7 +3023,6 @@ void Halt(void)
     OSReport("%s\n", FatalParam_804F1088.msg);
     PPCHalt();
 }
-
 extern unsigned short HankakuToCode_804B2F30[];
 extern unsigned short Zenkaku2Code_804B30B0[];
 unsigned int GetFontCode(int font, unsigned short c)
