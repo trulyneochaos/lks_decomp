@@ -4,11 +4,6 @@
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 
-static inline int check_obj(char *p)
-{
-  return fn_8007E868((float *)(p + 0xc));
-}
-
 void fn_8007E818(char *self, float *v)
 {
   char **a = &self;
