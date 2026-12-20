@@ -76,6 +76,18 @@ extern float lbl_8055EB38;
 } while (0)
 extern char lbl_804902C0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+#define WGF (*(volatile unsigned char *)0xCC008000)
+#define WGF16 (*(volatile unsigned short *)0xCC008000)
+#define WGFF (*(volatile float *)0xCC008000)
+#define PUT(n, type) do { int k; \
+    if ((type) == 0 || (type) == 1) { for (k = 0; k < (n); k++) WGF = 0; } \
+    else if ((type) == 2 || (type) == 3) { for (k = 0; k < (n); k++) WGF16 = 0; } \
+    else if ((type) == 4) { for (k = 0; k < (n); k++) WGFF = lbl_8055EB14; } } while (0)
+#define ATTR(d, c, t) do { \
+    if ((d) == 1) { if ((c) == 0) PUT(3, t); else if ((c) == 1) PUT(2, t); } \
+    else if ((d) == 2) WGF = 0; \
+    else if ((d) == 3) WGF16 = 0; } while (0)
+extern float lbl_8055EB14;
 char *fn_8035F194(char *);
 char *fn_8035F2CC(char *);
 typedef void (*strategy_fn)(void);
@@ -374,6 +386,14 @@ void fn_8035CFC4(char* self, unsigned char* chan, unsigned char* col)
     }
 }
 
+extern int fn_8035D9DC(char *, char *, unsigned char *, int);
+extern int fn_8035E648(char *, char *, unsigned char *, int, int);
+extern void GXSetAlphaCompare(int, int, int, int, int);
+void fn_8035D38C(char *self, char *p, unsigned char *info, int a, int b)
+{
+    CHK(p, 0x170, 0x41);
+}
+
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 void* fn_8035F564(char* self, char* node)
 {
@@ -403,11 +423,14 @@ char *fn_8035F6A4(char *self, char *a, char *b)
     float v[3];
     float t[3];
     char *q;
+    char *p20;
+    char *p24;
     float sq;
     CHK(b, 0x48d, 0xde);
     *(char **)(self + 4) = a;
     *(char **)self = b;
-    CHK(*(char **)(b + 0x20), 0x492, 0x10f);
+    p20 = *(char **)(b + 0x20);
+    CHK(p20, 0x492, 0x10f);
     fn_803717D4(*(char **)(b + 0x20), self + 8);
     CalcGlobalMtx__Q34nw4r2ef15ParticleManagerFPQ34nw4r4math5MTX34(b, self + 0x38);
     PSMTXInverse(self + 0x38, self + 0x68);
@@ -432,7 +455,8 @@ char *fn_8035F6A4(char *self, char *a, char *b)
     *(float *)(self + 0xa4) = t[0];
     *(float *)(self + 0xa8) = t[1];
     *(float *)(self + 0xac) = t[2];
-    CHK(*(char **)(b + 0x24), 0x4ac, 0x14c);
+    p24 = *(char **)(b + 0x24);
+    CHK(p24, 0x4ac, 0x14c);
     q = *(char **)(b + 0x24) + 0x9c;
     CHK(q, 0x4af, 0x188);
     switch (q[0xae]) {
