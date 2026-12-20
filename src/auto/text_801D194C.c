@@ -44,3 +44,71 @@ static inline int getArg(int *p)
     return 0;
 }
 
+static inline float getFloatArg(int *p)
+{
+    if (*p == 1) return *(float *)(p + 1);
+    argError(*p, 1);
+    return lbl_8055BDB8;
+}
+
+int fn_801D194C(int *p, int n)
+{
+    int data[23];
+    Vec pos, rot, delta, start;
+    char *obj;
+    float speed, a, b, c, d;
+    unsigned short first, second;
+    int id, flags, result;
+    if (n > 10) {
+        OSReport(lbl_8047329C + 0xd);
+        return 0;
+    }
+    if (n > 9) {
+        int index = getArg(p + 18);
+        obj = fn_800B3CE4(fn_800AEE70(), index);
+    } else {
+        obj = *lbl_80557778;
+        if (obj) obj -= 12;
+    }
+    if (!obj) return 0;
+    fn_8012E2D8(data);
+    fn_802618F0(&pos, obj);
+    (*(void (***)(void *, Vec *))obj)[8](obj, &rot);
+    if (p[8] == 1) speed = *(float *)(p + 9);
+    else {
+        argError(p[8], 1);
+        speed = lbl_8055BDB8;
+    }
+    fn_801813B0(p + 2, &delta);
+    id = getArg(p);
+    a = fn_8026402C(obj);
+    b = fn_80264B80(obj);
+    c = *(float *)(obj + 0x65c);
+    d = *(float *)(obj + 0x660);
+    flags = *(int *)(obj + 0x668);
+    first = 0xffff;
+    second = 0;
+    if (n > 7) first = getArg(p + 14);
+    if (n > 8) {
+        second = getArg(p + 16);
+        OSReport(lbl_8047329C + 0x19, second);
+    }
+    start = pos;
+    delta.x -= pos.x;
+    delta.y -= pos.y;
+    delta.z -= pos.z;
+    fn_8012E38C(data, (*(int (***)(void *))obj)[143](obj), &start, id, &delta, 0,
+        first, second, flags, 0xffff, 0xffff, 0xffff, -1, lbl_8055BDB8, a, speed, b, c, d);
+    data[14] = getArg(p + 10);
+    data[5] = *(int *)(obj + 24);
+    result = fn_800F05BC(fn_800ED600(), data);
+    if (n > 6) {
+        int valid = 0;
+        if (p[12] == 3 && p[13]) valid = 1;
+        if (valid) {
+            int *out = (int *)p[13];
+            if (!*out) out[1] = result;
+        }
+    }
+    return 1;
+}
