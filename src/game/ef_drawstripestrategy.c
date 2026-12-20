@@ -555,8 +555,7 @@ void fn_80361BF0(char *self, char *info, char *pManager)
   }
 
   first.t = c * ((float) i);
-  current = *((unsigned char *) (res + 0x14c));
-  fn_803613B4(self, &current, &first, pManager, current, *((void **) (info + 0xd4)));
+fn_803613B4(self, &current, &first, pManager, *((unsigned char *) (res + 0x14c)), *((void **) (info + 0xd4)));
 }
 
 void (*fn_80363E9C(void *self, unsigned char **p))()
