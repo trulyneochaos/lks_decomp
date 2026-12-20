@@ -39,7 +39,7 @@ extern int fn_8005FE94(int a);
 extern int fn_800604D0(void);
 extern void *fn_80059AB4(void);
 extern void fn_80224F70(void *p);
-extern void *fn_800B3CE4(void *p, int a);
+extern void *fn_800B3CE4(int a, int b);
 extern void *fn_801571A4(void);
 extern void fn_80157ADC(void *a, void *b, char *s, void *c, int d);
 extern void fn_801575D0(void *a, char *s);
