@@ -42,6 +42,9 @@ extern char *lbl_805569A4;
 extern float lbl_8055E208, lbl_8055E20C, lbl_8055E210, lbl_8055E214, lbl_8055E218, lbl_8055E21C, lbl_8055E220;
 extern double lbl_8055E228;
 extern char lbl_8055E1F8[];
+extern char lbl_8055E1FC[];
+extern char lbl_8055E200[];
+extern char lbl_8055E204[];
 
 void fn_802EDB80(Obj802EDB80 *self)
 {
