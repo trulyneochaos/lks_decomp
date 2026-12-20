@@ -68,7 +68,7 @@ extern void fn_8019206C(void);
 extern float PSVECMag(float *);
 extern void fn_801AA290(void *, void *);
 extern void *fn_801AA2EC(void *);
-extern void fn_801973C0(float *, void *, float);
+extern void fn_801973C0(void *, void *, float);
 extern void fn_80197010(void *);
 extern void fn_80197300(void *, void *);
 extern Vec2 *fn_8009EF80(float, float);
