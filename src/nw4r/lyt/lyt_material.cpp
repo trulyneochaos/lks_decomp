@@ -47,7 +47,9 @@ public:
     virtual void UnbindAllAnimation();
     virtual void Animate();
     virtual AnimationLink* FindAnimationLink(AnimTransform*);
+    virtual AnimationLink* FindAnimationLink(const AnimResource&);
     virtual void SetAnimationEnable(AnimTransform*, bool);
+    virtual void SetAnimationEnable(const AnimResource&, bool);
 
     int GetTexMapAry() const;
     int GetTexMapAry();
