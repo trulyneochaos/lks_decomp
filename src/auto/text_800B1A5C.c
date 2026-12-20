@@ -24,7 +24,7 @@ int fn_80230F94();
 int fn_801135FC();
 char * fn_8007E62C();
 char * fn_80337AA0();
-void Panic__Q24nw4r2dbFPCciPCce();
+void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_80317F38();
 void Invalidate__Q34nw4r3g3d8G3DStateFUl();
 void fn_80071D3C();
@@ -70,41 +70,46 @@ typedef struct {
     short state, frame;
 } B1A5CObj;
 
-void fn_800B1A5C(char *self, void *view)
+void fn_800B1A5C(B1A5CObj *self, void *view)
 {
     char draw[0xa8];
-    unsigned ids[64];
+    unsigned ids[64], *out;
     unsigned res[14];
     float tex[12], mtx[12], pos[4], uv[4];
     unsigned mat, amb, obj, model, ambCopy, matCopy;
     unsigned i, id;
-    int count = 0;
+    int count;
     char *p, *item, *node;
     void *texture;
     float angle, v;
 
-    switch (*(short *)(self + 0x789c)) {
+    switch (self->state) {
     case 1:
         break;
     default:
         return;
     }
+    out = ids;
+    count = 0;
     for (i = 0; i < 64; i++) {
-        p = i >= 64 ? 0 : ((char **)(self + 0x76e4))[i];
-        if (p && (unsigned short)fn_80230F94(p + 0x360) == 0x30)
-            ids[count++] = *(unsigned *)(p + 0x18);
+        p = i >= 64 ? 0 : self->items[i];
+        if (p && (int)(unsigned short)fn_80230F94(p + 0x360) == 0x30) {
+            *out++ = *(unsigned *)(p + 0x18);
+            count++;
+        }
     }
     id = count ? ids[0] : -1;
-    p = 0;
     if (id != -1) {
         for (i = 0; i < 64; i++) {
-            item = ((char **)(self + 0x76e4))[i];
+            item = self->items[i];
             if (item && id == *(unsigned *)(item + 0x18)) {
-                p = ((char **)(self + 0x76e4))[i];
-                break;
+                p = self->items[i];
+                goto found;
             }
         }
     }
+    p = 0;
+found:
     if (!p || !fn_801135FC(p)) return;
     item = fn_8007E62C();
     if (!item) return;
@@ -163,7 +168,7 @@ void fn_800B1A5C(char *self, void *view)
     angle = fn_80059234(view);
     fn_8006CB44(draw, lbl_80559424, lbl_80559424, fn_80059244(view), angle);
     fn_8006CB60(draw, pos[0], pos[1], pos[2]);
-    v = lbl_80559428 * *(short *)(self + 0x789e);
+    v = lbl_80559428 * self->frame;
     uv[0] = lbl_805593F0;
     uv[1] = v;
     uv[2] = lbl_805593EC;
