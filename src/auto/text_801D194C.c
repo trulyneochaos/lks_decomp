@@ -15,6 +15,9 @@ typedef struct {
 } Tbl;
 
 extern Tbl lbl_80473058;
+#pragma paired on
+#pragma ppc_ps on
+typedef float v2sf __attribute__((mode(V2SF)));
 typedef struct { float x, y, z; } Vec;
 extern char **lbl_80557778;
 extern float lbl_8055BDB8;
@@ -74,11 +77,7 @@ int fn_801D194C(int *p, int n)
     fn_8012E2D8(data);
     fn_802618F0(&pos, obj);
     (*(void (***)(void *, Vec *))obj)[8](obj, &rot);
-    if (p[8] == 1) speed = *(float *)(p + 9);
-    else {
-        argError(p[8], 1);
-        speed = lbl_8055BDB8;
-    }
+    speed = getFloatArg(p + 8);
     fn_801813B0(p + 2, &delta);
     id = getArg(p);
     a = fn_8026402C(obj);
