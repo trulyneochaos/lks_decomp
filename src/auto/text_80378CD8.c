@@ -10,6 +10,4 @@ float fn_80378CD8(void *mtx, char *obj, float *a, float *b, float *c, float *d, 
     }
     return lbl_8055ECC4;
 }
-typedef struct Vec { float x, y, z; } Vec;
-typedef float Mtx[3][4];
-typedef struct Cfg { char pad[0x2a]; unsigned char kind; char pad2; unsigned short flags; } Cfg;
+
