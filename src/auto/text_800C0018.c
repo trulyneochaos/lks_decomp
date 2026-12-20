@@ -66,3 +66,8 @@ extern int fn_801AFC30(void);
 extern void fn_802C7B24(void *);
 extern void fn_800E46F0(void);
 extern void fn_800C0B00(void *);
+
+char *vt800C(char *o, int slot) { return (char *)*(char **)(*(char **)o + slot); }
+int vcall800C(char *o, int slot) { return ((int (*)(char *))vt800C(o, slot))(o); }
+int vcall800C2(char *o, int slot, void *a, int b) { return ((int (*)(char *, void *, int))vt800C(o, slot))(o, a, b); }
+void vcall800C1(char *o, int slot, void *a) { ((void (*)(char *, void *))vt800C(o, slot))(o, a); }
