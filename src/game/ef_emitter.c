@@ -509,14 +509,6 @@ static inline void fn_8036F350_check(unsigned int addr, int line, const char *ms
 
 // --- auto/text_80370834.c
 #pragma push
-typedef struct Blk80370834 { int w[12]; } Blk80370834;
-typedef void (*Fn80370834)(void *, unsigned int, int *, int *, float *, unsigned short *, float *, Blk80370834 *);
-extern const float lbl_8055EBE0;
-extern const float lbl_8055EBE4;
-extern const float lbl_8055EBDC;
-extern void PSMTXMultVec(const void *, const void *, void *);
-extern double ceil(double);
-extern void fn_803717D4(void *, void *);
 
 #pragma pop
 
