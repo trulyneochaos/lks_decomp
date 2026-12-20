@@ -36,6 +36,7 @@ extern char *sprintf(char *, const char *, ...);
 extern char lbl_804875FC[];
 extern char lbl_804875B4[];
 extern char lbl_804D846C[];
+extern char *lbl_804875D0[];
 extern char *lbl_805569A0;
 extern char *lbl_805569A4;
 extern float lbl_8055E208, lbl_8055E20C, lbl_8055E210, lbl_8055E214, lbl_8055E218, lbl_8055E21C, lbl_8055E220;
@@ -59,8 +60,8 @@ void fn_802EDB80(Obj802EDB80 *self)
     int w[7];
     int r;
     int old;
-    int idx;
     unsigned int diff, mn, sc, m, s;
+    float fx, fy;
 
     if (self->field4 == 0)
         return;
@@ -68,21 +69,23 @@ void fn_802EDB80(Obj802EDB80 *self)
     if (entry == 0)
         return;
     fn_80164BD8(entry, 1, lbl_805569A0);
+    fx = lbl_8055E208;
+    fy = lbl_8055E20C;
     if (*(unsigned char *)(lbl_804D846C + 0x3c) != 0) {
-        v.x = lbl_8055E208 + lbl_8055E210;
+        v.x = lbl_8055E210 + fx;
         v.y = lbl_8055E214;
         v.z = lbl_8055E218;
         fn_80164F58(entry, &v.x, lbl_804875FC);
-        v.x = lbl_8055E20C - lbl_8055E210;
+        v.x = fy - lbl_8055E210;
         v.y = lbl_8055E21C;
         v.z = lbl_8055E218;
         fn_80164F58(entry, &v.x, lbl_804875FC + 6);
     } else {
-        v.x = lbl_8055E208;
+        v.x = fx;
         v.y = lbl_8055E214;
         v.z = lbl_8055E218;
         fn_80164F58(entry, &v.x, lbl_804875FC);
-        v.x = lbl_8055E20C;
+        v.x = fy;
         v.y = lbl_8055E21C;
         v.z = lbl_8055E218;
         fn_80164F58(entry, &v.x, lbl_804875FC + 6);
@@ -121,41 +124,44 @@ void fn_802EDB80(Obj802EDB80 *self)
     w[4] = ((int *)lbl_804875B4)[4];
     w[5] = ((int *)lbl_804875B4)[5];
     w[6] = ((int *)lbl_804875B4)[6];
-    r = self->field14;
-    if (r > 0 && r - 1 < 7) {
-        idx = r - 1;
-        for (i = 0; i < 7; i++) {
-            fn_80164BD8(entry, i == idx, (void *)w[i]);
+    if (self->field14 > 0) {
+        old = self->field14 - 1;
+        if (old < 7) {
+            for (i = 0; i < 7; i++) {
+                if (i == old)
+                    fn_80164BD8(entry, 1, (void *)w[i]);
+                else
+                    fn_80164BD8(entry, 0, (void *)w[i]);
+            }
         }
     }
     if (self->field24 == 0)
         return;
     self->fieldc++;
-    r = (int)(fn_80072148(lbl_804D846C) * (float)self->fieldc);
+    fn_80072148(lbl_804D846C);
+    r = (int)((float)self->fieldc * fn_80072148(lbl_804D846C));
     old = self->field1c;
     self->field18 = (unsigned int)(float)r;
     if (old <= self->field18)
         return;
     diff = old - self->field18;
-    idx = self->field20 <= diff;
+    r = (int)(self->field20 <= diff);
     mn = diff / 60;
     sc = diff % 60;
     m = mn / 10;
     s = mn % 10;
     a = sc / 10;
     b = sc % 10;
-    if (idx != 0) {
+    if (r != 0)
         sprintf(buf3, lbl_804875FC + 0xf);
-    } else {
+    else
         sprintf(buf3, lbl_804875FC + 0x11);
-    }
     sprintf(buf, lbl_804875FC + 0x1c, lbl_804875FC + 0x13, lbl_804875FC + 0x27, buf3);
     j = fn_80166D34(self->field4, buf);
-    if (j != 0) {
+    if (j != 0)
         fn_801655CC(entry, lbl_804875FC + 0x27, 0, (void **)&j);
-    } else {
+    else
         OSReport(lbl_804875FC + 0x2d, lbl_804875FC + 0x62, lbl_805569A4, buf);
-    }
     sprintf(buf2, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)s, buf3);
     sprintf(buf2 + 0x40, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)m, buf3);
     sprintf(buf2 + 0x80, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)b, buf3);
@@ -170,10 +176,9 @@ void fn_802EDB80(Obj802EDB80 *self)
     names[3] = buf2 + 0x40;
     for (i = 0; i < 4; i++) {
         j = fn_80166D34(self->field4, names[i]);
-        if (j != 0) {
+        if (j != 0)
             fn_801655CC(entry, tmpl[i], 0, (void **)&j);
-        } else {
+        else
             OSReport(lbl_804875FC + 0x2d, lbl_804875FC + 0x62, lbl_805569A4, names[i]);
-        }
     }
 }
