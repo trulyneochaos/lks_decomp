@@ -22,6 +22,7 @@ extern void fn_8020AB08(void);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
+#pragma must_inline on
 struct AA34Entry {
     char data[0x90];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
