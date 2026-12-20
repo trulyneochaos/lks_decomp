@@ -56,6 +56,8 @@ Rect::~Rect() {}
 
 namespace lyt {
 
+DrawInfo::~DrawInfo() {}
+
 // nw4r::lyt::DrawInfo::DrawInfo()
 DrawInfo::DrawInfo() {
     mViewRect.left = lbl_8055ED60;

@@ -6,7 +6,12 @@ namespace nw4r { namespace snd {
 class SoundArchive {
 public:
     SoundArchive();
-    ~SoundArchive();
+    virtual ~SoundArchive();
+    virtual const void* detail_GetFileAddress(unsigned long id) const = 0;
+    virtual const void* detail_GetWaveDataFileAddress(unsigned long id) const = 0;
+    virtual int detail_GetRequiredStreamBufferSize() const = 0;
+    virtual void* OpenStream(void* buffer, int size, unsigned long offset, unsigned long length) const = 0;
+    virtual void* OpenWaveStream(void* buffer, int size, unsigned long offset, unsigned long length) const = 0;
     bool IsAvailable() const;
     void Shutdown();
 };
@@ -14,7 +19,6 @@ public:
 }} // namespace nw4r::snd
 
 extern "C" {
-extern unsigned char __vt__Q34nw4r3snd12SoundArchive[];
 struct Length008 { char pad[8]; char str[1]; };
 typedef struct FileInfo8028 {
     char path[0x18];
@@ -42,7 +46,6 @@ using namespace nw4r::snd;
 SoundArchive::SoundArchive()
 {
     unsigned char *object = (unsigned char *)this;
-    *(unsigned char **)object = __vt__Q34nw4r3snd12SoundArchive;
     *(unsigned int *)(object + 4) = 0;
     object[8] = '/';
     object[9] = 0;

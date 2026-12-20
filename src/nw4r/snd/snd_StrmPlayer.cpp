@@ -11,6 +11,10 @@ public:
     class StrmDataLoadTask {
     public:
         StrmDataLoadTask();
+        virtual ~StrmDataLoadTask();
+        virtual void Execute();
+        virtual void Cancel();
+        virtual void OnCancel();
     };
 };
 
@@ -22,18 +26,18 @@ void StrmPlayer::StrmHeaderLoadTask::Cancel() {}
 
 }}} // namespace nw4r::snd::detail
 
-extern "C" {
-extern char __vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask[];
-}
-
 namespace nw4r { namespace snd { namespace detail {
+
+StrmPlayer::StrmDataLoadTask::~StrmDataLoadTask() {}
+void StrmPlayer::StrmDataLoadTask::Execute() {}
+void StrmPlayer::StrmDataLoadTask::Cancel() {}
+void StrmPlayer::StrmDataLoadTask::OnCancel() {}
 
 StrmPlayer::StrmDataLoadTask::StrmDataLoadTask() {
     int* p = (int*)this;
     p[1] = 0;
     p[2] = 0;
     *(char*)(p + 3) = 0;
-    p[0] = (int)__vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask;
     p[4] = 0;
     p[5] = 0;
     p[6] = 0;

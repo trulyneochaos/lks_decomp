@@ -131,9 +131,10 @@ public:
 
 class IndMtxOpStd {
 public:
-    ~IndMtxOpStd();
-    void Reset();
-    void operator()(IndTexMtxInfo *pInfo);
+    virtual void operator()(IndTexMtxInfo *pInfo);
+    virtual ~IndMtxOpStd();
+    virtual void Reset();
+    virtual void SetNrmMapMtx(int, const void *, const void *, const void *);
 };
 
 void LoadResMatMisc(ResMatMisc mat);
@@ -554,6 +555,8 @@ void nw4r::g3d::G3DState::IndMtxOpStd::operator()(nw4r::g3d::G3DState::IndTexMtx
         *flag = v | 4;
     }
 }
+
+void nw4r::g3d::G3DState::IndMtxOpStd::SetNrmMapMtx(int, const void *, const void *, const void *) {}
 
 // nw4r::g3d::G3DState::IndMtxOpStd::~IndMtxOpStd()
 nw4r::g3d::G3DState::IndMtxOpStd::~IndMtxOpStd()

@@ -275,7 +275,6 @@ public:
 #pragma pop
 extern void *fn_8044A060(void *, void *);
 extern void fn_80449FF4(void *, void *);
-extern unsigned char __vt__Q310homebutton3gui7Manager[];
 extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void fn_80444338(void *, int);
 extern int ARCFastOpen(unsigned int *, int, unsigned int *);
@@ -3109,7 +3108,6 @@ void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag)
     void *node;
     void *heap;
     if (p) {
-        *(void **)p = __vt__Q310homebutton3gui7Manager;
         node = fn_8044A060(p + 8, 0);
         while (node) {
             fn_80449FF4(p + 8, node);
@@ -3380,6 +3378,27 @@ checked:
     }
 }
 #pragma pop
+
+#pragma cplusplus on
+namespace homebutton { namespace gui {
+class Manager {
+public:
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
+    virtual void v38(); virtual void v3C();
+};
+void Manager::v08() {}
+
+class PaneManager : public Manager {
+public:
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60();
+};
+void PaneManager::v40() {}
+}} // namespace homebutton::gui
+#pragma cplusplus reset
 
 // homebutton::gui::PaneManager::getDrawInfo()
 int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p) {

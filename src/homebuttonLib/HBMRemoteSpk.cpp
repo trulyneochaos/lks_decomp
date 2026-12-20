@@ -3257,13 +3257,21 @@ extern void fn_80433330(void);
 extern void *__ct__Q210homebutton9RemoteSpkFPv(unsigned char *, unsigned int *);
 extern void *__dt__Q210homebutton9RemoteSpkFv(unsigned char *, int);
 extern unsigned int OS_BUS_CLOCK;
-extern char __vt__Q210homebutton9RemoteSpk[];
 extern char *spInstance__Q210homebutton9RemoteSpk[];
 extern void OSCreateAlarm(void *);
 extern void OSCancelAlarm(void *);
 extern void __dl__FPv(void *);
 extern char *spInstance__Q210homebutton9RemoteSpk[];
-extern char __vt__Q210homebutton9RemoteSpk[];
+#pragma cplusplus on
+namespace homebutton {
+class RemoteSpk {
+public:
+    virtual ~RemoteSpk();
+};
+RemoteSpk::~RemoteSpk() {}
+} // namespace homebutton
+#pragma cplusplus reset
+
 void fn_80433724(unsigned char *p, int arg)
 {
     int i;
@@ -3432,7 +3440,6 @@ int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index)
 
 extern char *lbl_80554198;
 extern char *spInstance__Q210homebutton9RemoteSpk[];
-extern char __vt__Q210homebutton9RemoteSpk[];
 extern void OSSendMessage(void *, int, int);
 extern int ARCInitHandle(unsigned int *, unsigned int *);
 void fn_80433DB8(void);

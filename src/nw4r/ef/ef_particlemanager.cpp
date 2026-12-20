@@ -3,21 +3,31 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" {
-extern char __vt__Q34nw4r2ef15ParticleManager[];
 void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *, int);
 }
 
 namespace nw4r {
 namespace ef {
 
-class ParticleManager {
+struct ParticleManagerPad0 { char pad[0x1c]; };
+
+class ParticleManager : public ParticleManagerPad0 {
 public:
     ParticleManager();
-    int SendClosing();
-    void DestroyFunc();
+    virtual int SendClosing();
+    virtual void DestroyFunc();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
     void BeginCalc(bool arg);
     void EndCalc();
 };
+
+void ParticleManager::v10() {}
+void ParticleManager::v14() {}
+void ParticleManager::v18() {}
+void ParticleManager::v1c() {}
 
 } // namespace ef
 } // namespace nw4r
@@ -25,7 +35,6 @@ public:
 // nw4r::ef::ParticleManager::ParticleManager()
 nw4r::ef::ParticleManager::ParticleManager()
 {
-    *(void **)((char *)this + 0x1c) = __vt__Q34nw4r2ef15ParticleManager;
     List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs((char *)this + 0x38, 0x14);
     List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs((char *)this + 0x44, 0x14);
     *(unsigned short *)((char *)this + 0x50) = 0;

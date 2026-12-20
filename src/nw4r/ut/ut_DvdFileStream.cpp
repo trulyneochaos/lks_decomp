@@ -15,26 +15,46 @@ class IOStream;
 class DvdFileStream {
 public:
     DvdFileStream(long entrynum);
-    ~DvdFileStream();
-
-    void Close();
-    int Read(void* pDst, u32 size);
-    int ReadAsync(void* pDst, u32 size,
+    virtual void* GetRuntimeTypeInfo() const;
+    virtual ~DvdFileStream();
+    virtual void Close();
+    virtual int Read(void* pDst, u32 size);
+    virtual int ReadAsync(void* pDst, u32 size,
                   void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
-    int Peek(void* pDst, u32 size);
-    int PeekAsync(void* pDst, u32 size,
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual int CanCancel() const;
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual int GetSize() const;
+    virtual void Seek(long offset, u32 origin);
+    virtual void Cancel();
+    virtual unsigned int CancelAsync(void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
+    virtual void v50();
+    virtual void v54();
+    virtual int Tell() const;
+    virtual int Peek(void* pDst, u32 size);
+    virtual int PeekAsync(void* pDst, u32 size,
                   void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
-    void Seek(long offset, u32 origin);
-    void Cancel();
-    unsigned int CancelAsync(void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
-    int CanCancel() const;
-    int GetSize() const;
-    int Tell() const;
-    void* GetRuntimeTypeInfo() const;
 
     static void DvdAsyncCallback_(s32 result, DVDFileInfo* pInfo);
     static void DvdCBAsyncCallback_(s32 result, DVDCommandBlock* pBlock);
 };
+
+void DvdFileStream::v1C() {}
+void DvdFileStream::v20() {}
+void DvdFileStream::v24() {}
+void DvdFileStream::v2C() {}
+void DvdFileStream::v30() {}
+void DvdFileStream::v34() {}
+void DvdFileStream::v38() {}
+void DvdFileStream::v3C() {}
+void DvdFileStream::v50() {}
+void DvdFileStream::v54() {}
 
 }} // namespace nw4r::ut
 
@@ -48,7 +68,6 @@ int DVDReadPrio(void*, void*, unsigned int, unsigned int, int, unsigned int);
 int DVDReadAsyncPrio(void*, void*, unsigned int, unsigned int, void (*)(long, DVDFileInfo*), int);
 void DVDCancel(void*);
 int DVDFastOpen(long, void*);
-extern char __vt__Q34nw4r2ut13DvdFileStream[];
 void DVDClose(void*);
 unsigned int DVDCancelAsync(void*, void (*)(long, DVDCommandBlock*));
 extern int typeInfo__Q34nw4r2ut13DvdFileStream;
@@ -88,7 +107,6 @@ DvdFileStream::DvdFileStream(long a)
     char *p = (char *)this;
     int ok;
     p[0x6c] = 0;
-    *(char **)p = __vt__Q34nw4r2ut13DvdFileStream;
     *(int *)(p + 0x14) = 0;
     *(int *)(p + 0x18) = 0;
     p[0x6d] = 0;
@@ -118,7 +136,6 @@ DvdFileStream::DvdFileStream(long a)
 DvdFileStream::~DvdFileStream()
 {
     char *self = (char *)this;
-    *((char **) self) = __vt__Q34nw4r2ut13DvdFileStream;
     if ((self[0x6d] & 0xFFu) != 0)
     {
         ((V454418 *) self)->v2();

@@ -8,6 +8,19 @@
 // ef_drawstrategyimpl.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 11 stand-in files into it;
 // each keeps its own pragmas between #pragma push and #pragma pop.
 
+namespace nw4r { namespace ef {
+class DrawStrategyImpl {
+public:
+    virtual ~DrawStrategyImpl();
+    virtual void Draw(const void *, void *) = 0;
+    virtual int GetCalcAheadNum(const void *) const;
+    virtual void v14();
+};
+DrawStrategyImpl::~DrawStrategyImpl() {}
+int DrawStrategyImpl::GetCalcAheadNum(const void *) const { return 0; }
+void DrawStrategyImpl::v14() {}
+}} // namespace nw4r::ef
+
 // --- auto/text_8035CCB4.c
 #pragma push
 

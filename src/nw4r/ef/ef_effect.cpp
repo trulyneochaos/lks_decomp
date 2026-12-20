@@ -1,7 +1,6 @@
 // Merged from 3 source pieces in address order.
 
 extern "C" {
-extern char __vt__Q34nw4r2ef6Effect[];
 void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *, int);
 int fn_8036CB80(void *);
 void __dl__FPv(void *);
@@ -23,14 +22,27 @@ namespace ef {
 
 struct DrawInfo;
 
-class Effect {
+struct EffectPad0 { char pad[0x1c]; };
+
+class Effect : public EffectPad0 {
 public:
     Effect();
     ~Effect();
-    void Draw(const DrawInfo& rInfo);
+    virtual void SendClosing();
+    virtual void DestroyFunc();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void Draw(const DrawInfo& rInfo);
     unsigned short GetNumEmitter() const;
     void SetRootMtx(const nw4r::math::MTX34& rMtx);
 };
+
+void Effect::SendClosing() {}
+void Effect::DestroyFunc() {}
+void Effect::v10() {}
+void Effect::v14() {}
+void Effect::v18() {}
 
 } // namespace ef
 } // namespace nw4r
@@ -38,7 +50,6 @@ public:
 // nw4r::ef::Effect::Effect()
 nw4r::ef::Effect::Effect()
 {
-    *(void **)((char *)this + 0x1c) = __vt__Q34nw4r2ef6Effect;
     List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs((char *)this + 0x24, 0x14);
     List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs((char *)this + 0x30, 0x14);
     *(short *)((char *)this + 0x3c) = 0;
@@ -48,7 +59,6 @@ nw4r::ef::Effect::Effect()
 // nw4r::ef::Effect::~Effect()
 nw4r::ef::Effect::~Effect()
 {
-    *(void **)((char *)this + 0x1c) = __vt__Q34nw4r2ef6Effect;
     fn_8036CB80(this);
 }
 

@@ -1,5 +1,23 @@
 // ut_ResFont.cpp: native C++ translation unit for the nw4r/ut ResFont unit.
 // Original C++-mangled function symbols are preserved via C linkage.
+namespace nw4r { namespace ut {
+class ResFont {
+public:
+    virtual ~ResFont();
+    virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
+    virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28();
+    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+};
+ResFont::~ResFont() {}
+void ResFont::v0C() {} void ResFont::v10() {} void ResFont::v14() {} void ResFont::v18() {}
+void ResFont::v1C() {} void ResFont::v20() {} void ResFont::v24() {} void ResFont::v28() {}
+void ResFont::v2C() {} void ResFont::v30() {} void ResFont::v34() {} void ResFont::v38() {}
+void ResFont::v3C() {} void ResFont::v40() {} void ResFont::v44() {} void ResFont::v48() {}
+void ResFont::v4C() {} void ResFont::v50() {} void ResFont::v54() {} void ResFont::v58() {}
+}} // namespace nw4r::ut
+
 extern "C" {
 typedef struct TRKNode {
     void *unk_0x0;

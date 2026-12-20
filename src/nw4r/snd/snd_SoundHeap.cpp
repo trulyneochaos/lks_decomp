@@ -1,7 +1,6 @@
 // snd_SoundHeap.cpp: native C++ (nw4r::snd::SoundHeap).
 
 extern "C" {
-extern char __vt__Q34nw4r3snd9SoundHeap[];
 extern void __ct__Q44nw4r3snd6detail9FrameHeapFv(void *p);
 extern void OSInitMutex(void *p);
 extern void fn_8027F10C(char *dst);
@@ -18,7 +17,8 @@ namespace nw4r { namespace snd {
 class SoundHeap {
 public:
     SoundHeap();
-    ~SoundHeap();
+    virtual ~SoundHeap();
+    virtual void* Alloc(unsigned long size, void* callback, void* callbackArg);
     void Create(void* p, unsigned long size);
     void Destroy();
     static void DisposeCallbackFunc(void* pHeap, unsigned long size, void* pUserData);
@@ -28,10 +28,11 @@ public:
 
 namespace nw4r { namespace snd {
 
+void* SoundHeap::Alloc(unsigned long, void*, void*) { return 0; }
+
 SoundHeap::SoundHeap()
 {
     char *p = (char *)this;
-    *(char **)p = __vt__Q34nw4r3snd9SoundHeap;
     __ct__Q44nw4r3snd6detail9FrameHeapFv(p + 0x1c);
     OSInitMutex(p + 4);
 }
@@ -39,7 +40,6 @@ SoundHeap::SoundHeap()
 SoundHeap::~SoundHeap()
 {
     char *p = (char *)this;
-    *(char **)p = __vt__Q34nw4r3snd9SoundHeap;
     fn_8027F10C(p + 0x1c);
     dtor_8027EC40(p + 0x1c, -1);
 }
