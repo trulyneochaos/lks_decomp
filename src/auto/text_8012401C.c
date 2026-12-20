@@ -50,7 +50,7 @@ extern void __construct_array(void *, void *, void *, int, int);
 extern void __destroy_arr(void *, void *, int, int);
 extern void fn_8009FE58(void);
 extern void dtor_800566D4(void);
-extern void *fn_801813B0(void *, float *);
+extern int fn_801813B0(void *, float *);
 extern unsigned short fn_800A04B0(unsigned short *, void *, int, float);
 extern float PSVECMag(const Vec *);
 extern void fn_80072780(Vec *, Vec *);
