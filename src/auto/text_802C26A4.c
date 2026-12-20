@@ -42,5 +42,5 @@ extern void *fn_801571A4(void);
 extern void fn_80157ADC(void *a, void *b, char *s, void *c, int d);
 extern void fn_801575D0(void *a, char *s);
 extern void fn_800D7294(void *p);
-extern void fn_800D73FC(void *p, char *s, void *a, float f1, float f2, float f3, int e);
+extern void fn_800D73FC(void *p, char *s, int a, int b, float *v, float f1, float f2, float f3);
 extern void fn_800D718C(void *p);
