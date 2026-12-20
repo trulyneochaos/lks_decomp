@@ -53761,6 +53761,7 @@ RVL_SDK/os/OSThread.c:
 
 RVL_SDK/os/OSTime.c:
 	.text       start:0x803A3308 end:0x803A371C
+	.data       start:0x804B3D08 end:0x804B3D68
 
 RVL_SDK/os/OSUtf.c:
 	.text       start:0x803A371C end:0x803A3954
@@ -53789,6 +53790,11 @@ RVL_SDK/os/OSNandbootInfo.c:
 
 RVL_SDK/os/OSPlayTime.c:
 	.text       start:0x803A50A0 end:0x803A5938
+	.data       start:0x804BFE68 end:0x804BFEA8
+	.bss        start:0x804F1EA0 end:0x804F1ED0
+	.sdata      start:0x805570E0 end:0x805570E8
+	.sbss       start:0x80557E40 end:0x80557E58
+	.sdata2     start:0x8055EF30 end:0x8055EF40
 
 RVL_SDK/os/OSLaunch.c:
 	.text       start:0x803A5938 end:0x803A66F8
@@ -53845,12 +53851,15 @@ RVL_SDK/vi/vi.c:
 
 RVL_SDK/vi/i2c.c:
 	.text       start:0x803B3028 end:0x803B3A44
+	.sdata      start:0x80557158 end:0x80557160
+	.sbss       start:0x80558010 end:0x80558018
 
 RVL_SDK/vi/vi3in1.c:
 	.text       start:0x803B3A44 end:0x803B5108
 
 RVL_SDK/pad/Pad.c:
 	.text       start:0x803B5108 end:0x803B5164
+	.sbss       start:0x80558030 end:0x80558038
 
 RVL_SDK/ai/ai.c:
 	.text       start:0x803B5164 end:0x803B56F0
@@ -53888,6 +53897,8 @@ RVL_SDK/axfx/AXFXReverbHi.c:
 
 RVL_SDK/axfx/AXFXReverbHiExp.c:
 	.text       start:0x803B8BA0 end:0x803B9B88
+	.data       start:0x804C62E0 end:0x804C6480
+	.sdata2     start:0x8055EFC8 end:0x8055F008
 
 RVL_SDK/axfx/AXFXDelayExp.c:
 	.text       start:0x803B9B88 end:0x803B9BB0
@@ -53912,12 +53923,19 @@ RVL_SDK/dsp/dsp_task.c:
 
 RVL_SDK/gx/GXInit.c:
 	.text       start:0x803BCED8 end:0x803BE0A4
+	.data       start:0x804C71E0 end:0x804C7420
+	.bss        start:0x8050CAA0 end:0x8050D120
+	.sdata      start:0x805571A0 end:0x805571A8
+	.sbss       start:0x805581E8 end:0x80558210
+	.sdata2     start:0x8055F020 end:0x8055F048
 
 RVL_SDK/gx/GXFifo.c:
 	.text       start:0x803BE0A4 end:0x803BEA60
 
 RVL_SDK/gx/GXAttr.c:
 	.text       start:0x803BEA60 end:0x803BFC84
+	.data       start:0x804C7450 end:0x804C76C8
+	.sdata      start:0x805571A8 end:0x805571B8
 
 RVL_SDK/gx/GXMisc.c:
 	.text       start:0x803BFC84 end:0x803C03F0
@@ -53930,6 +53948,8 @@ RVL_SDK/gx/GXFrameBuf.c:
 
 RVL_SDK/gx/GXLight.c:
 	.text       start:0x803C1544 end:0x803C1C54
+	.data       start:0x804C7998 end:0x804C79B8
+	.sdata2     start:0x8055F058 end:0x8055F090
 
 RVL_SDK/gx/GXTexture.c:
 	.text       start:0x803C1C54 end:0x803C21E4
@@ -54007,6 +54027,9 @@ MSL_C/alloc.c:
 	extab       start:0x8002C838 end:0x8002C850
 	extabindex  start:0x8004AC34 end:0x8004AC58
 	.text       start:0x803C7894 end:0x803C7DA8
+	.rodata     start:0x80494108 end:0x80494120
+	.bss        start:0x8050D178 end:0x8050D1B0
+	.sbss       start:0x80558250 end:0x80558258
 
 MSL_C/ansi_files.c:
 	extab       start:0x8002C850 end:0x8002C860
@@ -54017,7 +54040,9 @@ MSL_C/ansi_fp.c:
 	extab       start:0x8002C860 end:0x8002C898
 	extabindex  start:0x8004AC70 end:0x8004ACC4
 	.text       start:0x803C7EB8 end:0x803C9828
-	.data       start:0x804C7FD0 end:0x804C80F8
+	.rodata     start:0x80494120 end:0x80494200
+	.data       start:0x804C7FD0 end:0x804C8138
+	.sdata2     start:0x8055F138 end:0x8055F170
 
 MSL_C/text_803C9828.c:
 	.text       start:0x803C9828 end:0x803C9838
@@ -54105,11 +54130,14 @@ MSL_C/signal.c:
 	extab       start:0x8002C978 end:0x8002C980
 	extabindex  start:0x8004AE14 end:0x8004AE20
 	.text       start:0x803CE380 end:0x803CE430
+	.bss        start:0x8050D4B0 end:0x8050D4D0
 
 MSL_C/string.c:
 	extab       start:0x8002C980 end:0x8002C988
 	extabindex  start:0x8004AE20 end:0x8004AE2C
 	.text       start:0x803CE430 end:0x803CE910
+	.sdata      start:0x80557238 end:0x80557240
+	.sdata2     start:0x8055F190 end:0x8055F198
 
 MSL_C/strtold.c:
 	extab       start:0x8002C988 end:0x8002C9A0
@@ -54246,6 +54274,7 @@ RVL_SDK/exi/EXIBios.c:
 
 RVL_SDK/exi/EXIUart.c:
 	.text       start:0x803D682C end:0x803D6B60
+	.sbss       start:0x80558288 end:0x80558298
 
 RVL_SDK/exi/EXICommon.c:
 	.text       start:0x803D6B60 end:0x803D6CEC
@@ -54622,6 +54651,7 @@ RVL_SDK/bte/port_utils.c:
 
 RVL_SDK/bte/rfc_l2cap_if.c:
 	.text       start:0x8040B400 end:0x8040BD34
+	.data       start:0x804CD6F0 end:0x804CD830
 
 RVL_SDK/bte/rfc_mx_fsm.c:
 	.text       start:0x8040BD34 end:0x8040C978
@@ -54633,6 +54663,7 @@ RVL_SDK/bte/rfc_port_fsm.c:
 
 RVL_SDK/bte/rfc_port_if.c:
 	.text       start:0x8040DB18 end:0x8040E044
+	.bss        start:0x80548508 end:0x80548920
 
 RVL_SDK/bte/rfc_ts_frames.c:
 	.text       start:0x8040E044 end:0x8040F68C
@@ -54675,6 +54706,8 @@ RVL_SDK/wpad/WPADHIDParser.c:
 
 RVL_SDK/wpad/WPADEncrypt.c:
 	.text       start:0x804232F0 end:0x80424398
+	.data       start:0x804CF5C0 end:0x804D08E8
+	.sbss       start:0x805583F8 end:0x80558400
 
 RVL_SDK/wpad/debug_msg.c:
 	.text       start:0x80424398 end:0x804243E8
@@ -54847,6 +54880,7 @@ homebuttonLib/sound/syn.cpp:
 
 homebuttonLib/sound/synctrl.cpp:
 	.text       start:0x8044E964 end:0x8044EDFC
+	.data       start:0x804D5420 end:0x804D5620
 
 homebuttonLib/sound/synenv.cpp:
 	.text       start:0x8044EDFC end:0x8044F1E0
@@ -54867,6 +54901,9 @@ homebuttonLib/sound/synvoice.cpp:
 
 homebuttonLib/sound/seq.cpp:
 	.text       start:0x8044FB78 end:0x80450420
+	.rodata     start:0x80495EE0 end:0x80495F08
+	.data       start:0x804D5DA0 end:0x804D5E20
+	.bss        start:0x80554E08 end:0x80554E10
 
 RVL_SDK/esp/esp.c:
 	.text       start:0x80450420 end:0x80450B14
