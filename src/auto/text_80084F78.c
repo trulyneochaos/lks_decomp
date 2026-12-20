@@ -21,18 +21,19 @@ extern "C" void fn_80084F78(void* self, void* arg)
     void** p = (void**)self;
     void* v;
 
-    if (arg == 0)
-        return;
-    v = p[5];
-    if (v == p[7]) {
-        if (v != 0)
-            fn_8007351C(v, (Unk8007347C*)arg);
-    } else {
-        if (v != 0)
-            fn_8007351C(v, (Unk8007347C*)arg);
-        v = p[7];
-        if (v != 0)
-            fn_8007351C(v, (Unk8007347C*)arg);
+    if (arg != 0) {
+        if (p[5] == p[7]) {
+            v = p[5];
+            if (v != 0)
+                fn_8007351C(v, (Unk8007347C*)arg);
+        } else {
+            v = p[5];
+            if (v != 0)
+                fn_8007351C(v, (Unk8007347C*)arg);
+            v = p[7];
+            if (v != 0)
+                fn_8007351C(v, (Unk8007347C*)arg);
+        }
     }
     v = p[6];
     p[5] = 0;

@@ -10,18 +10,16 @@ extern void (*lbl_805575D8)(void *, char *);
 extern void *lbl_805575DC;
 extern int sprintf(char *, const char *, ...);
 
+#pragma global_optimizer off
 void fn_8016F9E0(int *self, int idx)
 {
+    Types t = lbl_8046CF50;
     char buf[0x40];
-    Types t;
-    int a, b;
 
-    t = lbl_8046CF50;
-    a = *self;
-    b = idx;
-    sprintf(buf, lbl_8049D6D8, t.p[a], t.p[b]);
+    sprintf(buf, lbl_8049D6D8, t.p[*self], t.p[idx]);
     if (lbl_805575D8 != 0) {
         lbl_805575D8(lbl_805575DC, buf);
     }
     OSReport(lbl_8049D6C8, buf);
 }
+#pragma global_optimizer reset

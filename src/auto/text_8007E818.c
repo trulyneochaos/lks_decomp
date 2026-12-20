@@ -6,9 +6,11 @@
 
 void fn_8007E818(char *self, float *v)
 {
-    if (fn_8007E868((float *)(self + 0xc)))
-    {
-        fn_8004BDB4(self + 0xc, v);
-        self[0x61] = 1;
-    }
+  char **a = &self;
+  float **b = &v;
+  if (fn_8007E868((float *)(*a + 0xc)))
+  {
+    fn_8004BDB4(*a + 0xc, *b);
+    (*a)[0x61] = 1;
+  }
 }

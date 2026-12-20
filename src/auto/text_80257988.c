@@ -84,6 +84,30 @@ static inline int has_valid(char *o)
     return ret;
 }
 
+static inline int has_valid2(char *o)
+{
+    char *found;
+    unsigned int i;
+    unsigned short r;
+
+    if (*(int *)(o + 0x5ec) == 0) {
+        return 0;
+    }
+    found = 0;
+    for (i = 0; i < 0x40; i++) {
+        char *p = fn_800B3E78(fn_800AEE70(), i);
+        if (p != 0 && vc(o) == vc(p) && fn_80231BAC(*(unsigned short *)(p + 0x658)) != 0) {
+            found = p;
+            break;
+        }
+    }
+    if (found != 0) {
+        r = fn_8023146C(o + 0x5ec);
+        return r != (unsigned short)0xffff;
+    }
+    return 0;
+}
+
 static inline void set_state22(char *o, unsigned short v)
 {
     int *handle;
@@ -104,15 +128,13 @@ extern "C" void fn_80257988(char *self)
 {
     float v1[3];
     float v2[3];
-    char *obj;
     float f;
     int (*fp)(void *);
     void (*fp3)(void *, float, int);
     float d;
     float e;
 
-    obj = fn_800B3E98(fn_800AEE70(), *(int *)(self + 0x214));
-    if (obj != 0) {
+    if (fn_800B3E98(fn_800AEE70(), *(int *)(self + 0x214)) != 0) {
         if (fn_800B3E98(fn_800AEE70(), *(int *)(self + 0x214)) != 0) {
             fn_800EC8F4(v1, v2);
         } else {
@@ -136,12 +158,13 @@ extern "C" void fn_80257988(char *self)
             *(float *)((char *)v1 + 4) = *(float *)((char *)v2 + 4);
             *(float *)((char *)v1 + 8) = *(float *)((char *)v2 + 8);
         }
-        if (fn_800B4654(fn_800AEE70(), *(int *)(self + 0x214)) != 0) {
+        if (fn_800B4654(fn_800AEE70(), *(int *)(self + 0x214)) == 0) {
+        } else {
             if (*(unsigned int *)(*(int *)(self + 0x208)) != *(unsigned int *)(self + 0x18)) {
-                goto ret0;
+                return;
             }
             if (fn_8011F490(self) != 0) {
-                goto ret0;
+                return;
             }
         }
         fn_80263D64(v1, self, *(unsigned short *)(self + 0x5de));
@@ -154,7 +177,7 @@ extern "C" void fn_80257988(char *self)
         if (f > lbl_8055CB7C) {
             *(unsigned char *)(self + 0x3c4) = 1;
         }
-        *(float *)(self + 0x4c4) = fn_800ECE24((float *)(self + 0x4b4), v1, *(float *)(self + 0x4c4));
+        *(float *)(self + 0x4c4) = fn_800ECE24((char *)self + 0x4b4, v1, *(float *)(self + 0x4c4));
         fn_80263D64(v1, self, *(unsigned short *)(self + 0x5de));
         e = fn_80231624(v1);
         d = fn_80231618(v1);
@@ -173,7 +196,8 @@ extern "C" void fn_80257988(char *self)
             }
         }
         fn_80263D64(v1, self, *(unsigned short *)(self + 0x5de));
-        f = *(float *)(self + 0x6ac) * fn_802315D0(v1);
+        f = fn_802315D0(v1);
+        d = *(float *)(self + 0x6ac) * f;
         if (*(unsigned char *)(self + 0x71c) != 0) {
             if (*(int *)(self + 0x5ec) != 0) {
                 fp = *(int (**)(void *))((char *)*(int **)(self + 0xc) + 0x98);
@@ -190,20 +214,16 @@ extern "C" void fn_80257988(char *self)
         } else {
             fn_8026380C(self);
         }
-        if (fn_802ED934(self + 0x604) != 0) {
-            if (fn_802ED91C(self + 0x5f8) != 0) {
-                fp = *(int (**)(void *))((char *)*(int **)self + 0x54);
-                fn_80085084(lbl_8055CB14);
-                fp = *(int (**)(void *))((char *)*(int **)self + 0x50);
-                f = fp(self);
-                fp3 = *(void (**)(void *, float, int))((char *)*(int **)self + 0x38);
-                fp3(self, f, 0);
-            }
+        if (fn_802ED934(self + 0x604) != 0 && fn_802ED91C(self + 0x5f8) != 0) {
+            fp = *(int (**)(void *))((char *)*(int **)self + 0x54);
+            fn_80085084(lbl_8055CB14);
+            fp = *(int (**)(void *))((char *)*(int **)self + 0x50);
+            f = fp(self);
+            fp3 = *(void (**)(void *, float, int))((char *)*(int **)self + 0x38);
+            fp3(self, f, 0);
         }
         if (has_valid(self)) {
             fn_80346198(self + 0x5d8, 3);
         }
     }
-ret0:
-    return;
 }

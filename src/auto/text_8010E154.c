@@ -5,9 +5,10 @@ extern char lbl_80465EEC[];
 
 typedef struct UnkE154 UnkE154;
 struct UnkE154 {
-    unsigned char pad0[0xf];
+    unsigned char unk4;
+    unsigned char unk5;
+    unsigned char pad0[0xc];
     unsigned char unk15;
-    unsigned char unk16;
     unsigned char *unkc;
     unsigned char *unk10;
     unsigned char *unk14;

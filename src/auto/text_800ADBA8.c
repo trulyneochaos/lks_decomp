@@ -6,14 +6,13 @@ typedef struct Unk800ADBA8 {
     unsigned int unk_50;
 } Unk800ADBA8;
 
+#pragma optimization_level 0
 int fn_800ADBA8(Unk800ADBA8 *a, Unk800ADBA8 *b)
 {
-    volatile unsigned int va = a->unk_50;
-    volatile unsigned int vb = b->unk_50;
-
-    if (va < vb)
+    register Unk800ADBA8 *x = a, *y = b;
+    if (a->unk_50 < b->unk_50)
         return -1;
-    if (va > vb)
+    if (x->unk_50 > y->unk_50)
         return 1;
     return 0;
 }

@@ -18,29 +18,40 @@ extern unsigned short lbl_805579B4;
 extern Mgr lbl_804DF54C;
 extern void fn_8020C670(void *);
 extern void fn_8020AB08(void);
+
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-#pragma pool_data on
-int fn_8020AA34(void *param_1, void *param_2)
+#pragma cplusplus on
+#pragma must_inline on
+#pragma push
+#pragma name_mangling off
+struct CCtorDtor {
+    char data[0x90];
+    static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
+    static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
+    CCtorDtor();
+    ~CCtorDtor() throw();
+};
+#pragma pop
+#define AA34Entry CCtorDtor
+#pragma cplusplus on
+extern "C" int fn_8020AA34(void *param_1, void *param_2)
 {
     int count;
-    void *array;
+    void *heap;
+    AA34Entry *array;
 
     count = fn_80052AA4(param_2);
     lbl_804DF54C.unk0 = 0;
     lbl_804DF54C.count = count;
     lbl_804DF54C.array = 0;
-    array = 0;
+    heap = lbl_805579B0;
     if (count != 0) {
-        array = fn_8007342C(count * 0x90 + 0x10, lbl_805579B0);
-        if (array != 0) {
-            array = __construct_new_array(array, (void *)fn_8020C670, (void *)fn_8020AB08, 0x90, count);
-        }
-        fn_8007351C(array, lbl_805579B0);
+        array = new (heap) AA34Entry[count];
+        fn_8007351C(array, heap);
         fn_803C7660(0, 0, 0);
+        lbl_804DF54C.array = array;
     }
-    lbl_804DF54C.count = 0;
-    lbl_804DF54C.array = array;
     lbl_805579B4 = 0;
     return 1;
 }

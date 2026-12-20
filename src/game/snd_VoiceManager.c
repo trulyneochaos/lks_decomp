@@ -347,31 +347,42 @@ extern void fn_8027D0E8(int *, int *);
 #pragma push
 #pragma optimize_for_size off
 #pragma use_lmw_stmw off
-void fn_8029C334(int *self, int *node)
+#pragma cplusplus on
+namespace nw4r { namespace ut {
+class AutoInterruptLock {
+public:
+    AutoInterruptLock() : mEnabled(OSDisableInterrupts()) {}
+    ~AutoInterruptLock() { OSRestoreInterrupts(mEnabled); }
+private:
+    int mEnabled;
+};
+namespace detail {
+class LinkListNode;
+class LinkListImpl {
+public:
+    class Iterator {
+    public:
+        Iterator(LinkListNode *node) : mNode(node) {}
+    private:
+        LinkListNode *mNode;
+    };
+};
+}
+}}
+typedef void (*InsertFn)(void *, nw4r::ut::detail::LinkListImpl::Iterator, void *);
+extern "C" void fn_8029C334(int *self, int *node)
 {
-    AutoInterruptLock outer;
-    AutoInterruptLock inner;
-    AutoInterruptLock *po;
-    AutoInterruptLock *pi;
-    int *link;
-    void *itp;
-
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x94, lbl_804813B0 + 0x74);
-    po = &outer;
-    po->mIntrStatus = OSDisableInterrupts();
-    fn_8027D0E8(fn_8027CF48(), node);
-    pi = &inner;
-    pi->mIntrStatus = OSDisableInterrupts();
+    nw4r::ut::AutoInterruptLock outer;
+    fn_8027D0E8((int *)fn_8027CF48(), node);
+    nw4r::ut::AutoInterruptLock inner;
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
-    link = (int *)((char *)node + 0x114);
-    Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((char *)self + 0x4, (void **)link);
+    Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((char *)self + 0x4, (char *)node + 0x114);
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
-    itp = (char *)self + 4;
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((char *)self + 0x10, &itp, link);
-    OSRestoreInterrupts(pi->mIntrStatus);
-    OSRestoreInterrupts(po->mIntrStatus);
+    ((InsertFn)Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode)((char *)self + 0x10, nw4r::ut::detail::LinkListImpl::Iterator((nw4r::ut::detail::LinkListNode *)((char *)self + 0x14)), (char *)node + 0x114);
 }
+#pragma cplusplus off
 #pragma pop
