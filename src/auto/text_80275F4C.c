@@ -7,17 +7,13 @@ extern void OSRestoreInterrupts(int);
 extern int IsNeedNextUpdate__Q44nw4r3snd6detail7AxVoiceCFRCQ54nw4r3snd6detail7AxVoice8MixParam(void *, const unsigned short *);
 extern void fn_80276F64(void *, unsigned short *, int);
 #pragma use_lmw_stmw on
-typedef struct { int state; } InterruptLock;
-static inline void LockInterrupts(InterruptLock *lock)
-{
-    lock->state = OSDisableInterrupts();
-}
-typedef struct {
-    unsigned short left, right, surround;
-    unsigned short auxAL, auxAR, auxAS;
-    unsigned short auxBL, auxBR, auxBS;
-    unsigned short auxCL, auxCR, auxCS;
-} VoiceMix;
+#pragma cplusplus on
+#pragma name_mangling off
+struct InterruptLock {
+    int state;
+    InterruptLock() : state(OSDisableInterrupts()) {}
+    ~InterruptLock() { OSRestoreInterrupts(state); }
+};
 
 #pragma c99 on
 int fn_80275F4C(unsigned char *voice, const unsigned short *src)
