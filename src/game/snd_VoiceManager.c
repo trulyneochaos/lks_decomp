@@ -347,31 +347,35 @@ extern void fn_8027D0E8(int *, int *);
 #pragma push
 #pragma optimize_for_size off
 #pragma use_lmw_stmw off
+#pragma cplusplus on
+struct AutoLock {
+    volatile int mIntrStatus;
+    AutoLock() : mIntrStatus(OSDisableInterrupts()) {}
+    ~AutoLock() { OSRestoreInterrupts(mIntrStatus); }
+};
+extern "C" void fn_8029C334(int *self, int *node);
+#pragma cplusplus off
 void fn_8029C334(int *self, int *node)
 {
     AutoInterruptLock outer;
     AutoInterruptLock inner;
-    AutoInterruptLock *po;
-    AutoInterruptLock *pi;
     int *link;
-    void *itp;
+    int it;
 
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x94, lbl_804813B0 + 0x74);
-    po = &outer;
-    po->mIntrStatus = OSDisableInterrupts();
+    outer.mIntrStatus = OSDisableInterrupts();
     fn_8027D0E8(fn_8027CF48(), node);
-    pi = &inner;
-    pi->mIntrStatus = OSDisableInterrupts();
+    inner.mIntrStatus = OSDisableInterrupts();
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
     link = (int *)((char *)node + 0x114);
     Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator((char *)self + 0x4, (void **)link);
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
-    itp = (char *)self + 4;
-    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((char *)self + 0x10, &itp, link);
-    OSRestoreInterrupts(pi->mIntrStatus);
-    OSRestoreInterrupts(po->mIntrStatus);
+    it = (int)((char *)self + 4);
+    Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode((char *)self + 0x10, (void **)&it, link);
+    OSRestoreInterrupts(inner.mIntrStatus);
+    OSRestoreInterrupts(outer.mIntrStatus);
 }
 #pragma pop
