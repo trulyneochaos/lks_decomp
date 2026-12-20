@@ -27,7 +27,7 @@ struct Inst_802FDA6C {
     {
         ResHandle_802FDA6C t;
         t.data = h->data;
-        fn_802FDF0C(this, alloc, 0, &t, p1, p2, p3, p4);
+        fn_802FDF0C(this, alloc, &t, p1, p2, p3, p4);
     }
 };
 #pragma cplusplus reset
