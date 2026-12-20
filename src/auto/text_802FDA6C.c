@@ -23,12 +23,12 @@ struct Inst_802FDA6C {
     {
         fn_802FDF0C(this, alloc, &h, p1, p2, p3, p4);
     }
-    Inst_802FDA6C(void *alloc, ResHandle_802FDA6C *h, void *p1, void *p2, void *p3, void *p4)
-    {
-        ResHandle_802FDA6C t;
-        t.data = h->data;
-        fn_802FDF0C(this, alloc, &t, p1, p2, p3, p4);
-    }
+            Inst_802FDA6C(void *alloc, ResHandle_802FDA6C *h, void *p1, void *p2, void *p3, void *p4)
+        {
+            ResHandle_802FDA6C t;
+            t.data = h->data;
+            fn_802FDF0C(this, alloc, &h, p1, p2, p3, p4);
+        }
 };
 #pragma cplusplus reset
 
