@@ -88,7 +88,7 @@ int fn_800C0018(Obj800C *self, int arg)
         return 1;
     mgr = fn_80059AB4();
     p = fn_80095E60();
-    if (vcall800C(o, 0x50) != 0 && fn_80090AD4(vt800C(o, 0x50), lbl_8046361D + 0x37a) == 0 &&
+    if (vcall800C(o, 0x50) != 0 && fn_80090AD4(vcall800Cp(o, 0x50), lbl_8046361D + 0x37a) == 0 &&
         vcall800C(o, 0x3c) != 0) {
         vcall800C2(o, 0x38, lbl_8046361D + 0x37f, 0x11);
     }
