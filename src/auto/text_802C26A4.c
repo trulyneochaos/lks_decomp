@@ -26,6 +26,7 @@ extern float lbl_8055D9A8;
 extern float lbl_8055D9D8;
 extern float lbl_8055D9DC;
 extern float lbl_8055D9E0;
+extern char lbl_80483E60[] __attribute__((alias("lbl_80483E60_")));
 extern int fn_80166CB8(void *p, int a);
 extern void fn_80165C98(void *a, void *b, char *s);
 extern void fn_802C2CF4(void *a, void *b, void *c, void *d);
