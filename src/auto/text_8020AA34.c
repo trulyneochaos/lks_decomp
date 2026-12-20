@@ -27,6 +27,7 @@ struct AA34Entry {
     char data[0x90];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
+    static void operator delete[](void *mem) { (void)mem; }
     AA34Entry();
     ~AA34Entry() throw();
 };
