@@ -35,7 +35,7 @@ extern int fn_8019E388(char *a, int b);
 extern void fn_8019DAB4(char *a, int b);
 extern void OSReport(const char *fmt, ...);
 extern char lbl_80481C0F[];
-extern int lbl_80555E88;
+extern char lbl_80555E88[];
 extern char lbl_804D8578[];
 extern int lbl_80556630;
 extern int lbl_80481AE8[];
