@@ -516,6 +516,7 @@ extern const float lbl_8055EBE4;
 extern const float lbl_8055EBDC;
 extern void PSMTXMultVec(const void *, const void *, void *);
 extern double ceil(double);
+extern void fn_803717D4(void *, void *);
 
 #pragma pop
 
