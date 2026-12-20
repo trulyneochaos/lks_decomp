@@ -372,12 +372,11 @@ public:
 typedef void (*InsertFn)(void *, nw4r::ut::detail::LinkListImpl::Iterator, void *);
 extern "C" void fn_8029C334(int *self, int *node)
 {
-    nw4r::ut::AutoInterruptLock outer;
-    nw4r::ut::AutoInterruptLock inner;
-
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x94, lbl_804813B0 + 0x74);
+    nw4r::ut::AutoInterruptLock outer;
     fn_8027D0E8((int *)fn_8027CF48(), node);
+    nw4r::ut::AutoInterruptLock inner;
     if (node == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
     Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode((char *)self + 0x4, (char *)node + 0x114);
