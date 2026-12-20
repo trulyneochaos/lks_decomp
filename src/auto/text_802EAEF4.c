@@ -53,7 +53,7 @@ extern int fn_80164F58(void *, void *, char *);
 extern int fn_80164C74(void *, int, float);
 extern int fn_80164D88(void *, int, char *, int, float);
 extern void *fn_80165E6C(char *);
-extern WordPair *fn_80190E50(WordPair *, WordPair *);
+extern void *fn_80190E50(void *, void *);
 extern int fn_801651B4(void *, void *, char *);
 extern int fn_80079CF8(void *, int, int);
 extern void *fn_8019C0B4(int, int);
