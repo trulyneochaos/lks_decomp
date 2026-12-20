@@ -18,6 +18,8 @@ extern unsigned short lbl_805579B4;
 extern Mgr lbl_804DF54C;
 extern void fn_8020C670(void *);
 extern void fn_8020AB08(void);
+extern char fn_8020C670_pad[];
+extern char fn_8020AB08_pad[];
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on
