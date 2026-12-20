@@ -245,7 +245,142 @@ unsigned long fn_8036ECD8(char *self)
     }
     return total;
 }
-#pragma pop
+
+#pragma use_lmw_stmw off
+int fn_8036EEBC(void *pself, void *psrc, void *pmgr)
+{
+    char *self = pself;
+    char *src = psrc;
+    char *mgr = pmgr;
+    int ok7, ok6, ok5, ok4, ok3, ok2, ok1;
+    unsigned int addr;
+    void **vt;
+
+    ok7 = ok6 = ok5 = ok4 = ok3 = ok2 = ok1 = 1;
+    addr = (unsigned int)src;
+    if ((addr & 0xFF000000) != 0x80000000) {
+        if ((addr & 0xFF800000) != 0x81000000)
+            ok7 = 0;
+    }
+    if (!ok7) {
+        if ((addr & 0xF8000000) != 0x90000000)
+            ok6 = 0;
+    }
+    if (!ok6) {
+        if ((addr & 0xFF000000) != 0xC0000000)
+            ok5 = 0;
+    }
+    if (!ok5) {
+        if ((addr & 0xFF800000) != 0xC1000000)
+            ok4 = 0;
+    }
+    if (!ok4) {
+        if ((addr & 0xF8000000) != 0xD0000000)
+            ok3 = 0;
+    }
+    if (!ok3) {
+        if ((addr & 0xFFFFC000) != 0xE0000000)
+            ok2 = 0;
+    }
+    if (!ok2) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0xa3, lbl_8049123C + 0xfe, src);
+    }
+    ok7 = ok6 = ok5 = ok4 = ok3 = ok2 = ok1 = 1;
+    addr = (unsigned int)mgr;
+    if ((addr & 0xFF000000) != 0x80000000) {
+        if ((addr & 0xFF800000) != 0x81000000)
+            ok7 = 0;
+    }
+    if (!ok7) {
+        if ((addr & 0xF8000000) != 0x90000000)
+            ok6 = 0;
+    }
+    if (!ok6) {
+        if ((addr & 0xFF000000) != 0xC0000000)
+            ok5 = 0;
+    }
+    if (!ok5) {
+        if ((addr & 0xFF800000) != 0xC1000000)
+            ok4 = 0;
+    }
+    if (!ok4) {
+        if ((addr & 0xF8000000) != 0xD0000000)
+            ok3 = 0;
+    }
+    if (!ok3) {
+        if ((addr & 0xFFFFC000) != 0xE0000000)
+            ok2 = 0;
+    }
+    if (!ok2) {
+        Panic__Q24nw4r2dbFPCciPCce(lbl_8049123C, 0xa4, lbl_8049123C + 0x12f, mgr);
+    }
+    *(int *)(self + 0xe4) = 0;
+    *(int *)(self + 0xc) = 1;
+    *(char **)(self + 0xb8) = src;
+    *(int *)(self + 0xb4) = 0;
+    *(unsigned short *)(self + 0xe8) = *(unsigned short *)(src + 0x1e);
+    *(unsigned int *)(self + 0x20) = *(unsigned int *)(src + 8);
+    *(unsigned int *)(self + 0x24) = *(unsigned int *)(src + 0xc);
+    *(unsigned short *)(self + 0x3c) = *(unsigned short *)(src + 0x10);
+    *(unsigned short *)(self + 0xde) = *(unsigned short *)(src + 0x1c);
+    *(unsigned short *)(self + 0xe0) = 0;
+    *(float *)(self + 0x44) = *(unsigned char *)(src + 0x8d) / lbl_8055EBC0;
+    *(float *)(self + 0x40) = *(unsigned char *)(src + 0x8c) / lbl_8055EBC0;
+    *(float *)(self + 0x48) = *(unsigned char *)(src + 0x8e) / lbl_8055EBC0;
+    *(float *)(self + 0x28) = *(float *)(src + 0x18);
+    *(float *)(self + 0x2c) = *(signed char *)(src + 0x17) / lbl_8055EBC0;
+    *(unsigned short *)(self + 0x30) = *(unsigned short *)(src + 0x20);
+    *(unsigned short *)(self + 0x32) = *(unsigned short *)(src + 0x3c);
+    *(float *)(self + 0x38) = lbl_8055EBC4;
+    *(float *)(self + 0x34) = *(signed char *)(src + 0x16) / lbl_8055EBC0;
+    *(unsigned char *)(self + 0xdc) = 1;
+    *(float *)(self + 0x90) = *(float *)(src + 0x80);
+    *(float *)(self + 0x94) = *(float *)(src + 0x84);
+    *(float *)(self + 0x98) = *(float *)(src + 0x88);
+    *(float *)(self + 0x9c) = *(float *)(src + 0x68);
+    *(float *)(self + 0xa0) = *(float *)(src + 0x6c);
+    *(float *)(self + 0xa4) = *(float *)(src + 0x70);
+    *(float *)(self + 0xa8) = *(float *)(src + 0x74);
+    *(float *)(self + 0xac) = *(float *)(src + 0x78);
+    *(float *)(self + 0xb0) = *(float *)(src + 0x7c);
+    *(unsigned char *)(self + 0x64) = 3;
+    *(unsigned char *)(self + 0x65) = 100;
+    *(unsigned char *)(self + 0x66) = *(unsigned char *)(src + 0x3e);
+    *(unsigned char *)(self + 0x67) = *(unsigned char *)(src + 0x3f);
+    *(float *)(self + 0x68) = *(float *)(src + 0x40);
+    *(float *)(self + 0x6c) = *(float *)(src + 0x44);
+    *(float *)(self + 0x70) = *(float *)(src + 0x48);
+    *(float *)(self + 0x74) = *(float *)(src + 0x4c);
+    *(float *)(self + 0x78) = *(float *)(src + 0x50);
+    *(float *)(self + 0x7c) = *(float *)(src + 0x54);
+    *(float *)(self + 0x80) = *(float *)(src + 0x58);
+    *(float *)(self + 0x84) = *(float *)(src + 0x5c);
+    *(float *)(self + 0x88) = *(float *)(src + 0x60);
+    *(float *)(self + 0x8c) = *(float *)(src + 0x64);
+    GetInstance__Q34nw4r2ef8ResourceFv();
+    *(unsigned short *)(self + 0xea) = *(unsigned int *)(src + 0x90);
+    if (*(unsigned short *)(self + 0xea) == 0) {
+        char *base = *(char **)(mgr + 0x20) + 0x10000;
+        unsigned int seed = *(unsigned int *)(base - 0x6fe4);
+        seed = seed * 0x343FD + 0x269EC3;
+        *(unsigned int *)(base - 0x6fe4) = seed;
+        *(unsigned short *)(self + 0xea) = seed >> 16;
+    }
+    *(int *)(self + 0xec) = *(unsigned short *)(self + 0xea);
+    *(float *)(self + 0x4c) = *(float *)(src + 0x24);
+    *(float *)(self + 0x50) = *(float *)(src + 0x28);
+    *(float *)(self + 0x54) = *(float *)(src + 0x2c);
+    *(float *)(self + 0x58) = *(float *)(src + 0x30);
+    *(float *)(self + 0x5c) = *(float *)(src + 0x34);
+    *(float *)(self + 0x60) = *(float *)(src + 0x38);
+    *(unsigned char *)(self + 0x120) = 1;
+    *(int *)(self + 0xf8) = 0;
+    vt = **(void ****)(*(char **)(mgr + 0x20) + 0xc);
+    *(void **)(self + 0xf0) = ((void *(*)(void *, int))vt[2])(*(void **)(*(char **)(mgr + 0x20) + 0xc), *(unsigned int *)(src + 0xc) & 0xff);
+    *(int *)(self + 0xf4) = 0;
+    *(int *)(self + 0xbc) = 0;
+    return 1;
+}
 
 #pragma pop
 extern char lbl_804972A4[];
@@ -374,6 +509,13 @@ static inline void fn_8036F350_check(unsigned int addr, int line, const char *ms
 
 // --- auto/text_80370834.c
 #pragma push
+typedef struct Blk80370834 { int w[12]; } Blk80370834;
+typedef void (*Fn80370834)(void *, unsigned int, int *, int *, float *, unsigned short *, float *, Blk80370834 *);
+extern const float lbl_8055EBE0;
+extern const float lbl_8055EBE4;
+extern const float lbl_8055EBDC;
+extern void PSMTXMultVec(const void *, const void *, void *);
+extern double ceil(double);
 
 #pragma pop
 
