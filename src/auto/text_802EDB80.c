@@ -35,7 +35,6 @@ extern unsigned int __cvt_fp2unsigned(double);
 extern char *sprintf(char *, const char *, ...);
 extern char lbl_804875FC[];
 extern char lbl_804875B4[];
-extern char lbl_804875D0[];
 extern char lbl_804D846C[];
 extern char *lbl_805569A0;
 extern char *lbl_805569A4;
@@ -50,15 +49,18 @@ void fn_802EDB80(Obj802EDB80 *self)
 {
     void *entry;
     int i, j;
-    unsigned int a, b, c, d, e, f, g;
+    unsigned int a, b, c, d;
     char buf[0x40];
     char buf2[0x40];
     char buf3[0x40];
+    Vec3 v;
     char *names[4];
+    char *tmpl[4];
     int w[7];
     int r;
     int old;
     int idx;
+    unsigned int diff, mn, sc, m, s;
 
     if (self->field4 == 0)
         return;
@@ -66,29 +68,24 @@ void fn_802EDB80(Obj802EDB80 *self)
     if (entry == 0)
         return;
     fn_80164BD8(entry, 1, lbl_805569A0);
-    {
-        float x = lbl_8055E208;
-        float y = lbl_8055E20C;
-        float v[3];
-        if (*(unsigned char *)(lbl_804D846C + 0x3c) != 0) {
-            v[0] = x + lbl_8055E210;
-            v[1] = lbl_8055E214;
-            v[2] = lbl_8055E218;
-            fn_80164F58(entry, v, lbl_804875FC);
-            v[0] = y - lbl_8055E210;
-            v[1] = lbl_8055E21C;
-            v[2] = lbl_8055E218;
-            fn_80164F58(entry, v, lbl_804875FC + 6);
-        } else {
-            v[0] = x;
-            v[1] = lbl_8055E214;
-            v[2] = lbl_8055E218;
-            fn_80164F58(entry, v, lbl_804875FC);
-            v[0] = y;
-            v[1] = lbl_8055E21C;
-            v[2] = lbl_8055E218;
-            fn_80164F58(entry, v, lbl_804875FC + 6);
-        }
+    if (*(unsigned char *)(lbl_804D846C + 0x3c) != 0) {
+        v.x = lbl_8055E208 + lbl_8055E210;
+        v.y = lbl_8055E214;
+        v.z = lbl_8055E218;
+        fn_80164F58(entry, &v.x, lbl_804875FC);
+        v.x = lbl_8055E20C - lbl_8055E210;
+        v.y = lbl_8055E21C;
+        v.z = lbl_8055E218;
+        fn_80164F58(entry, &v.x, lbl_804875FC + 6);
+    } else {
+        v.x = lbl_8055E208;
+        v.y = lbl_8055E214;
+        v.z = lbl_8055E218;
+        fn_80164F58(entry, &v.x, lbl_804875FC);
+        v.x = lbl_8055E20C;
+        v.y = lbl_8055E21C;
+        v.z = lbl_8055E218;
+        fn_80164F58(entry, &v.x, lbl_804875FC + 6);
     }
     if (self->field8 == 1) {
         fn_8016640C(entry, 1, 0);
@@ -117,10 +114,18 @@ void fn_802EDB80(Obj802EDB80 *self)
         fn_801669A8(entry, 0x53, 0);
         return;
     }
-    memcpy(w, lbl_804875B4, sizeof(w));
-    if (self->field14 > 0 && self->field14 - 1 < 7) {
+    w[0] = ((int *)lbl_804875B4)[0];
+    w[1] = ((int *)lbl_804875B4)[1];
+    w[2] = ((int *)lbl_804875B4)[2];
+    w[3] = ((int *)lbl_804875B4)[3];
+    w[4] = ((int *)lbl_804875B4)[4];
+    w[5] = ((int *)lbl_804875B4)[5];
+    w[6] = ((int *)lbl_804875B4)[6];
+    r = self->field14;
+    if (r > 0 && r - 1 < 7) {
+        idx = r - 1;
         for (i = 0; i < 7; i++) {
-            fn_80164BD8(entry, i == self->field14 - 1, (void *)w[i]);
+            fn_80164BD8(entry, i == idx, (void *)w[i]);
         }
     }
     if (self->field24 == 0)
@@ -131,45 +136,44 @@ void fn_802EDB80(Obj802EDB80 *self)
     self->field18 = (unsigned int)(float)r;
     if (old <= self->field18)
         return;
-    {
-        unsigned int diff = old - self->field18;
-        unsigned int t = diff / 60;
-        unsigned int t2 = diff % 60;
-        a = t / 10;
-        b = t % 10;
-        c = t2 / 10;
-        d = t2 % 10;
-        (void)e; (void)f; (void)g;
-        if (self->field20 <= diff) {
-            sprintf(buf3, lbl_804875FC + 0xf);
+    diff = old - self->field18;
+    idx = self->field20 <= diff;
+    mn = diff / 60;
+    sc = diff % 60;
+    m = mn / 10;
+    s = mn % 10;
+    a = sc / 10;
+    b = sc % 10;
+    if (idx != 0) {
+        sprintf(buf3, lbl_804875FC + 0xf);
+    } else {
+        sprintf(buf3, lbl_804875FC + 0x11);
+    }
+    sprintf(buf, lbl_804875FC + 0x1c, lbl_804875FC + 0x13, lbl_804875FC + 0x27, buf3);
+    j = fn_80166D34(self->field4, buf);
+    if (j != 0) {
+        fn_801655CC(entry, lbl_804875FC + 0x27, 0, (void **)&j);
+    } else {
+        OSReport(lbl_804875FC + 0x2d, lbl_804875FC + 0x62, lbl_805569A4, buf);
+    }
+    sprintf(buf2, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)s, buf3);
+    sprintf(buf2 + 0x40, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)m, buf3);
+    sprintf(buf2 + 0x80, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)b, buf3);
+    sprintf(buf2 + 0xc0, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)a, buf3);
+    tmpl[0] = lbl_8055E1F8;
+    tmpl[1] = lbl_8055E1FC;
+    tmpl[2] = lbl_8055E200;
+    tmpl[3] = lbl_8055E204;
+    names[0] = buf2 + 0x80;
+    names[1] = buf2;
+    names[2] = buf2 + 0xc0;
+    names[3] = buf2 + 0x40;
+    for (i = 0; i < 4; i++) {
+        j = fn_80166D34(self->field4, names[i]);
+        if (j != 0) {
+            fn_801655CC(entry, tmpl[i], 0, (void **)&j);
         } else {
-            sprintf(buf3, lbl_804875FC + 0x11);
-        }
-        sprintf(buf, lbl_804875FC + 0x1c, lbl_804875FC + 0x13, lbl_804875FC + 0x27, buf3);
-        r = fn_80166D34(self->field4, buf);
-        if (r != 0) {
-            j = r;
-            fn_801655CC(entry, (void *)(lbl_804875FC + 0x27), 0, (void **)&j);
-        } else {
-            OSReport(lbl_804875FC + 0x2d, lbl_804875FC + 0x62, lbl_805569A4, buf);
-        }
-        sprintf(buf2, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)b, buf3);
-        sprintf(buf2 + 0x40, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)a, buf3);
-        sprintf(buf2 + 0x80, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)c, buf3);
-        sprintf(buf2 + 0xc0, lbl_804875FC + 0x7f, lbl_804875FC + 0x13, (void *)d, buf3);
-        names[0] = buf2 + 0x80;
-        names[1] = buf2;
-        names[2] = buf2 + 0xc0;
-        names[3] = buf2 + 0x40;
-        for (i = 0; i < 4; i++) {
-            r = fn_80166D34(self->field4, names[i]);
-            if (r != 0) {
-                j = r;
-                fn_801655CC(entry, (void *)(lbl_804875D0 + i * 4), 0, (void **)&j);
-            } else {
-                OSReport(lbl_804875FC + 0x2d, lbl_804875FC + 0x62, lbl_805569A4, names[i]);
-            }
+            OSReport(lbl_804875FC + 0x2d, lbl_804875FC + 0x62, lbl_805569A4, names[i]);
         }
     }
-    return;
 }
