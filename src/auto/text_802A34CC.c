@@ -39,6 +39,7 @@ extern char lbl_80555E88[];
 extern char lbl_804D8578[];
 extern int lbl_80556630;
 extern int lbl_80481AE8[];
+extern int fn_80079CF8(char *a, int b, int c);
 #pragma push
 #pragma optimization_level 4
 #pragma optimize_for_size on
