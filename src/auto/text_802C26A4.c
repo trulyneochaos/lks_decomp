@@ -33,6 +33,7 @@ extern void fn_802C2CF4(void *a, void *b, void *c, void *d);
 extern void fn_802B66A8(char *p, int a);
 extern int fn_8016CBE8(void);
 extern int fn_8016CBF0(void);
+extern void printf(const char *, ...);
 extern int rand(void);
 extern int fn_8005FE94(int a);
 extern int fn_800604D0(void);
