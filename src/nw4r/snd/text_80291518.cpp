@@ -61,11 +61,11 @@ extern void Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListIm
 
 typedef struct {
     volatile int mOldState;
-} AutoInterruptLock;
+} AutoInterruptLock_C;
 
 static int popList(char *list)
 {
-    AutoInterruptLock lock;
+    AutoInterruptLock_C lock;
     char *it;
     lock.mOldState = OSDisableInterrupts();
     if (*(int *)list == 0) {

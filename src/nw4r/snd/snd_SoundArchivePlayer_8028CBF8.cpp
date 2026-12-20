@@ -919,6 +919,9 @@ typedef struct Unk8028FF54 {
     Unk8028FF54_Hdr *hdr;
 } Unk8028FF54;
 
+} // extern "C"
+
+#pragma cplusplus on
 // nw4r::snd::SoundArchivePlayer::InvalidateData(const void*, const void*)
 namespace nw4r { namespace snd {
 
@@ -970,6 +973,7 @@ void SoundArchivePlayer::InvalidateWaveData(const void* pBegin, const void* pEnd
 }
 
 }} // namespace nw4r::snd
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
@@ -1068,5 +1072,3 @@ int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int 
 #pragma push
 
 #pragma pop
-
-}

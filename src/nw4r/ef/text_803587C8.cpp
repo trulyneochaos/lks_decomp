@@ -79,15 +79,15 @@ void fn_80274048(void **handles, int aux)
     }
     if (*(int *)lbl_804DF8D0 == 2) {
         n = 4;
-        arr[0] = handles[0];
-        arr[1] = handles[1];
-        arr[2] = handles[2];
-        arr[3] = handles[3];
+        arr[0] = (SoundHandle *)handles[0];
+        arr[1] = (SoundHandle *)handles[1];
+        arr[2] = (SoundHandle *)handles[2];
+        arr[3] = (SoundHandle *)handles[3];
     } else {
         n = 3;
-        arr[0] = handles[0];
-        arr[1] = handles[1];
-        arr[2] = handles[2];
+        arr[0] = (SoundHandle *)handles[0];
+        arr[1] = (SoundHandle *)handles[1];
+        arr[2] = (SoundHandle *)handles[2];
     }
     if (!lbl_80557AA0) {
         fn_80272834(lbl_804DF8D0);

@@ -149,7 +149,7 @@ void fn_8034B5C4(void *self, unsigned int em, float ndc, int pCount, int flags, 
         t0 = work1;
 
         {
-            unsigned short id = fn_8037230C((char *)obj, alpha, 0, obj);
+            unsigned short id = fn_8037230C((char *)obj, alpha, 0, (char *)obj);
             int amp = e->mAmplitude;
             float f = (float)amp - (float)0x43300000;
             f = f * 0.01f;

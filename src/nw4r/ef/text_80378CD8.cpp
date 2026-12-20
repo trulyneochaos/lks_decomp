@@ -7,6 +7,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int BOOL;
 
+extern "C" {
+BOOL OSDisableInterrupts(void);
+void OSRestoreInterrupts(BOOL);
+}
+
 typedef struct {
     u16 on;
     u16 xn1;
