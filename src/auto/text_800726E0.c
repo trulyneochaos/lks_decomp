@@ -18,7 +18,7 @@ inline BOOL in_range(float x)
     return 0.0f <= x && x <= 1.0f;
 }
 
-BOOL fn_800726E0(Vec *v)
+BOOL fn_800726E0(const Vec *v)
 {
     if (0.0f <= v->x && v->x <= 1.0f &&
         0.0f <= v->y && v->y <= 1.0f &&
