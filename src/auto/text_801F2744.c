@@ -20,3 +20,5 @@ typedef struct {
     short pad;
     float val;
 } Val;
+
+extern double __fsel(double, double, double);
