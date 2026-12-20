@@ -63,7 +63,9 @@ extern "C" void *fn_800873D0(void *list, Arg *a, Arg *b, int mode)
         e->field1c = 0;
         e->field14 = 0;
         e->field20 = lbl_80558B00;
-        __alloca(0);
+        try {
+        } catch (...) {
+        }
         e->field10 = (void *)mode;
     }
     if (e == 0) {
