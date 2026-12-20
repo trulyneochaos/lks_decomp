@@ -171,33 +171,26 @@ int fn_8036016C(void* a, void* b) { return *(unsigned char*)((char*)b + 0xb2) & 
 void fn_803609A8(void) {
 }
 
-void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
+extern char lbl_804B03A8[], lbl_804B0374[];
+void fn_803609AC(char *self, void *dstva, char *pManager, char *flags,
                  char *ptcl, char *context, float a, float b, float c)
 {
-    char *dst = dstva;
-    float mtx[12];
-    float v[3];
-    float w[3];
-    float s;
-    float tmp[13];
-    float *mgr;
-    float dir[12];
-    float loc[12];
-    float dir2[12];
-    float pos[3];
-    float cy, cx;
+    float *ahead;
+    int valid;
+    float loc[12], dir[12], dir2[12];
+    float mtx[3], tmp[3], pos[3], w[3], v[3];
+    float cx, cy;
+    float s, *mgr;
     float ax, ay, az;
-    float px, py, pz;
-    float dx, dy, dz;
 
-    if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
-          ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18b, lbl_804904A0 + 0x50, dst);
+    if (!((((((((((((((unsigned)dstva & 0xff000000U) == 0x80000000U ||
+          ((unsigned)dstva & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)dstva & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)dstva & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)dstva & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)dstva & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)dstva & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18b, lbl_804904A0 + 0x55, dstva);
     if (!((((((((((((((unsigned)pManager & 0xff000000U) == 0x80000000U ||
           ((unsigned)pManager & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)pManager & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -205,7 +198,7 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)pManager & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
           ((unsigned)pManager & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)pManager & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18c, lbl_804904A0 + 0x81, pManager);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18c, lbl_804904A0 + 0x87, pManager);
     if (!((((((((((((((unsigned)ptcl & 0xff000000U) == 0x80000000U ||
           ((unsigned)ptcl & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)ptcl & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -213,7 +206,7 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)ptcl & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
           ((unsigned)ptcl & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)ptcl & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18d, lbl_804904A0 + 0xb7, ptcl);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18d, lbl_804904A0 + 0xbd, ptcl);
     if (!((((((((((((((unsigned)context & 0xff000000U) == 0x80000000U ||
           ((unsigned)context & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
           ((unsigned)context & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
@@ -221,40 +214,44 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
           ((unsigned)context & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
           ((unsigned)context & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
           ((unsigned)context & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18e, lbl_804904A0 + 0xec, context);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x18e, lbl_804904A0 + 0xee, context);
 
     ((void (*)(float *, char *, char *))context)(mtx, pManager, ptcl);
+    ahead = mtx;
 
     if (!((((((((((((((unsigned)ptcl & 0xff000000U) == 0x80000000U ||
-          ((unsigned)ptcl & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
-          ((unsigned)ptcl & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
-          ((unsigned)ptcl & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
-          ((unsigned)ptcl & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
-          ((unsigned)ptcl & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
-          ((unsigned)ptcl & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+          ((unsigned)ptcl & 0xff800000U) == 0x81000000U)) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0x90000000U)) ||
+          ((unsigned)ptcl & 0xff000000U) == 0xc0000000U)) ||
+          ((unsigned)ptcl & 0xff800000U) == 0xc1000000U)) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0xd0000000U)) ||
+          ((unsigned)ptcl & 0xffffc000U) == 0xe0000000U)))
         Panic__Q24nw4r2dbFPCciPCce(lbl_804B0A74, 0xae, lbl_804B0A40, ptcl);
 
-    if ((*(unsigned int *)(info + 0xc) & 2) == 0)
-        PSVECCrossProduct((const float *)(ptcl + 0xc8), mtx, v);
+    if (((unsigned)flags & 2) == 0)
+        PSVECCrossProduct(ahead, (const float *)(ptcl + 0xcc), v);
     else
-        PSVECCrossProduct((const float *)(pManager + 0xcc), mtx, v);
+        PSVECCrossProduct(ahead, (const float *)(pManager + 0xc8), v);
 
-    s = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-    if (s >= lbl_8055EB50) {
+    s = v[1] * v[1] + v[2] * v[2] + v[0] * v[0];
+    if (s < lbl_8055EB50) valid = 0;
+    else {
         float k = FrSqrt__Q24nw4r4mathFf(s);
         v[0] *= k;
         v[1] *= k;
         v[2] *= k;
-    } else {
-        v[0] = *(float *)(ptcl + 0xbc);
-        v[1] = *(float *)(ptcl + 0xc0);
-        v[2] = *(float *)(ptcl + 0xc4);
+        valid = 1;
     }
-    PSVECCrossProduct(mtx, v, w);
+    if (!valid) {
+        v[0] = *(float *)(pManager + 0xbc);
+        v[1] = *(float *)(pManager + 0xc0);
+        v[2] = *(float *)(pManager + 0xc4);
+    }
+    PSVECCrossProduct(v, ahead, w);
     {
         float k;
-        s = w[0] * w[0] + w[1] * w[1] + w[2] * w[2];
-        if (s >= lbl_8055EB50) {
+        s = w[1] * w[1] + w[2] * w[2] + w[0] * w[0];
+        if (!(s < lbl_8055EB50)) {
             k = FrSqrt__Q24nw4r4mathFf(s);
             w[0] *= k;
             w[1] *= k;
@@ -264,7 +261,27 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
     *(float *)(ptcl + 0xcc) = w[0];
     *(float *)(ptcl + 0xd0) = w[1];
     *(float *)(ptcl + 0xd4) = w[2];
+    loc[0] = v[0];
+    loc[1] = mtx[0];
+    loc[2] = w[0];
+    loc[3] = *(float *)(ptcl + 0xac);
+    loc[4] = v[1];
+    loc[5] = mtx[1];
+    loc[6] = w[1];
+    loc[7] = *(float *)(ptcl + 0xb0);
+    loc[8] = v[2];
+    loc[9] = mtx[2];
+    loc[10] = w[2];
+    loc[11] = *(float *)(ptcl + 0xb4);
 
+    if (!((((((((((((((unsigned)tmp & 0xff000000U) == 0x80000000U ||
+          ((unsigned)tmp & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)tmp & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)tmp & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)tmp & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)tmp & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)tmp & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B0324, 0xe0, lbl_804B02EC, tmp);
     tmp[0] = *(float *)(ptcl + 0x40);
     tmp[1] = *(float *)(ptcl + 0x44);
     tmp[2] = *(float *)(ptcl + 0x48);
@@ -276,53 +293,58 @@ void fn_803609AC(char *self, void *dstva, char *info, char *pManager,
         tmp[2] += lbl_8055EB54 * (float)*(unsigned char *)(ptcl + 0x9c);
 
     mgr = *(float **)(ptcl + 0xc8);
-    pos[0] = *(float *)(ptcl + 0x34) + tmp[0];
-    pos[1] = *(float *)(ptcl + 0x38) + tmp[1];
-    pos[2] = *(float *)(ptcl + 0x3c) + tmp[2];
-
-    ax = mgr[0x7] * mgr[0x8];
-    ay = *(float *)(ptcl + 0x30) * *(float *)(ptcl + 0x38);
-    az = *(float *)(ptcl + 0x34) * *(float *)(ptcl + 0x3c);
+    if (!((((((((((((((unsigned)tmp & 0xff000000U) == 0x80000000U ||
+          ((unsigned)tmp & 0xff800000U) == 0x81000000U)) ||
+          ((unsigned)tmp & 0xf8000000U) == 0x90000000U)) ||
+          ((unsigned)tmp & 0xff000000U) == 0xc0000000U)) ||
+          ((unsigned)tmp & 0xff800000U) == 0xc1000000U)) ||
+          ((unsigned)tmp & 0xf8000000U) == 0xd0000000U)) ||
+          ((unsigned)tmp & 0xffffc000U) == 0xe0000000U)))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804B03A8, 0x240, lbl_804B0374, tmp);
+    tmp[0] += mgr[24];
+    tmp[1] += mgr[25];
+    tmp[2] += mgr[26];
+    mgr = *(float **)(ptcl + 0xc8);
+    ax = *(float *)(ptcl + 0x30) * *(float *)(ptcl + 0x38);
+    ay = ax * mgr[22];
     switch (*(unsigned short *)((char *)*(void **)((char *)mgr + 0x24) + 0x9c) & 0x6000) {
-    case 0x2000:
+    case 0x4000:
         ax = *(float *)(ptcl + 0x34) * *(float *)(ptcl + 0x38);
         break;
-    case 0x4000:
-        ax = *(float *)(ptcl + 0x3c) * *(float *)(ptcl + 0x38);
+    case 0x2000:
+        ax = *(float *)(ptcl + 0x30) * *(float *)(ptcl + 0x3c);
         break;
     case 0x6000:
-        ax = *(float *)(ptcl + 0x34) * *(float *)(ptcl + 0x3c);
+        ax = *(float *)(ptcl + 0x30) * *(float *)(ptcl + 0x38);
         break;
+    default:
+        ax = *(float *)(ptcl + 0x34) * *(float *)(ptcl + 0x3c);
     }
-    ay = ax * mgr[0x17];
-    az = ax * mgr[0x14];
-    fn_8037FB6C(&cx, &cy, *(float *)(ptcl + 0x38));
-
-    px = *(float *)(ptcl + 0x38) * ay;
-    py = cy * ay;
-    pz = cx * ay;
-
-    dir[0] = px;
+    az = ax * mgr[23];
+    fn_8037FB6C(&cx, &cy, tmp[1]);
+    dir[0] = cy * ay;
     dir[1] = lbl_8055EB58;
-    dir[2] = -cy * az;
-    dir[3] = lbl_8055EB44;
+    dir[2] = -cx * az;
+    dir[3] = a - a * dir[0] + b * (cx * az);
     dir[4] = lbl_8055EB58;
-    dir[5] = -cx * az;
+    dir[5] = lbl_8055EB44;
     dir[6] = lbl_8055EB58;
-    dir[7] = lbl_8055EB44;
-    dir[8] = py;
+    dir[7] = lbl_8055EB58;
+    dir[8] = cx * ay;
     dir[9] = lbl_8055EB58;
-    dir[10] = pz;
-    dir[11] = lbl_8055EB58;
-
+    dir[10] = cy * az;
+    dir[11] = b - a * dir[8] - b * dir[10];
     PSMTXConcat(loc, dir, dir2);
 
-    *(float *)(dst + 0x0) = loc[0];
-    *(float *)(dst + 0x4) = loc[1];
-    *(float *)(dst + 0x8) = loc[2];
-    mtx34_rotate_vec3((float *)(dst + 0xc), loc, lbl_804E79C0);
-    mtx34_rotate_vec3((float *)(dst + 0x18), loc, lbl_804E79D8);
-    *(float *)(dst + 0x24) = c;
+    pos[0] = dir2[3];
+    pos[1] = dir2[7];
+    pos[2] = dir2[11];
+    *(float *)((char *)dstva + 0x0) = pos[0];
+    *(float *)((char *)dstva + 0x4) = pos[1];
+    *(float *)((char *)dstva + 0x8) = pos[2];
+    mtx34_rotate_vec3((float *)((char *)dstva + 0xc), dir2, lbl_804E79C0);
+    mtx34_rotate_vec3((float *)((char *)dstva + 0x18), dir2, lbl_804E79D8);
+    *(float *)((char *)dstva + 0x24) = c;
 }
 
 void fn_803613B4(void *unused, float *m0, float *m1, unsigned flags, int count, float *pts)
@@ -400,6 +422,7 @@ void fn_80361840(char *self, char *info, char *pManager)
     ptcl = ((void *(*)(void *))(*(char ***)self)[6])(self);
     drawOrder = *(unsigned short *)(res + 0x9c) & 0x10;
     n = ((int (*)(char *, int))(*(char ***)self)[4])(self, drawOrder);
+    getFirst = ((void *(*)(char *, int))(*(char ***)self)[4])(self, drawOrder);
     getNext = ((void *(*)(char *, int))(*(char ***)self)[5])(self, drawOrder);
 
     a = 0.01f * (float)*(signed char *)(res + 0x145);
@@ -451,76 +474,88 @@ void fn_80361840(char *self, char *info, char *pManager)
 
 void fn_80361BF0(char *self, char *info, char *pManager)
 {
-    int drawOrder;
-    char *res;
-    char *pm;
-    void *context;
-    void *(*getFirst)(void *);
-    void *(*getNext)(void *, void *);
-    int i;
-    int step;
-    int n;
-    char *ptcl;
-    float a;
-    float b;
-    float c;
-    typedef struct { int v[9]; } StripeData;
-    typedef struct { StripeData data; float t; } Stripe;
-    Stripe current, previous, first;
-
-    if (!((((((((((((((unsigned)info & 0xff000000U) == 0x80000000U ||
-          ((unsigned)info & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
-          ((unsigned)info & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x225, lbl_804904A0 + 0x1a, info);
-
-    pm = *(char **)info;
-    res = *(char **)(pm + 0x24);
-    context = ((void *(*)(char *, char *))(*(char ***)self)[6])(self, pm);
-    drawOrder = *(unsigned short *)(res + 0x9c) & 0x800;
-    getFirst = ((void *(*)(char *, int))(*(char ***)self)[4])(self, drawOrder);
-    getNext = ((void *(*)(char *, int))(*(char ***)self)[5])(self, drawOrder);
-    a = lbl_8055EB40 * (float)*(signed char *)(res + 0x145);
-    b = lbl_8055EB40 * (float)*(signed char *)(res + 0x146);
-    n = *(unsigned short *)(pm + 0x50);
-    switch (*(unsigned char *)(res + 0x14e) & 0xc0) {
+  int drawOrder;
+  char *res;
+  char *pm;
+  void *context;
+  void *(*getFirst)(void *);
+  void *(*getNext)(void *, void *);
+  int i;
+  int step;
+  int n;
+  char *ptcl;
+  float a;
+  float b;
+  float c;
+  typedef struct 
+  {
+    int v[9];
+  } StripeData;
+  typedef struct 
+  {
+    StripeData data;
+    float t;
+  } Stripe;
+  Stripe current;
+  Stripe previous;
+  Stripe first;
+  if (!((((((((((((((((unsigned) info) & 0xff000000U) == 0x80000000U) || ((((unsigned) info) & 0xff800000U) == 0x81000000U)) ? (1) : (0)) || ((((unsigned) info) & 0xf8000000U) == 0x90000000U)) ? (1) : (0)) || ((((unsigned) info) & 0xff000000U) == 0xc0000000U)) ? (1) : (0)) || ((((unsigned) info) & 0xff800000U) == 0xc1000000U)) ? (1) : (0)) || ((((unsigned) info) & 0xf8000000U) == 0xd0000000U)) ? (1) : (0)) || ((((unsigned) info) & 0xffffc000U) == 0xe0000000U)) ? (1) : (0)))
+  {
+    Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x225, lbl_804904A0 + 0x1a, info);
+  }
+  pm = *((char **) info);
+  res = *((char **) (pm + 0x24));
+  context = ((void *(*)(char *, char *)) (*((char ***) self))[6])(self, pm);
+  drawOrder = (*((unsigned short *) (res + 0x9c))) & 0x800;
+  getFirst = ((void *(*)(char *, int)) (*((char ***) self))[4])(self, drawOrder);
+  getNext = ((void *(*)(char *, int)) (*((char ***) self))[5])(self, drawOrder);
+  a = lbl_8055EB40 * ((float) (*((signed char *) (res + 0x145))));
+  b = (lbl_8055EB40 * 1.0f) * ((float) (*((signed char *) (res + 0x146))));
+  n = *((unsigned short *) (pm + 0x50));
+  switch ((*((unsigned char *) (res + 0x14e))) & 0xc0)
+  {
     case 0:
+
     default:
-        {
-            float x = (float)n;
-            float r = __fres(x);
-            c = r + r - x * (r * r);
-        }
-        break;
+    {
+      float x = (float) n;
+      float r = __fres(x);
+      c = (r + r) - (x * (r * r));
+    }
+      break;
+
     case 0x40:
-        c = lbl_8055EB44;
-        break;
-    }
-    i = 0;
-    step = 1;
-    if (drawOrder) {
-        i = n;
-        step = -1;
-    }
-    ptcl = getFirst(pm);
-    fn_803609AC(self, &first, info, pManager, ptcl, context, a, b, c * (float)i);
-    current.data = first.data;
-    current.t = first.t;
-    i += step;
+      c = lbl_8055EB44;
+      break;
+
+  }
+
+  i = 0;
+  step = 1;
+  if (drawOrder)
+  {
+    i = n;
+    step = -1;
+  }
+  ptcl = getFirst(pm);
+  fn_803609AC(self, &first, info, pManager, ptcl, context, a, b, c * ((float) i));
+  current.data = first.data;
+  current.t = first.t;
+  i += step;
+  ptcl = getNext(pm, ptcl);
+  while (ptcl)
+  {
+    previous.data = current.data;
+    previous.t = current.t;
+    fn_803609AC(self, &current, info, pManager, ptcl, context, a, b, c * ((float) i));
+    fn_803613B4(self, &previous, &current, pManager, *((unsigned char *) (res + 0x14c)), *((void **) (info + 0xd4)));
     ptcl = getNext(pm, ptcl);
-    while (ptcl) {
-        previous.data = current.data;
-        previous.t = current.t;
-        fn_803609AC(self, &current, info, pManager, ptcl, context, a, b, c * (float)i);
-        fn_803613B4(self, &previous, &current, pManager, *(unsigned char *)(res + 0x14c), *(void **)(info + 0xd4));
-        ptcl = getNext(pm, ptcl);
-        i += step;
-    }
-    first.t = c * (float)i;
-    fn_803613B4(self, &current, &first, pManager, *(unsigned char *)(res + 0x14c), *(void **)(info + 0xd4));
+    i += step;
+  }
+
+  first.t = c * ((float) i);
+  current = *((unsigned char *) (res + 0x14c));
+  fn_803613B4(self, &current, &first, pManager, current, *((void **) (info + 0xd4)));
 }
 
 void (*fn_80363E9C(void *self, unsigned char **p))()
@@ -568,6 +603,182 @@ void (*fn_80363E9C(void *self, unsigned char **p))()
     }
 }
 
+#pragma paired on
+#pragma ppc_ps on
+void fn_8036460C(Vec3d *dst, char *ctx, char *ptcl)
+{
+    char *next, *prev;
+    unsigned offset;
+    Vec3d a, b, zeroA, zeroB;
+    typedef float Pair __attribute__((mode(V2SF)));
+    float len;
+    int ok;
+
+    NW4R_PTR_ASSERT_AT(dst, 0x406, 0x24d);
+    NW4R_PTR_ASSERT_AT(ctx, 0x407, 0x87);
+    NW4R_PTR_ASSERT_AT(ptcl, 0x408, 0x281);
+    offset = *(unsigned short *)(*(char **)ctx + 0x42);
+    next = *(char **)(ptcl + offset);
+    while (next && *(int *)(next + 12) != 1)
+        next = *(char **)(next + offset);
+    prev = *(char **)(ptcl + offset + 4);
+    while (prev && *(int *)(prev + 12) != 1)
+        prev = *(char **)(prev + offset + 4);
+    a.x = a.y = a.z = lbl_8055EB58;
+    if (next) {
+        *(Pair *)&a = *(Pair *)(next + 172) - *(Pair *)(ptcl + 172);
+        a.z = *(float *)(next + 180) - *(float *)(ptcl + 180);
+        len = VEC3Sq(&a);
+        if (len < lbl_8055EB50)
+            ok = 0;
+        else {
+            VEC3ScaleInPlace(&a, FrSqrt__Q24nw4r4mathFf(len));
+            ok = 1;
+        }
+        if (!ok) {
+            zeroA.x = zeroA.y = zeroA.z = lbl_8055EB58;
+            a = zeroA;
+        }
+    }
+    b.x = b.y = b.z = lbl_8055EB58;
+    if (prev) {
+        *(Pair *)&b = *(Pair *)(prev + 172) - *(Pair *)(ptcl + 172);
+        b.z = *(float *)(prev + 180) - *(float *)(ptcl + 180);
+        len = VEC3Sq(&b);
+        if (len < lbl_8055EB50)
+            ok = 0;
+        else {
+            VEC3ScaleInPlace(&b, FrSqrt__Q24nw4r4mathFf(len));
+            ok = 1;
+        }
+        if (!ok) {
+            zeroB.x = zeroB.y = zeroB.z = lbl_8055EB58;
+            b = zeroB;
+        }
+    }
+        (*dst).x = a.x - b.x;
+        (*dst).y = a.y - b.y;
+        (*dst).z = a.z - b.z;
+        len = VEC3Sq(dst);
+        if (len < lbl_8055EB50)
+            ok = 0;
+        else {
+            VEC3ScaleInPlace(dst, FrSqrt__Q24nw4r4mathFf(len));
+            ok = 1;
+        }
+        if (!ok)
+            {
+            dst->x = *(float *)(ctx + 0x98);
+            dst->y = *(float *)(ctx + 0x9c);
+            dst->z = *(float *)(ctx + 0xa0);
+        }
+}
+#pragma paired on
+#pragma ppc_ps on
+void fn_80364B2C(float *out, char *ctx, char *ptcl)
+{
+    typedef float Pair __attribute__((mode(V2SF)));
+    char *pm, *prev, *next;
+    unsigned short off;
+    float a[3], b[3];
+    volatile float zeroA[3], zeroB[3];
+    float len, scale;
+    int ok;
+    if (!((((((((((((((unsigned)out & 0xff000000U) == 0x80000000U ||
+          ((unsigned)out & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)out & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)out & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)out & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)out & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)out & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x42d, lbl_804904A0 + 0x24d, out);
+    if (!((((((((((((((unsigned)ctx & 0xff000000U) == 0x80000000U ||
+          ((unsigned)ctx & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)ctx & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)ctx & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)ctx & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)ctx & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)ctx & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x42e, lbl_804904A0 + 0x87, ctx);
+    if (!((((((((((((((unsigned)ptcl & 0xff000000U) == 0x80000000U ||
+          ((unsigned)ptcl & 0xff800000U) == 0x81000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0x90000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xff000000U) == 0xc0000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xff800000U) == 0xc1000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xf8000000U) == 0xd0000000U) ? 1 : 0) ||
+          ((unsigned)ptcl & 0xffffc000U) == 0xe0000000U) ? 1 : 0))
+        Panic__Q24nw4r2dbFPCciPCce(lbl_804904A0, 0x42f, lbl_804904A0 + 0x281, ptcl);
+    pm = *(char **)ctx;
+    off = *(unsigned short *)(pm + 0x42);
+        prev = *(char **)(ptcl + off);
+        while (prev && *(int *)(prev + 0xc) != 1)
+            prev = *(char **)(prev + off);
+    if (!prev) {
+        prev = *(char **)(pm + 0x3c);
+        while (prev && *(int *)(prev + 0xc) != 1) {
+        prev = *(char **)(prev + *(unsigned short *)(pm + 0x42));
+        while (prev && *(int *)(prev + 0xc) != 1)
+            prev = *(char **)(prev + *(unsigned short *)(pm + 0x42));
+        }
+    }
+        next = *(char **)(ptcl + off + 4);
+        while (next && *(int *)(next + 0xc) != 1)
+            next = *(char **)(next + off + 4);
+    if (!next) {
+        next = *(char **)(pm + 0x38);
+        while (next && *(int *)(next + 0xc) != 1) {
+            next = *(char **)(next + *(unsigned short *)(pm + 0x42) + 4);
+        }
+    }
+    *(Pair *)a = *(Pair *)(prev + 0xac) - *(Pair *)(ptcl + 0xac);
+    a[2] = ((float *)(prev + 0xac))[2] - ((float *)(ptcl + 0xac))[2];
+    len = a[0]*a[0] + a[1]*a[1] + a[2]*a[2];
+    if (len < lbl_8055EB50) {
+        ok = 0;
+    } else {
+        scale = FrSqrt__Q24nw4r4mathFf(len);
+        *(Pair *)a *= scale;
+        a[2] *= scale;
+        ok = 1;
+    }
+    if (!ok) {
+        a[0] = zeroA[0] = lbl_8055EB58;
+        a[1] = zeroA[1] = lbl_8055EB58;
+        a[2] = zeroA[2] = lbl_8055EB58;
+    }
+    *(Pair *)b = *(Pair *)(next + 0xac) - *(Pair *)(ptcl + 0xac);
+    b[2] = ((float *)(next + 0xac))[2] - ((float *)(ptcl + 0xac))[2];
+    len = b[0]*b[0] + b[1]*b[1] + b[2]*b[2];
+    if (len < lbl_8055EB50) {
+        ok = 0;
+    } else {
+        scale = FrSqrt__Q24nw4r4mathFf(len);
+        *(Pair *)b *= scale;
+        b[2] *= scale;
+        ok = 1;
+    }
+    if (!ok) {
+        b[0] = zeroB[0] = lbl_8055EB58;
+        b[1] = zeroB[1] = lbl_8055EB58;
+        b[2] = zeroB[2] = lbl_8055EB58;
+    }
+    *(Pair *)out = *(Pair *)a - *(Pair *)b;
+    out[2] = a[2] - b[2];
+    len = out[0]*out[0] + out[1]*out[1] + out[2]*out[2];
+    if (len < lbl_8055EB50) {
+        ok = 0;
+    } else {
+        scale = FrSqrt__Q24nw4r4mathFf(len);
+        *(Pair *)out *= scale;
+        out[2] *= scale;
+        ok = 1;
+    }
+    if (!ok) {
+        out[0] = ((float *)(ctx + 0x98))[0];
+        out[1] = ((float *)(ctx + 0x98))[1];
+        out[2] = ((float *)(ctx + 0x98))[2];
+    }
+}
 extern float lbl_8055EB58;
 float FrSqrt__Q24nw4r4mathFf(float);
 #pragma push
