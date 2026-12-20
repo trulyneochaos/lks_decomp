@@ -1,4 +1,4 @@
-#include <revolution/mtx.h>
+#include <revolution/MTX.h>
 #include <cmath>
 
 static f32 Unit01[] = {0.0f, 1.0f};
@@ -166,7 +166,7 @@ asm void PSMTXConcat
 #undef UNIT01 
 }
 
-void PSMTXConcatArray(const __REGISTER Mtx a, const __REGISTER Mtx* srcBase, __REGISTER Mtx* dstBase, __REGISTER u32 count) {
+void PSMTXConcatArray(const __REGISTER Mtx a, const __REGISTER Mtx srcBase, __REGISTER Mtx dstBase, __REGISTER u32 count) {
     __REGISTER f32 va0, va1, va2, va3, va4, va5;
     __REGISTER f32 vb0, vb1, vb2, vb3, vb4, vb5;
     __REGISTER f32 vd0, vd1, vd2, vd3, vd4, vd5;

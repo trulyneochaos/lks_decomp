@@ -1,0 +1,25 @@
+#ifndef REVOLUTION_AX_H
+#define REVOLUTION_AX_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <revolution/AX/AXAlloc.h>
+
+#include <revolution/AX/AXAux.h>
+#include <revolution/AX/AXOut.h>
+
+#include <revolution/AX/AXCL.h>
+
+#include <revolution/AX/AXPB.h>
+#include <revolution/AX/AXVPB.h>
+
+void AXInit();
+void AXInitEx(u32 outputBufferMode);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif  // REVOLUTION_AX_H

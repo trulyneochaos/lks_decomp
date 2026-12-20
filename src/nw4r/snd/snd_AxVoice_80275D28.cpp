@@ -21,13 +21,13 @@
 #include "nw4r/snd/global.h"
 #include "nw4r/snd/Util.h" // Util::GetRemoteFilterCoefs
 
-#include "nw4r/ut/algorithm.h"
-#include "nw4r/ut/lock.h" // ut::AutoInterruptLock
+#include "nw4r/ut/ut_algorithm.h"
+#include "nw4r/ut/ut_lock.h" // ut::AutoInterruptLock
 
-#include <rvl/AX/AX.h>
-#include <rvl/AX/AXCL.h>
-#include <rvl/AX/AXVPB.h>
-#include <rvl/OS/OSAddress.h>
+#include <revolution/AX/AX.h>
+#include <revolution/AX/AXCL.h>
+#include <revolution/AX/AXVPB.h>
+#include <revolution/OS/OSAddress.h>
 
 #include "nw4r/NW4RAssert.hpp"
 

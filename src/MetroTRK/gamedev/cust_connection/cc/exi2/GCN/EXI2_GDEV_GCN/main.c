@@ -1,6 +1,6 @@
 #include "utils/common/CircleBuffer.h"
-#include <revolution/db.h>
-#include <revolution/exi.h>
+#include <revolution/DB.h>
+#include <revolution/EXI.h>
 
 #define GDEV_BUF_SIZE (0x500)
 

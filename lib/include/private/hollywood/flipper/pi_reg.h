@@ -1,0 +1,73 @@
+#ifndef PRIVATE_HOLLYWOOD_FLIPPER_PI_REGS_H
+#define PRIVATE_HOLLYWOOD_FLIPPER_PI_REGS_H
+
+#ifndef PI_INTERRUPT_CAUSE
+#define PI_INTERRUPT_CAUSE 0x0000
+#endif
+#ifndef PI_INTERRUPT_ERROR
+#define PI_INTERRUPT_ERROR 0
+#endif
+#ifndef PI_INTERRUPT_RSW
+#define PI_INTERRUPT_RSW 1
+#endif
+#ifndef PI_INTERRUPT_DI
+#define PI_INTERRUPT_DI 2
+#endif
+#ifndef PI_INTERRUPT_SI
+#define PI_INTERRUPT_SI 3
+#endif
+#ifndef PI_INTERRUPT_EXI
+#define PI_INTERRUPT_EXI 4
+#endif
+#ifndef PI_INTERRUPT_AI
+#define PI_INTERRUPT_AI 5
+#endif
+#ifndef PI_INTERRUPT_DSP
+#define PI_INTERRUPT_DSP 6
+#endif
+#ifndef PI_INTERRUPT_MEM
+#define PI_INTERRUPT_MEM 7
+#endif
+#ifndef PI_INTERRUPT_VI
+#define PI_INTERRUPT_VI 8
+#endif
+#ifndef PI_INTERRUPT_PE_TOKEN
+#define PI_INTERRUPT_PE_TOKEN 9
+#endif
+#ifndef PI_INTERRUPT_PE_FINISH
+#define PI_INTERRUPT_PE_FINISH 10
+#endif
+#ifndef PI_INTERRUPT_CP
+#define PI_INTERRUPT_CP 11
+#endif
+#ifndef PI_INTERRUPT_DEBUG
+#define PI_INTERRUPT_DEBUG 12
+#endif
+#ifndef PI_INTERRUPT_HSP
+#define PI_INTERRUPT_HSP 13
+#endif
+#ifndef PI_INTERRUPT_ACR
+#define PI_INTERRUPT_ACR 14 /* HOLLYWOOD EXCLUSIVE */
+#endif
+#ifndef PI_INTERRUPT_RSW_STATE
+#define PI_INTERRUPT_RSW_STATE 16
+#endif
+
+#ifndef PI_INTERRUPT_MASK
+#define PI_INTERRUPT_MASK 0x0004
+#endif
+
+#ifndef PI_RESET_REQUEST
+#define PI_RESET_REQUEST 0x0024
+#endif
+#ifndef PI_UNIT_INFO
+#define PI_UNIT_INFO 0x002C
+#endif
+#ifndef PI_UNIT_INFO_TYPE
+#define PI_UNIT_INFO_TYPE 28
+#endif
+#ifndef PI_UNIT_INFO_TYPE_EB
+#define PI_UNIT_INFO_TYPE_EB 31
+#endif
+
+#endif  // PRIVATE_HOLLYWOOD_FLIPPER_PI_REGS_H

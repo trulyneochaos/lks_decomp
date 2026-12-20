@@ -1,4 +1,4 @@
-#include <revolution/mem/unitHeap.h>
+#include <revolution/MEM/unitHeap.h>
 
 #define MEMi_UNTHEAP_SIGNATURE ('U' << 24 | 'N' << 16 | 'T' << 8 | 'H')
 

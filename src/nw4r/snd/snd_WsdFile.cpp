@@ -15,8 +15,8 @@
 #include "nw4r/snd/WaveFile.h"
 #include "nw4r/snd/WaveArchive.h" // WaveArchiveReader
 
-#include "nw4r/ut/binaryFileFormat.h" // ut::BinaryFileHeader
-#include "nw4r/ut/algorithm.h" // ut::AddOffsetToPtr
+#include "nw4r/ut/ut_binaryFileFormat.h" // ut::BinaryFileHeader
+#include "nw4r/ut/ut_algorithm.h" // ut::AddOffsetToPtr
 
 #include "nw4r/NW4RAssert.hpp"
 

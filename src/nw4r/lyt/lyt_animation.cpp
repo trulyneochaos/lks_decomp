@@ -5,7 +5,7 @@
 #include "nw4r/lyt/group.h"
 #include "nw4r/lyt/layout.h"
 #include "nw4r/lyt/material.h"
-#include "nw4r/lyt/pane.h"
+#include "nw4r/lyt/lyt_pane.h"
 #include "nw4r/lyt/resourceAccessor.h"
 #include <new>
 

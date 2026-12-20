@@ -6,8 +6,8 @@
 
 #include "mix.h"
 
-#include <revolution/ax.h>
-#include <revolution/os.h>
+#include <revolution/AX.h>
+#include <revolution/OS.h>
 
 
 

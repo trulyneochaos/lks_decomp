@@ -11,10 +11,16 @@ __declspec(section ".init") extern __eti_init_info _eti_init_info[];
 
 static int fragmentID = -2;
 
+static inline char* GetR2(void) {
+    register char* temp;
+    asm { mr temp, r2 }
+    return temp;
+}
+
 extern "C" void __init_cpp_exceptions(void)
 {
     if (fragmentID == -2) {
-        fragmentID = __register_fragment(_eti_init_info, (char*)&fragmentID);
+        fragmentID = __register_fragment(_eti_init_info, GetR2());
     }
 }
 

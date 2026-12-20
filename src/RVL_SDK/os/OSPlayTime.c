@@ -1,7 +1,7 @@
-#include "revolution/ai.h"
-#include "revolution/os.h"
+#include "revolution/AI.h"
+#include "revolution/OS.h"
 #include "revolution/esp.h"
-#include "revolution/nand.h"
+#include "revolution/NAND.h"
 #include "private/OSLoMem.h"
 
 OSAlarm __OSExpireAlarm;
@@ -379,7 +379,7 @@ void __OSInitPlayTime() {
 
         OSCreateAlarm(&__OSExpireAlarm);
         OSSetAlarm(&__OSExpireAlarm, OSSecondsToTicks((OSTime)limit + 1), __OSPlayTimeAlarmExpired);
-        __OSExpireTime = __OSExpireAlarm.fire;
+        __OSExpireTime = __OSExpireAlarm.end;
         OSReport("PlayTime: %d seconds left\n", limit);
     }
 

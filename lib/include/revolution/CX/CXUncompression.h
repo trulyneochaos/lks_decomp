@@ -1,0 +1,19 @@
+#ifndef REVOLUTION_CX_UNCOMPRESS_H
+#define REVOLUTION_CX_UNCOMPRESS_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <revolution/types.h>
+#include <private/cx.h>
+
+u32 CXGetUncompressedSize(const void* src);
+void CXUncompressLZ(const void* src, void* dst);
+void CXUncompressHuffman(const void *src, void *dst);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif  // REVOLUTION_CX_UNCOMPRESS_H

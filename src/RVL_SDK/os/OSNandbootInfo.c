@@ -1,5 +1,5 @@
-#include "revolution/os/OSNandbootinfo.h"
-#include "revolution/nand.h"
+#include "revolution/OS/OSNandbootinfo.h"
+#include "revolution/NAND.h"
 
 static u32 CheckSum(OSNandbootInfo* info) {
     u32 *ptr, i, sum;

@@ -1,5 +1,5 @@
 #include <private/cx.h>
-#include <revolution/cx.h>
+#include <revolution/CX.h>
 
 CXSecureResult CXSecureUncompressRL(const void* src, u32 length, void* dst) {
     const u8* pSrc = src;

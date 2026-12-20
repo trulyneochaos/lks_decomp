@@ -1,0 +1,273 @@
+#ifndef PRIVATE_HOLLYWOOD_FLIPPER_MEM_REGS_H
+#define PRIVATE_HOLLYWOOD_FLIPPER_MEM_REGS_H
+
+#ifndef MEM_MARR0_START
+#define MEM_MARR0_START 0x0000
+#endif
+#ifndef MEM_MARR0_END
+#define MEM_MARR0_END 0x0002
+#endif
+#ifndef MEM_MARR1_START
+#define MEM_MARR1_START 0x0004
+#endif
+#ifndef MEM_MARR1_END
+#define MEM_MARR1_END 0x0006
+#endif
+#ifndef MEM_MARR2_START
+#define MEM_MARR2_START 0x0008
+#endif
+#ifndef MEM_MARR2_END
+#define MEM_MARR2_END 0x000A
+#endif
+#ifndef MEM_MARR3_START
+#define MEM_MARR3_START 0x000C
+#endif
+#ifndef MEM_MARR3_END
+#define MEM_MARR3_END 0x000E
+#endif
+
+#ifndef MEM_MARR_CONTROL
+#define MEM_MARR_CONTROL 0x0010
+#endif
+
+#ifndef MEM_CP_BW_DIAL
+#define MEM_CP_BW_DIAL 0x0012
+#endif
+#ifndef MEM_TC_BW_DIAL
+#define MEM_TC_BW_DIAL 0x0014
+#endif
+#ifndef MEM_PE_BW_DIAL
+#define MEM_PE_BW_DIAL 0x0016
+#endif
+#ifndef MEM_CPUR_BW_DIAL
+#define MEM_CPUR_BW_DIAL 0x0018
+#endif
+#ifndef MEM_CPUW_BW_DIAL
+#define MEM_CPUW_BW_DIAL 0x001A
+#endif
+
+#ifndef MEM_INT_ENBL
+#define MEM_INT_ENBL 0x001C
+#endif
+#ifndef MEM_INT_STAT
+#define MEM_INT_STAT 0x001E
+#endif
+#ifndef MEM_INT_CLR
+#define MEM_INT_CLR 0x0020
+#endif
+#ifndef MEM_INT_ADDR
+#define MEM_INT_ADDR 0x0022
+#endif
+#ifndef MEM_INT_ADDRL
+#define MEM_INT_ADDRL 0x0022
+#endif
+#ifndef MEM_INT_ADDRH
+#define MEM_INT_ADDRH 0x0024
+#endif
+
+#ifndef MEM_REFRESH
+#define MEM_REFRESH 0x0026
+#endif
+
+#ifndef MEM_CONFIG
+#define MEM_CONFIG 0x0028
+#endif
+
+#ifndef MEM_LATENCY
+#define MEM_LATENCY 0x002A
+#endif
+
+#ifndef MEM_RDTORD
+#define MEM_RDTORD 0x002E
+#endif
+#ifndef MEM_WRTORD
+#define MEM_WRTORD 0x0030
+#endif
+
+#ifndef MEM_CP_REQCOUNT
+#define MEM_CP_REQCOUNT 0x0032
+#endif
+#ifndef MEM_CP_REQCOUNTH
+#define MEM_CP_REQCOUNTH 0x0032
+#endif
+#ifndef MEM_CP_REQCOUNTL
+#define MEM_CP_REQCOUNTL 0x0034
+#endif
+
+#ifndef MEM_TC_REQCOUNT
+#define MEM_TC_REQCOUNT 0x0036
+#endif
+#ifndef MEM_TC_REQCOUNTH
+#define MEM_TC_REQCOUNTH 0x0036
+#endif
+#ifndef MEM_TC_REQCOUNTL
+#define MEM_TC_REQCOUNTL 0x0038
+#endif
+
+#ifndef MEM_CPUR_REQCOUNT
+#define MEM_CPUR_REQCOUNT 0x003A
+#endif
+#ifndef MEM_CPUR_REQCOUNTH
+#define MEM_CPUR_REQCOUNTH 0x003A
+#endif
+#ifndef MEM_CPUR_REQCOUNTL
+#define MEM_CPUR_REQCOUNTL 0x003C
+#endif
+
+#ifndef MEM_CPUW_REQCOUNT
+#define MEM_CPUW_REQCOUNT 0x003E
+#endif
+#ifndef MEM_CPUW_REQCOUNTH
+#define MEM_CPUW_REQCOUNTH 0x003E
+#endif
+#ifndef MEM_CPUW_REQCOUNTL
+#define MEM_CPUW_REQCOUNTL 0x0040
+#endif
+
+#ifndef MEM_DSP_REQCOUNT
+#define MEM_DSP_REQCOUNT 0x0042
+#endif
+#ifndef MEM_DSP_REQCOUNTH
+#define MEM_DSP_REQCOUNTH 0x0042
+#endif
+#ifndef MEM_DSP_REQCOUNTL
+#define MEM_DSP_REQCOUNTL 0x0044
+#endif
+
+#ifndef MEM_IO_REQCOUNT
+#define MEM_IO_REQCOUNT 0x0046
+#endif
+#ifndef MEM_IO_REQCOUNTH
+#define MEM_IO_REQCOUNTH 0x0046
+#endif
+#ifndef MEM_IO_REQCOUNTL
+#define MEM_IO_REQCOUNTL 0x0048
+#endif
+
+#ifndef MEM_VI_REQCOUNT
+#define MEM_VI_REQCOUNT 0x004A
+#endif
+#ifndef MEM_VI_REQCOUNTH
+#define MEM_VI_REQCOUNTH 0x004A
+#endif
+#ifndef MEM_VI_REQCOUNTL
+#define MEM_VI_REQCOUNTL 0x004C
+#endif
+
+#ifndef MEM_PE_REQCOUNT
+#define MEM_PE_REQCOUNT 0x004E
+#endif
+#ifndef MEM_PE_REQCOUNTH
+#define MEM_PE_REQCOUNTH 0x004E
+#endif
+#ifndef MEM_PE_REQCOUNTL
+#define MEM_PE_REQCOUNTL 0x0050
+#endif
+
+#ifndef MEM_RF_REQCOUNT
+#define MEM_RF_REQCOUNT 0x0052
+#endif
+#ifndef MEM_RF_REQCOUNTH
+#define MEM_RF_REQCOUNTH 0x0052
+#endif
+#ifndef MEM_RF_REQCOUNTL
+#define MEM_RF_REQCOUNTL 0x0054
+#endif
+
+#ifndef MEM_FI_REQCOUNT
+#define MEM_FI_REQCOUNT 0x0056
+#endif
+#ifndef MEM_FI_REQCOUNTH
+#define MEM_FI_REQCOUNTH 0x0056
+#endif
+#ifndef MEM_FI_REQCOUNTL
+#define MEM_FI_REQCOUNTL 0x0058
+#endif
+
+#ifndef MEM_DRV_STRENGTH
+#define MEM_DRV_STRENGTH 0x005A
+#endif
+
+#ifndef MEM_REFRSH_THHD
+#define MEM_REFRSH_THHD 0x005C
+#endif
+
+#ifndef MEM_CPUAHMR_REQCOUNT
+#define MEM_CPUAHMR_REQCOUNT 0x0060
+#endif
+#ifndef MEM_CPUAHMR_REQCOUNTH
+#define MEM_CPUAHMR_REQCOUNTH 0x0060
+#endif
+#ifndef MEM_CPUAHMR_REQCOUNTL
+#define MEM_CPUAHMR_REQCOUNTL 0x0062
+#endif
+
+#ifndef MEM_CPUAHMW_REQCOUNT
+#define MEM_CPUAHMW_REQCOUNT 0x0064
+#endif
+#ifndef MEM_CPUAHMW_REQCOUNTH
+#define MEM_CPUAHMW_REQCOUNTH 0x0064
+#endif
+#ifndef MEM_CPUAHMW_REQCOUNTL
+#define MEM_CPUAHMW_REQCOUNTL 0x0066
+#endif
+
+#ifndef MEM_DMAAHMR_REQCOUNT
+#define MEM_DMAAHMR_REQCOUNT 0x0068
+#endif
+#ifndef MEM_DMAAHMR_REQCOUNTH
+#define MEM_DMAAHMR_REQCOUNTH 0x0068
+#endif
+#ifndef MEM_DMAAHMR_REQCOUNTL
+#define MEM_DMAAHMR_REQCOUNTL 0x006A
+#endif
+
+#ifndef MEM_DMAAHMW_REQCOUNT
+#define MEM_DMAAHMW_REQCOUNT 0x006C
+#endif
+#ifndef MEM_DMAAHMW_REQCOUNTH
+#define MEM_DMAAHMW_REQCOUNTH 0x006C
+#endif
+#ifndef MEM_DMAAHMW_REQCOUNTL
+#define MEM_DMAAHMW_REQCOUNTL 0x006E
+#endif
+
+#ifndef MEM_ACC_REQCOUNT
+#define MEM_ACC_REQCOUNT 0x0070
+#endif
+#ifndef MEM_ACC_REQCOUNTH
+#define MEM_ACC_REQCOUNTH 0x0070
+#endif
+#ifndef MEM_ACC_REQCOUNTL
+#define MEM_ACC_REQCOUNTL 0x0072
+#endif
+
+#ifndef MEM_DDRREG_ADDR
+#define MEM_DDRREG_ADDR 0x0074
+#endif
+
+#ifndef MEM_DDRREG_DATA
+#define MEM_DDRREG_DATA 0x0076
+#endif
+
+#ifndef MEM_DRV_PSTRENGTH
+#define MEM_DRV_PSTRENGTH 0x0078
+#endif
+
+#ifndef MEM_INT_MEM_0
+#define MEM_INT_MEM_0 0
+#endif
+#ifndef MEM_INT_MEM_1
+#define MEM_INT_MEM_1 1
+#endif
+#ifndef MEM_INT_MEM_2
+#define MEM_INT_MEM_2 2
+#endif
+#ifndef MEM_INT_MEM_3
+#define MEM_INT_MEM_3 3
+#endif
+#ifndef MEM_INT_MEM_ADDRESS
+#define MEM_INT_MEM_ADDRESS 4
+#endif
+
+#endif  // PRIVATE_HOLLYWOOD_FLIPPER_MEM_REGS_H

@@ -1,4 +1,4 @@
-#include <kdc/revolution/CX.h>
+#include <revolution/CX.h>
 
 //from https://github.com/koopthekoopa/wii-ipl/blob/5947da829f79e49a8c4c58f3ad168f156740b808/libs/RVL_SDK/src/cx/CXUncompression.c
 u32 CXGetUncompressedSize(const void* src) {

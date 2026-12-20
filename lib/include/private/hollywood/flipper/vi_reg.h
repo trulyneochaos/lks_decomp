@@ -1,0 +1,128 @@
+#ifndef PRIVATE_HOLLYWOOD_FLIPPER_VI_REGS_H
+#define PRIVATE_HOLLYWOOD_FLIPPER_VI_REGS_H
+
+#ifndef VI_VERTICAL_TIME
+#define VI_VERTICAL_TIME 0x0
+#endif
+
+#ifndef VI_DISPLAY_CONFIG
+#define VI_DISPLAY_CONFIG 0x1
+#endif
+
+#ifndef VI_HORIZONTAL_TIME0
+#define VI_HORIZONTAL_TIME0 0x2
+#endif
+#ifndef VI_HORIZONTAL_TIME1
+#define VI_HORIZONTAL_TIME1 0x4
+#endif
+
+#ifndef VI_VERTICAL_TIME_ODD_FIELD
+#define VI_VERTICAL_TIME_ODD_FIELD 0x6
+#endif
+#ifndef VI_VERTICAL_TIME_EVEN_FIELD
+#define VI_VERTICAL_TIME_EVEN_FIELD 0x8
+#endif
+
+#ifndef VI_BURST_BLANK_ODD_FIELD
+#define VI_BURST_BLANK_ODD_FIELD 0xA
+#endif
+#ifndef VI_BURST_BLANK_EVEN_FIELD
+#define VI_BURST_BLANK_EVEN_FIELD 0xC
+#endif
+
+#ifndef VI_TOP_FIELD_BASE_L
+#define VI_TOP_FIELD_BASE_L 0xE
+#endif
+#ifndef VI_TOP_FIELD_BASE_R
+#define VI_TOP_FIELD_BASE_R 0x10
+#endif
+
+#ifndef VI_BOTTOM_FIELD_BASE_L
+#define VI_BOTTOM_FIELD_BASE_L 0x12
+#endif
+#ifndef VI_BOTTOM_FIELD_BASE_R
+#define VI_BOTTOM_FIELD_BASE_R 0x14
+#endif
+
+#ifndef VI_VERTICAL_POSITION
+#define VI_VERTICAL_POSITION 0x16
+#endif
+#ifndef VI_HORIZONTAL_POSITION
+#define VI_HORIZONTAL_POSITION 0x17
+#endif
+
+#ifndef VI_DISPLAY_INTERRUPT_0
+#define VI_DISPLAY_INTERRUPT_0 0x18
+#endif
+#ifndef VI_DISPLAY_INTERRUPT_1
+#define VI_DISPLAY_INTERRUPT_1 0x1A
+#endif
+#ifndef VI_DISPLAY_INTERRUPT_2
+#define VI_DISPLAY_INTERRUPT_2 0x1C
+#endif
+#ifndef VI_DISPLAY_INTERRUPT_3
+#define VI_DISPLAY_INTERRUPT_3 0x1E
+#endif
+
+#ifndef VI_DISPLAY_L_INTERRUPT_0
+#define VI_DISPLAY_L_INTERRUPT_0 0x20
+#endif
+#ifndef VI_DISPLAY_L_INTERRUPT_1
+#define VI_DISPLAY_L_INTERRUPT_1 0x22
+#endif
+
+#ifndef VI_SCALE_WIDTH
+#define VI_SCALE_WIDTH 0x24
+#endif
+#ifndef VI_HORIZONTAL_SCALE
+#define VI_HORIZONTAL_SCALE 0x25
+#endif
+
+#ifndef VI_FILTER_TABLE_0
+#define VI_FILTER_TABLE_0 0x26
+#endif
+#ifndef VI_FILTER_TABLE_1
+#define VI_FILTER_TABLE_1 0x28
+#endif
+#ifndef VI_FILTER_TABLE_2
+#define VI_FILTER_TABLE_2 0x2A
+#endif
+#ifndef VI_FILTER_TABLE_3
+#define VI_FILTER_TABLE_3 0x2C
+#endif
+#ifndef VI_FILTER_TABLE_4
+#define VI_FILTER_TABLE_4 0x2E
+#endif
+#ifndef VI_FILTER_TABLE_5
+#define VI_FILTER_TABLE_5 0x30
+#endif
+#ifndef VI_FILTER_TABLE_6
+#define VI_FILTER_TABLE_6 0x32
+#endif
+
+#ifndef VI_UNKNOWN_AA_STUFF
+#define VI_UNKNOWN_AA_STUFF 0x34
+#endif
+
+#ifndef VI_CLOCK_SELECT
+#define VI_CLOCK_SELECT 0x36
+#endif
+#ifndef VI_CLOCK_SELECT_54MHZ
+#define VI_CLOCK_SELECT_54MHZ (1 << 0)
+#endif
+#ifndef VI_DTV_STATUS
+#define VI_DTV_STATUS 0x37
+#endif
+
+#ifndef VI_PAN_SIZE_X
+#define VI_PAN_SIZE_X 0x38
+#endif
+
+#ifndef VI_HBE_BORDER
+#define VI_HBE_BORDER 0x39
+#endif
+#ifndef VI_HBS_BORDER
+#define VI_HBS_BORDER 0x3A
+#endif
+
+#endif  // PRIVATE_HOLLYWOOD_FLIPPER_VI_REGS_H

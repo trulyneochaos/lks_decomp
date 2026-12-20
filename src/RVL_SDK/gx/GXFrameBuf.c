@@ -1,5 +1,5 @@
-#include "revolution/gx.h"
-#include "revolution/vi/vitypes.h"
+#include "revolution/GX.h"
+#include "revolution/VI/vitypes.h"
 
 GXRenderModeObj GXNtsc480IntDf = {
     0, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 8, 8, 10, 12, 10, 8, 8 }
@@ -50,7 +50,7 @@ void GXAdjustForOverscan(GXRenderModeObj* rIn, GXRenderModeObj* rOut, u16 horiz,
         *rOut = *rIn;
     }
 
-    viTVMode = rIn->viTVmode & 3;
+    viTVMode = rIn->tvInfo & 3;
     rOut->fbWidth = rIn->fbWidth - hor2;
     verf = rIn->efbHeight;
     rOut->efbHeight = verf - ((ver2 * verf) / rIn->xfbHeight);
@@ -169,7 +169,7 @@ void GXSetDispCopyFrame2Field(GXCopyMode mode)
     SET_REG_FIELD(__GXData->cpTex, 2, 12, 0);
 }
 
-void GXSetCopyClamp(GXCopyClamp clamp)
+void GXSetCopyClamp(GXFBClamp clamp)
 {
     u8 clmpT = (clamp & GX_CLAMP_TOP) == 1;
     u8 clmpB = (clamp & GX_CLAMP_BOTTOM) == 2;

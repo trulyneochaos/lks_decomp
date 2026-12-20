@@ -1,0 +1,113 @@
+#ifndef VITYPES_H
+#define VITYPES_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include "revolution/types.h"
+
+#ifndef VI_DISPLAY_PIX_SZ
+#define VI_DISPLAY_PIX_SZ 2
+#endif
+
+#ifndef VI_INTERLACE
+#define VI_INTERLACE 0
+#endif
+#ifndef VI_NON_INTERLACE
+#define VI_NON_INTERLACE 1
+#endif
+#ifndef VI_PROGRESSIVE
+#define VI_PROGRESSIVE 2
+#endif
+
+#ifndef VI_NTSC
+#define VI_NTSC 0
+#endif
+#ifndef VI_PAL
+#define VI_PAL 1
+#endif
+#ifndef VI_MPAL
+#define VI_MPAL 2
+#endif
+#ifndef VI_DEBUG
+#define VI_DEBUG 3
+#endif
+#ifndef VI_DEBUG_PAL
+#define VI_DEBUG_PAL 4
+#endif
+#ifndef VI_EURGB60
+#define VI_EURGB60 5
+#endif
+
+#ifndef VI_TVMODE
+#define VI_TVMODE(FMT, INT) (((FMT) << 2) + (INT))
+#endif
+
+typedef enum  {
+    VI_TVMODE_NTSC_INT = VI_TVMODE(VI_NTSC, VI_INTERLACE),
+    VI_TVMODE_NTSC_DS = VI_TVMODE(VI_NTSC, VI_NON_INTERLACE),
+    VI_TVMODE_NTSC_PROG = VI_TVMODE(VI_NTSC, VI_PROGRESSIVE),
+    VI_TVMODE_PAL_INT = VI_TVMODE(VI_PAL, VI_INTERLACE),
+    VI_TVMODE_PAL_DS = VI_TVMODE(VI_PAL, VI_NON_INTERLACE),
+    VI_TVMODE_EURGB60_INT = VI_TVMODE(VI_EURGB60, VI_INTERLACE),
+    VI_TVMODE_EURGB60_DS = VI_TVMODE(VI_EURGB60, VI_NON_INTERLACE),
+    VI_TVMODE_EURGB60_PROG = VI_TVMODE(VI_EURGB60, VI_PROGRESSIVE),
+    VI_TVMODE_MPAL_INT = VI_TVMODE(VI_MPAL, VI_INTERLACE),
+    VI_TVMODE_MPAL_DS = VI_TVMODE(VI_MPAL, VI_NON_INTERLACE),
+    VI_TVMODE_MPAL_PROG = VI_TVMODE(VI_MPAL, VI_PROGRESSIVE),
+    VI_TVMODE_DEBUG_INT = VI_TVMODE(VI_DEBUG, VI_INTERLACE),
+    VI_TVMODE_DEBUG_PAL_INT = VI_TVMODE(VI_DEBUG_PAL, VI_INTERLACE),
+    VI_TVMODE_DEBUG_PAL_DS = VI_TVMODE(VI_DEBUG_PAL, VI_NON_INTERLACE),
+} VITVMode;
+
+typedef enum  {
+    VI_XFBMODE_SF = 0,
+    VI_XFBMODE_DF ,
+} VIXFBMode;
+
+#ifndef VI_FIELD_ABOVE
+#define VI_FIELD_ABOVE 0
+#endif
+#ifndef VI_FIELD_BELOW
+#define VI_FIELD_BELOW 1
+#endif
+
+#ifndef VI_MAX_WIDTH_NTSC
+#define VI_MAX_WIDTH_NTSC 720
+#endif
+#ifndef VI_MAX_HEIGHT_NTSC
+#define VI_MAX_HEIGHT_NTSC 480
+#endif
+
+#ifndef VI_MAX_WIDTH_PAL
+#define VI_MAX_WIDTH_PAL 720
+#endif
+#ifndef VI_MAX_HEIGHT_PAL
+#define VI_MAX_HEIGHT_PAL 574
+#endif
+
+#ifndef VI_MAX_WIDTH_MPAL
+#define VI_MAX_WIDTH_MPAL 720
+#endif
+#ifndef VI_MAX_HEIGHT_MPAL
+#define VI_MAX_HEIGHT_MPAL 480
+#endif
+
+#ifndef VI_MAX_WIDTH_EURGB60
+#define VI_MAX_WIDTH_EURGB60 VI_MAX_WIDTH_NTSC
+#endif
+#ifndef VI_MAX_HEIGHT_EURGB60
+#define VI_MAX_HEIGHT_EURGB60 VI_MAX_HEIGHT_NTSC
+#endif
+
+#define VI_XFB_MODE_SF VI_XFBMODE_SF
+#define VI_XFB_MODE_DF VI_XFBMODE_DF
+typedef void (*VIRetraceCallback)(u32 retraceCount);
+
+#ifdef __cplusplus
+}
+#endif
+
+
+#endif  // VITYPES_H

@@ -28,10 +28,10 @@
 
 #include <string.h> // memset
 
-#include <revolution/bte/bt_target.h>
-#include <revolution/bte/bt_trace.h>
-#include <revolution/bte/port_api.h>
-#include <revolution/bte/rfc_int.h>
+#include <revolution/BTE/bt_target.h>
+#include <revolution/BTE/bt_trace.h>
+#include <revolution/BTE/port_api.h>
+#include <revolution/BTE/rfc_int.h>
 
 // 0x803EB46C
 void RFCOMM_Init(void)

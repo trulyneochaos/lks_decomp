@@ -1,19 +1,22 @@
 #include "private/xf_mem.h"
-#include "revolution/gx/GXCull.h"
-#include "revolution/gx/GXEnum.h"
-#include "revolution/gx/GXFrameBuf.h"
-#include "revolution/gx/GXGeometry.h"
-#include "revolution/gx/GXStruct.h"
-#include "revolution/gx/GXTexture.h"
-#include "revolution/gx/GXTransform.h"
-#include "revolution/gx/shortcut_xf_mem.h"
-#include "revolution/vi.h"
-#include "revolution/vi/vitypes.h"
-#include "revolution/gx.h"
-#include "revolution/gx/GXFifo.h"
-#include "revolution/gx/GXRegs.h"
-#include "revolution/mtx.h"
-#include "revolution/os.h"
+#include "revolution/GX/GXCull.h"
+#include "revolution/GX/GXTypes.h"
+#include "revolution/GX/GXFrameBuf.h"
+#include "revolution/GX/GXGeometry.h"
+#include "revolution/GX/GXTypes.h"
+#include "revolution/GX/GXTexture.h"
+#include "revolution/GX/GXTransform.h"
+#include "revolution/GX/shortcut_xf_mem.h"
+#include "revolution/VI.h"
+#include "revolution/VI/vitypes.h"
+#define GXSetFog GXSetFog_unused
+#include "revolution/GX.h"
+#undef GXSetFog
+void GXSetFog(GXFogType, f32, f32, f32, f32, GXColor);
+#include "revolution/GX/GXFifo.h"
+#include "revolution/GX/GXRegs.h"
+#include "revolution/MTX.h"
+#include "revolution/OS.h"
 
 static GXFifoObj FifoObj;
 static GXData gxData;
@@ -31,7 +34,7 @@ static GXTexRegion* __GXDefaultTexRegionCallback(const GXTexObj*, GXTexMapID);
 
 const char* __GXVersion = "<< RVL_SDK - GX \trelease build: Dec 11 2007 01:34:15 (0x4199_60831) >>";
 
-static BOOL __GXShutdown(BOOL, u32);
+BOOL __GXShutdown_803BCFF0(BOOL final);
 
 static u32 lbl_805581F8;
 static OSTime lbl_80558200;
@@ -66,7 +69,8 @@ static u32 GXTexRegionAddrTable[] = {
     GX_TMEM_HI + 0x20000, GX_TMEM_LO + 0x30000, GX_TMEM_HI + 0x00000, GX_TMEM_LO + 0x50000, GX_TMEM_HI + 0x20000, GX_TMEM_LO + 0x70000,
 };
 
-static OSShutdownFunctionInfo GXShutdownFuncInfo = {__GXShutdown, 127};
+// This SDK revision has the one-argument shutdown callback.
+static OSShutdownFunctionInfo GXShutdownFuncInfo = {(OSShutdownFunction)__GXShutdown_803BCFF0, 127};
 
 static void EnableWriteGatherPipe(void) {
     u32 hid2 = PPCMfhid2();
@@ -113,21 +117,7 @@ static GXTlutRegion* __GXDefaultTlutRegionCallback(u32 idx) {
     return &gx->TlutRegions[idx];
 }
 
-static BOOL __GXShutdown(BOOL final, u32 event);
 BOOL __GXShutdown_803BCFF0(BOOL final) {
-    static u32 peCount;
-    static OSTime time;
-    static u32 calledOnce = 0;
-    u32 reg, peCountNew;
-    OSTime timeNew;
-
-    if (__GXShutdown(final, 0)) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static BOOL __GXShutdown(BOOL final, u32 event) {
     static u32 peCount;
     static OSTime time;
     static u32 calledOnce = 0;

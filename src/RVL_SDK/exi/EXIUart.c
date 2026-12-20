@@ -1,4 +1,4 @@
-#include "revolution/exi.h"
+#include "revolution/EXI.h"
 
 static s32 Chan;
 static u32 Dev;
@@ -41,7 +41,7 @@ static BOOL ProbeBarnacle(s32 chan, u32 dev, u32* revision) {
     return (*revision != 0xFFFFFFFF) ? TRUE : FALSE;
 }
 
-void __OSEnableBarnacle(s32 chan, u32 dev) {
+void __OSEnableBarnacle(EXIChannel chan, u32 dev) {
     u32 id;
 
     if (EXIGetID(chan, dev, &id)) {

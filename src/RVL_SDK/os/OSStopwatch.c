@@ -1,5 +1,5 @@
 #include <revolution.h>
-#include <revolution/os.h>
+#include <revolution/OS.h>
 
 void OSInitStopwatch(OSStopwatch* sw, char* name) {
     sw->name = name;
