@@ -14,3 +14,8 @@ static inline int checkType(unsigned char type)
     OSReport(lbl_80483E60 + 0x14a, type);
     return 0;
 }
+
+extern void *fn_802B6570(char *p);
+extern void *fn_8005631C(void *mgr, int id);
+extern int fn_8004B504(void);
+extern char lbl_80483E60[] __attribute__((alias("lbl_80483E60_2")));
