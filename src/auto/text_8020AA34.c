@@ -23,14 +23,17 @@ extern void fn_8020AB08(void);
 #pragma optimize_for_size on
 #pragma cplusplus on
 #pragma must_inline on
-struct AA34Entry {
+#pragma push
+#pragma name_mangling off
+struct CCtorDtor {
     char data[0x90];
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
-    static void operator delete[](void *mem) { (void)mem; }
-    AA34Entry();
-    ~AA34Entry() throw();
+    CCtorDtor();
+    ~CCtorDtor() throw();
 };
+#pragma pop
+#define AA34Entry CCtorDtor
 #pragma cplusplus on
 extern "C" int fn_8020AA34(void *param_1, void *param_2)
 {
