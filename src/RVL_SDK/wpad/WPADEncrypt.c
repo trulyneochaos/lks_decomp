@@ -1,4 +1,4 @@
-#include "revolution/wpad.h"
+#include "revolution/WPAD.h"
 #include <cstdio>
 
 static u8 SEED;

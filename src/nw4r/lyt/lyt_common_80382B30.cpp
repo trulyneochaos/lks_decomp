@@ -2,7 +2,7 @@
 #include <nw4r/math.h>
 #include <nw4r/ut.h>
 
-#include <revolution/gx.h>
+#include <revolution/GX.h>
 
 #include <cstring>
 

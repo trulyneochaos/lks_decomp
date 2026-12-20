@@ -6,7 +6,7 @@
 #include <revolution/hbm/sound/synpitch.h>
 #include <revolution/hbm/sound/synsample.h>
 #include <revolution/hbm/sound/synvoice.h>
-#include <revolution/ax/AXAlloc.h>
+#include <revolution/AX/AXAlloc.h>
 #include <assert.h>
 
 #define MIDI_MESSAGE_CHANNEL_VOICE_NOTE_OFF 8

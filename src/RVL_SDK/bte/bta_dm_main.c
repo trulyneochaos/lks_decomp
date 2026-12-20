@@ -41,6 +41,7 @@
 #define BTA_DM_NUM_ACTIONS				2
 #define BTA_DM_NUM_COLS					3 // ERRATUM? bta_dm_sm_execute only goes over each with BTA_DM_NUM_ACTIONS
 
+#undef BTA_DM_IGNORE
 #define BTA_DM_IGNORE					(BTA_DM_MAX_EVENT - BTA_SYS_EVT_START(BTA_ID_DM))
 
 #define BTA_DM_SEARCH_NUM_ACTIONS		2

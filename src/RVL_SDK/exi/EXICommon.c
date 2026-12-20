@@ -1,8 +1,8 @@
-#include "revolution/exi.h"
+#include "revolution/EXI.h"
 
 const u32 __EXIFreq = 4;
 
-BOOL EXIWriteReg(s32 chan, u32 dev, u32 exiCmd, void* reg, s32 size) {
+BOOL EXIWriteReg(EXIChannel chan, u32 dev, u32 exiCmd, const void* reg, s32 size) {
     BOOL ret = FALSE;
     u32 reg32;
 

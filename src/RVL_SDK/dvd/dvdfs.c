@@ -295,7 +295,7 @@ static BOOL DVDConvertEntrynumToPath(s32 entrynum, char* string, u32 maxlen) {
     u32 written = entryToPath(entrynum, string, maxlen);
 
     if (written == maxlen) {
-        string[maxlen - 1] = '\0';
+        string[(int)maxlen - 1] = '\0';
         return FALSE;
     }
 

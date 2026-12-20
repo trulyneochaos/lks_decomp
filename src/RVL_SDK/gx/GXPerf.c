@@ -1,13 +1,13 @@
 
 #include <private/os.h>
-#include <revolution/os.h>
+#include <revolution/OS.h>
 
 #include <private/gx.h>
-#include <revolution/gx.h>
+#include <revolution/GX.h>
 
 #include <private/hollywood.h>
 
-#include <revolution/base/PPCArch.h>
+#include <revolution/BASE/PPCArch.h>
 
 void GXSetGPMetric(GXPerf0 perf0, GXPerf1 perf1) {
     u32 reg;

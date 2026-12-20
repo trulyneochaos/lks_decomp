@@ -1,0 +1,39 @@
+#ifndef PRIVATE_HOLLYWOOD_FLIPPER_AI_REGS_H
+#define PRIVATE_HOLLYWOOD_FLIPPER_AI_REGS_H
+
+#ifndef AI_CONTROL
+#define AI_CONTROL 0x0000
+#endif
+#ifndef AI_CONTROL_PSTAT
+#define AI_CONTROL_PSTAT 0
+#endif
+#ifndef AI_CONTROL_AFR
+#define AI_CONTROL_AFR 1
+#endif
+#ifndef AI_CONTROL_AIINTMSK
+#define AI_CONTROL_AIINTMSK 2
+#endif
+#ifndef AI_CONTROL_AIINT
+#define AI_CONTROL_AIINT 3
+#endif
+#ifndef AI_CONTROL_AIINTVLD
+#define AI_CONTROL_AIINTVLD 4
+#endif
+#ifndef AI_CONTROL_SCRESET
+#define AI_CONTROL_SCRESET 5
+#endif
+#ifndef AI_CONTROL_SAMPLERATE
+#define AI_CONTROL_SAMPLERATE 6
+#endif
+
+#ifndef AI_VOLUME
+#define AI_VOLUME 0x0004
+#endif
+#ifndef AI_AISCNT
+#define AI_AISCNT 0x0008
+#endif
+#ifndef AI_AIIT
+#define AI_AIIT 0x000C
+#endif
+
+#endif  // PRIVATE_HOLLYWOOD_FLIPPER_AI_REGS_H

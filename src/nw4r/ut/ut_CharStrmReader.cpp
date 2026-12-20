@@ -1,4 +1,4 @@
-#include "nw4r/ut/CharStrmReader.h"
+#include "nw4r/ut/ut_CharStrmReader.h"
 
 namespace nw4r {
     namespace ut {

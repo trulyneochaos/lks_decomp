@@ -1,0 +1,17 @@
+#ifndef MSL_ERRNO_H
+#define MSL_ERRNO_H
+#include <types.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+extern int errno;
+
+#ifndef EDOM
+#define EDOM 33
+#endif
+
+#ifdef __cplusplus
+}
+#endif
+#endif

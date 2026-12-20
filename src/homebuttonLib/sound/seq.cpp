@@ -1,6 +1,6 @@
 #include <assert.h>
 #include <revolution/hbm/sound/seq.h>
-#include <revolution/os/OSInterrupt.h>
+#include <revolution/OS/OSInterrupt.h>
 
 #define MIDI_TRACK_HEADER_MAGIC 'MThd'
 #define MIDI_TRACK_MAGIC        'MTrk'

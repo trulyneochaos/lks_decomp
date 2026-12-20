@@ -12,8 +12,8 @@ Pipeline (one run, deterministic):
      units that straddle a TU edge are carved at function granularity: the
      function definitions outside a piece become prototypes, every other
      top-level item is kept, so each piece compiles in the same context.
-  4. Copy the reference source into src/<libpath>, vendor exactly the headers
-     the compiler reports (-M), resolve Petari VERSION conditionals to RMGK01.
+  4. Copy the reference source into src/<libpath>, reuse merged headers in
+     lib/include, and import missing dependencies reported by the compiler (-M).
   5. Run the dtk split, compile every new object and objdiff it. A TU stays
      only at 100% code and data; otherwise everything is restored and the run
      repeats without it, so earlier auto units come back unchanged.
@@ -58,6 +58,8 @@ EXTAB = ("extab", "extabindex")
 SYMLINE_RE = re.compile(r"^(\S+) = (\S+):0x([0-9A-Fa-f]+); // (.*)$")
 IDENT_RE = re.compile(r"^[A-Za-z_]\w*$")
 SRC_EXT = (".c", ".cpp", ".cp", ".h", ".hpp", ".inc")
+LIB_INCLUDE = Path("lib/include")
+INCLUDE_RE = re.compile(r'(^[ \t]*#[ \t]*include[ \t]*[<"])([^>"\n]+)([>"])', re.M)
 # symbols the linker script / linker define
 LINKER_SYMS = {
     "_ctors", "_dtors", "_SDA_BASE_", "_SDA2_BASE_", "_stack_addr", "_stack_end", "_db_stack_addr",
@@ -696,7 +698,7 @@ class Importer:
         case-insensitively the way tools/project.py resolves sources: this repo
         already owns e.g. src/Runtime.PPCEABI.H, which a reference spelling
         ("src/runtime.ppceabi.h") must reuse instead of creating a second tree."""
-        cur = Path(".")
+        cur = self.root
         for part in Path(rel).parts:
             nxt = cur / part
             if not nxt.exists():
@@ -708,7 +710,7 @@ class Importer:
                 if match is not None:
                     nxt = cur / match
             cur = nxt
-        return Path(cur)
+        return cur.relative_to(self.root)
 
     def libpath(self, tu):
         """Unit name (path under src/) of a TU: one tree per library family,
@@ -724,14 +726,45 @@ class Importer:
             tu["_libpath"] = self.ci_path(Path("src") / canon).relative_to("src").as_posix()
         return tu["_libpath"]
 
-    def vendor_path(self, tu, rel):
-        """Destination of a reference file (repo-relative path) in this repo:
-        the TU source goes to src/<libpath>, every other file (headers,
-        sources it includes) to the lib/refs/<repo>/ tree under its reference path."""
+    def vendor_path(self, tu, rel, dirs=None):
+        """Keep the reference include namespace, not its repository layout."""
+        path = Path(rel)
+        if path.is_absolute() or ".." in path.parts:
+            raise ValueError(f"invalid reference path: {rel}")
         if rel == tu["source"]:
-            return Path("src") / self.libpath(tu)
-        rel = rel[5:] if rel.startswith("libs/") else rel
-        return Path("lib/refs") / tu["repo"] / rel
+            dest = Path("src") / self.libpath(tu)
+            base = Path("src")
+        else:
+            base = LIB_INCLUDE
+            if dirs is None:
+                dirs = self.include_dirs(tu)
+            # Keep nested */include/ directories (revolution/BTE/stack/include).
+            names = []
+            for i, part in enumerate(path.parts[:-1]):
+                if part.lower() == "include":
+                    names.append(Path(*path.parts[i + 1:]))
+                    break
+            for root in dirs:
+                if path.is_relative_to(root) and root != Path("."):
+                    names.append(path.relative_to(root))
+            if not names:
+                names.append(Path(path.name))
+            if names[0].parts[0] == "MSL":
+                names.append(Path(*names[0].parts[1:]))
+            for name in dict.fromkeys(names):
+                dest = self.ci_path(base / name)
+                if (self.root / dest).is_file():
+                    break
+            else:
+                name = names[0]
+                if len(name.parts) > 1 and name.parts[0].lower() == "revolution":
+                    module = Path(name.parts[1])
+                    if module.stem.lower() in SDK_MODULES:
+                        name = Path("revolution", module.stem.upper() + module.suffix, *name.parts[2:])
+                dest = self.ci_path(base / name)
+        if not (self.root / dest).resolve().is_relative_to(self.root / base):
+            raise ValueError(f"invalid import destination: {dest}")
+        return dest
 
     def dependencies(self, tu):
         repo = self.ref_repo(tu)
@@ -739,7 +772,8 @@ class Importer:
         flags = [tok for f in tu["cflags"] for tok in shlex.split(f)]
         p = self.run([str(self.root / "build/tools/wibo"), str(cc), *flags, "-M", "-c", tu["source"]],
                      cwd=repo, check=False)
-        if p.returncode:
+        # MWCC can return success and a partial make rule after a missing include.
+        if p.returncode or re.search(r"^#\s+Error:", p.stdout, re.M):
             raise ValueError("dependency scan failed: " + (p.stdout + p.stderr)[-400:])
         deps = []
         # the make rule; MWCC prints diagnostics (e.g. missing -i dirs) around it
@@ -760,38 +794,44 @@ class Importer:
                 deps.append(str(rel))
         return deps
 
-    def include_file(self, tu, toks, name):
-        """Reference path of a -prefix/-include file. MWCC looks it up like a
-        #include at the top of the source: the source's directory first, then
-        the -i/-I directories in order (-ir ones recursively). cf-decomp's
-        home-button flags pass "-include hbm_compat.h", which lives in
-        lib/RVL_SDK/hbm/support."""
+    def include_dirs(self, tu):
+        """Repo-relative search directories, in MWCC order."""
         repo = self.ref_repo(tu)
-        dirs = [(repo / Path(tu["source"]).parent, False), (repo, False)]
+        toks = [t for f in tu["cflags"] for t in shlex.split(f)]
+        dirs = []
         for i, t in enumerate(toks):
             if t in ("-i", "-I", "-ir") and i + 1 < len(toks) and toks[i + 1] != "-":
-                dirs.append((repo / toks[i + 1], t == "-ir"))
+                root = repo / toks[i + 1]
             elif re.match(r"^-I[^-]", t):
-                dirs.append((repo / t[2:], False))
-        for d, recursive in dirs:
-            for sub in [d, *(p for p in sorted(d.rglob("*")) if p.is_dir())] if recursive else [d]:
-                if (sub / name).is_file():
-                    try:
-                        return (sub / name).resolve().relative_to(repo.resolve()).as_posix()
-                    except ValueError:
-                        pass
-        return name
+                root = repo / t[2:]
+            else:
+                continue
+            root = root.resolve()
+            if root.is_relative_to(repo):
+                dirs.append(root.relative_to(repo))
+                if t == "-ir":
+                    dirs.extend(p.relative_to(repo) for p in sorted(root.rglob("*")) if p.is_dir())
+        return dirs
 
-    def source_dir_flag(self, tu):
-        """-i for the vendored directory the TU source came from: its quoted
-        includes of neighbouring files resolve there now that it moved."""
-        d = self.vendor_path(tu, str(Path(tu["source"]).parent))
-        return f"-i {d}"
+    def forced_includes(self, tu, dirs):
+        """MWCC may omit -prefix/-include files from the make rule."""
+        repo = self.ref_repo(tu)
+        toks = [t for f in tu["cflags"] for t in shlex.split(f)]
+        forced = {}
+        for opt, name in zip(toks, toks[1:]):
+            if opt not in ("-prefix", "-include"):
+                continue
+            for root in (Path(tu["source"]).parent, Path("."), *dirs):
+                path = repo / root / name
+                if path.is_file():
+                    forced[name] = path.resolve().relative_to(repo).as_posix()
+                    break
+            else:
+                raise ValueError(f"cannot resolve {opt} {name}")
+        return forced
 
     def translate_flags(self, tu, vendored_files):
-        """Reference cflags rewritten for this repo: include paths point at the
-        vendored trees, the reference's build/<ver>/include and its version
-        defines are dropped (Petari's are resolved by unifdef_petari)."""
+        """Replace reference search paths and drop resolved version defines."""
         petari = tu["repo"] == "Petari"
         toks = [t for f in tu["cflags"] for t in shlex.split(f)]
         text = "\n".join(vendored_files.values())
@@ -815,10 +855,8 @@ class Importer:
             if opt in ("-i", "-I", "-ir"):
                 if val == "-":
                     out.append(f"{opt}-")
-                elif not val.startswith("build/"):
-                    dest = str(self.vendor_path(tu, val.rstrip("/")))
-                    if (self.root / dest).is_dir():
-                        out.append(f"{opt} {dest}")
+                elif "-i lib/include" not in out:
+                    out.append("-i lib/include")
             elif opt in ("-d", "-D"):
                 name = val.split("=", 1)[0]
                 if petari and (name in PETARI_VERSIONS or name == "VERSION"):
@@ -837,44 +875,63 @@ class Importer:
                 # 4-mod-8 address and shifts the whole section.
                 out.append("-func_align 4")
             elif opt in ("-prefix", "-include"):
-                out.append(f"{opt} {self.vendor_path(tu, self.include_file(tu, toks, val))}")
+                out.append(f"{opt} {tu['_forced'][val]}")
             else:
                 out.append(f"{opt} {val}")
-        here = self.source_dir_flag(tu)
-        if (self.root / here[3:]).is_dir() and here not in out:
-            first = next((i for i, f in enumerate(out) if f.startswith("-i ")), len(out))
-            out.insert(first, here)
+        if "-i lib/include" not in out:
+            out.append("-i lib/include")
         return out
 
     def stage_sources(self, tu, claimed):
-        """Copy a TU's source and headers. Returns (files written, cflags)."""
+        """Reuse merged headers; validate all new files before writing any."""
         repo = self.ref_repo(tu)
-        petari = tu["repo"] == "Petari"
+        dirs = self.include_dirs(tu)
+        forced = self.forced_includes(tu, dirs)
+        deps = [tu["source"], *self.dependencies(tu), *forced.values()]
+        paths = {}
+        spellings = {}
+        for rel in dict.fromkeys(deps):
+            dest = self.vendor_path(tu, rel, dirs)
+            paths[rel] = spellings.setdefault(str(dest).lower(), dest)
+        tu["_forced"] = {name: paths[rel] for name, rel in forced.items()}
+        headers = {rel.lower(): dest.relative_to(LIB_INCLUDE).as_posix()
+                   for rel, dest in paths.items() if rel != tu["source"]}
+
+        def rewrite(m):
+            name = m[2].replace("\\", "/")
+            for root in (Path(rel).parent, *dirs, Path(".")):
+                key = os.path.normpath(root / name).lower()
+                if key in headers:
+                    return m[1] + headers[key] + m[3]
+            return m[0]
+
         files = {}
-        for rel in [tu["source"], *self.dependencies(tu)]:
-            text = (repo / rel).read_text(encoding="utf-8", errors="surrogateescape")
-            if petari:
-                text = unifdef_petari(text)
-            dest = self.ci_path(self.vendor_path(tu, rel))
-            files[str(dest)] = text
-        for dest, text in files.items():
-            owner = claimed.get(dest)
+        for rel, dest in paths.items():
             path = self.root / dest
-            if owner is not None:
-                if owner[1] != text:
-                    raise ValueError(f"{dest} already vendored with different content by {owner[0]}")
+            key = str(dest)
+            owner = claimed.get(key)
+            if rel != tu["source"] and path not in self.snapshot and path.is_file():
+                # The merged tree is authoritative, not any one reference.
+                files[key] = owner[1] if owner else path.read_text(encoding="utf-8", errors="surrogateescape")
                 continue
-            if path.exists() and path not in self.snapshot:
-                # a header an earlier import already vendored: reuse it when
-                # the reference still holds the same text, else the trees differ
+            text = (repo / rel).read_text(encoding="utf-8", errors="surrogateescape")
+            if tu["repo"] == "Petari":
+                text = unifdef_petari(text)
+            text = INCLUDE_RE.sub(rewrite, text)
+            if key in files and files[key] != text:
+                raise ValueError(f"conflicting dependencies for {dest}")
+            if owner is not None and owner[1] != text:
+                raise ValueError(f"{dest} already vendored with different content by {owner[0]}")
+            if owner is None and path.exists():
                 if path.read_text(encoding="utf-8", errors="surrogateescape") != text:
                     raise ValueError(f"{dest} already exists in the repository with different content")
-                claimed[dest] = (self.libpath(tu), text)
-                continue
+            files[key] = text
         for dest, text in files.items():
             if dest not in claimed:
+                path = self.root / dest
                 claimed[dest] = (self.libpath(tu), text)
-                self.write(self.root / dest, text)
+                if not path.exists():
+                    self.write(path, text)
         return files
 
     # -- layout

@@ -34,13 +34,13 @@
 
 #include "nw4r/db_assert.h"
 #include "nw4r/db_console.h"
-#include "OS/OSAlarm.h"
-#include "NAND/nand.h"
-#include "OS/OSSetAlarm.h"
-#include "OS/OSVReport.h"
-#include "OS/OSThread.h"
-#include "OS/PPCHalt.h"
-#include "VI/vi.h"
+#include "revolution/OS.h"
+#include "revolution/NAND.h"
+#include "revolution/OS.h"
+#include "revolution/OS.h"
+#include "revolution/OS.h"
+#include "revolution/OS.h"
+#include "revolution/VI.h"
 #include "stdarg.h"
 
 

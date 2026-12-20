@@ -6,7 +6,7 @@
 
 #include "mix.h"
 
-#include <revolution/os.h>
+#include <revolution/OS.h>
 
 
 

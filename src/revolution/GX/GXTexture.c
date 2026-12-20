@@ -213,12 +213,12 @@ void GXInitTexObj(GXTexObj* obj, void* image, u16 w, u16 h, GXTexFmt fmt,
     t->flags |= 2;
 }
 
-void GXInitTexObjCI(GXTexObj* obj, void* image, u16 w, u16 h, GXTexFmt fmt,
+void GXInitTexObjCI(GXTexObj* obj, void* image, u16 w, u16 h, GXCITexFmt fmt,
                     GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, GXBool mipmap,
                     u32 tlut) {
     GXTexObjImpl* t = GX_TEXOBJ(obj);
 
-    GXInitTexObj(obj, image, w, h, fmt, wrap_s, wrap_t, mipmap);
+    GXInitTexObj(obj, image, w, h, (GXTexFmt)fmt, wrap_s, wrap_t, mipmap);
 
     t->flags &= ~2;
     t->tlutName = tlut;
@@ -315,12 +315,12 @@ GXTexFmt GXGetTexObjFmt(const GXTexObj* obj) {
     return t->fmt;
 }
 
-GXTexWrapMode GXGetTexObjWrapS(GXTexObj* obj) {
+GXTexWrapMode GXGetTexObjWrapS(const GXTexObj* obj) {
     GXTexObjImpl* t = GX_TEXOBJ(obj);
     return (GXTexWrapMode)GX_BITGET(t->mode0, 30, 2);
 }
 
-GXTexWrapMode GXGetTexObjWrapT(GXTexObj* obj) {
+GXTexWrapMode GXGetTexObjWrapT(const GXTexObj* obj) {
     GXTexObjImpl* t = GX_TEXOBJ(obj);
     return (GXTexWrapMode)GX_BITGET(t->mode0, 28, 2);
 }
@@ -348,7 +348,7 @@ void GXGetTexObjLODAll(const GXTexObj* obj, GXTexFilter* min_filt,
     *max_aniso = (GXAnisotropy)GX_BITGET(t->mode0, 11, 2);
 }
 
-u32 GXGetTexObjTlut(GXTexObj* obj) {
+u32 GXGetTexObjTlut(const GXTexObj* obj) {
     GXTexObjImpl* t = GX_TEXOBJ(obj);
     return t->tlutName;
 }

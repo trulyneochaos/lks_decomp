@@ -1,5 +1,5 @@
-#include <revolution/mem.h>
-#include <revolution/os.h>
+#include <revolution/MEM.h>
+#include <revolution/OS.h>
 
 #include <math.h>
 #include <string.h>

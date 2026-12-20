@@ -45,7 +45,7 @@ Sound3DActor::SetupSound(SoundHandle* pHandle, u32 id,
         param.soundUserParam = rArchive.GetSoundUserParam(id);
     }
 
-    detail::BasicSound::AmbientArgInfo info = {
+    detail::BasicSound::AmbientInfo info = {
         &m3DManager,         // paramUpdateCallback
         this,                // argUpdateCallback
         &m3DManager,         // argAllocaterCallback

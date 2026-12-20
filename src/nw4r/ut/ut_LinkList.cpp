@@ -1,4 +1,4 @@
-#include "nw4r/ut/LinkList.h"
+#include "nw4r/ut/ut_LinkList.h"
 #include <revolution/types.h>
 
 namespace nw4r {
@@ -19,9 +19,9 @@ namespace nw4r {
                 Erase(GetBeginIter(), GetEndIter());
             }
 
-            LinkListImpl::Iterator LinkListImpl::Insert(Iterator it, pointer p) {
-                Node* const pIt = it.mPointer;
-                Node* const pItPrev = pIt->mPrev;
+            LinkListImpl::Iterator LinkListImpl::Insert(Iterator it, LinkListNode* p) {
+                LinkListNode* const pIt = it.mNode;
+                LinkListNode* const pItPrev = pIt->mPrev;
                 p->mNext = pIt;
                 p->mPrev = pItPrev;
 
@@ -32,8 +32,8 @@ namespace nw4r {
                 return Iterator(p);
             }
 
-            LinkListImpl::Iterator LinkListImpl::Erase(pointer p) {
-                Node *const pNext = p->mNext, *const pPrev = p->mPrev;
+            LinkListImpl::Iterator LinkListImpl::Erase(LinkListNode* p) {
+                LinkListNode *const pNext = p->mNext, *const pPrev = p->mPrev;
                 pNext->mPrev = pPrev;
                 pPrev->mNext = pNext;
                 --mSize;
@@ -45,7 +45,7 @@ namespace nw4r {
             }
 
             LinkListImpl::Iterator LinkListImpl::Erase(Iterator itFirst, Iterator itLast) {
-                Node *pIt = itFirst.mPointer, *const pItLast = itLast.mPointer, *pNext;
+                LinkListNode *pIt = itFirst.mNode, *const pItLast = itLast.mNode, *pNext;
                 for (; pIt != pItLast; pIt = pNext) {
                     pNext = pIt->mNext;
                     Erase(pIt);

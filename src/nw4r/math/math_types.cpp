@@ -23,9 +23,9 @@
 
 #include "nw4r/math.h"
 #include "nw4r/math_types.h"
-#include "MTX/PSMTXRotAxisRad.h"
+#include "revolution/MTX.h"
 #include "nw4r/math_triangular.h"
-#include "OS/OSFastCast.h"
+#include "revolution/OS.h"
 
 namespace nw4r {
 namespace math {
@@ -171,7 +171,7 @@ MTX34* MTX34Trans(register MTX34* pOut, register const MTX34* pM, register const
 
 /* 0x805013FC (0x38): builds a rotation about an axis by an angle index. */
 MTX34* MTX34RotAxisFIdx(MTX34* pOut, const VEC3* pAxis, f32 fIdx) {
-    PSMTXRotAxisRad(pOut, pAxis, 0.024543693f * fIdx);
+    PSMTXRotAxisRad(reinterpret_cast<f32 (*)[4]>(pOut), reinterpret_cast<const Vec*>(pAxis), 0.024543693f * fIdx);
     return pOut;
 }
 

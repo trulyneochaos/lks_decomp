@@ -1,4 +1,4 @@
-#include <kdc/revolution/OS.h>
+#include <revolution/OS.h>
 
 void OSInitSemaphore(OSSemaphore* sem, s32 count) {
     BOOL enabled = OSDisableInterrupts();

@@ -1,7 +1,7 @@
 #include "revolution.h"
-#include "revolution/bte.h"
-#include "revolution/os/OSInterrupt.h"
-#include "revolution/wud.h"
+#include "revolution/BTE.h"
+#include "revolution/OS/OSInterrupt.h"
+#include "revolution/WUD.h"
 #include <cstring>
 
 #define DEBUGPrint WUD_DEBUGPrint

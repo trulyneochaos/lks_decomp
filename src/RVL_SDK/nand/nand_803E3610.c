@@ -1,8 +1,8 @@
 // Imported from koopthekoopa/wii-ipl (CC0), libs/RVL_SDK/src/nand/nand.c
 #include <private/nand.h>
-#include <revolution/nand.h>
+#include <revolution/NAND.h>
 
-#include <revolution/os.h>
+#include <revolution/OS.h>
 
 #include <private/fs.h>
 
@@ -108,7 +108,7 @@ s32 NANDRead(NANDFileInfo* info, void* buffer, u32 length) {
     if (!nandIsInitialized()) {
         return NAND_RESULT_FATAL_ERROR;
     }
-    return nandConvertErrorCode(ISFS_Read(info->fileDescriptor, (u8*)buffer, length));
+    return nandConvertErrorCode(ISFS_Read(info->fd, (u8*)buffer, length));
 }
 
 s32 NANDReadAsync(NANDFileInfo* info, void* buffer, u32 length, NANDCallback callback, NANDCommandBlock* block) {
@@ -116,14 +116,14 @@ s32 NANDReadAsync(NANDFileInfo* info, void* buffer, u32 length, NANDCallback cal
         return NAND_RESULT_FATAL_ERROR;
     }
     block->callback = callback;
-    return nandConvertErrorCode(ISFS_ReadAsync(info->fileDescriptor, (u8*)buffer, length, nandCallback, block));
+    return nandConvertErrorCode(ISFS_ReadAsync(info->fd, (u8*)buffer, length, nandCallback, block));
 }
 
 s32 NANDWrite(NANDFileInfo* info, const void* buffer, u32 length) {
     if (!nandIsInitialized()) {
         return NAND_RESULT_FATAL_ERROR;
     }
-    return nandConvertErrorCode(ISFS_Write(info->fileDescriptor, buffer, length));
+    return nandConvertErrorCode(ISFS_Write(info->fd, buffer, length));
 }
 
 s32 NANDWriteAsync(NANDFileInfo* info, const void* buffer, u32 length, NANDCallback callback, NANDCommandBlock* block) {
@@ -131,14 +131,14 @@ s32 NANDWriteAsync(NANDFileInfo* info, const void* buffer, u32 length, NANDCallb
         return NAND_RESULT_FATAL_ERROR;
     }
     block->callback = callback;
-    return nandConvertErrorCode(ISFS_WriteAsync(info->fileDescriptor, buffer, length, nandCallback, block));
+    return nandConvertErrorCode(ISFS_WriteAsync(info->fd, buffer, length, nandCallback, block));
 }
 
-static ISFSError nandSeek(IOSFd fd, s32 offset, s32 whence, NANDCommandBlock* block, BOOL isAsync) {
+static ISFSError nandSeek(IOSFd fd, s32 offset, NANDSeekMode whence, NANDCommandBlock* block, BOOL isAsync) {
     int where = -1;
 
     switch (whence) {
-        case NAND_SEEK_SET: {
+        case NAND_SEEK_BEG: {
             where = IPC_SEEK_BEG;
             break;
         }
@@ -162,19 +162,19 @@ static ISFSError nandSeek(IOSFd fd, s32 offset, s32 whence, NANDCommandBlock* bl
     }
 }
 
-s32 NANDSeek(NANDFileInfo* info, s32 offset, s32 whence) {
+s32 NANDSeek(NANDFileInfo* info, s32 offset, NANDSeekMode whence) {
     if (!nandIsInitialized()) {
         return NAND_RESULT_FATAL_ERROR;
     }
-    return nandConvertErrorCode(nandSeek(info->fileDescriptor, offset, whence, NULL, FALSE));
+    return nandConvertErrorCode(nandSeek(info->fd, offset, whence, NULL, FALSE));
 }
 
-s32 NANDSeekAsync(NANDFileInfo* info, s32 offset, s32 whence, NANDCallback callback, NANDCommandBlock* block) {
+s32 NANDSeekAsync(NANDFileInfo* info, s32 offset, NANDSeekMode whence, NANDCallback callback, NANDCommandBlock* block) {
     if (!nandIsInitialized()) {
         return NAND_RESULT_FATAL_ERROR;
     }
     block->callback = callback;
-    return nandConvertErrorCode(nandSeek(info->fileDescriptor, offset, whence, block, TRUE));
+    return nandConvertErrorCode(nandSeek(info->fd, offset, whence, block, TRUE));
 }
 
 static ISFSError nandReadDir(const char* path, char* nameList, u32* num, NANDCommandBlock* block, BOOL isAsync, BOOL hasPrivateAccess) {
@@ -303,10 +303,10 @@ static ISFSError nandGetFileStatus(IOSFd fd, u32* length, u32* pos) {
 
     if (ret == ISFS_ERROR_OK) {
         if (length) {
-            *length = isfsStats.size;
+            *length = isfsStats.length;
         }
         if (pos) {
-            *pos = isfsStats.offset;
+            *pos = isfsStats.position;
         }
     }
     return ret;
@@ -317,35 +317,35 @@ s32 NANDGetLength(NANDFileInfo* info, u32* length) {
         return NAND_RESULT_FATAL_ERROR;
     }
 
-    return nandConvertErrorCode(nandGetFileStatus(info->fileDescriptor, length, NULL));
+    return nandConvertErrorCode(nandGetFileStatus(info->fd, length, NULL));
 }
 
 s32 NANDTell(NANDFileInfo* info, u32* pos) {
     if (!nandIsInitialized()) {
         return NAND_RESULT_FATAL_ERROR;
     }
-    return nandConvertErrorCode(nandGetFileStatus(info->fileDescriptor, NULL, pos));
+    return nandConvertErrorCode(nandGetFileStatus(info->fd, NULL, pos));
 }
 
 static void nandGetFileStatusAsyncCallback(ISFSError result, void* arg) {
     NANDCommandBlock* block = (NANDCommandBlock*)arg;
-    ISFSFileStats* isfsStats = (ISFSFileStats*)OSRoundUp32B((u32)block->absPath);
+    ISFSFileStats* isfsStats = (ISFSFileStats*)OSRoundUp32B((u32)block->path);
 
     if (result == ISFS_ERROR_OK) {
         if (block->length) {
-            *block->length = isfsStats->size;
+            *block->length = isfsStats->length;
         }
-        if (block->pos) {
-            *block->pos = isfsStats->offset;
+        if (block->position) {
+            *block->position = isfsStats->position;
         }
     }
 
-    block->callback(nandConvertErrorCode(result), block);
+    ((NANDCallback)block->callback)(nandConvertErrorCode(result), block);
 }
 
 static ISFSError nandGetFileStatusAsync(IOSFd fd, NANDCommandBlock* block) {
     ISFSError result = ISFS_ERROR_UNKNOWN;
-    ISFSFileStats* isfsStats = (ISFSFileStats*)OSRoundUp32B((u32)block->absPath);
+    ISFSFileStats* isfsStats = (ISFSFileStats*)OSRoundUp32B((u32)block->path);
     return ISFS_GetFileStatsAsync(fd, isfsStats, nandGetFileStatusAsyncCallback, block);
 }
 
@@ -355,8 +355,8 @@ s32 NANDGetLengthAsync(NANDFileInfo* info, u32* length, NANDCallback callback, N
     }
     block->callback = callback;
     block->length = length;
-    block->pos = NULL;
-    return nandConvertErrorCode(nandGetFileStatusAsync(info->fileDescriptor, block));
+    block->position = NULL;
+    return nandConvertErrorCode(nandGetFileStatusAsync(info->fd, block));
 }
 
 static void nandComposePerm(u8* perm, u32 owner, u32 group, u32 others) NO_INLINE {
@@ -421,7 +421,7 @@ static ISFSError nandGetStatus(const char* path, NANDStatus* status, NANDCommand
         return ISFS_ERROR_ACCESS;
     } else {
         if (isAsync) {
-            return ISFS_GetAttrAsync(absPath, &status->ownerId, &status->groupId, &block->attr, &block->ownerAcc, &block->groupAcc, &block->othersAcc,
+            return ISFS_GetAttrAsync(absPath, &status->ownerId, &status->groupId, &block->attr, &block->ownerPerm, &block->groupPerm, &block->otherPerm,
                                      nandGetStatusCallback, block);
         } else {
             u32 attr = 0;
@@ -441,9 +441,9 @@ static void nandGetStatusCallback(ISFSError result, void* arg) {
     if (result == ISFS_ERROR_OK) {
         NANDStatus* status = (NANDStatus*)block->status;
         status->attribute = block->attr;
-        nandComposePerm(&status->permission, block->ownerAcc, block->groupAcc, block->othersAcc);
+        nandComposePerm(&status->permission, block->ownerPerm, block->groupPerm, block->otherPerm);
     }
-    block->callback(nandConvertErrorCode(result), block);
+    ((NANDCallback)block->callback)(nandConvertErrorCode(result), block);
 }
 
 s32 NANDGetStatus(const char* path, NANDStatus* status) {

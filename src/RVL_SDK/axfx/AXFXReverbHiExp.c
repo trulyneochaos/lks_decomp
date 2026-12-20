@@ -1,9 +1,9 @@
 #include <private/axfx.h>
-#include <revolution/axfx.h>
+#include <revolution/AXFX.h>
 
-#include <revolution/ax.h>
+#include <revolution/AX.h>
 
-#include <revolution/os.h>
+#include <revolution/OS.h>
 
 #include <math.h>
 #include <string.h>
@@ -161,7 +161,7 @@ void AXFXReverbHiExpShutdown(AXFX_REVERBHI_EXP* reverb) {
     OSRestoreInterrupts(enabled);
 }
 
-void AXFXReverbHiExpCallback(AXFX_BUS* bus, AXFX_REVERBHI_EXP* reverb) {
+void AXFXReverbHiExpCallback(AXFX_BUFFERUPDATE* bus, AXFX_REVERBHI_EXP* reverb) {
     u32 i, j, k;
 
     f32* earlyLine;
