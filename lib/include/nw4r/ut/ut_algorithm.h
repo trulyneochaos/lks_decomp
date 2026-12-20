@@ -31,9 +31,15 @@ template <typename T> inline T Abs(T x) {
 template <> f32 inline Abs(register f32 x) {
     register f32 ax;
 
+#ifdef __MWERKS__
+#ifdef __MWERKS__
     ASM (
         fabs ax, x
     )
+#endif
+#else
+    ax = x < 0 ? -x : x;
+#endif
 
     return ax;
 }

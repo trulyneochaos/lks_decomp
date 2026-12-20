@@ -109,8 +109,13 @@ static void ShowStack_(u32 sp) {
 /* Stops the system and reports the failure with a stack trace; halts when `halt` is set. */
 static void VPanic(const char* file, int line, const char* fmt, va_list vlist, bool halt) {
     register u32 stackPointer;
+#ifdef __MWERKS__
 
     asm { lwz stackPointer, 0(r1) }
+#else
+
+    stackPointer = 0;
+#endif
 
     OSDisableInterrupts();
     OSDisableScheduler();

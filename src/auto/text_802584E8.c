@@ -164,6 +164,9 @@ extern "C" void fn_802584E8(char *self)
     float k;
 
     f31 = (lbl_8055CB84 * *(float *)(self + 0x2a0)) * *(float *)(self + 0x6ac);
+#ifndef __MWERKS__
+    extern unsigned int __cntlzw(unsigned int);
+#endif
     n = __cntlzw(fn_80231438(self + 0x5ec)) >> 5;
     k = (lbl_8055CB84 * *(float *)(self + 0x2a8)) * to_float(n);
     *(float *)(self + 0x3c8) = *(float *)(self + 0x638);

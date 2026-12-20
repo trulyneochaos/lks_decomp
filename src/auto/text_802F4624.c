@@ -3,8 +3,12 @@
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
+#ifdef __MWERKS__
 extern char lbl_8048869B[];
+#endif
+#ifdef __MWERKS__
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
+#endif
 #pragma cplusplus on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on

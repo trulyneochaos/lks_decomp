@@ -31,6 +31,7 @@ void GXProject(f32 x, f32 y, f32 z, const Mtx mtx, const f32* pm,
 }
 
 // TODO(kiwi) Fake inline
+#ifdef __MWERKS__
 inline void LoadProjPS(register f32* dst) {
     register f32 ps_0, ps_1, ps_2;
     register GXData* src;
@@ -71,6 +72,11 @@ inline void Copy6Floats(register f32* dst, register const f32* src) {
         psq_st ps_2, 16(dst), 0, 0
     )
 }
+#else
+inline void LoadProjPS(f32* dst);
+inline void WriteProjPS(volatile void* dst, const f32* src);
+inline void Copy6Floats(f32* dst, const f32* src);
+#endif
 
 void __GXSetProjection(void) {
     // Temp required to match
@@ -111,6 +117,7 @@ void GXGetProjectionv(f32 proj[GX_PROJECTION_SZ]) {
     LoadProjPS(proj + 1);
 }
 
+#ifdef __MWERKS__
 inline void WriteMTXPS4x3(register volatile void* dst, register const Mtx src) {
     register f32 ps_0, ps_1, ps_2, ps_3, ps_4, ps_5;
 
@@ -166,6 +173,11 @@ inline void WriteMTXPS4x2(register volatile void* dst, register const Mtx src) {
         psq_st ps_3, 0(dst),  0, 0
     )
 }
+#else
+inline void WriteMTXPS4x3(volatile void* dst, const Mtx src);
+inline void WriteMTXPS3x3(volatile void* dst, const Mtx src);
+inline void WriteMTXPS4x2(volatile void* dst, const Mtx src);
+#endif
 
 void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     // Position matrices are 4x3

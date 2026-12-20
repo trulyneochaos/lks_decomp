@@ -25,7 +25,9 @@ public:
 
 extern char lbl_8046CD8C[];
 extern void *lbl_80557568;
+#ifdef __MWERKS__
 extern void OSReport(const char *, ...);
+#endif
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
 extern void fn_803C7660(int, int, int);
@@ -34,22 +36,30 @@ extern int fn_8016E5B0(char *);
 extern void fn_8016E6C4(char *);
 extern void *fn_8007BCC8(char *);
 extern void fn_8007BBFC(void *);
+#ifdef __MWERKS__
 extern void fn_80051B3C(void *, int, int, int *, int *);
+#endif
 extern void fn_8009AD34(void *);
 extern void fn_8009AFAC(void *, int);
 extern void fn_8009B084(void *, void *);
 extern int fn_8007C800(void *, void *);
 extern void fn_8007EA00(void *, void *);
+#ifdef __MWERKS__
 extern void fn_8016F138(void *);
 extern void fn_8016E654(char *);
 extern void __destroy_arr(void *, void *, int, int);
+#endif
 extern void dtor_8004CD58(void);
+#ifdef __MWERKS__
 extern void fn_8016F1C4(void *, int);
+#endif
 extern void fn_800E7618(void *);
 extern void fn_800E7670(void *);
 extern void fn_8004BDB4(float *, float *);
 extern void fn_800E8FB0(void *, void *, float);
+#ifdef __MWERKS__
 extern void fn_8016F77C(void *, float);
+#endif
 extern void fn_802EDA18(void *, float);
 extern const float lbl_8055AE20;
 extern const float lbl_8055AE27;

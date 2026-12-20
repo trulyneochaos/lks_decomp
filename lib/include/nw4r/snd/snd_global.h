@@ -4,6 +4,15 @@
 #include <types.h>
 
 #if defined(__cplusplus)
+#ifndef __MWERKS__
+#define __decltype__ __typeof__
+#define NW4R_RANGE_FOR(it_, list_) \
+    for (__typeof__((list_).GetBeginIter()) it_ = (list_).GetBeginIter(); \
+         (it_) != (list_).GetEndIter(); ++(it_))
+#define NW4R_RANGE_FOR_NO_AUTO_INC(it_, list_) \
+    for (__typeof__((list_).GetBeginIter()) it_ = (list_).GetBeginIter(); \
+         (it_) != (list_).GetEndIter();)
+#endif
 #ifndef NW4R_RANGE_FOR
 #define NW4R_RANGE_FOR(it_, list_)                                             \
     for (__decltype__((list_).GetBeginIter()) (it_) = (list_).GetBeginIter();  \

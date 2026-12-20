@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma optimize_for_size on
+#ifndef __MWERKS__
+static inline int fn_chk2(char *p, unsigned int idx);
+#endif
 void fn_802CC6E0(char *p, int base, int n, unsigned int count) {
     unsigned int i;
     *(unsigned int *)(p + 0x10) = count;

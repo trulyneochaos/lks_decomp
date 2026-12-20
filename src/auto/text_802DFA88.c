@@ -5,7 +5,9 @@ extern char *strcpy(char *, const char *);
 extern unsigned int strlen(const char *);
 extern int fn_80166CB8(void *, int);
 extern void *fn_800AE170(void);
+#ifdef __MWERKS__
 extern void fn_800AE7BC(void *, int);
+#endif
 extern void *fn_80166698(void);
 extern void fn_80168024(void *, int);
 extern void fn_800AE7BC();

@@ -1,12 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifdef __MWERKS__
 void *memset(void *, int, unsigned long);
 int fn_801CAF1C(int *, int, int, int);
 void fn_801C6190(char *, int, unsigned int);
 void fn_801C2FC8(void *, const char *);
 void fn_801C30EC(void *, float);
+#endif
+#ifdef __MWERKS__
 extern float lbl_8055E6E4;
+#endif
 #pragma cplusplus on
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" int fn_801CAF1C(int *, int, int, int);

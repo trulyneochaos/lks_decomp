@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 extern unsigned char _speakerVolume;
 extern const double lbl_80494FF0[];
 typedef struct { double hi[4]; double lo[4]; double aT[11]; } AtanTbl;
@@ -935,7 +942,7 @@ extern unsigned char __DBEXIInputFlag;
 extern void __DBEXIInit(void);
 void __DBMtrHandler(void);
 
-volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
+volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
 void __DBIntrHandler(int chan, void* ctx);
 
 #pragma push

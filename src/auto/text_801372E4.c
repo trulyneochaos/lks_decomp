@@ -3,7 +3,9 @@
 
 extern float lbl_8055A828;
 void fn_80136EE0(void* a, void* b, float c);
+#ifdef __MWERKS__
 void fn_80135EEC(void* a, void* b, int c);
+#endif
 extern void fn_80135EEC();
 int fn_801372E4(void *a, void *b)
 {
@@ -218,7 +220,9 @@ void fn_80137760(int a, char *b)
 
 void fn_8013776C(void* a, void* b) { fn_80135EEC(a, *(void**)((char*)b + 8), 2); }
 
+#ifdef __MWERKS__
 extern void fn_80135EEC(void*, int, int);
+#endif
 void fn_80137778(void* a, int* b) {
     fn_80135EEC(a, b[2], 3);
 }

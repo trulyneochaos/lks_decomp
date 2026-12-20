@@ -3,6 +3,7 @@
 
 extern u8 gTRKRestoreFlags[9 + 3 /* padding */];
 
+#ifdef __MWERKS__
 asm void TRKSaveExtended1Block() {
     // clang-format off
     nofralloc
@@ -120,7 +121,11 @@ lbl_80371340:
     blr
     // clang-format on
 }
+#else
+void TRKSaveExtended1Block();
+#endif
 
+#ifdef __MWERKS__
 asm void TRKRestoreExtended1Block() {
     // clang-format off
     nofralloc
@@ -240,3 +245,6 @@ lbl_8037149C:
     blr
     // clang-format on
 }
+#else
+void TRKRestoreExtended1Block();
+#endif

@@ -1,6 +1,7 @@
 #include <revolution/BASE.h>
 #include <revolution/OS.h>
 
+#ifdef __MWERKS__
 asm u32 PPCMfmsr(void) {
     // clang-format off
     nofralloc
@@ -56,7 +57,17 @@ asm void PPCMtdec(register u32 val) {
     blr
     // clang-format on
 }
+#else
+u32 PPCMfmsr(void);
+void PPCMtmsr(u32 val);
+u32 PPCMfhid0(void);
+void PPCMthid0(u32 val);
+u32 PPCMfl2cr(void);
+void PPCMtl2cr(u32 val);
+void PPCMtdec(u32 val);
+#endif
 
+#ifdef __MWERKS__
 asm void PPCSync(void) {
     // clang-format off
     nofralloc
@@ -117,7 +128,17 @@ asm void PPCMtpmc3(register u32 val) {
     blr
     // clang-format on
 }
+#else
+void PPCSync(void);
+void PPCHalt(void);
+void PPCMtmmcr0(u32 val);
+void PPCMtmmcr1(u32 val);
+void PPCMtpmc1(u32 val);
+void PPCMtpmc2(u32 val);
+void PPCMtpmc3(u32 val);
+#endif
 
+#ifdef __MWERKS__
 asm void PPCMtpmc4(register u32 val){
     // clang-format off
     nofralloc
@@ -187,11 +208,21 @@ asm void PPCMtwpar(register u32 val) {
     blr
     // clang-format on
 }
+#else
+void PPCMtpmc4(u32 val);
+u32 PPCMffpscr(void);
+void PPCMtfpscr(u32 val);
+u32 PPCMfhid2(void);
+void PPCMthid2(u32 val);
+u32 PPCMfwpar(void);
+void PPCMtwpar(u32 val);
+#endif
 
 void PPCDisableSpeculation(void) {
     PPCMthid0(PPCMfhid0() | HID0_SPD);
 }
 
+#ifdef __MWERKS__
 asm void PPCSetFpNonIEEEMode(void) {
     // clang-format off
     nofralloc
@@ -199,7 +230,11 @@ asm void PPCSetFpNonIEEEMode(void) {
     blr
     // clang-format on
 }
+#else
+void PPCSetFpNonIEEEMode(void);
+#endif
 
+#ifdef __MWERKS__
 void PPCMthid4(register u32 val) {
     if (val & HID4_H4A) {
         // clang-format off
@@ -217,3 +252,6 @@ void PPCMthid4(register u32 val) {
         // clang-format on
     }
 }
+#else
+void PPCMthid4(u32 val);
+#endif

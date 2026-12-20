@@ -41,7 +41,11 @@ private:
     }
 
     template <typename T> void StepStrm(int offset = 1) {
+#ifdef __MWERKS__
         static_cast<const T*>(mCharStrm) += offset;
+#else
+        mCharStrm = static_cast<const T*>(mCharStrm) + offset;
+#endif
     }
 
 private:

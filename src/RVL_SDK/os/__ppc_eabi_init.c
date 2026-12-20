@@ -13,12 +13,16 @@ extern void __OSFPRInit(void);
 extern void __OSPSInit(void);
 
 /* written in assembly to generate the frame allocations */
+#ifdef __MWERKS__
 asm void __init_user(void) {
     fralloc
     bl __init_cpp
     frfree
     blr
 }
+#else
+void __init_user(void);
+#endif
 
 static void __init_cpp(void) {
     funcPtr* ctor;

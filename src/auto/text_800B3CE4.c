@@ -19,7 +19,9 @@ int fn_800B3E78(char *p, unsigned int i) {
     return *(int *)(p + i * 4 + 0x76e4);
 }
 
+#ifdef __MWERKS__
 #pragma unroll 5
+#endif
 void *fn_800B3E98(char *p, unsigned int id) {
     int i;
     if (id + 0x10000 != 0xffff) return 0;

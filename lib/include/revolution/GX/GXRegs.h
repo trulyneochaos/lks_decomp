@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 #ifndef GXREGS_H
 #define GXREGS_H
 
@@ -130,7 +137,7 @@ typedef struct __GXTlutRegionInt_struct {
 #endif
 
 #ifdef __MWERKS__
-extern volatile PPCWGPipe gxfifo : 0xCC008000;
+extern volatile PPCWGPipe gxfifo DECL_ADDRESS(0xCC008000);
 #else
 extern volatile PPCWGPipe gxfifo;
 #endif
@@ -334,16 +341,19 @@ GX_DEFINE_GX_READ_COUNTER(MEM)
 #endif
 #else
 #ifndef GX_CP_COUNTER_READ_U32
-#define GX_CP_COUNTER_READ_U32(name)
+#define GX_CP_COUNTER_READ_U32(name) __GXReadCPCounterU32(name##L, name##H)
 #endif
 #ifndef GX_PE_COUNTER_READ_U32
-#define GX_PE_COUNTER_READ_U32(name)
+#define GX_PE_COUNTER_READ_U32(name) __GXReadPECounterU32(name##L_ID, name##H_ID)
 #endif
 #ifndef GX_MEM_COUNTER_READ_U32
-#define GX_MEM_COUNTER_READ_U32(name)
+#define GX_MEM_COUNTER_READ_U32(name) __GXReadMEMCounterU32(name##L_IDX, name##H_IDX)
 #endif
 #ifndef FAST_FLAG_SET
-#define FAST_FLAG_SET(regOrg, newFlag, shift, size)
+#define FAST_FLAG_SET(regOrg, newFlag, shift, size)                                                                                                  \
+    do {                                                                                                                                             \
+        (regOrg) = ((u32)(regOrg) & ~(((1u << (size)) - 1) << (shift))) | (((u32)(newFlag) << (shift)) & (((1u << (size)) - 1) << (shift)));      \
+    } while (0);
 #endif
 #endif
 

@@ -17,7 +17,11 @@ extern unsigned short fn_80230F14(void);
 extern void fn_80181F4C(char *, int, int);
 extern void fn_8016C398(char *);
 int fn_80231CD8X(int *);
+#ifdef __MWERKS__
 int lbl_805575A4;
+#else
+
+#endif
 void fn_80060154(char *self)
 {
     int idx[4];

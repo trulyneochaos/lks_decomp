@@ -1,10 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifdef __MWERKS__
 extern int fn_800733DC(int size, void *heap);
 extern void fn_8007347C(void *p, void *heap);
 extern void fn_8014845C(int self, int *arg, int a, int b);
 extern void fn_803C7660(int a, int b, int c);
+#endif
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on

@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-volatile PPCWGPipe GXWGFifo : 0xCC008000;
+volatile PPCWGPipe GXWGFifo DECL_ADDRESS(0xCC008000);
 
 static inline void GXCmd1u8(u8 uc) {
     WGPIPE.uc = uc;

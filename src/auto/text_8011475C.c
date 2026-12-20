@@ -10,7 +10,11 @@ extern char lbl_8049717D[];
 extern char lbl_80466058[];
 extern char fn_80341F58[];
 extern char dtor_80114B78[];
+#ifdef __MWERKS__
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, char *, char *);
+#else
+extern void Panic__Q24nw4r2dbFPCciPCce();
+#endif
 extern void *__construct_array(void *, void *, void *, unsigned, unsigned);
 extern void *__construct_new_array(void *, void *, void *, unsigned, unsigned);
 extern void __destroy_arr(void *, void *, unsigned, unsigned);

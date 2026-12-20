@@ -2,6 +2,7 @@
 
 // clang-format off
 
+#ifdef __MWERKS__
 asm void PSMTXMultVec
 (
     const register Mtx m,
@@ -117,5 +118,26 @@ _mloop:
 
     blr
 }
+#else
+void PSMTXMultVec
+(
+    const Mtx m,
+    const Vec *src,
+          Vec *dst
+);
+void PSMTXMultVecSR
+(
+    const Mtx m,
+    const Vec *src,
+          Vec *dst
+);
+void PSMTXMultVecArraySR
+(
+    const Mtx    m,
+    const Vec   *srcBase,
+          Vec   *dstBase,
+          u32    count
+);
+#endif
 
 // clang-format on

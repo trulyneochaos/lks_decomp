@@ -14,8 +14,16 @@ extern void (*lbl_805575D8)(void *, const char *);
 extern void *lbl_805575DC;
 void sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
+#ifdef __MWERKS__
 extern fn_800AEE70();
+#else
+extern int fn_800AEE70();
+#endif
+#ifdef __MWERKS__
 extern fn_800B06F4();
+#else
+extern int fn_800B06F4();
+#endif
 #pragma global_optimizer off
 int fn_802E0880(int *self, int mode)
 {

@@ -2,7 +2,11 @@
 #pragma optimize_for_size on
 #pragma cplusplus on
 
+#ifdef __MWERKS__
 #include "src/auto/virtual_80165414.h"
+#else
+#include "virtual_80165414.h"
+#endif
 extern "C" V80165414 *fn_80165AF4(void *, void *);
 extern "C" void fn_80165494(void *, void *);
 extern "C" void fn_80165508(void *, unsigned int, void *);

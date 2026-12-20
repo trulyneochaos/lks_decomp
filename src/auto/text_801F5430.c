@@ -2,7 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+#ifdef __MWERKS__
 #include "src/auto/object_801F4BB0.h"
+#else
+#include "object_801F4BB0.h"
+#endif
 extern Obj801F4BB0 **lbl_80557778;
 #pragma cplusplus on
 extern "C" int fn_801F5430(S801F4BB0 *p)

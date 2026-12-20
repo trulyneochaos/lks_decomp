@@ -76,8 +76,14 @@ extern "C" void *fn_800873D0(void *list, Arg *a, Arg *b, int mode)
     if ((int)e->field10 != 5) {
         goto check;
     } else {
+#ifdef __MWERKS__
         int x = a->field4;
         int y = b->field0;
+#else
+        int x, y;
+        x = a->field4;
+        y = b->field0;
+#endif
         v[2] = x;
         v[1] = y;
         res = fn_800730CC((void *)a->field0);

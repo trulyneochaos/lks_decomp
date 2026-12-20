@@ -47,7 +47,11 @@ void fn_8020E134(S8020E134 *self, void *heap, u16 count)
     self->unk4 = mem;
     if (mem != 0) {
         i = 0;
+#ifdef __MWERKS__
         p = mem;
+#else
+        p = (unsigned char *)mem;
+#endif
         while (i < self->unk2) {
             p[0] = 0;
             *(int *)(p + 0x1c) = -1;

@@ -277,7 +277,11 @@ typedef struct G3dObjVt2 { char pad[0x18]; const char* (*GetRefNum)(void* pThis)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma inline_depth off
+#ifdef __MWERKS__
 char lbl_804AE368[];
+#else
+extern char lbl_804AE368[];
+#endif
 extern char lbl_80489DFF[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 void *fn_8030103C(void *self, void *a, void *b);
@@ -333,6 +337,9 @@ int fn_80301FBC(unsigned char *self, int idx, unsigned char *obj)
 }
 
 extern void SetAnmFlag__Q34nw4r3g3d6AnmObjFQ44nw4r3g3d6AnmObj7AnmFlagb(void *self, int flag, int b);
+#ifndef __MWERKS__
+int fn_80301284(void *, int);
+#endif
 void fn_803022BC(unsigned char *self, int idx)
 {
 	unsigned long v = (unsigned long)self;
@@ -425,7 +432,7 @@ void fn_803025E4(void *self)
         (addr & 0xf8000000) == 0xd0000000) ||
         (addr & 0xffffc000) == 0xe0000000);
     if (!valid) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xf7, lbl_80489DFF + 0x12, self);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0xf7, lbl_80489DFF + 0x12, (const char *)self);
     }
     for (i = 0; i < *(int *)((char *)self + 0x18); i++) {
         (*(void (**)(void *, int))(**(char ***)self + 0x10))(self, i);
@@ -465,7 +472,7 @@ float fn_80302D20(void* self)
         (addr & 0xf8000000) == 0xd0000000) ||
         (addr & 0xffffc000) == 0xe0000000);
     if (!valid) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x13d, lbl_80489DFF + 0x12, self);
+        Panic__Q24nw4r2dbFPCciPCce(lbl_80489DFF, 0x13d, lbl_80489DFF + 0x12, (const char *)self);
     }
     for (i = 0; i < *(int *)((char *)self + 0x18); i++) {
         char* p = *(char **)(*(char **)((char *)self + 0x1c) + i * 4);
@@ -727,10 +734,14 @@ void *fn_803033EC(void *alloc, unsigned long *size, int **res, int count, int *m
 
 #pragma cplusplus on
 extern "C" unsigned short fn_80303FC8(void *);
+#ifdef __MWERKS__ /* redundant C-linkage redeclarations; clang parses the file as C++ */
 extern "C" int fn_80337CD8(void *);
+#endif
 extern "C" void fn_8030402C(unsigned char *, void *, void *, void *, void *, void *);
 #pragma use_lmw_stmw on
+#ifdef __MWERKS__ /* redundant C-linkage redeclarations; clang parses the file as C++ */
 extern "C" char *MEMAllocFromAllocator(void *, unsigned);
+#endif
 extern "C" void fn_803C7660(int, int, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -780,6 +791,7 @@ extern char lbl_80489DFF[];
 extern char lbl_804AE2FC[];
 extern char lbl_804AE428[];
 extern char lbl_804AE45B[];
+#ifdef __MWERKS__ /* redundant C-linkage redeclarations; clang parses the file as C++ */
 extern "C" char lbl_804AE428[];
 extern "C" char lbl_804AE45B[];
 extern "C" char lbl_80489DFF[];
@@ -789,6 +801,7 @@ extern "C" int fn_80337CD8(void *);
 extern "C" void fn_80301AFC(void *, void *, void *, void *, int, int);
 extern "C" void fn_803C7660(int, int, int);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
+#endif
 extern char *MEMAllocFromAllocator(void *, unsigned);
 extern int fn_80337CD8(void *);
 extern void fn_80301AFC(void *self, void *a, void *b, void *c, void *d, void *e);
@@ -907,7 +920,9 @@ float fn_80304500(unsigned char *self)
     return ((float *)(self + 0x18))[0];
 }
 
+#ifdef __MWERKS__ /* redundant C-linkage redeclarations; clang parses the file as C++ */
 extern "C" int __fpclassifyf(float);
+#endif
 #pragma inline_depth off
 extern "C" void fn_80304614(unsigned char *self, float f)
 {

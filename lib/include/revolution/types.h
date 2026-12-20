@@ -212,10 +212,18 @@ void* __memcpy(void*, const void*, int);
 #define DECL_WEAK __declspec(weak)
 #endif
 #ifndef DECL_ADDRESS
+#ifdef __MWERKS__
 #define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
 #endif
 #ifndef FLEXIBLE_ARRAY
+#ifdef __MWERKS__
 #define FLEXIBLE_ARRAY(NAME) NAME[]
+#else
+#define FLEXIBLE_ARRAY(NAME) NAME[1]
+#endif
 #endif
 #ifndef DECL_HW_REGS
 #define DECL_HW_REGS(NAME) FLEXIBLE_ARRAY(NAME##_HW_REGS)
@@ -231,7 +239,7 @@ void* __memcpy(void*, const void*, int);
 #endif
 
 #ifndef ADDRESS
-#define ADDRESS(addr) : (addr)
+#define ADDRESS(addr) DECL_ADDRESS(addr)
 #endif
 
 #ifndef DECOMP_TYPEDEF_ulong

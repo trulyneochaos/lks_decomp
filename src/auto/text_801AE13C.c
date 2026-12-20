@@ -1,4 +1,8 @@
+#ifdef __MWERKS__
 #include "src/auto/_801B3148defs.h"
+#else
+#include "_801B3148defs.h"
+#endif
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 

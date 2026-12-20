@@ -67,8 +67,10 @@ public:
     virtual void OnStateChanged();
 };
 
+#ifdef __MWERKS__
 extern void *fn_8015371C(void);
 extern void fn_80153C54(void *, short);
+#endif
 extern "C" void *fn_8015371C(void);
 extern "C" void fn_80153C54(void *, short);
 #pragma cplusplus off

@@ -98,7 +98,7 @@ void fn_80292318(void)
         OSInitMessageQueue(p + 0x320, p + 0x340, 4);
         OSInitThreadQueue(p + 0x318);
         OSInitMutex(p + 0x354);
-        __register_global_object(p, __dt__Q44nw4r3snd6detail11SoundThreadFv, lbl_804E06A8);
+        __register_global_object(p, (void *)__dt__Q44nw4r3snd6detail11SoundThreadFv, lbl_804E06A8);
         lbl_80557AF8 = 1;
     }
     OSSendMessage(p + 0x320, (void *)1, 0);
@@ -148,7 +148,7 @@ void* SoundThread::GetInstance()
         OSInitMessageQueue(lbl_804E06B8 + 0x320, lbl_804E06B8 + 0x340, 4);
         OSInitThreadQueue(lbl_804E06B8 + 0x318);
         OSInitMutex(lbl_804E06B8 + 0x354);
-        __register_global_object(lbl_804E06B8, __dt__Q44nw4r3snd6detail11SoundThreadFv, lbl_804E06A8);
+        __register_global_object(lbl_804E06B8, (void *)__dt__Q44nw4r3snd6detail11SoundThreadFv, lbl_804E06A8);
         lbl_80557AF8 = 1;
     }
     return lbl_804E06B8;

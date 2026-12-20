@@ -25,4 +25,6 @@ void fn_802DBCD4(void *a, int n, float *out, float s)
     }
 }
 #pragma global_optimizer off
+#ifdef __MWERKS__
 #pragma unroll off
+#endif

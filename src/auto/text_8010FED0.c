@@ -20,7 +20,11 @@ struct Str8010FED0 { char pad[0x34]; char msg[]; };
 extern char lbl_80465FFC[];
 extern char lbl_805558C0[1];
 extern void OSReport(const char *, ...);
+#ifdef __MWERKS__
 extern int fn_8010FA04();
+#else
+extern int fn_8010FA04(...);
+#endif
 
 #pragma cplusplus on
 extern "C" int fn_8010FED0(char *self, void *arg1, int arg2)

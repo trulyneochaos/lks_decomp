@@ -23,7 +23,11 @@ static inline void vsub3(float *o, const float *a, const float *b)
 
 static inline void vscale3(float *o, const float *a, float s)
 {
+#ifdef __MWERKS__
     v2sf sa = (v2sf)s;
+#else
+    v2sf sa = (v2sf){s, s};
+#endif
     f32x2 t = *(const f32x2 *)a * sa;
     ((v2sf *)o)[0] = ((v2sf *)a)[0];
     ((v2sf *)o)[1] = ((v2sf *)a)[1];

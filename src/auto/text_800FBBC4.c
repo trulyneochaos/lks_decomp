@@ -2,9 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma use_lmw_stmw on
+#ifdef __MWERKS__
 extern void *fn_8007342C(unsigned int, void *);
 extern int fn_80090AD4(void *, const char *);
 extern const char lbl_80465680[];
+#endif
 #pragma cplusplus on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on

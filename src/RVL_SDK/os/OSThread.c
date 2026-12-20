@@ -1,3 +1,6 @@
+#ifndef __MWERKS__
+#pragma clang diagnostic ignored "-Wreturn-type" /* MWCC accepts bare return in non-void functions */
+#endif
 extern void __mtspr(int, unsigned int);
 extern void wrHID4_5E20(unsigned int);
 extern void __mtspr_hid4(int, unsigned int);
@@ -540,6 +543,7 @@ struct RenderModeObj {
 
 // The original PPCMf/t* functions are written in assembly; these helpers let
 // plain C callers reach the same special registers.
+#ifdef __MWERKS__
 static inline unsigned int rdMSR(void)
 {
     register unsigned int v;
@@ -656,6 +660,26 @@ static inline unsigned int rdHID2(void)
     asm { mfspr v, 920 }
     return v;
 }
+#else
+static inline unsigned int rdMSR(void);
+static inline void wrMSR(unsigned int v);
+static inline unsigned int rdHID0(void);
+static inline void wrHID0(unsigned int v);
+static inline unsigned int rdL2CR(void);
+static inline void wrL2CR(unsigned int v);
+static inline void wrDEC(unsigned int v);
+static inline void wrMMCR0(unsigned int v);
+static inline void wrMMCR1(unsigned int v);
+static inline void wrPMC1(unsigned int v);
+static inline void wrPMC2(unsigned int v);
+static inline void wrPMC3(unsigned int v);
+static inline void wrPMC4(unsigned int v);
+static inline void doSyscall(void);
+static inline void haltLoop(void);
+static inline unsigned int rdFPSCR(void);
+static inline void wrFPSCR(unsigned int val);
+static inline unsigned int rdHID2(void);
+#endif
 
 #define HID2 920
 #define WPAR 921
@@ -1681,7 +1705,7 @@ void* OSSetIdleFunction(void* param_1, void* param_2, void* param_3, void* param
 
 if (param_1 != 0) {
         if (*(unsigned short*)(IdleThread + 0x2c8) == 0) {
-            OSCreateThread(IdleThread, (void (*)(void))param_1, (int)param_2, param_3, (int)param_4, 0x1f, 1);
+            ((int (*)())OSCreateThread)(IdleThread, (void (*)(void))param_1, (int)param_2, param_3, (int)param_4, 0x1f, 1);
             OSResumeThread(IdleThread);
             return IdleThread;
         }
@@ -1701,7 +1725,7 @@ unsigned int fn_803A3210(void)
 unsigned int OSGetAlarmUserData();
 void OSResumeThread_80557DE0();
 void SleepAlarmHandler(void) {
-    OSGetAlarmUserData();
+    ((unsigned int (*)())OSGetAlarmUserData)();
     OSResumeThread_80557DE0();
 }
 

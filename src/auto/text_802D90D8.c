@@ -3,12 +3,14 @@
 
 extern char lbl_804AD358[];
 extern void *lbl_80557BD0;
+#ifdef __MWERKS__
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
 extern void *fn_802D8F60(void *);
 extern void *fn_802D9008(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_803C7660(int, int, int);
+#endif
 #pragma cplusplus on
 extern "C" void *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);

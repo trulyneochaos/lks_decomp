@@ -1,3 +1,8 @@
+#ifndef __MWERKS__
+extern "C" {
+double __frsqrte(double);
+}
+#endif
 // math_arithmetic.cpp: native C++ (nw4r::math exponential/logarithmic helpers).
 // FExp, FLog and FrSqrt.
 

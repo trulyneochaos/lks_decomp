@@ -9,14 +9,18 @@ extern "C" {
 #endif // NULL
 
 #ifndef offsetof
+#ifdef __MWERKS__
 #define offsetof(ST, M) ((size_t) & (((ST*)0)->M))
+#else
+#define offsetof(ST, M) __builtin_offsetof(ST, M)
+#endif
 #endif
 
 typedef signed long intptr_t;
 typedef unsigned long uintptr_t;
 typedef intptr_t ptrdiff_t;
 
-typedef unsigned long size_t;
+#include <size_t.h>
 
 #ifndef __cplusplus
 typedef unsigned short wchar_t;

@@ -4,6 +4,7 @@
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma name_mangling off
+#ifdef __MWERKS__
 extern void CPackFile_1__9CPackFileFPc(void *);
 extern int GetPackageType__9CPackFileFPc(void *, char *);
 extern int LoadPackage__9CPackFileFPcPvUi(void *, char *, void *, unsigned int);
@@ -25,6 +26,7 @@ extern int fn_8018F430(void *, void *);
 extern void dtor_801C79C8(void *, int);
 extern void fn_80137EA8(void);
 extern void fn_80137F18(void);
+#endif
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void CPackFile_1__9CPackFileFPc(void *);

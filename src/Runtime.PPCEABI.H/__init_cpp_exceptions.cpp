@@ -13,7 +13,9 @@ static int fragmentID = -2;
 
 static inline char* GetR2(void) {
     register char* temp;
+#ifdef __MWERKS__
     asm { mr temp, r2 }
+#endif
     return temp;
 }
 

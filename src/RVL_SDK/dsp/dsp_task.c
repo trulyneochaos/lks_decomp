@@ -327,7 +327,7 @@ void __DSP_remove_task(DSPTask* task) {
     }
 }
 
-// clang-format off
+#ifdef __MWERKS__ // clang-format off
 DECOMP_FORCEACTIVE(dsp_task_c,
                    "__DSP_add_task() : Added task    : 0x%08X\n");
-// clang-format on
+#endif // clang-format on

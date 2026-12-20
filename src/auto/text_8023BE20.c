@@ -17,11 +17,13 @@ public:
 #pragma cplusplus reset
 
 
+#ifdef __MWERKS__
 extern unsigned long fn_8015371C(void);
 extern int fn_80153EB4(char *, int);
 extern void *fn_8014E8E0(void **, int);
 extern void fn_8014E6F4(void *);
 extern void **lbl_80557800;
+#endif
 #pragma cplusplus on
 #pragma optimize_for_size on
 extern "C" unsigned long fn_8015371C(void);

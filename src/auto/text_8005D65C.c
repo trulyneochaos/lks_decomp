@@ -96,6 +96,9 @@ void fn_8005D65C(char *self)
     fn_80073888(self + 0x1f14, lbl_8045CAD5 + 0x168);
     fn_8016D5B0();
     obj = (char *)fn_80073888(self + 0x1f14, lbl_8045CAD5 + 0x170);
+#ifndef __MWERKS__
+    extern int fn_8008A604(...);
+#endif
     mgr = (char *)fn_8008A604();
     fn_801AD96C(obj);
     fn_802ED490(self + 0x24cc);
@@ -172,7 +175,11 @@ void fn_8005D65C(char *self)
         fn_8014CB54(fn_8014C77C(), 1, 0);
     }
     OSCreateAlarm(alarm);
+#ifdef __MWERKS__
     OSSetPeriodicAlarm(alarm, fn_80059ABC, *(unsigned int *)0x800000f8 >> 2, 0, 0);
+#else
+    OSSetPeriodicAlarm(alarm, (void *)fn_80059ABC, *(unsigned int *)0x800000f8 >> 2, 0, 0);
+#endif
 }
 #pragma cplusplus on
 #pragma name_mangling off

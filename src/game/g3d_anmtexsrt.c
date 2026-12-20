@@ -451,7 +451,9 @@ extern "C" int fn_80306880(unsigned char *self, int matId, unsigned char *anm)
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
 #pragma cplusplus on
+#ifdef __MWERKS__ /* redundant C-linkage redeclaration; clang parses the file as C++ */
 extern "C" int fn_80305BC0(int *self, int index);
+#endif
 extern "C" int fn_80306B80(unsigned char *self, int matId)
 {
   unsigned char *anm;
@@ -777,8 +779,10 @@ int fn_80307738(unsigned char *self, int *res)
 extern void fn_80305D14(unsigned char *self);
 void fn_80305D14(unsigned char *self);
 #pragma cplusplus on
+#ifdef __MWERKS__ /* redundant C-linkage redeclarations; clang parses the file as C++ */
 extern "C" void fn_80305D14(unsigned char *);
 extern "C" char lbl_8048A4CF[];
+#endif
 extern "C" void fn_80307930(unsigned char *self)
 {
     int i;
@@ -1459,7 +1463,9 @@ static inline int IsValidPtr(const void *p)
 #pragma cplusplus on
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_8048A4CF[];
+#ifdef __MWERKS__ /* redundant C-linkage redeclaration; clang parses the file as C++ */
 extern "C" void fn_8032F1E0(void *self, void *r, int i, float f);
+#endif
 #pragma cplusplus reset
 #pragma inline_depth off
 static inline int IsValidPtrIf3(const void *p)

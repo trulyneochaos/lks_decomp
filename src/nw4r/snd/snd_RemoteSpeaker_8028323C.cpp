@@ -30,19 +30,19 @@ done:
         p[4] = 1;
         p[5] = 1;
         *(int*)(p + 8) = 1;
-        WPADControlSpeaker(*(int*)(p + 0x34), 1, fn_802836A0);
+        WPADControlSpeaker(*(int*)(p + 0x34), 1, (void *)fn_802836A0);
         break;
     case 2:
         p[4] = 1;
         p[5] = 1;
         *(int*)(p + 8) = 3;
-        WPADControlSpeaker(*(int*)(p + 0x34), 4, fn_802837DC);
+        WPADControlSpeaker(*(int*)(p + 0x34), 4, (void *)fn_802837DC);
         break;
     case 3:
         p[4] = 1;
         p[5] = 1;
         *(int*)(p + 8) = 5;
-        WPADControlSpeaker(*(int*)(p + 0x34), 0, fn_802838F4);
+        WPADControlSpeaker(*(int*)(p + 0x34), 0, (void *)fn_802838F4);
         break;
     default:
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047BE08, 0x123, (int)lbl_8047BE08 + 0x16);

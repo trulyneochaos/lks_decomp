@@ -55,7 +55,7 @@ typedef u32 OSTick;
 #define OS_CORE_CLOCK 729000000u
 #endif
 #ifndef OS_BUS_CLOCK
-u32 __OSBusClock : 0x800000F8;
+u32 __OSBusClock DECL_ADDRESS(0x800000F8);
 #define OS_BUS_CLOCK __OSBusClock
 #endif
 #ifndef OS_TIMER_CLOCK

@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct Vec3 { float x, y, z; } Vec3;
@@ -19,8 +26,13 @@ static inline void vsub3(float *o, const float *a, const float *b)
 
 static inline void vscale3(float *o, const float *a, float s)
 {
+#ifdef __MWERKS__
     ((v2sf *)o)[0] = ((const v2sf *)a)[0] * (v2sf)s;
     ((v2sf *)o)[1] = ((const v2sf *)a)[1] * (v2sf)s;
+#else
+    ((v2sf *)o)[0] = ((const v2sf *)a)[0] * (v2sf){s, s};
+    ((v2sf *)o)[1] = ((const v2sf *)a)[1] * (v2sf){s, s};
+#endif
 }
 
 static inline void vadd3(float *o, const float *a, const float *b)
@@ -44,8 +56,8 @@ static inline void vst3(float *o, const float *a)
 }
 
 typedef struct Part { unsigned char flag[4]; int delay; float pos[3]; float unk18; float vx, vy, vz; } Part;
-volatile float GXWGFifoPosition : 0xCC008000;
-volatile unsigned char GXWGFifoColor : 0xCC008000;
+volatile float GXWGFifoPosition DECL_ADDRESS(0xCC008000);
+volatile unsigned char GXWGFifoColor DECL_ADDRESS(0xCC008000);
 
 extern void GXSetColorUpdate(int);
 extern void GXSetCullMode(int);

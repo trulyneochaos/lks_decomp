@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 extern unsigned char _speakerVolume;
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
@@ -626,7 +633,7 @@ extern unsigned int SIGetType(int);
 extern int OSRestoreInterrupts(int);
 extern const char *__SIVersion;
 extern int Si_804C87B8[];
-volatile unsigned int __SIRegs_[64] : 0xCD006400;
+volatile unsigned int __SIRegs_[64] DECL_ADDRESS(0xCD006400);
 extern unsigned int Type_804C87D0[4];
 extern long long TypeTime_8050D630[4];
 extern void GetTypeCallback(int chan, unsigned int type);
@@ -892,7 +899,7 @@ int AlarmHandler(void *p)
     int *entry = &Packet_8050D590[index][0];
     if (*entry == -1)
         return 0;
-    if (!__SITransfer(entry[1], entry[2], entry[3], entry[4], entry[5]))
+    if (!((int (*)())__SITransfer)(entry[1], entry[2], entry[3], entry[4], entry[5]))
         return 0;
     *entry = -1;
     return 1;
@@ -1335,7 +1342,7 @@ extern unsigned char __DBEXIInputFlag;
 extern void __DBEXIInit(void);
 void __DBMtrHandler(void);
 
-volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
+volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
 void __DBIntrHandler(int chan, void* ctx);
 
 #pragma push

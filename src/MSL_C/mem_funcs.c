@@ -1,9 +1,16 @@
 #include "mem_funcs.h"
 
+#ifdef __MWERKS__
 #define srcCharPtr	((unsigned char*)pSrc)
 #define destCharPtr	((unsigned char*)pDest)
 #define srcLongPtr	((unsigned long*)pSrc)
 #define destLongPtr	((unsigned long*)pDest)
+#else
+#define srcCharPtr	(*(unsigned char**)&pSrc)
+#define destCharPtr	(*(unsigned char**)&pDest)
+#define srcLongPtr	(*(unsigned long**)&pSrc)
+#define destLongPtr	(*(unsigned long**)&pDest)
+#endif
 
 void __copy_longs_aligned(void *pDest, const void *pSrc, unsigned long len) {
     unsigned long i = (-(unsigned long)pDest) & 3;

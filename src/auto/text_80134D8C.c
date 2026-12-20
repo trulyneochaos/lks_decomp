@@ -1,12 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifdef __MWERKS__
 extern int fn_80139D90(void *);
 extern int fn_800733DC(unsigned long, void *);
+#endif
 extern void *__alloca(unsigned int);
+#ifdef __MWERKS__
 extern void OSReport(const char *, ...);
 extern int lbl_805577A8;
 extern char lbl_80466F28[];
+#endif
 #pragma cplusplus on
 extern "C" int fn_80139D90(void *);
 extern "C" int fn_800733DC(unsigned long, void *);

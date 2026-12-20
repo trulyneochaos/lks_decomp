@@ -2,10 +2,17 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" {
+#ifdef __MWERKS__
 unsigned char lbl_8048C1C8[];
 unsigned char lbl_8048C6B0[];
 unsigned char lbl_8048C690[];
 unsigned char lbl_8048BC48[];
+#else
+extern unsigned char lbl_8048C1C8[];
+extern unsigned char lbl_8048C6B0[];
+extern unsigned char lbl_8048C690[];
+extern unsigned char lbl_8048BC48[];
+#endif
 }
 
 extern "C" int fn_8031C4B8(void *self, void **p)

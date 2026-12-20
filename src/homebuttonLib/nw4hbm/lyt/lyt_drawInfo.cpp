@@ -1,4 +1,7 @@
 #pragma cplusplus off
+#ifndef __MWERKS__
+void *memset(void *, int, unsigned long); /* implicitly declared under MWCC */
+#endif
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -365,7 +368,11 @@ extern "C" void fn_80442C68(DispatchObject *object);
 #pragma cplusplus on
 extern "C" void fn_80442C7C(char *self);
 
+#ifdef __MWERKS__
 extern "C" void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
+#else
+void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
+#endif
 extern "C" void fn_80442CF4(char *self, void *node);
 #pragma cplusplus reset
 
@@ -373,7 +380,11 @@ extern "C" void fn_80442CF4(char *self, void *node);
 void* fn_80442D28(char* p);
 
 #pragma cplusplus on
+#ifdef __MWERKS__
 extern "C" void* fn_8043D68C(char* p);
+#else
+void* fn_8043D68C(char* p);
+#endif
 extern "C" void fn_80442D30(DispatchObject* self, int a, int b);
 #pragma cplusplus reset
 
@@ -427,7 +438,11 @@ static int mod3(int v)
     return v % 3;
 }
 
+#ifdef __MWERKS__
 extern "C" long long fn_80443CE8(void *self);
+#else
+long long fn_80443CE8(void *self);
+#endif
 
 #pragma cplusplus on
 class VChild {

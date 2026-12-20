@@ -94,7 +94,11 @@ void fn_80118F60(char *self)
                     *(u8 *)(self + 0xafc) = 0;
                     fn_802529F8(self, 0x12);
                     *(u8 *)(self + 0x374) = 1;
+#ifdef __MWERKS__
                     o = fn_800AEE70();
+#else
+                    o = (char *)fn_800AEE70();
+#endif
                     for (i = 0; i < *(s8 *)(self + 0xc09); i++) {
                         void *h = fn_800B3CE4(o, *(int *)(self + 0xc0c + i * 4));
                         if (h != 0)
@@ -104,7 +108,11 @@ void fn_80118F60(char *self)
             }
             break;
         case 0xc8:
+#ifdef __MWERKS__
             o = fn_800AEE70();
+#else
+            o = (char *)fn_800AEE70();
+#endif
             switch (*(u8 *)(self + 0xafc)) {
             case 0:
                 sub18F60(self, *(u8 *)(self + 0xec5) + 1, *(s8 *)(self + 0xec6));

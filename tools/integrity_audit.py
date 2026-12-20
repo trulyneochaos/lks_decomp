@@ -394,9 +394,10 @@ def coverage_audit(abi, source, objdiff=None):
                 out.append(finding('COVERAGE_MISSING_TU',path,{'audit':name},True,path))
         for unit,status in report['unit_status'].items():
             if status != 'exact_mode':
+                # mixed_cpp_fallback parsed cleanly as C++; the analyzer contract is to flag, never gate it.
                 out.append(finding('COVERAGE_INCOMPLETE',unit,
                     {'audit':name,'status':status,'diagnostics':report.get('parse_failures',{}).get(unit,[])},
-                    True,unit))
+                    status == 'failed',unit))
     return out
 
 

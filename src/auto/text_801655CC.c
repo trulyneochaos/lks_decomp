@@ -8,7 +8,11 @@ extern void *fn_80165650(void *, void *, int);
 extern void fn_80165508(void *, unsigned int, void *);
 
 #pragma cplusplus on
+#ifdef __MWERKS__
 #include "src/auto/virtual_80165414.h"
+#else
+#include "virtual_80165414.h"
+#endif
 
 extern "C" int fn_801655CC(void *a, void *b, unsigned int c, void **d)
 {

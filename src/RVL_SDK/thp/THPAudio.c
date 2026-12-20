@@ -119,7 +119,10 @@ u32 THPAudioDecode(s16 *audioBuffer, u8 *audioFrame, s32 flag) {
     return header->sampleSize;
 }
 
-static s32 __THPAudioGetNewSample(THPAudioDecodeInfo* info) {
+#ifdef __MWERKS__
+static
+#endif
+s32 __THPAudioGetNewSample(THPAudioDecodeInfo* info) {
     s32 sample;
   
     if (!(info->offsetNibbles & 0x0f)) {
@@ -141,7 +144,10 @@ static s32 __THPAudioGetNewSample(THPAudioDecodeInfo* info) {
     return sample;
 }
 
-static void __THPAudioInitialize(THPAudioDecodeInfo* info, u8* ptr) {
+#ifdef __MWERKS__
+static
+#endif
+void __THPAudioInitialize(THPAudioDecodeInfo* info, u8* ptr) {
     info->encodeData = ptr;
     info->offsetNibbles = 2;
     info->predictor = (u8)((*(info->encodeData) & 0x70) >> 4);

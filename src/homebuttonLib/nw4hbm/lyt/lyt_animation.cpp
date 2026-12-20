@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 #pragma cplusplus off
 extern unsigned char _speakerVolume;
 
@@ -823,7 +830,11 @@ extern void __mtsrr0(unsigned int);
 #pragma inline on
 void TRKExceptionHandler(unsigned short exceptionID);
 
+#ifdef __MWERKS__
 unsigned char gTRKState[];
+#else
+extern unsigned char gTRKState[];
+#endif
 extern void TRKPostInterruptEvent(void);
 void TRKInterruptHandlerEnableInterrupts(void);
 
@@ -979,7 +990,7 @@ extern unsigned char __DBEXIInputFlag;
 extern void __DBEXIInit(void);
 void __DBMtrHandler(void);
 
-volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
+volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
 void __DBIntrHandler(int chan, void* ctx);
 
 #pragma push
@@ -1258,7 +1269,7 @@ static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
     if (!out) {
         result = -4;
     } else {
-        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        unsigned int *packet = (unsigned int *)iosAllocAligned(hid_8055727C, 0x40, 0x20);
         *out = packet;
         if (!packet) {
             result = -22;
@@ -2054,7 +2065,7 @@ void btm_init(void);
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
 void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
+    unsigned char *idx = (unsigned char *)idxp;
     int i;
     unsigned char *p;
     if (flags & 4) {
@@ -3081,9 +3092,11 @@ extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
 #pragma push
 #pragma cplusplus on
+#ifdef __MWERKS__
 extern "C" int MEMAllocFromAllocator(void *, int);
 extern "C" void *fn_800733C4(int);
 extern "C" void fn_80449F84(void *, void *);
+#endif
 extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, GuiComponent8043 *obj);
 #pragma pop
 void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v);

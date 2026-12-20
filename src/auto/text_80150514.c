@@ -7,10 +7,18 @@ int fn_80150514(char *self)
     int m = *(short *)(self + 0x18a);
 
     if (v == m)
+#ifdef __MWERKS__
         return;
+#else
+        return 0;
+#endif
     v++;
     *(short *)(self + 0x188) = v;
     if ((short)v < 0x20)
+#ifdef __MWERKS__
         return;
+#else
+        return 0;
+#endif
     *(short *)(self + 0x188) = 0;
 }

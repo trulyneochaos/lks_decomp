@@ -38,7 +38,11 @@ void fn_802C63EC(void *param_1)
     iVar1 = (Game *)fn_80059AB4();
     args.b8 = 0;
     args.h_a = *(short *)((int)param_1 + 0x40);
+#ifdef __MWERKS__
     fn_80090110((char *)iVar1 + 0x1684, &fn_802C60BC, &args);
+#else
+    fn_80090110((char *)iVar1 + 0x1684, (void *)&fn_802C60BC, &args);
+#endif
     if (args.b8 == 0 && param_1 != 0 && *(char *)((char *)iVar1 + 0x16b8) != 0) {
         dest = (void *)fn_800733DC(0x100, (char *)iVar1 + 0x1694);
         if (dest != 0) {

@@ -13,7 +13,9 @@ extern int sprintf(char *str, const char *fmt, ...);
 extern void OSReport(const char *fmt, ...);
 extern void *fn_800651A8(void);
 extern void *fn_800FFBE0(void *self, int id);
+#ifdef __MWERKS__
 extern void *fn_801009C0(void *p);
+#endif
 extern int fn_8007F5C0(void *p, void *out, int arg);
 extern int fn_80181410(void *p, float *v);
 extern void *fn_801009C0();

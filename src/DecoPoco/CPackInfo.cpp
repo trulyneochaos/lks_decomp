@@ -1,4 +1,4 @@
-#include "DecoPoco\CPackInfo.hpp"
+#include "DecoPoco/CPackInfo.hpp"
 #include <string.h>
 CPackInfo::CPackInfo()
 {

@@ -396,7 +396,7 @@ void fn_80272EC8(char *param_1)
         AXRegisterAuxACallback(0, 0);
         AXRegisterAuxBCallback(0, 0);
         AXRegisterAuxCCallback(0, 0);
-        handle = AXRegisterCallback(fn_8027392C);
+        handle = AXRegisterCallback((void *)fn_8027392C);
         *(void **)(param_1 + 0x14) = handle;
         *(unsigned char *)(param_1 + 0x18) = 1;
         OSRestoreInterrupts(saved);
@@ -643,7 +643,7 @@ void AxManager::AiDmaCallbackFunc()
 
     if (!lbl_80557AA0) {
         fn_80272834((AxMgr *)lbl_804DF8D0);
-        __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
     q = lbl_804DF8D0;

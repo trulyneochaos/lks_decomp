@@ -2,10 +2,14 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
+#ifdef __MWERKS__
 extern int lbl_80557BB0;
 extern int fn_800733DC(int, int);
+#endif
+#ifdef __MWERKS__
 #pragma cplusplus on
 extern "C" int fn_800733DC(int, int);
+#endif
 #pragma cplusplus on
 extern "C" int lbl_80557BB0;
 extern "C" void *fn_800733DC(unsigned long, void *);

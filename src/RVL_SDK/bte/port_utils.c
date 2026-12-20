@@ -60,7 +60,10 @@ static tPORT_STATE const default_port_pars = {PORT_BAUD_RATE_9600, PORT_8_BITS, 
  * functions
  */
 
-static tPORT* port_allocate_port(UINT8 dlci, BD_ADDR bd_addr) {
+#ifdef __MWERKS__
+static
+#endif
+tPORT* port_allocate_port(UINT8 dlci, BD_ADDR bd_addr) {
     tPORT* p_port = rfc_cb.port.port;
     UINT8 xx;
     UINT8 yy;
@@ -90,7 +93,10 @@ static tPORT* port_allocate_port(UINT8 dlci, BD_ADDR bd_addr) {
     return NULL;
 }
 
-static void port_set_defaults(tPORT* p_port) {
+#ifdef __MWERKS__
+static
+#endif
+void port_set_defaults(tPORT* p_port) {
     p_port->ev_mask = 0;
     p_port->p_callback = NULL;
     p_port->port_ctrl = 0;
@@ -172,7 +178,10 @@ void port_release_port(tPORT* p_port) {
     }
 }
 
-static tRFC_MCB* port_find_mcb(BD_ADDR bd_addr) {
+#ifdef __MWERKS__
+static
+#endif
+tRFC_MCB* port_find_mcb(BD_ADDR bd_addr) {
     int i;
 
     for (i = 0; i < MAX_BD_CONNECTIONS; ++i) {
@@ -225,7 +234,10 @@ tPORT* port_find_dlci_port(UINT8 dlci) {
     return NULL;
 }
 
-static tPORT* port_find_port(UINT8 dlci, BD_ADDR bd_addr) {
+#ifdef __MWERKS__
+static
+#endif
+tPORT* port_find_port(UINT8 dlci, BD_ADDR bd_addr) {
     UINT16 i;
     tPORT* p_port;
 

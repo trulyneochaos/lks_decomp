@@ -1,15 +1,3 @@
-#ifndef DECL_WEAK
-#define DECL_WEAK __declspec(weak)
-#endif
-#ifndef DECL_ADDRESS
-#define DECL_ADDRESS(addr) : (addr)
-#endif
-#ifndef FLEXIBLE_ARRAY
-#define FLEXIBLE_ARRAY(NAME) NAME[]
-#endif
-#ifndef DECL_HW_REGS
-#define DECL_HW_REGS(NAME) FLEXIBLE_ARRAY(NAME##_HW_REGS)
-#endif
 /**
  * For more details, see:
  * https://www.gc-forever.com/yagcd/chap4.html#sec4
@@ -62,7 +50,7 @@ typedef struct OSExecParams OSExecParams;
 #ifndef OS_DEF_HW_REG
 #define OS_DEF_HW_REG(type, name, addr)                                        \
     /* Memory-mapped value for direct access */                                \
-    type OS_##name : (addr);
+    type OS_##name DECL_ADDRESS(addr);
 #endif
 
 typedef enum  {

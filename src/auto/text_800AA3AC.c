@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -6,8 +13,8 @@ extern void GXBegin(int, int, int);
 extern double lbl_805593A8, lbl_805593A0;
 extern float lbl_805593B0, lbl_8055935C, lbl_80559378, lbl_80559374, lbl_805593B4, lbl_805593B8, lbl_80559350, lbl_80559354;
 extern double lbl_80559368;
-extern volatile float fifoF : 0xCC008000;
-extern volatile unsigned int fifoI : 0xCC008000;
+extern volatile float fifoF DECL_ADDRESS(0xCC008000);
+extern volatile unsigned int fifoI DECL_ADDRESS(0xCC008000);
 void fn_800AA3AC(volatile unsigned char *self, unsigned char alpha)
 {
     volatile float pos[4], uv[4];

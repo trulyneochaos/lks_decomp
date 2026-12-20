@@ -18,12 +18,12 @@ void fn_8044CB5C(void)
 {
     if (lbl_80554270[0] == 0) {
         fn_8044A9A0(lbl_80554268);
-        __register_global_object(lbl_80554268, fn_8044A9B0, lbl_80554250);
+        __register_global_object(lbl_80554268, (void *)fn_8044A9B0, lbl_80554250);
         lbl_80554270[0] = 1;
     }
     if (lbl_80554271[0] == 0) {
         fn_8044AD88(lbl_8055426C);
-        __register_global_object(lbl_8055426C, fn_8044AD98, lbl_8055425C);
+        __register_global_object(lbl_8055426C, (void *)fn_8044AD98, lbl_8055425C);
         lbl_80554271[0] = 1;
     }
 }

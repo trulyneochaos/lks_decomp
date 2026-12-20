@@ -207,9 +207,13 @@ void HBMSYNMidiInput(char* p, unsigned char* s)
 }
 
 #pragma dont_inline on
+#ifdef __MWERKS__
 void HBMSYNSetMasterVolume(entry, value)
 unsigned char *entry;
 unsigned int value;
+#else
+void HBMSYNSetMasterVolume(unsigned char *entry, unsigned int value)
+#endif
 {
     *(unsigned int *)(entry + 0x68) = value << 16;
 }

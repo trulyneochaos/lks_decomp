@@ -36,6 +36,7 @@ MTX33* MTX33Identity(register MTX33* pOut) {
     register f32 one = 1.0f;
     register f32 oneZero;
 
+#ifdef __MWERKS__
     asm {
         psq_st zero, 8(pOut), 0, 0
         ps_merge00 oneZero, one, zero
@@ -44,6 +45,7 @@ MTX33* MTX33Identity(register MTX33* pOut) {
         psq_st oneZero, 16(pOut), 0, 0
         stfs one, 32(pOut)
     }
+#endif
     return pOut;
 }
 
@@ -56,6 +58,7 @@ MTX33* MTX34ToMTX33(register MTX33* pOut, register const MTX34* pM) {
     register f32 row2a;
     register f32 row2b;
 
+#ifdef __MWERKS__
     asm {
         psq_l row0a, 0(pM), 0, 0
         psq_l row0b, 8(pM), 0, 0
@@ -70,6 +73,7 @@ MTX33* MTX34ToMTX33(register MTX33* pOut, register const MTX34* pM) {
         psq_st row2a, 24(pOut), 0, 0
         psq_st row2b, 32(pOut), 1, 0
     }
+#endif
     return pOut;
 }
 
@@ -77,6 +81,7 @@ MTX33* MTX34ToMTX33(register MTX33* pOut, register const MTX34* pM) {
 MTX34* MTX34Zero(register MTX34* pOut) {
     register f32 zero = 0.0f;
 
+#ifdef __MWERKS__
     asm {
         psq_st zero, 0(pOut), 0, 0
         psq_st zero, 8(pOut), 0, 0
@@ -85,6 +90,7 @@ MTX34* MTX34Zero(register MTX34* pOut) {
         psq_st zero, 32(pOut), 0, 0
         psq_st zero, 40(pOut), 0, 0
     }
+#endif
     return pOut;
 }
 
@@ -99,6 +105,7 @@ MTX34* MTX34Scale(register MTX34* pOut, register const MTX34* pM, register const
     register f32 row2a;
     register f32 row2b;
 
+#ifdef __MWERKS__
     asm {
         psq_l xy, 0(pS), 0, 0
         psq_l row0a, 0(pM), 0, 0
@@ -121,6 +128,7 @@ MTX34* MTX34Scale(register MTX34* pOut, register const MTX34* pM, register const
         psq_st row2a, 32(pOut), 0, 0
         psq_st row2b, 40(pOut), 0, 0
     }
+#endif
     return pOut;
 }
 
@@ -138,6 +146,7 @@ MTX34* MTX34Trans(register MTX34* pOut, register const MTX34* pM, register const
     register f32 sum;
     register f32 trans;
 
+#ifdef __MWERKS__
     asm {
         psq_l row0a, 0(pM), 0, 0
         psq_l xy, 0(pT), 0, 0
@@ -166,6 +175,7 @@ MTX34* MTX34Trans(register MTX34* pOut, register const MTX34* pM, register const
         psq_st row2a, 32(pOut), 0, 0
         psq_st trans, 44(pOut), 1, 0
     }
+#endif
     return pOut;
 }
 
@@ -191,6 +201,7 @@ MTX34* MTX34RotXYZFIdx(register MTX34* pOut, register f32 fx, register f32 fy, r
     register const SinCosSample* pSampleXZ;
     register const SinCosSample* pSampleY;
 
+#ifdef __MWERKS__
     asm {
         psq_lx f0, 0, pCircle, 0, 0
         ps_merge00 f6, fx, fy
@@ -284,6 +295,7 @@ MTX34* MTX34RotXYZFIdx(register MTX34* pOut, register f32 fx, register f32 fy, r
         ps_muls1 f6, f0, f1
         psq_st f6, 36(pOut), 0, 0
     }
+#endif
     return pOut;
 }
 #pragma pop
@@ -297,6 +309,7 @@ MTX34* MTX33ToMTX34(register MTX34* pOut, register const MTX33* pM) {
     register f32 row1b;
     register f32 row2b;
 
+#ifdef __MWERKS__
     asm {
         psq_l row0a, 0(pM), 0, 0
         psq_l row1a, 12(pM), 0, 0
@@ -311,6 +324,7 @@ MTX34* MTX33ToMTX34(register MTX34* pOut, register const MTX33* pM) {
         stfs row1b, 24(pOut)
         stfs row2b, 40(pOut)
     }
+#endif
     return pOut;
 }
 
@@ -339,6 +353,7 @@ MTX44* MTX44Identity(register MTX44* pOut) {
     register f32 zeroOne;
     register f32 oneZero;
 
+#ifdef __MWERKS__
     asm {
         psq_st zero, 8(pOut), 0, 0
         ps_merge01 zeroOne, zero, one
@@ -351,6 +366,7 @@ MTX44* MTX44Identity(register MTX44* pOut) {
         psq_st zero, 48(pOut), 0, 0
         psq_st zeroOne, 56(pOut), 0, 0
     }
+#endif
     return pOut;
 }
 
@@ -365,6 +381,7 @@ MTX44* MTX44Copy(register MTX44* pOut, register const MTX44* pM) {
     register f32 v6;
     register f32 v7;
 
+#ifdef __MWERKS__
     asm {
         psq_l v0, 0(pM), 0, 0
         psq_l v1, 8(pM), 0, 0
@@ -383,6 +400,7 @@ MTX44* MTX44Copy(register MTX44* pOut, register const MTX44* pM) {
         psq_st v6, 48(pOut), 0, 0
         psq_st v7, 56(pOut), 0, 0
     }
+#endif
     return pOut;
 }
 

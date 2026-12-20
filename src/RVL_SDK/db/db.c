@@ -20,6 +20,7 @@ void __DBExceptionDestinationAux(void) {
     PPCHalt();
 }
 
+#ifdef __MWERKS__
 asm void __DBExceptionDestination(void){
     // clang-format off
     nofralloc
@@ -32,6 +33,9 @@ asm void __DBExceptionDestination(void){
     b __DBExceptionDestinationAux
     // clang-format on
 }
+#else
+void __DBExceptionDestination(void);
+#endif
 
 BOOL __DBIsExceptionMarked(u8 exc) {
     return __DBInterface->exceptionMask & (1 << exc);

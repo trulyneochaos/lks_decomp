@@ -6,6 +6,14 @@
 #define K1 0x80808080
 #define K2 0xfefefeff
 
+#ifdef __MWERKS__
+#define MSL_PREINC_INT_PTR(x) ++((int*)(x))
+#define MSL_PREDEC_INT_PTR(x) --((int*)(x))
+#else
+#define MSL_PREINC_INT_PTR(x) ((int*)((x) = (void*)((int*)(x) + 1)))
+#define MSL_PREDEC_INT_PTR(x) ((int*)((x) = (void*)((int*)(x) - 1)))
+#endif
+
 char* strcpy(char *dst, const char *src) {
     register unsigned char *destb, *fromb;
     register unsigned int w, t, align;
@@ -45,11 +53,11 @@ char* strcpy(char *dst, const char *src) {
         goto bytecopy;
     }
 
-    --((int*)(destb));
+    MSL_PREDEC_INT_PTR(destb);
 
     do {
-        *(++((int*)(destb))) = w;
-        w = *(++((int*)(fromb)));
+        *(MSL_PREINC_INT_PTR(destb)) = w;
+        w = *(MSL_PREINC_INT_PTR(fromb));
         t = w + k2;
         t &= ~w;
         t &= k1;
@@ -60,7 +68,7 @@ char* strcpy(char *dst, const char *src) {
     } while(1);
 
     adjust:
-        ++((int*)(destb));
+        MSL_PREINC_INT_PTR(destb);
     bytecopy:
         if ((*destb = *fromb) == 0) {
             return dst;
@@ -173,8 +181,8 @@ int strcmp(const char *str1, const char *str2) {
         goto adjust;
     }
     while(l1 == r1) {
-        l1 = *(++((int*)(left)));
-        r1 = *(++((int*)(right)));
+        l1 = *(MSL_PREINC_INT_PTR(left));
+        r1 = *(MSL_PREINC_INT_PTR(right));
         x = l1 + k2;
         if (x & k1) {
             goto adjust;

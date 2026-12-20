@@ -5,6 +5,7 @@
 
 #include <revolution/types.h>
 
+#ifdef __MWERKS__
 asm void TRK_flush_cache(u32, int) {
     // clang-format off
     nofralloc
@@ -28,3 +29,6 @@ loop:
     blr
     // clang-format on
 }
+#else
+void TRK_flush_cache(u32, int);
+#endif

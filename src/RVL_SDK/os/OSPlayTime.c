@@ -153,7 +153,10 @@ out:
     return rv == 0 ? TRUE : FALSE;
 }
 
-static BOOL __OSWriteExpiredFlagIfSet(void) {
+#ifdef __MWERKS__
+static
+#endif
+BOOL __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag) {
         return __OSWriteExpiredFlag();
     }

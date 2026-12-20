@@ -66,7 +66,7 @@ void fn_8044CEA0(void (*callback)(void));
 Tbl4890 *lbl_804D4890_tbl;
 void fn_8044CC00(void *pp)
 {
-    char *p = pp;
+    char *p = (char *)pp;
     int i = *(int *)(p + 0x10);
     int j = 0x7f - i;
     Tbl4890 *tbl = (Tbl4890 *)lbl_804D4890;

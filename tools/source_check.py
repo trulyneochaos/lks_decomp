@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 from clang import cindex as cx
-from abi_check import command, relative, FUNCTIONS
+from abi_check import command, relative, switches_to_cpp, FUNCTIONS
 
 F, T = cx.CursorKind, cx.TypeKind
 SCHEMA = 1
@@ -327,7 +327,7 @@ def inspect(entry):
         idx = cx.Index.create()
         tu = idx.parse(str(path), args=args)
         errors = [str(d).replace(str(root) + '/', '') for d in tu.diagnostics if d.severity >= 3]
-        if errors and language == 'c' and re.search(r'^\s*#\s*pragma\s+cplusplus\s+on\b', path.read_text(errors='replace'), re.M):
+        if errors and language == 'c' and switches_to_cpp(path, tu):
             retry, _ = command(entry, cpp_retry=True)
             alt = idx.parse(str(path), args=retry)
             if not any(d.severity >= 3 for d in alt.diagnostics):

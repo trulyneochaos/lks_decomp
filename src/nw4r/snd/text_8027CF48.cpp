@@ -29,7 +29,7 @@ void *fn_8027CF48(void)
         *(int *)(lbl_804DFA44 + 0x0) = 0;
         *(char **)(lbl_804DFA44 + 0x4) = self;
         *(char **)(lbl_804DFA44 + 0x8) = self;
-        __register_global_object(lbl_804DFA44, fn_8027D014, lbl_804DFA38);
+        __register_global_object(lbl_804DFA44, (void *)fn_8027D014, lbl_804DFA38);
         lbl_80557AC0 = 1;
     }
     OSRestoreInterrupts(*(int *)lock);

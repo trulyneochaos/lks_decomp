@@ -72,7 +72,11 @@ extern "C" void fn_80121A14(void *a, void *b, void *c, void *d)
                 continue;
             obj->r0();
             fn_8012D73C(r, &pos);
+#ifdef __MWERKS__
             *(unsigned short *)((char *)fn_8012D790(r) + 8) = (unsigned short)d;
+#else
+            *(unsigned short *)((char *)fn_8012D790(r) + 8) = (unsigned short)(unsigned long)d;
+#endif
         }
     }
 }

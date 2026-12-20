@@ -1,3 +1,8 @@
+#ifndef __MWERKS__
+extern "C" {
+float __fabsf(float);
+}
+#endif
 // g3d_transform.cpp: native C++ (nw4r::g3d::detail matrix helpers).
 
 typedef float __attribute__((vector_size(16), aligned(16))) vec4f;

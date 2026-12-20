@@ -11,7 +11,11 @@ extern "C" char lbl_804972DC[];
 extern "C" void fn_8010F7B8(void *);
 extern "C" void fn_8005A4FC(void *);
 extern "C" void dtor_8005A0FC(void *);
+#ifdef __MWERKS__
 extern "C" void __construct_array(void *, void *, void *, unsigned, unsigned);
+#else
+extern "C" void __construct_array(void *, void (*)(void *), void (*)(void *), unsigned, unsigned);
+#endif
 extern "C" void fn_8008FCF0(void *);
 extern "C" void dtor_8005A15C(void *);
 extern "C" void fn_8009FE58(void *);

@@ -23,7 +23,11 @@ int fn_80204C28(int *self, void *arg)
         idx = self[3];
     } else {
         const char *names[4];
+#ifdef __MWERKS__
         __builtin_memcpy(names, lbl_80473A48, sizeof(names));
+#else
+        __builtin_memcpy(names, &lbl_80473A48, sizeof(names));
+#endif
         sprintf(buf, lbl_8049D6D8, names[self[2]]);
         if (lbl_805575D8) lbl_805575D8(lbl_805575DC, buf);
         OSReport(lbl_8049D6C8, buf);

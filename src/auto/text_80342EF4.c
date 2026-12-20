@@ -1,10 +1,17 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef union { u8 u8; u16 u16; u32 u32; float f32; } PPCWGPipe;
-volatile PPCWGPipe GXWGFifo : 0xCC008000;
+volatile PPCWGPipe GXWGFifo DECL_ADDRESS(0xCC008000);
 typedef float Mtx[3][4];
 typedef float Vec[3];
 typedef struct { u32 dummy[8]; } GXTexObj;

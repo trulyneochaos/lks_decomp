@@ -131,6 +131,9 @@ void fn_800B7248(void *self, int flag)
             }
         }
     }
+#ifndef __MWERKS__
+    extern void qsort(...);
+#endif
     qsort(list, resCount, 6, (void *)fn_800B6BD0);
     if (resCount != 0) {
         void *pick = list[fn_8012EDDC() % (unsigned)resCount];

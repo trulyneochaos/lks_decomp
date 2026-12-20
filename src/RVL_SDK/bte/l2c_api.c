@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 extern unsigned char _speakerVolume;
 
 typedef struct L2cInitCcb { unsigned char x0[8]; struct L2cInitCcb *p_next_ccb; unsigned char x1[0x70]; } L2cInitCcb;
@@ -945,7 +952,7 @@ extern unsigned char __DBEXIInputFlag;
 extern void __DBEXIInit(void);
 void __DBMtrHandler(void);
 
-volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
+volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
 void __DBIntrHandler(int chan, void* ctx);
 
 #pragma push

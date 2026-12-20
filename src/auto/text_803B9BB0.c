@@ -541,81 +541,110 @@ struct RenderModeObj {
 static inline unsigned int rdMSR(void)
 {
     register unsigned int v;
+#ifdef __MWERKS__
     asm { mfmsr v }
+#endif
     return v;
 }
 
 static inline void wrMSR(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtmsr v }
+#endif
 }
 
 static inline unsigned int rdHID0(void)
 {
     register unsigned int v;
+#ifdef __MWERKS__
     asm { mfspr v, HID0 }
+#endif
     return v;
 }
 
 static inline void wrHID0(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr HID0, v }
+#endif
 }
 
 static inline unsigned int rdL2CR(void)
 {
     register unsigned int v;
+#ifdef __MWERKS__
     asm { mfspr v, L2CR }
+#endif
     return v;
 }
 
 static inline void wrL2CR(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr L2CR, v }
+#endif
 }
 
 static inline void wrDEC(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtdec v }
+#endif
 }
 
 static inline void wrMMCR0(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr MMCR0, v }
+#endif
 }
 
 static inline void wrMMCR1(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr MMCR1, v }
+#endif
 }
 
 static inline void wrPMC1(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr PMC1, v }
+#endif
 }
 
 static inline void wrPMC2(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr PMC2, v }
+#endif
 }
 
 static inline void wrPMC3(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr PMC3, v }
+#endif
 }
 
 static inline void wrPMC4(register unsigned int v)
 {
+#ifdef __MWERKS__
     asm { mtspr PMC4, v }
+#endif
 }
 
 static inline void doSyscall(void)
 {
+#ifdef __MWERKS__
     asm { sc }
+#endif
 }
 
 static inline void haltLoop(void)
 {
+#ifdef __MWERKS__
     asm volatile {
         sync
     waitloop:
@@ -624,21 +653,25 @@ static inline void haltLoop(void)
         nop
         b waitloop
     }
+#endif
 }
 
 static inline unsigned int rdFPSCR(void)
 {
     double t[2];
+#ifdef __MWERKS__
     asm {
         mffs f31
         stfd f31, t
     }
+#endif
     return ((unsigned int*)&t)[1];
 }
 
 static inline void wrFPSCR(register unsigned int val)
 {
     double t[2];
+#ifdef __MWERKS__
     asm {
         li r4, 0
         stw val, t+4
@@ -646,12 +679,15 @@ static inline void wrFPSCR(register unsigned int val)
         lfd f31, t
         mtfsf 255, f31
     }
+#endif
 }
 
 static inline unsigned int rdHID2(void)
 {
     register unsigned int v;
+#ifdef __MWERKS__
     asm { mfspr v, 920 }
+#endif
     return v;
 }
 

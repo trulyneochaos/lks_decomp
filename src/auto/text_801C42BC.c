@@ -6,10 +6,18 @@ extern "C" void fn_801C1E50(void *);
 extern "C" void *fn_801C7C0C(void);
 extern "C" void fn_801C7E7C(char *);
 extern "C" void fn_801C9258(void *, void *);
+#ifdef __MWERKS__
 extern "C" void fn_801C91DC(void *, int, void *);
+#else
+extern "C" void fn_801C91DC(void *, int, void (*)(void));
+#endif
 extern "C" void fn_801C2F60(void *, void *);
 extern "C" void fn_801C9578(void *, void *);
+#ifdef __MWERKS__
 extern "C" void fn_801C92F0(void *, int, void *);
+#else
+extern "C" void fn_801C92F0(void *, int, void (*)(void));
+#endif
 extern "C" void fn_801C2F68(void *, void *);
 extern "C" void fn_802D0680(void *, void *);
 extern "C" void fn_802F2954(void *);

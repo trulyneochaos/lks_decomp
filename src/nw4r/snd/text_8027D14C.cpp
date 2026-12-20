@@ -35,7 +35,7 @@ static inline void ListCleanup8027D14C(void)
         *(void **)lbl_804DFA44 = 0;
         list->next = (ListHead *)(lbl_804DFA44 + 0x4);
         list->end = (ListHead *)(lbl_804DFA44 + 0x4);
-        __register_global_object(lbl_804DFA44, fn_8027D014, lbl_804DFA38);
+        __register_global_object(lbl_804DFA44, (void *)fn_8027D014, lbl_804DFA38);
         lbl_80557AC0 = 1;
     }
 }
@@ -53,7 +53,7 @@ static inline void ListInit(void)
         *(void **)lbl_804DFA44 = 0;
         list->next = (ListHead *)(lbl_804DFA44 + 0x4);
         list->end = (ListHead *)(lbl_804DFA44 + 0x4);
-        __register_global_object(lbl_804DFA44, fn_8027D014, lbl_804DFA38);
+        __register_global_object(lbl_804DFA44, (void *)fn_8027D014, lbl_804DFA38);
         lbl_80557AC0 = 1;
     }
     OSRestoreInterrupts(level);

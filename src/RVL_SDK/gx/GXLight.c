@@ -193,6 +193,7 @@ void GXInitLightColor(GXLightObj* light, GXColor color) {
 }
 
 // TODO(kiwi) This inline is fake, and also is a fake match (r6 hardcoded)
+#ifdef __MWERKS__
 inline void WriteLightObj(register volatile void* dst,
                           register const GXLightObjImpl* src) {
     register u32 color;
@@ -221,6 +222,10 @@ inline void WriteLightObj(register volatile void* dst,
         psq_st ps_5, 0(dst), 0, 0
     )
 }
+#else
+inline void WriteLightObj(volatile void* dst,
+                          const GXLightObjImpl* src);
+#endif
 
 void GXLoadLightObjImm(const GXLightObj* light, GXLightID id) {
     const GXLightObjImpl* impl;

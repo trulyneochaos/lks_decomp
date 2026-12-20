@@ -1,10 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifdef __MWERKS__
 extern int fn_801145B0(void *);
 extern void *fn_800AEE70(void);
 extern void *fn_800B06E8(void *);
 extern void fn_800EC560(void *, void *);
+#endif
 #pragma cplusplus on
 extern "C" int fn_801145B0(void *);
 extern "C" void *fn_800AEE70(void);

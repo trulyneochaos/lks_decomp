@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 extern unsigned char lbl_805583D2;
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
@@ -1996,7 +2003,7 @@ void fn_803DD510(void)
     }
 }
 
-volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
+volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
 void fn_803DD534(int chan, void* ctx)
 {
     __PIRegs_803DD534[0] = 0x1000;

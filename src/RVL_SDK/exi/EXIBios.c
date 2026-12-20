@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 extern unsigned char _speakerVolume;
 
 // WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
@@ -714,7 +721,7 @@ EXICallback EXISetExiCallback(int chan, EXICallback callback)
 #pragma dont_inline reset
 #pragma scheduling reset
 #pragma scheduling off
-extern volatile unsigned int __EXIRegs[0x10] : 0xCD006800;
+extern volatile unsigned int __EXIRegs[0x10] DECL_ADDRESS(0xCD006800);
 int __EXIProbe(int chan)
 {
     int enabled;
@@ -1214,7 +1221,7 @@ extern unsigned char __DBEXIInputFlag;
 extern void __DBEXIInit(void);
 void __DBMtrHandler(void);
 
-volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
+volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
 void __DBIntrHandler(int chan, void* ctx);
 
 #pragma push

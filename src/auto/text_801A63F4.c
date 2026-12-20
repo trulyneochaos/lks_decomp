@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifdef __MWERKS__
 extern void *fn_8029EF80(void);
 extern void *fn_80169180(void);
 extern void *fn_801A0F0C(void *);
@@ -25,6 +26,7 @@ extern void *fn_8019BAA0(void);
 extern void *fn_8019B69C(void *, int);
 extern void fn_803402B8(void *, void *);
 extern void dtor_8006C7DC(void *, int);
+#endif
 typedef void (*VirtFn)(int *, int);
 typedef void (*VirtFn)(int *p, int x);
 typedef void (*VirtFn2)(int *p);

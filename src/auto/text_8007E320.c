@@ -54,7 +54,9 @@ extern "C" int fn_8007E320(char *self, void *list, char *entry)
     int z1, z2, z3, z4, z5, z6;
     int *p0, *p1, *p2, *p3, *p4, *p5, *p6;
 
+#ifdef __MWERKS__
     __alloca(0);
+#endif
     fn_80086348(buf);
     *(int *)buf = *(int *)(entry + 0xc);
     p0 = (int *)(buf + 4);

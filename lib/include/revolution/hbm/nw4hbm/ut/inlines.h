@@ -2,6 +2,9 @@
 #define NW4HBM_UT_INLINE_FUNCTIONS_H
 
 #include "revolution/types.h"
+#ifndef __MWERKS__
+#include "hbm_compat.h" /* MWCC gets this via -include */
+#endif
 
 namespace nw4hbm {
 namespace ut {

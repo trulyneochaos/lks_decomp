@@ -86,8 +86,13 @@ DSError TRKInitializeTarget() {
     return DS_NoError;
 }
 
+#ifdef __MWERKS__
 #define __dcbi(a, b) asm { dcbi a, b }
 #define __dcbfASM(a, b) asm { dcbf a, b }
+#else
+#define __dcbi(a, b) ((void)(b))
+#define __dcbfASM(a, b) ((void)(b))
+#endif
 
 void TRK__read_aram(__REGISTER int c, __REGISTER u32 p2, void* p3) {
     u32 err;
@@ -208,6 +213,7 @@ void TRK__write_aram(__REGISTER int c, __REGISTER u32 p2, void* p3) {
     }
 }
 
+#ifdef __MWERKS__
 asm void InitMetroTRK() {
     // clang-format off
     nofralloc
@@ -268,7 +274,11 @@ initCommTableSuccess:
 	blr
     // clang-format on
 }
+#else
+void InitMetroTRK();
+#endif
 
+#ifdef __MWERKS__
 asm void InitMetroTRK_BBA() {
     // clang-format off
     nofralloc
@@ -327,3 +337,6 @@ initCommTableSuccess:
 	blr
     // clang-format on
 }
+#else
+void InitMetroTRK_BBA();
+#endif

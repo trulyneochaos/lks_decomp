@@ -28,6 +28,7 @@ extern char lbl_805565B8;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
 extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
 extern int fn_80293054(void **self, void *buffer, unsigned int size);
+#ifdef __MWERKS__
 #pragma cplusplus on
 struct StrmStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -37,6 +38,9 @@ struct StrmStream {
     virtual void vF(); virtual void v10(); virtual void Seek(long, unsigned long);
 };
 #pragma cplusplus reset
+#else
+struct StrmStream { void **vtable; };
+#endif
 typedef struct StrmStream StrmStream;
 typedef struct StrmStream StrmStream;
 typedef struct {

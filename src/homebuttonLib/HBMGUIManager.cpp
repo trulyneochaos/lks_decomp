@@ -1,3 +1,10 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 #pragma cplusplus off
 extern unsigned char _speakerVolume;
 
@@ -822,7 +829,11 @@ extern void __mtsrr0(unsigned int);
 #pragma inline on
 void TRKExceptionHandler(unsigned short exceptionID);
 
+#ifdef __MWERKS__
 unsigned char gTRKState[];
+#else
+extern unsigned char gTRKState[];
+#endif
 extern void TRKPostInterruptEvent(void);
 void TRKInterruptHandlerEnableInterrupts(void);
 
@@ -978,7 +989,7 @@ extern unsigned char __DBEXIInputFlag;
 extern void __DBEXIInit(void);
 void __DBMtrHandler(void);
 
-volatile unsigned int __PIRegs_803DD534[12] : 0xCC003000;
+volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
 void __DBIntrHandler(int chan, void* ctx);
 
 #pragma push
@@ -1257,7 +1268,7 @@ static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
     if (!out) {
         result = -4;
     } else {
-        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
+        unsigned int *packet = (unsigned int *)iosAllocAligned(hid_8055727C, 0x40, 0x20);
         *out = packet;
         if (!packet) {
             result = -22;
@@ -2053,7 +2064,7 @@ void btm_init(void);
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
 void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
+    unsigned char *idx = (unsigned char *)idxp;
     int i;
     unsigned char *p;
     if (flags & 4) {
@@ -3154,9 +3165,11 @@ extern void *fn_800733C4(int);
 extern void fn_80449F84(void *, void *);
 #pragma push
 #pragma cplusplus on
+#ifdef __MWERKS__
 extern "C" int MEMAllocFromAllocator(void *, int);
 extern "C" void *fn_800733C4(int);
 extern "C" void fn_80449F84(void *, void *);
+#endif
 // homebutton::gui::Manager::addComponent(homebutton::gui::Component*)
 extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, GuiComponent8043 *obj)
 {
@@ -3191,7 +3204,7 @@ void fn_804317F8(unsigned char *p, void *obj)
 {
     void **node;
     void *heap;
-    for (node = fn_8044A060(p + 8, 0); node; node = fn_8044A060(p + 8, node)) {
+    for (node = (void **)fn_8044A060(p + 8, 0); node; node = (void **)fn_8044A060(p + 8, node)) {
         if (node[1] == obj)
             break;
     }
@@ -3218,7 +3231,7 @@ unsigned char isTriggerTarger__Q310homebutton3gui9ComponentFv(unsigned char* p)
 // homebutton::gui::Component::onTrig(unsigned long, Vec&)
 void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask, float *position)
 {
-    unsigned char *p = state;
+    unsigned char *p = (unsigned char *)state;
     float *out = (float *)(p + 0xc);
     if (!(mask & *(unsigned int *)(p + 0x1c)))
         return;
@@ -3335,7 +3348,7 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
     unsigned int i;
     unsigned int *entry;
     for (i = 0; i < *(unsigned short *)(self + 0x10); ++i) {
-        entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        entry = (unsigned int *)fn_8044A080(self + 0x18, (unsigned short)i);
         if (entry[0] == key)
             return entry[1];
     }
@@ -3353,7 +3366,7 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
     void *target = lbl_805541D0;
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
-        void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        void **entry = (void **)fn_8044A080(self + 0x18, (unsigned short)i);
         void *type;
         int found;
         void **vtable;
@@ -3424,8 +3437,8 @@ int fn_804325FC(void *arg0)
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
     if ((int)fn_804326FC(p) == 0) return 0;
-    if (fn_80432708(p) == 0) return 1;
-    return fn_804325FC((void *)fn_80432708(p));
+    if (fn_80432708((int *)p) == 0) return 1;
+    return fn_804325FC((void *)fn_80432708((int *)p));
 }
 
 unsigned char fn_804326FC(void* p)

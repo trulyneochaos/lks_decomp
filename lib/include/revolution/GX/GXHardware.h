@@ -1,15 +1,3 @@
-#ifndef DECL_WEAK
-#define DECL_WEAK __declspec(weak)
-#endif
-#ifndef DECL_ADDRESS
-#define DECL_ADDRESS(addr) : (addr)
-#endif
-#ifndef FLEXIBLE_ARRAY
-#define FLEXIBLE_ARRAY(NAME) NAME[]
-#endif
-#ifndef DECL_HW_REGS
-#define DECL_HW_REGS(NAME) FLEXIBLE_ARRAY(NAME##_HW_REGS)
-#endif
 /**
  * For more details, see:
  * https://www.gc-forever.com/yagcd/chap8.html#sec8

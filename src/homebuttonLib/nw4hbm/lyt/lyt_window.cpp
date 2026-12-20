@@ -87,7 +87,7 @@ extern "C" void *fn_80445A24(char *self, char *res, char *desc)
     fn_80442E8C(self);
     *(void **)self = lbl_804D3474;
     o4 = self + 0xe4;
-    __construct_array(o4, fn_8043FD74, fn_8043DB50, 0x4, 0x4);
+    __construct_array(o4, (void *)fn_8043FD74, (void *)fn_8043DB50, 0x4, 0x4);
     __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(o4 + 0x10);
     tx = res + *(int *)(res + 0x60);
     tblc = *(char **)(desc + 8);

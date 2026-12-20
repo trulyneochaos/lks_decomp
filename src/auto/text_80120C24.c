@@ -62,7 +62,11 @@ extern "C" void fn_80120C24(void *self)
     fn_800EBDE8(self);
     p = *(void **)((char *)self + 0x14);
     if (p != 0) {
+#ifdef __MWERKS__
         if ((unsigned char)fn_80228CD8(p) == 8) {
+#else
+        if ((unsigned char)(unsigned long)fn_80228CD8(p) == 8) {
+#endif
             ((Base80120C24 *)self)->v9c(0xca);
             goto done;
         }

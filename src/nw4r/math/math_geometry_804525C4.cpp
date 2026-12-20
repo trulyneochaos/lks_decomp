@@ -1,3 +1,9 @@
+#ifndef __MWERKS__
+extern "C" {
+float __fmadds(float, float, float);
+double __fsel(double, double, double);
+}
+#endif
 // math_geometry_804525C4.cpp: native C++ translation unit for the nw4r::math geometry helpers.
 // Original C++-mangled function symbols are preserved via C linkage.
 extern "C" {

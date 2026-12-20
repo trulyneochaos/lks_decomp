@@ -10,8 +10,16 @@ extern char *fn_80056290();
 extern void fn_8014CE74(char *);
 extern void fn_8014D0AC(char *, int);
 extern void fn_8014D068(char *, int);
+#ifdef __MWERKS__
 extern char *fn_80208E68(void *, int);
+#else
+extern char *fn_80208E68();
+#endif
+#ifdef __MWERKS__
 extern char *fn_80208EE0(void *, int);
+#else
+extern char *fn_80208EE0();
+#endif
 extern void fn_8014CF90(char *, short);
 extern void fn_8014CFA8(char *, short);
 extern void fn_8014D0F0(char *, short);

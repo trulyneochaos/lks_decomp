@@ -52,10 +52,18 @@ int fn_8014ACAC(char *self)
 
     ctx = 0;
     if (lbl_805577E4 != 0)
+#ifdef __MWERKS__
         return;
+#else
+        return 0;
+#endif
     ctx = fn_80158654();
     if (ctx == 0)
+#ifdef __MWERKS__
         return;
+#else
+        return 0;
+#endif
     flag = 0;
     if (fn_8015B6B4(ctx) == 0)
         flag = 1;
@@ -124,7 +132,11 @@ int fn_8014ACAC(char *self)
         dtor_8014B01C(cmd, -1);
     }
     if (flag == 0)
+#ifdef __MWERKS__
         return;
+#else
+        return 0;
+#endif
     qsort(buf, 0x80, 8, fn_8014AC48);
     for (j = 0; j < 3; j++) {
         if (buf[j * 8] != 0)

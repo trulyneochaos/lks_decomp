@@ -121,6 +121,9 @@ extern "C" int fn_800BF08C(StateBF *s)
         fn_801220F4(&move, speed, step);
         fn_8004BDB4(move.data + 11, s->pos);
         VecBF pos;
+#ifndef __MWERKS__
+        extern void *__memcpy(void *, const void *, int);
+#endif
         __memcpy(&pos, &points[s->index], sizeof(pos));
         if (fn_80122328(&move, a, pos, &params, range)) {
             if (++s->index >= 3) s->state = 1;

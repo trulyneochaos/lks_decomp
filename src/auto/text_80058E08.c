@@ -27,6 +27,7 @@ static inline void vec3Add(register const Vec3* a, register const Vec3* b, regis
     register float v2;
     register float v1;
     register float v0;
+#ifdef __MWERKS__
     asm {
         psq_l   v2, 0(a), 0, 0
         psq_l   v1, 0(b), 0, 0
@@ -37,6 +38,11 @@ static inline void vec3Add(register const Vec3* a, register const Vec3* b, regis
         ps_add  v0, v2, v1
         psq_st  v0, 8(dst), 1, 0
     }
+#else
+    dst->x = a->x + b->x;
+    dst->y = a->y + b->y;
+    dst->z = a->z + b->z;
+#endif
 }
 
 extern int fn_8008A0C0(void* p);

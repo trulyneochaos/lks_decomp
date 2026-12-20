@@ -3,7 +3,11 @@
 typedef struct { float x, y, z; } Vec3;
 typedef struct { int capacity, count; void *items; char unk[0xc8]; } Query;
 typedef struct { unsigned char unk[24], state, pad[7]; Vec3 target; } Action;
+#ifdef __MWERKS__
 typedef int (*Method)();
+#else
+typedef int (*Method)(...);
+#endif
 typedef Method **Actor;
 #pragma cplusplus on
 struct ActorBase {
@@ -88,24 +92,96 @@ extern float fn_8004E634(Actor);
 extern int fn_8008D1F8(float *, float, float, float, float);
 extern void fn_8004E590(Actor, float);
 extern void *fn_800B4654(int, int);
+#ifdef __MWERKS__
 extern int fn_8017FA20();
+#else
+extern int fn_8017FA20(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_801802D8();
+#else
+extern int fn_801802D8(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_801802C8();
+#else
+extern int fn_801802C8(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_800C48A8();
+#else
+extern int fn_800C48A8(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_8008FDF4();
+#else
+extern int fn_8008FDF4(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_8008FF40();
+#else
+extern int fn_8008FF40(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_800AEE70();
+#else
+extern int fn_800AEE70(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_800B449C();
+#else
+extern int fn_800B449C(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_800ECBAC();
+#else
+extern int fn_800ECBAC(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_80059BA8();
+#else
+extern int fn_80059BA8(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_8004BDB4();
+#else
+extern int fn_8004BDB4(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_80072780();
+#else
+extern int fn_80072780(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_8011FB9C();
+#else
+extern int fn_8011FB9C(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_80090B8C();
+#else
+extern int fn_80090B8C(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_802B6570();
+#else
+extern int fn_802B6570(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_801571A4();
+#else
+extern int fn_801571A4(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_80157ADC();
+#else
+extern int fn_80157ADC(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_800ECBBC();
+#else
+extern int fn_800ECBBC(...);
+#endif
 
 #pragma optimize_for_size on
 int fn_800C48D4(Action *self)

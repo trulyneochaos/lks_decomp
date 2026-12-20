@@ -6,6 +6,7 @@
 
 /* clang-format off *//* asm funcs */
 
+#ifdef __MWERKS__
 asm long __ptmf_test(register __ptmf* ptmf) {
     nofralloc
 
@@ -27,7 +28,11 @@ asm long __ptmf_test(register __ptmf* ptmf) {
     li        r3, 0
     blr
 }
+#else
+long __ptmf_test(register __ptmf* ptmf);
+#endif
 
+#ifdef __MWERKS__
 asm long __ptmf_cmpr(register __ptmf *left, register __ptmf *right) {
     nofralloc
 
@@ -52,7 +57,11 @@ asm long __ptmf_cmpr(register __ptmf *left, register __ptmf *right) {
     li r3, 0
     blr
 }
+#else
+long __ptmf_cmpr(register __ptmf *left, register __ptmf *right);
+#endif
 
+#ifdef __MWERKS__
 asm void __ptmf_scall(register void* _this) {
     nofralloc
 
@@ -76,7 +85,11 @@ asm void __ptmf_scall(register void* _this) {
     mtctr   r12
     bctr
 }
+#else
+void __ptmf_scall(register void* _this);
+#endif
 
+#ifdef __MWERKS__
 asm void __ptmf_scall4(register void* _, register void* _this) {
     nofralloc
 
@@ -99,3 +112,6 @@ asm void __ptmf_scall4(register void* _, register void* _this) {
     mtctr   r12
     bctr
 }
+#else
+void __ptmf_scall4(register void* _, register void* _this);
+#endif

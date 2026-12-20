@@ -3,5 +3,5 @@
 #ifdef __MWERKS__
 typedef unsigned long size_t;
 #else
-typedef unsigned int size_t;
+typedef __SIZE_TYPE__ size_t;
 #endif

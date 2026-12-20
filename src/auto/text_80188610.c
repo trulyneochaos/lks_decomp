@@ -1,8 +1,15 @@
+#ifndef DECL_ADDRESS
+#ifdef __MWERKS__
+#define DECL_ADDRESS(addr) : (addr)
+#else
+#define DECL_ADDRESS(addr)
+#endif
+#endif
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-volatile float GXWGFifoPosition : 0xCC008000;
-volatile unsigned char GXWGFifoColor : 0xCC008000;
+volatile float GXWGFifoPosition DECL_ADDRESS(0xCC008000);
+volatile unsigned char GXWGFifoColor DECL_ADDRESS(0xCC008000);
 
 extern char lbl_804DE700[];
 extern char lbl_804DE7D8[];

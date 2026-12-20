@@ -35,8 +35,10 @@ void fn_80209438(void *self, void *arg)
     __dt__9CPackFileFv(&pack, -1);
 }
 #pragma cplusplus on
+#ifdef __MWERKS__
 extern "C" void CPackFile_1__9CPackFileFPc(void *);
 extern "C" int GetPackageType__9CPackFileFPc(void *, char *);
 extern "C" int GetFileFromPack__9CPackFileFPCcPv(void *, const char *, void *);
 extern "C" void __dt__9CPackFileFv(void *, int);
+#endif
 #pragma cplusplus reset

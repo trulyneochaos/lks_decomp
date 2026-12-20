@@ -3,10 +3,10 @@
 #include "ppc/Export/targsupp.h"
 #include <size_t.h>
 
-DSIOResult __read_file(u32 handle, u8* buffer, size_t* count, void* ref_con);
-DSIOResult __write_file(u32 handle, u8* buffer, size_t* count, void* ref_con);
+static DSIOResult __read_file(u32 handle, u8* buffer, size_t* count, void* ref_con);
+static DSIOResult __write_file(u32 handle, u8* buffer, size_t* count, void* ref_con);
 DSIOResult __close_file(u32 handle, u8* buffer, size_t* count, void* ref_con);
-DSIOResult __access_file(u32 handle, u8* buffer, size_t* count, void* ref_con, MessageCommandID cmd);
+static DSIOResult __access_file(u32 handle, u8* buffer, size_t* count, void* ref_con, MessageCommandID cmd);
 
 DSIOResult __read_console(u32 handle, u8* buffer, size_t* count, void* ref_con) {
     if (GetUseSerialIO() == 0) {

@@ -20,6 +20,7 @@ void C_MTXIdentity(Mtx m) {
 }
 
 // clang-format off
+#ifdef __MWERKS__
 void PSMTXIdentity(register Mtx m) {
     register f32 c_zero = 0.0F;
     register f32 c_one = 1.0F;
@@ -430,6 +431,20 @@ asm u32 PSMTXInvXpose ( const register Mtx src, register Mtx invX )
     
     blr
 }
+#else
+void PSMTXIdentity(Mtx m);
+void PSMTXCopy(const Mtx src,Mtx dst);
+void PSMTXConcat
+(
+    const Mtx mA,
+    const Mtx mB,
+          Mtx mAB
+);
+void PSMTXConcatArray(const __REGISTER Mtx a, const __REGISTER Mtx srcBase, __REGISTER Mtx dstBase, __REGISTER u32 count);
+void PSMTXTranspose(const __REGISTER Mtx src, __REGISTER Mtx xPose);
+u32 PSMTXInverse(const Mtx src, Mtx inv);
+u32 PSMTXInvXpose ( const Mtx src, Mtx invX );
+#endif
 
 void PSMTXRotRad(Mtx m, char axis, f32 rad) {
     f32 sinA, cosA;
@@ -439,6 +454,7 @@ void PSMTXRotRad(Mtx m, char axis, f32 rad) {
     PSMTXRotTrig(m, axis, sinA, cosA);
 }
 
+#ifdef __MWERKS__
 void PSMTXRotTrig (
     register Mtx    m,
     register char   axis,
@@ -569,6 +585,18 @@ static void __PSMTXRotAxisRadInternal(
             psq_st      tmp5, 40(m), 0, 0
     }
 }
+#else
+void PSMTXRotTrig (
+    Mtx    m,
+    char   axis,
+    f32    sinA,
+    f32    cosA );
+static void __PSMTXRotAxisRadInternal(
+    Mtx    m,
+    const Vec *axis,
+    f32    sT,
+    f32    cT );
+#endif
 
 void PSMTXRotAxisRad(
     Mtx             m,
@@ -583,6 +611,7 @@ void PSMTXRotAxisRad(
     __PSMTXRotAxisRadInternal(m, axis, sinT, cosT);
 }
 
+#ifdef __MWERKS__
 void PSMTXTrans(
     register Mtx m,
     register f32 xT,
@@ -636,7 +665,22 @@ asm void PSMTXTransApply(
     psq_st      fp8, 40(dst),       0, 0;
     blr;
 }
+#else
+void PSMTXTrans(
+    Mtx m,
+    f32 xT,
+    f32 yT,
+    f32 zT
+);
+void PSMTXTransApply(
+    const Mtx src,
+    Mtx dst,
+    f32 xT,
+    f32 yT,
+    f32 zT );
+#endif
 
+#ifdef __MWERKS__
 void PSMTXScale(
     register Mtx m,
     register f32 xS,
@@ -690,7 +734,22 @@ asm void PSMTXScaleApply (
     psq_st      fp2, 40(dst),       0, 0;
     blr;
 }
+#else
+void PSMTXScale(
+    Mtx m,
+    f32 xS,
+    f32 yS,
+    f32 zS
+);
+void PSMTXScaleApply (
+    const Mtx src,
+    Mtx dst,
+    f32 xS,
+    f32 yS,
+    f32 zS );
+#endif
 
+#ifdef __MWERKS__
 void PSMTXQuat ( register Mtx m, const register Quaternion *q )
 {
     register f32    c_zero, c_one, c_two, scale;
@@ -743,6 +802,9 @@ void PSMTXQuat ( register Mtx m, const register Quaternion *q )
         
     }
 }
+#else
+void PSMTXQuat ( Mtx m, const Quaternion *q );
+#endif
 // clang-format on
 
 void C_MTXLookAt(Mtx m, const Point3d* camPos, const Vec* camUp, const Point3d* target) {

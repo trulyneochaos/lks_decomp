@@ -3,6 +3,12 @@
 
 /* Definitions that mscharged-decomp's SDK headers provide and the wii-ipl SDK headers lack. */
 #include <revolution/types.h>
+#ifndef __MWERKS__
+/* lib/include/stddef.h offsetof is not a constant expression for clang templates. */
+#include <stddef.h>
+#undef offsetof
+#define offsetof(ST, M) __builtin_offsetof(ST, M)
+#endif
 
 typedef unsigned short int byte2_t;
 typedef unsigned long int byte4_t;

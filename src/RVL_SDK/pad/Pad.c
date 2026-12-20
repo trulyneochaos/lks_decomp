@@ -1,7 +1,7 @@
 #include "revolution/types.h"
 #include "revolution/OS.h"
 
-u8  GameChoice : (OS_BASE_CACHED | 0x30E3);
+u8  GameChoice DECL_ADDRESS(OS_BASE_CACHED | 0x30E3);
 
 u32 __PADSpec;
 

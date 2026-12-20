@@ -459,7 +459,7 @@ void fn_80361840(char *self, char *info, char *pManager)
             memcpy(bufB, bufA, 12);
             fn_803609AC(self, bufA, info, pManager, ptcl, ((void *(*)(char *, void *))getNext)(pm, ptcl), a, b, c * (float)i);
         }
-        fn_803613B4(self, bufB, bufA, pManager, *(unsigned char *)(res + 0x14c), *(void **)(info + 0xd4));
+        fn_803613B4(self, bufB, bufA, (unsigned)pManager, *(unsigned char *)(res + 0x14c), *(void **)(info + 0xd4));
         if (drawOrder == 0) {
             ptcl = ((void *(*)(char *, void *))getNext)(pm, ptcl);
         }
@@ -549,13 +549,13 @@ void fn_80361BF0(char *self, char *info, char *pManager)
     previous.data = current.data;
     previous.t = current.t;
     fn_803609AC(self, &current, info, pManager, ptcl, context, a, b, c * ((float) i));
-    fn_803613B4(self, &previous, &current, pManager, *((unsigned char *) (res + 0x14c)), *((void **) (info + 0xd4)));
+    fn_803613B4(self, &previous, &current, (unsigned)pManager, *((unsigned char *) (res + 0x14c)), *((void **) (info + 0xd4)));
     ptcl = getNext(pm, ptcl);
     i += step;
   }
 
   first.t = c * ((float) i);
-fn_803613B4(self, &current, &first, pManager, *((unsigned char *) (res + 0x14c)), *((void **) (info + 0xd4)));
+fn_803613B4(self, &current, &first, (unsigned)pManager, *((unsigned char *) (res + 0x14c)), *((void **) (info + 0xd4)));
 }
 
 void (*fn_80363E9C(void *self, unsigned char **p))()

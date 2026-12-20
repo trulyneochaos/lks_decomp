@@ -65,6 +65,9 @@ class IntegrityTest(unittest.TestCase):
         self.assertTrue(f[0]['gate'])
         self.assertEqual(header_audit(source)[0]['rule'],'HEADER_OWNER_MISSING')
         self.assertEqual(coverage_audit(abi,source)[0]['rule'],'COVERAGE_INCOMPLETE')
+        self.assertTrue(coverage_audit(abi,source)[0]['gate'])
+        mixed=dict(abi,unit_status={'a.c':'mixed_cpp_fallback'})
+        self.assertFalse(coverage_audit(mixed,source)[0]['gate'])
 
 if __name__ == '__main__':
     unittest.main()

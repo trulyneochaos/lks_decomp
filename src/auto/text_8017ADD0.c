@@ -3,7 +3,9 @@
 
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#ifdef __MWERKS__
 unsigned long fn_8016FEB0(void*);
+#endif
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 unsigned long fn_8016FEB0();

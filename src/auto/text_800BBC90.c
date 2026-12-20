@@ -51,7 +51,11 @@ extern void *lbl_80557568;
 extern char lbl_8046361D[];
 extern float lbl_80559488, lbl_805594A8, lbl_805594AC;
 extern void *fn_8005631C(void *, int);
+#ifdef __MWERKS__
 extern void fn_80056B08();
+#else
+extern void fn_80056B08(...);
+#endif
 extern void *fn_80059AB4(void);
 extern void *fn_8005E180(void);
 extern void *fn_8005E1B8(void);

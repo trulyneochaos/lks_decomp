@@ -4,7 +4,11 @@
 #pragma cplusplus on
 extern "C" int OSReport(const char *, ...);
 extern "C" void *fn_8007342C(unsigned int, void *);
+#ifdef __MWERKS__
 extern "C" void fn_8007351C(void *, void *) throw();
+#else
+extern "C" void fn_8007351C(void *, void *) throw(...);
+#endif
 extern "C" void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
 extern "C" void fn_803C7660(void *, void *, void *);
 extern "C" void fn_801851C0(void);
@@ -23,7 +27,11 @@ struct Unk80185090_Arr {
     void *delfn;
     static void *operator new[](unsigned long size, void *heap) { return fn_8007342C(size, heap); }
     static void operator delete[](void *mem, void *heap) { fn_8007351C(mem, heap); }
+#ifdef __MWERKS__
     Unk80185090_Arr() { delfn = &fn_801851C0; }
+#else
+    Unk80185090_Arr() { delfn = (void *)&fn_801851C0; }
+#endif
     ~Unk80185090_Arr() {}
 };
 

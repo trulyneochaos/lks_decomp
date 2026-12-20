@@ -6,63 +6,272 @@ extern char *lbl_80557800;
 extern char lbl_80481C0F[];
 void fn_801B2C7C(int, int, float);
 void fn_8009945C(char *, float);
+#ifdef __MWERKS__
 char *fn_8005FE94();
+#else
+char *fn_8005FE94(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8008B3B8();
+#else
+char *fn_8008B3B8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8014C77C();
+#else
+char *fn_8014C77C(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80059AB4();
+#else
+char *fn_80059AB4(...);
+#endif
+#ifdef __MWERKS__
 char *fn_802A244C();
+#else
+char *fn_802A244C(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800521D8();
+#else
+char *fn_800521D8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800520B8();
+#else
+char *fn_800520B8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800651A8();
+#else
+char *fn_800651A8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800FD5B0();
+#else
+char *fn_800FD5B0(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80065094();
+#else
+char *fn_80065094(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800AEE70();
+#else
+char *fn_800AEE70(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800AFD70();
+#else
+char *fn_800AFD70(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8014CB54();
+#else
+char *fn_8014CB54(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80060068();
+#else
+char *fn_80060068(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80060154();
+#else
+char *fn_80060154(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80214C54();
+#else
+char *fn_80214C54(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80060368();
+#else
+char *fn_80060368(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8014EAC8();
+#else
+char *fn_8014EAC8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8015371C();
+#else
+char *fn_8015371C(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80153CD0();
+#else
+char *fn_80153CD0(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80099334();
+#else
+char *fn_80099334(...);
+#endif
+#ifdef __MWERKS__
 char *fn_802A2498();
+#else
+char *fn_802A2498(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8005E1C0();
+#else
+char *fn_8005E1C0(...);
+#endif
+#ifdef __MWERKS__
 int fn_8005E31C();
+#else
+int fn_8005E31C(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8023A920();
+#else
+char *fn_8023A920(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8023A980();
+#else
+char *fn_8023A980(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8014C8B8();
+#else
+char *fn_8014C8B8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8014C988();
+#else
+char *fn_8014C988(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800586E8();
+#else
+char *fn_800586E8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_800A225C();
+#else
+char *fn_800A225C(...);
+#endif
+#ifdef __MWERKS__
 int fn_800A2254();
+#else
+int fn_800A2254(...);
+#endif
+#ifdef __MWERKS__
 int fn_800A224C();
+#else
+int fn_800A224C(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80052DEC();
+#else
+char *fn_80052DEC(...);
+#endif
+#ifdef __MWERKS__
 char *fn_802A2350();
+#else
+char *fn_802A2350(...);
+#endif
+#ifdef __MWERKS__
 int fn_802A23C8();
+#else
+int fn_802A23C8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_802A2514();
+#else
+char *fn_802A2514(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8008DBDC();
+#else
+char *fn_8008DBDC(...);
+#endif
+#ifdef __MWERKS__
 char *fn_801BB5A8();
+#else
+char *fn_801BB5A8(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80181EBC();
+#else
+char *fn_80181EBC(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80181ECC();
+#else
+char *fn_80181ECC(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80065008();
+#else
+char *fn_80065008(...);
+#endif
+#ifdef __MWERKS__
 char *fn_801AD9D0();
+#else
+char *fn_801AD9D0(...);
+#endif
+#ifdef __MWERKS__
 char *fn_801ADB88();
+#else
+char *fn_801ADB88(...);
+#endif
+#ifdef __MWERKS__
 int fn_801AFC30();
+#else
+int fn_801AFC30(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80166698();
+#else
+char *fn_80166698(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80169180();
+#else
+char *fn_80169180(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80169194();
+#else
+char *fn_80169194(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80169AA4();
+#else
+char *fn_80169AA4(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8017FA20();
+#else
+char *fn_8017FA20(...);
+#endif
+#ifdef __MWERKS__
 char *fn_80180014();
+#else
+char *fn_80180014(...);
+#endif
+#ifdef __MWERKS__
 char *fn_8017FE34();
+#else
+char *fn_8017FE34(...);
+#endif
 void GXDrawDone(void);
 #pragma cplusplus on
 class Loader802A {
     int unk[2];
+#ifdef __MWERKS__
 public:
     virtual void unk08();
+#else
+public:
+    virtual void unk08(...);
+#endif
     virtual void unk0C();
     virtual void unk10();
     virtual void unk14();

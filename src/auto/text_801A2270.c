@@ -1,6 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifndef __MWERKS__
+int memcpy(...);
+#endif
 #pragma cplusplus on
 class CDPMenuKingdomPlanDataBase;
 extern "C" int GetAreaNameFile__25CDPMenuKingdomPlanDataBaseFv(CDPMenuKingdomPlanDataBase *self);

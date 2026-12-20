@@ -46,7 +46,15 @@ def command(entry, cpp_retry=False):
         std = 'gnu++98' if language == 'c++' else 'gnu99'
     if language == 'c':
         result = [a for a in result if a not in ('-fno-rtti', '-frtti', '-fno-cxx-exceptions', '-fcxx-exceptions')]
+        # MWCC accepts C89 implicit declarations; they stay visible as P3 unprototyped calls.
+        result.append('-Wno-implicit-function-declaration')
     return result + ['-x', language, '-std=' + std, '-fdeclspec', '-ferror-limit=20'], language
+
+
+def switches_to_cpp(path, tu):
+    """MWCC `#pragma cplusplus on` in the file or any header it includes."""
+    return any(re.search(r'^\s*#\s*pragma\s+cplusplus\s+on\b', Path(p).read_text(errors='replace'), re.M)
+               for p in [path, *(i.include.name for i in tu.get_includes())])
 
 
 def relative(path, root):
@@ -124,7 +132,7 @@ def inspect(entry):
         errors = [str(d).replace(str(root) + '/', '') for d in tu.diagnostics if d.severity >= 3]
         # MWCC can switch C/C++ in a .c via pragma. Clang cannot. Retry only
         # explicitly mixed files, flag every result and never gate on it.
-        if errors and language == 'c' and re.search(r'^\s*#\s*pragma\s+cplusplus\s+on\b', path.read_text(errors='replace'), re.M):
+        if errors and language == 'c' and switches_to_cpp(path, tu):
             retry, _ = command(entry, cpp_retry=True)
             alt = idx.parse(str(path), args=retry)
             alt_errors = [str(d).replace(str(root) + '/', '') for d in alt.diagnostics if d.severity >= 3]

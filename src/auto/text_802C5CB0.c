@@ -34,7 +34,11 @@ extern "C" void fn_802C5CB0(void *param_1)
     local_28[0] = 0;
     obj = fn_80059AB4();
     base = (int *)(obj + 0x1684);
+#ifdef __MWERKS__
     fn_80090110((int)base, &fn_802C331C, local_28);
+#else
+    fn_80090110((int)base, (void *)&fn_802C331C, local_28);
+#endif
     if ((((local_28[0] < 3) && (param_1 != 0)) && (*(char *)((int)base + 0x34) != '\0')) &&
         (__dest = (void *)fn_800733DC(0x6c, (int)(base + 4)), __dest != 0)) {
         if (__dest != 0) {

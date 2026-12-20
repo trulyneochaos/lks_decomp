@@ -1,6 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifndef __MWERKS__
+int CPackFile___CPackFile_2(...);
+#endif
 extern void OSReport(const char *, ...);
 extern void CPackFile__CPackFile_1(void *);
 extern int CPackFile__GetPackageType(void *, char *);

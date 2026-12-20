@@ -53,9 +53,11 @@ public:
 };
 #pragma cplusplus reset
 
+#ifdef __MWERKS__
 extern void *fn_8015371C(void);
 extern void *fn_80153EB4(void *, int);
 extern void fn_800E7670(void *);
+#endif
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma cplusplus on

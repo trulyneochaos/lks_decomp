@@ -237,7 +237,11 @@ extern "C" void fn_80323E9C(int *param_1)
     for (i = 0; i < 8; i++) {
         if (fn_80333DD0(param_1, i)) {
             int *tlut = (int *)fn_80333C60(param_1, i);
+#ifdef __MWERKS__
             unsigned short m = (unsigned short)fn_80333C60;
+#else
+            unsigned short m = (unsigned short)(unsigned long)fn_80333C60;
+#endif
             mask = 1 << i;
             idx = i * 0xc;
             if (*(unsigned short *)(lbl_804E1960 + 0x60) & (unsigned short)mask) {

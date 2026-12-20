@@ -9,7 +9,11 @@ extern int lbl_80557990;
 extern int lbl_80557994;
 extern unsigned char lbl_8055799A;
 extern void *lbl_8055799C;
+#ifdef __MWERKS__
 extern void fn_80052F0C(void *, char *, void *);
+#else
+extern void fn_80052F0C(void *, char *, void (*)(void));
+#endif
 #pragma cplusplus on
 extern "C" void CPackFile_1__9CPackFileFPc(char *);
 extern "C" int GetPackageType__9CPackFileFPc(char *, char *);

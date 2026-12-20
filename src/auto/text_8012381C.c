@@ -33,11 +33,19 @@ volatile int fn_8012381C(float *param_1, int *param_2)
   }
   if (!b)
   {
+#ifdef __MWERKS__
     return;
+#else
+    return 0;
+#endif
   }
   if ((*((int *) param_2[5])) != 1)
   {
+#ifdef __MWERKS__
     return;
+#else
+    return 0;
+#endif
   }
   ((float *) param_2[5])[1] = f0;
 }

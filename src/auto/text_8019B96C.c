@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifdef __MWERKS__
 extern void* fn_800733DC(unsigned long size, void* desc);
 extern void fn_8007347C(void* p, void* desc);
 extern void fn_803C7660(int a, int b, int c);
@@ -9,6 +10,7 @@ extern void fn_8019BAE0(void* self, int a, int b);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* msg);
 extern int lbl_805578C8;
 extern char lbl_8046FD57[];
+#endif
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on

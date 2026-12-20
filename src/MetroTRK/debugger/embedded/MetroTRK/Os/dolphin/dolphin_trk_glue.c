@@ -115,6 +115,7 @@ DSError InitializeProgramEndTrap(void) {
 
 void TRKUARTInterruptHandler() {}
 
+#ifdef __MWERKS__
 asm void TRKLoadContext(OSContext* ctx, u32) {
     // clang-format off
 	nofralloc
@@ -156,3 +157,6 @@ lbl_80371C20:
 	b TRKInterruptHandler
     // clang-format on
 }
+#else
+void TRKLoadContext(OSContext* ctx, u32);
+#endif

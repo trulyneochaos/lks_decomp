@@ -21,11 +21,31 @@ public:
 };
 #pragma cplusplus reset
 
+#ifdef __MWERKS__
 extern int fn_8018507C();
+#else
+extern int fn_8018507C(...);
+#endif
+#ifdef __MWERKS__
 extern int fn_8015371C();
+#else
+extern int fn_8015371C(...);
+#endif
+#ifdef __MWERKS__
 extern int *fn_80153EB4();
+#else
+extern int *fn_80153EB4(...);
+#endif
+#ifdef __MWERKS__
 extern short fn_80185D10();
+#else
+extern short fn_80185D10(...);
+#endif
+#ifdef __MWERKS__
 extern void fn_8017FE34();
+#else
+extern void fn_8017FE34(...);
+#endif
 #pragma use_lmw_stmw on
 int fn_80180720(int a, int b, int c, int d)
 {

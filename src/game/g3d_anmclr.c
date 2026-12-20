@@ -433,7 +433,7 @@ void fn_802FB0F0(void *self, void *arg1, void *arg2, void *arg3, void *arg4)
     if (!IsValidPtrZ(self))
         Panic__Q24nw4r2dbFPCciPCce(lbl_80488FE7, 0x25d, lbl_80488FE7 + 0xf, self);
     if (*(void **)((char *)self + 0x30) != 0)
-        fn_802FC0EC(self);
+        fn_802FC0EC((unsigned char *)self);
 }
 
 // --- auto/text_802FB43C.c

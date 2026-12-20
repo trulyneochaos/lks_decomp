@@ -93,7 +93,10 @@ UINT8 hidd_pm_set_now(tHID_DEV_PWR_MD *p_req_mode)
     return 0;
 }
 
-static UINT8 hidd_pm_set_power_mode(tHID_DEV_PWR_MD *p_req_mode)
+#ifdef __MWERKS__
+static
+#endif
+UINT8 hidd_pm_set_power_mode(tHID_DEV_PWR_MD *p_req_mode)
 {
     memcpy(&hd_cb.final_pm, p_req_mode, sizeof hd_cb.final_pm);
 
@@ -154,7 +157,10 @@ void hidd_pm_inact_timeout(void)
     hd_cb.conn_substate = 1;
 }
 
-static UINT8 hidd_pm_start(void)
+#ifdef __MWERKS__
+static
+#endif
+UINT8 hidd_pm_start(void)
 {
     hidd_pm_set_power_mode(&hd_cb.pm_params[0]);
 

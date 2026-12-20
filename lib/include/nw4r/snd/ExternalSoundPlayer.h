@@ -40,10 +40,10 @@ namespace nw4r { namespace snd { namespace detail
 		template <typename TForEachFunc>
 		TForEachFunc ForEachSound(TForEachFunc pFunc, bool reverse) {
 			if (reverse) {
-				detail::BasicSound::ExtSoundPlayerPlayLinkList::ReverseIterator it = mSoundList.GetBeginReverseIter();
+				detail::BasicSound::ExtSoundPlayerPlayLinkList::RevIterator it = mSoundList.GetBeginReverseIter();
 
 				while (it != mSoundList.GetEndReverseIter()) {
-					detail::BasicSound::ExtSoundPlayerPlayLinkList::ReverseIterator curr = it;
+					detail::BasicSound::ExtSoundPlayerPlayLinkList::RevIterator curr = it;
 
 					SoundHandle handle;
 					handle.detail_AttachSoundAsTempHandle(&*curr);

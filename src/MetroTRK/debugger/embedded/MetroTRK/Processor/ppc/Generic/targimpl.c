@@ -397,6 +397,9 @@ void TRKPostInterruptEvent(void) {
     }
 }
 
+#ifndef __MWERKS__
+static BOOL TRKTargetCheckStep(); /* implicitly declared under MWCC */
+#endif
 DSError TRKTargetInterrupt(TRKEvent* event) {
     DSError error = DS_NoError;
     switch (event->eventType) {
@@ -788,6 +791,7 @@ DSError TRKTargetAccessARAM(u32 p1, u32 p2, u32* p3, BOOL read) {
     return err;
 }
 
+#ifdef __MWERKS__
 asm u32 __TRK_get_MSR() {
     // clang-format off
 	nofralloc
@@ -795,7 +799,11 @@ asm u32 __TRK_get_MSR() {
 	blr
     // clang-format on
 }
+#else
+u32 __TRK_get_MSR();
+#endif
 
+#ifdef __MWERKS__
 asm void __TRK_set_MSR(__REGISTER u32) {
     // clang-format off
 	nofralloc
@@ -803,7 +811,11 @@ asm void __TRK_set_MSR(__REGISTER u32) {
 	blr
     // clang-format on
 }
+#else
+void __TRK_set_MSR(__REGISTER u32);
+#endif
 
+#ifdef __MWERKS__
 static asm void TRK_ppc_memcpy(__REGISTER void* dest, __REGISTER const void* src, __REGISTER int n, __REGISTER u32 param_4, __REGISTER u32 param_5) {
     // clang-format off
 	#define msr		r8
@@ -841,7 +853,11 @@ static asm void TRK_ppc_memcpy(__REGISTER void* dest, __REGISTER const void* src
 	#undef msr
     // clang-format on
 }
+#else
+void TRK_ppc_memcpy(__REGISTER void* dest, __REGISTER const void* src, __REGISTER int n, __REGISTER u32 param_4, __REGISTER u32 param_5);
+#endif
 
+#ifdef __MWERKS__
 asm void TRKInterruptHandler() {
     // clang-format off
 	nofralloc
@@ -950,7 +966,11 @@ L_802CF694:
 	b TRKPostInterruptEvent
     // clang-format on
 }
+#else
+void TRKInterruptHandler();
+#endif
 
+#ifdef __MWERKS__
 static asm void TRKExceptionHandler(u16) {
     // clang-format off
 	nofralloc
@@ -997,7 +1017,11 @@ LAB_00010bb0:
 	rfi
     // clang-format on
 }
+#else
+static void TRKExceptionHandler(u16);
+#endif
 
+#ifdef __MWERKS__
 asm void TRKSwapAndGo() {
     // clang-format off
 	nofralloc
@@ -1053,7 +1077,11 @@ L_802CF930:
 	rfi
     // clang-format on
 }
+#else
+void TRKSwapAndGo();
+#endif
 
+#ifdef __MWERKS__
 asm void TRKInterruptHandlerEnableInterrupts(void) {
     // clang-format off
 	nofralloc;
@@ -1080,7 +1108,11 @@ asm void TRKInterruptHandlerEnableInterrupts(void) {
 	b         TRKPostInterruptEvent
     // clang-format on
 }
+#else
+void TRKInterruptHandlerEnableInterrupts(void);
+#endif
 
+#ifdef __MWERKS__
 asm void ReadFPSCR(__REGISTER f64*) {
     // clang-format off
 	nofralloc
@@ -1095,7 +1127,11 @@ asm void ReadFPSCR(__REGISTER f64*) {
 	blr
     // clang-format on
 }
+#else
+void ReadFPSCR(__REGISTER f64*);
+#endif
 
+#ifdef __MWERKS__
 asm void WriteFPSCR(__REGISTER f64*) {
     // clang-format off
 	nofralloc
@@ -1110,3 +1146,6 @@ asm void WriteFPSCR(__REGISTER f64*) {
 	blr
     // clang-format on
 }
+#else
+void WriteFPSCR(__REGISTER f64*);
+#endif

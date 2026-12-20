@@ -1,5 +1,6 @@
 #include <revolution/MTX.h>
 
+#ifdef __MWERKS__
 asm void PSVECAdd(register const Vec* a, register const Vec* b,
                   register Vec* sum) {
     // clang-format off
@@ -24,8 +25,13 @@ asm void PSVECAdd(register const Vec* a, register const Vec* b,
     blr
     // clang-format on
 }
+#else
+void PSVECAdd(const Vec* a, const Vec* b,
+                  Vec* sum);
+#endif
 
 // MP8 (Sep 2006 SDK) still links these
+#ifdef __MWERKS__
 asm void PSVECSubtract(register const Vec* a, register const Vec* b,
                        register Vec* diff) {
     // clang-format off
@@ -229,6 +235,17 @@ asm void PSVECCrossProduct(register const Vec* a, register const Vec* b,
     blr
     // clang-format on
 }
+#else
+void PSVECSubtract(const Vec* a, const Vec* b,
+                       Vec* diff);
+void PSVECScale(const Vec* in, Vec* out, f32 scale);
+void PSVECNormalize(const Vec* in, Vec* out);
+f32 PSVECSquareMag(const Vec* v);
+f32 PSVECMag(const Vec* v);
+f32 PSVECDotProduct(const Vec* a, const Vec* b);
+void PSVECCrossProduct(const Vec* a, const Vec* b,
+                           Vec* prod);
+#endif
 
 void C_VECHalfAngle(register const Vec* a, register const Vec* b,
                     register Vec* half) {
@@ -273,6 +290,7 @@ void C_VECReflect(const Vec* src, const Vec* normal, Vec* dst) {
     PSVECNormalize(dst, dst);
 }
 
+#ifdef __MWERKS__
 f32 PSVECSquareDistance(register const Vec* a, register const Vec* b) {
     register f32 ayz, byz;
     register f32 axy, bxy;
@@ -298,8 +316,12 @@ f32 PSVECSquareDistance(register const Vec* a, register const Vec* b) {
 
     return dist;
 }
+#else
+f32 PSVECSquareDistance(const Vec* a, const Vec* b);
+#endif
 
 // MP8 (Sep 2006 SDK) still links this
+#ifdef __MWERKS__
 f32 PSVECDistance(register const Vec* a, register const Vec* b) {
     register f32 ayz, byz, axy, bxy, dyz, dxy;
     register f32 sqdist;
@@ -344,3 +366,6 @@ f32 PSVECDistance(register const Vec* a, register const Vec* b) {
 
     return sqdist;
 }
+#else
+f32 PSVECDistance(const Vec* a, const Vec* b);
+#endif

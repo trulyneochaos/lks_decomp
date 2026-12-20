@@ -21,7 +21,11 @@ extern void *fn_800AEE70(void);
 extern void fn_8004BDB4(void *, void *);
 extern int fn_800651A8(void);
 extern int fn_800FF79C(void *, void *, void *, int *, float);
+#ifdef __MWERKS__
 extern int fn_80105278(void *);
+#else
+extern int fn_80105278();
+#endif
 extern s16 fn_80105020(void *);
 extern int fn_8014EE98(void *, int, void *, int);
 

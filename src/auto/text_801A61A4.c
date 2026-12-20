@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void *fn_800733DC(int, void *);
+#ifndef __MWERKS__
+void *__alloca();
+#endif
 void fn_8007347C(void *, void *);
 void fn_803C7660(int, int, int);
 void *memcpy(void *, const void *, unsigned long);

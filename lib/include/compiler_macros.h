@@ -12,7 +12,7 @@
         #define __attribute__(x)
         #endif
         #ifndef ASM_DECL
-        #define ASM_DECL asm
+        #define ASM_DECL
         #endif
         #ifndef ASM_BLOCK
         #define ASM_BLOCK asm

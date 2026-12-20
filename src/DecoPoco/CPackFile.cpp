@@ -1,7 +1,7 @@
 #pragma cplusplus on
 // The original unit is C code whose class members carry extern "C" (unmangled)
 // spellings, so nothing in this file is mangled.
-#include "DecoPoco\CPackFile.hpp"
+#include "DecoPoco/CPackFile.hpp"
 #include <string.h>
 #pragma push
 #pragma name_mangling off

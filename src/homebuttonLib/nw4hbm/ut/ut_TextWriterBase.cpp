@@ -235,7 +235,11 @@ void *fn_8044AD98(void *self, int deleting);
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma fp_contract off
+#ifdef __MWERKS__
 extern "C" float fn_8044B170(void *self)
+#else
+float fn_8044B170(void *self)
+#endif
 {
     class Dimensions {
     public:
@@ -262,7 +266,11 @@ extern "C" float fn_8044B170(void *self)
 
 #pragma dont_inline on
 #pragma fp_contract off
+#ifdef __MWERKS__
 extern "C" float fn_8044B2B8(void *self)
+#else
+float fn_8044B2B8(void *self)
+#endif
 {
     class Dimensions {
     public:

@@ -46,7 +46,7 @@ static inline void checkEntry(void)
 {
     if (!lbl_80557AA0) {
         fn_80272834(lbl_804DF8D0);
-        __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
 }
@@ -74,7 +74,7 @@ void fn_80274048(void **handles, int aux)
     t0 = OSGetTick();
     if (!lbl_80557AA0) {
         fn_80272834(lbl_804DF8D0);
-        __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
     if (*(int *)lbl_804DF8D0 == 2) {
@@ -91,7 +91,7 @@ void fn_80274048(void **handles, int aux)
     }
     if (!lbl_80557AA0) {
         fn_80272834(lbl_804DF8D0);
-        __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
     mgr = lbl_804DF8D0;
@@ -99,7 +99,7 @@ void fn_80274048(void **handles, int aux)
     if (*(unsigned char *)(list + 0xf0) != 0) {
         if (!lbl_80557AA0) {
             fn_80272834(mgr);
-            __register_global_object(mgr, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+            __register_global_object(mgr, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
             lbl_80557AA0 = 1;
         }
         *(unsigned char *)(list + 0xf0) = *(unsigned char *)(list + 0xf0) - 1;
@@ -108,7 +108,7 @@ void fn_80274048(void **handles, int aux)
         }
         if (!lbl_80557AA0) {
             fn_80272834(lbl_804DF8D0);
-            __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+            __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
             lbl_80557AA0 = 1;
         }
         *(int *)(lbl_804DF8D0 + 0xf4 + aux * 4) = OSGetTick() - t0;
@@ -116,7 +116,7 @@ void fn_80274048(void **handles, int aux)
     }
     if (!lbl_80557AA0) {
         fn_80272834(mgr);
-        __register_global_object(mgr, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        __register_global_object(mgr, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
     checkAux(aux);
@@ -126,7 +126,7 @@ void fn_80274048(void **handles, int aux)
         }
         if (!lbl_80557AA0) {
             fn_80272834(lbl_804DF8D0);
-            __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+            __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
             lbl_80557AA0 = 1;
         }
         *(int *)(lbl_804DF8D0 + 0xf4 + aux * 4) = OSGetTick() - t0;
@@ -134,7 +134,7 @@ void fn_80274048(void **handles, int aux)
     }
     if (!lbl_80557AA0) {
         fn_80272834(lbl_804DF8D0);
-        __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
     checkAux(aux);
@@ -147,7 +147,7 @@ void fn_80274048(void **handles, int aux)
         while (pp != endp) {
             if (!lbl_80557AA0) {
                 fn_80272834(lbl_804DF8D0);
-                __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+                __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
                 lbl_80557AA0 = 1;
             }
             if (*pp == 0) {
@@ -157,7 +157,7 @@ void fn_80274048(void **handles, int aux)
             *pp = (SoundHandle *)(*(void **)((char *)*pp + 4));
             if (!lbl_80557AA0) {
                 fn_80272834(lbl_804DF8D0);
-                __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+                __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
                 lbl_80557AA0 = 1;
             }
             checkAux(aux);
@@ -165,7 +165,7 @@ void fn_80274048(void **handles, int aux)
     }
     if (!lbl_80557AA0) {
         fn_80272834(lbl_804DF8D0);
-        __register_global_object(lbl_804DF8D0, __dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
+        __register_global_object(lbl_804DF8D0, (void *)__dt__Q44nw4r3snd6detail9AxManagerFv, lbl_804DF8C0);
         lbl_80557AA0 = 1;
     }
     *(int *)(lbl_804DF8D0 + 0xf4 + aux * 4) = OSGetTick() - t0;

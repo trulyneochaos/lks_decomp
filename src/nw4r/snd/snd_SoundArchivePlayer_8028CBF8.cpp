@@ -1021,7 +1021,11 @@ int fn_8028FFFC(int *self, char *p, int unused, int arg)
     __dt__Q44nw4r3snd6detail4BankFv(bank, -1);
     return r;
 }
+#ifdef __MWERKS__
 char lbl_8047D2B8[];
+#else
+extern char lbl_8047D2B8[];
+#endif
 extern int IsAvailable__Q34nw4r3snd12SoundArchiveCFv(void *);
 extern int fn_8028E1A4(void *, int);
 extern void fn_8029D494(void *, int);

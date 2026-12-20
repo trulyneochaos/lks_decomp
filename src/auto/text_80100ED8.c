@@ -18,10 +18,12 @@ public:
 };
 #pragma cplusplus reset
 
+#ifdef __MWERKS__
 extern void fn_80126714(void *p, void *arg);
 extern void fn_8009A450(void *p, void *arg);
 extern void fn_8009A564(void *p, void *arg);
 extern void fn_800F65F8(void *p, void *arg);
+#endif
 #pragma cplusplus on
 extern "C" void fn_80126714(void *p, void *arg);
 extern "C" void fn_8009A450(void *p, void *arg);

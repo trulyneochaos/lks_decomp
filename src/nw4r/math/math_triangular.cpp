@@ -1,3 +1,9 @@
+#ifndef __MWERKS__
+extern "C" {
+float __fabsf(float);
+double __fsel(double, double, double);
+}
+#endif
 // math_triangular.cpp: native C++ translation unit for the nw4r::math trig helpers.
 // Original C++-mangled function symbols are preserved via C linkage.
 extern "C" {

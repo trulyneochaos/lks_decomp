@@ -4,7 +4,9 @@
 extern char lbl_804D9398[];
 extern char lbl_804D846C[];
 
+#ifdef __MWERKS__
 extern int fn_801BE098(int);
+#endif
 extern void fn_8005FE94(int);
 extern void fn_80080664(void *msg, void *val);
 extern void fn_800721B8(char *self, float f);

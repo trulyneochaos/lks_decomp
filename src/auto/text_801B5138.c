@@ -1,6 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+#ifdef __MWERKS__
 extern void fn_800724AC(float *v);
 extern float fn_80079E34(void *self, int index);
 extern void fn_8008A03C(void *p, float *out);
@@ -23,6 +24,7 @@ extern char lbl_804D8578[];
 extern float lbl_80555DF0, lbl_80555DF4, lbl_8055B8EC, lbl_8055B8F0, lbl_8055B8F4, lbl_8055B8F8;
 extern float lbl_805556C0, lbl_8055B8B0, lbl_8055B8C0, lbl_8055B8D0;
 extern float lbl_8055B8FC, lbl_8055B900, lbl_8055B904, lbl_8055B908, lbl_8055B90C;
+#endif
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
