@@ -14661,7 +14661,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/os/OSNandbootInfo.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_petari_1, align_symbols=True),
             Object(Matching, "RVL_SDK/os/OSPlayTime.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_petari_1),
             Object(Matching, "RVL_SDK/os/__ppc_eabi_init.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_petari_2, align_symbols=True),
-            Object(NonMatching, "RVL_SDK/mtx/mtx.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_news_channel_0),
+            Object(Matching, "RVL_SDK/mtx/mtx.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_news_channel_0),
             Object(Matching, "RVL_SDK/mtx/mtxvec.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_3, align_symbols=True),
             Object(Matching, "RVL_SDK/mtx/mtx44.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_2, align_symbols=True),
             Object(Matching, "RVL_SDK/mtx/vec.c", mw_version="GC/3.0a5", cflags=cflags_ref_marioparty8_decomp_0, align_symbols=True),
