@@ -14583,7 +14583,7 @@ config.libs = [
             Object(Matching, "MSL_C/mem_funcs.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_7, align_symbols=True),
             Object(Matching, "MSL_C/math_api.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_7, align_symbols=True),
             Object(Matching, "MSL_C/qsort.c", mw_version="GC/3.0a3", cflags=cflags_ref_battalion_wars_2_3, align_symbols=True),
-            Object(NonMatching, "MSL_C/scanf.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_6),
+            Object(Matching, "MSL_C/scanf.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_6),
             Object(Matching, "MSL_C/signal.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_6),
             Object(Matching, "MSL_C/string.c", mw_version="GC/3.0a3", cflags=cflags_ref_battalion_wars_2_4),
             Object(Matching, "MSL_C/strtoul.c", mw_version="GC/3.0a3", cflags=cflags_ref_forecast_2, align_symbols=True),
