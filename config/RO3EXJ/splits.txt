@@ -53808,6 +53808,8 @@ RVL_SDK/os/__ppc_eabi_init.c:
 
 RVL_SDK/mtx/mtx.c:
 	.text       start:0x803A67AC end:0x803A734C
+	.sdata      start:0x805570F0 end:0x805570F8
+	.sdata2     start:0x8055EF40 end:0x8055EF60
 
 RVL_SDK/mtx/mtxvec.c:
 	.text       start:0x803A734C end:0x803A73A0
@@ -53924,6 +53926,8 @@ RVL_SDK/dsp/dsp_debug.c:
 
 RVL_SDK/dsp/dsp_task.c:
 	.text       start:0x803BC644 end:0x803BCED8
+	.data       start:0x804C7090 end:0x804C71E0
+	.sbss       start:0x805581D0 end:0x805581E8
 
 RVL_SDK/gx/GXInit.c:
 	.text       start:0x803BCED8 end:0x803BE0A4
@@ -53949,6 +53953,8 @@ RVL_SDK/gx/GXGeometry.c:
 
 RVL_SDK/gx/GXFrameBuf.c:
 	.text       start:0x803C09CC end:0x803C1544
+	.data       start:0x804C76C8 end:0x804C7998
+	.sdata2     start:0x8055F048 end:0x8055F058
 
 RVL_SDK/gx/GXLight.c:
 	.text       start:0x803C1544 end:0x803C1C54
@@ -54012,6 +54018,7 @@ Runtime.PPCEABI.H/MWRTTI.c:
 
 Runtime.PPCEABI.H/runtime.c:
 	.text       start:0x803C5908 end:0x803C6024
+	.rodata     start:0x80494018 end:0x80494030
 
 Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.text       start:0x803C6024 end:0x803C6094
@@ -54405,6 +54412,8 @@ RVL_SDK/ndevexi2ad/exi2.c:
 
 RVL_SDK/mem/mem_heapCommon.c:
 	.text       start:0x803DDFD0 end:0x803DE43C
+	.bss        start:0x8050FC70 end:0x8050FC98
+	.sbss       start:0x805582D8 end:0x805582E0
 
 RVL_SDK/mem/mem_expHeap.c:
 	.text       start:0x803DE43C end:0x803DED04
@@ -54618,6 +54627,8 @@ RVL_SDK/bte/stack/hid/hidd_pm.c:
 
 RVL_SDK/bte/hidh_api.c:
 	.text       start:0x80400AF4 end:0x80401874
+	.data       start:0x804CB758 end:0x804CB870
+	.bss        start:0x80547918 end:0x80547D20
 
 RVL_SDK/bte/hidh_conn.c:
 	.text       start:0x80401874 end:0x804038B4
@@ -54671,6 +54682,8 @@ RVL_SDK/bte/rfc_port_if.c:
 
 RVL_SDK/bte/rfc_ts_frames.c:
 	.text       start:0x8040E044 end:0x8040F68C
+	.data       start:0x804CDE10 end:0x804CDEE8
+	.sdata      start:0x80557468 end:0x80557478
 
 RVL_SDK/bte/rfc_utils.c:
 	.text       start:0x8040F68C end:0x8040FE6C
@@ -54684,10 +54697,8 @@ RVL_SDK/bte/sdp_db.c:
 	.data       start:0x804CDFC8 end:0x804CE060
 
 RVL_SDK/bte/sdp_discovery.c:
-	.text       start:0x804119A0 end:0x80412680
-
-RVL_SDK/bte/sdp_discovery_80412680.c:
-	.text       start:0x80412680 end:0x80412C18
+	.text       start:0x804119A0 end:0x80412C18
+	.data       start:0x804CE060 end:0x804CE1C0
 
 RVL_SDK/bte/sdp_main.c:
 	.text       start:0x80412C18 end:0x80413784
