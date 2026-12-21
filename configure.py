@@ -14688,7 +14688,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/mem/mem_frameHeap.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_2, align_symbols=True),
             Object(Matching, "RVL_SDK/mem/mem_unitHeap.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_news_channel_0, align_symbols=True),
             Object(Matching, "RVL_SDK/mem/mem_list.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_9, align_symbols=True),
-            Object(NonMatching, "RVL_SDK/nand/nand_803E3610.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_pbr_decomp_0),
+            Object(Matching, "RVL_SDK/nand/nand_803E3610.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_pbr_decomp_0),
             Object(Matching, "RVL_SDK/nand/NANDOpenClose.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_castaway_0),
             Object(Matching, "RVL_SDK/nand/NANDSecret.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_9, align_symbols=True),
             Object(Matching, "RVL_SDK/sc/scapi.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_10, align_symbols=True),
