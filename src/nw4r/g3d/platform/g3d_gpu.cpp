@@ -179,44 +179,7 @@ void GDResetCurrentMtx() {
     GXCmd1u32(regB);
 }
 
-void GDSetCurrentMtx(const u32* pIdArray) {
-    u32 regA = pIdArray[0] << GX_CP_MATRIXINDEXA_TEX0_SHIFT |
-               pIdArray[1] << GX_CP_MATRIXINDEXA_TEX1_SHIFT |
-               pIdArray[2] << GX_CP_MATRIXINDEXA_TEX2_SHIFT |
-               pIdArray[3] << GX_CP_MATRIXINDEXA_TEX3_SHIFT;
-
-    u32 regB = pIdArray[4] << GX_CP_MATRIXINDEXB_TEX4_SHIFT |
-               pIdArray[5] << GX_CP_MATRIXINDEXB_TEX5_SHIFT |
-               pIdArray[6] << GX_CP_MATRIXINDEXB_TEX6_SHIFT |
-               pIdArray[7] << GX_CP_MATRIXINDEXB_TEX7_SHIFT;
-
-    LoadXFCmdHdr(GX_XF_REG_MATRIXINDEX0, 2);
-    GXCmd1u32(regA);
-    GXCmd1u32(regB);
-}
-
-void GDLoadTexMtxImm3x3(const math::MTX33& rMtx, u32 id) {
-    math::MTX34 mtx;
-    const math::MTX33* pMtx = &rMtx;
-
-    mtx._00 = pMtx->_00;
-    mtx._01 = pMtx->_01;
-    mtx._02 = pMtx->_02;
-    mtx._03 = 0.0f;
-
-    mtx._10 = pMtx->_10;
-    mtx._11 = pMtx->_11;
-    mtx._12 = pMtx->_12;
-    mtx._13 = 0.0f;
-
-    mtx._20 = pMtx->_20;
-    mtx._21 = pMtx->_21;
-    mtx._22 = pMtx->_22;
-    mtx._23 = 0.0f;
-
-    GXLoadTexMtxImm(mtx, id, GX_MTX_3x4);
-}
-
 } // namespace fifo
 } // namespace g3d
 } // namespace nw4r
+extern "C" const float lbl_8055E35C = 0.0f;
