@@ -14755,7 +14755,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "THPPlayer/THPDraw.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_battalion_wars_2_0),
+            Object(Matching, "THPPlayer/THPDraw.cpp", mw_version="GC/3.0a5.2", cflags=[*cflags_ref_battalion_wars_2_0, "-Cpp_exceptions on"]),
         ],
     },
     {
