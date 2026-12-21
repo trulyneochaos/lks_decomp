@@ -49789,6 +49789,7 @@ nw4r/g3d/g3d_scnroot.cpp:
 	extab       start:0x8002A0B0 end:0x8002A0C8
 	extabindex  start:0x80047D18 end:0x80047D3C
 	.text       start:0x80320EF0 end:0x80321174
+	.sdata      start:0x80556C10 end:0x80556C18
 
 nw4r/g3d/g3d_scnroot_80321174.cpp:
 	extab       start:0x8002A0C8 end:0x8002A188
