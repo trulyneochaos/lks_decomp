@@ -53920,6 +53920,8 @@ RVL_SDK/dsp/dsp_debug.c:
 
 RVL_SDK/dsp/dsp_task.c:
 	.text       start:0x803BC644 end:0x803BCED8
+	.data       start:0x804C7090 end:0x804C71E0
+	.sbss       start:0x805581D0 end:0x805581E8
 
 RVL_SDK/gx/GXInit.c:
 	.text       start:0x803BCED8 end:0x803BE0A4
@@ -54401,6 +54403,8 @@ RVL_SDK/ndevexi2ad/exi2.c:
 
 RVL_SDK/mem/mem_heapCommon.c:
 	.text       start:0x803DDFD0 end:0x803DE43C
+	.bss        start:0x8050FC70 end:0x8050FCA0
+	.sbss       start:0x805582D8 end:0x805582E0
 
 RVL_SDK/mem/mem_expHeap.c:
 	.text       start:0x803DE43C end:0x803DED04

@@ -14672,7 +14672,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/pad/Pad.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1),
             Object(Matching, "RVL_SDK/axfx/AXFXReverbHi.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_castaway_0, align_symbols=True),
             Object(Matching, "RVL_SDK/axfx/AXFXReverbHiExp.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_2),
-            Object(NonMatching, "RVL_SDK/dsp/dsp_task.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_castaway_0),
+            Object(Matching, "RVL_SDK/dsp/dsp_task.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_castaway_0),
             Object(Matching, "RVL_SDK/gx/GXInit.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1),
             Object(Matching, "RVL_SDK/gx/GXAttr.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_2),
             Object(Matching, "RVL_SDK/gx/GXGeometry.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_battalion_wars_2_1, align_symbols=True),
