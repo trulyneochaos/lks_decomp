@@ -54403,7 +54403,7 @@ RVL_SDK/ndevexi2ad/exi2.c:
 
 RVL_SDK/mem/mem_heapCommon.c:
 	.text       start:0x803DDFD0 end:0x803DE43C
-	.bss        start:0x8050FC70 end:0x8050FCA0
+	.bss        start:0x8050FC70 end:0x8050FC98
 	.sbss       start:0x805582D8 end:0x805582E0
 
 RVL_SDK/mem/mem_expHeap.c:

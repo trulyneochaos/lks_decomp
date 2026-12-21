@@ -14684,7 +14684,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/exi/EXIUart.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1),
             Object(Matching, "RVL_SDK/exi/EXICommon.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1),
             Object(Matching, "RVL_SDK/ndevexi2ad/exi2.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_castaway_0, align_symbols=True),
-            Object(NonMatching, "RVL_SDK/mem/mem_heapCommon.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1),
+            Object(Matching, "RVL_SDK/mem/mem_heapCommon.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1),
             Object(Matching, "RVL_SDK/mem/mem_expHeap.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_2, align_symbols=True),
             Object(Matching, "RVL_SDK/mem/mem_frameHeap.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_2, align_symbols=True),
             Object(Matching, "RVL_SDK/mem/mem_unitHeap.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_news_channel_0, align_symbols=True),
