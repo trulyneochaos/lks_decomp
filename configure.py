@@ -14793,7 +14793,7 @@ config.libs = [
             Object(NonMatching, "nw4r/snd/snd_Sound3DManager.cpp", mw_version="Wii/1.0", cflags=cflags_ref_thelaststorydecomp_1),
             Object(NonMatching, "nw4r/snd/snd_SoundArchivePlayer.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0),
             Object(NonMatching, "nw4r/snd/snd_SoundStartable.cpp", mw_version="Wii/1.0", cflags=cflags_ref_thelaststorydecomp_1),
-            Object(NonMatching, "nw4r/snd/snd_WsdFile.cpp", mw_version="Wii/1.0", cflags=cflags_ref_thelaststorydecomp_1),
+            Object(Matching, "nw4r/snd/snd_WsdFile.cpp", mw_version="Wii/1.0", cflags=[*cflags_ref_thelaststorydecomp_1, "-Cpp_exceptions on"]),
             Object(Matching, "nw4r/snd/snd_adpcm.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0, align_symbols=True),
             Object(NonMatching, "nw4r/g3d/platform/g3d_gpu.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
             Object(NonMatching, "nw4r/g3d/g3d_scnmdl.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
