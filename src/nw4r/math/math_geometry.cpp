@@ -2,10 +2,11 @@
 
 #include <algorithm>
 
+extern "C" __declspec(section ".sdata2") const float lbl_8055F8B0 = 0.5f;
+extern "C" __declspec(section ".sdata2") const float lbl_8055F8B4 = 0.0f;
+
 namespace nw4r {
 namespace math {
-
-DECOMP_FORCELITERAL(math_geometry_cpp, 0.5f, 0.0f);
 
 void PLANE::Set(const VEC3* p0, const VEC3* p1, const VEC3* p2) {
     VEC3 v0, v1, v2;
@@ -144,7 +145,7 @@ void AABB::Set(const AABB* pBox, const MTX34* pMtx) {
 }
 
 void FRUSTUM::Set(f32 fovy, f32 aspect, f32 n, f32 f, const MTX34& rCamMtx) {
-    f32 tan = TanDeg(fovy * 0.5f);
+    f32 tan = TanDeg((*(volatile const float *)&lbl_8055F8B0) * fovy);
     f32 ny = tan * n;
     f32 nx = ny * aspect;
     Set(ny, -ny, -nx, nx, n, f, rCamMtx);
@@ -156,7 +157,8 @@ void FRUSTUM::Set(f32 t, f32 b, f32 l, f32 r, f32 n, f32 f,
     MTX34Inv(&invcam, &rCamMtx);
     MTX34Copy(&mCamMtx, &rCamMtx);
 
-    VEC3 p0(0.0f, 0.0f, 0.0f);
+    f32 zero = *(volatile const float *)&lbl_8055F8B4;
+    VEC3 p0(zero, zero, zero);
     VEC3 p[POINT_MAX];
 
     f32 f_n = f / n;
@@ -216,61 +218,6 @@ void FRUSTUM::Set(f32 t, f32 b, f32 l, f32 r, f32 n, f32 f,
     mPlanes[PLANE_T].Set(&p0,               &p[POINT_NEAR_TL], &p[POINT_NEAR_TR]);
     mPlanes[PLANE_B].Set(&p0,               &p[POINT_NEAR_BR], &p[POINT_NEAR_BL]);
     // clang-format on
-}
-
-bool IntersectionAABB(const AABB* pA, const AABB* pB) {
-    if (pA->min.x > pB->max.x || pB->min.x > pA->max.x ||
-        pA->min.y > pB->max.y || pB->min.y > pA->max.y ||
-        pA->min.z > pB->max.z || pB->min.z > pA->max.z) {
-        return false;
-    }
-
-    return true;
-}
-
-IntersectionResult FRUSTUM::IntersectAABB_Ex(const AABB* pBox) const {
-    if (!IntersectionAABB(pBox, &mBox)) {
-        return INTERSECTION_OUTSIDE;
-    }
-
-    IntersectionResult result = INTERSECTION_INSIDE;
-    VEC3 p, n;
-
-    for (int i = 0; i < PLANE_MAX; i++) {
-        if (mPlanes[i].n.x >= 0.0f) {
-            p.x = pBox->min.x;
-            n.x = pBox->max.x;
-        } else {
-            p.x = pBox->max.x;
-            n.x = pBox->min.x;
-        }
-
-        if (mPlanes[i].n.y >= 0.0f) {
-            p.y = pBox->min.y;
-            n.y = pBox->max.y;
-        } else {
-            p.y = pBox->max.y;
-            n.y = pBox->min.y;
-        }
-
-        if (mPlanes[i].n.z >= 0.0f) {
-            p.z = pBox->min.z;
-            n.z = pBox->max.z;
-        } else {
-            p.z = pBox->max.z;
-            n.z = pBox->min.z;
-        }
-
-        if (mPlanes[i].Test(p) > 0.0f) {
-            return INTERSECTION_NONE;
-        }
-
-        if (mPlanes[i].Test(n) > 0.0f) {
-            result = INTERSECTION_INTERSECT;
-        }
-    }
-
-    return result;
 }
 
 } // namespace math

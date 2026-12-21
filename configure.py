@@ -14806,7 +14806,7 @@ config.libs = [
             Object(NonMatching, "nw4r/lyt/lyt_arcResourceAccessor.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0),
             Object(Matching, "nw4r/lyt/lyt_common_80382B30.cpp", mw_version="GC/3.0a5.2", cflags=[*cflags_ref_cf_decomp_0, "-Cpp_exceptions on"]),
             Object(Matching, "nw4r/math/math_types.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_mhtri_decomp_0, align_symbols=True),
-            Object(NonMatching, "nw4r/math/math_geometry.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0),
+            Object(Matching, "nw4r/math/math_geometry.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0),
             Object(Matching, "nw4r/ut/ut_list_804533FC.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0, align_symbols=True),
             Object(Matching, "nw4r/ut/ut_LinkList.cpp", mw_version="GC/3.0a3", cflags=cflags_ref_petari_0, align_symbols=True),
             Object(Matching, "nw4r/ut/ut_binaryFileFormat.cpp", mw_version="GC/3.0a3", cflags=cflags_ref_petari_0, align_symbols=True),

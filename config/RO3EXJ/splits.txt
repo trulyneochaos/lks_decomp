@@ -54949,6 +54949,7 @@ nw4r/math/math_types.cpp:
 
 nw4r/math/math_geometry.cpp:
 	.text       start:0x80451B20 end:0x804525C4
+	.sdata2     start:0x8055F8B0 end:0x8055F8C0
 
 nw4r/math/math_geometry_804525C4.cpp:
 	.text       start:0x804525C4 end:0x804533FC
