@@ -33,3 +33,12 @@ extern "C" void __fini_cpp_exceptions(void)
         fragmentID = -2;
     }
 }
+
+extern "C" void __destroy_global_chain(void);
+
+#pragma section ".ctors$10"
+__declspec(section ".ctors$10") extern void* const __init_cpp_exceptions_reference = (void*)__init_cpp_exceptions;
+#pragma section ".dtors$10"
+__declspec(section ".dtors$10") extern void* const __destroy_global_chain_reference = (void*)__destroy_global_chain;
+#pragma section ".dtors$15"
+__declspec(section ".dtors$15") extern void* const __fini_cpp_exceptions_reference = (void*)__fini_cpp_exceptions;
