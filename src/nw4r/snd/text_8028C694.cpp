@@ -11,7 +11,7 @@ typedef struct snd_Mutex {
 } snd_Mutex;
 
 extern void OSInitMutex(void *);
-extern char lbl_804A9DB8[];
+extern char __vt__Q34nw4r3snd18SoundArchivePlayer[];
 extern char lbl_804A9E20[];
 extern char lbl_804A9E00[];
 extern char lbl_804A9588[];
@@ -28,8 +28,8 @@ void fn_8028C694(char *r3)
             *(int *)(r3 + i * 4) = 0;
         }
     }
-    *(char **)(r3 + 0x8) = lbl_804A9DB8;
-    *(char **)(r3 + 0xc) = lbl_804A9DB8 + 0x14;
+    *(char **)(r3 + 0x8) = __vt__Q34nw4r3snd18SoundArchivePlayer;
+    *(char **)(r3 + 0xc) = __vt__Q34nw4r3snd18SoundArchivePlayer + 0x14;
     *(char **)(r3 + 0x1c) = lbl_804A9E20;
     *(char **)(r3 + 0x20) = r3;
     *(char **)(r3 + 0x24) = lbl_804A9E00;
