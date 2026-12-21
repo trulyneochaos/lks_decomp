@@ -8,3 +8,5 @@ void fn_80447EC0(void)
 {
     lbl_80554220[0] = (unsigned int)lbl_80554208;
 }
+
+__declspec(section ".ctors") void* __sinit_fn_80447EC0 = (void*)fn_80447EC0;

@@ -23,7 +23,7 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
+/* char lbl_80557100; */
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -218,7 +218,7 @@ struct QNode {
 extern int lbl_805581D8;
 extern QNode *__DSP_curr_task, *__DSP_last_task, *__DSP_first_task;
 void __DSPHandler(short, void*);
-extern void (*__AXExceedCallback)(void);
+extern void (*__AXExceedCallback_805580F0)(void);
 extern int __AXOutThreadQueue[2];
 extern unsigned int __AXUserFrameCallback;
 extern unsigned int __AXOutDspReady;
@@ -1815,7 +1815,7 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
+/* void (*lbl_804FA560_p)(void); */
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 
@@ -1825,7 +1825,7 @@ void fn_803B7884(int enable)
 {
     int level = OSDisableInterrupts();
 
-    __AXExceedCallback = (void (*)(void))enable;
+    __AXExceedCallback_805580F0 = (void (*)(void))enable;
     OSRestoreInterrupts(level);
 }
 

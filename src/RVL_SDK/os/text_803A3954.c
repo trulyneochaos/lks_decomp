@@ -25,7 +25,7 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
+/* char lbl_80557100; */
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -1856,7 +1856,7 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
+/* void (*lbl_804FA560_p)(void); */
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 

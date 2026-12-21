@@ -12,3 +12,7 @@ void fn_8037D600(void)
     *(int *)(mResource__Q34nw4r2ef8Resource + 0x1c) = 0;
 }
 }
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_8037D600 = (void*)fn_8037D600;
+}

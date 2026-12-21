@@ -10,3 +10,7 @@ void fn_8029D450(void) {
     lbl_80557B20 = lbl_80557AB0;
 }
 } // extern "C"
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_8029D450 = (void*)fn_8029D450;
+}

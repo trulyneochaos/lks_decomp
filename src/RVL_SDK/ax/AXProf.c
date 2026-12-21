@@ -23,7 +23,7 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
+/* char lbl_80557100; */
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -269,9 +269,9 @@ typedef struct { unsigned int x : 8; unsigned int pad : 3; unsigned int p8 : 1; 
 void GXSetTevIndirect(int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char, unsigned int);
 extern float lbl_8055EF40;
 extern float lbl_8055EFA0, lbl_8055EFA4, lbl_8055EFA8, lbl_8055EFAC, lbl_8055EFB0, lbl_8055EFC0, lbl_8055EFC4;
-extern unsigned int __AXProfileInitialized, __AXCurrentProfile, __AXMaxProfiles;
+extern unsigned int __AXProfileInitialized_805581A0, __AXCurrentProfile_805581A4, __AXMaxProfiles_805581A8;
 typedef struct { char d[0x38]; } E38;
-extern E38 *__AXProfile;
+extern E38 *__AXProfile_805581AC;
 extern double sqrt(double);
 void AXFXReverbHiExpInit(void);
 extern void (*__init_cpp_exceptions_reference[])(void);
@@ -1815,7 +1815,7 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
+/* void (*lbl_804FA560_p)(void); */
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 
@@ -1914,13 +1914,13 @@ E38 *__AXGetCurrentProfile(void)
   E38 *new_var;
   unsigned int cur;
   unsigned int next;
-  if (__AXProfileInitialized != 0)
+  if (__AXProfileInitialized_805581A0 != 0)
   {
-    cur = __AXCurrentProfile;
-    new_var = __AXProfile;
+    cur = __AXCurrentProfile_805581A4;
+    new_var = __AXProfile_805581AC;
     new_var = new_var + cur;
     next = cur + 1;
-    __AXCurrentProfile = next % __AXMaxProfiles;
+    __AXCurrentProfile_805581A4 = next % __AXMaxProfiles_805581A8;
     return new_var;
   }
   return 0;

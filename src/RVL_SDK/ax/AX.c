@@ -23,7 +23,7 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
+/* char lbl_80557100; */
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -290,7 +290,7 @@ void DVDLowReset(void (*)(void));
 void DVDLowPrepareCoverRegister(void (*)(void));
 
 extern volatile void* __cpReg;
-extern unsigned long __init;
+extern unsigned long __init_80558078;
 extern const char* __AXVersion;
 void __AXInitVoiceStacks(void);
 void __AXVPBInit(void);
@@ -1656,7 +1656,7 @@ void __AICallbackStackSwitch(void (*handler)(void));
 
 void AXInit(void)
 {
-    if (__init == 0) {
+    if (__init_80558078 == 0) {
         OSRegisterVersion(__AXVersion);
         __AXInitVoiceStacks();
         __AXVPBInit();
@@ -1664,13 +1664,13 @@ void AXInit(void)
         __AXAuxInit();
         __AXClInit();
         __AXOutInit(0);
-        __init = 1;
+        __init_80558078 = 1;
     }
 }
 
 void fn_803B5744(void* a, void* b)
 {
-    if (__init == 0) {
+    if (__init_80558078 == 0) {
         OSRegisterVersion(__AXVersion);
         __AXInitVoiceStacks();
         fn_803B85BC(a, b);
@@ -1678,27 +1678,27 @@ void fn_803B5744(void* a, void* b)
         __AXAuxInit();
         __AXClInit();
         __AXOutInit(0);
-        __init = 1;
+        __init_80558078 = 1;
     }
 }
 
 void fn_803B57B8(void)
 {
-    if (__init != 0) {
+    if (__init_80558078 != 0) {
         fn_803B7690();
         __AXAllocInit();
         fn_803B8888();
         fn_803B7B6C();
         fn_803B5E84();
         fn_803B6FD0();
-        __init = 0;
+        __init_80558078 = 0;
     }
 }
 
-extern unsigned long __init;
+extern unsigned long __init_80558078;
 unsigned long fn_803B5800(void)
 {
-    return __init;
+    return __init_80558078;
 }
 
 extern void* __AXStackHead[];
@@ -1853,7 +1853,7 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
+/* void (*lbl_804FA560_p)(void); */
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 

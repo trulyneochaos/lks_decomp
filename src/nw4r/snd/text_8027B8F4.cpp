@@ -9,3 +9,7 @@ void fn_8027B8F4(void)
 }
 
 }
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_8027B8F4 = (void*)fn_8027B8F4;
+}

@@ -30,3 +30,7 @@ void fn_8045BA9C(void)
 }
 
 }
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_8045BA9C = (void*)fn_8045BA9C;
+}

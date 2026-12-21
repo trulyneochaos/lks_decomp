@@ -8,4 +8,4 @@ void fn_8043DB9C(void)
 {
     lbl_805541D0[0] = (unsigned int)lbl_80554208;
 }
-__declspec(section ".ctors") void* const __sinit_fn_8043DB9C = (void*)fn_8043DB9C;
+__declspec(section ".ctors") void* __sinit_fn_8043DB9C = (void*)fn_8043DB9C;

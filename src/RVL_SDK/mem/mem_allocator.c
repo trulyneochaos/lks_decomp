@@ -1070,7 +1070,7 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
+/* int TRK_mainError_8050F738; */
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -2018,6 +2018,7 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
+#if 0
 void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
     unsigned char *idx = idxp;
     int i;
@@ -2040,6 +2041,7 @@ void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
         }
     }
 }
+#endif
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 

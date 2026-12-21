@@ -5,13 +5,13 @@ extern "C" {
 #ifdef __MWERKS__
 unsigned char lbl_8048C778[];
 unsigned char lbl_8048C6B0[];
-unsigned char lbl_8048C690[];
-unsigned char lbl_8048BC48[];
+unsigned char TYPE_NAME__Q34nw4r3g3d6ScnObj[];
+unsigned char TYPE_NAME__Q34nw4r3g3d6G3dObj[];
 #else
 extern unsigned char lbl_8048C778[];
 extern unsigned char lbl_8048C6B0[];
-extern unsigned char lbl_8048C690[];
-extern unsigned char lbl_8048BC48[];
+extern unsigned char TYPE_NAME__Q34nw4r3g3d6ScnObj[];
+extern unsigned char TYPE_NAME__Q34nw4r3g3d6G3dObj[];
 #endif
 }
 
@@ -29,9 +29,9 @@ extern "C" int fn_80322538(void *self, void **p)
   {
     return 1;
   }
-  if ((*new_var2) == lbl_8048C690)
+  if ((*new_var2) == TYPE_NAME__Q34nw4r3g3d6ScnObj)
   {
     return 1;
   }
-  return (*p) == lbl_8048BC48;
+  return (*p) == TYPE_NAME__Q34nw4r3g3d6G3dObj;
 }

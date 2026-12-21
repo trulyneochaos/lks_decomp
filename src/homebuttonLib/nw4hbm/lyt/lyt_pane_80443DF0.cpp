@@ -7,3 +7,5 @@ void fn_80443DF0(void)
 {
   lbl_80554208[0] = 0;
 }
+
+__declspec(section ".ctors") void* __sinit_fn_80443DF0 = (void*)fn_80443DF0;

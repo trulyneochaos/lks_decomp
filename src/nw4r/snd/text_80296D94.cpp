@@ -10,6 +10,7 @@ extern "C" void fn_802956D4(void *);
 extern "C" void fn_80295C38(void *);
 extern "C" void fn_80293C44(void *);
 
+#pragma dont_inline on
 void fn_80296D94(void* p) {
     fn_802956D4(p);
 }
@@ -17,6 +18,7 @@ void fn_80296D94(void* p) {
 void fn_80296D98(void* p) {
     fn_80295C38(p);
 }
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma dont_inline on

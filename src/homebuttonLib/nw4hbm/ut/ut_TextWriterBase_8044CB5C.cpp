@@ -28,4 +28,4 @@ void fn_8044CB5C(void)
     }
 }
 
-__declspec(section ".ctors") void *const __sinit_fn_8044CB5C = (void *)fn_8044CB5C;
+__declspec(section ".ctors") void *__sinit_fn_8044CB5C = (void *)fn_8044CB5C;

@@ -5,3 +5,30 @@ hash: 07ffee3033bb1784c0da378f8034271ef43e7c28
 symbols: config/RO3EXJ/symbols.txt
 splits: config/RO3EXJ/splits.txt
 # map: config/RO3EXJ/RO3EXJ.map
+force_active:
+  - __sinit_fn_8027B8F4
+  - __sinit_fn_80286330
+  - __sinit_fn_802899E4
+  - __sinit_fn_80291D90
+  - __sinit_fn_80297668
+  - __sinit_fn_8029D450
+  - __sinit_fn_8034B56C
+  - __sinit_fn_803777B0
+  - __sinit_fn_8037D600
+  - __sinit_fn_8038264C
+  - __sinit_fn_803897FC
+  - __sinit_fn_80389FA4
+  - __sinit_fn_8038E7D8
+  - __sinit_fn_8043DB9C
+  - __sinit_fn_80443DF0
+  - __sinit_fn_80444324
+  - __sinit_fn_80445A10
+  - __sinit_fn_80447EC0
+  - __sinit_fn_8044CB5C
+  - __sinit_fn_80454068
+  - __sinit_fn_804541CC
+  - __sinit_fn_804547A4
+  - __sinit_fn_80454B44
+  - __sinit_fn_804557DC
+  - __sinit_fn_8045597C
+  - __sinit_fn_8045BA9C

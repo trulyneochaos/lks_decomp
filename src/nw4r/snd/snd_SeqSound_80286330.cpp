@@ -9,6 +9,6 @@ void fn_80286330(void) {
     typeInfo__Q44nw4r3snd6detail8SeqSound = lbl_80557AB0;
 }
 
-__declspec(section ".ctors") void* const __sinit_fn_80286330 = (void*)fn_80286330;
+__declspec(section ".ctors") void* __sinit_fn_80286330 = (void*)fn_80286330;
 
 }

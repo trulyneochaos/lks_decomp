@@ -19,3 +19,7 @@ extern "C" void fn_802899E4(void) {
     __ct__Q34nw4r3snd13Sound3DEngineFv(lbl_804DFD54);
     __register_global_object(lbl_804DFD54, (void*)fn_802892B4, lbl_804DFD48);
 }
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_802899E4 = (void*)fn_802899E4;
+}

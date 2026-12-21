@@ -11,3 +11,7 @@ void fn_80454068(void)
 }
 
 }
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_80454068 = (void*)fn_80454068;
+}

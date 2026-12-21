@@ -10,9 +10,11 @@ void fn_80280958(void* p) {
     Shutdown__Q34nw4r3snd12SoundArchiveFv(p);
 }
 
+#pragma dont_inline on
 void fn_80280964(void* p) {
     fn_802852A0(p);
 }
+#pragma dont_inline reset
 
 #pragma cplusplus on
 struct VCallObj_80280968 { virtual void v0(); virtual void v1(); virtual void v2() = 0; };

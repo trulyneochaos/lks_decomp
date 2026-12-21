@@ -7,5 +7,5 @@ void fn_80389FA4(void) {
     typeInfo__Q34nw4r3lyt7Picture = lbl_80557CD8;
 }
 
-__declspec(section ".ctors") void* const __sinit_fn_80389FA4 = (void*)fn_80389FA4;
+__declspec(section ".ctors") void* __sinit_fn_80389FA4 = (void*)fn_80389FA4;
 }

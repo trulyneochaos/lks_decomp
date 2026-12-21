@@ -23,7 +23,7 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
+/* char lbl_80557100; */
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -239,7 +239,7 @@ typedef struct {
     unsigned int a2 : 8;
     unsigned int a1 : 8;
 } GX7CBits;
-extern unsigned long __DSP_init_flag;
+extern unsigned long __DSP_init_flag_805581C8;
 void __DSP_debug_printf(const char* fmt, ...);
 extern const char* __DSPVersion;
 typedef struct QNode QNode;
@@ -251,7 +251,7 @@ struct QNode {
     QNode* next;
     QNode* prev;
 };
-extern int lbl_805581D8;
+extern int __DSP_tmp_task;
 extern QNode *__DSP_curr_task, *__DSP_last_task, *__DSP_first_task;
 void __DSPHandler(short, void*);
 extern void (*__AXExceedCallback)(void);
@@ -1815,7 +1815,7 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
+/* void (*lbl_804FA560_p)(void); */
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 
@@ -1949,26 +1949,26 @@ void DSPInit(void)
 {
     int en;
     __DSP_debug_printf(lbl_804C7010 + 0x48, lbl_804C7010 + 0x68, lbl_804C7010 + 0x74);
-    if ((int)__DSP_init_flag != 1) {
+    if ((int)__DSP_init_flag_805581C8 != 1) {
         OSRegisterVersion(__DSPVersion);
         en = OSDisableInterrupts();
         __OSSetInterruptHandler(7, __DSPHandler);
         __OSUnmaskInterrupts(0x1000000);
         *(volatile unsigned short*)0xcc00500a = (*(volatile unsigned short*)0xcc00500a & -0xa9) | 0x800;
         *(volatile unsigned short*)0xcc00500a = *(volatile unsigned short*)0xcc00500a & -0xad;
-        lbl_805581D8 = 0;
+        __DSP_tmp_task = 0;
         __DSP_curr_task = 0;
         __DSP_last_task = 0;
         __DSP_first_task = 0;
-        __DSP_init_flag = 1;
+        __DSP_init_flag_805581C8 = 1;
         OSRestoreInterrupts(en);
     }
 }
 
-extern unsigned long __DSP_init_flag;
+extern unsigned long __DSP_init_flag_805581C8;
 unsigned long DSPCheckInit(void)
 {
-    return __DSP_init_flag;
+    return __DSP_init_flag_805581C8;
 }
 
 void *DSPAddTask(void *vp)

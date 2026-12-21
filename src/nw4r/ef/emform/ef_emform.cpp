@@ -15,3 +15,7 @@ void fn_8034B56C(void)
     gEmitterFormPoint__Q24nw4r2ef_80557C90 = lbl_804B0160;
 }
 }
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_8034B56C = (void*)fn_8034B56C;
+}

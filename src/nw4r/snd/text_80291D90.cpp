@@ -12,3 +12,7 @@ void fn_80291D90(void) {
     __register_global_object(sTaskThread__Q34nw4r3snd11SoundSystem, (void *)fn_80298420, lbl_804E0378);
 }
 } // extern "C"
+
+extern "C" {
+__declspec(section ".ctors") void* __sinit_fn_80291D90 = (void*)fn_80291D90;
+}
