@@ -14675,7 +14675,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/gx/GXInit.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1),
             Object(Matching, "RVL_SDK/gx/GXAttr.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_2),
             Object(Matching, "RVL_SDK/gx/GXGeometry.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_battalion_wars_2_1, align_symbols=True),
-            Object(NonMatching, "RVL_SDK/gx/GXFrameBuf.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0),
+            Object(Matching, "RVL_SDK/gx/GXFrameBuf.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0),
             Object(Matching, "RVL_SDK/gx/GXLight.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_2),
             Object(Matching, "RVL_SDK/gx/GXDisplayList.c", mw_version="GC/3.0a5", cflags=cflags_ref_forecast_1, align_symbols=True),
             Object(Matching, "RVL_SDK/gx/GXTransform.c", mw_version="GC/3.0a5", cflags=cflags_ref_marioparty8_decomp_0, align_symbols=True),
