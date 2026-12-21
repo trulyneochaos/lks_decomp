@@ -54684,10 +54684,8 @@ RVL_SDK/bte/sdp_db.c:
 	.data       start:0x804CDFC8 end:0x804CE060
 
 RVL_SDK/bte/sdp_discovery.c:
-	.text       start:0x804119A0 end:0x80412680
-
-RVL_SDK/bte/sdp_discovery_80412680.c:
-	.text       start:0x80412680 end:0x80412C18
+	.text       start:0x804119A0 end:0x80412C18
+	.data       start:0x804CE060 end:0x804CE1C0
 
 RVL_SDK/bte/sdp_main.c:
 	.text       start:0x80412C18 end:0x80413784
