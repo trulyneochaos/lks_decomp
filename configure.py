@@ -14800,7 +14800,7 @@ config.libs = [
             Object(Matching, "nw4r/g3d/g3d_scnobj_8031FFB8.cpp", mw_version="GC/3.0a5.2", cflags=[*cflags_ref_cf_decomp_1, "-Cpp_exceptions on"]),
             Object(NonMatching, "nw4r/g3d/g3d_scnroot.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
             Object(Matching, "nw4r/g3d/res/g3d_rescommon.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
-            Object(NonMatching, "nw4r/ef/ef_emitter.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0),
+            Object(Matching, "nw4r/ef/ef_emitter.cpp", mw_version="GC/3.0a5.2", cflags=[*cflags_ref_rhae_0, "-Cpp_exceptions on", "-RTTI on", "-str reuse,readonly"]),
             Object(Matching, "nw4r/ef/ef_handle.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0, align_symbols=True),
             Object(Matching, "nw4r/lyt/lyt_animation.cpp", mw_version="GC/3.0a3", cflags=[*cflags_ref_petari_0, "-Cpp_exceptions on", "-RTTI on", "-str reuse,readonly"]),
             Object(Matching, "nw4r/lyt/lyt_arcResourceAccessor.cpp", mw_version="GC/3.0a5.2", cflags=[*cflags_ref_cf_decomp_0, "-Cpp_exceptions on", "-RTTI on", "-str reuse,readonly"]),
