@@ -42030,6 +42030,7 @@ nw4r/snd/snd_Sound3DActor.cpp:
 	extab       start:0x80022B4C end:0x80022B54
 	extabindex  start:0x80042EB8 end:0x80042EC4
 	.text       start:0x80287D7C end:0x80287F44
+	.rodata     start:0x8047C8A8 end:0x8047C8C0
 
 nw4r/snd/snd_Sound3DActor_80287F44.cpp:
 	extab       start:0x80022B54 end:0x80022B5C

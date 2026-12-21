@@ -2,26 +2,10 @@
 
 // FE10: the newer NW4R Sound3DActor (reference zeldaret/ss).
 
+extern "C" void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void*, int);
+
 namespace nw4r {
 namespace snd {
-
-/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
-#pragma push
-#pragma force_active on
-Sound3DActor::Sound3DActor(SoundArchivePlayer& rPlayer,
-                           Sound3DManager& rManager)
-    : SoundActor(rPlayer),
-      m3DManager(rManager),
-      mSoundArchivePlayer(&rPlayer),
-      mUserParam(0),
-      mPosition(0.0f, 0.0f, 0.0f),
-      mVelocity(0.0f, 0.0f, 0.0f),
-      mSkipVelocityUpdate(true) {}
-#pragma pop
-
-Sound3DActor::~Sound3DActor() {
-    ForEachSound(ClearUpdateCallback, false);
-}
 
 SoundStartable::StartResult
 Sound3DActor::SetupSound(SoundHandle* pHandle, u32 id,
@@ -57,8 +41,8 @@ Sound3DActor::SetupSound(SoundHandle* pHandle, u32 id,
         pHandle, id, pStartInfo, &info, pArg);
 
     if (pHandle->detail_GetAttachedSound() != NULL) {
-        pHandle->detail_GetAttachedSound()->SetPanCurve(
-            detail::PAN_CURVE_SINCOS);
+        SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(
+            pHandle->detail_GetAttachedSound(), 3);
     }
 
     return result;
@@ -71,22 +55,6 @@ void Sound3DActor::SetPosition(const math::VEC3& rPosition) {
 
     mPosition = rPosition;
     mSkipVelocityUpdate = false;
-}
-
-void Sound3DActor::detail_Update(void* pArg, const detail::BasicSound* pSound) {
-#pragma unused(pSound)
-
-    Sound3DParam* pParam = static_cast<Sound3DParam*>(pArg);
-
-    pParam->position = mPosition;
-    pParam->velocity = mVelocity;
-    pParam->userParam = mUserParam;
-}
-
-void Sound3DActor::ClearUpdateCallback(SoundHandle& rHandle) {
-    if (rHandle.IsAttachedSound()) {
-        rHandle.detail_GetAttachedSound()->ClearAmbientArgUpdateCallback();
-    }
 }
 
 } // namespace snd
