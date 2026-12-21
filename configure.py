@@ -14798,7 +14798,7 @@ config.libs = [
             Object(Matching, "nw4r/snd/snd_adpcm.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0, align_symbols=True),
             Object(NonMatching, "nw4r/g3d/platform/g3d_gpu.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
             Object(NonMatching, "nw4r/g3d/g3d_scnmdl.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
-            Object(NonMatching, "nw4r/g3d/g3d_scnobj_8031FFB8.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_1),
+            Object(Matching, "nw4r/g3d/g3d_scnobj_8031FFB8.cpp", mw_version="GC/3.0a5.2", cflags=[*cflags_ref_cf_decomp_1, "-Cpp_exceptions on"]),
             Object(NonMatching, "nw4r/g3d/g3d_scnroot.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
             Object(Matching, "nw4r/g3d/res/g3d_rescommon.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_1),
             Object(NonMatching, "nw4r/ef/ef_emitter.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0),
