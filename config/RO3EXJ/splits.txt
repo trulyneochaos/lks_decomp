@@ -54014,6 +54014,7 @@ Runtime.PPCEABI.H/MWRTTI.c:
 
 Runtime.PPCEABI.H/runtime.c:
 	.text       start:0x803C5908 end:0x803C6024
+	.rodata     start:0x80494018 end:0x80494030
 
 Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.text       start:0x803C6024 end:0x803C6094

@@ -14746,7 +14746,7 @@ config.libs = [
             Object(Matching, "Runtime.PPCEABI.H/global_destructor_chain.c", mw_version="GC/3.0a5", cflags=cflags_ref_petari_5, align_symbols=True),
             Object(Matching, "Runtime.PPCEABI.H/NMWException.cpp", mw_version="GC/3.0a5", cflags=cflags_ref_marioparty8_decomp_1, align_symbols=True),
             Object(Matching, "Runtime.PPCEABI.H/ptmf.c", mw_version="Wii/1.3", cflags=cflags_ref_pokepark_wii_decomp_0, align_symbols=True),
-            Object(NonMatching, "Runtime.PPCEABI.H/runtime.c", mw_version="Wii/1.5", cflags=cflags_ref_legoclonewarswii_0),
+            Object(Matching, "Runtime.PPCEABI.H/runtime.c", mw_version="Wii/1.5", cflags=cflags_ref_legoclonewarswii_0),
         ],
     },
     {
