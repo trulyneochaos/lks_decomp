@@ -3,7 +3,7 @@
 
 namespace nw4r { namespace snd {
 
-class SoundArchive {
+class __declspec(novtable) SoundArchive {
 public:
     SoundArchive();
     virtual ~SoundArchive();
@@ -17,6 +17,8 @@ public:
 };
 
 }} // namespace nw4r::snd
+
+extern "C" char __vt__Q34nw4r3snd12SoundArchive[];
 
 extern "C" {
 struct Length008 { char pad[8]; char str[1]; };
@@ -45,6 +47,7 @@ using namespace nw4r::snd;
 // nw4r::snd::SoundArchive::SoundArchive()
 SoundArchive::SoundArchive()
 {
+    *(void**)this = __vt__Q34nw4r3snd12SoundArchive;
     unsigned char *object = (unsigned char *)this;
     *(unsigned int *)(object + 4) = 0;
     object[8] = '/';
@@ -63,15 +66,6 @@ bool SoundArchive::IsAvailable() const
     return object[1] != 0;
 }
 
-// nw4r::snd::SoundArchive::Shutdown()
-void SoundArchive::Shutdown()
-{
-    char* p = (char*)this;
-    *(int*)(p + 4) = 0;
-    p[8] = 0x2f;
-    p[9] = 0;
-}
-
 extern "C" {
 
 void fn_80289E6C(int *p, int v)
@@ -80,6 +74,15 @@ void fn_80289E6C(int *p, int v)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047CED8, 0x46, lbl_8047CED8 + 0x15);
     }
     p[1] = v;
+}
+
+// nw4r::snd::SoundArchive::Shutdown()
+void SoundArchive::Shutdown()
+{
+    char* p = (char*)this;
+    *(int*)(p + 4) = 0;
+    p[8] = 0x2f;
+    p[9] = 0;
 }
 
 void fn_80289EDC(void* self) {

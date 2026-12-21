@@ -1,4 +1,6 @@
 #include "revolution/GX.h"
+
+extern const f32 lbl_8055F0C8;
 #include "revolution/GX/GXRegs.h"
 #include "revolution/OS.h"
 
@@ -47,8 +49,8 @@ void GXSetIndTexMtx(GXIndTexMtxID mtx_id, const f32 offset[2][3], s8 scale_exp) 
         break;
     }
 
-    mtx[0] = ((s32)(offset[0][0] * (f32)(1 << 10))) & 0x7FF;
-    mtx[1] = ((s32)(offset[1][0] * (f32)(1 << 10))) & 0x7FF;
+    mtx[0] = ((s32)(lbl_8055F0C8 * offset[0][0])) & 0x7FF;
+    mtx[1] = ((s32)(lbl_8055F0C8 * offset[1][0])) & 0x7FF;
     scale_exp += 0x11;
 
     reg = 0;
@@ -58,8 +60,8 @@ void GXSetIndTexMtx(GXIndTexMtxID mtx_id, const f32 offset[2][3], s8 scale_exp) 
     SC_BP_MTXA_SET_RID(reg, 0x6 + id * 3);
     GX_WRITE_RA_REG(reg);
 
-    mtx[2] = ((s32)(offset[0][1] * (f32)(1 << 10))) & 0x7FF;
-    mtx[3] = ((s32)(offset[1][1] * (f32)(1 << 10))) & 0x7FF;
+    mtx[2] = ((s32)(lbl_8055F0C8 * offset[0][1])) & 0x7FF;
+    mtx[3] = ((s32)(lbl_8055F0C8 * offset[1][1])) & 0x7FF;
     reg = 0;
     SC_BP_MTXB_SET_MC(reg, mtx[2]);
     SC_BP_MTXB_SET_MD(reg, mtx[3]);
@@ -67,8 +69,8 @@ void GXSetIndTexMtx(GXIndTexMtxID mtx_id, const f32 offset[2][3], s8 scale_exp) 
     SC_BP_MTXB_SET_RID(reg, 0x7 + id * 3);
     GX_WRITE_RA_REG(reg);
 
-    mtx[4] = ((s32)(offset[0][2] * (f32)(1 << 10))) & 0x7FF;
-    mtx[5] = ((s32)(offset[1][2] * (f32)(1 << 10))) & 0x7FF;
+    mtx[4] = ((s32)(lbl_8055F0C8 * offset[0][2])) & 0x7FF;
+    mtx[5] = ((s32)(lbl_8055F0C8 * offset[1][2])) & 0x7FF;
     reg = 0;
     SC_BP_MTXC_SET_ME(reg, mtx[4]);
     SC_BP_MTXC_SET_MF(reg, mtx[5]);
@@ -154,13 +156,6 @@ void GXSetNumIndStages(u8 nIndStages) {
 void GXSetTevDirect(GXTevStageID tev_stage) {
     CHECK_IN_BGN(GXSetTevDirect);
     GXSetTevIndirect(tev_stage, GX_INDTEXSTAGE0, GX_ITF_8, GX_ITB_NONE, GX_ITM_OFF, GX_ITW_OFF, GX_ITW_OFF, FALSE, FALSE, GX_ITBA_OFF);
-}
-
-void GXSetTevIndWarp(GXTevStageID tev_stage, GXIndTexStageID ind_stage, GXBool signed_offset, GXBool replace_mode, GXIndTexMtxID matrix_sel) {
-    GXIndTexWrap wrap = (replace_mode) ? GX_ITW_0 : GX_ITW_OFF;
-
-    CHECK_IN_BGN(GXSetTevIndWarp);
-    GXSetTevIndirect(tev_stage, ind_stage, GX_ITF_8, (signed_offset) ? GX_ITB_STU : GX_ITB_NONE, matrix_sel, wrap, wrap, FALSE, FALSE, GX_ITBA_OFF);
 }
 
 void __GXUpdateBPMask(void) {

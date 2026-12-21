@@ -53,22 +53,6 @@ public:
     ~AnmObjVisRes();
 };
 
-// nw4r::g3d::AnmObjVis::IsDerivedFrom(nw4r::g3d::G3dObj::TypeObj) const
-bool AnmObjVis::IsDerivedFrom(G3dObj::TypeObj other) const {
-    void **p = (void **)&other;
-    void **new_var;
-    void **new_var2;
-    new_var = &(*new_var2);
-    new_var2 = p;
-    if ((*new_var) == (void *)TYPE_NAME__Q34nw4r3g3d9AnmObjVis) {
-        return 1;
-    }
-    if ((*p) == (void *)lbl_80489660) {
-        return 1;
-    }
-    return (*p) == (void *)TYPE_NAME__Q34nw4r3g3d6G3dObj;
-}
-
 // nw4r::g3d::AnmObjVisRes::IsDerivedFrom(nw4r::g3d::G3dObj::TypeObj) const
 bool AnmObjVisRes::IsDerivedFrom(G3dObj::TypeObj other) const {
     void **p = (void **)&other;
@@ -83,6 +67,22 @@ bool AnmObjVisRes::IsDerivedFrom(G3dObj::TypeObj other) const {
         return 1;
     }
     if ((*new_var2) == (void *)lbl_80489660) {
+        return 1;
+    }
+    return (*p) == (void *)TYPE_NAME__Q34nw4r3g3d6G3dObj;
+}
+
+// nw4r::g3d::AnmObjVis::IsDerivedFrom(nw4r::g3d::G3dObj::TypeObj) const
+bool AnmObjVis::IsDerivedFrom(G3dObj::TypeObj other) const {
+    void **p = (void **)&other;
+    void **new_var;
+    void **new_var2;
+    new_var = &(*new_var2);
+    new_var2 = p;
+    if ((*new_var) == (void *)TYPE_NAME__Q34nw4r3g3d9AnmObjVis) {
+        return 1;
+    }
+    if ((*p) == (void *)lbl_80489660) {
         return 1;
     }
     return (*p) == (void *)TYPE_NAME__Q34nw4r3g3d6G3dObj;

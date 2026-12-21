@@ -8,7 +8,7 @@ extern "C" char __vt__Q34nw4r3g3d6G3dObj[];
 namespace nw4r {
 namespace g3d {
 
-class G3dObj {
+class __declspec(novtable) G3dObj {
 public:
     class TypeObj {
     public:
@@ -50,6 +50,7 @@ private:
 
 // nw4r::g3d::G3dObj::~G3dObj()
 G3dObj::~G3dObj() {
+    *(void**)this = __vt__Q34nw4r3g3d6G3dObj;
     MEMFreeToAllocator(mpHeap, this);
 }
 

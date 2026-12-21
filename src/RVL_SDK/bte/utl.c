@@ -1087,7 +1087,7 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
+/* int TRK_mainError_8050F738; */
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1776,6 +1776,7 @@ void bta_dm_cancel_rmt_name(void);
 
 extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
 extern void bdcpy(unsigned char*, const unsigned char*);
+#if 0
 int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, unsigned char* c, int d)
 {
     unsigned char buf[0x120 - 8];
@@ -1866,6 +1867,7 @@ int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsig
     return 0;
 }
 
+#endif
 void bta_dm_local_addr_cback(void* a);
 
 extern void bta_dm_signal_strength_timer_cback(int a);
@@ -2152,6 +2154,7 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
+#if 0
 void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
     unsigned char *idx = idxp;
     int i;
@@ -2174,6 +2177,7 @@ void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
         }
     }
 }
+#endif
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 

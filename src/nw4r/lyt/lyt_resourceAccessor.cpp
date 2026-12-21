@@ -10,7 +10,7 @@ class Font;
 
 namespace lyt {
 
-class ResourceAccessor {
+class __declspec(novtable) ResourceAccessor {
 public:
     ResourceAccessor();
     virtual ~ResourceAccessor();
@@ -29,11 +29,14 @@ extern char lbl_804B1AC8[];
 namespace nw4r {
 namespace lyt {
 
-// nw4r::lyt::ResourceAccessor::ResourceAccessor()
-ResourceAccessor::ResourceAccessor() {}
-
 // nw4r::lyt::ResourceAccessor::~ResourceAccessor()
 ResourceAccessor::~ResourceAccessor() {}
+
+// nw4r::lyt::ResourceAccessor::ResourceAccessor()
+ResourceAccessor::ResourceAccessor()
+{
+    *(void**)this = lbl_804B1AC8;
+}
 
 }  // namespace lyt
 }  // namespace nw4r

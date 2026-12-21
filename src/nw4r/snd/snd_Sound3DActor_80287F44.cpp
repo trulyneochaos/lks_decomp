@@ -44,6 +44,26 @@ void at_0x0c__Q34nw4r3snd12Sound3DActorFPvPQ44nw4r3snd6detail10BasicSound(Src802
 void fn_80287C68(Src80287F80* self, Dst80287F80* dst);
 }
 
+extern "C" {
+
+void fn_80287F44(char* state) {
+    float zero = lbl_8055D040;
+    volatile float origin[3];
+
+    *(volatile unsigned char*)(state + 0x7C) = 1;
+    origin[0] = zero;
+    origin[1] = zero;
+    origin[2] = zero;
+    *(float*)(state + 0x70) = zero;
+    *(float*)(state + 0x74) = zero;
+    *(float*)(state + 0x78) = zero;
+    *(float*)(state + 0x64) = zero;
+    *(float*)(state + 0x68) = zero;
+    *(float*)(state + 0x6C) = zero;
+}
+
+} // extern "C"
+
 namespace nw4r { namespace snd {
 
 void Sound3DActor::at_0x0c(void* p, detail::BasicSound* pSound)
@@ -64,22 +84,6 @@ void Sound3DActor::at_0x0c(void* p, detail::BasicSound* pSound)
 
 extern "C" {
 
-void fn_80287F44(char* state) {
-    float zero = lbl_8055D040;
-    volatile float origin[3];
-
-    *(volatile unsigned char*)(state + 0x7C) = 1;
-    origin[0] = zero;
-    origin[1] = zero;
-    origin[2] = zero;
-    *(float*)(state + 0x70) = zero;
-    *(float*)(state + 0x74) = zero;
-    *(float*)(state + 0x78) = zero;
-    *(float*)(state + 0x64) = zero;
-    *(float*)(state + 0x68) = zero;
-    *(float*)(state + 0x6C) = zero;
-}
-
 #pragma dont_inline on
 void fn_80287FBC(Src80287F80* self, Dst80287F80* dst)
 {
@@ -93,3 +97,4 @@ void fn_80287FC4(Src80287F80* self, Dst80287F80* dst)
 #pragma dont_inline reset
 
 }
+

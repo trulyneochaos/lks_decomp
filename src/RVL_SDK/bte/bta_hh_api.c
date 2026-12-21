@@ -130,7 +130,7 @@ extern void bta_dm_search_timer_cback(void);
 extern void bta_dm_discover_next_device(void);
 extern unsigned char bta_sys_cb[];
 extern void bta_hh_co_data(int, void*, int, int, int, int);
-extern char bta_hh_reg;
+extern char bta_hh_reg_8055F728;
 extern void btm_sec_init(int);
 extern void btm_sco_init(void);
 extern unsigned int btm_esco_defaults[];
@@ -1064,7 +1064,7 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
+/* int TRK_mainError_8050F738; */
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1837,7 +1837,7 @@ void bta_hh_get_dscp_act(int a);
 void BTA_HhEnable(unsigned char a, int b) {
     unsigned char* p;
     GKI_sched_lock();
-    bta_sys_register(0x17, (int)&bta_hh_reg);
+    bta_sys_register(0x17, (int)&bta_hh_reg_8055F728);
     GKI_sched_unlock();
     p = GKI_getbuf(0x34);
     if (p != 0) {
@@ -1946,6 +1946,7 @@ void BTA_HhGetAclQueueInfo(void)
     }
 }
 
+#if 0
 unsigned char* bta_hh_evt_code_803F1050(int evt)
 {
     unsigned char* s;
@@ -1970,6 +1971,7 @@ unsigned char* bta_hh_evt_code_803F1050(int evt)
     }
     return s;
 }
+#endif
 
 extern void* GKI_getbuf(int);
 extern void* bta_sys_sendmsg(void*);
@@ -2140,6 +2142,7 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
+#if 0
 void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
     unsigned char *idx = idxp;
     int i;
@@ -2162,6 +2165,7 @@ void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
         }
     }
 }
+#endif
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 

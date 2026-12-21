@@ -26,7 +26,7 @@ struct Rect {
 
 namespace lyt {
 
-class DrawInfo {
+class __declspec(novtable) DrawInfo {
 public:
     DrawInfo();
     virtual ~DrawInfo();
@@ -45,21 +45,15 @@ extern "C" {
 extern const float lbl_8055ED60;
 extern const float lbl_8055ED64;
 extern void PSMTXIdentity(void*);
+extern char __vt__Q34nw4r3lyt8DrawInfo[];
 }
 
 namespace nw4r {
-namespace ut {
-
-Rect::~Rect() {}
-
-}  // namespace ut
-
 namespace lyt {
-
-DrawInfo::~DrawInfo() {}
 
 // nw4r::lyt::DrawInfo::DrawInfo()
 DrawInfo::DrawInfo() {
+    *(void**)this = __vt__Q34nw4r3lyt8DrawInfo;
     mViewRect.left = lbl_8055ED60;
     mViewRect.top = lbl_8055ED60;
     mViewRect.right = lbl_8055ED60;
@@ -72,4 +66,10 @@ DrawInfo::DrawInfo() {
 }
 
 }  // namespace lyt
+
+namespace ut {
+
+Rect::~Rect() {}
+
+}  // namespace ut
 }  // namespace nw4r
