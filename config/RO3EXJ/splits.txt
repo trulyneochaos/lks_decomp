@@ -49685,6 +49685,7 @@ nw4r/g3d/g3d_scnmdl.cpp:
 	extab       start:0x80029DF4 end:0x80029DFC
 	extabindex  start:0x80047ACC end:0x80047AD8
 	.text       start:0x8031B4CC end:0x8031B588
+	.rodata     start:0x8048BF60 end:0x8048BF6C
 
 nw4r/g3d/text_8031B588.cpp:
 	extab       start:0x80029DFC end:0x80029E04
@@ -52916,6 +52917,9 @@ nw4r/lyt/lyt_arcResourceAccessor.cpp:
 	extab       start:0x8002BBA0 end:0x8002BBB0
 	extabindex  start:0x8004A274 end:0x8004A28C
 	.text       start:0x8038222C end:0x8038232C
+	.rodata     start:0x80492798 end:0x804927D8
+	.data       start:0x804B13A8 end:0x804B13C8
+	.sdata      start:0x80556F70 end:0x80556F80
 
 nw4r/lyt/text_8038232C.cpp:
 	extab       start:0x8002BBB0 end:0x8002BBB8
