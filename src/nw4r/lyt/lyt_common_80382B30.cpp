@@ -15,88 +15,6 @@ namespace detail {
  * Utility functions
  *
  ******************************************************************************/
-bool EqualsResName(const char* name1, const char* name2) {
-    return std::strncmp(name1, name2, NW4R_LYT_RES_NAME_LEN) == 0;
-}
-
-bool EqualsMaterialName(const char* name1, const char* name2) {
-    return std::strncmp(name1, name2, NW4R_LYT_MATERIAL_NAME_LEN) == 0;
-}
-
-bool TestFileHeader(const res::BinaryFileHeader& fileHeader, ulong testSig) {
-    return testSig == GetSignatureInt(fileHeader.signature) &&
-           fileHeader.byteOrder == NW4R_BYTEORDER_BIG;
-}
-
-/******************************************************************************
- *
- * TexCoordAry
- *
- ******************************************************************************/
-TexCoordAry::TexCoordAry() : mCap(0), mNum(0), mpData(NULL) {}
-
-void TexCoordAry::Free() {
-    if (mpData != NULL) {
-        Layout::DeleteArray(&mpData[0][0], mNum * VERTEXCOLOR_MAX);
-        mpData = NULL;
-
-        mCap = 0;
-        mNum = 0;
-    }
-}
-
-void TexCoordAry::Reserve(u8 num) {
-    if (mCap < num) {
-        Free();
-
-        const ulong coordNum = num;
-        math::VEC2* const pVecAry =
-            Layout::NewArray<math::VEC2>(VERTEXCOLOR_MAX * coordNum);
-        mpData = reinterpret_cast<TexCoord*>(pVecAry);
-
-        if (mpData != NULL) {
-            mCap = num;
-        }
-    }
-}
-
-void TexCoordAry::SetSize(u8 num) {
-    if (mpData != NULL && num <= mCap) {
-        // clang-format off
-        static TexCoord texCoords = {
-            math::VEC2(0.0f, 0.0f),
-            math::VEC2(1.0f, 0.0f),
-            math::VEC2(0.0f, 1.0f),
-            math::VEC2(1.0f, 1.0f)
-        };
-        // clang-format on
-
-        for (int j = mNum; j < num; j++) {
-            for (int i = 0; i < VERTEXCOLOR_MAX; i++) {
-                mpData[j][i] = texCoords[i];
-            }
-        }
-
-        mNum = num;
-    }
-}
-
-void TexCoordAry::Copy(const void* pResTexCoord, u8 texCoordNum) {
-    mNum = ut::Max<u8>(mNum, texCoordNum);
-    const TexCoord* src = static_cast<const TexCoord*>(pResTexCoord);
-
-    for (int j = 0; j < texCoordNum; j++) {
-        for (int i = 0; i < VERTEXCOLOR_MAX; i++) {
-            mpData[j][i] = src[j][i];
-        }
-    }
-}
-
-/******************************************************************************
- *
- * Utility functions
- *
- ******************************************************************************/
 bool IsModulateVertexColor(ut::Color* vtxColors, u8 glbAlpha) {
     if (glbAlpha != 255) {
         return true;
@@ -120,12 +38,6 @@ ut::Color MultipleAlpha(ut::Color color, u8 alpha) {
     }
 
     return result;
-}
-
-void MultipleAlpha(ut::Color* dst, const ut::Color* src, u8 alpha) {
-    for (int i = 0; i < VERTEXCOLOR_MAX; i++) {
-        dst[i] = MultipleAlpha(src[i], alpha);
-    }
 }
 
 void SetVertexFormat(bool bModulate, u8 texCoordNum) {
@@ -195,18 +107,6 @@ void DrawQuad(const math::VEC2& basePt, const Size& size, u8 texCoordNum,
         }
     }
     GXEnd();
-}
-
-void DrawQuad(const math::VEC2& basePt, const Size& size, u8 texCoordNum,
-              const TexCoord* texCoords, const ut::Color* vtxColors, u8 alpha) {
-
-    ut::Color wkVtxColors[VERTEXCOLOR_MAX];
-
-    if (vtxColors != NULL) {
-        MultipleAlpha(wkVtxColors, vtxColors, alpha);
-    }
-
-    DrawQuad(basePt, size, texCoordNum, texCoords, vtxColors ? wkVtxColors : NULL);
 }
 
 } // namespace detail
