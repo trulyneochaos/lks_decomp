@@ -14823,9 +14823,9 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-                Object(NonMatching, "revolution/GX/GXTexture.c", mw_version="GC/3.0a5.2", cflags=cflags_head_ref_wiiplay_0),
+                Object(NonMatching, "RVL_SDK/gx/GXTexture_803C21E4.c", mw_version="GC/3.0a5.2", cflags=cflags_head_ref_wiiplay_0),
                 Object(NonMatching, "RVL_SDK/gx/GXBump.c", mw_version="GC/3.0a3", cflags=cflags_head_ref_petari_0),
-                Object(Matching, "revolution/GX/GXPixel.c", mw_version="GC/3.0a5.2", cflags=cflags_head_ref_rhae_2),
+                Object(Matching, "RVL_SDK/gx/GXPixel.c", mw_version="GC/3.0a5.2", cflags=cflags_head_ref_rhae_2),
                 Object(NonMatching, "RVL_SDK/gx/GXTexture_803C2248.c"),
                 Object(NonMatching, "RVL_SDK/gx/GXTev.c"),
         ],

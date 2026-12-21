@@ -53971,7 +53971,7 @@ RVL_SDK/gx/GXLight.c:
 RVL_SDK/gx/GXTexture.c:
 	.text       start:0x803C1C54 end:0x803C21E4
 
-revolution/GX/GXTexture.c:
+RVL_SDK/gx/GXTexture_803C21E4.c:
 	.text       start:0x803C21E4 end:0x803C2248
 
 RVL_SDK/gx/GXTexture_803C2248.c:
@@ -53983,7 +53983,7 @@ RVL_SDK/gx/GXBump.c:
 RVL_SDK/gx/GXTev.c:
 	.text       start:0x803C30E4 end:0x803C3764
 
-revolution/GX/GXPixel.c:
+RVL_SDK/gx/GXPixel.c:
 	.text       start:0x803C3764 end:0x803C3EC8
 	.data       start:0x804C7C58 end:0x804C7C78
 	.sdata2     start:0x8055F0D0 end:0x8055F120
