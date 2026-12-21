@@ -14785,7 +14785,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "nw4r/ef/ef_memorymanager.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_forecast_0),
+            Object(Matching, "nw4r/ef/ef_memorymanager.cpp", mw_version="GC/3.0a5.2", cflags=[*cflags_ref_forecast_0, "-Cpp_exceptions on"]),
             Object(NonMatching, "nw4r/snd/snd_AxVoice_80275D28.cpp", mw_version="Wii/1.0", cflags=cflags_ref_thelaststorydecomp_0),
             Object(NonMatching, "nw4r/snd/snd_DvdSoundArchive.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0),
             Object(Matching, "nw4r/snd/snd_FrameHeap.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0),
