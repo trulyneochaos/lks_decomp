@@ -54622,6 +54622,8 @@ RVL_SDK/bte/stack/hid/hidd_pm.c:
 
 RVL_SDK/bte/hidh_api.c:
 	.text       start:0x80400AF4 end:0x80401874
+	.data       start:0x804CB758 end:0x804CB870
+	.bss        start:0x80547918 end:0x80547D20
 
 RVL_SDK/bte/hidh_conn.c:
 	.text       start:0x80401874 end:0x804038B4
@@ -54675,6 +54677,8 @@ RVL_SDK/bte/rfc_port_if.c:
 
 RVL_SDK/bte/rfc_ts_frames.c:
 	.text       start:0x8040E044 end:0x8040F68C
+	.data       start:0x804CDE10 end:0x804CDEE8
+	.sdata      start:0x80557468 end:0x80557478
 
 RVL_SDK/bte/rfc_utils.c:
 	.text       start:0x8040F68C end:0x8040FE6C
