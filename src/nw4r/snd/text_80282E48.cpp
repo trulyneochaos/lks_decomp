@@ -1,33 +1,32 @@
 // nw4r/snd/text_80282E48.cpp: native C++.
 
-namespace nw4r { namespace snd { namespace detail {
-class SoundThread {
-public:
-    static char* GetInstance();
-};
-}}}
-
 extern "C" {
 void OSLockMutex(void*);
 void OSUnlockMutex(void*);
 }
 
-namespace {
-class ResourceLockBase {
-    int reserved;
+namespace nw4r { namespace ut {
+class NonCopyable {
 public:
-    ~ResourceLockBase() {}
+    ~NonCopyable() {}
 };
+}}
 
-class ResourceLock : public ResourceLockBase {
-    int reserved;
+namespace nw4r { namespace snd { namespace detail {
+class SoundThread {
 public:
-    ResourceLock();
-    ~ResourceLock();
+    static char* GetInstance();
+    class AutoLock : private ut::NonCopyable {
+    public:
+        AutoLock() {
+            OSLockMutex(SoundThread::GetInstance() + 0x354);
+        }
+        ~AutoLock() {
+            OSUnlockMutex(SoundThread::GetInstance() + 0x354);
+        }
+    };
 };
-inline ResourceLock::ResourceLock() { OSLockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354); }
-inline ResourceLock::~ResourceLock() { OSUnlockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354); }
-}
+}}}
 
 extern "C" {
 void* fn_8027CF48(void);
@@ -38,7 +37,7 @@ void fn_8027D30C(void*, int, int, int);
 extern "C" void fn_80282E48(int* self)
 {
     void* manager;
-    ResourceLock lock;
+    nw4r::snd::detail::SoundThread::AutoLock lock;
     manager = fn_8027CF48();
     fn_8027D14C(manager, self[3], self[5] - self[3], 0);
     manager = fn_8027CF48();

@@ -11803,7 +11803,7 @@ config.libs = [
             Object(NonMatching, "nw4r/snd/text_802820E4.cpp"),
             Object(NonMatching, "nw4r/snd/snd_PlayerHeap.cpp"),
             Object(NonMatching, "nw4r/snd/text_80282DC8.cpp"),
-            Object(NonMatching, "nw4r/snd/text_80282E48.cpp"),
+            Object(Matching, "nw4r/snd/text_80282E48.cpp"),
             Object(Matching, "nw4r/snd/text_80282ECC.cpp"),
             Object(Matching, "nw4r/snd/text_80282F1C.cpp"),
             Object(Matching, "nw4r/snd/text_80282F98.cpp"),
