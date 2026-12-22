@@ -3312,9 +3312,70 @@ void fn_8043469C(void (*cb)(void));
 
 int MEMAllocFromAllocator(void *, int);
 int MEMAllocFromAllocator(void *p, int value);
+void MEMFreeToAllocator(void *self, void *arg);
+extern char lbl_805541A0[];
+extern void *MEMCreateExpHeapEx(void *, int, int);
+void fn_80434D14(void *);
+void fn_80434D6C(void);
+
 int fn_804346A0(int value)
 {
     return MEMAllocFromAllocator((void *)lbl_804D226C, value);
+}
+
+void fn_804346B0(int value)
+{
+    MEMFreeToAllocator((void *)lbl_804D226C, (void *)value);
+}
+
+void fn_804346C0(char *self)
+{
+    int mode;
+    int mode2;
+    void *heap;
+    int size;
+    int s;
+
+    if (*(int *)(self + 0x3c) != 0)
+        mode = 0;
+    else {
+        mode = 2;
+        if (*(int *)(self + 0x10) != 0)
+            mode = 1;
+    }
+
+    if (mode == 1) {
+        heap = MEMCreateExpHeapEx(*(void **)(self + 0x10), *(int *)(self + 0x2c), 0);
+        fn_803DF170((int *)lbl_805541A0, (int)heap, 0x20);
+        lbl_804D226C = lbl_805541A0;
+    }
+
+    size = *(int *)(self + 0x3c);
+    if (size != 0)
+        mode2 = 0;
+    else {
+        mode2 = 2;
+        if (*(int *)(self + 0x10) != 0)
+            mode2 = 1;
+    }
+
+    switch (mode2) {
+    case 0:
+        s = *(int *)(self + 0x3c);
+        mspAllocator__Q36nw4hbm3lyt6Layout[0] = (void *)size;
+        lbl_804D226C = (void *)s;
+        break;
+    case 1:
+        mspAllocator__Q36nw4hbm3lyt6Layout[0] = lbl_804D226C;
+        break;
+    case 2:
+        lbl_804D226C = mspAllocator__Q36nw4hbm3lyt6Layout[0];
+        break;
+    }
+
+    fn_80434D14(self);
+    fn_80434D60();
+    fn_80434D6C();
 }
 
 void fn_804347E8(void)

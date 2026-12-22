@@ -3072,6 +3072,54 @@ void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self)
     }
     *(float *)(self + 0xc) = f;
 }
+extern const float lbl_804959B8[];
+void calc__Q210homebutton15FrameControllerFv(char *self)
+{
+    if (*(int *)(self + 0x14) == 1) {
+        switch (*(int *)(self + 0x18)) {
+        case 0:
+            *(float *)(self + 0xc) += *(float *)(self + 0x10);
+            if (*(float *)(self + 0xc) <= *(float *)(self + 4)) {
+                return;
+            }
+            *(float *)(self + 0xc) = *(float *)(self + 4);
+            *(int *)(self + 0x14) = 0;
+            return;
+        case 1:
+            *(float *)(self + 0xc) -= *(float *)(self + 0x10);
+            if (*(float *)(self + 0xc) >= *(float *)(self + 8)) {
+                return;
+            }
+            *(float *)(self + 0xc) = *(float *)(self + 8);
+            *(int *)(self + 0x14) = 0;
+            return;
+        case 2:
+            *(float *)(self + 0xc) += *(float *)(self + 0x10);
+            if (*(float *)(self + 0xc) <= *(float *)(self + 4)) {
+                return;
+            }
+            *(float *)(self + 0xc) = *(float *)(self + 0xc) - (*(float *)(self + 4) - *(float *)(self + 8));
+            return;
+        case 3:
+            if (*(unsigned char *)(self + 0x1c) == 0) {
+                *(float *)(self + 0xc) += *(float *)(self + 0x10);
+                if (*(float *)(self + 0xc) > *(float *)(self + 4) - lbl_804959B8[0]) {
+                    return;
+                }
+                *(float *)(self + 0xc) = *(float *)(self + 4) - lbl_804959B8[0];
+                *(unsigned char *)(self + 0x1c) = 1;
+                return;
+            }
+            *(float *)(self + 0xc) -= *(float *)(self + 0x10);
+            if (*(float *)(self + 0xc) >= *(float *)(self + 8)) {
+                return;
+            }
+            *(float *)(self + 0xc) = *(float *)(self + 8);
+            *(unsigned char *)(self + 0x1c) = 0;
+            return;
+        }
+    }
+}
 
 extern char __vt__Q210homebutton18GroupAnmController[];
 void __ct__Q210homebutton18GroupAnmControllerFv(void **o);

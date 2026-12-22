@@ -3470,19 +3470,32 @@ void *fn_8043DA88(void *p, int flag)
 
 extern long long fn_80443CE8(void *);
 extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
-void fn_8043DAE0(char *self, char *other)
+#pragma push
+#pragma cplusplus on
+class ParentC {
+public:
+    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
+    virtual void s18(); virtual void s1C();
+    virtual void *s20(const void *);
+    virtual void s24(const void *, int);
+    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
+    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
+    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
+    virtual void s58(const void *, int, int); virtual void s5C(); virtual void s60();
+};
+extern "C" void fn_8043DAE0(char *self, char *other)
 {
-    void (*fn)(char *);
     long long r;
     int color;
     if ((other[0x50] >> 3) & 1) {
-        fn = ((void (**)(char *))(*(void ***)self))[0x18];
-        fn(self);
+        ((ParentC *)self)->s60();
         color = 0xff00ff;
         r = fn_80443CE8(self);
         DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(&r, self + 0x4c, &color);
     }
 }
+
+#pragma pop
 
 void *fn_8043DB50(void *self, int deleting)
 {
