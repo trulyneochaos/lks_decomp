@@ -11,28 +11,8 @@ extern UARTError WriteUARTN(unsigned char * buffer, unsigned long nbytes);
 extern int __TRK_write_console(__file_handle handle, unsigned char * buffer, size_t * count, void * idle_proc);
 extern unsigned long OSGetConsoleType(void);
 extern UARTError lbl_80558260; /* initialized */
-int __write_console(__file_handle handle, unsigned char * buffer, size_t * count, __ref_con ref_con)
-{
-	if (!(OSGetConsoleType() & 0x20000000)) {
-		if (lbl_80558260 == 0) {
-			if (InitializeUART(0x10000 - 0x1f00) != 0) {
-				/* nothing */
-			} else {
-				lbl_80558260 = 1;
-			}
-		}
-		if (lbl_80558260 != 0) {
-			if (WriteUARTN(buffer, *count) != 0) {
-				*count = 0;
-				return 1;
-			}
-		}
-	}
-	__TRK_write_console(handle, buffer, count, ref_con);
-	return 0;
-}
 
-static UARTError __init_uart_console(void)
+static inline UARTError __init_uart_console(void)
 {
 	UARTError err = 0;
 
@@ -45,6 +25,20 @@ static UARTError __init_uart_console(void)
 	}
 
 	return(err);
+}
+
+int __write_console(__file_handle handle, unsigned char * buffer, size_t * count, __ref_con ref_con)
+{
+	if (!(OSGetConsoleType() & 0x20000000)) {
+		if (__init_uart_console() != 0)
+			return 1;
+		if (WriteUARTN(buffer, *count) != 0) {
+			*count = 0;
+			return 1;
+		}
+	}
+	__TRK_write_console(handle, buffer, count, ref_con);
+	return 0;
 }
 #pragma pop
 #pragma push
