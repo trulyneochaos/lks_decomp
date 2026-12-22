@@ -14471,7 +14471,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/bte/bta_sys_main.c"),
             Object(Matching, "RVL_SDK/bte/utl.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(NonMatching, "RVL_SDK/bte/bta_dm_act.c"),
-            Object(NonMatching, "RVL_SDK/bte/bta_dm_api.c"),
+            Object(Matching, "RVL_SDK/bte/bta_dm_api.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(NonMatching, "RVL_SDK/bte/bta_dm_pm.c"),
             Object(NonMatching, "RVL_SDK/bte/bta_hh_act.c"),
             Object(Matching, "RVL_SDK/bte/bta_hh_api.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),

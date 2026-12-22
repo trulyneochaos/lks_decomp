@@ -211,8 +211,8 @@ void btm_inq_db_reset(void);
 void btm_discovery_db_reset(void);
 void btm_acl_device_down(void);
 void btm_db_reset(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
+extern unsigned char bta_dm_reg_8055F718;
+extern unsigned char bta_dm_search_reg_8055F720;
 extern unsigned char lbl_804C9080[];
 extern unsigned char lbl_804C9708[];
 void L2CA_SetIdleTimeoutByBdAddr(int, int);
@@ -1087,7 +1087,6 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1771,95 +1770,8 @@ void bta_dm_cancel_rmt_name(void);
 
 extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
 extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, unsigned char* c, int d)
-{
-    unsigned char buf[0x120 - 8];
-    unsigned char i;
-    void (*cb)(int, void*);
-    i = 1;
-    bdcpy(buf, a);
-    strncpy((char*)buf + 6, c, 0x20);
-    for (; i < 0x18; i++) {
-        if ((unsigned)d == ((unsigned*)bta_service_id_to_btm_srv_id_lkup_tbl)[i]) break;
-    }
-    buf[0xfe] = i;
-    cb = *(void (**)(int, void*))(bta_dm_cb + 0x50);
-    if (cb != 0 && i <= 0x17) {
-        cb(4, buf);
-        return 1;
-    }
-    return 0xb;
-}
-
 void bta_dm_pinname_cback(unsigned short* a);
-
 extern const char lbl_804C90C0[];
-int bta_dm_pin_cback_803ED404(unsigned char* a, unsigned char* b, unsigned char* c)
-{
-    unsigned char buf[0x110];
-
-    if (*(void (**)(int, void*))(bta_dm_cb + 0x50) == 0) {
-        return 0xb;
-    }
-    if (c[0] == 0) {
-        bdcpy(bta_dm_cb + 0xf8, a);
-        bta_dm_cb[0xfe] = b[0];
-        bta_dm_cb[0xff] = b[1];
-        bta_dm_cb[0x100] = b[2];
-        if ((unsigned char)BTM_ReadRemoteDeviceName(a, bta_dm_pinname_cback) != 1) {
-            goto send;
-        }
-        return 1;
-    }
-    if (appl_trace_level >= 2) {
-        LogMsg_0(0x501, lbl_804C90C0);
-    }
-send:
-    bdcpy(buf, a);
-    buf[0xfe] = b[0];
-    buf[0xff] = b[1];
-    buf[0x100] = b[2];
-    strncpy(buf + 6, c, 0x20);
-    buf[0x26] = 0;
-    (*(void (**)(int, void*))(bta_dm_cb + 0x50))(2, buf);
-    return 1;
-}
-
-int bta_dm_link_key_request_cback_803ED534(void)
-{
-    return 0xb;
-}
-
-int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d)
-{
-    unsigned char buf[0x110];
-    void (*cb)(int, void*);
-    bdcpy(buf, a);
-    memcpy(buf + 6, c, 0x1f);
-    buf[0x25] = 0;
-    memcpy(buf + 0xff, d, 0x10);
-    buf[0xfe] = 1;
-    buf[0x10f] = 1;
-    cb = *(void (**)(int, void*))(bta_dm_cb + 0x50);
-    if (cb) cb(3, buf);
-    return 1;
-}
-
-int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d)
-{
-    unsigned char buf[0x110];
-    void (*cb)(int, void*);
-    if (d) {
-        bdcpy(buf, a);
-        memcpy(buf + 6, c, 0x1f);
-        buf[0x25] = 0;
-        buf[0x10f] = 0;
-        buf[0xfe] = 0;
-        cb = *(void (**)(int, void*))(bta_dm_cb + 0x50);
-        if (cb) cb(3, buf);
-    }
-    return 0;
-}
 
 void bta_dm_local_addr_cback(void* a);
 
@@ -1912,8 +1824,8 @@ int BTA_EnableBluetooth(int a)
     unsigned short *p;
     memset(bta_dm_cb, 0, 0x104);
     GKI_sched_lock();
-    bta_sys_register(1, (int)&bta_dm_reg);
-    bta_sys_register(2, (int)&bta_dm_search_reg);
+    bta_sys_register(1, (int)&bta_dm_reg_8055F718);
+    bta_sys_register(2, (int)&bta_dm_search_reg_8055F720);
     GKI_sched_unlock();
     p = (unsigned short *)GKI_getbuf(0xc);
     if (p != 0) {
@@ -2008,28 +1920,29 @@ typedef unsigned char DEV_CLASS[3];
 typedef unsigned char BD_NAME[0x20];
 typedef unsigned char BD_FEATURES[8];
 typedef unsigned char LINK_KEY[0x10];
-int BTA_DmAddDevice(BD_ADDR bd_addr, unsigned int dev_class, unsigned int link_key, unsigned int trusted_mask)
+BOOLEAN BTA_DmAddDevice(BD_ADDR bd_addr, LINK_KEY link_key, UINT32 trusted_mask, BOOLEAN is_trusted)
 {
-    UINT32 trusted_services_mask[8];
-    UINT8 i;
-    UINT32 service_id;
+    UINT32 trusted_services_mask[2];
+    UINT8 index = 0;
+    UINT8 btm_mask_index = 0;
     UINT32 srv_id;
-    BOOLEAN res;
+    UINT32 status;
 
     memset(trusted_services_mask, 0, sizeof(trusted_services_mask));
-    for (i = 0; trusted_mask != 0; i++) {
-        if (trusted_mask & (1 << i)) {
-            service_id = i;
-            srv_id = ((UINT32*)((void*)bta_service_id_to_btm_srv_id_lkup_tbl))[service_id];
-            trusted_services_mask[(srv_id >> 5) & 0x1f] |= 1 << (srv_id & 0x1f);
-            trusted_mask &= ~(1 << i);
-            if (trusted_mask == 0) break;
+    if (is_trusted) {
+        for (; trusted_mask != 0 && index < 23; ++index) {
+            if (trusted_mask & (1 << index)) {
+                srv_id = ((UINT32 const*)bta_service_id_to_btm_srv_id_lkup_tbl)[index];
+                btm_mask_index = srv_id / 32;
+                trusted_services_mask[btm_mask_index] |= 1 << (srv_id - btm_mask_index * 32);
+                trusted_mask &= ~(1 << index);
+            }
         }
     }
     GKI_sched_lock();
-    res = BTM_SecAddDevice(bd_addr, 0, 0, 0, trusted_services_mask, 0);
+    status = BTM_SecAddDevice(bd_addr, 0, 0, 0, trusted_services_mask, link_key);
     GKI_sched_unlock();
-    return res;
+    return (BOOLEAN)status == 0;
 }
 
 #pragma dont_inline on
@@ -2259,29 +2172,6 @@ void btm_inq_rmt_name_failed(void);
 void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
-
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 
@@ -3461,8 +3351,8 @@ extern int ARCInitHandle(unsigned int *, unsigned int *);
 void fn_80433DB8(void);
 
 extern int BTM_IsDeviceUp(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
+extern unsigned char bta_dm_reg_8055F718;
+extern unsigned char bta_dm_search_reg_8055F720;
 void fn_80434398(void);
 
 extern void fn_8044CEA0(void (*callback)(void));
