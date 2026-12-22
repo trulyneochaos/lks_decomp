@@ -14404,7 +14404,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/ax/AXCL.c"),
             Object(NonMatching, "RVL_SDK/ax/AXOut.c"),
             Object(Matching, "RVL_SDK/wpad/WPAD.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
-            Object(NonMatching, "RVL_SDK/ax/AXSPB.c"),
+            Object(Matching, "RVL_SDK/ax/AXSPB.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(NonMatching, "RVL_SDK/ax/AXVPB.c"),
             Object(Matching, "RVL_SDK/ax/AXProf.c"),
             Object(Matching, "RVL_SDK/axfx/AXFXDelayExp.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),

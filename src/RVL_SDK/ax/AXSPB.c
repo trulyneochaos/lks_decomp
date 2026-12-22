@@ -23,7 +23,6 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -1815,7 +1814,6 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 
@@ -1846,10 +1844,10 @@ typedef struct _AXSTUDIO {
     int Aux3; short dAux3;
 } AXSTUDIO;
 
-extern char __AXStudio[];
+extern char __AXStudio_804FB320[];
 void *__AXGetStudio(void)
 {
-    return __AXStudio;
+    return __AXStudio_804FB320;
 }
 
 #pragma global_optimizer reset
@@ -1885,27 +1883,55 @@ void __AXDepopFadeRmt(int* a, int* b, short* c) {
     *c = 0;
 }
 
-extern unsigned int __AXSpbAux3, __AXSpbAux2, __AXSpbAux1, __AXSpbAux0, __AXSpbMain3, __AXSpbMain2, __AXSpbMain1, __AXSpbMain0, __AXSpbACS, __AXSpbACR, __AXSpbACL, __AXSpbABS, __AXSpbABR, __AXSpbABL, __AXSpbAAS, __AXSpbAAR, __AXSpbAAL, __AXSpbAS, __AXSpbAR, __AXSpbAL;
-#define __AXSpbAL_8055817C __AXSpbAL
-#define __AXSpbAAL_80558170 __AXSpbAAL
-#define __AXSpbABL_80558164 __AXSpbABL
-#define __AXSpbACL_80558158 __AXSpbACL
-#define __AXSpbAR_80558178 __AXSpbAR
-#define __AXSpbAAR_8055816C __AXSpbAAR
-#define __AXSpbABR_80558160 __AXSpbABR
-#define __AXSpbACR_80558154 __AXSpbACR
-#define __AXSpbAS_80558174 __AXSpbAS
-#define __AXSpbAAS_80558168 __AXSpbAAS
-#define __AXSpbABS_8055815C __AXSpbABS
-#define __AXSpbACS_80558150 __AXSpbACS
-#define __AXSpbMain0_8055814C __AXSpbMain0
-#define __AXSpbMain1_80558148 __AXSpbMain1
-#define __AXSpbMain2_80558144 __AXSpbMain2
-#define __AXSpbMain3_80558140 __AXSpbMain3
-#define __AXSpbAux0_8055813C __AXSpbAux0
-#define __AXSpbAux1_80558138 __AXSpbAux1
-#define __AXSpbAux2_80558134 __AXSpbAux2
-#define __AXSpbAux3_80558130 __AXSpbAux3
+extern unsigned int __AXSpbAux3_80558130, __AXSpbAux2_80558134, __AXSpbAux1_80558138, __AXSpbAux0_8055813C, __AXSpbMain3_80558140, __AXSpbMain2_80558144, __AXSpbMain1_80558148, __AXSpbMain0_8055814C, __AXSpbACS_80558150, __AXSpbACR_80558154, __AXSpbACL_80558158, __AXSpbABS_8055815C, __AXSpbABR_80558160, __AXSpbABL_80558164, __AXSpbAAS_80558168, __AXSpbAAR_8055816C, __AXSpbAAL_80558170, __AXSpbAS_80558174, __AXSpbAR_80558178, __AXSpbAL_8055817C;
+#define __AXSpbAL __AXSpbAL_8055817C
+#define __AXSpbAAL __AXSpbAAL_80558170
+#define __AXSpbABL __AXSpbABL_80558164
+#define __AXSpbACL __AXSpbACL_80558158
+#define __AXSpbAR __AXSpbAR_80558178
+#define __AXSpbAAR __AXSpbAAR_8055816C
+#define __AXSpbABR __AXSpbABR_80558160
+#define __AXSpbACR __AXSpbACR_80558154
+#define __AXSpbAS __AXSpbAS_80558174
+#define __AXSpbAAS __AXSpbAAS_80558168
+#define __AXSpbABS __AXSpbABS_8055815C
+#define __AXSpbACS __AXSpbACS_80558150
+#define __AXSpbMain0 __AXSpbMain0_8055814C
+#define __AXSpbMain1 __AXSpbMain1_80558148
+#define __AXSpbMain2 __AXSpbMain2_80558144
+#define __AXSpbMain3 __AXSpbMain3_80558140
+#define __AXSpbAux0 __AXSpbAux0_8055813C
+#define __AXSpbAux1 __AXSpbAux1_80558138
+#define __AXSpbAux2 __AXSpbAux2_80558134
+#define __AXSpbAux3 __AXSpbAux3_80558130
+
+void __AXPrintStudio(void)
+{
+    char *s = __AXStudio_804FB320;
+
+    __AXDepopFadeMain((int*)&__AXSpbAL_8055817C, (int*)(s + 0), (short*)(s + 4));
+    __AXDepopFadeMain((int*)&__AXSpbAR_80558178, (int*)(s + 6), (short*)(s + 10));
+    __AXDepopFadeMain((int*)&__AXSpbAS_80558174, (int*)(s + 12), (short*)(s + 16));
+    __AXDepopFadeMain((int*)&__AXSpbAAL_80558170, (int*)(s + 18), (short*)(s + 22));
+    __AXDepopFadeMain((int*)&__AXSpbAAR_8055816C, (int*)(s + 24), (short*)(s + 28));
+    __AXDepopFadeMain((int*)&__AXSpbAAS_80558168, (int*)(s + 30), (short*)(s + 34));
+    __AXDepopFadeMain((int*)&__AXSpbABL_80558164, (int*)(s + 36), (short*)(s + 40));
+    __AXDepopFadeMain((int*)&__AXSpbABR_80558160, (int*)(s + 42), (short*)(s + 46));
+    __AXDepopFadeMain((int*)&__AXSpbABS_8055815C, (int*)(s + 48), (short*)(s + 52));
+    __AXDepopFadeMain((int*)&__AXSpbACL_80558158, (int*)(s + 54), (short*)(s + 58));
+    __AXDepopFadeMain((int*)&__AXSpbACR_80558154, (int*)(s + 60), (short*)(s + 64));
+    __AXDepopFadeMain((int*)&__AXSpbACS_80558150, (int*)(s + 66), (short*)(s + 70));
+    __AXDepopFadeRmt((int*)&__AXSpbMain0_8055814C, (int*)(s + 72), (short*)(s + 76));
+    __AXDepopFadeRmt((int*)&__AXSpbMain1_80558148, (int*)(s + 84), (short*)(s + 88));
+    __AXDepopFadeRmt((int*)&__AXSpbMain2_80558144, (int*)(s + 96), (short*)(s + 100));
+    __AXDepopFadeRmt((int*)&__AXSpbMain3_80558140, (int*)(s + 108), (short*)(s + 112));
+    __AXDepopFadeRmt((int*)&__AXSpbAux0_8055813C, (int*)(s + 78), (short*)(s + 82));
+    __AXDepopFadeRmt((int*)&__AXSpbAux1_80558138, (int*)(s + 90), (short*)(s + 94));
+    __AXDepopFadeRmt((int*)&__AXSpbAux2_80558134, (int*)(s + 102), (short*)(s + 106));
+    __AXDepopFadeRmt((int*)&__AXSpbAux3_80558130, (int*)(s + 114), (short*)(s + 118));
+    DCFlushRange(s, 120);
+}
+
 extern char __s_AXPB[], __s_AXITD[], __s_AXVPB[];
 typedef struct { char pad[0x52]; short al; short aal; short abl; short acl; short ar; short aar; short abr; short acr; short as; short aas; short abs; short acs; char pad2[0x90]; short main0; short main1; short main2; short main3; short aux0; short aux1; short aux2; short aux3; } AXDepopVoicePB;
 void __AXSPBInit(void)
