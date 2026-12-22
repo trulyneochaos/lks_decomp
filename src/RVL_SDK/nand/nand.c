@@ -717,7 +717,6 @@ int TRKDoConnect(void);
 void SetTRKConnected(void (*callback)(void));
 
 #pragma scheduling off
-extern int nandCreate(void*, void*, void*, int*, int, int);
 extern void nandGenerateAbsPath(char*, const char*);
 extern char s_currentDir_804C8A40[];
 extern void nandConvertPath(char*, const char*, const char*);
@@ -1064,7 +1063,6 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1110,7 +1108,7 @@ int ISFS_GetUsage(char* path, void* usedBlocks, void* freeBlocks);
 
 int ISFS_CreateFile(const char *path, unsigned attr, unsigned ownerPerm, unsigned groupPerm, unsigned otherPerm);
 
-int ISFS_CreateFileAsync(const char* path, unsigned char attr, unsigned char owner, unsigned char group, unsigned char other, void (*callback)(int, void*), void* context);
+int ISFS_CreateFileAsync(const char* path, unsigned int attr, unsigned int owner, unsigned int group, unsigned int other, void (*callback)(int, void*), void* context);
 
 #pragma pop
 
@@ -1236,6 +1234,28 @@ void IPCiProfAck(void);
 
 void IPCiProfReply(void* req, int fd);
 
+extern void nandCallback(int, void*);
+extern void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
+
+static int nandCreate(void* path, void* perm, void* attr, void* block, int async_flag, int privilege_flag)
+{
+    char absPath[64] = "";
+    unsigned int owner = 0, group = 0, others = 0;
+    nandGenerateAbsPath(absPath, path);
+    if (!privilege_flag && nandIsPrivatePath(absPath)) {
+        return -102;
+    } else if (!((unsigned int)perm & 0x10)) {
+        return -101;
+    } else {
+        nandSplitPerm_803E3ADC((unsigned int)perm, &owner, &group, &others);
+        if (async_flag) {
+            return ISFS_CreateFileAsync(absPath, (unsigned int)attr, owner, group, others, nandCallback, block);
+        } else {
+            return ISFS_CreateFile(absPath, (unsigned int)attr, owner, group, others);
+        }
+    }
+}
+
 int NANDCreate(void* path, void* out, void* count)
 {
     if (nandIsInitialized())
@@ -1250,7 +1270,6 @@ int NANDPrivateCreate(void* path, void* out, void* count)
     return -128;
 }
 
-extern int nandCreate(void* a, void* b, void* c, int* d, int e, int f);
 #pragma push
 #pragma optimize_for_size on
 int NANDCreateAsync(void* a, void* b, void* c, int d, int* block)
@@ -1354,28 +1373,22 @@ int NANDPrivateDelete(const char* path)
 
 extern void nandGenerateAbsPath(char *, const char *);
 extern int nandIsPrivatePath(const char *);
-#pragma optimize_for_size on
+#pragma optimize_for_size off
 int fn_803E3168(const char* path, int callback, int* block)
 {
     extern void nandCallback(int, void *);
-    typedef struct { int a, b, c, d; } V;
-    V v;
-    int i;
     if (!nandIsInitialized())
         return -128;
     else {
-        unsigned int absPath[16];
         block[1] = callback;
-        for (i = 0; i < 16; i++)
-            absPath[i] = 0;
-        nandGenerateAbsPath((char *)absPath, path);
-        if (nandIsPrivatePath((char *)absPath))
-            return -102;
-        return nandConvertErrorCode(ISFS_DeleteAsync((char *)absPath, nandCallback, block));
+        {
+            char absPath[64] = "";
+            nandGenerateAbsPath(absPath, path);
+            return nandConvertErrorCode(nandIsPrivatePath(absPath) ? -102 : ISFS_DeleteAsync(absPath, nandCallback, block));
+        }
     }
 }
 extern void nandCallback(int, void *);
-#pragma optimize_for_size off
 int NANDPrivateDeleteAsync(const char *path, int callback, int *block)
 {
     if (!nandIsInitialized())
@@ -1490,9 +1503,9 @@ int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block)
     fd = *ctx;
     switch (whence) {
     case 0: mode = 0; break;
-    case 2: mode = 2; break;
     case 1: mode = 1; break;
-    case 3: break;
+    case 2: mode = 2; break;
+    default: break;
     }
     return nandConvertErrorCode(((int (*)(int, void *, int, void (*)(int, void *), void *))ISFS_SeekAsync)(fd, offset, mode, nandCallback, block));
 }
@@ -2241,28 +2254,6 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 

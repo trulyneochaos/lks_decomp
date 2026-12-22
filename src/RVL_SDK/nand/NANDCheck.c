@@ -430,8 +430,8 @@ extern void GKI_enable(void);
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
+extern void fn_803E5770(int, void *);
+extern int fn_803E0370(int, int*, int*, void (*)(int, void*), void*);
 extern void *memmove(void *dst, const void *src, unsigned long n);
 extern unsigned short _dev_handle_queue_size[];
 void fn_803E3988(int result, void* block);
@@ -1068,7 +1068,6 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1404,10 +1403,11 @@ int nandCalcUsage(int* a, int* b, int* list)
         if (r == 0) {
             *a = *a + x;
             *b = *b + y;
-        } else if (r != -0x6a) {
+        } else if (r == -0x6a) {
+            r = 0;
+        } else {
             break;
         }
-        r = 0;
         list++;
     }
     return r;
@@ -1469,11 +1469,107 @@ int fn_803E56C4(int a, int b, int c, int d, int* blk)
     blk[0xa8 / 4] = 0;
     blk[0xac / 4] = 0;
     blk[0xb0 / 4] = 0;
-    blk[0xb4 / 4] = (int)USER_DIR_LIST;
+    blk[0xb4 / 4] = (int)USER_DIR_LIST_804C8BB0;
     blk[0x7c / 4] = 0x14;
     return nandConvertErrorCode(fn_803E0370((int)nandGetHomeDir(), &blk[0x9c / 4], &blk[0xa0 / 4], fn_803E5770, blk));
 }
 
+typedef struct NANDCommandBlockC {
+    void* userData;
+    void (*callback)(int, void*);
+    void* info;
+    void* bytes;
+    void* inodes;
+    void* status;
+    unsigned int ownerId;
+    unsigned short groupId;
+    unsigned char nextStage;
+    unsigned int attr;
+    unsigned int ownerPerm;
+    unsigned int groupPerm;
+    unsigned int otherPerm;
+    unsigned int dirFileCount;
+    char path[0x40];
+    unsigned int* length;
+    unsigned int* position;
+    int state;
+    void* buffer;
+    unsigned int bufferSize;
+    unsigned char* type;
+    unsigned int uniqueNo;
+    unsigned int reqBlocks;
+    unsigned int reqInodes;
+    unsigned int* answer;
+    unsigned int homeBlocks;
+    unsigned int homeInodes;
+    unsigned int userBlocks;
+    unsigned int userInodes;
+    unsigned int workBlocks;
+    unsigned int workInodes;
+    const char** dir;
+} NANDCommandBlockC;
+
+extern char lbl_804C8BF4[];
+extern char lbl_804C8BDC[];
+extern void fn_803E5770(int result, void* block);
+
+static inline unsigned int nandCheckValue(unsigned int neededBlocks, unsigned int neededFiles,
+                                          unsigned int homeDirBlocks, unsigned int homeDirFiles,
+                                          unsigned int userBlocks, unsigned int userFiles)
+{
+    unsigned int answer = 0;
+    if (homeDirBlocks + neededBlocks > 0x400) {
+        answer |= 1;
+    }
+    if (homeDirFiles + neededFiles > 0x21) {
+        answer |= 2;
+    }
+    if (userBlocks + neededBlocks > 0x4400) {
+        answer |= 4;
+    }
+    if (userFiles + neededFiles > 0xfa0) {
+        answer |= 8;
+    }
+    return answer;
+}
+
+void fn_803E5770(int result, void* arg)
+{
+    NANDCommandBlockC* block = (NANDCommandBlockC*)arg;
+    if (result == 0 || result == -0x6a) {
+        const char* dir = *block->dir;
+        if (result == 0) {
+            block->userBlocks += block->workBlocks;
+            block->userInodes += block->workInodes;
+        }
+        if (dir != 0) {
+            int* workBlocks = (int*)&block->workBlocks;
+            int* workInodes = (int*)&block->workInodes;
+            block->dir++;
+            result = fn_803E0370((int)dir, (int *)((char *)block + 0xac), (int *)((char *)arg + 0xb0), fn_803E5770, arg);
+            if (result != 0) {
+                block->callback(nandConvertErrorCode(result), block);
+            }
+        } else if (block->state == 20) {
+            *block->answer = nandCheckValue(block->reqBlocks, block->reqInodes, block->homeBlocks,
+                                            block->homeInodes, block->userBlocks, block->userInodes);
+            block->callback(nandConvertErrorCode(0), block);
+        } else if (block->state == 21) {
+            unsigned int userBlocks = block->userBlocks > 0x4400 ? 0 : 0x4400 - block->userBlocks;
+            unsigned int userInodes = block->userInodes > 0xfa0 ? 0 : 0xfa0 - block->userInodes;
+            unsigned int homeBlocks = block->homeBlocks > 0x400 ? 0 : 0x400 - block->homeBlocks;
+            unsigned int homeInodes = block->homeInodes > 0x21 ? 0 : 0x21 - block->homeInodes;
+            *(unsigned int*)block->bytes = userBlocks < homeBlocks ? userBlocks : homeBlocks;
+            *(unsigned int*)block->inodes = userInodes < homeInodes ? userInodes : homeInodes;
+            block->callback(nandConvertErrorCode(0), block);
+        } else {
+            OSReport(lbl_804C8BF4, lbl_804C8BDC);
+            block->callback(nandConvertErrorCode(-0x75), block);
+        }
+    } else {
+        block->callback(nandConvertErrorCode(result), block);
+    }
+}
 int reserveFileDescriptor(void);
 
 extern int s_message_8050FF00[64];
@@ -1523,8 +1619,8 @@ void FinishFromReload(void);
 extern void FinishFromReload(void);
 extern int s_fd;
 extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
+extern void fn_803E5770(int, void *);
+extern int fn_803E0370(int, int*, int*, void (*)(int, void*), void*);
 void CloseCallbackFromReloadError(void);
 
 #pragma pop
@@ -2133,28 +2229,6 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 

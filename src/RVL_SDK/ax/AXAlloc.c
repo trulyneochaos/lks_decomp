@@ -23,7 +23,7 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
+extern char lbl_80557100;
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -976,8 +976,8 @@ int OSDisableInterrupts(void);
 int OSEnableInterrupts(void);
 #pragma inline on
 int OSRestoreInterrupts(int enabled);
-extern void* __AXStackTail[];
-extern int __AXCallbackStack;
+extern void* __AXStackTail_804F7210[];
+extern int __AXCallbackStack_80558080;
 extern void (**InterruptHandlerTable_80557DB0)(short, void*);
 void (*__OSSetInterruptHandler(short interrupt, void (*handler)(short, void*)))(short, void*);
 
@@ -1663,89 +1663,89 @@ void fn_803B57B8(void);
 extern unsigned long __init;
 unsigned long fn_803B5800(void);
 
-extern void* __AXStackHead[];
+extern void* __AXStackHead_804F7190[];
 void* __AXGetStackHead(int i)
 {
-    return __AXStackHead[i];
+    return __AXStackHead_804F7190[i];
 }
 
 void __AXServiceCallbackStack(void)
 {
     int* node;
 
-    node = (int*)__AXCallbackStack;
+    node = (int*)__AXCallbackStack_80558080;
     if (node != 0)
-        __AXCallbackStack = node[2];
+        __AXCallbackStack_80558080 = node[2];
     while (node != 0) {
         if (node[3] != 0) {
             if (node[4] != 0)
                 ((void (*)(int*))node[4])(node);
             __AXRemoveFromStack(node);
-            node[0] = (int)__AXStackHead[0];
-            __AXStackHead[0] = node;
+            node[0] = (int)__AXStackHead_804F7190[0];
+            __AXStackHead_804F7190[0] = node;
             node[3] = 0;
         }
-        node = (int*)__AXCallbackStack;
+        node = (int*)__AXCallbackStack_80558080;
         if (node != 0)
-            __AXCallbackStack = node[2];
+            __AXCallbackStack_80558080 = node[2];
     }
 }
 
 void __AXInitVoiceStacks(void)
 {
     int i;
-    *(volatile int*)&__AXCallbackStack = 0;
+    *(volatile int*)&__AXCallbackStack_80558080 = 0;
     for (i = 0; i < 32; i++) {
-        __AXStackTail[i] = 0;
-        __AXStackHead[i] = 0;
+        __AXStackTail_804F7210[i] = 0;
+        __AXStackHead_804F7190[i] = 0;
     }
 }
 
 void __AXAllocInit(void)
 {
     int i;
-    *(volatile int*)&__AXCallbackStack = 0;
+    *(volatile int*)&__AXCallbackStack_80558080 = 0;
     for (i = 0; i < 32; i++) {
-        __AXStackTail[i] = 0;
-        __AXStackHead[i] = 0;
+        __AXStackTail_804F7210[i] = 0;
+        __AXStackHead_804F7190[i] = 0;
     }
 }
 
 void __AXPushFreeStack(int* node)
 {
-    node[0] = (int)__AXStackHead[0];
-    __AXStackHead[0] = node;
+    node[0] = (int)__AXStackHead_804F7190[0];
+    __AXStackHead_804F7190[0] = node;
     node[3] = 0;
 }
 
 void __AXPushCallbackStack(int* node)
 {
-    node[2] = __AXCallbackStack;
-    __AXCallbackStack = (int)node;
+    node[2] = __AXCallbackStack_80558080;
+    __AXCallbackStack_80558080 = (int)node;
 }
 
 void __AXRemoveFromStack(int* p)
 {
     int idx = p[3];
-    int* head = (int*)__AXStackHead[idx];
-    int* tail = (int*)__AXStackTail[idx];
+    int* head = (int*)__AXStackHead_804F7190[idx];
+    int* tail = (int*)__AXStackTail_804F7210[idx];
     int* next;
     int* prev;
 
     if (head == tail) {
-        __AXStackTail[idx] = 0;
-        __AXStackHead[idx] = 0;
+        __AXStackTail_804F7210[idx] = 0;
+        __AXStackHead_804F7190[idx] = 0;
         return;
     }
     if (p == head) {
         next = (int*)p[0];
-        __AXStackHead[idx] = next;
+        __AXStackHead_804F7190[idx] = next;
         next[1] = 0;
         return;
     }
     if (p == tail) {
         prev = (int*)p[1];
-        __AXStackTail[idx] = prev;
+        __AXStackTail_804F7210[idx] = prev;
         prev[0] = 0;
         return;
     }
@@ -1764,33 +1764,85 @@ void AXFreeVoice(int* p)
         p[8] = 1;
     }
     __AXSetPBDefault(p);
-    p[0] = (int)__AXStackHead[0];
-    __AXStackHead[0] = p;
+    p[0] = (int)__AXStackHead_804F7190[0];
+    __AXStackHead_804F7190[0] = p;
     p[3] = 0;
     OSRestoreInterrupts(enabled);
 }
 
+int* AXAcquireVoice(unsigned int prio, void (*callback)(void*), unsigned int userContext)
+{
+    int enabled = OSDisableInterrupts();
+    int* vpb = (int*)__AXStackHead_804F7190[0];
+
+    if (vpb != 0) {
+        __AXStackHead_804F7190[0] = (void*)vpb[0];
+    }
+    if (vpb == 0) {
+        unsigned int i;
+        for (i = 1; i < prio; i++) {
+            vpb = 0;
+            if (__AXStackHead_804F7190[i] != 0) {
+                int* head = (int*)__AXStackHead_804F7190[i];
+                int* tail = (int*)__AXStackTail_804F7210[i];
+                if (head == tail) {
+                    vpb = head;
+                    __AXStackTail_804F7210[i] = 0;
+                    __AXStackHead_804F7190[i] = 0;
+                } else if (tail != 0) {
+                    vpb = tail;
+                    __AXStackTail_804F7210[i] = (void*)tail[1];
+                    ((int*)__AXStackTail_804F7210[i])[0] = 0;
+                }
+            }
+            if (vpb != 0) {
+                if (*(unsigned short*)((char*)vpb + 0x38) == 1) {
+                    vpb[8] = 1;
+                }
+                if (vpb[4] != 0) {
+                    ((void (*)(int*))vpb[4])(vpb);
+                }
+                break;
+            }
+        }
+    }
+    if (vpb != 0) {
+        vpb[0] = (int)__AXStackHead_804F7190[prio];
+        vpb[1] = 0;
+        if (__AXStackHead_804F7190[prio] != 0) {
+            ((int*)((volatile void**)__AXStackHead_804F7190)[prio])[1] = (int)vpb;
+            __AXStackHead_804F7190[prio] = (void*)vpb;
+        } else {
+            __AXStackHead_804F7190[prio] = (void*)vpb;
+            __AXStackTail_804F7210[prio] = (void*)vpb;
+        }
+        vpb[3] = prio;
+        vpb[4] = (int)callback;
+        vpb[5] = (int)userContext;
+        __AXSetPBDefault(vpb);
+    }
+    OSRestoreInterrupts(enabled);
+    return vpb;
+}
+
 void AXSetVoicePriority(int* p, int idx)
 {
-    void** slot;
     int enabled = OSDisableInterrupts();
-    int* head;
 
     __AXRemoveFromStack(p);
-    slot = &__AXStackHead[idx];
-    head = (int*)*slot;
-    p[0] = (int)head;
+    p[0] = (int)__AXStackHead_804F7190[idx];
     p[1] = 0;
-    if (head != 0) {
-        head[1] = (int)p;
-        *slot = p;
+    if (__AXStackHead_804F7190[idx] != 0) {
+        ((int*)((volatile void**)__AXStackHead_804F7190)[idx])[1] = (int)p;
+        __AXStackHead_804F7190[idx] = (void*)p;
     } else {
-        *slot = p;
-        __AXStackTail[idx] = p;
+        __AXStackHead_804F7190[idx] = (void*)p;
+        __AXStackTail_804F7210[idx] = (void*)p;
     }
     p[3] = idx;
     OSRestoreInterrupts(enabled);
 }
+
 
 #pragma push
 #pragma optimize_for_size on
@@ -1925,7 +1977,7 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
+extern void (*lbl_804FA560_p)(void);
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 
