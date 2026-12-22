@@ -1064,7 +1064,6 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1579,7 +1578,7 @@ void LogMsg(const char *a, ...);
 
 void LogMsg_0(int type, const char *fmt);
 
-void LogMsg_1(const char* fmt);
+void LogMsg_1(int type, const char *fmt, int msg);
 
 void LogMsg_2(const char* fmt);
 
@@ -1641,6 +1640,57 @@ void bta_sys_init(void)
     ptim_init(bta_sys_cb + 0x68, 0x3e8, lbl_80557410[3]);
     bta_sys_cb[0x7d] = GKI_get_taskid();
     appl_trace_level = lbl_80557410[4];
+}
+
+extern const char lbl_804C9048[];
+extern const char lbl_804C905C[];
+void* GKI_freebuf(void*);
+void bta_dm_immediate_disable(void);
+
+typedef unsigned char BOOLEAN;
+typedef struct
+{
+    unsigned short event;
+    unsigned short len;
+    unsigned short offset;
+    unsigned short layer_specific;
+} BT_HDR;
+typedef BOOLEAN tBTA_SYS_EVT_HDLR(BT_HDR *p_msg);
+typedef struct
+{
+    tBTA_SYS_EVT_HDLR *evt_hdlr;
+    void (*disable)(void);
+} tBTA_SYS_REG;
+
+void bta_sys_event(BT_HDR *p_msg)
+{
+    BOOLEAN free_buf = 1;
+    unsigned char idx;
+    unsigned short event;
+    tBTA_SYS_REG *p_reg;
+
+    if (appl_trace_level >= 4)
+        LogMsg_1(0x503, lbl_804C9048, p_msg->event);
+    event = p_msg->event;
+    idx = (unsigned char)(event >> 8);
+    if (bta_sys_cb[0x7e] != 0) {
+        if (event == 0x101)
+            bta_dm_immediate_disable();
+        GKI_freebuf(p_msg);
+        return;
+    }
+    if (idx < 0x1a) {
+        p_reg = ((tBTA_SYS_REG **)bta_sys_cb)[idx];
+        if (p_reg != 0) {
+            free_buf = p_reg->evt_hdlr(p_msg);
+            goto out;
+        }
+    }
+    if (appl_trace_level >= 2)
+        LogMsg_1(0x501, lbl_804C905C, idx);
+out:
+    if (free_buf)
+        GKI_freebuf(p_msg);
 }
 
 void bta_sys_timer_update(void)
@@ -2006,7 +2056,7 @@ int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callbac
 extern char lbl_804CA320[];
 extern const char *lbl_80557444[];
 extern const char *lbl_8055743C[];
-extern void LogMsg_1(const char *);
+extern void LogMsg_1(int, const char *, int);
 extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
 void BTM_DeleteStoredLinkKey(void *pv, int flag);
 
@@ -2055,28 +2105,6 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 

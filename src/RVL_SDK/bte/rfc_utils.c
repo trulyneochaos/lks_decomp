@@ -2965,58 +2965,53 @@ typedef struct {
     unsigned char pad0[0x65];
     unsigned char last_mux;
     unsigned char last_port;
+    unsigned char pad1;
 } AH_RFCOMM_CB;
 typedef struct {
     AH_RFCOMM_CB rfc;
-    unsigned char pad2[0x2cc];
-    AH_RFC_MCB rfc_mcb[4];
-    unsigned char pad3[0x14];
+    unsigned char pad_port[0x334];
+    AH_RFC_MCB rfc_mcb[1];
     unsigned char trace;
     unsigned char pad4[3];
 } AH_RFC_CB;
 #undef AH_MCB_SIZE
 #define AH_MCB_SIZE sizeof(AH_RFC_MCB)
-extern void gki_init_q_(void *);
-extern void btu_stop_timer_(void *);
-extern void btu_start_timer_(void *, short, int);
 #define SHOW_LOG_0(t, f) ((void (*)(int, const char *))LogMsg_0)(t, f)
 #define SHOW_LOG_1(t, f, v) ((void (*)(int, const char *, int))LogMsg_1)(t, f, v)
 
 int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
 {
-    AH_RFC_MCB *p_mcb;
-    unsigned char i;
+    AH_RFC_CB *p_cb = (AH_RFC_CB *)rfc_cb;
+    AH_RFC_MCB *p_mcb = 0;
+    int i, j;
 
-    if (((AH_RFC_CB *)rfc_cb)->rfc_mcb[0].port_inx[0]) {
-        if (memcmp((void *)bd_addr, ((AH_RFC_CB *)rfc_cb)->rfc_mcb[0].bd_addr, 6) == 0) {
-            if (((AH_RFC_CB *)rfc_cb)->trace >= 4)
+    for (i = 0; i < 1; i++) {
+        if (p_cb->rfc_mcb[i].state && memcmp(p_cb->rfc_mcb[i].bd_addr, (void *)bd_addr, 6) == 0) {
+            if (p_cb->trace >= 4)
                 SHOW_LOG_0(0x90003, lbl_804CDEE8);
-            p_mcb = &((AH_RFC_CB *)rfc_cb)->rfc_mcb[0];
-            btu_stop_timer_(&p_mcb->tle);
+            p_mcb = &p_cb->rfc_mcb[i];
+            btu_stop_timer((int)p_mcb);
             return (int)p_mcb;
         }
-        i = ((AH_RFC_CB *)rfc_cb)->rfc.last_mux + 1;
-        if (i >= 4)
-            i = 0;
-    } else {
-        i = 4;
     }
 
-    if (i < 4) {
-        p_mcb = &((AH_RFC_CB *)rfc_cb)->rfc_mcb[i];
-        if (p_mcb->port_inx[0] == 0) {
+    for (i = 0, j = p_cb->rfc.last_mux + 1; i < 1; i++, j++) {
+        if (j >= 1)
+            j = 0;
+        p_mcb = &p_cb->rfc_mcb[j];
+        if (p_mcb->state == 0) {
             memset(p_mcb, 0, 0x78);
             memcpy(p_mcb->bd_addr, (void *)bd_addr, 6);
-            gki_init_q_(&p_mcb->cmd_q);
+            GKI_init_q((int *)&p_mcb->cmd_q);
 
             p_mcb->is_initiator = (unsigned char)is_initiator;
 
-            if (((AH_RFC_CB *)rfc_cb)->trace >= 4)
+            if (p_cb->trace >= 4)
                 SHOW_LOG_1(0x90003, lbl_804CDEF8, 60);
-            p_mcb->tle.p_cback = p_mcb;
-            btu_start_timer_(&p_mcb->tle, 0xb, 60);
+            p_mcb->tle.param = p_mcb;
+            btu_start_timer(&p_mcb->tle, 0xb, 60);
 
-            ((AH_RFC_CB *)rfc_cb)->rfc.last_mux = i;
+            p_cb->rfc.last_mux = j;
             return (int)p_mcb;
         }
     }

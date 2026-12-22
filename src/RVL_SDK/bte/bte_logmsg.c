@@ -477,7 +477,7 @@ extern unsigned char __WPADiManageHandlerStack[];
 extern void WPADiManageHandler(void);
 extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
 extern unsigned char lbl_80558380;
-extern void LogMsg(const char*, ...);
+extern void LogMsg(int, const char*, ...);
 typedef struct TRKEvent {
     int type;
     unsigned int id;
@@ -1067,7 +1067,6 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1578,48 +1577,48 @@ void bte_hcisu_close(void);
 
 void bta_ci_hci_msg_handler(int a);
 
-void LogMsg(const char *a, ...)
+void LogMsg(int type, const char *fmt, ...)
 {
     va_list ap;
-    va_start(ap, a);
-    vsprintf(lbl_80542F20, a, ap);
-    sprintf(lbl_80542F20, "Nintendo", lbl_80542F20);
+    va_start(ap, fmt);
+    vsprintf(lbl_80542F20, fmt, ap);
+    sprintf(lbl_80542F20, lbl_80557418, lbl_80542F20);
     OSReport(lbl_80542F20);
 }
 
 void LogMsg_0(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        LogMsg((const char *)type, fmt);
+        LogMsg(type, fmt);
 }
 
-void LogMsg_1(const char* fmt) {
+void LogMsg_1(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        LogMsg(fmt);
+        LogMsg(type, fmt);
 }
 
-void LogMsg_2(const char* fmt) {
+void LogMsg_2(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        LogMsg(fmt);
+        LogMsg(type, fmt);
 }
 
-void LogMsg_3(const char* fmt) {
+void LogMsg_3(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        LogMsg(fmt);
+        LogMsg(type, fmt);
 }
 
-void LogMsg_4(const char* fmt) {
+void LogMsg_4(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        LogMsg(fmt);
+        LogMsg(type, fmt);
 }
 
-void LogMsg_5(const char* fmt) {
+void LogMsg_5(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        LogMsg(fmt);
+        LogMsg(type, fmt);
 }
 
-void LogMsg_6(const char* fmt) {
+void LogMsg_6(int type, const char *fmt) {
     if (lbl_80558380 == 0)
-        LogMsg(fmt);
+        LogMsg(type, fmt);
 }
 
 void BTUInterruptHandler(void);
@@ -1996,7 +1995,7 @@ int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callbac
 extern char lbl_804CA320[];
 extern const char *lbl_80557444[];
 extern const char *lbl_8055743C[];
-extern void LogMsg_1(const char *);
+extern void LogMsg_1(int, const char *);
 extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
 void BTM_DeleteStoredLinkKey(void *pv, int flag);
 
@@ -2045,28 +2044,6 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 
