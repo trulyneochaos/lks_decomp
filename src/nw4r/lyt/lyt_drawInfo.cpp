@@ -1,6 +1,4 @@
 // lyt_drawInfo.cpp: native C++ (nw4r::lyt::DrawInfo).
-#include <string.h>
-
 typedef unsigned char u8;
 
 namespace nw4r {
@@ -31,11 +29,11 @@ public:
     DrawInfo();
     virtual ~DrawInfo();
 
-    math::MTX34 mViewMtx;           // 0x04
-    ut::Rect mViewRect;             // 0x34
-    math::VEC2 mLocationAdjustScale;// 0x44
-    float mGlobalAlpha;             // 0x4c
-    u8 mFlag;                       // 0x50
+    math::MTX34 mViewMtx;            // 0x04
+    ut::Rect mViewRect;              // 0x34
+    math::VEC2 mLocationAdjustScale; // 0x44
+    float mGlobalAlpha;              // 0x4c
+    u8 mFlag;                        // 0x50
 };
 
 }  // namespace lyt
@@ -45,6 +43,7 @@ extern "C" {
 extern const float lbl_8055ED60;
 extern const float lbl_8055ED64;
 extern void PSMTXIdentity(void*);
+extern void* memset(void*, int, unsigned long) __attribute__((nothrow));
 extern char __vt__Q34nw4r3lyt8DrawInfo[];
 }
 
@@ -66,10 +65,12 @@ DrawInfo::DrawInfo() {
 }
 
 }  // namespace lyt
-
-namespace ut {
-
-Rect::~Rect() {}
-
-}  // namespace ut
 }  // namespace nw4r
+
+extern "C" void* dtor_80383394(void* self, int deleting) {
+    if (self != 0 && deleting > 0) {
+        extern void __dl__FPv(void*);
+        __dl__FPv(self);
+    }
+    return self;
+}
