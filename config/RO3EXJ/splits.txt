@@ -13429,6 +13429,7 @@ THPPlayer/text_800F82D4.c:
 	extab       start:0x8000F438 end:0x8000F440
 	extabindex  start:0x80033864 end:0x80033870
 	.text       start:0x800F82D4 end:0x800F889C
+	.sdata2     start:0x8055A0F8 end:0x8055A100
 
 THPPlayer/text_800F889C.c:
 	extab       start:0x8000F440 end:0x8000F448
@@ -53081,6 +53082,7 @@ nw4r/lyt/text_80388504.cpp:
 	extab       start:0x8002BEE8 end:0x8002BEF0
 	extabindex  start:0x8004A4E4 end:0x8004A4F0
 	.text       start:0x80388504 end:0x803885C8
+	.sdata2     start:0x8055ED88 end:0x8055ED90
 
 nw4r/lyt/lyt_pane.cpp:
 	extab       start:0x8002BEF0 end:0x8002BEF8
@@ -54115,6 +54117,7 @@ MSL_C/text_803CA7F4.c:
 	extab       start:0x8002C8F0 end:0x8002C8F8
 	extabindex  start:0x8004AD48 end:0x8004AD54
 	.text       start:0x803CA7F4 end:0x803CADF0
+	.data       start:0x804C8330 end:0x804C8454
 
 MSL_C/printf.c:
 	extab       start:0x8002C8F8 end:0x8002C958
