@@ -1347,23 +1347,21 @@ void fn_803E3988(int result, void* block)
 
 void fn_803E3988(int, void*);
 extern int ISFS_GetFileStats(int, void*);
+static inline int nandGetFileStatus_803E36F0(int fd, unsigned int *length, unsigned int *pos)
+{
+    unsigned int status[8] __attribute__((aligned(32)));
+    int result = ISFS_GetFileStats(fd, status);
+    if (result == 0) {
+        if (length != 0) *length = status[0];
+        if (pos != 0) *pos = status[1];
+    }
+    return result;
+}
 #pragma optimize_for_size on
 int NANDGetLength(int* file, unsigned int* length)
 {
-    unsigned int status[8] __attribute__((aligned(32)));
-    unsigned char pad[40];
-    int result;
-    if (!nandIsInitialized()) {
-        return -0x80;
-    }
-    result = ISFS_GetFileStats(*file, status);
-    if (result == 0) {
-        if (length != 0) {
-            *length = status[0];
-        }
-        return result;
-    }
-    return nandConvertErrorCode(result);
+    if (!nandIsInitialized()) return -0x80;
+    return nandConvertErrorCode(nandGetFileStatus_803E36F0(*file, length, 0));
 }
 #pragma optimize_for_size reset
 void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
@@ -2189,29 +2187,6 @@ void btm_inq_rmt_name_failed(void);
 void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
-
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 

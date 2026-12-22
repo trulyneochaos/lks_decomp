@@ -23,7 +23,6 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -465,7 +464,7 @@ typedef struct {
 } DVDCommandQueue;
 extern DVDCommandQueue WaitingQueue_804F6BB0[4];
 int __DVDPushWaitingQueue(int, void*);
-/* prefix fix */ void __DVDDequeueWaitingQueue(DVDCommandBlock*);
+/* prefix fix */ int __DVDDequeueWaitingQueue(DVDCommandBlock*);
 extern int ResetAlarm_804F6B20();
 extern unsigned char ShutdownFunctionInfo_804B26F8[];
 void DecrementerExceptionHandler(unsigned char, void*);
@@ -1499,45 +1498,6 @@ void DVDLowReset(void (*)(void));
 void cbForStateReset(unsigned int);
 extern char ResetAlarm[];
 extern void cbForStateGettingError(void);
-#pragma push
-#pragma optimize_for_size on
-void stateCoverClosed_803AA854(void)
-{
-    unsigned int state = CurrCommand;
-    unsigned int cb;
-
-    MotorState_80557EF0 = 1;
-    switch (state) {
-    case 4:
-    case 5:
-    case 13:
-    case 15:
-        __DVDClearWaitingQueue();
-    case 0:
-    case 42:
-    case 30:
-    case 31:
-        cb = executing;
-        executing = (unsigned int)DummyCommandBlock;
-        if (*(int*)(cb + 0x28) != 0) {
-            ((void (*)(int))*(int*)(cb + 0x28))(-4);
-        }
-        stateReady();
-        return;
-    case 28:
-        MotorState_80557EF0 = 0;
-        *(int*)(executing + 0xc) = 1;
-        stateBusy_803AB678(executing);
-        return;
-    default:
-        break;
-    }
-    if (__OSInIPL != 0) return;
-    MotorState_80557EF0 = 0;
-    DVDLowSetSpinupFlag(1);
-    DVDLowReset((void (*)(void))cbForStateReset);
-}
-#pragma pop
 void ResetAlarmHandler(void* alarm, void* context);
 void cbForStateReset(unsigned int intType);
 
@@ -1645,7 +1605,7 @@ DVDCommandBlock* __DVDGetNextWaitingQueue(void)
     return 0;
 }
 
-void __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock)
+int __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock)
 /* stage: 2 */
 
 {
@@ -1656,15 +1616,14 @@ void __DVDDequeueWaitingQueue(DVDCommandBlock* cmdBlock)
     enabled = OSDisableInterrupts();
     prev = cmdBlock->prev;
     next = cmdBlock->next;
-    if (prev == 0) {
+    if (prev == 0 || next == 0) {
         OSRestoreInterrupts(enabled);
-        return;
+        return 0;
     }
-    if (next != 0) {
-        prev->next = next;
-        next->prev = prev;
-    }
+    prev->next = next;
+    next->prev = prev;
     OSRestoreInterrupts(enabled);
+    return 1;
 }
 
 void cbForNandClose(void);
@@ -1967,7 +1926,6 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 

@@ -87,7 +87,6 @@ DvdLockedFileStream::~DvdLockedFileStream()
     __dt__Q34nw4r2ut13DvdFileStreamFv(this, 0);
 }
 
-#pragma scheduling off
 // nw4r::ut::DvdLockedFileStream::Close()
 void DvdLockedFileStream::Close()
 {
@@ -96,7 +95,6 @@ void DvdLockedFileStream::Close()
     ((volatile unsigned char *)p)[0x6f] = 0;
 }
 
-#pragma scheduling reset
 // nw4r::ut::DvdLockedFileStream::Read(void*, unsigned long)
 int DvdLockedFileStream::Read(void* a, unsigned long b)
 {

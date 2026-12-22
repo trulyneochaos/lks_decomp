@@ -1064,7 +1064,6 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -1144,7 +1143,7 @@ int ISFS_CloseAsync(void *usage, void (*callback)(int, void *), void *arg);
 int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
 
 extern unsigned char lbl_80558308;
-extern unsigned long IPCBufferHi, IPCBufferLo, IPCCurrentBufferHi, IPCCurrentBufferLo;
+extern unsigned long IPCBufferHi_80558318, IPCBufferLo_80558314, IPCCurrentBufferHi_80558310, IPCCurrentBufferLo_8055830C;
 extern unsigned long fn_803A3954(void);
 extern unsigned long fn_803A395C(void);
 #pragma dont_inline on
@@ -1152,11 +1151,11 @@ void IPCInit(void)
 {
     if (!lbl_80558308) {
         unsigned long end;
-        IPCBufferHi = fn_803A3954();
+        IPCBufferHi_80558318 = fn_803A3954();
         end = fn_803A395C();
-        IPCBufferLo = end;
-        IPCCurrentBufferHi = IPCBufferHi;
-        IPCCurrentBufferLo = end;
+        IPCBufferLo_80558314 = end;
+        IPCCurrentBufferHi_80558310 = IPCBufferHi_80558318;
+        IPCCurrentBufferLo_8055830C = end;
         lbl_80558308 = 1;
     }
 }
@@ -1166,20 +1165,31 @@ void IPCReInit(void)
 {
     unsigned long end;
     lbl_80558308 = 0;
-    IPCBufferHi = fn_803A3954();
+    IPCBufferHi_80558318 = fn_803A3954();
     end = fn_803A395C();
-    IPCBufferLo = end;
-    IPCCurrentBufferHi = IPCBufferHi;
-    IPCCurrentBufferLo = end;
+    IPCBufferLo_80558314 = end;
+    IPCCurrentBufferHi_80558310 = IPCBufferHi_80558318;
+    IPCCurrentBufferLo_8055830C = end;
     lbl_80558308 = 1;
 }
 
 #pragma peephole off
 extern int fn_803E1900(int, void *, unsigned long);
+#ifdef __MWERKS__
+asm unsigned int IPCReadReg(register int reg)
+{
+    nofralloc
+    slwi r0, reg, 2
+    lis r3, 0xCD00
+    lwzx r3, r3, r0
+    blr
+}
+#else
 unsigned int IPCReadReg(int reg)
 {
     return ((volatile unsigned int*)0xCD000000)[reg];
 }
+#endif
 
 #pragma peephole off
 #pragma dont_inline on
@@ -1192,21 +1202,21 @@ void IPCWriteReg(int index, unsigned int value)
 #pragma peephole reset
 
 #pragma peephole reset
-extern unsigned long IPCCurrentBufferHi;
+extern unsigned long IPCCurrentBufferHi_80558310;
 #pragma dont_inline on
 unsigned long IPCGetBufferHi(void)
 {
-    return IPCCurrentBufferHi;
+    return IPCCurrentBufferHi_80558310;
 }
 
-extern unsigned long IPCCurrentBufferLo;
+extern unsigned long IPCCurrentBufferLo_8055830C;
 unsigned long IPCGetBufferLo(void)
 {
-    return IPCCurrentBufferLo;
+    return IPCCurrentBufferLo_8055830C;
 }
 
 void IPCSetBufferLo(int arg0) {
-    IPCCurrentBufferLo = arg0;
+    IPCCurrentBufferLo_8055830C = arg0;
 }
 #pragma dont_inline reset
 
@@ -2086,29 +2096,6 @@ void btm_inq_rmt_name_failed(void);
 void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
-
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 
