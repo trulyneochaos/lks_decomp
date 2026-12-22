@@ -14827,7 +14827,7 @@ config.libs = [
                 Object(Matching, "RVL_SDK/gx/GXBump.c", mw_version="GC/3.0a3", cflags=cflags_head_ref_petari_0),
                 Object(Matching, "RVL_SDK/gx/GXPixel.c", mw_version="GC/3.0a5.2", cflags=cflags_head_ref_rhae_2),
                 Object(NonMatching, "RVL_SDK/gx/GXTexture_803C2248.c"),
-                Object(NonMatching, "RVL_SDK/gx/GXTev.c"),
+                Object(Matching, "RVL_SDK/gx/GXTev.c", mw_version="GC/3.0a5.2", cflags=cflags_head_ref_wiiplay_0),
         ],
     },
 ]
