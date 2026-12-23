@@ -592,7 +592,7 @@ void fn_803D4D3C(void) {
     __ieee754_fmod();
 }
 
-void fn_803D4D40(void) {
+void log10(void) {
     __ieee754_log10();
 }
 

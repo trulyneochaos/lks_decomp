@@ -248,6 +248,15 @@ typedef s32 WPADChannel;
 #define WPAD_SENSOR_BAR_POS_TOP 1
 #endif
 
+// WPADControlSpeaker commands
+#define WPAD_SPEAKER_OFF 0
+#define WPAD_SPEAKER_ON 1
+#define WPAD_SPEAKER_MUTE 2
+#define WPAD_SPEAKER_UNMUTE 3
+#define WPAD_SPEAKER_PLAY 4
+#define WPAD_SPEAKER_CMD05 5
+
+
 #ifndef WPAD_ERR_NONE
 #define WPAD_ERR_NONE 0
 #endif
@@ -426,12 +435,7 @@ typedef struct WPADInfo {
     u8 firmware;
 } WPADInfo;
 
-typedef enum  {
-    WPAD_RESULT_ERR_3 = -3,
-    WPAD_RESULT_ERR_2 ,
-    WPAD_RESULT_ERR_1 ,
-    WPAD_RESULT_SUCCESS = 0,
-} WPADResult;
+typedef s32 WPADResult;
 
 typedef struct WPADStatus {
     u16 button;
@@ -634,11 +638,17 @@ s32 WPADGetInfoAsync(s32, WPADInfo*, WPADCallback);
 BOOL WPADIsSpeakerEnabled(s32);
 s32 WPADControlSpeaker(s32, u32, WPADCallback);
 u8 WPADGetSpeakerVolume(void);
+void WPADSetSpeakerVolume(u8 volume);
+void WPADEnableMotor(BOOL enable);
+BOOL WPADIsMotorEnabled(void);
+BOOL WPADSaveConfig(WPADFlushCallback callback);
 s32 WPADSendStreamData(s32, void*, u16);
 BOOL WPADCanSendStreamData(s32);
 void WPADGetAccGravityUnit(s32 chan, u32 type, WPADAcc* acc);
 void WPADControlMotor(s32, u32);
 BOOL WPADStopSimpleSync(void);
+BOOL WPADStartFastSimpleSync(void);
+WPADSyncDeviceCallback WPADSetSimpleSyncCallback(WPADSyncDeviceCallback callback);
 
 BOOL WPADIsDpdEnabled(s32 chan);
 s32 WPADControlDpd(s32 chan, u32 command, WPADCallback callback);
@@ -651,6 +661,8 @@ s32 WPADProbe(s32 chan, u32* type);
 s32 WPADGetStatus(void);
 
 void WPADInit(void);
+void WPADSetCallbackByKPAD(BOOL enable);
+u8 WPADGetRadioSensitivity(s32 chan);
 u8 WPADGetDpdSensitivity(void);
 
 void WPADRegisterAllocator(WPADAlloc, WPADFree);

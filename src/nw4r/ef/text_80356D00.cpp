@@ -28,9 +28,9 @@ extern char *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void fn_8029C898(char *, int);
 extern void fn_80273EDC(void *, int);
 extern void fn_803B6FF4(unsigned int);
-extern void fn_803B700C(unsigned short);
-extern void fn_803B7014(unsigned short);
-extern void fn_803B701C(unsigned short);
+extern void AXSetAuxAReturnVolume(unsigned short);
+extern void AXSetAuxBReturnVolume(unsigned short);
+extern void AXSetAuxCReturnVolume(unsigned short);
 
 static inline int FadeIsEnd(FadeBlk *b)
 {
@@ -89,9 +89,9 @@ void fn_802730D8(FadeSelf *self)
             v *= t;
             n = (int)(lbl_8055CE80 * v);
             switch (i) {
-            case 0: fn_803B700C((unsigned short)n); break;
-            case 1: fn_803B7014((unsigned short)n); break;
-            case 2: fn_803B701C((unsigned short)n); break;
+            case 0: AXSetAuxAReturnVolume((unsigned short)n); break;
+            case 1: AXSetAuxBReturnVolume((unsigned short)n); break;
+            case 2: AXSetAuxCReturnVolume((unsigned short)n); break;
             }
         }
         p += 0x10;

@@ -28,9 +28,9 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void fn_80273EDC(AuxPlayer *, int);
-extern void fn_803B700C(int);
-extern void fn_803B7014(int);
-extern void fn_803B701C(int);
+extern void AXSetAuxAReturnVolume(int);
+extern void AXSetAuxBReturnVolume(int);
+extern void AXSetAuxCReturnVolume(int);
 extern void fn_80274048(void);
 extern void AXRegisterAuxACallback(void (*)(void), int);
 extern void AXRegisterAuxBCallback(void (*)(void), int);
@@ -73,13 +73,13 @@ void fn_80273A9C(AuxPlayer *self, int aux, void *obj)
     self->block[aux].started = 0;
     switch (aux) {
     case 0:
-        fn_803B700C(0x18000);
+        AXSetAuxAReturnVolume(0x18000);
         break;
     case 1:
-        fn_803B7014(0x18000);
+        AXSetAuxBReturnVolume(0x18000);
         break;
     case 2:
-        fn_803B701C(0x18000);
+        AXSetAuxCReturnVolume(0x18000);
         break;
     }
     if (((int (*)(void *))(*(void ***)obj)[3])(obj) == 0) {

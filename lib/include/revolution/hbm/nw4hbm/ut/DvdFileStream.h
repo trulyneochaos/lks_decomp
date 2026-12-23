@@ -3,7 +3,7 @@
 
 #include "revolution/hbm/nw4hbm/ut/FileStream.h"
 
-#include "revolution/dvd.h"
+#include "revolution/DVD.h"
 
 namespace nw4hbm {
 namespace ut {

@@ -1,6 +1,6 @@
 #include "revolution/hbm/nw4hbm/lyt/arcResourceAccessor.h"
 
-#include "revolution/arc.h"
+#include "revolution/ARC.h"
 #include "revolution/hbm/nw4hbm/ut.h"
 
 #include "string.h"

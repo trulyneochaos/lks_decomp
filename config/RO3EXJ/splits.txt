@@ -54801,21 +54801,36 @@ homebuttonLib/HBMAnmController.cpp:
 
 homebuttonLib/HBMGUIManager.cpp:
 	.text       start:0x804311B8 end:0x8043284C
+	.rodata     start:0x804959C0 end:0x804959D0
+	.data       start:0x804D1C30 end:0x804D1EA0
+	.bss        start:0x80553FF0 end:0x80553FF8
 
 homebuttonLib/HBMController.cpp:
 	.text       start:0x8043284C end:0x80433330
+	.rodata     start:0x804959D0 end:0x804959E0
+	.bss        start:0x80553FF8 end:0x80554190
 
 homebuttonLib/HBMRemoteSpk.cpp:
 	.text       start:0x80433330 end:0x80433BFC
+	.data       start:0x804D1EA0 end:0x804D1ED0
+	.bss        start:0x80554190 end:0x80554198
 
 homebuttonLib/HBMAxSound.cpp:
 	.text       start:0x80433BFC end:0x804346A0
+	.rodata     start:0x804959E0 end:0x80495A18
+	.data       start:0x804D1ED0 end:0x804D2220
+	.bss        start:0x80554198 end:0x805541A0
 
 homebuttonLib/HBMCommon.cpp:
 	.text       start:0x804346A0 end:0x804349E4
+	.data       start:0x804D2220 end:0x804D2270
+	.bss        start:0x805541A0 end:0x805541B0
 
 homebuttonLib/HBMBase.cpp:
 	.text       start:0x804349E4 end:0x8043CB24
+	.rodata     start:0x80495A18 end:0x80495D78
+	.data       start:0x804D2270 end:0x804D2F50
+	.bss        start:0x805541B0 end:0x805541D0
 
 homebuttonLib/nw4hbm/lyt/lyt_animation.cpp:
 	.text       start:0x8043CB24 end:0x8043D6C0

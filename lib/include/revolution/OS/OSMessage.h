@@ -10,9 +10,8 @@ extern "C" {
 // General-purpose typedef
 typedef void* OSMessage;
 
-typedef enum  {
-    OS_MSG_BLOCKING = (1 << 0),
-} OSMessageFlags;
+#define OS_MESSAGE_NOBLOCK 0
+#define OS_MESSAGE_BLOCK 1
 
 typedef struct OSMessageQueue {
     OSThreadQueue sendQueue; // at 0x0

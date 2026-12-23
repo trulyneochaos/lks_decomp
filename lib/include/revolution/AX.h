@@ -17,6 +17,7 @@ extern "C" {
 
 void AXInit();
 void AXInitEx(u32 outputBufferMode);
+BOOL AXIsInit(void);
 
 #ifdef __cplusplus
 }

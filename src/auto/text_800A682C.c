@@ -31,7 +31,7 @@ extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetCurrentMtx(int);
 extern void fn_800A73CC(void);
-extern void fn_80434854(void);
+extern void HBMDraw(void);
 void fn_800A682C(void)
 {
     float ortho[16];
@@ -113,5 +113,5 @@ void fn_800A682C(void)
     GXSetVtxAttrFmt(4, 0xb, 0, 1, 0);
     GXSetVtxDesc(9, 1);
     GXSetVtxDesc(0xb, 1);
-    fn_80434854();
+    HBMDraw();
 }

@@ -6,7 +6,7 @@ extern void fn_800728E4(void *, void *, unsigned, int);
 extern void *lbl_80557614;
 extern void *fn_80080AD0(unsigned);
 extern void fn_80080AE8(void *);
-extern void fn_803BA628(void *(*)(unsigned), void (*)(void *));
+extern void AXFXSetHooks(void *(*)(unsigned), void (*)(void *));
 extern void fn_803B5744(int, void *);
 extern void fn_803BA738(void *);
 extern void fn_80080B00(void);
@@ -23,7 +23,7 @@ void fn_80080B54(void *self, void *heap)
     void *voices, *work;
     fn_800728E4(self, fn_8007342C(0x80000, heap), 0x80000, 2);
     lbl_80557614 = self;
-    fn_803BA628(fn_80080AD0, fn_80080AE8);
+    AXFXSetHooks(fn_80080AD0, fn_80080AE8);
     voices = fn_8007342C(0x11700, heap);
     work = fn_8007342C(0x4380, heap);
     fn_803B5744(96, voices);

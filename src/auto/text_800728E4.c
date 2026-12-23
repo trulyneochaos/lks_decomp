@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_803DF18C();
-extern int fn_803DF170();
+extern int MEMInitAllocatorForExpHeap();
 extern char lbl_8045F278[];
 void OSReport(const char*, ...);
 int OSDisableInterrupts();
@@ -31,7 +31,7 @@ int fn_800728E4(char *p, char *base, int size, int mode) {
     case 1:
         *(char *)(p + 0) = 2;
         *(int *)(p + 8) = (int)MEMCreateExpHeapEx(base, size, 2);
-        fn_803DF170(p + 0xc, *(int *)(p + 8), *(signed char *)(p + 1));
+        MEMInitAllocatorForExpHeap(p + 0xc, *(int *)(p + 8), *(signed char *)(p + 1));
         break;
     }
     if (*(int *)(p + 8) == 0) {

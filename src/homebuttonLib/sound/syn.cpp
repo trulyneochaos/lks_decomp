@@ -2,9 +2,9 @@
 #include <revolution/hbm/sound/mix.h>
 #include <revolution/hbm/sound/synctrl.h>
 #include <revolution/hbm/sound/synvoice.h>
-#include <revolution/os.h>
-#include <revolution/ax.h>
-#include <revolution/ax/AXAlloc.h>
+#include <revolution/OS.h>
+#include <revolution/AX.h>
+#include <revolution/AX/AXAlloc.h>
 #include <decomp.h>
 #include <assert.h>
 

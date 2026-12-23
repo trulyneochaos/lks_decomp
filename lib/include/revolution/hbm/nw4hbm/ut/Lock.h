@@ -2,8 +2,8 @@
 #define NW4HBM_UT_LOCK_H
 
 #include "revolution/hbm/nw4hbm/ut/inlines.h"
-#include "revolution/os/OSInterrupt.h"
-#include "revolution/os/OSMutex.h"
+#include "revolution/OS/OSInterrupt.h"
+#include "revolution/OS/OSMutex.h"
 
 namespace nw4hbm {
 namespace ut {

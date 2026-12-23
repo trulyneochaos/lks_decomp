@@ -3,7 +3,7 @@
 
 #include "revolution/types.h"
 
-#include "revolution/arc.h"
+#include "revolution/ARC.h"
 
 #include "revolution/hbm/nw4hbm/ut/Font.h"
 #include "revolution/hbm/nw4hbm/ut/LinkList.h"

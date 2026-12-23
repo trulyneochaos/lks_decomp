@@ -5024,19 +5024,19 @@ void fn_803B6FD4(int arg0) {
 }
 
 extern unsigned short lbl_805580D4;
-unsigned short fn_803B6FDC(void)
+unsigned short AXGetAuxAReturnVolume(void)
 {
     return lbl_805580D4;
 }
 
 extern unsigned short lbl_805580D2;
-unsigned short fn_803B6FE4(void)
+unsigned short AXGetAuxBReturnVolume(void)
 {
     return lbl_805580D2;
 }
 
 extern unsigned short lbl_805580D0;
-unsigned short fn_803B6FEC(void)
+unsigned short AXGetAuxCReturnVolume(void)
 {
     return lbl_805580D0;
 }
@@ -5049,17 +5049,17 @@ void fn_803B6FF4(unsigned int value)
     lbl_805580D6 = value;
 }
 
-void fn_803B700C(unsigned short value)
+void AXSetAuxAReturnVolume(unsigned short value)
 {
     lbl_805580D4 = value;
 }
 
-void fn_803B7014(unsigned short value)
+void AXSetAuxBReturnVolume(unsigned short value)
 {
     lbl_805580D2 = value;
 }
 
-void fn_803B701C(unsigned short value)
+void AXSetAuxCReturnVolume(unsigned short value)
 {
     lbl_805580D0 = value;
 }
@@ -5676,7 +5676,7 @@ void fn_803BA61C(void* p)
     fn_80399DE4(lbl_80557080, p);
 }
 
-void fn_803BA628(unsigned int a, unsigned int b)
+void AXFXSetHooks(unsigned int a, unsigned int b)
 {
     extern unsigned int lbl_80557190;
     extern unsigned int lbl_80557194;
@@ -5687,7 +5687,7 @@ void fn_803BA628(unsigned int a, unsigned int b)
 
 extern unsigned int lbl_80557190;
 extern unsigned int lbl_80557194;
-void fn_803BA634(unsigned int* a, unsigned int* b) {
+void AXFXGetHooks(unsigned int* a, unsigned int* b) {
     *a = lbl_80557190;
     *b = lbl_80557194;
 }

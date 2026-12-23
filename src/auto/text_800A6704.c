@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned char lbl_80557688;
-extern void fn_804348D0(void);
+extern void HBMStartBlackOut(void);
 void fn_800A6704(void)
 {
     lbl_80557688 = 0;
@@ -15,6 +15,6 @@ unsigned char fn_800A6710(void)
 
 void fn_800A6718(void)
 {
-    fn_804348D0();
+    HBMStartBlackOut();
 }
 

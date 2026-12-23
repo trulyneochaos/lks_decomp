@@ -3,7 +3,7 @@
 
 #include "revolution/hbm/nw4hbm/ut/FileStream.h"
 
-#include "revolution/nand.h"
+#include "revolution/NAND.h"
 
 namespace nw4hbm {
 namespace ut {

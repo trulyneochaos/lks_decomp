@@ -128,7 +128,7 @@ LinkNode *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkList
 
 LinkNode *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(int *count, LinkNode **it, LinkNode *node);
 
-void fn_80449F6C(void *self, unsigned short value)
+void List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs(void *self, unsigned short value)
 {
     *(unsigned short *)((char *)self + 0xa) = value;
     *(unsigned int *)((char *)self + 0x0) = 0;
@@ -136,7 +136,7 @@ void fn_80449F6C(void *self, unsigned short value)
     *(unsigned short *)((char *)self + 0x8) = 0;
 }
 
-void fn_80449F84(TRKNodeList *list, void *data)
+void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(TRKNodeList *list, void *data)
 {
     if (list->unk_0x0 == 0) {
         TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
@@ -155,7 +155,7 @@ void fn_80449F84(TRKNodeList *list, void *data)
     }
 }
 
-void fn_80449FF4(TRKNodeList *list, void *data)
+void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(TRKNodeList *list, void *data)
 {
     TRKNode *node = (TRKNode *)((char *)data + list->unk_0xA);
 
@@ -174,18 +174,18 @@ void fn_80449FF4(TRKNodeList *list, void *data)
     list->unk_0x8--;
 }
 
-void* fn_8044A060(void* self, void* base)
+void* List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void* self, void* base)
 {
     if (base == 0)
         return *(void**)((char*)self + 0x0);
     return *(void**)((char*)base + *(unsigned short*)((char*)self + 0xa) + 0x4);
 }
 
-void *fn_8044A080(void *self, int index)
+void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *self, int index)
 {
     int i = 0;
     void *obj = 0;
-    while ((obj = fn_8044A060(self, obj)) != 0) {
+    while ((obj = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(self, obj)) != 0) {
         if (index == i)
             return obj;
         i++;

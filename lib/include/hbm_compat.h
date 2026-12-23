@@ -1,7 +1,7 @@
 #ifndef HBM_COMPAT_H
 #define HBM_COMPAT_H
 
-/* Definitions that mscharged-decomp's SDK headers provide and the wii-ipl SDK headers lack. */
+/* nw4hbm base typedefs and decomp helper macros shared by the homebuttonLib sources. */
 #include <revolution/types.h>
 #ifndef __MWERKS__
 /* lib/include/stddef.h offsetof is not a constant expression for clang templates. */
@@ -16,22 +16,6 @@ typedef unsigned long int byte4_t;
 typedef unsigned char char_t;
 typedef unsigned char byte_t;
 typedef unsigned char char8_t;
-typedef void (*AIDMACallback)();
-typedef s32 WPADChannel;
-typedef s32 WPADResult;
-typedef u32 WPADDeviceType;
-#ifndef WPAD_ESUCCESS
-#define WPAD_ESUCCESS 0
-#endif
-#ifndef WPAD_ENODEV
-#define WPAD_ENODEV -1
-#endif
-#ifndef WPAD_ECOMM
-#define WPAD_ECOMM -2
-#endif
-#ifndef WPAD_DEV_INITIALIZING
-#define WPAD_DEV_INITIALIZING WPAD_DEV_UNKNOWN
-#endif
 #ifndef OSGetAlarmUserDataAny
 #define OSGetAlarmUserDataAny(type_, alarm_) ((type_)(OSGetAlarmUserData(alarm_)))
 #endif
@@ -42,9 +26,6 @@ typedef u32 WPADDeviceType;
 #ifndef DECOMP_DONT_INLINE
 #define DECOMP_DONT_INLINE __attribute__((never_inline))
 #endif
-#ifndef OS_MESSAGE_NO_FLAGS
-#define OS_MESSAGE_NO_FLAGS 0
-#endif
 #ifndef OSSetAlarmUserDataAny
 #define OSSetAlarmUserDataAny(alarm_, data_) OSSetAlarmUserData(alarm_, (void*)(data_))
 #endif
@@ -52,21 +33,9 @@ typedef u32 WPADDeviceType;
 #ifndef DEFAULT_ALIGN
 #define DEFAULT_ALIGN 32
 #endif
-typedef f32 Mtx23[2][3];
 
 #ifndef ARRAY_COUNT
 #define ARRAY_COUNT(arr) (sizeof(arr) / sizeof((arr)[0]))
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-BOOL AXIsInit(void);
-double log10(double);
-void WPADSetCallbackByKPAD(BOOL);
-u8 WPADGetRadioSensitivity(s32);
-#ifdef __cplusplus
-}
 #endif
 
 #endif

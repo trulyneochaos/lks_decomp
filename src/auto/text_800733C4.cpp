@@ -24,7 +24,7 @@ struct Unk800733DC_Call : Unk800733DC_CallBase {
     virtual int vcall(int) = 0;
 };
 
-extern "C" int fn_800733C4(void)
+extern "C" int __nw__FUl(void)
 {
     return 0x0;
 }

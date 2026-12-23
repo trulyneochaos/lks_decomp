@@ -1775,19 +1775,19 @@ void fn_803B6FD4(int arg0) {
 }
 
 extern unsigned short __AXAuxAVolume;
-unsigned short fn_803B6FDC(void)
+unsigned short AXGetAuxAReturnVolume(void)
 {
     return __AXAuxAVolume;
 }
 
 extern unsigned short __AXAuxBVolume;
-unsigned short fn_803B6FE4(void)
+unsigned short AXGetAuxBReturnVolume(void)
 {
     return __AXAuxBVolume;
 }
 
 extern unsigned short __AXAuxCVolume;
-unsigned short fn_803B6FEC(void)
+unsigned short AXGetAuxCReturnVolume(void)
 {
     return __AXAuxCVolume;
 }
@@ -1800,17 +1800,17 @@ void fn_803B6FF4(unsigned int value)
     __AXMasterVolume = value;
 }
 
-void fn_803B700C(unsigned short value)
+void AXSetAuxAReturnVolume(unsigned short value)
 {
     __AXAuxAVolume = value;
 }
 
-void fn_803B7014(unsigned short value)
+void AXSetAuxBReturnVolume(unsigned short value)
 {
     __AXAuxBVolume = value;
 }
 
-void fn_803B701C(unsigned short value)
+void AXSetAuxCReturnVolume(unsigned short value)
 {
     __AXAuxCVolume = value;
 }
@@ -1990,11 +1990,11 @@ void OSFreeToHeap();
 
 void fn_803BA61C(void* p);
 
-void fn_803BA628(unsigned int a, unsigned int b);
+void AXFXSetHooks(unsigned int a, unsigned int b);
 
 extern unsigned int __AXFXAlloc;
 extern unsigned int __AXFXFree;
-void fn_803BA634(unsigned int* a, unsigned int* b);
+void AXFXGetHooks(unsigned int* a, unsigned int* b);
 
 void fn_803BA648(int *p);
 

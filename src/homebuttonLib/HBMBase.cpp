@@ -1,3686 +1,3305 @@
-#ifndef DECL_ADDRESS
-#ifdef __MWERKS__
-#define DECL_ADDRESS(addr) : (addr)
-#else
-#define DECL_ADDRESS(addr)
-#endif
-#endif
-#pragma cplusplus off
-extern unsigned char _speakerVolume;
+#include "revolution/hbm/homebutton/HBMBase.hpp"
 
-// WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
-// each keeps its own pragmas between #pragma push and #pragma pop.
+#include "revolution/hbm/homebutton/HBMAnmController.hpp"
+#include "revolution/hbm/homebutton/HBMAxSound.hpp"
+#include "revolution/hbm/homebutton/HBMController.hpp"
+#include "revolution/hbm/nw4hbm/lyt.h"
+#include "revolution/hbm/nw4hbm/math/triangular.h"
+#include "revolution/hbm/nw4hbm/ut/Lock.h"
+#include "revolution/MEM.h"
+#include "revolution/VI.h"
+#include "revolution/SC.h"
 
-// --- auto/text_803D0CAC.c
-#pragma push
-typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
-typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern unsigned char hd_cb[];
-extern const char lbl_804CB708[];
-extern const char lbl_804CB720[];
-extern const char lbl_804CB738[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char rfc_cb[];
-extern void rfcomm_l2cap_if_init(void);
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-extern int _initialized;
-extern unsigned char _sensorBarPos;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-extern void rfc_check_send_cmd(unsigned char *, int);
-struct s805572A0 { unsigned short a; unsigned short b; };
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void *);
-extern unsigned char __vt__Q36nw4hbm3lyt19ArcResourceAccessor[];
-void ControllerCallback__Q210homebutton10ControllerFll(int, int);
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char *, int);
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *, int, int);
-int WPADGetInfoAsync(int, int, void (*)(int, int));
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void PORT_DlcEstablishCnf(unsigned char *, unsigned int, int, int);
-extern const char *lbl_804D2268[];
-#define lbl_804D2268 (lbl_804D2268[0])
-extern unsigned char *fn_80434D60(void);
-extern void fn_804361B0(void *, void *);
-extern int fn_8043C6CC(void *);
-extern void __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, int);
-extern void OSRegisterShutdownFunction(void *);
-extern int WUDInit(void);
-extern void __dl__FPv(void *);
-extern void WPADiExcludeButton(void *);
-extern void WPADiCopyOut(void *);
-extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void WUD_DEBUGPrint(const char *, ...);
-extern const char lbl_804D09C4[];
-extern void WPADiInitSub(void);
-extern unsigned char _regShutdown;
-extern int _startup, _initialized, _recFlag, _recCnt;
-extern unsigned char ShutdownFunctionInfo[];
-extern void fn_804357A8(void);
-extern const char lbl_804CD2E8[];
-extern const char lbl_804CD48C[];
-extern void port_rfc_closed(void *, int);
-extern const char lbl_804CD4A0[];
-extern void rfc_release_multiplexer_channel(void *);
-extern void RFCOMM_StartRsp(void *, unsigned short);
-extern const float lbl_804959D4[];
-extern unsigned char lbl_804CA4BC[];
-typedef struct {
-    unsigned char flags[8];
-    unsigned char firstAlarm[4][0x30];
-    unsigned char secondAlarm[4][0x30];
-    unsigned char *entries[4];
-} StateAlarmTable;
-extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
-extern unsigned char* _wpdcb[];
-extern unsigned char _dev_handle_index[];
-extern const char lbl_804CEF28[];
-extern const char lbl_804CEF40[];
-extern int WPADiHIDParser();
-extern const char lbl_804D0A30[];
-extern const char lbl_804D1074[];
-extern const char lbl_804D0A58[];
-extern unsigned int __THPLCWork512[];
-extern unsigned int __THPLCWork672[];
-extern const char* __THPVersion;
-extern int __THPInitFlag;
-extern void __mtspr(int, unsigned int);
-unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btu_cb[];
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-extern void btm_cback_803FD850(int, int);
-extern unsigned char lbl_804C9738[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_80557438[];
-extern int memcmp(void*, void*, int);
-extern char lbl_804CA8A8[];
-extern int btsnd_hcic_reset(void);
-extern int btsnd_hcic_read_local_features(void);
-extern void btsnd_hcic_change_name(void*, void*);
-extern unsigned char lbl_804C90A0[];
-extern void bta_dm_search_timer_cback(void);
-extern void bta_dm_discover_next_device(void);
-extern unsigned char bta_sys_cb[];
-extern void bta_hh_co_data(int, void*, int, int, int, int);
-extern char bta_hh_reg;
-extern void btm_sec_init(int);
-extern void btm_sco_init(void);
-extern unsigned int btm_esco_defaults[];
-typedef struct { unsigned int a, b, c, d; } Q4;
-typedef struct { unsigned int x, y; } Q2;
-typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
-typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* lbl_80557410;
-extern unsigned char appl_trace_level;
-extern unsigned char bta_dm_cb[];
-extern unsigned char bta_hh_cb[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_804C9354[];
-extern unsigned char HID_HostDeregister(void);
-extern unsigned char HID_HostCloseDev(unsigned int);
-extern void bta_hh_sm_execute(void* a, int b, void* c);
-extern void bta_hh_start_sdp(void* a, void* b);
-typedef struct S805448F4 {
-    unsigned char pad[0x72];
-    unsigned char b72;
-    unsigned char pad73;
-    unsigned char t74[8];
-    void (*cb)(void);
-} S805448F4;
-extern unsigned char lbl_8055F748;
-typedef struct {
-    unsigned char pad0[0x31];
-    unsigned char conn;
-    unsigned char pad32[2];
-    unsigned short unk34;
-    unsigned char pad36[4];
-    unsigned short unk3a;
-    unsigned char pad3c[0x18];
-    unsigned short unk54;
-    unsigned char pad56[2];
-    int unk58;
-    unsigned char pad5c[0xc0];
-} Slot80544C58;
-typedef struct {
-    Slot80544C58 slots[5];
-    unsigned char pad58c[0x38];
-    void (*cb)(void*);
-} Global80544C58;
-typedef struct {
-    unsigned char b0;
-    unsigned char pad[7];
-    unsigned short w8;
-} Msg80544C58;
-typedef struct {
-    unsigned char pad[0x10];
-    unsigned int unk10;
-} P80544C58;
-#define G80544C58 ((Global80544C58*)btm_cb)
-void btm_inq_db_reset(void);
-void btm_discovery_db_reset(void);
-void btm_acl_device_down(void);
-void btm_db_reset(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-extern unsigned char lbl_804C9080[];
-extern unsigned char lbl_804C9708[];
-void L2CA_SetIdleTimeoutByBdAddr(int, int);
-void bta_sys_disable(void);
-void* GKI_getpoolbuf(int);
-void btsnd_hcic_write_scan_enable(void*, int);
-void BTM_SendHciReset(void (*)(void));
-int L2CA_SetIdleTimeout(int, int, int);
-extern unsigned char lbl_804CC228[];
-extern unsigned char lbl_80552988[];
-extern unsigned char gap_cb[];
-extern unsigned char lbl_804CB040[];
-void gap_connect_ind(void);
-void gap_connect_cfm(void);
-void gap_config_ind(void);
-void gap_config_cfm(void);
-void gap_disconnect_ind(void);
-void gap_data_ind(void);
-void gap_congestion_ind(void);
-void btu_hcif_send_cmd(void);
-void bta_dm_reset_complete(void);
-void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
-void btsnd_hcic_write_inqscan_type(void*, int);
-void BTM_SetDiscoverability(int, int, int);
-void BTM_SetConnectability(int, int, int);
-void bta_dm_disable_pm(void);
-unsigned short BTM_GetNumAclLinks(void);
-void bta_dm_disable_conn_down_timer_cback(void);
-int btm_remove_acl(void*);
-void bta_dm_disable_timer_cback(void);
-void ptim_init(void*, int, unsigned char);
-extern void (*bta_dm_action[])(unsigned short*);
-extern unsigned char bta_dm_st_table[];
-extern unsigned char bta_dm_conn_srvcs[];
-extern unsigned char* lbl_805573F0;
-extern void btsnd_hcic_write_dev_class(void*, void*);
-extern void bta_dm_pm_cback(void);
-extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
-extern int BTM_PmRegister(int, void*, void*);
-extern void bta_dm_pm_set_mode(void*, int);
-extern unsigned char l2cb[];
-extern void *fn_8044A080(void *, int);
-#pragma push
-#pragma cplusplus on
-class GuiEventHandler8043 {
-public:
-    virtual void vf0();
-    virtual void setManager(void *);
-};
-class GuiComponent8043 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual int getId();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18(void *);
-    virtual void setManager(void *);
-    virtual void vf20();
-    virtual void vf21(void *);
-    virtual void vf22(void *);
-    virtual int getValue();
-};
-class GuiManager8043 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual GuiComponent8043 *getComponent();
-};
-#pragma pop
-extern void *fn_8044A060(void *, void *);
-extern void fn_80449FF4(void *, void *);
-extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
-extern void fn_80444338(void *, int);
-extern int ARCFastOpen(unsigned int *, int, unsigned int *);
-extern int ARCGetStartAddrInMem(unsigned int *);
-extern unsigned int ARCGetLength(const unsigned int *);
-extern int ARCClose(void);
-extern const char *lbl_804D2308[];
-extern const char *lbl_804D2C08[];
-extern const char lbl_804CB8B4[];
-extern int L2CA_DisconnectReq(void *);
-extern const char lbl_804CBD00[], lbl_804CBD34[];
-extern unsigned char *l2cu_find_rcb_by_psm(int);
-extern const char lbl_804CBFB0[], lbl_804CBFD0[];
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void PORT_LineStatusInd(unsigned char *, unsigned int, unsigned int);
-extern void rfc_send_rls(unsigned char *, unsigned int, int, unsigned int);
-extern void rfc_port_timer_stop(unsigned char *);
-extern void rfc_send_fcon(unsigned char *, int);
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void rfc_send_fcoff(unsigned char *, int);
-extern void rfc_send_buf_uih(unsigned char *, int, unsigned char *);
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-extern unsigned char lbl_804CA218[];
-extern unsigned char lbl_804CA258[];
-extern void btsnd_hcic_write_page_tout(void*, int);
-extern void btsnd_hcic_write_pagescan_type(void*, int);
-extern void btsnd_hcic_write_inquiry_mode(void*, int);
-extern unsigned char btsnd_hcic_rmt_name_req_cancel(void*);
-extern unsigned char lbl_804CA49C[];
-void ptim_timer_update(void*);
-void GKI_remove_from_timer_list(void*, int);
-void ptim_stop_timer(void*, int);
-void WUDiInitSub(void);
-void WUDGetAllocatedMemSize(void);
-typedef struct S80540EC0 {
-    int w0;
-    int pad[3];
-    unsigned char b10, b11, b12, b13;
-    int pad2[3];
-    void (*cb)(int, int);
-    int pad3;
-    unsigned char b28, b29;
-    unsigned char pad4[2];
-    unsigned short w34;
-    unsigned char pad5[2];
-    unsigned char b38;
-} S80540EC0;
-extern S80540EC0 usb;
-extern unsigned char uusb_g_usb_devid_found;
-extern unsigned char uusb_g_trace_state_initialized;
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void hcisu_h2_usb_cback(int, signed char);
-void bta_usb_close_evt(int);
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-typedef struct S80544C58Entry {
-    unsigned short id;
-    unsigned char pad0[0x108];
-    unsigned short w10a;
-    unsigned short w10c;
-    unsigned char pad2[0xa];
-    unsigned char b118;
-    unsigned char enabled;
-    unsigned char pad3[2];
-} S80544C58Entry;
-extern unsigned char btm_cb[];
-extern void OSCreateAlarm(void *);
-extern long long OSGetTime(void);
-extern unsigned int OS_BUS_CLOCK_SPEED;
-extern unsigned int OS_BUS_CLOCK;
-extern void OSSetPeriodicAlarm(void *, long long, long long, void *);
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2c_csm_execute(void *, int, void *);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-extern int l2c_link_hci_disc_comp(unsigned short, int);
-extern void rfc_port_timer_start(unsigned char *, int);
-extern void* memcpy(void*, const void*, unsigned long);
-extern void* memset(void*, int, unsigned long);
-extern void TRK_memcpy(void *, const void *, unsigned long);
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb(unsigned char*);
-extern void bta_dm_inq_cmpl_cb(unsigned char*);
-extern void BTM_DeviceAuthorized(void*, int, void*);
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
+#include <cstring>
 
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-typedef struct {
-    void (*f0)(int, int, int);
-    void (*f1)(void*);
-    void (*f2)(void);
-} CbTable;
-extern CbTable* p_hcisu_if;
-extern void* p_hcisu_cfg;
-extern int WUDStopSyncSimple(void);
-extern void GKI_send_msg(int, int, int);
-extern void ptim_start_timer(void*, int, int, int);
-extern int __ntd_get_allocated_mem_size(void);
-typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
-extern void OSClearContext(OSContext *context);
-extern void OSSetCurrentContext(OSContext *context);
-extern int OSDisableInterrupts(void);
-extern int OSRestoreInterrupts(int level);
-typedef struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list_struct;
-typedef __va_list_struct va_list[1];
-extern void __builtin_va_info(void *);
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-extern char lbl_80542F20[];
-extern char lbl_80557418[];
-extern void vsprintf(char *, const char *, va_list);
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned char gki_cb[];
-extern unsigned char bta_sys_cb[];
-extern void WUDRegisterAllocator();
-extern unsigned char btu_count;
-extern int execute_btu;
-extern int _btu_g_count;
-extern int _btu_last_timer_tick;
-extern void btu_init_core(void);
-extern void BTE_InitStack(void);
-extern void bta_sys_init(void);
-extern void GKI_add_to_timer_list(void*, void*);
-typedef struct LNode LNode;
-struct LNode {
-    LNode* next;
-    int pad[2];
-    int count;
-};
-typedef struct LHead {
-    LNode* first;
-    int unk_4;
-    int total;
-} LHead;
-extern void* memset(void*, int, unsigned long);
-extern void gki_buffer_init(void);
-extern void gki_timers_init(void);
-extern int OSEnableInterrupts(void);
-extern char Control_80510200[];
-extern int SCReplaceIntegerItem(void *, unsigned int, unsigned int);
-void CloseCallbackFromReloadError(void);
-extern void IUSB_CloseDeviceAsync(int, void (*)(void), int);
-extern void WUDStartFastSyncSimple(void);
-extern void uusb_CloseDeviceCB(char);
-extern int BTM_CancelRemoteDeviceName(void);
-extern void* bta_sys_sendmsg(void* p);
-extern void BTM_ClearInqDb(int);
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-int GKI_get_taskid(void);
-extern void GKI_disable(void);
-extern void GKI_enable(void);
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-extern void *memmove(void *dst, const void *src, unsigned long n);
-extern unsigned short _dev_handle_queue_size[];
-void fn_803E3988(int result, void* block);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern void IPCSetBufferLo(int);
-extern int iosCreateHeap(void *base, unsigned int size);
-extern int hid_8055727C;
-extern int __ios_Ipc2(void *request, int (*callback)(int, void *));
-extern unsigned char bUseSerialIO[];
-extern unsigned char gRecvCB[];
-extern int DBQueryData(void);
-extern int DBRead(unsigned char *buf, int len);
-extern void CircleBufferWriteBytes(void *table, unsigned char *buf, int len);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
-
-typedef void (*EXICallback)(int chan, OSContext *context);
-
-typedef struct EXIControl {
-    EXICallback exiCallback;
-    EXICallback tcCallback;
-    EXICallback extCallback;
-    unsigned int state;
-    int immLen;
-    unsigned char *immBuf;
-    unsigned int dev;
-    unsigned int id;
-    int idTime;
-    int items;
-    struct {
-        unsigned int dev;
-        EXICallback callback;
-    } queue[3];
-} EXIControl;
-
-extern int __ieee754_rem_pio2(double, double *);
-extern double __kernel_cos(double, double);
-extern double __kernel_sin(double, double, int);
-extern double __kernel_tan(double, double, int);
-extern unsigned char __WPADiManageHandlerStack[];
-extern void WPADiManageHandler(void);
-extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char lbl_80558380;
-extern void LogMsg(const char*, ...);
-typedef struct TRKEvent {
-    int type;
-    unsigned int id;
-    int bufferId;
-} TRKEvent;
-
-typedef struct TRKEventQueue {
-    int mutex;
-    int count;
-    int head;
-    TRKEvent events[2];
-    unsigned int nextId;
-} TRKEventQueue;
-
-extern TRKEventQueue gTRKEventQueue;
-extern void fn_80433A70(unsigned char *self, int index);
-extern void TRKReleaseBuffer(int bufferId);
-extern int TRKReleaseMutex(int *mutex);
-extern int TRKAcquireMutex(int *mutex);
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern void *lbl_804D226C;
-extern int MEMAllocFromAllocator(void *object, int value);
-extern void TRK_board_display(const char *message);
-extern void TRK_memset(void *dst, int value, unsigned long size);
-extern unsigned int g_CurrentSequence[];
-static inline unsigned int trk_next_id(unsigned int *p)
+struct AnmControllerTable
 {
-    unsigned int id = *p;
-    *p = id + 1;
-    return id;
+    int pane;
+    int anm;
+};
+
+homebutton::HomeButton* homebutton::HomeButton::spHomeButtonObj;
+OSMutex homebutton::HomeButton::sMutex;
+
+namespace homebutton
+{
+static void initgx();
+static void drawBlackPlate(f32 left, f32 top, f32 right, f32 bottom, GXColor color);
+static u32 get_comma_length(char* config);
+static void SpeakerCallback(OSAlarm* alarm, OSContext* context);
+static void MotorCallback(OSAlarm* alarm, OSContext* context);
+static void RetrySimpleSyncCallback(OSAlarm* alarm, OSContext* context);
+static void SimpleSyncCallback(s32 result, s32 num);
+
+} // namespace homebutton
+
+namespace homebutton
+{
+
+static void initgx()
+{
+    Mtx view_mtx;
+
+    GXSetCullMode(GX_CULL_NONE);
+    PSMTXIdentity(view_mtx);
+    GXLoadPosMtxImm(view_mtx, 0);
+    GXSetCurrentMtx(0);
+
+    GXClearVtxDesc();
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+
+    GXSetNumChans(1);
+    GXSetChanCtrl(GX_COLOR0A0, false, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_COLOR1A1, false, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+
+    GXSetNumTexGens(0);
+
+    GXSetNumTevStages(1);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR_NULL);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
+    GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_NOOP);
+    GXSetAlphaUpdate(false);
+    GXSetZMode(false, GX_ALWAYS, false);
+    GXSetDispCopyGamma(GX_GM_1_0);
+
+    GXSetNumIndStages(0);
+    GXSetTevSwapModeTable(GX_TEV_SWAP0, GX_CH_RED, GX_CH_GREEN, GX_CH_BLUE, GX_CH_ALPHA);
+    GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
 }
-typedef struct WUDBuf {
-    unsigned char pad0[4];
-    int inUse;
-    unsigned char rest[0x888];
-} WUDBuf;
 
-extern WUDBuf gTRKMsgBufs[3];
-extern int TRKGetFreeBuffer(int *bufferId, void **buffer);
-extern int TRKAppendBuffer_ui8(void *buffer, const void *data, unsigned long length);
-extern int TRKRequestSend(void *buffer, int *bufferId, int a, int b, int c);
-extern void *TRKGetBuffer(int bufferId);
-extern int TRKWriteUARTN(const void *data, unsigned long length);
-#pragma fp_contract off
-
-typedef struct DBCommTable {
-    void (*unk_0x0)(void *arg0, void *arg1);
-    int (*unk_0x4)(struct DBCommTable *table);
-    void (*unk_0x8)(void);
-    int (*unk_0xC)(struct DBCommTable *table);
-    int (*unk_0x10)(void *arg0, int arg1);
-    int (*unk_0x14)(void);
-    void (*unk_0x18)(struct DBCommTable *table);
-    void (*unk_0x20)(void);
-    void (*unk_0x24)(void);
-} DBCommTable;
-
-extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA;
-
-typedef struct WUDBufRing {
-    unsigned char pad[8];
-    unsigned long head;
-    unsigned long tail;
-    unsigned char buf[0x880];
-} WUDBufRing;
-
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
-
-#pragma dont_inline on
-
-extern unsigned int _current_locale[];
-int strcasecmp(const signed char* left, const signed char* right);
-
-double __kernel_sin(double x, double y, int iy);
-
-double copysign(double x, double y);
-
-double cos(double x);
-
-#pragma dont_inline reset
-#pragma fp_contract on
-
-double frexp(double x, int *exp);
-
-double modf(double x, double *integer);
-
-double sin(double x);
-
-double tan(double x);
-
-void fn_803D4D30(void);
-
-void fn_803D4D34(void);
-
-void fn_803D4D38(void);
-
-void fn_803D4D3C(void);
-
-void fn_803D4D40(void);
-
-void pow(void);
-
-extern double __ieee754_sqrt(double);
-
-void fn_803D4F90(void);
-
-double sqrt(double x);
-
-extern void (*IsTRKConnected[])(void);
-extern unsigned char gTRKCPUState[];
-extern unsigned char gTRKStepStatus[];
-extern EXIControl Ecb_8050D4D0[];
-extern unsigned int __OSMaskInterrupts(unsigned int);
-extern unsigned int __OSUnmaskInterrupts(unsigned int);
-extern int __OSGetInterruptHandler(int);
-#pragma scheduling off
-void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling reset
-extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
-extern int EXISync(int chan);
-int EXIImmEx(int chan, char *bytes, int length, int mode);
-
-#pragma scheduling off
-#pragma opt_propagation off
-int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback);
-#pragma opt_propagation reset
-#pragma scheduling reset
-extern void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling off
-#pragma dont_inline on
-EXICallback EXISetExiCallback(int chan, EXICallback callback);
-#pragma dont_inline reset
-#pragma scheduling reset
-extern unsigned long lbl_805541B0[8];
-#pragma scheduling off
-void EXTIntrruptHandler(short interrupt, OSContext *context);
-#pragma dont_inline on
-int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback);
-int EXIUnlock(int chan);
-#pragma dont_inline reset
-extern int EXIGetID(int, unsigned int, unsigned int *);
-extern void OSRegisterVersion(const char *);
-extern void SISetSamplingRate(void *);
-extern void SIInterruptHandler(int, void *);
-extern void __OSSetInterruptHandler(int, void (*)(int, void *));
-extern unsigned int SIGetType(int);
-extern int OSRestoreInterrupts(int);
-extern const char *__SIVersion;
-extern int Si_804C87B8[];
-extern int Packet_8050D590[][8];
-extern int MEMAllocFromExpHeapEx(void *, int, int);
-void UnlockedHandler(int chan, void *context);
-
-void SIInit(void);
-
-unsigned int SISetXY(unsigned int x, unsigned int y);
-
-extern unsigned char Alarm[];
-extern int __SITransfer(int, int, int, int, int);
-int AlarmHandler(void *p);
-
-#pragma optimize_for_size reset
-#pragma scheduling reset
-extern unsigned long SamplingRate_805582A8;
-void SISetSamplingRate(void* p);
-void SIRefreshSamplingRate(void);
-
-void TRKDestructEvent(TRKEvent *event);
-
-void TRKConstructEvent(TRKEvent *event, int type);
-
-int TRKPostEvent(const TRKEvent *event);
-
-int TRKGetNextEvent(TRKEvent *event);
-
-int TRKInitializeEventQueue(void);
-
-void TRKNubWelcome(void);
-
-int TRKTerminateNub(void* arg);
-
-int TRKMessageSend(unsigned char *self);
-
-int TRKAppendBuffer_ui8(void *ring, const void *src, unsigned long n);
-
-int TRKReadBuffer(WUDBufRing *ring, void *src, unsigned long len);
-
-int TRKAppendBuffer(unsigned char *self, unsigned char *data, unsigned int len);
-
-int TRKSetBufferPosition(unsigned char *self, unsigned int len);
-
-void TRKResetBuffer(unsigned char *self, int flag);
-
-void TRKReleaseBuffer(int bufferId);
-
-void *TRKGetBuffer(int bufferId);
-
-int TRKInitializeMessageBuffers(void);
-
-int TRKTerminateSerialHandler(void);
-
-extern unsigned char gTRKFramingState[];
-extern char lbl_8050F190c[];
-extern void TRKConstructEvent(TRKEvent *event, int type);
-extern int TRKPostEvent(const TRKEvent *event);
-extern int TRKTestForPacket(void);
-int TRKInitializeSerialHandler(void);
-
-void TRKProcessInput(int a);
-
-void TRKGetInput(void);
-
-void usr_put_initialize(void);
-
-int TRKInitializeDispatcher(void);
-
-int TRKDoSupportMask(void);
-
-int TRKDoVersions(void);
-
-int __TRK_copy_vectors(void);
-int TRKDoOverride(void);
-
-void TRKDoDisconnect(void);
-
-#pragma global_optimizer off
-int TRKDoConnect(void);
-#pragma global_optimizer reset
-void SetTRKConnected(void (*callback)(void));
-
-#pragma scheduling off
-extern int nandCreate(void*, void*, void*, int*, int, int);
-extern void nandGenerateAbsPath(char*, const char*);
-extern char s_currentDir_804C8A40[];
-extern void nandConvertPath(char*, const char*, const char*);
-extern int nandIsPrivatePath(const char*);
-extern int nandIsRelativePath(const char*);
-extern int ISFS_Delete(const char*);
-#pragma global_optimizer off
-int GetTRKConnected(void);
-#pragma global_optimizer reset
-#pragma scheduling reset
-int HandleCloseFileSupportRequest(int arg0, int *arg1);
-
-void SetTRKConnected(void (*callback)(void));
-
-int TRKReleaseMutex(int *mutex);
-
-int TRKAcquireMutex(int *mutex);
-
-int TRKInitializeMutex(int *mutex);
-
-int TRKDoNotifyStopped(int arg0);
-
-extern void DCFlushRange(void *, unsigned long);
-extern void ICInvalidateRange(void *, unsigned long);
-void __dcbf(void *addr, int size);
-void __sync(void);
-void __icbi(void *addr, int size);
-void __isync(void);
-void __dcbst(void *addr, int reg);
-void __dcbf(void *addr, int reg);
-void __icbi(void *addr, int reg);
-void TRK_flush_cache(void *addr, unsigned long size);
-
-void TRK_fill_mem(unsigned char *dst, unsigned char value, unsigned int count);
-
-int TRK_strlen(const char *s);
-
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern unsigned int PPCMfmsr(void);
-extern unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __TRK_get_MSR(void);
-void __TRK_set_MSR(unsigned int value);
-extern void PPCMtmsr(unsigned int value);
-extern void __mtmsr(unsigned int value);
-#pragma inline on
-void __TRK_set_MSR(unsigned int value);
-
-unsigned int TRK_ppc_memcpy(unsigned char *dst, const unsigned char *src, unsigned int count, unsigned int msr1, unsigned int msr2);
-
-extern unsigned char gTRKExceptionStatus_804C892C[];
-extern unsigned int PPCMfsrr0(void);
-extern void PPCMtsrr0(unsigned int value);
-extern void TerminalReport(void);
-extern void __restorecr(void);
-extern void __restoregpr(void);
-extern void __restoregpr3(void);
-extern unsigned int __mfsrr0(void);
-extern void __mtsrr0(unsigned int);
-#pragma inline on
-void TRKExceptionHandler(unsigned short exceptionID);
-
-#ifdef __MWERKS__
-unsigned char gTRKState[];
-#else
-extern unsigned char gTRKState[];
-#endif
-extern void TRKPostInterruptEvent(void);
-void TRKInterruptHandlerEnableInterrupts(void);
-
-double __mffs(void);
-#pragma inline on
-void ReadFPSCR(double *p);
-void WriteFPSCR(unsigned int *value);
-
-extern unsigned char gTRKState[];
-void TRKTargetSetInputPendingPtr(void *p);
-
-int TRKTargetStop(void);
-
-int TRKTargetStopped(void);
-
-int TRKTargetGetPC(void);
-
-int TRKTargetStepOutOfRange(int arg0, int arg1, int arg2);
-
-int TRKTargetSingleStep(int arg0, int arg1);
-
-int TRKTargetAddExceptionInfo(int arg0);
-
-int TRKTargetAddStopInfo(int bufferId);
-
-void TRKPostInterruptEvent(void);
-
-int TRKTargetReadInstruction(void);
-extern int TRKTargetAccessMemory(void *, void *, int *, int);
-int TRKTargetReadInstruction(void);
-
-int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
-
-extern unsigned char GetUseSerialIO(void);
-extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
-extern int GetTRKConnected(void);
-int __read_console(int *ctx, int offset, int *out);
-
-void TRKUARTInterruptHandler(void);
-
-int TRKReadUARTN(void *arg0, int arg1);
-
-extern unsigned long strnlen(const char *, unsigned long);
-extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
-extern int IOS_Seek(int);
-extern int IOS_SeekAsync(int, void *, int, int (*)(int, void *), void *);
-#pragma push
-#pragma optimize_for_size off
-#pragma global_optimizer off
-void TRKPollUART(void);
-#pragma pop
-#pragma push
-#pragma optimize_for_size off
-void EnableEXI2Interrupts(void);
-#pragma pop
-#pragma optimize_for_size reset
-extern unsigned char bta_dm_search_cb[];
-extern void OSEnableScheduler(void);
-extern void TRKLoadContext(OSContext* context, int id);
-extern void TRKTargetSetStopped(int stopped);
-extern void UnreserveEXI2Port(void);
-extern void TRKSwapAndGo(void);
-extern void ReserveEXI2Port(void);
-extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma push
-#pragma optimization_level 1
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable);
-#pragma pop
-void TRKEXICallBack(int chan, OSContext* context);
-
-int TRKTargetContinue(void);
-
-#pragma opt_propagation off
-unsigned char GetUseSerialIO(void);
-#pragma opt_propagation reset
-void SetUseSerialIO(unsigned char value);
-
-int udp_cc_post_stop(void);
-
-int udp_cc_pre_continue(void);
-
-int udp_cc_peek(void);
-
-int udp_cc_write(void);
-
-int udp_cc_read(void);
-
-int udp_cc_close(void);
-
-int udp_cc_open(void);
-
-int udp_cc_shutdown(void);
-
-int udp_cc_initialize(void);
-
-extern void DBInitInterrupts(void*);
-int gdev_cc_initinterrupts(void* arg);
-
-int gdev_cc_peek(void);
-
-extern void DBOpen(void*);
-int gdev_cc_post_stop(void* arg);
-
-extern void DBClose(void*);
-int gdev_cc_pre_continue(void* arg);
-
-extern int gIsInitialized;
-extern int DBWrite(void *, unsigned long);
-int gdev_cc_write(void* buf, int len);
-
-extern void *CBGetBytesAvailableForRead(void *p);
-extern void CircleBufferReadBytes(void *, void *, unsigned long);
-#pragma push
-#pragma use_lmw_stmw on
-#pragma optimization_level 1
-int gdev_cc_read(void* buf, int len);
-#pragma pop
-int gdev_cc_close(void);
-
-int gdev_cc_shutdown(void);
-
-int gdev_cc_initialize(void);
-
-#pragma push
-#pragma optimization_level 2
-void OutputData(void *p, int n);
-#pragma pop
-extern void DCInvalidateRange(void *addr, unsigned long len);
-extern void __IntrBlkMsgInt(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
-#pragma push
-#pragma peephole off
-void CircleBufferInitialize(void *p, void *buf, int size);
-#pragma pop
-void* CBGetBytesAvailableForRead(void* p);
-
-void MWExitCriticalSection(int* level);
-
-#pragma push
-#pragma scheduling off
-void MWEnterCriticalSection(int* level);
-#pragma pop
-void MWInitializeCriticalSection(void* p);
-
-typedef void (*IntrCb)(int);
-typedef void (*VoidCb)(void);
-extern IntrCb __DBMtrCallback;
-extern VoidCb __DBDbgCallback;
-extern unsigned char __DBEXIInputFlag;
-extern void __DBEXIInit(void);
-void __DBMtrHandler(void);
-
-volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
-void __DBIntrHandler(int chan, void* ctx);
-
-#pragma push
-#pragma optimize_for_size on
-void DBInitComm(unsigned char** p, IntrCb cb);
-#pragma pop
-void DBInitInterrupts(void* arg);
-
-extern unsigned int __DBRecvMail;
-extern int __DBRecvDataSize;
-extern void __DBEXIReadReg(unsigned int, void*, int);
-int DBQueryData(void);
-
-extern void __DBEXIReadRam(unsigned int, void*, unsigned int);
-int DBRead(unsigned char* buf, int len);
-
-extern int hId_80558304;
-extern void *__iosAlloc(int, unsigned, unsigned);
-extern int IpcNumPendingReqs_80558330;
-extern int IpcNumUnIssuedReqs_80558334;
-extern void *IpcReqPtrArray_8050FE40[32];
-extern int IpcFdArray_8050FDC0[32];
-extern void* iosAllocAligned(int, unsigned, unsigned);
-extern void _isfsFuncCb(int, void*);
-extern int IOS_ReadAsync(int, void*, int, void (*)(int, void*), void*);
-extern unsigned __OSMaskInterrupts(unsigned);
-extern int __EXI2Imm(void*, int, int);
-void DBOpen(void* arg);
-
-void DBClose(void* arg);
-
-void __DBEXIInit(void);
-
-void __DBEXIReadRam(unsigned int arg0, void *arg1, unsigned int arg2);
-
-int __DBEXIWriteRam(int arg0, unsigned *arg1, int arg2);
-
-int AllocFromHead_(void *heap, unsigned int start, int end);
-
-int AllocUsedBlockFromFreeBlock_(void *, void *, int, int, int);
-int AllocFromTail_(char *self, unsigned int start, int end);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyExpHeap(void* p);
-
-void MEMFreeToExpHeap();
-
-int MEMGetSizeForMBlockExpHeap(int p);
-
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-extern void MEMiInitHeapHead(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned int MEMCreateFrmHeapEx(unsigned int base, unsigned int size, unsigned int flags);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyFrmHeap(void* p);
-
-void MEMFreeToFrmHeap(unsigned int *heap, unsigned int mode);
-
-#pragma push
-#pragma optimize_for_size on
-unsigned int MEMGetAllocatableSizeForFrmHeapEx(unsigned int *heap, int alignment);
-#pragma pop
-// --- MEMGetAllocatableSizeForExpHeapEx
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-void* MEMDestroyUnitHeap(void* p);
-
-extern void *memset(void *, int, unsigned long);
-void *MEMAllocFromUnitHeap(unsigned int *pool);
-
-void MEMFreeToUnitHeap(unsigned int *pool, unsigned int *block);
-
-int fn_803DF124(void **args, int alignment);
-
-void MEMFreeToExpHeap();
-void fn_803DF134(void* self);
-
-extern int MEMAllocFromFrmHeapEx(void *, int, int);
-int fn_803DF13C(void **args, int alignment);
-
-void fn_803DF14C(void);
-
-int MEMAllocFromAllocator(void *object, int value);
-
-void MEMFreeToAllocator(void* self, void* arg);
-
-extern char lbl_8055F6E8[];
-void fn_803DF170(int *p, int a, int b);
-
-void MEMInitList(void *self, unsigned short value);
-
-void MEMAppendListObject(TRKNodeList *list, void *data);
-
-void MEMRemoveListObject(TRKNodeList *list, void *data);
-
-extern unsigned char lc_base[];
-extern char lbl_8049518C[];
-extern void OSReport(const char *, ...);
-extern void PPCHalt(void);
-extern void ICInvalidateRange(void *, unsigned long);
-extern void DCFlushRange(void *, unsigned long);
-extern char EndofProgramInstruction_80495188[];
-#pragma push
-#pragma peephole off
-void TRK_board_display(const char *message);
-
-void UnreserveEXI2Port(void);
-
-void ReserveEXI2Port(void);
-
-int TRKWriteUARTN(const void *data, unsigned long length);
-
-#pragma pop
-
-void InitializeProgramEndTrap(void);
-
-void TRKInitializeTarget(void);
-
-int TRKTargetTranslate(unsigned int addr);
-
-int TRKInitializeNub(void);
-void TRKNubWelcome(void);
-void TRKNubMainLoop(void);
-int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
-int TRK_main(void);
-
-void TRKLoadContext(OSContext *context, int id);
-
-void* MEMGetNextListObject(void* self, void* base);
-
-int InitializeUART(void);
-
-extern unsigned int OSGetConsoleType(void);
-extern unsigned int Enabled;
-extern int __fsFd_80557268;
-extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
-int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg);
-
-extern void* memcpy(void *, const void *, unsigned long);
-extern int IOS_IoctlvAsync(int, int, unsigned int, unsigned int, void *, void (*)(int, void *), void *);
-int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int, void*), void* context);
-
-#pragma push
-#pragma dont_inline on
-#pragma optimize_for_size on
-extern unsigned long strnlen(const char*, unsigned long);
-extern void* iosAllocAligned(int, unsigned int, unsigned int);
-int ISFS_DeleteAsync(char* path, void (*callback)(int, void*), void* context);
-#pragma pop
-
-#pragma global_optimizer off
-int ISFS_Open(const char *path, int mode);
-#pragma global_optimizer reset
-extern void *memcpy(void *, const void *, unsigned long);
-int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg);
-
-#pragma global_optimizer off
-extern int IOS_Ioctl(int, int, void*, int, void*, int);
-extern int iosFree(int, void*);
-int ISFS_GetFileStats(int fd, void *buf);
-#pragma global_optimizer reset
-
-int ISFS_Seek(int fd);
-
-int ISFS_SeekAsync(int fd, void *buf, int size, void (*callback)(int, void *), void *arg);
-
-int ISFS_ReadAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_WriteAsync(int, void*, int, void (*)(int, void*), void*);
-int ISFS_WriteAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_Close(void *);
-extern int IOS_CloseAsync(void *, int (*)(int, void *), void *);
-int ISFS_Close(void *usage);
-
-int ISFS_CloseAsync(void *usage, void (*callback)(int, void *), void *arg);
-
-int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-
-extern unsigned char lbl_80558308;
-extern unsigned long IPCBufferHi, IPCBufferLo, IPCCurrentBufferHi, IPCCurrentBufferLo;
-extern unsigned long fn_803A3954(void);
-extern unsigned long fn_803A395C(void);
-#pragma dont_inline on
-void IPCInit(void);
-#pragma dont_inline reset
-
-void IPCReInit(void);
-
-#pragma peephole off
-unsigned int IPCReadReg(int reg);
-
-#pragma dont_inline on
-void IPCWriteReg(int index, unsigned int value);
-#pragma dont_inline reset
-
-#pragma peephole reset
-extern unsigned long IPCCurrentBufferHi;
-#pragma dont_inline on
-unsigned long IPCGetBufferHi(void);
-
-extern unsigned long IPCCurrentBufferLo;
-unsigned long IPCGetBufferLo(void);
-
-void IPCSetBufferLo(int arg0);
-#pragma dont_inline reset
-
-unsigned long strnlen(const char *str, unsigned long maxlen);
-
-extern void IPCInit(void);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern int iosCreateHeap(void *, unsigned int);
-extern void IPCSetBufferLo(int);
-extern void IPCInterruptHandler(int, void *);
-extern void IPCiProfInit(void);
-extern int hid_8055727C;
-#pragma push
-#pragma inline off
-int IPCCltInit(void);
-
-int IPCCltReInit(void);
-
-#pragma auto_inline off
-int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context);
-
-#pragma auto_inline off
-int IOS_Close(void *fd);
-
-#pragma auto_inline off
-int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *context);
-
-int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context);
-
-extern int __ios_Ioctlv(void *, int, unsigned int, unsigned int, unsigned int *);
-extern void *iosAllocAligned(int, unsigned int, unsigned int);
-int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector);
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma pop
-void *iosAllocAligned(int heap, unsigned size, unsigned alignment);
-
-void IPCiProfInit(void);
-
-void IPCiProfQueueReq(void *request, int fd);
-#pragma align_loops reset
-void IPCiProfAck(void);
-
-void IPCiProfReply(void* req, int fd);
-
-int NANDCreate(void* path, void* out, void* count);
-
-int NANDPrivateCreate(void* path, void* out, void* count);
-
-extern int nandCreate(void* a, void* b, void* c, int* d, int e, int f);
-#pragma push
-#pragma optimize_for_size on
-int NANDCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDDelete(const char* path);
-
-typedef struct { unsigned int w[16]; } NandAbsPath;
-#pragma always_inline on
-static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
+const int HomeButton::BlackFader::scMaxAlpha = 255;
+
+static const AnmControllerTable scAnmTable[12] = {
+    { 0, 0 }, { 0, 2 }, { 4, 1 }, { 1, 0 }, { 1, 2 }, { 5, 1 }, { 2, 0 }, { 2, 2 }, { 6, 1 }, { 3, 0 }, { 3, 2 }, { 7, 1 }
+};
+
+static const AnmControllerTable scGroupAnmTable[74] = {
+    { 0, 0 },
+    { 1, 1 },
+    { 2, 0 },
+    { 3, 1 },
+    { 4, 2 },
+    { 4, 19 },
+    { 5, 3 },
+    { 5, 20 },
+    { 6, 4 },
+    { 6, 7 },
+    { 7, 4 },
+    { 7, 7 },
+    { 8, 4 },
+    { 8, 7 },
+    { 9, 4 },
+    { 9, 7 },
+    { 10, 4 },
+    { 10, 7 },
+    { 11, 5 },
+    { 12, 5 },
+    { 13, 6 },
+    { 13, 8 },
+    { 14, 14 },
+    { 14, 6 },
+    { 14, 8 },
+    { 15, 5 },
+    { 16, 6 },
+    { 16, 14 },
+    { 17, 11 },
+    { 17, 12 },
+    { 18, 11 },
+    { 18, 12 },
+    { 19, 13 },
+    { 20, 13 },
+    { 21, 9 },
+    { 21, 10 },
+    { 22, 9 },
+    { 22, 10 },
+    { 23, 9 },
+    { 23, 10 },
+    { 24, 9 },
+    { 24, 10 },
+    { 25, 9 },
+    { 25, 10 },
+    { 26, 9 },
+    { 26, 10 },
+    { 27, 9 },
+    { 27, 10 },
+    { 28, 9 },
+    { 28, 10 },
+    { 29, 9 },
+    { 29, 10 },
+    { 30, 9 },
+    { 30, 10 },
+    { 31, 15 },
+    { 31, 16 },
+    { 31, 17 },
+    { 31, 18 },
+    { 31, 21 },
+    { 32, 15 },
+    { 32, 16 },
+    { 32, 17 },
+    { 32, 18 },
+    { 32, 21 },
+    { 33, 15 },
+    { 33, 16 },
+    { 33, 17 },
+    { 33, 18 },
+    { 33, 21 },
+    { 34, 15 },
+    { 34, 16 },
+    { 34, 17 },
+    { 34, 18 },
+    { 34, 21 }
+};
+
+const int HomeButton::scReConnectTime = 3600;
+const int HomeButton::scReConnectTime2 = 3570;
+const int HomeButton::scPadDrawWaitTime = 5;
+const int HomeButton::scGetPadInfoTime = 100;
+const int HomeButton::scForcusSEWaitTime = 2;
+const f32 HomeButton::scOnPaneVibTime = 3.0f;
+const f32 HomeButton::scOnPaneVibWaitTime = 9.0f;
+const int HomeButton::scWaitStopMotorTime = 30;
+const int HomeButton::scWaitDisConnectTime = 180;
+
+const char* HomeButton::scCursorLytName[WPAD_MAX_CONTROLLERS] = {
+    "P1_Def.brlyt",
+    "P2_Def.brlyt",
+    "P3_Def.brlyt",
+    "P4_Def.brlyt"
+};
+
+const char* HomeButton::scCursorPaneName = "N_Trans";
+const char* HomeButton::scCursorRotPaneName = "N_Rot";
+const char* HomeButton::scCursorSRotPaneName = "N_SRot";
+
+const char* HomeButton::scBtnName[4] = {
+    "B_btnL_00",
+    "B_btnL_01",
+    "B_btnL_10",
+    NULL
+};
+
+const char* HomeButton::scTxtName[4] = {
+    "T_btnL_00",
+    "T_btnL_01",
+    "T_btnL_10",
+    NULL
+};
+
+const char* HomeButton::scGrName[8] = {
+    "btnL_00_inOut",
+    "btnL_01_inOut",
+    "btnL_10_inOut",
+    "btnL_11_inOut",
+    "btnL_00_psh",
+    "btnL_01_psh",
+    "btnL_10_psh",
+    "btnL_11_psh"
+};
+
+const char* HomeButton::scAnimName[3] = {
+    "_cntBtn_in.brlan",
+    "_cntBtn_psh.brlan",
+    "_cntBtn_out.brlan"
+};
+
+const char* HomeButton::scPairGroupAnimName[15] = {
+    "_ltrIcn_on.brlan",
+    "_optn_bar_psh.brlan",
+    "_close_bar_psh.brlan",
+    "_hmMenu_bar_in.brlan",
+    "_hmMenu_bar_psh.brlan",
+    "_link_msg_in.brlan",
+    "_link_msg_out.brlan",
+    "_cmn_msg_in.brlan",
+    "_cmn_msg_out.brlan",
+    "_cntrl_up.brlan",
+    "_cntrl_wndw_opn.brlan",
+    "_cntrl_dwn.brlan",
+    "_hmMenu_bar_out.brlan",
+    "_cmn_msg_rtrn.brlan",
+    "_12btn_on.brlan"
+};
+
+const char* HomeButton::scPairGroupName[15] = {
+    "ltrIcn_on",
+    "optn_bar_psh",
+    "close_bar_psh",
+    "hmMenu_bar_in",
+    "hmMenu_bar_psh",
+    "link_msg_in",
+    "link_msg_out",
+    "cmn_msg_in",
+    "cmn_msg_out",
+    "cntrl_up",
+    "cntrl_wndw_opn",
+    "cntrl_dwn",
+    "hmMenu_bar_out",
+    "cmn_msg_rtrn",
+    "12btn_on"
+};
+
+const char* HomeButton::scGroupAnimName[22] = {
+    "_hmMenu_strt.brlan",
+    "_hmMenu_fnsh.brlan",
+    "_optn_bar_in.brlan",
+    "_optn_bar_out.brlan",
+    "_optn_btn_in.brlan",
+    "_optn_btn_psh.brlan",
+    "_vb_btn_wht_psh.brlan",
+    "_optn_btn_out.brlan",
+    "_vb_btn_ylw_psh.brlan",
+    "_sound_gry.brlan",
+    "_sound_ylw.brlan",
+    "_cmn_msg_btn_in.brlan",
+    "_cmn_msg_btn_out.brlan",
+    "_cmn_msg_btn_psh.brlan",
+    "_vb_btn_ylw_ylw.brlan",
+    "_btry_wink.brlan",
+    "_btry_gry.brlan",
+    "_btry_wht.brlan",
+    "_btry_wink_gry.brlan",
+    "_close_bar_in.brlan",
+    "_close_bar_out.brlan",
+    "_btry_red.brlan"
+};
+
+const char* HomeButton::scGroupName[35] = {
+    "hmMenu_strt",
+    "hmMenu_fnsh",
+    "hmMenuBck_strt",
+    "hmMenuBck_fnsh",
+    "optn_bar_in",
+    "optn_bar_out",
+    "optnBtn_00_inOut",
+    "optnBtn_01_inOut",
+    "optnBtn_10_inOut",
+    "optnBtn_11_inOut",
+    "optnBtn_20_inOut",
+    "optnBtn_00_psh",
+    "optnBtn_01_psh",
+    "optnBtn_10_psh",
+    "optnBtn_11_psh",
+    "optnBtn_20_psh",
+    "optnBtn_10_cntrl",
+    "msgBtn_00_inOut",
+    "msgBtn_01_inOut",
+    "msgBtn_00_psh",
+    "msgBtn_01_psh",
+    "vol_00",
+    "vol_01",
+    "vol_02",
+    "vol_03",
+    "vol_04",
+    "vol_05",
+    "vol_06",
+    "vol_07",
+    "vol_08",
+    "vol_09",
+    "plyr_00",
+    "plyr_01",
+    "plyr_02",
+    "plyr_03"
+};
+
+const char* HomeButton::scFuncPaneName[5] = {
+    "let_icn_00",
+    "N_plyr_00",
+    "N_plyr_01",
+    "N_plyr_02",
+    "N_plyr_03"
+};
+
+const char* HomeButton::scFuncTouchPaneName[10] = {
+    "B_btn_00",
+    "B_bar_10",
+    "B_optnBtn_00",
+    "B_optnBtn_01",
+    "B_optnBtn_10",
+    "B_optnBtn_11",
+    "B_optnBtn_20",
+    "B_BtnA",
+    "B_BtnB",
+    "cntrl_00"
+};
+
+const char* HomeButton::scFuncTextPaneName[3] = {
+    "T_msg_00",
+    "T_msg_01",
+    "T_Dialog"
+};
+
+const char* HomeButton::scBatteryPaneName[WPAD_MAX_CONTROLLERS][4] = {
+    { "btryPwr_00_0",
+        "btryPwr_00_1",
+        "btryPwr_00_2",
+        "btryPwr_00_3" },
+    { "btryPwr_01_0",
+        "btryPwr_01_1",
+        "btryPwr_01_2",
+        "btryPwr_01_3" },
+    { "btryPwr_02_0",
+        "btryPwr_02_1",
+        "btryPwr_02_2",
+        "btryPwr_02_3" },
+    { "btryPwr_03_0",
+        "btryPwr_03_1",
+        "btryPwr_03_2",
+        "btryPwr_03_3" }
+};
+
+static void drawBlackPlate(f32 left, f32 top, f32 right, f32 bottom,
+    GXColor clr)
 {
-    int result = 0;
-    if (!out) {
-        result = -4;
-    } else {
-        unsigned int *packet = (unsigned int *)iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        *out = packet;
-        if (!packet) {
-            result = -22;
-        } else {
-            packet[8] = 0;
-            (*out)[9] = 0;
-            (*out)[10] = 0;
-            packet[0] = 2;
-            packet[2] = (unsigned int)fd;
-        }
+    GXSetTevColor(GX_TEVREG0, clr);
+
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
+    GXPosition2f32(left, top);
+    GXPosition2f32(left, bottom);
+    GXPosition2f32(right, bottom);
+    GXPosition2f32(right, top);
+    GXEnd();
+}
+
+HomeButton::HomeButton(const HBMDataInfo* pHBInfo)
+    : mpHBInfo(pHBInfo)
+    , mpHBInfoEx(NULL)
+    , mpLayout(NULL)
+    , mpPaneManager(NULL)
+    , mFader(30)
+{
+    iVISetBlackFlag = true;
+    mState = 2;
+    mSelectBtnNum = HBM_SELECT_NULL;
+    mSelectAnmNum = -1;
+    mMsgCount = 0;
+    mSequence = eSeq_Normal;
+    mForcusSEWaitTime = 0;
+    mLetterFlag = false;
+    mBar0AnmRev = 0;
+    mBar1AnmRev = 0;
+    mBar0AnmRevHold = 0;
+    mBar1AnmRevHold = 0;
+    mAdjustFlag = false;
+    mReassignedFlag = false;
+    mEndInitSoundFlag = false;
+
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        OSCreateAlarm(&mAlarm[i]);
+        OSCreateAlarm(&mSpeakerAlarm[i]);
     }
-    return result;
+
+    OSCreateAlarm(&mSimpleSyncAlarm);
+    OSInitMutex(&sMutex);
 }
-#pragma always_inline reset
-int NANDPrivateDelete(const char* path);
 
-extern void nandGenerateAbsPath(char *, const char *);
-extern int nandIsPrivatePath(const char *);
-#pragma optimize_for_size on
-int fn_803E3168(const char* path, int callback, int* block);
-extern void nandCallback(int, void *);
-#pragma optimize_for_size off
-int NANDPrivateDeleteAsync(const char *path, int callback, int *block);
-
-extern int nandIsInitialized(void);
-extern int nandConvertErrorCode(int);
-extern int ISFS_Read(int, void *, unsigned long);
-int NANDRead(int* ctx, void* buf, unsigned long len);
-
-extern void nandCallback(int, void*);
-extern int ISFS_ReadAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDReadAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-
-extern int ISFS_Write(int, void *, unsigned long);
-int NANDWrite(int* ctx, void* buf, unsigned long len);
-
-extern int ISFS_WriteAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDWriteAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-extern int ISFS_DeleteAsync(char *, void (*)(int, void *), void *);
-#pragma global_optimizer off
-int NANDSeek(int *ctx, int offset, int whence);
-#pragma global_optimizer reset
-int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
-
-extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
-int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-#pragma inline off
-int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
-#pragma inline reset
-void fn_803E3988(int result, void* block);
-
-void fn_803E3988(int, void*);
-extern int ISFS_GetFileStats(int, void*);
-#pragma optimize_for_size on
-int NANDGetLength(int* file, unsigned int* length);
-#pragma optimize_for_size reset
-void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
-
-void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
-
-#pragma inline_depth 0
-void nandGetStatusCallback(int result, void *block);
-#pragma inline_depth reset
-extern int nandGetStatus(void*, void*, void**, int, int);
-#pragma push
-#pragma optimize_for_size on
-int NANDGetStatus(void* path, void* status);
-
-int NANDPrivateGetStatus(void* path, void* status);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block);
-#pragma pop
-
-void NANDSetUserData(int* arg0, int arg1);
-
-void* NANDGetUserData(void* p);
-
-extern int nandOpen(const char*, unsigned char, void*, int, int);
-#pragma push
-#pragma optimize_for_size off
-int NANDOpen(const char* path, int* info, unsigned char accType);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateOpen(const char* path, int* info, unsigned char accType);
-
-int NANDOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-void nandOpenCallback(int result, void** block);
-
-void nandCloseCallback(int, void*);
-
-int NANDClose(void** info);
-
-#pragma push
-#pragma auto_inline off
-int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block);
-#pragma pop
-void nandCloseCallback(int result, void* block);
-
-extern int strlen(const char *);
-extern char* strcpy(char *, const char *);
-extern void strncpy(void *, const void *, int);
-void nandRemoveTailToken(char *dst, const char *src);
-
-void nandGetHeadToken(char *arg0, char *arg1, char *arg2);
-
-void nandCloseCallback(int, void*);
-extern int strncmp(const void*, const void*, unsigned int);
-extern const char lbl_804C8A90[];
-int nandIsPrivatePath(const char* path);
-
-int nandIsUnderPrivatePath(const char *path);
-
-extern const char lbl_804C8A9C[];
-extern int s_libState_80558338;
-int nandIsInitialized(void);
-
-void nandReportErrorCode(void);
-
-void nandGenerateAbsPath(char *absPath, const char *path);
-
-extern long long OSGetTime(void);
-extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
-void nandShutdownCallback(int result, int *done);
-int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
-#pragma optimize_for_size reset
-void nandShutdownCallback(int result, int *done);
-
-extern int fn_803E4B24(int *, int *, int, int);
-int fn_803E4DB8(int *info);
-
-int fn_803E4DFC(int *info, int callback, int *block);
-
-extern char s_currentDir_804C8A40[];
-void fn_803E4E44(int result, void* block);
-
-int NANDGetCurrentDir(char* path);
-
-extern char s_homeDir_8050FEC0[];
-#pragma push
-#pragma opt_branch off
-int NANDGetHomeDir(char* path);
-#pragma pop
-void nandCallback(int result, void* block);
-
-extern int nandGetType(void*, void*, int*, int, int);
-int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block);
-
-void nandGetTypeCallback(int result, void* block);
-
-extern int ISFS_GetUsage(char*, void*, void*);
-int NANDSecretGetUsage(const char* path, void* a, void* b);
-
-int nandCalcUsage(int* a, int* b, int* list);
-
-extern char* nandGetHomeDir(void);
-int fn_803E56C4(int a, int b, int c, int d, int* blk);
-
-int reserveFileDescriptor(void);
-
-extern unsigned char Initialized_8055835E;
-extern unsigned char BgJobStatus_80558348;
-extern unsigned char IsDevKit_8055835C;
-extern const char *__SCVersion;
-extern void OSInitThreadQueue(void *);
-extern int NANDInit(void);
-extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
-void SCInit(void);
-
-extern void ReadCallbackFromReload(void);
-#pragma push
-int NANDReadAsync(int *, void *, void *, int, int *);
-void OpenCallbackFromReload(int result, void *block);
-#pragma pop
-void CloseCallbackFromReload(int p);
-
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-void CloseCallbackFromReloadError(void);
-
-#pragma pop
-
-#pragma pop
-
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned int ItemIDMaxPlus1, ItemIDOffsetTblOffset_80558358;
-
-int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id);
-
-extern int UnpackItem(void*, void*);
-extern void* memcpy(void*, const void*, unsigned long);
-int SCFindU8Item(void* dst, unsigned int id);
-
-#pragma optimize_for_size on
-int SCFindU32Item(void* dst, unsigned int id);
-#pragma optimize_for_size reset
-#pragma dont_inline on
-int SCReplaceU8Item(int c, int x);
-#pragma dont_inline reset
-
-extern char Control_80510200[];
-void OSWakeupThread(void *p);
-void __SCFlushSyncCallback(void);
-
-unsigned char SCGetAspectRatio(void);
-
-int SCFindS8Item(void* dst, unsigned int id);
-int SCGetDisplayOffsetH(void);
-
-int SCGetIdleMode(void* p);
-
-extern signed char SCGetProductArea(void);
-unsigned char SCGetLanguage(void);
-
-unsigned char SCGetScreenSaverMode(void);
-
-#pragma global_optimizer off
-unsigned char SCGetSoundMode(void);
-#pragma global_optimizer reset
-unsigned int SCGetCounterBias(void);
-
-extern int SCFindByteArrayItem(void *, unsigned int, unsigned int);
-int SCGetBtDeviceInfoArray(void *data);
-
-extern int SCReplaceByteArrayItem(void *, unsigned int, unsigned int);
-int SCSetBtDeviceInfoArray(void *data);
-
-void SCGetBtCmpDevInfoArray(void *a);
-
-int SCSetBtCmpDevInfoArray(void *a);
-
-unsigned int SCGetBtDpdSensibility(void);
-
-unsigned char SCGetWpadMotorMode(void);
-
-void SCSetWpadMotorMode(int p);
-
-unsigned char SCGetWpadSensorBarPosition(void);
-
-unsigned char SCGetWpadSpeakerVolume(void);
-
-int SCSetWpadSpeakerVolume(int a);
-
-signed char SCGetProductArea(void);
-
-signed char SCGetProductGameRegion(void);
-
-void GKI_init_q(int* p);
-
-unsigned short GKI_get_buf_size(int p);
-
-int* GKI_read_mbox(unsigned int n);
-
-void* GKI_dequeue(int* p);
-
-void* GKI_remove_from_queue(int* p, int node);
-
-void* GKI_getfirst(void* p);
-
-int* GKI_getnext(int* p);
-
-unsigned char GKI_queue_is_empty(int p);
-
-void gki_timers_init(void);
-
-unsigned int GKI_get_tick_count(void);
-
-#pragma global_optimizer off
-void GKI_stop_timer(int type);
-#pragma global_optimizer reset
-void GKI_init_timer_list(unsigned int *p);
-
-int GKI_update_timer_list(LHead* h, int n);
-
-void GKI_init(void);
-
-void GKI_shutdown(void);
-
-void GKI_run(void);
-
-#pragma dont_inline on
-void GKI_sched_lock(void);
-
-void GKI_sched_unlock(void);
-#pragma dont_inline reset
-
-int SCFindU32Item(void *dst, unsigned int id);
-void GKI_delay(void);
-
-int GKI_send_event(unsigned int a, unsigned short b);
-
-#pragma dont_inline on
-int GKI_get_taskid(void);
-#pragma dont_inline reset
-
-void GKI_enable(void);
-
-void GKI_disable(void);
-
-extern int SCReplaceU8Item(int, int);
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-void GKI_exception(void);
-
-int GKI_os_malloc(void);
-
-extern void App_MEMfree();
-void GKI_os_free(void);
-
-void hcisu_h2_usb_cback(int a, signed char b);
-
-void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c);
-
-int hcisu_h2_open(unsigned short *p);
-
-void hcisu_h2_close(void);
-
-int hcisu_h2_send(int a);
-
-int hcisu_h2_handle_event(int a);
-
-int __ntd_get_allocated_mem_size(void);
-
-void uusb_CloseDeviceCB(char a);
-
-int UUSB_WriteBuf(void);
-
-void UUSB_Unregister(void);
-
-void bte_hcisu_task(void);
-
-void bte_hcisu_close(void);
-
-void bta_ci_hci_msg_handler(int a);
-
-void LogMsg(const char *a, ...);
-
-void LogMsg_0(int type, const char *fmt);
-
-void LogMsg_1(const char* fmt);
-
-void LogMsg_2(const char* fmt);
-
-void LogMsg_3(const char* fmt);
-
-void LogMsg_4(const char* fmt);
-
-void LogMsg_5(const char* fmt);
-
-void LogMsg_6(const char* fmt);
-
-void BTUInterruptHandler(void);
-
-void BTA_CleanUp(int a);
-
-void btu_task_init(void);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btu_start_timer(void* p, short a, int b);
-#pragma pop
-#pragma dont_inline on
-void btu_stop_timer(int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void bdcpy(unsigned char* dst, const unsigned char* src);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-int bdcmp(unsigned char* a, unsigned char* b);
-#pragma global_optimizer reset
-void bta_sys_rm_register(unsigned int v);
-
-void bta_sys_compress_register(unsigned int v);
-
-void bta_sys_pm_register(unsigned int v);
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void bta_sys_conn_open(int a, int b, int c);
-
-#pragma use_lmw_stmw on
-void bta_sys_conn_close(int a, int b, int c);
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-void bta_sys_sco_close(int a, int b, int c);
-
-void bta_sys_idle(int a, int b, int c);
-
-void bta_sys_busy(int a, int b, int c);
-
-void bta_sys_init(void);
-
-void bta_sys_timer_update(void);
-
-#pragma dont_inline on
-void bta_sys_register(unsigned char idx, int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void* bta_sys_sendmsg(void* a);
-#pragma dont_inline reset
-
-void bta_sys_start_timer(int a, int b, int c);
-
-#pragma dont_inline on
-void bta_sys_stop_timer(int value);
-#pragma dont_inline reset
-
-void bta_sys_disable(void);
-#pragma pop
-extern unsigned char appl_trace_level;
-void bta_sys_set_trace_level(unsigned char a);
-
-#pragma dont_inline on
-void ptim_init(void* p, int a, unsigned char b);
-#pragma dont_inline reset
-#pragma pop
-void* GKI_freebuf(void*);
-extern void* GKI_getbuf(int n);
-extern void strncpy(void*, const void*, int);
-#pragma dont_inline on
-void fn_803EBD30(void** p);
-#pragma dont_inline reset
-
-void bta_dm_disable(void);
-
-void bta_dm_disable_timer_cback(void);
-
-extern int BTM_SetLocalDeviceName(void *self);
-void bta_dm_set_dev_name(void *self);
-
-void bta_dm_set_visibility(unsigned char *p);
-
-void bta_dm_bond(unsigned char* p);
-
-void bta_dm_pin_reply(unsigned char* p);
-
-void bta_dm_auth_reply(unsigned char* p);
-
-void bta_dm_search_start(unsigned char* p);
-
-void bta_dm_search_cancel(void);
-
-void bta_dm_disc_rmt_name(unsigned char* p);
-
-void bta_dm_search_cmpl(void);
-
-void bta_dm_disc_result(unsigned char* self);
-
-void bta_dm_search_result(unsigned char* self);
-
-void bta_dm_search_timer_cback(void);
-
-void bta_dm_free_sdp_db(void);
-
-void bta_dm_queue_search(void* src);
-
-void bta_dm_queue_disc(void* src);
-
-void bta_dm_search_clear_queue(void);
-
-void bta_dm_search_cancel_cmpl(void);
-
-void bta_dm_search_cancel_transac_cmpl(void);
-
-void bta_dm_search_cancel_notify(void);
-
-extern int BTM_InqDbNext(int);
-int BTM_IsAclConnectionUp(unsigned char*);
-int BTM_SecAddRmtNameNotifyCallback(unsigned int);
-void bdcpy(unsigned char*, const unsigned char*);
-void bta_dm_find_services(void*);
-void* GKI_getbuf(int);
-void* bta_sys_sendmsg(void*);
-void bta_dm_service_search_remname_cback(int, int, void*);
-void bta_dm_discover_next_device(void);
-
-void bta_dm_sdp_callback(short a);
-
-void bta_dm_inq_results_cb(unsigned char* self);
-
-void bta_dm_inq_cmpl_cb(unsigned char* self);
-
-void bta_dm_service_search_remname_cback(int a, int b, void* c);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void bta_dm_remname_cback(unsigned char* a);
-extern void strncpy(void*, const void*, int);
-void bta_dm_disc_remname_cback(unsigned char* a);
-#pragma pop
-void bta_dm_cancel_rmt_name(void);
-
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
-extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
-
-void bta_dm_pinname_cback(unsigned short* a);
-
-int bta_dm_link_key_request_cback_803ED534(void);
-
-int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
-
-int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
-
-void bta_dm_local_addr_cback(void* a);
-
-extern void bta_dm_signal_strength_timer_cback(int a);
-void bta_dm_signal_strength(unsigned char* self);
-
-void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
-
-void bta_dm_disable_conn_down_timer_cback(void);
-
-#pragma global_optimizer off
-void bta_dm_rssi_cback(unsigned char* self);
-
-void bta_dm_link_quality_cback(unsigned char* self);
-
-extern unsigned char bta_dm_compress_srvcs[];
-extern char lbl_804C9114[];
-extern int bdcmp(unsigned char*, unsigned char*);
-extern int bta_dm_co_get_compress_memory();
-#pragma dont_inline on
-int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c);
-#pragma dont_inline reset
-void bta_dm_keep_acl(unsigned char* self);
-
-void bta_dm_immediate_disable(void);
-void bta_dm_immediate_disable(void);
-
-#pragma global_optimizer reset
-void bta_dm_reset_complete(void);
-
-void bta_dm_send_hci_reset(void);
-
-int BTA_EnableBluetooth(int a);
-
-void BTA_DisableBluetooth(void);
-
-int BTA_DmIsDeviceUp(void);
-
-void BTA_DmSetDeviceName(void* src);
-
-void BTA_DmSetVisibility(unsigned char a, unsigned char b);
-
-void BTA_DmSearch(void* src, int a, int b);
-
-void BTA_DmSearchCancel(void);
-
-void BTA_DmPinReply(unsigned char* a, int b, unsigned int c, void* d);
-
-#pragma dont_inline on
-unsigned char BTA_DmRemoveDevice(void* a);
-#pragma dont_inline reset
-void BTA_DmSendHciReset(void);
-
-int bta_dm_sm_execute(unsigned short* p);
-
-extern unsigned char *bta_dm_search_st_tbl[];
-extern void (*bta_dm_search_action[])(unsigned short *);
-int bta_dm_search_sm_execute(unsigned short *p);
-
-#pragma dont_inline on
-void bta_dm_init_pm(void);
-#pragma dont_inline reset
-void bta_dm_disable_pm(void);
-
-void bta_dm_pm_btm_cback(unsigned char* a, unsigned char b, unsigned short c, unsigned char d);
-
-void bta_dm_pm_timer(unsigned char* p);
-
-void bta_hh_disc_cmpl(void);
-
-void bta_hh_api_disc_act(unsigned char* self, unsigned short* o);
-
-#pragma global_optimizer off
-void bta_hh_open_act(unsigned char* self, unsigned short* o);
-#pragma global_optimizer reset
-void bta_hh_data_act(unsigned char* a, unsigned char* b);
-
-void bta_hh_get_dscp_act(int a);
-
-void BTA_HhEnable(unsigned char a, int b);
-
-void BTA_HhDisable(void);
-
-#pragma peephole off
-void BTA_HhClose(unsigned short a);
-#pragma peephole reset
-void BTA_HhOpen(unsigned char* src, unsigned char a, unsigned char b);
-#pragma global_optimizer reset
-void BTA_HhSendData(unsigned short a, int b);
-
-#pragma peephole off
-void BTA_HhAddDev(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e);
-#pragma peephole reset
-void BTA_HhRemoveDev(unsigned short a);
-
-extern void* GKI_getbuf(int);
-extern void* bta_sys_sendmsg(void*);
-extern unsigned char lbl_804C9738[];
-extern void fn_803EBD30(void**);
-void bta_hh_clean_up_kdev(unsigned char* p);
-
-void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
-
-int bta_hh_tod_spt(unsigned char* obj, unsigned int id);
-
-extern char lbl_804C9A18[];
-void bta_hh_trace_dev_db(void);
-
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btm_acl_init(void);
-#pragma dont_inline reset
-
-unsigned int btm_handle_to_acl_index(unsigned int id);
-
-void btm_acl_removed(void* key);
-
-#pragma dont_inline on
-void btm_acl_device_down(void);
-#pragma dont_inline reset
-
-void BTM_SetDefaultLinkPolicy(unsigned short v);
-
-#pragma optimize_for_size on
-void btm_read_remote_version_complete(unsigned char *p);
-#pragma optimize_for_size reset
-extern unsigned char btsnd_hcic_disconnect(unsigned short, int);
-extern void BTM_DeleteStoredLinkKey(void*, int);
-void BTM_SetDefaultLinkSuperTout(unsigned short v);
-
-extern unsigned char lbl_804C9EB8[];
-int BTM_IsAclConnectionUp(unsigned char* p);
-
-unsigned short BTM_GetNumAclLinks(void);
-
-unsigned char btm_get_acl_disc_reason_code(void);
-
-unsigned short BTM_GetHCIConnHandle(void* key);
-
-void btm_process_clk_off_comp_evt(unsigned int id, unsigned short v);
-
-void btm_acl_timeout(P80544C58* p);
-
-int BTM_AclRegisterForChanges(int v);
-
-extern void btu_stop_timer(int);
-extern unsigned char lbl_804C9F5C[];
-void btm_qos_setup_complete(signed char a, short b, unsigned char *p);
-
-int btm_remove_acl(void* key);
-
-int BTM_SecDeleteDevice(void* key);
-
-int BTM_SecReadDevName(void *key);
-
-#pragma dont_inline on
-unsigned char* btm_find_dev_by_handle(unsigned int id);
-
-unsigned char* btm_find_dev(void* key);
-
-void btm_dev_init(void);
-
-void btm_db_reset(void);
-
-void BTM_DeviceReset(unsigned int a);
-
-void BTM_SendHciReset(void (*a)(void));
-
-#pragma dont_inline on
-int BTM_IsDeviceUp(void);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-void btm_read_local_version_complete(unsigned char* p);
-#pragma global_optimizer reset
-int BTM_SetLocalDeviceName(void* p);
-
-#pragma dont_inline reset
-void btm_read_local_name_complete(unsigned char* self);
-#pragma global_optimizer reset
-#pragma dont_inline reset
-int BTM_ReadLocalDeviceAddr(void (*cb)(void*));
-
-void btm_read_local_addr_complete(unsigned char* p);
-
-int BTM_ReadLocalVersion(unsigned short* p);
-
-int BTM_SetDeviceClass(void* p);
-
-void *BTM_ReadDeviceClass(void);
-
-unsigned char* BTM_ReadLocalFeatures(void);
-
-int BTM_RegisterForDeviceStatusNotif(int v);
-
-void btm_vsc_complete(void* src, short a, unsigned long n);
-
-int BTM_RegisterForVSEvents(int v);
-
-void btm_vendor_specific_evt(void* a, void* b);
-
-int BTM_WritePageTimeout(int n);
-
-extern unsigned char lbl_804CA2C8[];
-extern unsigned char lbl_804CA2F4[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
-int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*));
-
-extern char lbl_804CA320[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void LogMsg_1(const char *);
-extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
-void BTM_DeleteStoredLinkKey(void *pv, int flag);
-
-void btm_read_stored_link_key_complete(unsigned char* p);
-
-void btm_write_stored_link_key_complete(unsigned char* p);
-
-void btm_delete_stored_link_key_complete(unsigned char* p);
-
-void btm_report_device_status(void* a);
-
-void btm_discovery_db_init(void);
-
-void btm_discovery_db_reset(void);
-
-void btm_discovery_timeout(void);
-
-int BTM_SetInquiryScanType(int a);
-
-int BTM_SetPageScanType(int n);
-
-int BTM_SetInquiryMode(int n);
-
-#pragma dont_inline on
-int BTM_IsInquiryActive(void);
-
-int BTM_CancelRemoteDeviceName(void);
-
-int BTM_IsAclConnectionUp(unsigned char* p);
-unsigned char* BTM_InqDbRead(unsigned char* p);
-
-#pragma opt_propagation off
-unsigned char* BTM_InqDbFirst(void);
-#pragma opt_propagation reset
-
-#pragma dont_inline on
-void btm_inq_db_init(void);
-
-int btm_inq_find_bdaddr(unsigned char *key);
-
-#pragma dont_inline reset
-
-void btm_inq_rmt_name_failed(void);
-
-void btm_init(void);
-
-int BTM_PmRegister(int flags, void *idxp, void *cbp);
-
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = (unsigned char *)idxp;
+HomeButton::~HomeButton()
+{
     int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
+
+    mpResAccessor->~ArcResourceAccessor();
+    HBMFreeMem(mpResAccessor);
+
+    mpLayout->~Layout();
+    HBMFreeMem(mpLayout);
+
+    if (mpHBInfo->cursor == 0)
+    {
+        for (i = 0; i < (int)ARRAY_COUNT(mpCursorLayout); i++)
+        {
+            mpCursorLayout[i]->~Layout();
+            HBMFreeMem(mpCursorLayout[i]);
         }
     }
-}
 
-int BTM_ReadPowerMode(void *key, unsigned char *out);
-
-void btm_pm_reset(void);
-
-void btm_pm_sm_alloc(int i);
-
-void btm_pm_proc_cmd_status(int a);
-
-void btm_sco_init(void);
-
-extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
-void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out);
-
-#pragma global_optimizer reset
-int BTM_RemoveSco(unsigned int i);
-
-void btm_remove_sco_links(void *k);
-
-void btm_sco_acl_removed(void *key);
-
-void* btm_route_sco_data(void* p);
-
-int btm_is_sco_active(unsigned int a);
-
-#pragma global_optimizer off
-int btm_num_sco_links_active(void);
-#pragma global_optimizer reset
-int btm_is_sco_active_by_bdaddr(void* mac);
-
-#pragma optimize_for_size on
-int BTM_SecRegister(unsigned int* s);
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size on
-int BTM_SecAddRmtNameNotifyCallback(unsigned int v);
-#pragma optimize_for_size reset
-extern unsigned char lbl_804CA940[];
-extern int btsnd_hcic_write_pin_type(int);
-extern int btsnd_hcic_write_auth_enable(unsigned char);
-extern int btsnd_hcic_write_encr_mode(int);
-#pragma optimize_for_size on
-int BTM_SecDeleteRmtNameNotifyCallback(unsigned int id);
-#pragma optimize_for_size reset
-void BTM_SetPinType(int a, void *b, int c);
-
-void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e);
-
-void btm_sec_init(int v);
-
-void btm_sec_dev_reset(void);
-
-void btm_sec_abort_access_req(unsigned int id);
-
-int btm_sec_is_bonding(unsigned int id);
-
-int btm_sec_disconnect(unsigned int id, int arg);
-
-void btm_sec_pin_code_request_timeout(void);
-
-void btm_sec_update_clock_offset(unsigned int id, unsigned short v);
-
-extern unsigned char btm_sec_execute_procedure(unsigned char *);
-extern unsigned char lbl_804CB29C[];
-extern void LogMsg_0(int, const char *);
-unsigned char btm_sec_collision_timeout(void);
-
-void* btm_read_trusted_mask(void* key);
-
-void btu_hcif_connection_comp_evt(unsigned char *p);
-
-#pragma global_optimizer off
-void btu_hcif_connection_request_evt(unsigned char* p);
-
-void btu_hcif_link_key_notification_evt(unsigned char *p);
-
-#pragma global_optimizer reset
-void BTE_Init(void);
-
-extern unsigned short SDP_GetLocalDiRecord(unsigned short *, int *);
-extern unsigned short SDP_SetLocalDiRecord(unsigned char *, int *);
-extern void SDP_AddUuidSequence(unsigned int, unsigned short, int, unsigned short *);
-extern int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-int WBT_ExtCreateRecord(void);
-
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-void GAP_Init(void);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-#pragma optimize_for_size on
-void GAP_Init(void);
-#pragma optimize_for_size reset
-
-#pragma push
-#pragma optimization_level 2
-void gap_conn_init(void);
-#pragma pop
-
-extern void btm_cback_803FD850(int, int);
-void gap_btm_cback0(int a);
-
-int gap_convert_btm_status(unsigned int param_1);
-
-int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3);
-
-int btsnd_hcic_inq_cancel(void);
-
-#pragma optimize_for_size on
-int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e);
-
-unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e);
-
-unsigned char btsnd_hcic_disconnect(unsigned short a, int b);
-#pragma optimize_for_size reset
-int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
-#pragma scheduling reset
-void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-int btsnd_hcic_link_key_neg_reply(unsigned char *k);
-
-int btsnd_hcic_pin_code_neg_reply(unsigned char *s);
-
-int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b);
-
-int btsnd_hcic_auth_request(unsigned short a);
-#pragma optimize_for_size on
-int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b);
-
-int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c);
-
-#pragma optimize_for_size on
-unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr);
-#pragma optimize_for_size reset
-int btsnd_hcic_rmt_features_req(unsigned short a);
-#pragma global_optimizer reset
-int btsnd_hcic_rmt_ver_req(unsigned short v);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_rmt_clk_offset(unsigned short v);
-
-void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_hold_mode(unsigned char *p, int a, int b, unsigned short c);
-
-#pragma schedule on
-int btsnd_hcic_sniff_mode(unsigned char *p, int a, int b, int c, int d, unsigned short e);
-
-#pragma global_optimizer reset
-int btsnd_hcic_exit_sniff_mode(unsigned char *p, unsigned int value);
-
-int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value);
-
-int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value);
-#pragma global_optimizer off
-int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode);
-#pragma global_optimizer reset
-int btsnd_hcic_write_policy_set(int first, unsigned short second);
-
-#pragma global_optimizer off
-int btsnd_hcic_reset(void);
-
-int btsnd_hcic_write_pin_type(int a);
-
-#pragma global_optimizer reset
-void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c);
-#pragma global_optimizer reset
-void btsnd_hcic_write_page_tout(void *buffer, int value);
-
-void btsnd_hcic_write_scan_enable(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
-
-void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_write_auth_enable(unsigned char c);
-
-#pragma optimize_for_size on
-int btsnd_hcic_write_encr_mode(int value);
-#pragma optimize_for_size reset
-void btsnd_hcic_write_dev_class(void *packet, void *data);
-
-void btsnd_hcic_write_auto_flush_tout(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_set_host_buf_size(int a, int b, int c, unsigned int e);
-
-int btsnd_hcic_write_link_super_tout(int a, unsigned int b);
-
-#pragma optimize_for_size on
-void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_ver(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_features(void);
-#pragma schedule reset
-
-#pragma schedule reset
-void btsnd_hcic_read_buffer_size(unsigned char *p);
-
-#pragma optimize_for_size on
-int btsnd_hcic_read_bd_addr(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_get_link_quality(unsigned short a);
-int btsnd_hcic_read_rssi(unsigned short a);
-
-void btsnd_hcic_write_inqscan_type(void *buffer, int value);
-
-void btsnd_hcic_write_inquiry_mode(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_type(void *buffer, int value);
-
-extern void rfc_mx_sm_execute(void *, int, unsigned short *);
-extern unsigned char hd_cb[];
-extern unsigned char hh_cb[];
-extern void SDP_InitDiscoveryDb(void *, int, int, void *, int, int);
-extern int SDP_ServiceSearchRequest(int, int, int (*)(int, int));
-extern void hidd_proc_repage_timeout(void);
-void HID_DevInit(void);
-
-int hidd_conn_initiate(void);
-
-void hidd_proc_repage_timeout(void);
-
-void hidd_pm_inact_timeout(void);
-
-extern const char lbl_804CB708[], lbl_804CB720[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char hh_cb[];
-void HID_HostInit(void);
-
-extern unsigned int hidh_conn_reg(void);
-unsigned int HID_HostRegister(int callback);
-
-extern void btu_stop_timer(int value);
-extern unsigned char hidh_conn_disconnect(unsigned int index);
-#pragma optimize_for_size on
-unsigned char HID_HostRemoveDev(unsigned int id);
-#pragma optimize_for_size reset
-extern int hidh_conn_initiate(unsigned int);
-int HID_HostOpenDev(unsigned int id);
-
-extern unsigned char hidh_conn_disconnect(unsigned int);
-#pragma optimize_for_size on
-unsigned char HID_HostCloseDev(unsigned int id);
-
-unsigned char hidh_conn_disconnect(unsigned int index);
-
-extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
-
-#pragma optimize_for_size reset
-
-extern void L2CA_Deregister(int);
-void hidh_conn_dereg(void);
-
-extern void l2cu_release_rcb(unsigned char *);
-void L2CA_Deregister(int handle);
-
-#pragma global_optimizer off
-int L2CA_ConfigReq(void *handle, unsigned char *data);
-
-extern char lbl_804CBFFC[];
-extern char lbl_804CC028[];
-int L2CA_ConfigRsp(void *arg, unsigned short *data);
-
-#pragma global_optimizer reset
-extern unsigned char lbl_804CC054[], lbl_804CC078[];
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-int L2CA_DisconnectReq(void *arg);
-
-extern unsigned char lbl_804CC0A4[], lbl_804CC0C8[];
-int L2CA_DisconnectRsp(void *arg);
-
-int L2CA_SetIdleTimeout(int arg, int value, int flag);
-
-unsigned char L2CA_SetTraceLevel(unsigned int v);
-
-int App_MEMalloc();
-void L2CA_RegisterCompression(void);
-
-extern void l2c_csm_closed_804044CC(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
-extern void l2c_csm_config_80404E54(void *, int, void *);
-extern void l2c_csm_open_8040521C(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
-void l2c_csm_execute(void *entry, int event, void *data);
-
-#pragma opt_loop_invariants off
-void l2c_link_sec_comp(void *address, int unused, unsigned int enabled);
-int l2c_link_hci_disc_comp(unsigned short id, int reason);
-
-int l2c_link_hci_qos_violation(unsigned short id);
-
-void l2c_link_processs_num_bufs(unsigned short v);
-
-#pragma global_optimizer off
-int l2cap_link_chk_pkt_end(void);
-#pragma global_optimizer reset
-void l2c_link_role_changed(void *id, unsigned char value);
-
-void l2c_link_role_change_failed(void);
-
-void l2c_pin_code_request(void *key);
-
-extern void l2c_link_timeout(void *);
-extern void l2c_process_held_packets(int);
-#pragma global_optimizer off
-void l2c_process_timeout(void *message);
-
-extern void l2c_link_adjust_allocation(int, void *);
-void *l2cu_allocate_lcb(void *id);
-
-char *l2cu_find_lcb_by_bd_addr(void *key);
-
-char *l2cu_find_lcb_by_handle(unsigned short id);
-
-#pragma global_optimizer reset
-
-unsigned char l2cu_get_conn_role(void);
-
-unsigned char *l2cu_build_header(unsigned short a, int b, int c, int d);
-
-void l2cu_send_peer_connect_req(int param_1);
-
-void l2cu_send_peer_connect_rsp(unsigned char *p, unsigned short a, unsigned short b);
-
-void l2cu_reject_connection(unsigned char *p, int a, int b, unsigned short c);
-
-void WPADControlMotor(int, int);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void GKI_enqueue(void *, void *);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void l2cu_send_peer_disc_rsp(unsigned char *p, int a, int b, unsigned short c);
-
-void l2cu_send_peer_info_rsp(void *self, int flags, unsigned short value);
-
-void *l2cu_find_ccb_by_cid(int owner, void *arg);
-
-#pragma optimize_for_size on
-unsigned char *l2cu_allocate_rcb(unsigned short value);
-#pragma optimize_for_size reset
-
-void l2cu_release_rcb(unsigned char* p);
-
-extern char lbl_804CDEE8[];
-extern char lbl_804CDEF8[];
-#pragma global_optimizer off
-#pragma optimize_for_size on
-unsigned char *l2cu_find_rcb_by_psm(int handle);
-#pragma optimize_for_size reset
-#pragma global_optimizer reset
-void l2cu_process_peer_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_process_our_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_device_reset(void);
-
-extern unsigned char* BTM_ReadLocalFeatures(void);
-extern unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btsnd_hcic_create_conn(unsigned char*, int, int, int, int, int);
-extern void LogMsg_0(int, const char*);
-extern void btu_start_timer(void*, short, int);
-extern void l2cu_release_lcb(void*);
-extern char lbl_804CD250[];
-void l2cu_create_conn_after_switch(void *self);
-
-int l2cu_find_lcb_by_state(int id);
-
-void RFCOMM_Init(void);
-
-void PORT_StartInd(void *self);
-
-#pragma global_optimizer off
-void PORT_ControlCnf(unsigned char *self);
-
-void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3);
-
-#pragma global_optimizer reset
-void PORT_DlcReleaseInd(unsigned char *self, unsigned int index);
-
-void PORT_CloseInd(unsigned int id);
-
-void Port_TimeOutCloseMux(unsigned int id);
-
-extern const char lbl_804CD6A8[];
-extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
-#pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id);
-#pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry);
-
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
-
-extern void L2CA_Register(int);
-extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
-extern void RFCOMM_ConnectCnf(void);
-extern void RFCOMM_ConfigInd(void);
-extern void RFCOMM_ConfigCnf(void);
-extern void RFCOMM_DisconnectInd(void);
-extern void RFCOMM_QoSViolationInd(void);
-extern void RFCOMM_BufDataInd(void);
-extern void RFCOMM_CongestionStatusInd(void);
-#pragma global_optimizer off
-void rfcomm_l2cap_if_init(void);
-
-void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d);
-
-#pragma global_optimizer reset
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-void RFCOMM_QoSViolationInd(void);
-
-extern unsigned char rfc_cb[];
-extern char lbl_804CA8A8[];
-void rfc_save_lcid_mcb(unsigned int v, int i);
-
-void rfc_mx_sm_execute(void* self, int event, unsigned short* data);
-
-extern int _initialized;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-void rfc_port_sm_execute(int self, int event, int data);
-#pragma global_optimizer reset
-void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
-#pragma global_optimizer reset
-void rfc_process_nsc(void);
-
-void rfc_process_test_rsp(int a, void* b);
-
-void rfc_process_fcon(unsigned char *p, int status);
-
-void rfc_process_fcoff(unsigned char *p, int status);
-
-void rfc_process_l2cap_congestion(unsigned char *p, int mode);
-
-void rfc_set_port_state(unsigned char *out, unsigned char *in);
-
-void RFCOMM_StartRsp(void *self, unsigned short value);
-
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
-
-extern void rfc_send_pn(char *, int, int, int, int, int);
-void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e);
-
-void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode);
-
-void RFCOMM_PortNegRsp(char *self, int a, int b, int c);
-
-void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode);
-
-#pragma global_optimizer off
-void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled);
-#pragma global_optimizer reset
-void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg);
-
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event);
-
-#pragma optimize_for_size on
-void rfc_send_sabme(unsigned char *entry, unsigned char channel);
-
-#pragma global_optimizer off
-void rfc_send_ua(unsigned char *self, unsigned char channel);
-
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
-
-#pragma global_optimizer reset
-void rfc_send_disc(unsigned char *self, unsigned char channel);
-
-void rfc_send_pn(char *self, int a, int flag, int b, int c, int d);
-
-#pragma optimize_for_size reset
-void rfc_send_fcon(unsigned char *self, int flag);
-
-void rfc_send_fcoff(unsigned char *p, int flag);
-
-void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config);
-
-void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
-
-extern const unsigned char rfc_crctable[];
-unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p);
-
-unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value);
-
-void rfc_release_multiplexer_channel(void *self);
-
-void rfc_timer_start(void *self, int arg);
-
-void rfc_timer_stop(int self);
-
-void rfc_port_timer_start(unsigned char *entry, int ticks);
-
-extern const char lbl_804CDF18[];
-extern const char lbl_804CDF3C[];
-void rfc_port_timer_stop(unsigned char *entry);
-
-void rfc_check_mcb_active(unsigned char *self);
-
-void rfcomm_process_timeout(unsigned char *timer);
-
-#pragma global_optimizer off
-void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v);
-#pragma global_optimizer reset
-void rfc_inc_credit(unsigned char* self, unsigned short v);
-#pragma global_optimizer reset
-void rfc_dec_credit(unsigned char* self);
-
-void rfc_check_send_cmd(unsigned char *self, int packet);
-
-int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int));
-
-int SDP_ServiceSearchAttributeRequest(int a, int b, int c);
-
-char *SDP_FindAttributeInRec(char *p, unsigned int id);
-
-#pragma optimize_for_size on
-void *SDP_FindServiceInDb(void *self, unsigned id, void *after);
-#pragma optimize_for_size reset
-extern unsigned char sdp_cb[];
-unsigned char SDP_SetTraceLevel(unsigned int v);
-
-unsigned int* sdp_db_find_record(unsigned int key);
-
-unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsigned int hi);
-
-int SDP_CreateRecord(void);
-
-extern const char lbl_804CE004[];
-int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src);
-
-#pragma global_optimizer off
-void sdp_disc_connected(unsigned char *p);
-
-void* add_record(unsigned char* self, void* data);
-
-extern char *sdpu_allocate_ccb();
-extern int L2CA_ConfigReq(void *, unsigned char *);
-extern char lbl_804CE238[];
-void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4);
-
-void sdp_data_ind(int id, int arg);
-
-extern char lbl_804CE37C[];
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern char lbl_804CE498[];
-extern char lbl_804CE4C8[];
-extern char lbl_804CE4F0[];
-extern void sdpu_release_ccb(unsigned char *);
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-void sdp_disconnect(unsigned char *self, unsigned short status);
-
-void sdp_disconnect_cfm(int id);
-
-void sdp_conn_timeout(unsigned char *self);
-
-char *sdpu_find_ccb_by_cid(unsigned int id);
-
-#pragma optimize_for_size on
-#pragma opt_lifetimes off
-char *sdpu_allocate_ccb(void);
-#pragma opt_lifetimes reset
-#pragma optimize_for_size reset
-void sdpu_release_ccb(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char find_uuid_in_seq(unsigned char *p, int size, int a, int b, int depth);
-unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen);
-
-const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned flags, unsigned *out);
-
-extern const unsigned char sdp_base_uuid[];
-int sdpu_is_base_uuid(const unsigned char *arg0);
-
-#pragma global_optimizer reset
-
-unsigned char sdpu_compare_uuid_with_attr(unsigned char *key, unsigned char *entry);
-
-void sdpu_sort_attr_list(unsigned int count, unsigned char *data);
-
-#pragma push
-#pragma optimize_for_size on
-void USB_LOG(const char *fmt, ...);
-#pragma pop
-void USB_ERR(const char *fmt, ...);
-
-#pragma global_optimizer reset
-int IUSB_CloseLib(void);
-
-void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-#pragma push
-#pragma optimize_for_size on
-void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-extern void DCFlushRange(void *addr, unsigned long len);
-void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i);
-
-#pragma pop
-
-extern void DEBUGPrint(const char *fmt, ...);
-extern const char lbl_804CED34[];
-int noAlloc(void);
-
-extern const char lbl_804CED50[];
-int noFree(void);
-
-int WPADiManageHandler0(void *arg0, void *arg1);
-
-void WPADInit(void);
-
-void WPADStartFastSimpleSync(void);
-
-void WPADStopSimpleSync(void);
-
-extern int WUDSetSyncSimpleCallback(int);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-void WPADSetSimpleSyncCallback(int value);
-
-void WPADRegisterAllocator(void);
-
-void WPADGetWorkMemorySize(void);
-
-int WUDGetStatus(void);
-int WPADGetStatus(void);
-
-unsigned char fn_80418770(int index);
-
-unsigned char WPADGetSensorBarPosition(void);
-
-extern unsigned int _WUDGetDevAddr(unsigned int index);
-void setupCallback(int index, int channel);
-
-void WPADiRecvCallback(int index);
-
-void WPADGetAccGravityUnit(int index, int type, unsigned short *out);
-
-extern unsigned char *_wpdcb[];
-void DisconnectCallback(int index, int channel);
-
-extern unsigned char _scArray[];
-extern unsigned char _scFlush;
-extern void WPADControlLed(int, int, void (*)(int, int));
-void DisconnectCallback(int, int);
-void WPADDisconnect(int index);
-
-int WPADProbe(int index, int* out);
-
-extern char lbl_804CEF6C[];
-extern char lbl_804CEF88[];
-extern char lbl_804CEFA4[];
-int WPADSetSamplingCallback(int idx, int value);
-
-int WPADSetConnectCallback(int idx, int value);
-
-int WPADSetExtensionCallback(int idx, int value);
-
-int WPADGetDataFormat(int index);
-
-int fn_8041D6B8(void *, unsigned int, unsigned char, int);
-int fn_80419C34(int index, unsigned int value);
-
-void __infoCallback(int index, int status);
-
-void WPADControlMotor(int index, int enabled);
-
-void WPADEnableMotor(int enable);
-
-extern unsigned int _rumble;
-unsigned int WPADIsMotorEnabled(void);
-
-#pragma global_optimizer off
-int WPADSaveConfig(void (*callback)(int));
-#pragma global_optimizer reset
-unsigned int WPADGetLatestIndexInBuf(int index);
-
-void WPADiExcludeButton(void *a);
-
-int WPADIsSpeakerEnabled(int index);
-
-unsigned char WPADGetSpeakerVolume(void);
-
-#pragma global_optimizer off
-extern unsigned char _speakerVolume;
-void WPADSetSpeakerVolume(unsigned int value);
-
-int IsBusyStream(int index);
-int WPADCanSendStreamData(int index);
-
-#pragma global_optimizer reset
-
-extern unsigned char _dpdSensitivity;
-unsigned char WPADGetDpdSensitivity(void);
-
-int WPADIsDpdEnabled(int index);
-
-char *l2cu_find_lcb_by_bd_addr(void *);
-void l2cu_create_conn_after_switch(void *);
-void __dpdCb(int index);
-
-void WPADiClearQueue(unsigned char *p);
-
-#pragma global_optimizer off
-int WPADiHIDParser(void *p, unsigned char *event);
-#pragma global_optimizer reset
-void __a1_3d_data_type(void);
-
-void __a1_unused_report(void);
-
-void DEBUGPrint(const char *fmt, ...);
-
-int App_MEMalloc(void *p);
-
-void App_MEMfree(int a);
-
-void SyncFlushCallback(int a);
-
-void DeleteFlushCallback(int a);
-
-void ShutFlushCallback(int a);
-
-void InitFlushCallback(int a);
-
-extern unsigned char __WUDHandlerStack[];
-extern void SyncHandler(void);
-int SyncHandler0(void *arg0, void *arg1);
-
-int WUDiTerminateDevice(void);
-
-extern void WUDiRemoveDevice(void *);
-int WUDiDeleteDevice(void);
-
-extern void DeleteAllHandler_80425478(void);
-int DeleteAllHandler0(void *arg0, void *arg1);
-
-extern void EnableStackHandler(void);
-int EnableStackHandler0(void *arg0, void *arg1);
-
-extern void InitHandler(void);
-int InitHandler0(void *arg0, void *arg1);
-
-extern unsigned int _readNand;
-extern int SCSetBtCmpDevInfoArray(void *);
-void ShutdownHandler(void);
-
-extern void ShutdownHandler(void);
-int ShutdownHandler0(void *arg0, void *arg1);
-
-void WUDRegisterAllocator(int a, int b);
-
-#pragma dont_inline on
-void WUDGetAllocatedMemSize(void);
-
-extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
-int WUDGetStatus(void);
-
-unsigned char WUDGetBufferStatus(void);
-
-#pragma global_optimizer off
-void WUDSetSniffMode(int channel, int size);
-#pragma global_optimizer reset
-int WUDSetSyncSimpleCallback(int value);
-
-extern char lbl_804D0D3C[];
-extern char lbl_804D09D4[];
-extern char lbl_804D09E4[];
-extern char lbl_804D0A08[];
-extern void StartSyncDevice(int, int, int, int);
-void WUDStartFastSyncSimple(void);
-
-extern const char lbl_804D0D70[];
-extern int _abortSync;
-extern void BTA_DmSearchCancel(void);
-#pragma global_optimizer off
-int WUDCancelSyncDevice(void);
-
-#pragma global_optimizer off
-int WUDStopSyncSimple(void);
-#pragma global_optimizer reset
-void *WUDSetHidRecvCallback(void *callback);
-
-void *WUDSetHidConnCallback(void *callback);
-
-void WUDSetVisibility(unsigned char a, unsigned char b);
-
-#pragma global_optimizer reset
-void reset_again_cb(void);
-
-extern void BTM_DeviceReset(unsigned int);
-extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
-extern void reset_again_cb(void);
-extern unsigned char patch_install[];
-extern unsigned char install_num;
-extern unsigned char patch_num;
-void install_patch_cb(int a);
-
-void* WUDiGetDevInfo(void* key);
-
-extern int fn_80434B9C(void*, void*);
-extern const char lbl_804D1074[];
-void* WUDiGetNewDevInfo(void);
-
-int WUDIsBusy(void);
-
-void CleanupCallback(int a);
-
-extern char lbl_804D14A8[];
-extern char lbl_804D14C4[];
-extern unsigned int _dev_handle_to_bda[];
-void WUDDeviceStatusCallback(unsigned int status);
-
-unsigned int _WUDGetDevAddr(unsigned int index);
-
-#pragma global_optimizer off
-int _WUDGetQueuedSize(signed char chan);
-
-extern unsigned short _dev_handle_notack_num[];
-int _WUDGetNotAckedSize(signed char chan);
-
-#pragma global_optimizer reset
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-unsigned char _WUDGetLinkNumber(void);
-
-#pragma global_optimizer off
-void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
-
-void bta_hh_co_open(void);
-
-void bta_hh_co_close(void);
-
-#pragma global_optimizer reset
-int bta_dm_co_get_compress_memory(void);
-
-void WUD_DEBUGPrint(const char *fmt, ...);
-
-extern unsigned char lbl_805526E8[];
-extern void fn_804293FC(int, void*, int);
-void fn_804293EC(int a);
-
-#pragma fp_contract off
-void fn_8042957C(int index, float x, float y);
-#pragma fp_contract reset
-void fn_8042960C(int i, float a, float b);
-
-extern unsigned char lbl_80552988[];
-void fn_80429628(int i, float a, float b);
-
-void fn_80429644(int i, float a, float b);
-
-void fn_80429660(int idx, float a, float b);
-
-#pragma fp_contract off
-void fn_804299E4(unsigned char *self, float *value, float target);
-#pragma fp_contract reset
-extern float lbl_805574C0;
-extern float kp_err_dist_min;
-extern float kp_dist_vv1;
-void fn_8042C2F8(void);
-
-#pragma fp_contract reset
-
-void fn_8042C398(int param_1);
-
-void fn_8042C3B4(int i);
-
-void fn_8042C6A8(int index, int result);
-
-int TPLGet(unsigned char* p, unsigned int idx);
-
-extern float lbl_805574C0, kp_err_dist_min, kp_dist_vv1;
-extern const float lbl_8055F7CC;
-extern const char lbl_80557520[];
-extern const char lbl_804D1B08[];
-extern const char lbl_80557520[8];
-int ARCInitHandle(unsigned int *data, unsigned int *archive);
-
-int ARCFastOpen(unsigned int *archive, int index, unsigned int *entry);
-
-int ARCGetStartAddrInMem(unsigned int* p);
-
-unsigned int ARCGetLength(const unsigned int *words);
-
-int ARCClose(void);
-
-int ARCChangeDir(unsigned char* p);
-
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-
-int ARCReadDir(int* p, int* out);
-
-int ARCCloseDir(void);
-
-int THPInit(void);
-
-void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, float a, float b, float c);
-
-void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
-
-extern char __vt__Q210homebutton18GroupAnmController[];
-void __ct__Q210homebutton18GroupAnmControllerFv(void **o);
-
-void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f);
-
-void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
-
-int isVisible__Q310homebutton3gui9ComponentFv(void);
-
-extern unsigned char* lbl_80557408;
-extern unsigned char lbl_804C9A9C[];
-unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n);
-
-void onMove__Q310homebutton3gui9ComponentFff(void);
-
-#pragma global_optimizer off
-void onEvent__Q310homebutton3gui7ManagerFUlUlPv(void *self);
-void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void);
-
-int getID__Q310homebutton3gui9ComponentFv(char* p);
-
-void setPointed__Q310homebutton3gui9ComponentFib(int param_1, int param_2, unsigned char param_3);
-
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb();
-extern void bta_dm_inq_cmpl_cb();
-void onPoint__Q310homebutton3gui9ComponentFv(void);
-
-void offPoint__Q310homebutton3gui9ComponentFv(void);
-
-void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag);
-
-#pragma optimize_for_size on
-void init__Q310homebutton3gui7ManagerFv(unsigned char *p);
-#pragma optimize_for_size reset
-void init__Q310homebutton3gui9ComponentFv(unsigned char *p);
-
-extern void *fn_800733C4(int);
-extern void fn_80449F84(void *, void *);
-#pragma push
-#pragma cplusplus on
-#ifdef __MWERKS__
-extern "C" int MEMAllocFromAllocator(void *, int);
-extern "C" void *fn_800733C4(int);
-extern "C" void fn_80449F84(void *, void *);
-#endif
-extern "C" void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, GuiComponent8043 *obj);
-#pragma pop
-void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v);
-
-void fn_804317F8(unsigned char *p, void *obj);
-
-unsigned int getComponent__Q310homebutton3gui7ManagerFUl(unsigned char *p, int index);
-
-unsigned char isTriggerTarger__Q310homebutton3gui9ComponentFv(unsigned char* p);
-
-void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask, float *position);
-
-void calc__Q310homebutton3gui7ManagerFv(unsigned char* self);
-#pragma frame_pointer reset
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-void calc__Q310homebutton3gui9InterfaceFv(void);
-
-#pragma push
-#pragma cplusplus on
-extern "C" void draw__Q310homebutton3gui7ManagerFv(unsigned char *p);
-#pragma pop
-extern void bta_dm_discover_next_device(void);
-extern unsigned char lbl_804C90A0[];
-void draw__Q310homebutton3gui9InterfaceFv(void);
-
-#pragma push
-#pragma cplusplus on
-extern "C" void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg);
-#pragma pop
-void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned char v);
-
-void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f);
-
-void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f);
-
-extern unsigned int lbl_80553FF0[];
-#pragma push
-#pragma cplusplus on
-extern "C" void fn_80431DCC(void *self, const unsigned char *arg);
-extern "C" void fn_80431DF0(void **o, unsigned char *a);
-#pragma pop
-void fn_80432098(int a, int b);
-
-extern char typeInfo__Q36nw4hbm3lyt4Pane[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void);
-
-extern unsigned int btm_esco_defaults[];
-#pragma push
-#pragma cplusplus on
-extern "C" void fn_804320AC(int **o, unsigned char *a);
-#pragma pop
-unsigned int fn_804321E0(unsigned char *self, unsigned int key);
-
-#pragma push
-#pragma optimization_level 4
-#pragma peephole on
-void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg);
-#pragma pop
-
-int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p);
-
-unsigned char fn_804326FC(void *);
-int fn_80432708(int *);
-extern unsigned char fn_804326FC(void *);
-int fn_804325FC(void *arg0);
-
-unsigned char fn_804326FC(void* p);
-
-int fn_80432708(int* p);
-
-int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1);
-
-void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void);
-
-void create__Q310homebutton3gui9InterfaceFv(void);
-
-int update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void);
-
-void setDraggingButton__Q310homebutton3gui9ComponentFUl(void* self, int value);
-
-void onDrag__Q310homebutton3gui9ComponentFff(void);
-
-int getPane__Q310homebutton3gui13PaneComponentFv(char *p);
-
-#pragma push
-#pragma cplusplus on
-extern "C" void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj);
-#pragma pop
-void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(int* p, int v);
-
-int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void);
-
-void fn_80432844(void *self, void *arg);
-
-void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void);
-
-#pragma global_optimizer off
-unsigned char *fn_80432ADC(unsigned char *self, int index, int value);
-
-extern void fn_8043284C(void);
-extern void fn_80432960(int, int);
-void fn_80432B98(int *self);
-
-#pragma global_optimizer reset
-void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p);
-
-void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p);
-
-void fn_80432E3C(void *self);
-
-
-void fn_80432E4C(void);
-
-void fn_80432E50(void* p, float f);
-
-void fn_804341B8(void *, int, int);
-void fn_8043284C(void);
-void fn_80432960(int, int);
-extern const float lbl_804959D8;
-void Play__Q210homebutton9RemoteSpkFliSc(unsigned char *, int, int, signed char);
-long long OSGetTime(void);
-void fn_80432E58(unsigned char *self, int value);
-
-extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
-extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-int fn_80432EF4(int *self, int arg);
-
-void fn_80432F54(unsigned char* p);
-
-extern int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-void fn_8043319C(void *self);
-
-void getController__Q210homebutton10ControllerFv(void);
-
-void fn_804331B0(char *p);
-
-#pragma global_optimizer off
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *p);
-
-int fn_80433244(int *self, int arg);
-#pragma optimize_for_size reset
-
-#pragma global_optimizer reset
-void ControllerCallback__Q210homebutton10ControllerFll(int i, int status);
-
-int getBatteryFlag__Q210homebutton10ControllerCFv(int* p);
-
-void clrBatteryFlag__Q210homebutton10ControllerFv(int* p);
-
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-void fn_80433598(int *p);
-
-extern void fn_80433330(void);
-extern void *__ct__Q210homebutton9RemoteSpkFPv(unsigned char *, unsigned int *);
-extern void *__dt__Q210homebutton9RemoteSpkFv(unsigned char *, int);
-extern unsigned int OS_BUS_CLOCK;
-extern char __vt__Q210homebutton9RemoteSpk[];
-extern char *spInstance__Q210homebutton9RemoteSpk[];
-extern void OSCreateAlarm(void *);
-extern void OSCancelAlarm(void *);
-extern void __dl__FPv(void *);
-extern char *spInstance__Q210homebutton9RemoteSpk[];
-extern char __vt__Q210homebutton9RemoteSpk[];
-void fn_80433724(unsigned char *p, int arg);
-
-void fn_804337F8(unsigned char *p);
-
-extern void OSGetAlarmUserData(void);
-extern void fn_8043387C(int, int);
-extern void fn_8043398C(int, int);
-extern char *spInstance__Q210homebutton9RemoteSpk[];
-extern void WPADControlSpeaker(void *, int, void (*)(void));
-void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-void fn_8043387C(int chan, int result);
-
-extern void fn_8043398C(int, int);
-void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-void fn_8043398C(int chan, int result);
-
-void fn_80433A70(unsigned char *self, int index);
-
-void Play__Q210homebutton9RemoteSpkFliSc(unsigned char *self, int index, int id, signed char volume);
-
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i);
-
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *self, int index, int value);
-
-int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-
-extern char *lbl_80554198;
-extern char *spInstance__Q210homebutton9RemoteSpk[];
-extern char __vt__Q210homebutton9RemoteSpk[];
-extern void OSSendMessage(void *, int, int);
-extern int ARCInitHandle(unsigned int *, unsigned int *);
-void fn_80433DB8(void);
-
-extern int BTM_IsDeviceUp(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-void fn_80434398(void);
-
-extern void HBMMIXSetSoundMode(void (*callback)(void));
-void fn_8043469C(void (*cb)(void));
-
-int MEMAllocFromAllocator(void *, int);
-int MEMAllocFromAllocator(void *p, int value);
-int fn_804346A0(int value);
-
-void fn_804347E8(void);
-
-void fn_80434818(void *p);
-
-unsigned char *fn_80434D60(void);
-void fn_80438080(void);
-void fn_80434854(void);
-int fn_8043C6CC();
-void fn_80434878(void);
-
-extern void* fn_8043C6E8(void* self, void* id);
-void fn_8043489C(void* arg0);
-
-void fn_8043C8CC(void);
-void fn_804348D0(void);
-
-unsigned char fn_804348F4(void);
-
-void fn_80434918(unsigned char a, unsigned char b, unsigned char c);
-
-void fn_8043496C(void *self, int a, int b);
-
-void fn_8043CAD4();
-void fn_804349C0(void);
-
-extern char lbl_805541B8[];
-extern void OSInitMutex(void *);
-extern void __ct__Q36nw4hbm3lyt8DrawInfoFv(void *);
-int fn_80434B9C(void *obj, void *arg)
-{
-    int offset, i;
-    unsigned char *self = (unsigned char *)obj;
-    *(void **)(self + 4) = arg;
-    *(int *)(self + 0x8) = 0;
-    *(int *)(self + 0x238) = 0;
-    *(int *)(self + 0x250) = 0;
-    __ct__Q36nw4hbm3lyt8DrawInfoFv(self + 0x258);
-    *(int *)(self + 0x454) = 0;
-    *(int *)(self + 0x458) = 30;
-    *(int *)(self + 0x45c) = 0;
-    self[0x461] = 0;
-    self[0x462] = 0;
-    self[0x463] = 0;
-    self[0x460] = 1;
-    *(int *)(self + 0x618) = 1;
-    *(int *)(self + 0x14) = 2;
-    *(int *)(self + 0xb8) = -1;
-    *(int *)(self + 0x18) = -1;
-    *(int *)(self + 0x1c) = 0;
-    *(int *)(self + 0x0) = 0;
-    *(int *)(self + 0x68) = 0;
-    self[0x8e] = 0;
-    *(int *)(self + 0x6c) = 0;
-    *(int *)(self + 0x70) = 0;
-    *(int *)(self + 0x74) = 0;
-    *(int *)(self + 0x78) = 0;
-    self[0x8f] = 0;
-    self[0x90] = 0;
-    self[0x97] = 0;
-    for (i = 0, offset = 0; i < 4; i++, offset += 0x30) {
-        OSCreateAlarm(self + offset + 0x468);
-        OSCreateAlarm(self + offset + 0x528);
+    for (i = 0; i < mAnmNum; i++)
+    {
+        mpAnmController[i]->~GroupAnmController();
+        HBMFreeMem(mpAnmController[i]);
     }
-    OSCreateAlarm(self + 0x5e8);
-    OSInitMutex(lbl_805541B8);
-    return (int)self;
-}
 
-void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag)
-{
-    if (self != 0) {
-        if (self + 0x24 != 0)
-            __dt__Q46nw4hbm2ut6detail12LinkListImplFv(self + 0x24, 0);
-        fn_80444338(self, 0);
-        if (flag > 0)
-            __dl__FPv(self);
+    for (i = 0; i < (int)ARRAY_COUNT(mpPairGroupAnmController); i++)
+    {
+        mpPairGroupAnmController[i]->~GroupAnmController();
+        HBMFreeMem(mpPairGroupAnmController[i]);
     }
-    return self;
-}
 
-void fn_80434D14(void* a)
-{
-    void* p = (void*)fn_804346A0(0x7a0);
-    if (p != 0 && p != 0)
-        lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
-}
-
-unsigned char *fn_80434D60(void)
-{
-    return (unsigned char *)lbl_805541B0[0];
-}
-
-typedef struct RemoteSpkSlot {
-    unsigned char pad[0x50];
-    int playState;
-    int playId;
-    unsigned char pad2[0xc];
-} RemoteSpkSlot;
-typedef struct RemoteSpk {
-    RemoteSpkSlot slot[4];
-} RemoteSpk;
-void fn_80435724(unsigned char *p)
-{
-    int index = 0;
-    int row = 0;
-    int quoted = 0;
-    int column = 0;
-    unsigned short *text = *(unsigned short **)(*(unsigned char **)(p + 4) + 8);
-    unsigned short *cur = text;
-    while (*cur) {
-        if (*cur == 0x22) {
-            if (quoted == 0) {
-                *(unsigned short **)(p + column + row * 0x18 + 0xbc) = text + (index + 1);
-                row++;
-                quoted = 1;
-                if (row == 10) {
-                    row = 0;
-                    column += 4;
-                }
-            } else {
-                quoted = 0;
-            }
-        }
-        cur++;
-        index++;
+    for (i = 0; i < (int)ARRAY_COUNT(mpGroupAnmController); i++)
+    {
+        mpGroupAnmController[i]->~GroupAnmController();
+        HBMFreeMem(mpGroupAnmController[i]);
     }
+
+    mpHomeButtonEventHandler->HomeButtonEventHandler::~HomeButtonEventHandler();
+    HBMFreeMem(mpHomeButtonEventHandler);
+
+    mpPaneManager->~PaneManager();
+    HBMFreeMem(mpPaneManager);
+
+    for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        if (mInitFlag)
+            mpController[i]->clearCallback();
+
+        mpController[i]->~Controller();
+        HBMFreeMem(mpController[i]);
+    }
+
+    mpRemoteSpk->~RemoteSpk();
+    HBMFreeMem(mpRemoteSpk);
+    mpRemoteSpk = NULL;
+
+    WPADSetSimpleSyncCallback(mSimpleSyncCallback);
+
+    HBMFreeMem(mpLayoutName);
+    HBMFreeMem(mpAnmName);
+
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        OSCancelAlarm(&mAlarm[i]);
+        OSCancelAlarm(&mSpeakerAlarm[i]);
+    }
+
+    OSCancelAlarm(&mSimpleSyncAlarm);
 }
 
-void OSSetAlarmUserData(void *, int);
-void OSSetAlarm(void *, long long, void (*)(void *, void *));
-void fn_804381D8(void)
+void HomeButton::createInstance(const HBMDataInfo* pHBInfo)
 {
-    unsigned int user = ((unsigned int (*)(void))OSGetAlarmUserData)();
-    unsigned int chan = user >> 16;
-    unsigned int mode = user;
-    unsigned char *state = *(unsigned char **)lbl_805541B0;
-    unsigned char *slot;
-    if (WPADIsSpeakerEnabled(chan) == 0 || ((int (*)(void *))fn_8043319C)(*(void **)(state + chan * 4 + 0x2ac)) == 0) {
-        slot = *(unsigned char **)(state + chan * 0x68 + 0x528);
-        OSSetAlarmUserData(slot, (chan << 16) | (chan + 2));
-        OSCancelAlarm(slot);
-        OSSetAlarm(slot, (*(unsigned long *)0x800000F8 >> 2) / 1000 * 50, (void (*)(void *, void *))fn_804381D8);
-    } else {
-        fn_80432E58(*(unsigned char **)(state + chan * 4 + 0x2ac), mode);
-    }
+    NW4HBMAssert(!spHomeButtonObj);
+
+    if (void* pMem = HBMAllocMem(sizeof *spHomeButtonObj))
+        spHomeButtonObj = new (pMem) HomeButton(pHBInfo);
+
+    NW4HBMAssert(spHomeButtonObj);
 }
 
-void OSGetAlarmUserData(void);
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *);
-void fn_804382BC(void) {
-    stopMotor__Q210homebutton10ControllerFv(((unsigned char *(*)(void))OSGetAlarmUserData)());
-}
-
-extern void OSSetAlarmUserData(void *, int);
-extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
-extern void WPADStartFastSimpleSync(void);
-extern void WPADStopSimpleSync(void);
-#pragma push
-#pragma optimization_level 4
-void fn_804382E0(void *alarm, void *context)
+void HomeButton::deleteInstance()
 {
-    unsigned char *state = (unsigned char *)lbl_805541B0[0];
-    unsigned int mode;
-    int done;
-    mode = ((unsigned int (*)(void *))OSGetAlarmUserData)(alarm);
-    done = 0;
-    if (mode == 0) {
-        if (((int (*)(void))WPADStartFastSimpleSync)()) {
-            unsigned char flag = 1;
-            state[0x91] = flag;
-            done = 1;
-        }
-    } else {
-        if (((int (*)(void))WPADStopSimpleSync)())
-            done = 1;
-    }
-    if (!done) {
-        OSCancelAlarm(state + 0x5e8);
-        OSSetAlarmUserData(state + 0x5e8, mode);
-        OSSetAlarm(state + 0x5e8, (unsigned long)((*(unsigned long *)0x800000F8 >> 2) / 1000 * 100), fn_804382E0);
-    }
-}
-#pragma pop
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-int fn_804383AC(int a)
-{
-    unsigned char *p = *(unsigned char **)lbl_805541B0;
+    NW4HBMAssert(spHomeButtonObj);
 
-    if (a == 1) {
-        unsigned char *q = *(unsigned char **)lbl_805541B0;
-        q[0x92] = 1;
-    }
-    if (*(void **)(p + 0x20c) != 0) {
-        void *t = *(void **)(p + 0x20c);
-        ((void (*)(void))t)();
-    }
+    spHomeButtonObj->~HomeButton();
+    HBMFreeMem(spHomeButtonObj);
+    spHomeButtonObj = NULL;
 }
 
-int fn_8043C61C(unsigned char *p, const char *record)
+HomeButton* HomeButton::getInstance()
 {
-    int count = *(int *)(p + 0xc);
-    const char *name = record + 0xb4;
-    int result = -1;
+    return spHomeButtonObj;
+}
+
+void HomeButton::create()
+{
     int i;
-    const char **list = lbl_804D2308;
+    char anmNameBuf[64];
 
-    for (i = 0; i < count; i++, list++) {
-        if (strcmp(name, *list) == 0) {
-            result = i;
+    mInitFlag = false;
+    mForceSttInitProcFlag = false;
+    mForceSttFadeInProcFlag = false;
+
+    set_config();
+    set_text();
+
+    if (void* pMem = HBMAllocMem(sizeof *mpResAccessor))
+        mpResAccessor = new (pMem) nw4hbm::lyt::ArcResourceAccessor();
+
+    NW4HBMAssert(mpResAccessor);
+    mpResAccessor->Attach(mpHBInfo->layoutBuf, "arc");
+
+    if (!mpHBInfo->cursor)
+    {
+        for (i = 0; i < (int)ARRAY_COUNT(mpCursorLayout); i++)
+        {
+            if (void* pMem = HBMAllocMem(sizeof *mpCursorLayout[i]))
+                mpCursorLayout[i] = new (pMem) nw4hbm::lyt::Layout();
+
+            NW4HBMAssert(mpCursorLayout[i]);
+
+            void* lytRes = mpResAccessor->GetResource(0, scCursorLytName[i], NULL);
+
+            mpCursorLayout[i]->Build(lytRes, mpResAccessor);
+        }
+    }
+
+    if (void* pMem = HBMAllocMem(sizeof *mpLayout))
+        mpLayout = new (pMem) nw4hbm::lyt::Layout();
+
+    {
+
+        void* lytRes = mpResAccessor->GetResource(0, mpLayoutName, NULL);
+        mpLayout->Build(lytRes, mpResAccessor);
+    }
+
+    nw4hbm::lyt::Pane* proot = mpLayout->GetRootPane();
+
+    for (nw4hbm::lyt::PaneList::Iterator it = proot->GetChildList().GetBeginIter();
+        it != proot->GetChildList().GetEndIter();
+        ++it)
+    {
+        if (!std::strcmp(it->GetName(), "back_01"))
+        {
+            it->SetScale(nw4hbm::math::VEC2(1.2f, 1.2f));
             break;
         }
     }
-    list = lbl_804D2C08;
-    for (i = 0; i < 10; i++, list++) {
-        if (strcmp(name, *list) == 0) {
-            result = count + i;
-            break;
+
+    for (i = 0; i < mAnmNum; i++)
+    {
+        std::strcpy(anmNameBuf, mpAnmName);
+        std::strcat(anmNameBuf, scAnimName[scAnmTable[i].anm]);
+
+        void* lpaRes = mpResAccessor->GetResource(0, anmNameBuf, NULL);
+        NW4HBMAssert(lpaRes);
+
+        if (void* pMem = HBMAllocMem(sizeof *mpAnmController[i]))
+            mpAnmController[i] = new (pMem) GroupAnmController();
+
+        NW4HBMAssert(mpAnmController[i]);
+
+        mpAnmController[i]->mpAnimGroup = mpLayout->CreateAnimTransform(lpaRes, mpResAccessor);
+
+        mpAnmController[i]->mpGroup = mpLayout->GetGroupContainer()->FindGroupByName(
+            scGrName[scAnmTable[i].pane]);
+
+        nw4hbm::lyt::PaneLinkList& list = mpAnmController[i]->mpGroup->GetPaneList();
+
+        for (nw4hbm::lyt::PaneLinkList::Iterator it = list.GetBeginIter(); it != list.GetEndIter(); ++it)
+            it->mTarget->BindAnimation(mpAnmController[i]->mpAnimGroup, false);
+
+        mpAnmController[i]->init(ANIM_TYPE_FORWARD,
+            mpAnmController[i]->mpAnimGroup->GetFrameMax(),
+            0,
+            mpHBInfo->frameDelta);
+    }
+
+    for (i = 0; i < (int)ARRAY_COUNT(mpGroupAnmController); i++)
+    {
+        std::strcpy(anmNameBuf, mpAnmName);
+        std::strcat(anmNameBuf, scGroupAnimName[scGroupAnmTable[i].anm]);
+
+        void* lpaRes = mpResAccessor->GetResource(0, anmNameBuf, NULL);
+
+        NW4HBMAssert(lpaRes);
+
+        if (void* pMem = HBMAllocMem(sizeof *mpGroupAnmController[i]))
+            mpGroupAnmController[i] = new (pMem) GroupAnmController();
+
+        NW4HBMAssert(mpGroupAnmController[i]);
+
+        mpGroupAnmController[i]->mpAnimGroup = mpLayout->CreateAnimTransform(lpaRes, mpResAccessor);
+
+        mpGroupAnmController[i]->mpGroup = mpLayout->GetGroupContainer()->FindGroupByName(
+            scGroupName[scGroupAnmTable[i].pane]);
+
+        nw4hbm::lyt::PaneLinkList& list = mpGroupAnmController[i]->mpGroup->GetPaneList();
+
+        for (nw4hbm::lyt::PaneLinkList::Iterator it = list.GetBeginIter(); it != list.GetEndIter(); ++it)
+        {
+            it->mTarget->BindAnimation(mpGroupAnmController[i]->mpAnimGroup,
+                false);
         }
+
+        mpGroupAnmController[i]->init(
+            ANIM_TYPE_FORWARD,
+            mpGroupAnmController[i]->mpAnimGroup->GetFrameMax(),
+            0,
+            mpHBInfo->frameDelta);
     }
-    return result;
-}
 
-int fn_8043C6CC(void* self)
-{
-    if (*(int*)((char*)self + 0x14) != 0x12) {
-        return -1;
+    for (i = 0; i < (int)ARRAY_COUNT(mpPairGroupAnmController); i++)
+    {
+        std::strcpy(anmNameBuf, mpAnmName);
+        std::strcat(anmNameBuf, scPairGroupAnimName[i]);
+
+        void* lpaRes = mpResAccessor->GetResource(0, anmNameBuf, NULL);
+
+        NW4HBMAssert(lpaRes);
+
+        if (void* pMem = HBMAllocMem(sizeof *mpPairGroupAnmController[i]))
+            mpPairGroupAnmController[i] = new (pMem) GroupAnmController();
+
+        NW4HBMAssert(mpPairGroupAnmController[i]);
+
+        mpPairGroupAnmController[i]->mpAnimGroup = mpLayout->CreateAnimTransform(lpaRes, mpResAccessor);
+
+        mpPairGroupAnmController[i]->mpGroup = mpLayout->GetGroupContainer()->FindGroupByName(scPairGroupName[i]);
+
+        nw4hbm::lyt::PaneLinkList& list = mpPairGroupAnmController[i]->mpGroup->GetPaneList();
+
+        for (nw4hbm::lyt::PaneLinkList::Iterator it = list.GetBeginIter(); it != list.GetEndIter(); ++it)
+        {
+            it->mTarget->BindAnimation(mpPairGroupAnmController[i]->mpAnimGroup,
+                false);
+        }
+
+        mpPairGroupAnmController[i]->init(
+            ANIM_TYPE_FORWARD,
+            mpPairGroupAnmController[i]->mpAnimGroup->GetFrameMax(),
+            0,
+            mpHBInfo->frameDelta);
     }
-    return *(int*)((char*)self + 0xb8);
-}
 
-void fn_80439890(void *, int, unsigned int *);
-void fn_8043A6C0(void *, int);
-void fn_8043B180(void *, int);
-#pragma push
-#pragma cplusplus on
-extern "C" void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
-{
-    GuiManager8043 *manager = (GuiManager8043 *)self[1];
-    int value = manager->getComponent()->getValue();
-    void *context = self[2];
+    if (void* pMem = HBMAllocMem(sizeof *mpHomeButtonEventHandler))
+        mpHomeButtonEventHandler = new (pMem) HomeButtonEventHandler(this);
 
-    switch (event) {
-    case 1:
-        fn_80439890(context, value, flags);
-        break;
-    case 2:
-        fn_8043A6C0(context, value);
-        break;
-    case 0:
-        if (flags[4] & 0x800)
-            fn_8043B180(context, value);
-        break;
+    NW4HBMAssert(mpHomeButtonEventHandler);
+
+    if (void* pMem = HBMAllocMem(sizeof *mpPaneManager))
+    {
+        mpPaneManager = new (pMem)
+            gui::PaneManager(mpHomeButtonEventHandler, NULL, spAllocator);
     }
-}
-#pragma pop
-void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
-{
-    p[0x461] = a;
-    p[0x462] = b;
-    p[0x463] = c;
+
+    NW4HBMAssert(mpPaneManager);
+
+    mpPaneManager->createLayoutScene(*mpLayout);
+
+    if (void* pMem = HBMAllocMem(sizeof *mpRemoteSpk))
+        mpRemoteSpk = new (pMem) RemoteSpk(mpHBInfo->spkSeBuf);
+
+    for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        if (void* pMem = HBMAllocMem(sizeof *mpController[i]))
+            mpController[i] = new (pMem) Controller(i, mpRemoteSpk);
+    }
+
+    mpPaneManager->setDrawInfo(&mDrawInfo);
+
+    nw4hbm::math::VEC2 ad_v(1.0f / mpHBInfo->adjust.x, 1.0f);
+    mDrawInfo.SetLocationAdjustScale(ad_v);
+    mDrawInfo.SetLocationAdjust(mAdjustFlag);
+
+    nw4hbm::math::MTX34 viewMtx;
+    nw4hbm::math::MTX34Identity(&viewMtx);
+    mDrawInfo.SetViewMtx(viewMtx);
+
+    init_msg();
 }
 
-typedef struct {
-    float frame;
-    unsigned short value;
-    unsigned short pad;
-} StepKey;
-
-void fn_8043CAD4(unsigned char* p)
+static u32 get_comma_length(char* pBuf)
 {
-    extern void fn_80432F64(unsigned int);
-    int i;
-    fn_80434398();
+    u32 len;
+
+    for (len = 0; pBuf[len]; len++)
+    {
+        if (pBuf[len] == ',')
+            break;
+    }
+
+    return len;
+}
+
+void HomeButton::set_config()
+{
+    int i = 0, j = 0;
+
+    char* pConfig = static_cast<char*>(mpHBInfo->configBuf);
+    char* pEnd = static_cast<char*>(mpHBInfo->configBuf) + mpHBInfo->configBufSize;
+    u32 len = get_comma_length(pConfig);
+
+    mpLayoutName = static_cast<char*>(HBMAllocMem(len + 1));
+
+    NW4HBMAssert(mpLayoutName);
+
+    std::strncpy(mpLayoutName, pConfig, len);
+    mpLayoutName[len] = '\0';
+
+    pConfig += len + 1;
+
+    len = get_comma_length(pConfig);
+    mpAnmName = static_cast<char*>(HBMAllocMem(len + 1));
+
+    NW4HBMAssert(mpAnmName);
+
+    std::strncpy(mpAnmName, pConfig, len);
+    mpAnmName[len] = '\0';
+
+    pConfig += len;
+
     i = 0;
-    do {
-        fn_80432F64(*(unsigned int*)(p + 0x2ac));
-        i++;
-        p += 4;
-    } while (i < 4);
+    j = 0;
+    for (; pConfig[i] && &pConfig[i] < pEnd; i++)
+    {
+        if (pConfig[i] == ',')
+        {
+            if (pConfig[i + 1] == '1')
+                mDialogFlag[j] = true;
+            else
+                mDialogFlag[j] = false;
+
+            j++;
+        }
+    }
+
+    mButtonNum = j;
+    mAnmNum = mButtonNum * 3;
 }
 
-extern float lbl_80495D78[], lbl_80495D7C[];
-#pragma push
-#pragma optimization_level 4
-#pragma optimize_for_size off
-#pragma global_optimizer on
-#pragma frame_pointer off
-unsigned short fn_8043CB24(const StepKey *keys, unsigned int count, float frame);
-#pragma pop
-unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self);
+void HomeButton::set_text()
+{
+    int i = 0, j = 0, k = 0;
+    bool flag = false; // more accurately insideStringFlag
 
-extern float lbl_80495D90[];
-extern unsigned char __vt__Q36nw4hbm3lyt18AnimTransformBasic[];
-#pragma global_optimizer off
-void __ct__Q36nw4hbm3lyt18AnimTransformBasicFv(unsigned char* p);
+    wchar_t* message = static_cast<wchar_t*>(mpHBInfo->msgBuf);
+    for (; message[i]; i++)
+    {
+        if (message[i] == L'\"')
+        {
+            if (!flag)
+            {
+                flag = true;
 
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-int *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(int *self, int flag);
+                mpText[j][k] = &message[i + 1];
+                j++;
 
-extern void AddAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt4Paneb(unsigned char **self, void *manager, int arg);
+                if (j == (int)ARRAY_COUNT(mpText))
+                {
+                    j = 0;
+                    k++;
+                }
+            }
+            else
+            {
+                flag = false;
+            }
+        }
+    }
+}
 
-void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material(char *self, char *arg);
+void HomeButton::init()
+{
+    int i;
 
-#pragma global_optimizer reset
-unsigned int *fn_8043D68C(char *p, unsigned int key);
+    if (mInitFlag)
+        return;
 
-int strcasecmp(const signed char *left, const signed char *right);
-extern unsigned char lbl_804D2FD0[];
-#define WUD_ARCHIVE_ROOT ((const char *)lbl_804D2FD0)
-extern unsigned char lbl_804D2FD4[];
-int fn_8043D6C0(unsigned char *self, int id);
+    mInitFlag = true;
 
-void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(int *self);
+    WPADStopSimpleSync();
 
-#pragma global_optimizer off
-int Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(char *self, unsigned int *handle, const char *name);
-#pragma global_optimizer reset
-extern void fn_8043D79C(void*, void*, int, int, int);
-void GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl(unsigned char* self, int a, int b, int c);
+    mForceSttInitProcFlag = false;
+    mForceSttFadeInProcFlag = false;
+    mStartBlackOutFlag = false;
+    mForceStopSyncFlag = false;
+    mSimpleSyncCallback = NULL;
+    iReConnectTime = 3600.0f / getInstance()->getHBMDataInfo()->frameDelta;
+    iReConnectTime2 = 3570.0f / getInstance()->getHBMDataInfo()->frameDelta;
 
-extern int strcmp(const char *, const char *);
-int GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc(char *self, char *name);
+    if (mEndInitSoundFlag)
+    {
+        AXFXReverbHiShutdown(&mAxFxReverb);
+        AXRegisterAuxACallback(mAuxCallback, mpAuxContext);
+        AXFXSetHooks(mAxFxAlloc, mAxFxFree);
+        AXSetAuxAReturnVolume(mAppVolume[0]);
+        AXSetAuxBReturnVolume(mAppVolume[1]);
+        AXSetAuxCReturnVolume(mAppVolume[2]);
 
-extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
-extern char __vt__Q36nw4hbm3lyt8Bounding[];
-void* __ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet(void** p);
+        mEndInitSoundFlag = false;
+    }
 
-extern void __dt__Q36nw4hbm3lyt4PaneFv(void *p, int flag);
-extern void __dl__FPv(void *p);
-void *__dt__Q36nw4hbm3lyt8BoundingFv(void *p, int flag);
+    for (i = 0; i < (int)ARRAY_COUNT(mPaneCounter); i++)
+        mPaneCounter[i] = 0;
 
-extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
-extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
-void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(char *self, char *other);
+    mState = 0;
+    mSequence = eSeq_Normal;
+    mReassignedFlag = false;
 
-void *__dt__Q36nw4hbm2ut5ColorFv(void *self, int deleting);
+    mpPaneManager->init();
+    mpPaneManager->setAllComponentTriggerTarget(false);
 
-extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv(void);
+    for (i = 0; i < mButtonNum; i++)
+    {
+        nw4hbm::lyt::Pane* pTouchPane = mpLayout->GetRootPane()->FindPaneByName(scBtnName[i], true);
 
-char* nandGetHomeDir(void);
+        mpPaneManager->getPaneComponentByPane(pTouchPane)
+            ->setTriggerTarget(true);
+    }
 
-extern void wcsncpy(unsigned short *, const unsigned short *, int);
-extern int wcscmp(const unsigned short *, const unsigned short *);
-extern unsigned short lbl_805572A4[];
-extern unsigned char lbl_805572A0[];
-void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
+    updateTrigPane();
 
-#pragma pop
-// --- auto/text_8042C858.c
-typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
-typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
-    unsigned int unk4;
-    unsigned int unk8;
-    unsigned int unkC;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    float unk1C;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-} WUEntry_8042C858;
-extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
-extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+    nw4hbm::ut::Rect layoutRect = mpLayout->GetLayoutRect();
+    mDrawInfo.SetViewRect(layoutRect);
+    mpLayout->CalculateMtx(mDrawInfo);
+
+    nw4hbm::math::VEC2 cursorPos(-1000.0f, -1000.0f);
+    for (i = 0; i < (int)ARRAY_COUNT(mpCursorLayout); i++)
+    {
+        mpCursorLayout[i]->CalculateMtx(mDrawInfo);
+        mpCursorLayout[i]->GetRootPane()->FindPaneByName(scCursorPaneName, true)->SetTranslate(cursorPos);
+    }
+
+    reset_guiManager(-1);
+
+    for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        mPadDrawTime[i] = 0;
+
+        mpController[i]->setInValidPos();
+        mpController[i]->clrKpadButton();
+        mpController[i]->disconnect();
+        mpController[i]->clrBatteryFlag();
+        mpController[i]->initCallback();
+        mpController[i]->initSound();
+
+        mOnPaneVibFrame[i] = 0.0f;
+        mOnPaneVibWaitFrame[i] = 0.0f;
+    }
+
+    mpLayout->GetRootPane()
+        ->FindPaneByName(scFuncPaneName[0], true)
+        ->SetVisible(false);
+
+    for (i = 2; i < 7; i++)
+    {
+        mpLayout->GetRootPane()
+            ->FindPaneByName(scFuncTouchPaneName[i], true)
+            ->SetVisible(false);
+    }
+
+    for (i = 0; i < (int)ARRAY_COUNT(scFuncTextPaneName); i++)
+    {
+        mpLayout->GetRootPane()
+            ->FindPaneByName(scFuncTextPaneName[i], true)
+            ->SetVisible(false);
+    }
+
+    mpRemoteSpk->Start();
+    calc(NULL);
+
+    mFader.init(30.0f / getInstance()->getHBMDataInfo()->frameDelta);
+}
+
+inline void HomeButton::init_msg()
+{
+    int i, len;
+
+    for (i = 0; i < (int)ARRAY_COUNT(scFuncTextPaneName); i++)
+    {
+        nw4hbm::lyt::Pane* p_pane = mpLayout->GetRootPane()->FindPaneByName(
+            scFuncTextPaneName[i], true);
+
+        NW4HBMAssert(p_pane);
+
+        nw4hbm::lyt::TextBox* p_text = nw4hbm::ut::DynamicCast<nw4hbm::lyt::TextBox*, nw4hbm::lyt::Pane>(
+            p_pane);
+
+        NW4HBMAssert(p_text);
+
+        for (len = 0; true; len++)
+        {
+
+            if (mpText[mpHBInfo->region][i][len] == L'\"')
+                break;
+        }
+
+        p_text->SetString(mpText[mpHBInfo->region][i], 0, len);
+    }
+}
+
+void HomeButton::init_volume()
+{
+    int i, anm_no;
+
+    mVolumeNum = getVolume();
+    setVolume(10);
+
+    for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        getController(i)->setSpeakerVol(mVolumeNum / 10.0f);
+        getController(i)->connect();
+    }
+
+    for (i = 0; i < 10; i++)
+    {
+        if (i < mVolumeNum)
+        {
+            anm_no = findGroupAnimator(i + 0x15, 10);
+            mpGroupAnmController[anm_no]->start();
+        }
+        else
+        {
+            anm_no = findGroupAnimator(i + 0x15, 9);
+            mpGroupAnmController[anm_no]->start();
+        }
+    }
+}
+
+void HomeButton::init_vib()
+{
+    int anm_no;
+
+    mVibFlag = getVibFlag();
+    if (mVibFlag)
+    {
+        anm_no = findGroupAnimator(13, 6);
+        mpGroupAnmController[anm_no]->start();
+
+        anm_no = findGroupAnimator(14, 8);
+        mpGroupAnmController[anm_no]->start();
+    }
+    else
+    {
+        anm_no = findGroupAnimator(13, 8);
+        mpGroupAnmController[anm_no]->start();
+
+        anm_no = findGroupAnimator(14, 6);
+        mpGroupAnmController[anm_no]->start();
+    }
+}
+
+void HomeButton::init_sound()
+{
+    if (mpHBInfo->sound_callback)
+        (*mpHBInfo->sound_callback)(0, 0);
+
+    mAppVolume[0] = AXGetAuxAReturnVolume();
+    mAppVolume[1] = AXGetAuxBReturnVolume();
+    mAppVolume[2] = AXGetAuxCReturnVolume();
+
+    AXFXGetHooks(&mAxFxAlloc, &mAxFxFree);
+    AXGetAuxACallback(&mAuxCallback, &mpAuxContext);
+    AXFXSetHooks(&HBMAllocMem, &HBMFreeMem);
+
+    mAxFxReverb.preDelay = 0.0f;
+    mAxFxReverb.time = 2.5f;
+    mAxFxReverb.coloration = 0.5f;
+    mAxFxReverb.damping = 0.0f;
+    mAxFxReverb.crosstalk = 0.0f;
+    mAxFxReverb.mix = 1.0f;
+
+    AXFXReverbHiInit(&mAxFxReverb);
+    AXRegisterAuxACallback((AXAuxCallback)&AXFXReverbHiCallback, &mAxFxReverb);
+    AXSetAuxAReturnVolume(0x8000);
+    AXSetAuxBReturnVolume(0);
+    AXSetAuxCReturnVolume(0);
+
+    if (mpHBInfo->sound_callback)
+        (*mpHBInfo->sound_callback)(1, 0);
+
+    SetSoundMode(SCGetSoundMode());
+    mEndInitSoundFlag = true;
+}
+
+void HomeButton::init_battery(const HBMControllerData* pController)
+{
+    int anm_no;
+
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        if (pController->wiiCon[i].kpad)
+        {
+            if (!mpHBInfo->cursor)
+            {
+                mpCursorLayout[i]
+                    ->GetRootPane()
+                    ->FindPaneByName(scCursorPaneName, true)
+                    ->SetVisible(true);
+            }
+
+            anm_no = findGroupAnimator(i + 31, 17);
+            mpGroupAnmController[anm_no]->start();
+            mControllerFlag[i] = true;
+
+            getController(i)->getInfoAsync(&mWpadInfo[i]);
+        }
+        else
+        {
+            if (!mpHBInfo->cursor)
+            {
+                mpCursorLayout[i]
+                    ->GetRootPane()
+                    ->FindPaneByName(scCursorPaneName, true)
+                    ->SetVisible(false);
+            }
+
+            anm_no = findGroupAnimator(i + 31, 16);
+            mpGroupAnmController[anm_no]->start();
+            mControllerFlag[i] = false;
+        }
+    }
+
+    reset_battery();
+    mGetPadInfoTime = 0;
+}
+
+void HomeButton::calc(const HBMControllerData* pController)
+{
+    int i;
+
+    mpPaneManager->calc();
+
+    for (i = 0; i < mAnmNum; i++)
+        mpAnmController[i]->do_calc();
+
+    for (i = 0; i < (int)ARRAY_COUNT(mpPairGroupAnmController); i++)
+        mpPairGroupAnmController[i]->do_calc();
+
+    for (i = 0; i < (int)ARRAY_COUNT(mpGroupAnmController); i++)
+        mpGroupAnmController[i]->do_calc();
+
+    for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        if (mOnPaneVibFrame[i] > 0.0f)
+        {
+            if (!mControllerFlag[i] || !getController(i)->isRumbling())
+            {
+                mOnPaneVibFrame[i] = 0.0f;
+                mOnPaneVibWaitFrame[i] = 0.0f;
+
+                if (getController(i)->isRumbling())
+                    getController(i)->stopMotor();
+
+                continue;
+            }
+
+            mOnPaneVibFrame[i] -= mpHBInfo->frameDelta;
+            if (mOnPaneVibFrame[i] <= 0.0f || mState == 17)
+            {
+                getController(i)->stopMotor();
+                mOnPaneVibFrame[i] = 0.0f;
+                mOnPaneVibWaitFrame[i] = 9.0f;
+            }
+            continue;
+        }
+        else if (mOnPaneVibWaitFrame[i] > 0.0f)
+        {
+            mOnPaneVibWaitFrame[i] -= mpHBInfo->frameDelta;
+
+            if (mOnPaneVibWaitFrame[i] <= 0.0f)
+                mOnPaneVibWaitFrame[i] = 0.0f;
+        }
+    }
+
+    switch (mState)
+    {
+    case 0:
+        if (mpHBInfo->backFlag)
+        {
+            mSelectAnmNum = findGroupAnimator(2, 0);
+
+            mpLayout->GetRootPane()
+                ->FindPaneByName("back_00", true)
+                ->SetVisible(false);
+
+            mpLayout->GetRootPane()
+                ->FindPaneByName("back_02", true)
+                ->SetVisible(true);
+        }
+        else
+        {
+            mSelectAnmNum = findGroupAnimator(0, 0);
+
+            mpLayout->GetRootPane()
+                ->FindPaneByName("back_00", true)
+                ->SetVisible(true);
+
+            mpLayout->GetRootPane()
+                ->FindPaneByName("back_02", true)
+                ->SetVisible(false);
+        }
+
+        mpGroupAnmController[mSelectAnmNum]->start();
+
+        if (pController)
+        {
+            mState = 1;
+            init_battery(pController);
+        }
+
+        break;
+
+    case 1:
+        if (!mpGroupAnmController[mSelectAnmNum]->isPlaying())
+        {
+            init_volume();
+            init_vib();
+            init_sound();
+            play_sound(0);
+
+            mState = 2;
+        }
+
+        break;
+
+    default:
+    case 2:
+        break;
+
+    case 3:
+        if (!mpGroupAnmController[mSelectAnmNum]->isPlaying()
+            && mSelectAnmNum != 5)
+        {
+            reset_battery();
+            mSelectAnmNum = 5;
+            mpPairGroupAnmController[mSelectAnmNum]->start();
+        }
+
+        mWaitStopMotorCount--;
+        if (mWaitStopMotorCount <= 0)
+        {
+            for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                WPADDisconnect(i);
+
+            mState = 4;
+            mDisConnectCount = 180.0f / getInstance()->getHBMDataInfo()->frameDelta; // ?
+        }
+
+        break;
+
+    case 4:
+        if (mpGroupAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        if (mDisConnectCount > 0)
+        {
+            for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+            {
+                WPADDeviceType type;
+                if (WPADProbe(i, &type) != WPAD_ERR_NO_CONTROLLER)
+                    break;
+            }
+
+            if (i < WPAD_MAX_CONTROLLERS)
+            {
+                --mDisConnectCount;
+                break;
+            }
+
+            mDisConnectCount = 0;
+        }
+
+        mState = 5;
+        mMsgCount = 0;
+        mSoundRetryCnt = 0;
+        mSimpleSyncCallback = WPADSetSimpleSyncCallback(&SimpleSyncCallback);
+        mEndSimpleSyncFlag = false;
+        mForthConnectFlag = false;
+
+        for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+            getController(i)->setEnableRumble(true);
+
+        mSimpleSyncFlag = WPADStartFastSimpleSync();
+
+        if (!mSimpleSyncFlag)
+            setSimpleSyncAlarm(0);
+
+        break;
+
+    case 5:
+    case 6:
+        if (!mSimpleSyncFlag
+            || mpPairGroupAnmController[mSelectAnmNum]->isPlaying())
+        {
+            break;
+        }
+
+        if (mMsgCount == 0)
+        {
+            reset_control();
+            reset_btn();
+            mpPairGroupAnmController[14]->setAnimType(2);
+            mpPairGroupAnmController[14]->start();
+        }
+
+        for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+        {
+            if (!mControllerFlag[i])
+                break;
+        }
+
+        if (i >= WPAD_MAX_CONTROLLERS)
+            mForthConnectFlag = true;
+
+        if (mForthConnectFlag)
+        {
+            if (mState != 6)
+            {
+                if (!getController(mConnectNum)->isPlayReady()
+                    || getController(mConnectNum)->isPlayingSoundId(5))
+                {
+                    mState = 6;
+                    mMsgCount = iReConnectTime2;
+                }
+
+                ++mSoundRetryCnt;
+                if (mSoundRetryCnt <= iReConnectTime2)
+                    break;
+
+                mState = 6;
+                mMsgCount = iReConnectTime2;
+                break;
+            }
+
+            ++mMsgCount;
+            if (mMsgCount <= iReConnectTime)
+                break;
+
+            mState = 7;
+
+            if (!WPADStopSimpleSync())
+                setSimpleSyncAlarm(1);
+
+            mEndSimpleSyncFlag = true;
+        }
+        else
+        {
+            ++mMsgCount;
+            if (mMsgCount > iReConnectTime)
+            {
+                mState = 7;
+
+                if (!WPADStopSimpleSync())
+                    setSimpleSyncAlarm(1);
+
+                mEndSimpleSyncFlag = true;
+            }
+        }
+
+        break;
+
+    case 7:
+        if (!mEndSimpleSyncFlag)
+            break;
+
+        WPADSetSimpleSyncCallback(mSimpleSyncCallback);
+        mpRemoteSpk->ClearPcm();
+        reset_guiManager(-1);
+
+        mSelectAnmNum = 6;
+        mpPairGroupAnmController[mSelectAnmNum]->start();
+
+        mState = 8;
+        mpPairGroupAnmController[14]->setAnimType(0);
+
+        play_sound(21);
+
+        break;
+
+    case 8:
+        if (mpPairGroupAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        if (mSelectAnmNum == 13)
+        {
+            reset_window();
+
+            mpLayout->GetRootPane()
+                ->FindPaneByName(scFuncTextPaneName[2], true)
+                ->SetVisible(false);
+        }
+        else if (mSelectAnmNum == 6)
+        {
+            mpLayout->GetRootPane()
+                ->FindPaneByName(scFuncTextPaneName[0], true)
+                ->SetVisible(false);
+
+            mpLayout->GetRootPane()
+                ->FindPaneByName(scFuncTextPaneName[1], true)
+                ->SetVisible(false);
+        }
+
+        mState = 2;
+
+        break;
+
+    case 9:
+        if (mpGroupAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        if (mVibFlag)
+        {
+            for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                getController(i)->stopMotor();
+        }
+
+        mState = 2;
+
+        break;
+
+    case 10:
+        if (mpPairGroupAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        mBar0AnmRev = 0;
+        mBar1AnmRev = 0;
+        mBar0AnmRevHold = 0;
+        mBar1AnmRevHold = 0;
+
+        if (mSequence != eSeq_Control)
+        {
+
+            for (i = 2; i < 7; i++)
+            {
+                mpLayout->GetRootPane()
+                    ->FindPaneByName(scFuncTouchPaneName[i], true)
+                    ->SetVisible(false);
+            }
+
+            mState = 2;
+        }
+        else if (mSequence == eSeq_Control) // ? already true
+        {
+            mSelectAnmNum = 10;
+            mpPairGroupAnmController[mSelectAnmNum]->start();
+
+            mSelectAnmNum = 1;
+            play_sound(7);
+
+            mState = 8;
+        }
+
+        updateTrigPane();
+
+        break;
+
+    case 11:
+        if (mpAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        mSelectAnmNum = 7;
+        mpPairGroupAnmController[mSelectAnmNum]->start();
+
+        mState = 12;
+
+        break;
+
+    case 12:
+        if (mpPairGroupAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        updateTrigPane();
+        reset_btn();
+        mState = 2;
+
+        break;
+
+    case 13:
+    {
+        if (mpGroupAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        if (mSelectBtnNum >= 0)
+        {
+            mFader.start();
+            mState = 19;
+            mFadeOutSeTime = mFader.getMaxFrame();
+
+            if (mSelectBtnNum != HBM_SELECT_BTN3 && mpHBInfo->sound_callback)
+                (*mpHBInfo->sound_callback)(3, mFadeOutSeTime);
+        }
+        else
+        {
+            updateTrigPane();
+            mSelectAnmNum = 13;
+            mpPairGroupAnmController[mSelectAnmNum]->start();
+            mState = 8;
+        }
+
+        reset_guiManager(-1);
+    }
+    break;
+
+    case 14:
+        if (mpPairGroupAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        calc_fadeoutAnm();
+        break;
+
+    case 15:
+        if (mpAnmController[mSelectAnmNum]->isPlaying())
+            break;
+
+        mFader.start();
+        mStartBlackOutFlag = true;
+        mState = 19;
+        mFadeOutSeTime = mFader.getMaxFrame();
+
+        if (mSelectBtnNum != HBM_SELECT_BTN3 && mpHBInfo->sound_callback)
+            (*mpHBInfo->sound_callback)(3, mFadeOutSeTime);
+
+        break;
+
+    case 16:
+    {
+        GroupAnmController* anim;
+
+        if (mSequence <= eSeq_Cmn)
+            anim = mpGroupAnmController[mSelectAnmNum];
+
+        if (!anim->isPlaying())
+        {
+            mState = 17;
+
+            fadeout_sound(0.0f);
+        }
+        else
+        {
+            f32 restFrame = anim->getMaxFrame() - anim->getCurrentFrame();
+            fadeout_sound(restFrame / mFadeOutSeTime);
+        }
+    }
+    break;
+
+    case 17:
+        mState = 18;
+
+        if (mSelectBtnNum != HBM_SELECT_BTN3)
+        {
+            StopAllSeq();
+
+            if (mEndInitSoundFlag)
+            {
+                AXFXReverbHiShutdown(&mAxFxReverb);
+                AXRegisterAuxACallback(mAuxCallback, mpAuxContext);
+                AXFXSetHooks(mAxFxAlloc, mAxFxFree);
+                AXSetAuxAReturnVolume(mAppVolume[0]);
+                AXSetAuxBReturnVolume(mAppVolume[1]);
+                AXSetAuxCReturnVolume(mAppVolume[2]);
+            }
+            mEndInitSoundFlag = false;
+        }
+
+        setVolume(mVolumeNum);
+        WPADSaveConfig(NULL);
+
+        mpRemoteSpk->ClearPcm();
+        mpRemoteSpk->Stop();
+
+        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+        {
+            mpController[i]->stopMotor();
+            mpController[i]->clearCallback();
+        }
+
+        if (mSelectBtnNum != HBM_SELECT_BTN3 && mpHBInfo->sound_callback)
+            (*mpHBInfo->sound_callback)(4, 0);
+
+        for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+        {
+            int anm_no;
+
+            anm_no = findGroupAnimator(i + 31, 17);
+            mpGroupAnmController[anm_no]->stop();
+
+            anm_no = findGroupAnimator(i + 31, 18);
+            mpGroupAnmController[anm_no]->stop();
+
+            anm_no = findGroupAnimator(i + 31, 15);
+            mpGroupAnmController[anm_no]->stop();
+        }
+
+        mInitFlag = false;
+        break;
+
+    case 18:
+        mState = 2;
+        break;
+
+    case 19:
+        if (mForceSttInitProcFlag)
+        {
+            init_battery(pController);
+            mForceSttInitProcFlag = false;
+        }
+
+        if (mForceSttFadeInProcFlag)
+        {
+            init_volume();
+            init_vib();
+            mForceSttFadeInProcFlag = false;
+        }
+
+        if (mFader.isDone())
+        {
+            if (mForceStopSyncFlag)
+            {
+                if (!mEndSimpleSyncFlag)
+                    break;
+
+                WPADSetSimpleSyncCallback(mSimpleSyncCallback);
+                mForceStopSyncFlag = false;
+            }
+
+            if (mForceEndMsgAnmFlag)
+            {
+                int anm_no;
+
+                anm_no = 5;
+                mpPairGroupAnmController[anm_no]->initFrame();
+                mpPairGroupAnmController[anm_no]->stop();
+
+                mpLayout->GetRootPane()
+                    ->FindPaneByName(scFuncTextPaneName[0], true)
+                    ->SetVisible(false);
+                mpLayout->GetRootPane()
+                    ->FindPaneByName(scFuncTextPaneName[1], true)
+                    ->SetVisible(false);
+
+                anm_no = 14;
+                if (mpPairGroupAnmController[anm_no]->isPlaying())
+                {
+                    mpPairGroupAnmController[anm_no]->initFrame();
+                    mpPairGroupAnmController[anm_no]->stop();
+                }
+            }
+
+            mState = 17;
+
+            VISetBlack(iVISetBlackFlag || !mFader.getFadeColorEnable());
+            VIFlush();
+            fadeout_sound(0.0f);
+        }
+        else
+        {
+            f32 restFrame = mFader.getMaxFrame() - mFader.getFrame();
+
+            fadeout_sound(restFrame / mFadeOutSeTime);
+        }
+
+        break;
+    }
+
+    if (mBar0AnmRev && isUpBarActive())
+    {
+        if (mBar0AnmRev && mBar0AnmRev != mBar0AnmRevHold)
+        {
+            mpPairGroupAnmController[mBar0AnmRev]->start();
+            mBar0AnmRevHold = mBar0AnmRev;
+        }
+
+        mBar0AnmRev = 0;
+    }
+
+    if (mBar1AnmRev && isDownBarActive())
+    {
+        if (mBar1AnmRev && mBar1AnmRev != mBar1AnmRevHold)
+        {
+            mpGroupAnmController[mBar1AnmRev]->start();
+            mBar1AnmRevHold = mBar1AnmRev;
+        }
+
+        mBar1AnmRev = 0;
+    }
+
+    if (pController)
+        update(pController);
+
+    mpLayout->Animate(0);
+    mpLayout->CalculateMtx(mDrawInfo);
+
+    if (!mpHBInfo->cursor)
+    {
+        for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+            mpCursorLayout[i]->CalculateMtx(mDrawInfo);
+    }
+
+    if (mForcusSEWaitTime <= 2)
+        mForcusSEWaitTime++;
+}
+
+void HomeButton::calc_fadeoutAnm()
+{
+    mpLayout->GetRootPane()
+        ->FindPaneByName(scFuncTextPaneName[2], true)
+        ->SetVisible(false);
+
+    if (mpHBInfo->backFlag)
+        mSelectAnmNum = findGroupAnimator(3, 1);
+    else
+        mSelectAnmNum = findGroupAnimator(1, 1);
+
+    mpGroupAnmController[mSelectAnmNum]->start();
+    mState = 16;
+    mFadeOutSeTime = mpGroupAnmController[mSelectAnmNum]->getMaxFrame();
+
+    if (mpHBInfo->sound_callback)
+        (*mpHBInfo->sound_callback)(2, mFadeOutSeTime);
+}
+
+void HomeButton::calc_battery(int chan)
+{
+
+    for (int j = 0; j < (int)ARRAY_COUNT(scBatteryPaneName[chan]); j++)
+    {
+        if (j < mWpadInfo[chan].battery)
+        {
+            mpLayout->GetRootPane()
+                ->FindPaneByName(scBatteryPaneName[chan][j], true)
+                ->SetVisible(true);
+        }
+        else
+        {
+            mpLayout->GetRootPane()
+                ->FindPaneByName(scBatteryPaneName[chan][j], true)
+                ->SetVisible(false);
+        }
+    }
+
+    if (mWpadInfo[chan].battery < 2)
+    {
+        int anm_no = findGroupAnimator(chan + 31, 21);
+        mpGroupAnmController[anm_no]->start();
+    }
+    else
+    {
+        int anm_no = findGroupAnimator(chan + 31, 17);
+        mpGroupAnmController[anm_no]->start();
+    }
+
+    if (mGetPadInfoTime < 100)
+        mGetPadInfoTime = 0;
+
+    getController(chan)->clrBatteryFlag();
+}
+
+void HomeButton::draw()
+{
+    initgx();
+    mpLayout->Draw(mDrawInfo);
+
+    if (!mpHBInfo->cursor)
+    {
+        for (int i = WPAD_MAX_CONTROLLERS - 1; i >= 0; i--)
+            mpCursorLayout[i]->Draw(mDrawInfo);
+    }
+
+    mFader.draw();
+}
+
+static void SpeakerCallback(OSAlarm* alm, OSContext*)
+{
+    u32 data = OSGetAlarmUserDataAny(u32, alm);
+    int chan = (data >> 16) & 0xffff;
+    int id = data & 0xffff;
+
+    HomeButton* pHBObj = HomeButton::getInstance();
+    NW4HBMAssert(pHBObj);
+
+    if (!WPADIsSpeakerEnabled(chan)
+        || !pHBObj->getController(chan)->isPlayReady())
+    {
+        pHBObj->setSpeakerAlarm(chan, 50);
+    }
+    else
+    {
+        pHBObj->getController(chan)->playSound(id);
+    }
+}
+
+static void MotorCallback(OSAlarm* alm, OSContext*)
+{
+    Controller* pController = OSGetAlarmUserDataAny(Controller*, alm);
+
+    pController->stopMotor();
+}
+
+void HomeButton::setSpeakerAlarm(int chan, int msec)
+{
+    OSSetAlarmUserDataAny(&mSpeakerAlarm[chan], (chan << 16) | (chan + 2));
+    OSCancelAlarm(&mSpeakerAlarm[chan]);
+    OSSetAlarm(&mSpeakerAlarm[chan], OSMillisecondsToTicks(msec), &SpeakerCallback);
+}
+
+static void RetrySimpleSyncCallback(OSAlarm* alm, OSContext*)
+{
+    HomeButton* pHBObj = HomeButton::getInstance();
+    int type = OSGetAlarmUserDataAny(int, alm);
+    bool retrySuccessFlag = false;
+
+    NW4HBMAssert(pHBObj);
+
+    if (type == 0)
+    {
+        if (WPADStartFastSimpleSync())
+        {
+            pHBObj->setSimpleSyncFlag(true);
+            retrySuccessFlag = true;
+        }
+    }
+    else
+    {
+        if (WPADStopSimpleSync())
+            retrySuccessFlag = true;
+    }
+
+    if (!retrySuccessFlag)
+        pHBObj->setSimpleSyncAlarm(type);
+}
+
+static void SimpleSyncCallback(s32 result, s32 num)
+{
+    NW4HBMAssert(HomeButton::getInstance());
+
+    if (result == 1)
+        HomeButton::getInstance()->setEndSimpleSyncFlag(true);
+
+    HomeButton::getInstance()->callSimpleSyncCallback(result, num);
+}
+
+void HomeButton::setSimpleSyncAlarm(int type)
+{
+    OSCancelAlarm(&mSimpleSyncAlarm);
+    OSSetAlarmUserDataAny(&mSimpleSyncAlarm, type);
+    OSSetAlarm(&mSimpleSyncAlarm, OSMillisecondsToTicks(100), &RetrySimpleSyncCallback);
+}
+
+void HomeButton::callSimpleSyncCallback(s32 result, s32 num)
+{
+    if (mSimpleSyncCallback)
+        (*mSimpleSyncCallback)(result, num);
+}
+
+void HomeButton::update(const HBMControllerData* pController)
+{
+#define IsValidDevType_(x)                \
+    ((x)->use_devtype == WPAD_DEV_CLASSIC \
+        && (x)->kpad->dev_type == WPAD_DEV_CLASSIC)
+
+    int i, anm_no;
+
+    mFader.calc();
+
+    for (i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        if (pController->wiiCon[i].kpad)
+        {
+            if (pController->wiiCon[i].kpad->wpad_err != WPAD_ERR_NO_CONTROLLER)
+            {
+                if (mPadDrawTime[i] > static_cast<int>(
+                        5.0f / getInstance()->getHBMDataInfo()->frameDelta
+                        + 0.5f))
+                {
+                    if (pController->wiiCon[i].kpad->wpad_err == WPAD_ERR_NONE
+                        || pController->wiiCon[i].kpad->wpad_err == WPAD_ERR_CORRUPTED)
+                    {
+                        bool pointerEnableFlag;
+
+                        if (!IsValidDevType_(&pController->wiiCon[i]))
+                        {
+                            if (pController->wiiCon[i].kpad->dpd_valid_fg > 0)
+                                pointerEnableFlag = true;
+                            else
+                                pointerEnableFlag = false;
+                        }
+                        else
+                            pointerEnableFlag = true;
+
+                        mpController[i]->setKpad(&pController->wiiCon[i],
+                            pointerEnableFlag);
+
+                        if (!mpHBInfo->cursor)
+                        {
+                            mpCursorLayout[i]
+                                ->GetRootPane()
+                                ->FindPaneByName(scCursorPaneName, true)
+                                ->SetVisible(true);
+                        }
+                    }
+                }
+                else
+                {
+                    mPadDrawTime[i]++;
+                }
+
+                if (!IsValidDevType_(&pController->wiiCon[i])
+                    && pController->wiiCon[i].kpad->dpd_valid_fg <= 0)
+                {
+                    WPADResult result;
+                    WPADDeviceType type;
+
+                    result = WPADProbe(i, &type);
+
+                    if (pController->wiiCon[i].kpad->wpad_err != WPAD_ERR_BUSY
+                        && result != WPAD_ERR_BUSY)
+                    {
+                        mpController[i]->setInValidPos();
+                    }
+                }
+            }
+            else
+            {
+                mpController[i]->setInValidPos();
+
+                if (!mpHBInfo->cursor)
+                {
+                    mpCursorLayout[i]
+                        ->GetRootPane()
+                        ->FindPaneByName(scCursorPaneName, true)
+                        ->SetVisible(false);
+                }
+            }
+
+            if (!mControllerFlag[i])
+            {
+                mConnectNum = i;
+                mControllerFlag[i] = true;
+
+                getController(i)->getInfoAsync(&mWpadInfo[i]);
+
+                anm_no = findGroupAnimator(i + 31, 17);
+                mpGroupAnmController[anm_no]->start();
+
+                anm_no = findGroupAnimator(i + 31, 18);
+                mpGroupAnmController[anm_no]->stop();
+
+                anm_no = findGroupAnimator(i + 31, 15);
+                mpGroupAnmController[anm_no]->start();
+
+                play_sound(i + 17);
+                getController(i)->connect();
+                getController(i)->startMotor();
+
+                OSSetAlarmUserDataAny(&mAlarm[i], getController(i));
+                OSCancelAlarm(&mAlarm[i]);
+                OSSetAlarm(&mAlarm[i], OSMillisecondsToTicks(300), &MotorCallback);
+
+                setSpeakerAlarm(i, 400);
+            }
+
+            if (pController->wiiCon[i].kpad->wpad_err == 0
+                || pController->wiiCon[i].kpad->wpad_err == -7)
+            {
+                nw4hbm::math::VEC3 vec;
+
+                if (IsValidDevType_(&pController->wiiCon[i]))
+                {
+                    vec = nw4hbm::math::VEC3(0.0f, 0.0f, 15.0f);
+                }
+                else
+                {
+                    Vec2 v = pController->wiiCon[i].kpad->horizon;
+                    f32 mRad = nw4hbm::math::Atan2Deg(-v.y, v.x);
+
+                    vec = nw4hbm::math::VEC3(0.0f, 0.0f, mRad);
+                }
+
+                if (!mpHBInfo->cursor)
+                {
+                    mpCursorLayout[i]
+                        ->GetRootPane()
+                        ->FindPaneByName(scCursorRotPaneName, true)
+                        ->SetRotate(vec);
+
+                    mpCursorLayout[i]
+                        ->GetRootPane()
+                        ->FindPaneByName(scCursorSRotPaneName, true)
+                        ->SetRotate(vec);
+                }
+
+                if (mGetPadInfoTime > 100)
+                    getController(i)->getInfoAsync(&mWpadInfo[i]);
+
+                update_controller(i);
+
+                if (!mpHBInfo->cursor)
+                    update_posController(i);
+            }
+
+            if (getController(i)->getBatteryFlag())
+                calc_battery(i);
+        }
+        else
+        {
+            if (mControllerFlag[i])
+            {
+                anm_no = findGroupAnimator(i + 31, 17);
+                mpGroupAnmController[anm_no]->start();
+
+                anm_no = findGroupAnimator(i + 31, 18);
+                mpGroupAnmController[anm_no]->start();
+
+                for (int j = 0; j < (int)ARRAY_COUNT(scBatteryPaneName[i]);
+                    j++)
+                {
+                    mpLayout->GetRootPane()
+                        ->FindPaneByName(scBatteryPaneName[i][j], true)
+                        ->SetVisible(false);
+                }
+
+                if (!mpHBInfo->cursor)
+                {
+                    mpCursorLayout[i]
+                        ->GetRootPane()
+                        ->FindPaneByName(scCursorPaneName, true)
+                        ->SetVisible(false);
+                }
+
+                mPadDrawTime[i] = 0;
+                mControllerFlag[i] = false;
+
+                mpController[i]->setInValidPos();
+                mpController[i]->clrKpadButton();
+                mpController[i]->disconnect();
+            }
+
+            reset_guiManager(i);
+        }
+    }
+
+    if (mGetPadInfoTime > 100)
+        mGetPadInfoTime = 0;
+    else
+        mGetPadInfoTime++;
+#undef IsValidDevType_
+}
+
+void HomeButton::update_controller(int id)
+{
+    int anm_no;
+
+    if (isActive())
+    {
+        HBController* pCon = mpController[id]->getController();
+
+        f32 x = pCon->x * 608.0f / 2.0f;
+        f32 y = pCon->y * 456.0f / 2.0f;
+
+        if (mAdjustFlag)
+        {
+            x *= mpHBInfo->adjust.x;
+            y *= mpHBInfo->adjust.y;
+        }
+
+        mpPaneManager->update(id, x, -y, pCon->trig, pCon->hold, pCon->release, pCon);
+
+        if (pCon->trig & WPAD_BUTTON_HOME && isActive())
+        {
+            if (mSequence == eSeq_Control)
+            {
+                mpPaneManager->update(id, 0.0f, -180.0f, 0, 0, 0, 0);
+
+                mpPairGroupAnmController[4]->start();
+
+                mSelectAnmNum = 2;
+                mpPairGroupAnmController[mSelectAnmNum]->start();
+
+                int anm_no = 11; // ?
+                mpPairGroupAnmController[anm_no]->start();
+
+                mState = 10;
+                mSequence = eSeq_Normal;
+                play_sound(8);
+            }
+            else if (mSequence == eSeq_Normal)
+            {
+                if (mpPairGroupAnmController[3]->isPlaying())
+                    mpPairGroupAnmController[3]->stop();
+
+                if (mpPairGroupAnmController[12]->isPlaying())
+                    mpPairGroupAnmController[12]->stop();
+
+                mSelectBtnNum = HBM_SELECT_HOMEBTN;
+
+                mSelectAnmNum = 4;
+                mpPairGroupAnmController[mSelectAnmNum]->start();
+
+                mState = 14;
+                play_sound(1);
+            }
+        }
+        else if (mSequence == eSeq_Control && isActive())
+        {
+            if (pCon->trig & WPAD_BUTTON_MINUS)
+            {
+                if (mVolumeNum > 0)
+                {
+                    mVolumeNum--;
+
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 10);
+                    mpGroupAnmController[anm_no]->stop();
+
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 9);
+                    mpGroupAnmController[anm_no]->start();
+
+                    anm_no = findGroupAnimator(11, 5);
+                    mpGroupAnmController[anm_no]->start();
+
+                    if (mVolumeNum == 0)
+                    {
+                        play_sound(12);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+                    else
+                    {
+                        play_sound(10);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+                }
+                else
+                {
+                    play_sound(13);
+                }
+            }
+            else if (pCon->trig & WPAD_BUTTON_PLUS)
+            {
+                if (mVolumeNum < 10)
+                {
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 9);
+                    mpGroupAnmController[anm_no]->stop();
+
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 10);
+                    mpGroupAnmController[anm_no]->start();
+
+                    mVolumeNum++;
+
+                    anm_no = findGroupAnimator(12, 5);
+                    mpGroupAnmController[anm_no]->start();
+
+                    if (mVolumeNum == 10)
+                    {
+                        play_sound(11);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+                    else
+                    {
+                        play_sound(9);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+                }
+                else
+                {
+                    play_sound(13);
+                }
+            }
+        }
+    }
+    else if (mSequence == eSeq_Control && mState == 5
+             && !mpPairGroupAnmController[mSelectAnmNum]->isPlaying())
+    {
+        HBController* pCon = mpController[id]->getController();
+        if (pCon->trig)
+            mMsgCount = iReConnectTime;
+    }
+}
+
+void HomeButton::update_posController(int id)
+{
+    HBController* pCon = mpController[id]->getController();
+    nw4hbm::ut::Rect layoutRect = mpLayout->GetLayoutRect();
+
+    f32 x = pCon->x * layoutRect.right;
+    f32 y = pCon->y * layoutRect.bottom;
+    nw4hbm::math::VEC2 pos(x, y);
+
+    mpCursorLayout[id]
+        ->GetRootPane()
+        ->FindPaneByName(scCursorPaneName, true)
+        ->SetTranslate(pos);
+}
+
+void HomeButton::updateTrigPane()
+{
+    int i;
+
+    switch (mSequence)
+    {
+    case eSeq_Normal:
+        for (i = 0; i < (int)ARRAY_COUNT(scFuncTouchPaneName); i++)
+        {
+            if (i < 2 || i == 9)
+            {
+                nw4hbm::lyt::Pane* pTouchPane = mpLayout->GetRootPane()->FindPaneByName(
+                    scFuncTouchPaneName[i], true);
+
+                mpPaneManager->getPaneComponentByPane(pTouchPane)
+                    ->setTriggerTarget(true);
+            }
+            else
+            {
+                nw4hbm::lyt::Pane* pTouchPane = mpLayout->GetRootPane()->FindPaneByName(
+                    scFuncTouchPaneName[i], true);
+
+                mpPaneManager->getPaneComponentByPane(pTouchPane)
+                    ->setTriggerTarget(false);
+            }
+        }
+
+        break;
+
+    case eSeq_Control:
+        for (i = 0; i < (int)ARRAY_COUNT(scFuncTouchPaneName); i++)
+        {
+            if ((i > 0 && i < 7) || i == 9)
+            {
+                nw4hbm::lyt::Pane* pTouchPane = mpLayout->GetRootPane()->FindPaneByName(
+                    scFuncTouchPaneName[i], true);
+
+                mpPaneManager->getPaneComponentByPane(pTouchPane)
+                    ->setTriggerTarget(true);
+            }
+            else
+            {
+                nw4hbm::lyt::Pane* pTouchPane = mpLayout->GetRootPane()->FindPaneByName(
+                    scFuncTouchPaneName[i], true);
+
+                mpPaneManager->getPaneComponentByPane(pTouchPane)
+                    ->setTriggerTarget(false);
+            }
+        }
+
+        break;
+
+    case eSeq_Cmn:
+        for (i = 0; i < (int)ARRAY_COUNT(scFuncTouchPaneName); i++)
+        {
+            if (i < 7 || i == 9)
+            {
+                nw4hbm::lyt::Pane* pTouchPane = mpLayout->GetRootPane()->FindPaneByName(
+                    scFuncTouchPaneName[i], true);
+
+                mpPaneManager->getPaneComponentByPane(pTouchPane)
+                    ->setTriggerTarget(false);
+            }
+            else
+            {
+                nw4hbm::lyt::Pane* pTouchPane = mpLayout->GetRootPane()->FindPaneByName(
+                    scFuncTouchPaneName[i], true);
+
+                mpPaneManager->getPaneComponentByPane(pTouchPane)
+                    ->setTriggerTarget(true);
+            }
+        }
+
+        break;
+    }
+}
+
+void HomeButton::startPointEvent(const nw4hbm::lyt::Pane* pPane, void* pData)
+{
+    int anm_no;
+    int btn_no = getPaneNo(pPane);
+    HBController* pCon = static_cast<HBController*>(pData);
+    bool onFlag = false;
+
+    if (isActive() && btn_no != -1 && !mPaneCounter[btn_no])
+    {
+        if (mSequence != eSeq_Cmn && btn_no < mButtonNum)
+        {
+            anm_no = findAnimator(btn_no, 0);
+            mpAnmController[anm_no]->start();
+
+            if (mSequence == eSeq_Normal)
+            {
+                setForcusSE();
+                onFlag = true;
+            }
+        }
+        else
+        {
+            switch (btn_no - mButtonNum)
+            {
+            case 0:
+                if (mSequence == eSeq_Normal)
+                {
+                    if (isUpBarActive())
+                    {
+                        mpPairGroupAnmController[3]->start();
+                        mBar0AnmRevHold = 3;
+                        mBar0AnmRev = 0;
+                        setForcusSE();
+                        onFlag = true;
+                    }
+                    else
+                    {
+                        mBar0AnmRev = 3;
+                    }
+                }
+
+                break;
+
+            case 1:
+            case 9:
+                if (mSequence == eSeq_Normal)
+                {
+                    anm_no = findGroupAnimator(4, 2);
+
+                    if (homebutton::HomeButton::isDownBarActive())
+                    {
+                        mpGroupAnmController[anm_no]->start();
+                        mBar1AnmRevHold = anm_no;
+                        mBar1AnmRev = 0;
+                        setForcusSE();
+                        onFlag = true;
+                    }
+                    else
+                    {
+                        mBar1AnmRev = anm_no;
+                    }
+                }
+                else if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(4, 19);
+
+                    if (isDownBarActive())
+                    {
+                        mpGroupAnmController[anm_no]->start();
+                        mBar1AnmRevHold = anm_no;
+                        mBar1AnmRev = 0;
+                        setForcusSE();
+                        onFlag = true;
+                    }
+                    else
+                    {
+                        mBar1AnmRev = anm_no;
+                    }
+                }
+
+                break;
+
+            case 2:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(6, 4);
+                    mpGroupAnmController[anm_no]->start();
+
+                    setForcusSE();
+                    onFlag = true;
+                }
+
+                break;
+
+            case 3:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(7, 4);
+                    mpGroupAnmController[anm_no]->start();
+
+                    setForcusSE();
+                    onFlag = true;
+                }
+
+                break;
+
+            case 4:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(8, 4);
+                    mpGroupAnmController[anm_no]->start();
+
+                    setForcusSE();
+                    onFlag = true;
+                }
+
+                break;
+
+            case 5:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(9, 4);
+                    mpGroupAnmController[anm_no]->start();
+
+                    setForcusSE();
+                    onFlag = true;
+                }
+
+                break;
+
+            case 6:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(10, 4);
+                    mpGroupAnmController[anm_no]->start();
+
+                    setForcusSE();
+                    onFlag = true;
+                }
+
+                break;
+
+            case 7:
+                if (mSequence == eSeq_Cmn)
+                {
+                    anm_no = findGroupAnimator(17, 11);
+                    mpGroupAnmController[anm_no]->start();
+
+                    setForcusSE();
+                    onFlag = true;
+                }
+
+                break;
+
+            case 8:
+                if (mSequence == eSeq_Cmn)
+                {
+                    anm_no = findGroupAnimator(18, 11);
+                    mpGroupAnmController[anm_no]->start();
+
+                    setForcusSE();
+                    onFlag = true;
+                }
+
+                break;
+            }
+        }
+    }
+
+    if (btn_no == mButtonNum + 1 || btn_no == mButtonNum + 9)
+    {
+        mPaneCounter[mButtonNum + 1]++;
+        mPaneCounter[mButtonNum + 9]++;
+    }
+    else
+    {
+        mPaneCounter[btn_no]++;
+    }
+
+    if (onFlag && pCon)
+    {
+        if (!getController(pCon->chan)->isRumbling()
+            && mOnPaneVibWaitFrame[pCon->chan] <= 0.0f)
+        {
+            mOnPaneVibFrame[pCon->chan] = 3.0f;
+            getController(pCon->chan)->startMotor();
+        }
+    }
+}
+
+void HomeButton::startLeftEvent(const nw4hbm::lyt::Pane* pPane)
+{
+    int anm_no;
+    int btn_no = getPaneNo(pPane);
+
+    if (0 < mPaneCounter[btn_no])
+    {
+        if (btn_no == mButtonNum + 1 || btn_no == mButtonNum + 9)
+        {
+            mPaneCounter[mButtonNum + 1]--;
+            mPaneCounter[mButtonNum + 9]--;
+        }
+        else
+        {
+            mPaneCounter[btn_no]--;
+        }
+    }
+
+    if (isActive() && btn_no != -1 && !mPaneCounter[btn_no])
+    {
+        if (mSequence != eSeq_Cmn && btn_no < mButtonNum)
+        {
+            anm_no = findAnimator(btn_no, 2);
+            mpAnmController[anm_no]->start();
+        }
+        else
+        {
+            switch (btn_no - mButtonNum)
+            {
+            case 0:
+                if (mSequence == eSeq_Normal)
+                {
+                    if (isUpBarActive())
+                    {
+                        mpPairGroupAnmController[12]->start();
+                        mBar0AnmRevHold = 12;
+                        mBar0AnmRev = 0;
+                    }
+                    else
+                    {
+                        mBar0AnmRev = 12;
+                    }
+                }
+
+                break;
+
+            case 1:
+            case 9:
+                if (mSequence == eSeq_Normal)
+                {
+                    anm_no = findGroupAnimator(5, 3);
+
+                    if (isDownBarActive())
+                    {
+                        mpGroupAnmController[anm_no]->start();
+                        mBar1AnmRevHold = anm_no;
+                        mBar1AnmRev = 0;
+                    }
+                    else
+                    {
+                        mBar1AnmRev = anm_no;
+                    }
+                }
+                else if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(5, 20);
+
+                    if (isDownBarActive())
+                    {
+                        mpGroupAnmController[anm_no]->start();
+                        mBar1AnmRevHold = anm_no;
+                        mBar1AnmRev = 0;
+                    }
+                    else
+                    {
+                        mBar1AnmRev = anm_no;
+                    }
+                }
+
+                break;
+
+            case 2:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(6, 7);
+                    mpGroupAnmController[anm_no]->start();
+                }
+
+                break;
+
+            case 3:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(7, 7);
+                    mpGroupAnmController[anm_no]->start();
+                }
+
+                break;
+
+            case 4:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(8, 7);
+                    mpGroupAnmController[anm_no]->start();
+                }
+
+                break;
+
+            case 5:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(9, 7);
+                    mpGroupAnmController[anm_no]->start();
+                }
+
+                break;
+
+            case 6:
+                if (mSequence == eSeq_Control)
+                {
+                    anm_no = findGroupAnimator(10, 7);
+                    mpGroupAnmController[anm_no]->start();
+                }
+
+                break;
+
+            case 7:
+                if (mSequence == eSeq_Cmn)
+                {
+                    anm_no = findGroupAnimator(17, 12);
+                    mpGroupAnmController[anm_no]->start();
+                }
+
+                break;
+
+            case 8:
+                if (mSequence == eSeq_Cmn)
+                {
+                    anm_no = findGroupAnimator(18, 12);
+                    mpGroupAnmController[anm_no]->start();
+                }
+
+                break;
+            }
+        }
+    }
+}
+
+void HomeButton::startTrigEvent(const nw4hbm::lyt::Pane* pPane)
+{
+    int anm_no;
+    int btn_no;
+
+    btn_no = getPaneNo(pPane);
+
+    if (isActive() && btn_no != -1)
+    {
+        if (mSequence == eSeq_Normal && btn_no < mButtonNum)
+        {
+            mSelectBtnNum = static_cast<HBMSelectBtnNum>(btn_no + 1);
+
+            mSelectAnmNum = findAnimator(btn_no + 4, 1);
+            mpAnmController[mSelectAnmNum]->start();
+            play_sound(5);
+
+            if (mDialogFlag[btn_no])
+            {
+                mState = 11;
+                mSequence = eSeq_Cmn;
+
+                nw4hbm::lyt::Pane* p_pane = mpLayout->GetRootPane()->FindPaneByName(
+                    scFuncTextPaneName[2], true);
+
+                NW4HBMAssert(p_pane);
+
+                nw4hbm::lyt::TextBox* p_text = nw4hbm::ut::DynamicCast<nw4hbm::lyt::TextBox*>(p_pane);
+
+                NW4HBMAssert(p_text);
+
+                u16 len;
+                if (mpHBInfo->messageFlag & btn_no + 1)
+                {
+                    for (len = 0; true; len++)
+                    {
+
+                        if (mpText[mpHBInfo->region][btn_no + 2][len] == L'\xFF1F')
+                            break;
+
+                        if (mpText[mpHBInfo->region][btn_no + 2][len] == L'\?')
+                            break;
+                    }
+                }
+                else
+                {
+                    for (len = 0; true; len++)
+                    {
+
+                        if (mpText[mpHBInfo->region][btn_no + 2][len + 1]
+                            == L'\"')
+                            break;
+                    }
+                }
+
+                p_text->SetString(mpText[mpHBInfo->region][btn_no + 2], 0, ++len);
+
+                mpLayout->GetRootPane()
+                    ->FindPaneByName(scFuncTextPaneName[2], true)
+                    ->SetVisible(true);
+            }
+            else
+            {
+                mState = 15;
+            }
+        }
+        else
+            switch (btn_no - mButtonNum)
+            {
+            case 0:
+                if (mpPairGroupAnmController[12]->isPlaying())
+                    mpPairGroupAnmController[12]->stop();
+
+                if (mpPairGroupAnmController[3]->isPlaying())
+                    mpPairGroupAnmController[3]->stop();
+
+                mSelectBtnNum = HBM_SELECT_HOMEBTN;
+                mSelectAnmNum = 4;
+                mpPairGroupAnmController[mSelectAnmNum]->start();
+
+                mState = 14;
+                play_sound(1);
+
+                break;
+
+            case 1:
+            case 9:
+                if (mSequence == eSeq_Control)
+                {
+                    mpPairGroupAnmController[4]->start();
+                    mpPairGroupAnmController[11]->start();
+
+                    mSelectAnmNum = 2;
+                    mpPairGroupAnmController[mSelectAnmNum]->start();
+
+                    mState = 10;
+                    mSequence = eSeq_Normal;
+                    play_sound(8);
+                }
+                else if (mSequence == eSeq_Normal)
+                {
+                    mpPairGroupAnmController[1]->start();
+                    mSelectAnmNum = 9;
+                    mpPairGroupAnmController[mSelectAnmNum]->start();
+                    mState = 10;
+
+                    for (int i = 2; i < 7; i++)
+                    {
+                        mpLayout->GetRootPane()
+                            ->FindPaneByName(scFuncTouchPaneName[i], true)
+                            ->SetVisible(true);
+                    }
+
+                    mSequence = eSeq_Control;
+                    play_sound(5);
+                }
+
+                break;
+
+            case 2:
+                if (mVolumeNum > 0)
+                {
+                    mVolumeNum--;
+
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 10);
+                    mpGroupAnmController[anm_no]->stop();
+
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 9);
+                    mpGroupAnmController[anm_no]->start();
+
+                    if (mVolumeNum == 0)
+                    {
+                        play_sound(12);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+                    else
+                    {
+                        play_sound(10);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+
+                    anm_no = findGroupAnimator(11, 5);
+                    mpGroupAnmController[anm_no]->start();
+                }
+                else
+                {
+                    play_sound(13);
+                }
+
+                break;
+
+            case 3:
+                if (mVolumeNum < 10)
+                {
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 9);
+                    mpGroupAnmController[anm_no]->stop();
+
+                    anm_no = findGroupAnimator(mVolumeNum + 21, 10);
+                    mpGroupAnmController[anm_no]->start();
+
+                    mVolumeNum++;
+
+                    if (mVolumeNum == 10)
+                    {
+                        play_sound(11);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+                    else
+                    {
+                        play_sound(9);
+
+                        for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                        {
+                            getController(i)->setSpeakerVol(mVolumeNum
+                                                            / 10.0f);
+                            getController(i)->playSound(1);
+                        }
+                    }
+
+                    anm_no = findGroupAnimator(12, 5);
+                    mpGroupAnmController[anm_no]->start();
+                }
+                else
+                {
+                    play_sound(13);
+                }
+
+                break;
+
+            case 4:
+                if (!mVibFlag)
+                {
+                    mVibFlag = true;
+
+                    setVibFlag(mVibFlag);
+
+                    anm_no = findGroupAnimator(14, 8);
+                    mpGroupAnmController[anm_no]->start();
+
+                    mSelectAnmNum = findGroupAnimator(16, 6);
+                    mpGroupAnmController[mSelectAnmNum]->start();
+
+                    play_sound(14);
+                }
+                else
+                {
+                    mSelectAnmNum = findGroupAnimator(16, 14);
+                    mpGroupAnmController[mSelectAnmNum]->start();
+
+                    play_sound(13);
+                }
+
+                for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                {
+                    getController(i)->startMotor();
+                    mOnPaneVibFrame[i] = 0.0f;
+                    mOnPaneVibWaitFrame[i] = 0.0f;
+                }
+
+                mState = 9;
+
+                break;
+
+            case 5:
+                if (mVibFlag)
+                {
+                    mVibFlag = false;
+                    setVibFlag(mVibFlag);
+
+                    anm_no = findGroupAnimator(14, 6);
+                    mpGroupAnmController[anm_no]->start();
+
+                    mSelectAnmNum = findGroupAnimator(13, 8);
+                    mpGroupAnmController[mSelectAnmNum]->start();
+
+                    play_sound(15);
+                }
+                else
+                {
+                    play_sound(13);
+                }
+
+                mState = 9;
+
+                break;
+
+            case 6:
+                mSelectAnmNum = findGroupAnimator(15, 5);
+                mpGroupAnmController[mSelectAnmNum]->start();
+
+                mState = 3;
+                setReassignedFlag(true);
+
+                for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                {
+                    mOnPaneVibFrame[i] = 0.0f;
+                    mOnPaneVibWaitFrame[i] = 0.0f;
+                    getController(i)->stopMotor();
+                    getController(i)->setEnableRumble(false);
+                }
+
+                mWaitStopMotorCount = 30.0f / getInstance()->getHBMDataInfo()->frameDelta;
+
+                mpLayout->GetRootPane()
+                    ->FindPaneByName(scFuncTextPaneName[0], true)
+                    ->SetVisible(true);
+
+                mpLayout->GetRootPane()
+                    ->FindPaneByName(scFuncTextPaneName[1], true)
+                    ->SetVisible(true);
+
+                play_sound(5);
+                play_sound(16);
+
+                break;
+
+            case 7:
+                mSelectAnmNum = findGroupAnimator(19, 13);
+                mpGroupAnmController[mSelectAnmNum]->start();
+
+                mState = 13;
+                mSequence = eSeq_Normal;
+
+                if (mSelectBtnNum == HBM_SELECT_BTN1)
+                {
+                    play_sound(2);
+                    mFader.setFadeColorEnable(false);
+                }
+                else if (mSelectBtnNum == HBM_SELECT_BTN2)
+                {
+                    play_sound(3);
+                    mFader.setFadeColorEnable(true);
+                }
+                else if (mSelectBtnNum == HBM_SELECT_BTN4)
+                {
+                    play_sound(3);
+                    mFader.setFadeColorEnable(false);
+                }
+
+                break;
+
+            case 8:
+                mSelectAnmNum = findGroupAnimator(20, 13);
+                mpGroupAnmController[mSelectAnmNum]->start();
+
+                mState = 13;
+                mSelectBtnNum = HBM_SELECT_NULL;
+
+                mSequence = eSeq_Normal;
+
+                play_sound(6);
+
+                break;
+            }
+    }
+}
+
+void HomeButton::reset_btn()
+{
+    int anm_no;
+
+    for (int i = 0; i < mButtonNum; i++)
+    {
+        if (!mPaneCounter[i])
+            continue;
+
+        anm_no = findAnimator(i, 2);
+        mpAnmController[anm_no]->start();
+        mPaneCounter[i] = 0;
+    }
+
+    if (mPaneCounter[mButtonNum])
+    {
+        mpPairGroupAnmController[12]->start();
+        mPaneCounter[mButtonNum + 1] = 0;
+    }
+
+    if (mPaneCounter[mButtonNum + 1])
+    {
+        if (mSequence == eSeq_Control)
+        {
+            if (!mMsgCount)
+            {
+                anm_no = findGroupAnimator(5, 20);
+                mpGroupAnmController[anm_no]->start();
+                mPaneCounter[mButtonNum] = 0;
+            }
+        }
+        else
+        {
+            anm_no = findGroupAnimator(5, 3);
+            mpGroupAnmController[anm_no]->start();
+            mPaneCounter[mButtonNum] = 0;
+        }
+    }
+}
+
+void HomeButton::reset_control()
+{
+    int anm_no;
+
+    for (int i = 0; i < 5; i++)
+    {
+        anm_no = findGroupAnimator(i + 6, 7);
+        mpGroupAnmController[anm_no]->start();
+    }
+}
+
+void HomeButton::reset_window()
+{
+    int anm_no;
+
+    anm_no = findGroupAnimator(17, 12);
+    mpGroupAnmController[anm_no]->start();
+
+    anm_no = findGroupAnimator(18, 12);
+    mpGroupAnmController[anm_no]->start();
+}
+
+void HomeButton::reset_battery()
+{
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+    {
+        for (int j = 0; j < 4; j++)
+        {
+            mpLayout->GetRootPane()
+                ->FindPaneByName(scBatteryPaneName[i][j], true)
+                ->SetVisible(false);
+        }
+    }
+}
+
+void HomeButton::reset_guiManager(int num)
+{
+    if (num < 0) // presumably a -1 = all case
+    {
+        for (int i = 0; i < 8; i++)
+            mpPaneManager->update(i, -10000.0f, -10000.0f, 0, 0, 0, NULL);
+    }
+    else
+    {
+        mpPaneManager->update(num, -10000.0f, -10000.0f, 0, 0, 0, NULL);
+    }
+}
+
+bool HomeButton::isActive() const
+{
+    return mState == 2;
+}
+
+bool HomeButton::isUpBarActive() const
+{
+    bool flag = true;
+
+    if (!isActive() || mpPairGroupAnmController[12]->isPlaying()
+        || mpPairGroupAnmController[3]->isPlaying())
+    {
+        flag = false;
+    }
+
+    return flag;
+}
+
+bool HomeButton::isDownBarActive()
+{
+    bool flag = true;
+
+    int anm_no[4];
+    anm_no[0] = findGroupAnimator(4, 2);
+    anm_no[1] = findGroupAnimator(5, 3);
+    anm_no[2] = findGroupAnimator(4, 19);
+    anm_no[3] = findGroupAnimator(5, 20);
+
+    if (!isActive() || mpGroupAnmController[anm_no[0]]->isPlaying()
+        || mpGroupAnmController[anm_no[1]]->isPlaying()
+        || mpGroupAnmController[anm_no[2]]->isPlaying()
+        || mpGroupAnmController[anm_no[3]]->isPlaying())
+    {
+        flag = false;
+    }
+
+    return flag;
+}
+
+int HomeButton::getPaneNo(const nw4hbm::lyt::Pane* pPane)
+{
+    int ret = -1;
+    const char* panename = pPane->GetName();
+
+    for (int i = 0; i < mButtonNum; i++)
+    {
+        if (!std::strcmp(panename, getPaneName(i)))
+        {
+            ret = i;
+            break;
+        }
+    }
+
+    for (int i = 0; i < 10; i++)
+    {
+        if (!std::strcmp(panename, getFuncPaneName(i)))
+        {
+            ret = i + mButtonNum;
+            break;
+        }
+    }
+
+    return ret;
+}
+
+int HomeButton::findAnimator(int pane, int anm)
+{
+    for (int i = 0; i < mAnmNum; i++)
+    {
+        if (scAnmTable[i].pane == pane && scAnmTable[i].anm == anm)
+            return i;
+    }
+
+    return -1;
+}
+
+int HomeButton::findGroupAnimator(int pane, int anm)
+{
+    for (int i = 0; i < (int)ARRAY_COUNT(scGroupAnmTable); i++)
+    {
+        if (scGroupAnmTable[i].pane == pane && scGroupAnmTable[i].anm == anm)
+            return i;
+    }
+
+    return -1;
+}
+
+HBMSelectBtnNum HomeButton::getSelectBtnNum()
+{
+
+    if (mState != 18)
+        return HBM_SELECT_NULL;
+    else
+        return mSelectBtnNum;
+}
+
+void HomeButton::setForcusSE()
+{
+    if (mForcusSEWaitTime <= 2)
+        return;
+
+    play_sound(4);
+    mForcusSEWaitTime = 0;
+}
+
+void HomeButton::setAdjustFlag(int flag)
+{
+    nw4hbm::math::VEC2 sc_v;
+
+    mAdjustFlag = static_cast<bool>(flag);
+    mDrawInfo.SetLocationAdjust(mAdjustFlag);
+
+    if (mAdjustFlag)
+    {
+        sc_v = nw4hbm::math::VEC2(mpHBInfo->adjust.x, mpHBInfo->adjust.y);
+        mpLayout->GetRootPane()->SetScale(sc_v);
+
+        if (!mpHBInfo->cursor)
+        {
+            for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                mpCursorLayout[i]->GetRootPane()->SetScale(sc_v);
+        }
+    }
+    else
+    {
+        sc_v = nw4hbm::math::VEC2(1.0f, 1.0f);
+        mpLayout->GetRootPane()->SetScale(sc_v);
+
+        if (!mpHBInfo->cursor)
+        {
+            for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+                mpCursorLayout[i]->GetRootPane()->SetScale(sc_v);
+        }
+    }
+}
+
+void HomeButton::setVolume(int vol)
+{
+    WPADSetSpeakerVolume(vol * 12.7f);
+}
+
+int HomeButton::getVolume()
+{
+    return WPADGetSpeakerVolume() * (1.0f / 12.7f) + 0.9f;
+}
+
+void HomeButton::setVibFlag(bool flag)
+{
+    WPADEnableMotor(flag);
+}
+
+bool HomeButton::getVibFlag()
+{
+    return WPADIsMotorEnabled();
+}
+
+void HomeButtonEventHandler::onEvent(u32 uID, u32 uEvent, void* pData)
+{
+    gui::PaneComponent* p_panecpt = static_cast<gui::PaneComponent*>(mpManager->getComponent(uID));
+    const nw4hbm::lyt::Pane* pPane = p_panecpt->getPane();
+
+    HomeButton* p_hbtn = getHomeButton();
+    NW4HBMAssert(p_hbtn);
+
+    HBController* pCon = static_cast<HBController*>(pData);
+
+    switch (uEvent)
+    {
+    case 1:
+        p_hbtn->startPointEvent(pPane, pData);
+        break;
+
+    case 2:
+        p_hbtn->startLeftEvent(pPane);
+        break;
+
+    case 0:
+        if (pCon->trig & WPAD_BUTTON_A)
+            p_hbtn->startTrigEvent(pPane);
+
+        break;
+    }
+}
+
+void HomeButton::startBlackOut()
+{
+    if (mStartBlackOutFlag)
+        return;
+
+    mStartBlackOutFlag = true;
+
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+        mpController[i]->stopMotor();
+
+    mForceSttInitProcFlag = false;
+    mForceSttFadeInProcFlag = false;
+    mForceStopSyncFlag = false;
+    mForceEndMsgAnmFlag = false;
+
+    switch (mState)
+    {
+    case 0:
+        mForceSttInitProcFlag = true;
+
+    case 1:
+        mForceSttFadeInProcFlag = true;
+        break;
+
+    case 3:
+    case 5:
+    case 6:
+    case 7:
+        if ((mState == 3 && mSelectAnmNum == 5) || (mState == 5 && !mSimpleSyncFlag))
+        {
+            OSCancelAlarm(&mSimpleSyncAlarm);
+            WPADSetSimpleSyncCallback(mSimpleSyncCallback);
+        }
+        else if (!mEndSimpleSyncFlag && mState > 3)
+        {
+            mForceStopSyncFlag = true;
+
+            if (!WPADStopSimpleSync())
+            {
+                OSCancelAlarm(&mSimpleSyncAlarm);
+
+                OSSetAlarmUserDataAny(&mSimpleSyncAlarm, 1);
+                OSSetAlarm(&mSimpleSyncAlarm, OSMillisecondsToTicks(100), &RetrySimpleSyncCallback);
+            }
+        }
+        else
+        {
+            WPADSetSimpleSyncCallback(mSimpleSyncCallback);
+        }
+
+        mForceEndMsgAnmFlag = true;
+        break;
+    }
+
+    mState = 19;
+    mFader.start();
+
+    mSelectBtnNum = HBM_SELECT_BTN2;
+
+    f32 maxFrame = mFader.getMaxFrame();
+    mFadeOutSeTime = maxFrame;
+
+    if (mpHBInfo->sound_callback != NULL)
+    {
+        mpHBInfo->sound_callback(3, maxFrame);
+    }
+}
+
+void HomeButton::setBlackOutColor(u8 red, u8 green, u8 blue)
+{
+    mFader.setColor(red, green, blue);
+}
+
+void HomeButton::setVIBlack(BOOL flag)
+{
+    iVISetBlackFlag = flag;
+}
+
+void HomeButton::BlackFader::init(int maxFrame)
+{
+    frame_ = 0;
+    maxFrame_ = maxFrame;
+    state_ = 0;
+    flag = true;
+}
+
+void HomeButton::BlackFader::calc()
+{
+    if (state_ == 1)
+        frame_++;
+    else if (state_ == 2)
+        frame_--;
+
+    if (frame_ < 0)
+        frame_ = 0;
+    else if (frame_ > maxFrame_)
+        frame_ = maxFrame_;
+}
+
+bool HomeButton::BlackFader::isDone()
+{
+    if (state_ == 1)
+    {
+        if (frame_ == maxFrame_)
+            return true;
+    }
+
+    if (state_ == 2)
+    {
+        if (frame_ == 0)
+            return true;
+    }
+
+    return false;
+}
+
+void HomeButton::BlackFader::draw()
+{
+    u8 alpha = frame_ * scMaxAlpha / maxFrame_;
+
+    initgx();
+
+    GXColor clr = flag ? (GXColor) { red_, green_, blue_, alpha }
+                       : (GXColor) { 0, 0, 0, alpha };
+
+    drawBlackPlate(-1000.0f, -1000.0f, 1000.0f, 1000.0f, clr);
+}
+
+const int HomeButton::scSoundHeapSize_but2 = 0x60000;
+const int HomeButton::scSoundHeapSize_but3 = 0x6f800;
+const int HomeButton::scSoundThreadPrio = 4;
+const int HomeButton::scDvdThreadPrio = 3;
+
+void HomeButton::update_sound()
+{
+    AxSoundMain();
+
+    for (int i = 0; i < WPAD_MAX_CONTROLLERS; i++)
+        mpController[i]->updateSound();
+}
+
+void HomeButton::play_sound(int id)
+{
+    int ret = 0;
+
+    if (mpHBInfo->sound_callback)
+        ret = (*mpHBInfo->sound_callback)(5, id);
+
+    if (ret == 0)
+        PlaySeq(id);
+}
+
+void HomeButton::fadeout_sound(f32 gain)
+{
+    if (mSelectBtnNum == HBM_SELECT_BTN3)
+        return;
+
+    if (mEndInitSoundFlag)
+        AXSetAuxAReturnVolume(gain * 32768.0f);
+
+    SetVolumeAllSeq(gain);
+}
+
+} // namespace homebutton

@@ -62,11 +62,11 @@ int fn_80433BB0(void *, int, int);
 int fn_80419D3C(int, int, void (*)(int, int));
 extern void fn_8040AA6C(unsigned char *, int, int);
 extern void fn_8040A01C(unsigned char *, unsigned int, int, int);
-extern const char *lbl_804D2268[];
-#define lbl_804D2268 (lbl_804D2268[0])
-extern unsigned char *fn_80434D60(void);
-extern void fn_804361B0(void *, void *);
-extern int fn_8043C6CC(void *);
+extern const char *__HBMVersion[];
+#define __HBMVersion (__HBMVersion[0])
+extern unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
+extern void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(void *, void *);
+extern int getSelectBtnNum__Q210homebutton10HomeButtonFv(void *);
 extern void fn_80415FD0(int, int, int, int, int, unsigned long, void *, int, int, int);
 extern void OSRegisterShutdownFunction(void *);
 extern int fn_8042622C(void);
@@ -80,7 +80,7 @@ extern void fn_804184D8(void);
 extern unsigned char lbl_805583A8;
 extern int lbl_805583B8, lbl_805583C0, lbl_8055748C, lbl_805583BC;
 extern unsigned char lbl_804CEDC8[];
-extern void fn_804357A8(void);
+extern void init__Q210homebutton10HomeButtonFv(void);
 extern const char lbl_804CD2E8[];
 extern const char lbl_804CD48C[];
 extern void fn_8040AC94(void *, int);
@@ -231,18 +231,18 @@ extern void fn_803EEDFC(unsigned char*, unsigned char, unsigned short, unsigned 
 extern int fn_803F6E70(int, void*, void*);
 extern void fn_803EEA7C(void*, int);
 extern unsigned char lbl_80547D20[];
-extern void *fn_8044A080(void *, int);
-extern void *fn_8044A060(void *, void *);
-extern void fn_80449FF4(void *, void *);
+extern void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, int);
+extern void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
+extern void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
 extern unsigned char lbl_804D1D78[];
 extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
-extern void fn_80444338(void *, int);
+extern void __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, int);
 extern int fn_8042D06C(unsigned int *, int, unsigned int *);
 extern int fn_8042D4E8(unsigned int *);
 extern unsigned int fn_8042D4FC(const unsigned int *);
 extern int fn_8042D504(void);
-extern const char *lbl_804D2308[];
-extern const char *lbl_804D2C08[];
+extern const char *scBtnName__Q210homebutton10HomeButton[];
+extern const char *scFuncTouchPaneName__Q210homebutton10HomeButton[];
 extern const char lbl_804CB8B4[];
 extern int fn_8040402C(void *);
 extern const char lbl_804CBD00[], lbl_804CBD34[];
@@ -490,12 +490,12 @@ typedef struct TRKEventQueue {
 } TRKEventQueue;
 
 extern TRKEventQueue lbl_8050D7B0;
-extern void fn_80433A70(void *self, int index);
+extern void Connect__Q210homebutton9RemoteSpkFl(void *self, int index);
 extern void fn_803D8914(int bufferId);
 extern int fn_803DA5F0(int *mutex);
 extern int fn_803DA5F8(int *mutex);
 extern void fn_8000449C(void *destination, const void *source, unsigned long size);
-extern void *lbl_804D226C;
+extern void *spAllocator;
 extern int MEMAllocFromAllocator(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void fn_8000446C(void *dst, int value, unsigned long size);
@@ -718,7 +718,7 @@ void fn_803D4D3C(void) {
     fn_803D1520();
 }
 
-void fn_803D4D40(void) {
+void log10(void) {
     fn_803D1B04();
 }
 
@@ -830,7 +830,7 @@ EXICallback fn_803D571C(int chan, EXICallback callback)
 }
 #pragma dont_inline reset
 #pragma scheduling reset
-extern unsigned long lbl_805541B0[8];
+extern unsigned long spHomeButtonObj__Q210homebutton10HomeButton[8];
 #pragma scheduling off
 void EXTIntrruptHandler(short interrupt, OSContext *context)
 {
@@ -2407,7 +2407,7 @@ void MEMFreeToAllocator(void* self, void* arg)
 }
 
 extern char lbl_8055F6E8[];
-void fn_803DF170(int *p, int a, int b)
+void MEMInitAllocatorForExpHeap(int *p, int a, int b)
 {
     *(void **)&p[0] = &lbl_8055F6E8;
     p[1] = a;
@@ -10648,7 +10648,7 @@ int fn_8041876C(void)
     return fn_80426594();
 }
 
-unsigned char fn_80418770(int index)
+unsigned char WPADGetRadioSensitivity(int index)
 {
     unsigned char* p = lbl_8054CF90[index];
     int level = OSDisableInterrupts();
@@ -11487,7 +11487,7 @@ void* fn_8042743C(void* key)
     return result;
 }
 
-extern int fn_80434B9C(void*, void*);
+extern int __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(void*, void*);
 extern const char lbl_804D1074[];
 void* fn_80427514(void)
 {
@@ -12038,15 +12038,15 @@ void *fn_804315DC(unsigned char *p, int flag)
     void *heap;
     if (p) {
         *(void **)p = lbl_804D1D78;
-        node = fn_8044A060(p + 8, 0);
+        node = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(p + 8, 0);
         while (node) {
-            fn_80449FF4(p + 8, node);
+            List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(p + 8, node);
             heap = *(void **)(p + 0x14);
             if (heap)
                 MEMFreeToAllocator(heap, node);
             else
                 __dl__FPv(node);
-            node = fn_8044A060(p + 8, 0);
+            node = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(p + 8, 0);
         }
         if (flag > 0)
             __dl__FPv(p);
@@ -12060,7 +12060,7 @@ void fn_80431698(unsigned char *p)
     unsigned int i;
     void *obj;
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
-        obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
+        obj = ((void **)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(p + 8, (unsigned short)i))[1];
         (*(void (***)(void *))obj)[3](obj);
     }
 }
@@ -12078,8 +12078,8 @@ void fn_80431700(unsigned char *p)
     p[11] = 0;
 }
 
-extern void *fn_800733C4(int);
-extern void fn_80449F84(void *, void *);
+extern void *__nw__FUl(int);
+extern void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
 void fn_8043172C(char *self, char *obj)
 {
     int id = (*(int (**)(char *))(*(int *)obj + 0x20))(obj);
@@ -12092,14 +12092,14 @@ void fn_8043172C(char *self, char *obj)
             node[0] = (void *)id;
             node[1] = obj;
         }
-        fn_80449F84(self + 8, node);
+        List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(self + 8, node);
     } else {
-        node = (void **)fn_800733C4(0x10);
+        node = (void **)__nw__FUl(0x10);
         if (node != 0) {
             node[0] = (void *)id;
             node[1] = obj;
         }
-        fn_80449F84(self + 8, node);
+        List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(self + 8, node);
     }
 }
 
@@ -12108,15 +12108,15 @@ void fn_804317F0(void* self, unsigned int v)
     *(unsigned int*)((char*)self + 0x28) = v;
 }
 
-void fn_804317F8(unsigned char *p, void *obj)
+void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(unsigned char *p, void *obj)
 {
     void **node;
     void *heap;
-    for (node = fn_8044A060(p + 8, 0); node; node = fn_8044A060(p + 8, node)) {
+    for (node = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(p + 8, 0); node; node = List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(p + 8, node)) {
         if (node[1] == obj)
             break;
     }
-    fn_80449FF4(p + 8, node);
+    List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(p + 8, node);
     heap = *(void **)(p + 0x14);
     if (heap)
         MEMFreeToAllocator(heap, node);
@@ -12126,7 +12126,7 @@ void fn_804317F8(unsigned char *p, void *obj)
 
 unsigned int fn_80431898(unsigned char *p, int index)
 {
-    return ((unsigned int *)fn_8044A080(p + 8, (unsigned short)index))[1];
+    return ((unsigned int *)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(p + 8, (unsigned short)index))[1];
 }
 
 unsigned char fn_80431A68(unsigned char* p)
@@ -12150,7 +12150,7 @@ void fn_80431AA0(unsigned char* self)
 {
     unsigned int i;
     for (i = 0; i < *(unsigned short*)(self + 0x10); i++) {
-        void* obj = *(void**)((char*)fn_8044A080(self + 8, (unsigned short)i) + 4);
+        void* obj = *(void**)((char*)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(self + 8, (unsigned short)i) + 4);
         ((void (*)(void))(*(void***)obj)[4])();
     }
 }
@@ -12167,7 +12167,7 @@ void fn_80431B0C(unsigned char *p)
     void *obj;
     void (**vt)(void *);
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
-        obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
+        obj = ((void **)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(p + 8, (unsigned short)i))[1];
         vt = *(void (***)(void *))obj;
         vt[6](obj);
     }
@@ -12184,7 +12184,7 @@ void fn_80431B78(unsigned char *p, void *arg)
     unsigned int i;
     void *obj;
     for (i = 0; i < *(unsigned short *)(p + 0x10); i++) {
-        obj = ((void **)fn_8044A080(p + 8, (unsigned short)i))[1];
+        obj = ((void **)List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(p + 8, (unsigned short)i))[1];
         (*(void (***)(void *, void *))obj)[0x14](obj, arg);
     }
 }
@@ -12206,22 +12206,22 @@ void *fn_80431D8C(void *p, int f)
     return p;
 }
 
-extern unsigned int lbl_80553FF0;
-void fn_80431DCC(void *self, unsigned char *arg)
+extern unsigned int suIDCounter__Q310homebutton3gui11PaneManager;
+void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void *self, unsigned char *arg)
 {
     unsigned char *data;
-    lbl_80553FF0 = 0;
+    suIDCounter__Q310homebutton3gui11PaneManager = 0;
     data = *(unsigned char **)(arg + 0x10);
     (*(void (**)(void *, void *))(*(unsigned char **)self + 0x5c))(self, data + 0x10);
 }
 
-void fn_80431DF0(void **o, unsigned char *a) {
+void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void **o, unsigned char *a) {
     void (*f)(void*, void*) = *(void (**)(void*, void*))(*(unsigned char**)o + 0x5c);
     unsigned char *q = *(unsigned char**)(a + 0x10);
     f(o, q + 0x10);
 }
 
-void fn_80432098(int a, int b) {
+void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(int a, int b) {
     *(int*)(a + 0x2c) = b;
 }
 
@@ -12232,19 +12232,19 @@ void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void)
 }
 
 extern unsigned int lbl_80495750[];
-void fn_804320AC(int **o, unsigned char *a)
+void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(int **o, unsigned char *a)
 {
     void (**vt)(int **, void *) = *(void (***)(int **, void *))o;
     vt[0x18](o, *(unsigned char **)(a + 0x10) + 0x10);
 }
 
 #pragma frame_pointer off
-unsigned int fn_804321E0(unsigned char *self, unsigned int key)
+unsigned int getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(unsigned char *self, unsigned int key)
 {
     unsigned int i;
     unsigned int *entry;
     for (i = 0; i < *(unsigned short *)(self + 0x10); ++i) {
-        entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        entry = List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(self + 0x18, (unsigned short)i);
         if (entry[0] == key)
             return entry[1];
     }
@@ -12258,7 +12258,7 @@ void fn_80432258(unsigned char *self, int arg)
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
         void *obj;
-        void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
+        void **entry = List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(self + 0x18, (unsigned short)i);
         if (*(void **)((char *)entry + 4) == typeInfo__Q36nw4hbm3lyt8Bounding)
             obj = entry[1];
         else
@@ -12274,8 +12274,8 @@ int fn_80432454(char* p) {
     return *(int*)(p + 0x24);
 }
 
-unsigned char fn_804326FC(void *);
-int fn_80432708(int *);
+unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void *);
+int GetParent__Q36nw4hbm3lyt4PaneCFv(int *);
 int fn_804325FC(void *arg0)
 {
     void *p;
@@ -12291,18 +12291,18 @@ int fn_804325FC(void *arg0)
     if (!(*(unsigned char *)((char *)p + 0xcf) & 1)) return 0;
     p = *(void **)((char *)p + 0xc);
     if (p == 0) return 1;
-    if (!fn_804326FC(p)) return 0;
-    if (!fn_80432708(p)) return 1;
-    fn_80432708(p);
+    if (!IsVisible__Q36nw4hbm3lyt4PaneFv(p)) return 0;
+    if (!GetParent__Q36nw4hbm3lyt4PaneCFv(p)) return 1;
+    GetParent__Q36nw4hbm3lyt4PaneCFv(p);
     return fn_804325FC(p);
 }
 
-unsigned char fn_804326FC(void* p)
+unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void* p)
 {
     return *(unsigned char*)((char*)p + 0xcf) & 1;
 }
 
-int fn_80432708(int* p) {
+int GetParent__Q36nw4hbm3lyt4PaneCFv(int* p) {
     return p[3];
 }
 
@@ -12395,7 +12395,7 @@ int fn_8043283C(void)
     return 0x0;
 }
 
-void fn_80432844(void *self, void *arg) {
+void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(void *self, void *arg) {
     *(void **)((char *)self + 0x24) = arg;
 }
 
@@ -12414,7 +12414,7 @@ void fn_80432A70(void)
 }
 
 #pragma global_optimizer off
-unsigned char *fn_80432ADC(unsigned char *self, int index, int value)
+unsigned char *__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk(unsigned char *self, int index, int value)
 {
     extern const float lbl_804959D0[];
     extern void OSCreateAlarm(void *);
@@ -12453,26 +12453,26 @@ void fn_80432E28(unsigned char* p)
     *(float*)(p + 0xc) = f;
 }
 
-void fn_80432E3C(void *self)
+void connect__Q210homebutton10ControllerFv(void *self)
 {
-    fn_80433A70(*(void **)((char *)self + 0x20), *(int *)self);
+    Connect__Q210homebutton9RemoteSpkFl(*(void **)((char *)self + 0x20), *(int *)self);
 }
 
 
-void fn_80432E4C(void) {}
+void disconnect__Q210homebutton10ControllerFv(void) {}
 
-void fn_80432E50(void* p, float f)
+void setSpeakerVol__Q210homebutton10ControllerFf(void* p, float f)
 {
     *(float*)((char*)p + 4) = f;
 }
 
-void fn_804341B8(void *, int, int);
-void fn_8043284C(void);
-void fn_80432960(void);
+void InitAxSound__10homebuttonFPCvPvUl(void *, int, int);
+void wpadConnectCallback__Q210homebutton10ControllerFll(void);
+void wpadExtensionCallback__Q210homebutton10ControllerFll(void);
 extern const float lbl_804959D8;
 void fn_80433AFC(int, int, int, int);
 long long OSGetTime(void);
-void fn_80432E58(unsigned char *self, int value)
+void playSound__Q210homebutton10ControllerFi(unsigned char *self, int value)
 {
     if (self[0x41] == 0) {
         fn_80433AFC(*(int *)(self + 0x20), *(int *)self, value,
@@ -12489,21 +12489,21 @@ void fn_80432E58(unsigned char *self, int value)
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern int fn_8043DBDC(void *);
 extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-int fn_80432EF4(int *self, int arg) {
+int isPlayingSoundId__Q210homebutton10ControllerCFi(int *self, int arg) {
     if (fn_80433B94((unsigned char *)self[8], self[0]) == 0) {
         return 0;
     }
     return fn_80433BB0((void *)self[8], self[0], arg);
 }
 
-void fn_80432F54(unsigned char* p)
+void initSound__Q210homebutton10ControllerFv(unsigned char* p)
 {
     p[0x42] = 0;
     p[0x43] = 0;
 }
 
 extern int fn_80433BE0(void *self, int index);
-void fn_8043319C(void *self)
+void isPlayReady__Q210homebutton10ControllerCFv(void *self)
 {
     fn_80433BE0(*(void **)((char *)self + 0x20), *(int *)self);
 }
@@ -12512,7 +12512,7 @@ void fn_804331AC(void)
 {
 }
 
-void fn_804331B0(char *p) {
+void startMotor__Q210homebutton10ControllerFv(char *p) {
     int i = *(int *)p;
     if (i < 4 && *(unsigned char *)(p + 0x44) != 0 && fn_80433B94(*(unsigned char **)(p + 0x20), i) == 0) {
         *(unsigned char *)(p + 0x1c) = 1;
@@ -12530,7 +12530,7 @@ void fn_80433214(unsigned char *p)
     }
 }
 
-int fn_80433244(int *self, int arg)
+int getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(int *self, int arg)
 {
     if (*self >= 4) {
         return -2;
@@ -12569,7 +12569,7 @@ extern char *fn_80407D74(unsigned short);
 extern void fn_80407BEC(void *);
 extern int fn_80409864(int);
 extern void fn_8040967C(void);
-void fn_80433598(int *p)
+void ClearPcm__Q210homebutton9RemoteSpkFv(int *p)
 {
     p[0x14] = 0;
     p[0x16] = -1;
@@ -12581,14 +12581,14 @@ void fn_80433598(int *p)
     p[0x64] = -1;
 }
 
-extern void fn_80433330(void);
+extern void UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
 extern unsigned int OS_BUS_CLOCK;
-void fn_80433724(unsigned char *p, int arg)
+void Start__Q210homebutton9RemoteSpkFv(unsigned char *p, int arg)
 {
     int i;
     if (p[0x1ec] != 0) {
         OSCreateAlarm(p + 0x1a0);
-        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000, fn_80433330);
+        fn_80399784(p + 0x1a0, OSGetTime(), OS_BUS_CLOCK_SPEED / 500000, UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext);
         i = 0;
         do {
             OSCreateAlarm(p);
@@ -12602,7 +12602,7 @@ void fn_80433724(unsigned char *p, int arg)
     }
 }
 
-void fn_804337F8(unsigned char *p)
+void Stop__Q210homebutton9RemoteSpkFv(unsigned char *p)
 {
     int i;
     fn_80399808(p + 0x1a0);
@@ -12615,21 +12615,21 @@ void fn_804337F8(unsigned char *p)
 }
 
 extern void fn_80399C38(void);
-extern void fn_8043387C(int, int);
-extern void fn_8043398C(void);
+extern void SpeakerOnCallback__Q210homebutton9RemoteSpkFll(int, int);
+extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
 extern char *lbl_80554190;
 extern void fn_8041A920(void *, int, void (*)(void));
 void fn_8043384C(void)
 {
     void *context = ((void *(*)(void))fn_80399C38)();
-    fn_8041A920(context, 1, (void (*)(void))fn_8043387C);
+    fn_8041A920(context, 1, (void (*)(void))SpeakerOnCallback__Q210homebutton9RemoteSpkFll);
 }
 
-extern void fn_8043398C(void);
+extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
 void fn_8043395C(void)
 {
     void *context = ((void *(*)(void))fn_80399C38)();
-    fn_8041A920(context, 4, fn_8043398C);
+    fn_8041A920(context, 4, SpeakerPlayCallback__Q210homebutton9RemoteSpkFll);
 }
 
 int fn_80433B94(unsigned char* base, int i)
@@ -12667,80 +12667,80 @@ void fn_80433DB8(void) {
 extern int fn_803F3B54(void);
 extern unsigned char lbl_8055F718;
 extern unsigned char lbl_8055F720;
-void fn_80434398(void)
+void AxSoundMain__10homebuttonFv(void)
 {
 }
 
 extern void HBMMIXSetSoundMode(void (*callback)(void));
-void fn_8043469C(void (*cb)(void))
+void SetSoundMode__10homebuttonFUl(void (*cb)(void))
 {
     HBMMIXSetSoundMode(cb);
 }
 
 int MEMAllocFromAllocator(void *, int);
 int MEMAllocFromAllocator(void *p, int value);
-int fn_804346A0(int value)
+int HBMAllocMem__FUl(int value)
 {
-    return MEMAllocFromAllocator((void *)lbl_804D226C, value);
+    return MEMAllocFromAllocator((void *)spAllocator, value);
 }
 
-void fn_804347E8(void)
+void HBMInit(void)
 {
-    OSRegisterVersion(lbl_804D2268);
-    fn_80434D60();
-    fn_804357A8();
+    OSRegisterVersion(__HBMVersion);
+    getInstance__Q210homebutton10HomeButtonFv();
+    init__Q210homebutton10HomeButtonFv();
 }
 
-void fn_80434818(void *p)
+void HBMCalc(void *p)
 {
-    fn_804361B0(fn_80434D60(), p);
-    fn_8043C6CC(fn_80434D60());
+    calc__Q210homebutton10HomeButtonFPC17HBMControllerData(getInstance__Q210homebutton10HomeButtonFv(), p);
+    getSelectBtnNum__Q210homebutton10HomeButtonFv(getInstance__Q210homebutton10HomeButtonFv());
 }
 
-unsigned char *fn_80434D60(void);
-void fn_80438080(void);
-void fn_80434854(void) {
-    fn_80434D60();
-    fn_80438080();
+unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
+void draw__Q210homebutton10HomeButtonFv(void);
+void HBMDraw(void) {
+    getInstance__Q210homebutton10HomeButtonFv();
+    draw__Q210homebutton10HomeButtonFv();
 }
-int fn_8043C6CC();
-void fn_80434878(void) {
-    fn_80434D60();
-    fn_8043C6CC();
-}
-
-extern void* fn_8043C6E8(void* self, void* id);
-void fn_8043489C(void* arg0) {
-    fn_8043C6E8((void*)fn_80434D60(), arg0);
+int getSelectBtnNum__Q210homebutton10HomeButtonFv();
+void HBMGetSelectBtnNum(void) {
+    getInstance__Q210homebutton10HomeButtonFv();
+    getSelectBtnNum__Q210homebutton10HomeButtonFv();
 }
 
-void fn_8043C8CC(void);
-void fn_804348D0(void) {
-    fn_80434D60();
-    fn_8043C8CC();
+extern void* setAdjustFlag__Q210homebutton10HomeButtonFi(void* self, void* id);
+void HBMSetAdjustFlag(void* arg0) {
+    setAdjustFlag__Q210homebutton10HomeButtonFi((void*)getInstance__Q210homebutton10HomeButtonFv(), arg0);
 }
 
-unsigned char fn_804348F4(void)
+void startBlackOut__Q210homebutton10HomeButtonFv(void);
+void HBMStartBlackOut(void) {
+    getInstance__Q210homebutton10HomeButtonFv();
+    startBlackOut__Q210homebutton10HomeButtonFv();
+}
+
+unsigned char HBMIsReassignedControllers(void)
 {
-    return fn_80434D60()[0x90];
+    return getInstance__Q210homebutton10HomeButtonFv()[0x90];
 }
 
-void fn_80434918(unsigned char a, unsigned char b, unsigned char c)
+void HBMSetBlackOutColor(unsigned char a, unsigned char b, unsigned char c)
 {
-    extern void fn_8043CAC4(unsigned char *, unsigned char, unsigned char, unsigned char);
-    fn_8043CAC4(fn_80434D60(), a, b, c);
+    extern void setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(unsigned char *, unsigned char, unsigned char, unsigned char);
+    setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(getInstance__Q210homebutton10HomeButtonFv(), a, b, c);
 }
 
-void fn_8043496C(void *self, int a, int b)
+void HBMCreateSound(void *self, int a, int b)
 {
-    fn_80434D60();
-    fn_804341B8(self, a, b);
+    getInstance__Q210homebutton10HomeButtonFv();
+    InitAxSound__10homebuttonFPCvPvUl(self, a, b);
 }
 
-void fn_8043CAD4();
-void fn_804349C0(void) {
-    fn_80434D60();
-    fn_8043CAD4();
+void update_sound__Q210homebutton10HomeButtonFv();
+void HBMUpdateSound(void) {
+    getInstance__Q210homebutton10HomeButtonFv();
+    update_sound__Q210homebutton10HomeButtonFv();
 }
 
 void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag)
@@ -12748,28 +12748,28 @@ void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag)
     if (self != 0) {
         if (self + 0x24 != 0)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(self + 0x24, 0);
-        fn_80444338(self, 0);
+        __dt__Q36nw4hbm3lyt16ResourceAccessorFv(self, 0);
         if (flag > 0)
             __dl__FPv(self);
     }
     return self;
 }
 
-void fn_80434D14(void* a)
+void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(void* a)
 {
-    void* p = (void*)fn_804346A0(0x7a0);
+    void* p = (void*)HBMAllocMem__FUl(0x7a0);
     if (p == 0)
         return;
     if (p != 0)
-        lbl_805541B0[0] = (unsigned long)fn_80434B9C(p, a);
+        spHomeButtonObj__Q210homebutton10HomeButton[0] = (unsigned long)__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(p, a);
 }
 
-unsigned char *fn_80434D60(void)
+unsigned char *getInstance__Q210homebutton10HomeButtonFv(void)
 {
-    return (unsigned char *)lbl_805541B0[0];
+    return (unsigned char *)spHomeButtonObj__Q210homebutton10HomeButton[0];
 }
 
-void fn_80435724(unsigned char *p)
+void set_text__Q210homebutton10HomeButtonFv(unsigned char *p)
 {
     int index = 0;
     int row = 0;
@@ -12809,7 +12809,7 @@ extern void fn_8041875C(void);
 #pragma opt_common_subs off
 void fn_804382E0(void *alarm, void *context)
 {
-    unsigned char *state = (unsigned char *)lbl_805541B0[0];
+    unsigned char *state = (unsigned char *)spHomeButtonObj__Q210homebutton10HomeButton[0];
     unsigned int mode;
     int done;
     mode = ((unsigned int (*)(void *))fn_80399C38)(alarm);
@@ -12837,19 +12837,19 @@ void fn_804383AC(int a)
 {
     void (*fn)(void);
     if (a == 1) {
-        *(unsigned char *)((unsigned char *)*(void **)lbl_805541B0 + 0x92) = 1;
+        *(unsigned char *)((unsigned char *)*(void **)spHomeButtonObj__Q210homebutton10HomeButton + 0x92) = 1;
     }
-    fn = *(void (**)(void))((unsigned char *)*(void **)lbl_805541B0 + 0x20c);
+    fn = *(void (**)(void))((unsigned char *)*(void **)spHomeButtonObj__Q210homebutton10HomeButton + 0x20c);
     if (fn != 0)
         fn();
 }
 
-int fn_8043C61C(unsigned char *p, const char *record)
+int getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(unsigned char *p, const char *record)
 {
     int count = *(int *)(p + 0xc);
     const char *key = record + 0xb4;
     int result = -1;
-    const char **name = lbl_804D2308;
+    const char **name = scBtnName__Q210homebutton10HomeButton;
     int i = 0;
     while (i < count) {
         if (strcmp(key, *name) == 0) {
@@ -12859,7 +12859,7 @@ int fn_8043C61C(unsigned char *p, const char *record)
         name++;
         i++;
     }
-    name = lbl_804D2C08;
+    name = scFuncTouchPaneName__Q210homebutton10HomeButton;
     i = 0;
     do {
         if (strcmp(key, *name) == 0) {
@@ -12872,7 +12872,7 @@ int fn_8043C61C(unsigned char *p, const char *record)
     return result;
 }
 
-int fn_8043C6CC(void* self)
+int getSelectBtnNum__Q210homebutton10HomeButtonFv(void* self)
 {
     if (*(int*)((char*)self + 0x14) != 0x12) {
         return -1;
@@ -12880,10 +12880,10 @@ int fn_8043C6CC(void* self)
     return *(int*)((char*)self + 0xb8);
 }
 
-void fn_80439890(void *, int, unsigned int *);
-void fn_8043A6C0(void *, int);
-void fn_8043B180(void *, int);
-void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
+void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(void *, int, unsigned int *);
+void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
+void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
+void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(void **self, int unused, int event, unsigned int *flags)
 {
     void *object = self[1];
     void **table = *(void ***)object;
@@ -12893,33 +12893,33 @@ void fn_8043C80C(void **self, int unused, int event, unsigned int *flags)
 
     switch (event) {
     case 1:
-        fn_80439890(context, value, flags);
+        startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(context, value, flags);
         break;
     case 2:
-        fn_8043A6C0(context, value);
+        startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(context, value);
         break;
     case 0:
         if (flags[4] & 0x800)
-            fn_8043B180(context, value);
+            startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(context, value);
         break;
     }
 }
 
-void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
+void setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(unsigned char* p, unsigned char a, unsigned char b, unsigned char c)
 {
     p[0x461] = a;
     p[0x462] = b;
     p[0x463] = c;
 }
 
-void fn_8043CAD4(unsigned char* p)
+void update_sound__Q210homebutton10HomeButtonFv(unsigned char* p)
 {
-    extern void fn_80432F64(unsigned int);
+    extern void updateSound__Q210homebutton10ControllerFv(unsigned int);
     int i;
-    fn_80434398();
+    AxSoundMain__10homebuttonFv();
     i = 0;
     do {
-        fn_80432F64(*(unsigned int*)(p + 0x2ac));
+        updateSound__Q210homebutton10ControllerFv(*(unsigned int*)(p + 0x2ac));
         i++;
         p += 4;
     } while (i < 4);

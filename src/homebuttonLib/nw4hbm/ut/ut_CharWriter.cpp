@@ -5,7 +5,7 @@
 #include "revolution/hbm/nw4hbm/ut/Color.h"
 #include "revolution/hbm/nw4hbm/ut/Font.h"
 
-#include "revolution/gx.h"
+#include "revolution/GX.h"
 
 namespace nw4hbm {
 

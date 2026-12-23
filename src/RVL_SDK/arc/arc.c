@@ -62,11 +62,11 @@ int isPlayingId__Q210homebutton9RemoteSpkCFli(void *, int, int);
 int WPADGetInfoAsync(int, int, void (*)(int, int));
 extern void PORT_FlowInd(unsigned char *, int, int);
 extern void PORT_DlcEstablishCnf(unsigned char *, unsigned int, int, int);
-extern const char *lbl_804D2268[];
-#define lbl_804D2268 (lbl_804D2268[0])
-extern unsigned char *fn_80434D60(void);
-extern void fn_804361B0(void *, void *);
-extern int fn_8043C6CC(void *);
+extern const char *__HBMVersion[];
+#define __HBMVersion (__HBMVersion[0])
+extern unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
+extern void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(void *, void *);
+extern int getSelectBtnNum__Q210homebutton10HomeButtonFv(void *);
 extern void __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, int);
 extern void OSRegisterShutdownFunction(void *);
 extern int WUDInit(void);
@@ -80,7 +80,7 @@ extern void WPADiInitSub(void);
 extern unsigned char _regShutdown;
 extern int _startup, _initialized, _recFlag, _recCnt;
 extern unsigned char ShutdownFunctionInfo[];
-extern void fn_804357A8(void);
+extern void init__Q210homebutton10HomeButtonFv(void);
 extern const char lbl_804CD2E8[];
 extern const char lbl_804CD48C[];
 extern void port_rfc_closed(void *, int);
@@ -231,18 +231,18 @@ extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, u
 extern int BTM_PmRegister(int, void*, void*);
 extern void bta_dm_pm_set_mode(void*, int);
 extern unsigned char l2cb[];
-extern void *fn_8044A080(void *, int);
-extern void *fn_8044A060(void *, void *);
-extern void fn_80449FF4(void *, void *);
+extern void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, int);
+extern void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
+extern void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
 extern unsigned char __vt__Q310homebutton3gui7Manager[];
 extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
-extern void fn_80444338(void *, int);
+extern void __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, int);
 extern int ARCFastOpen(unsigned int *, int, unsigned int *);
 extern int ARCGetStartAddrInMem(unsigned int *);
 extern unsigned int ARCGetLength(const unsigned int *);
 extern int ARCClose(void);
-extern const char *lbl_804D2308[];
-extern const char *lbl_804D2C08[];
+extern const char *scBtnName__Q210homebutton10HomeButton[];
+extern const char *scFuncTouchPaneName__Q210homebutton10HomeButton[];
 extern const char lbl_804CB8B4[];
 extern int L2CA_DisconnectReq(void *);
 extern const char lbl_804CBD00[], lbl_804CBD34[];
@@ -490,12 +490,12 @@ typedef struct TRKEventQueue {
 } TRKEventQueue;
 
 extern TRKEventQueue gTRKEventQueue;
-extern void fn_80433A70(void *self, int index);
+extern void Connect__Q210homebutton9RemoteSpkFl(void *self, int index);
 extern void TRKReleaseBuffer(int bufferId);
 extern int TRKReleaseMutex(int *mutex);
 extern int TRKAcquireMutex(int *mutex);
 extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern void *lbl_804D226C;
+extern void *spAllocator;
 extern int MEMAllocFromAllocator(void *object, int value);
 extern void TRK_board_display(const char *message);
 extern void TRK_memset(void *dst, int value, unsigned long size);
@@ -584,7 +584,7 @@ void fn_803D4D38(void);
 
 void fn_803D4D3C(void);
 
-void fn_803D4D40(void);
+void log10(void);
 
 void pow(void);
 
@@ -619,7 +619,7 @@ extern void SetExiInterruptMask(int chan, EXIControl *exi);
 EXICallback EXISetExiCallback(int chan, EXICallback callback);
 #pragma dont_inline reset
 #pragma scheduling reset
-extern unsigned long lbl_805541B0[8];
+extern unsigned long spHomeButtonObj__Q210homebutton10HomeButton[8];
 #pragma scheduling off
 void EXTIntrruptHandler(short interrupt, OSContext *context);
 #pragma dont_inline on
@@ -1027,7 +1027,7 @@ int MEMAllocFromAllocator(void *object, int value);
 void MEMFreeToAllocator(void* self, void* arg);
 
 extern char lbl_8055F6E8[];
-void fn_803DF170(int *p, int a, int b);
+void MEMInitAllocatorForExpHeap(int *p, int a, int b);
 
 void MEMInitList(void *self, unsigned short value);
 
@@ -2719,7 +2719,7 @@ void WPADGetWorkMemorySize(void);
 int WUDGetStatus(void);
 int WPADGetStatus(void);
 
-unsigned char fn_80418770(int index);
+unsigned char WPADGetRadioSensitivity(int index);
 
 unsigned char WPADGetSensorBarPosition(void);
 
@@ -2891,7 +2891,7 @@ void install_patch_cb(int a);
 
 void* WUDiGetDevInfo(void* key);
 
-extern int fn_80434B9C(void*, void*);
+extern int __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(void*, void*);
 extern const char lbl_804D1074[];
 void* WUDiGetNewDevInfo(void);
 
@@ -3149,13 +3149,13 @@ void init__Q310homebutton3gui7ManagerFv(unsigned char *p);
 #pragma optimize_for_size reset
 void init__Q310homebutton3gui9ComponentFv(unsigned char *p);
 
-extern void *fn_800733C4(int);
-extern void fn_80449F84(void *, void *);
+extern void *__nw__FUl(int);
+extern void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
 void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, char *obj);
 
 void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v);
 
-void fn_804317F8(unsigned char *p, void *obj);
+void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(unsigned char *p, void *obj);
 
 unsigned int getComponent__Q310homebutton3gui7ManagerFUl(unsigned char *p, int index);
 
@@ -3184,21 +3184,21 @@ void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f);
 
 void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f);
 
-extern unsigned int lbl_80553FF0;
-void fn_80431DCC(void *self, unsigned char *arg);
+extern unsigned int suIDCounter__Q310homebutton3gui11PaneManager;
+void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void *self, unsigned char *arg);
 
-void fn_80431DF0(void **o, unsigned char *a);
+void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void **o, unsigned char *a);
 
-void fn_80432098(int a, int b);
+void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(int a, int b);
 
 extern char typeInfo__Q36nw4hbm3lyt4Pane[];
 void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void);
 
 extern unsigned int btm_esco_defaults[];
-void fn_804320AC(int **o, unsigned char *a);
+void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(int **o, unsigned char *a);
 
 #pragma frame_pointer off
-unsigned int fn_804321E0(unsigned char *self, unsigned int key);
+unsigned int getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(unsigned char *self, unsigned int key);
 
 #pragma global_optimizer off
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg);
@@ -3206,13 +3206,13 @@ void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(
 
 int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p);
 
-unsigned char fn_804326FC(void *);
-int fn_80432708(int *);
+unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void *);
+int GetParent__Q36nw4hbm3lyt4PaneCFv(int *);
 int fn_804325FC(void *arg0);
 
-unsigned char fn_804326FC(void* p);
+unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void* p);
 
-int fn_80432708(int* p);
+int GetParent__Q36nw4hbm3lyt4PaneCFv(int* p);
 
 int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1);
 
@@ -3235,50 +3235,50 @@ void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(in
 
 int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void);
 
-void fn_80432844(void *self, void *arg);
+void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(void *self, void *arg);
 
 void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void);
 
 #pragma global_optimizer off
-unsigned char *fn_80432ADC(unsigned char *self, int index, int value);
+unsigned char *__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk(unsigned char *self, int index, int value);
 #pragma global_optimizer reset
 void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p);
 
 void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p);
 
-void fn_80432E3C(void *self);
+void connect__Q210homebutton10ControllerFv(void *self);
 
 
-void fn_80432E4C(void);
+void disconnect__Q210homebutton10ControllerFv(void);
 
-void fn_80432E50(void* p, float f);
+void setSpeakerVol__Q210homebutton10ControllerFf(void* p, float f);
 
-void fn_804341B8(void *, int, int);
-void fn_8043284C(void);
-void fn_80432960(void);
+void InitAxSound__10homebuttonFPCvPvUl(void *, int, int);
+void wpadConnectCallback__Q210homebutton10ControllerFll(void);
+void wpadExtensionCallback__Q210homebutton10ControllerFll(void);
 extern const float lbl_804959D8;
 void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
 long long OSGetTime(void);
-void fn_80432E58(unsigned char *self, int value);
+void playSound__Q210homebutton10ControllerFi(unsigned char *self, int value);
 
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
 extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-int fn_80432EF4(int *self, int arg);
+int isPlayingSoundId__Q210homebutton10ControllerCFi(int *self, int arg);
 
-void fn_80432F54(unsigned char* p);
+void initSound__Q210homebutton10ControllerFv(unsigned char* p);
 
 extern int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-void fn_8043319C(void *self);
+void isPlayReady__Q210homebutton10ControllerCFv(void *self);
 
 void getController__Q210homebutton10ControllerFv(void);
 
-void fn_804331B0(char *p);
+void startMotor__Q210homebutton10ControllerFv(char *p);
 
 #pragma global_optimizer off
 void stopMotor__Q210homebutton10ControllerFv(unsigned char *p);
 
-int fn_80433244(int *self, int arg);
+int getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(int *self, int arg);
 #pragma optimize_for_size reset
 
 #pragma global_optimizer reset
@@ -3294,22 +3294,22 @@ extern char *l2cu_find_lcb_by_handle(unsigned short);
 extern void l2cu_release_lcb(void *);
 extern int l2cu_find_lcb_by_state(int);
 extern void l2cu_create_conn(void);
-void fn_80433598(int *p);
+void ClearPcm__Q210homebutton9RemoteSpkFv(int *p);
 
-extern void fn_80433330(void);
+extern void UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
 extern unsigned int OS_BUS_CLOCK;
-void fn_80433724(unsigned char *p, int arg);
+void Start__Q210homebutton9RemoteSpkFv(unsigned char *p, int arg);
 
-void fn_804337F8(unsigned char *p);
+void Stop__Q210homebutton9RemoteSpkFv(unsigned char *p);
 
 extern void OSGetAlarmUserData(void);
-extern void fn_8043387C(int, int);
-extern void fn_8043398C(void);
+extern void SpeakerOnCallback__Q210homebutton9RemoteSpkFll(int, int);
+extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
 extern char *spInstance__Q210homebutton9RemoteSpk;
 extern void WPADControlSpeaker(void *, int, void (*)(void));
 void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
 
-extern void fn_8043398C(void);
+extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
 void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
 
 int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i);
@@ -3328,47 +3328,47 @@ void fn_80433DB8(void);
 extern int BTM_IsDeviceUp(void);
 extern unsigned char bta_dm_reg;
 extern unsigned char bta_dm_search_reg;
-void fn_80434398(void);
+void AxSoundMain__10homebuttonFv(void);
 
 extern void HBMMIXSetSoundMode(void (*callback)(void));
-void fn_8043469C(void (*cb)(void));
+void SetSoundMode__10homebuttonFUl(void (*cb)(void));
 
 int MEMAllocFromAllocator(void *, int);
 int MEMAllocFromAllocator(void *p, int value);
-int fn_804346A0(int value);
+int HBMAllocMem__FUl(int value);
 
-void fn_804347E8(void);
+void HBMInit(void);
 
-void fn_80434818(void *p);
+void HBMCalc(void *p);
 
-unsigned char *fn_80434D60(void);
-void fn_80438080(void);
-void fn_80434854(void);
-int fn_8043C6CC();
-void fn_80434878(void);
+unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
+void draw__Q210homebutton10HomeButtonFv(void);
+void HBMDraw(void);
+int getSelectBtnNum__Q210homebutton10HomeButtonFv();
+void HBMGetSelectBtnNum(void);
 
-extern void* fn_8043C6E8(void* self, void* id);
-void fn_8043489C(void* arg0);
+extern void* setAdjustFlag__Q210homebutton10HomeButtonFi(void* self, void* id);
+void HBMSetAdjustFlag(void* arg0);
 
-void fn_8043C8CC(void);
-void fn_804348D0(void);
+void startBlackOut__Q210homebutton10HomeButtonFv(void);
+void HBMStartBlackOut(void);
 
-unsigned char fn_804348F4(void);
+unsigned char HBMIsReassignedControllers(void);
 
-void fn_80434918(unsigned char a, unsigned char b, unsigned char c);
+void HBMSetBlackOutColor(unsigned char a, unsigned char b, unsigned char c);
 
-void fn_8043496C(void *self, int a, int b);
+void HBMCreateSound(void *self, int a, int b);
 
-void fn_8043CAD4();
-void fn_804349C0(void);
+void update_sound__Q210homebutton10HomeButtonFv();
+void HBMUpdateSound(void);
 
 void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag);
 
-void fn_80434D14(void* a);
+void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(void* a);
 
-unsigned char *fn_80434D60(void);
+unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
 
-void fn_80435724(unsigned char *p);
+void set_text__Q210homebutton10HomeButtonFv(unsigned char *p);
 
 void OSGetAlarmUserData(void);
 void stopMotor__Q210homebutton10ControllerFv(unsigned char *);
@@ -3385,18 +3385,18 @@ void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
 void fn_804383AC(int a);
 
-int fn_8043C61C(unsigned char *p, const char *record);
+int getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(unsigned char *p, const char *record);
 
-int fn_8043C6CC(void* self);
+int getSelectBtnNum__Q210homebutton10HomeButtonFv(void* self);
 
-void fn_80439890(void *, int, unsigned int *);
-void fn_8043A6C0(void *, int);
-void fn_8043B180(void *, int);
-void fn_8043C80C(void **self, int unused, int event, unsigned int *flags);
+void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(void *, int, unsigned int *);
+void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
+void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
+void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(void **self, int unused, int event, unsigned int *flags);
 
-void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned char c);
+void setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(unsigned char* p, unsigned char a, unsigned char b, unsigned char c);
 
-void fn_8043CAD4(unsigned char* p);
+void update_sound__Q210homebutton10HomeButtonFv(unsigned char* p);
 
 unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self);
 

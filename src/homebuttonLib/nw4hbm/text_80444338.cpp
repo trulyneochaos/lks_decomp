@@ -35,7 +35,7 @@ public:
 };
 #pragma cplusplus reset
 extern void __dl__FPv(void *);
-void *fn_80444338(void *self, int deleting)
+void *__dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
         __dl__FPv(self);

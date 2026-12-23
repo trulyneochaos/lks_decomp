@@ -7,8 +7,8 @@ typedef unsigned int u32;
 extern "C" {
 int MEMCreateFrmHeapEx(int, int, int);
 void* MEMDestroyFrmHeap(void*);
-void fn_803BA628(int, int);
-void fn_803BA634(unsigned int*, unsigned int*);
+void AXFXSetHooks(int, int);
+void AXFXGetHooks(unsigned int*, unsigned int*);
 void fn_802726E4(void);
 void fn_802727C0(void);
 }
@@ -57,8 +57,8 @@ void AxfxImpl::DestroyHeap() {
 // nw4r::snd::detail::AxfxImpl::HookAlloc(unsigned int (**)(unsigned long), void (**)(void*))
 void AxfxImpl::HookAlloc(void* (**pAllocHook)(unsigned long),
                          void (**pFreeHook)(void*)) {
-    fn_803BA634((unsigned int*)pAllocHook, (unsigned int*)pFreeHook);
-    fn_803BA628((int)fn_802726E4, (int)fn_802727C0);
+    AXFXGetHooks((unsigned int*)pAllocHook, (unsigned int*)pFreeHook);
+    AXFXSetHooks((int)fn_802726E4, (int)fn_802727C0);
     mCurrentFx = this;
     mAllocatedSize = 0;
 }
@@ -66,7 +66,7 @@ void AxfxImpl::HookAlloc(void* (**pAllocHook)(unsigned long),
 // nw4r::snd::detail::AxfxImpl::RestoreAlloc(unsigned int (**)(unsigned long), void (**)(void*))
 u32 AxfxImpl::RestoreAlloc(void* (*pAllocHook)(unsigned long),
                            void (*pFreeHook)(void*)) {
-    fn_803BA628((int)pAllocHook, (int)pFreeHook);
+    AXFXSetHooks((int)pAllocHook, (int)pFreeHook);
     mCurrentFx = 0;
     return mAllocatedSize;
 }

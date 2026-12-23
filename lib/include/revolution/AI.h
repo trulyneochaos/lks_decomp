@@ -19,6 +19,7 @@ typedef void (*AIDCallback)(void);
 
 AIDCallback AIRegisterDMACallback(AIDCallback);
 void AIInitDMA(u32, u32);
+BOOL AICheckInit(void);
 void AIStartDMA(void);
 void AIStopDMA(void);
 u32 AIGetDMAStartAddr(void);
