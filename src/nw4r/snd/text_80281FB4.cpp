@@ -1,4 +1,8 @@
-// nw4r/snd/snd_MmlSeqTrackAllocator.cpp: native C++.
+// snd_MmlSeqTrackAllocator.cpp: nw4r::snd::detail::MmlSeqTrackAllocator::FreeTrack.
+
+extern "C" {
+extern char lbl_8047B9B0[];
+}
 
 namespace nw4r {
 namespace db {
@@ -6,30 +10,82 @@ void Panic(const char* file, int line, const char* msg, ...);
 }
 namespace snd {
 namespace detail {
-class PoolImpl {
+
+class SeqPlayer;
+class MmlParser;
+
+class SeqTrack {
 public:
-    void FreeImpl(void* p);
+    virtual ~SeqTrack();
+    virtual int Parse(bool doNoteOn) = 0;
+
+    void SetSeqPlayer(SeqPlayer* player) {
+        mSeqPlayer = player;
+    }
+
+private:
+    char pad[0xe8];
+    SeqPlayer* mSeqPlayer;
+    char* mChannelList;
 };
-}
-}
-}
 
-extern "C" {
-extern char lbl_8047B9B0[];
-}
+class MmlSeqTrack : public SeqTrack {
+public:
+    virtual ~MmlSeqTrack();
+    virtual int Parse(bool doNoteOn);
 
-typedef struct VT { int a; int b; void (*dtor)(void*, int); } VT;
-typedef struct Obj { VT* vt; char pad[0xe8]; int f; } Obj;
+private:
+    MmlParser* mParser;
+};
 
-#pragma global_optimizer off
-extern "C" void fn_80281FB4(char* self, int* obj) {
-    if (obj == 0) {
-        nw4r::db::Panic(lbl_8047B9B0, 0x3b, lbl_8047B9B0 + 0x1d);
+class PoolImpl {
+protected:
+    PoolImpl() : mNext(0) {}
+    void FreeImpl(void* pElem);
+
+private:
+    PoolImpl* mNext;
+};
+
+template <typename T>
+class InstancePool : private PoolImpl {
+public:
+    void Free(T* pElem) {
+        if (pElem != 0) {
+            pElem->~T();
+            FreeImpl(pElem);
+        }
     }
-    ((int*)obj)[0x3b] = 0;
-    if (obj != 0) {
-        ((void (*)(int*, int))(*(int**)((char*)*(int**)obj + 8)))(obj, -1);
-        ((nw4r::snd::detail::PoolImpl*)(self + 8))->FreeImpl(obj);
+};
+
+class SeqTrackAllocator {
+public:
+    virtual ~SeqTrackAllocator();
+    virtual SeqTrack* AllocTrack(SeqPlayer* player) = 0;
+    virtual void FreeTrack(SeqTrack* track) = 0;
+    virtual int GetAllocatableTrackCount() const = 0;
+};
+
+class MmlSeqTrackAllocator : public SeqTrackAllocator {
+public:
+    virtual SeqTrack* AllocTrack(SeqPlayer* player);
+    virtual void FreeTrack(SeqTrack* track);
+    virtual int GetAllocatableTrackCount() const;
+
+private:
+    MmlParser* mParser;
+    InstancePool<MmlSeqTrack> mTrackPool;
+};
+
+void MmlSeqTrackAllocator::FreeTrack(SeqTrack* pTrack) {
+    MmlSeqTrack* track = static_cast<MmlSeqTrack*>(pTrack);
+    if (track == 0) {
+        db::Panic(lbl_8047B9B0, 0x3b, lbl_8047B9B0 + 0x1d);
     }
+    track->SetSeqPlayer(0);
+    mTrackPool.Free(track);
 }
-#pragma global_optimizer reset
+
+} // namespace detail
+} // namespace snd
+} // namespace nw4r
