@@ -3,7 +3,7 @@
 
 extern void fn_801638B4(void *p, int flag);
 extern void __dl__FPv(void *p);
-void *dtor_8016385C(void *p, int flag)
+void *__dt__Q34nw4r2ut12LinkListNodeFv(void *p, int flag)
 {
     if (p != 0) {
         fn_801638B4(p, 0);
