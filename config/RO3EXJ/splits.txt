@@ -54214,12 +54214,18 @@ MSL_C/e_fmod.c:
 
 MSL_C/e_log.c:
 	.text       start:0x803D1850 end:0x803D1B04
+	.sbss       start:0x80558270 end:0x80558278
+	.sdata2     start:0x8055F338 end:0x8055F3B8
 
 MSL_C/e_log10.c:
 	.text       start:0x803D1B04 end:0x803D1C18
+	.sbss       start:0x80558278 end:0x80558280
+	.sdata2     start:0x8055F3B8 end:0x8055F3E8
 
 MSL_C/e_pow.c:
 	.text       start:0x803D1C18 end:0x803D2460
+	.rodata     start:0x80494D80 end:0x80494DB0
+	.sdata2     start:0x8055F3E8 end:0x8055F4F8
 
 MSL_C/e_rem_pio2.c:
 	.text       start:0x803D2460 end:0x803D27F8
