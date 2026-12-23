@@ -28,18 +28,21 @@ class SeqSound : public BasicSound {
     friend class nw4r::snd::SeqSoundHandle;
 
   public:
-    NW4R_UT_RTTI_DECL(SeqSound);
-
-    typedef ut::LinkList<SeqSound, 0xEC> PriorityLinkList;
+    typedef ut::LinkList<SeqSound, 0xE0> PriorityLinkList;
 
   public:
     SeqSound(SoundInstanceManager<SeqSound> *pManager, int priority,
              int ambientPriority);
 
+    // Shutdown() stays first so it is the key function: the vtable goes with
+    // it. The overrides below are defined out of line in snd_SeqSound.cpp
+    // (retail emits the same code as weak copies of inline definitions).
     virtual void Shutdown(); // at 0x10
-    virtual bool IsPrepared() const {
-        return mPreparedFlag;
-    } // at 0x14
+
+    virtual const ut::detail::RuntimeTypeInfo *GetRuntimeTypeInfo() const; // at 0x8
+    static ut::detail::RuntimeTypeInfo typeInfo;
+
+    virtual bool IsPrepared() const; // at 0x14
 
     virtual void OnUpdatePlayerPriority(); // at 0x2C
 
@@ -48,12 +51,8 @@ class SeqSound : public BasicSound {
 
     virtual void InitParam(); // at 0x20
 
-    virtual BasicPlayer &GetBasicPlayer() {
-        return mSeqPlayer;
-    } // at 0x24
-    virtual const BasicPlayer &GetBasicPlayer() const {
-        return mSeqPlayer;
-    } // at 0x28
+    virtual BasicPlayer &GetBasicPlayer();             // at 0x24
+    virtual const BasicPlayer &GetBasicPlayer() const; // at 0x28
 
     SeqPlayer &GetSeqPlayer() {
         return mSeqPlayer;
@@ -107,7 +106,8 @@ class SeqSound : public BasicSound {
      * SeqLoadTask
      ******************************************************************************/
     struct SeqLoadTask : public Task {
-        SeqLoadTask();
+        SeqLoadTask()
+            : fileStream(NULL), buffer(NULL), callback(NULL), callbackData(NULL) {}
 
         virtual void Execute();  // at 0xC
         virtual void Cancel();   // at 0x10
@@ -129,21 +129,21 @@ class SeqSound : public BasicSound {
                                           void *pCallbackArg);
 
   private:
-    SeqPlayer mSeqPlayer;                     // at 0x10C
-    SeqSoundHandle *mTempSpecialHandle;       // at 0x228
-    SoundInstanceManager<SeqSound> *mManager; // at 0x22C
+    SeqPlayer mSeqPlayer;                     // at 0x100
+    SeqSoundHandle *mTempSpecialHandle;       // at 0x280
+    SoundInstanceManager<SeqSound> *mManager; // at 0x284
 
-    s32 mSeqOffset;                         // at 0x230
-    SeqPlayer::OffsetType mStartOffsetType; // at 0x234
-    int mStartOffset;                       // at 0x238
+    s32 mSeqOffset;                         // at 0x288
+    SeqPlayer::OffsetType mStartOffsetType; // at 0x28C
+    int mStartOffset;                       // at 0x290
 
-    bool mLoadingFlag;           // at 0x23C
-    volatile bool mPreparedFlag; // at 0x23D
+    volatile bool mLoadingFlag;  // at 0x294
+    volatile bool mPreparedFlag; // at 0x295
 
-    ut::FileStream *mFileStream;                     // at 0x240
-    char mFileStreamBuffer[FILE_STREAM_BUFFER_SIZE]; // at 0x244
+    ut::FileStream *mFileStream;                     // at 0x298
+    char mFileStreamBuffer[FILE_STREAM_BUFFER_SIZE]; // at 0x29C
 
-    SeqLoadTask mSeqLoadTask; // at 0x444
+    SeqLoadTask mSeqLoadTask; // at 0x49C
 };
 
 } // NAMESPACE detail

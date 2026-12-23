@@ -22,21 +22,18 @@ struct PlayerParamSet {
     f32 pan;         // size 0x04, offset 0x08
     f32 surroundPan; // size 0x04, offset 0x0c
     f32 lpfFreq;     // size 0x04, offset 0x10
-    f32 biquadValue; // size 0x04, offset 0x14
-    u8 biquadType;   // size 0x01, offset 0x18
-    u8 remoteFilter; // size 0x01, offset 0x19
-    /* 2 bytes padding */
-    int outputLineFlag;             // size 0x04, offset 0x1c
-    f32 mainOutVolume;              // size 0x04, offset 0x20
-    f32 mainSend;                   // size 0x04, offset 0x24
-    PanMode panMode;                // size 0x04, offset 0x28
-    PanCurve panCurve;              // size 0x04, offset 0x2c
-    f32 fxSend[AUX_BUS_NUM];        // size 0x0c, offset 0x30
-    f32 remoteOutVolume[4];         // size 0x10, offset 0x3c
-    f32 remoteSend[4];              // size 0x10, offset 0x4c
-    f32 remoteFxSend[4];            // size 0x10, offset 0x5c
-    VoiceOutParam voiceOutParam[4]; // size 0x60, offset 0x6c
-}; // size 0xcc
+    int remoteFilter; // size 0x04, offset 0x14
+    int outputLineFlag;             // size 0x04, offset 0x18
+    f32 mainOutVolume;              // size 0x04, offset 0x1c
+    f32 mainSend;                   // size 0x04, offset 0x20
+    PanMode panMode;                // size 0x04, offset 0x24
+    PanCurve panCurve;              // size 0x04, offset 0x28
+    f32 fxSend[AUX_BUS_NUM];        // size 0x0c, offset 0x2c
+    f32 remoteOutVolume[4];         // size 0x10, offset 0x38
+    f32 remoteSend[4];              // size 0x10, offset 0x48
+    f32 remoteFxSend[4];            // size 0x10, offset 0x58
+    VoiceOutParam voiceOutParam[4]; // size 0x60, offset 0x68
+}; // size 0xc8
 } // NAMESPACE detail
 } // NAMESPACE snd
 } // NAMESPACE nw4r
@@ -77,12 +74,6 @@ class BasicPlayer {
     }
     f32 GetLpfFreq() const {
         return mPlayerParamSet.lpfFreq;
-    }
-    f32 GetBiquadValue() const {
-        return mPlayerParamSet.biquadValue;
-    }
-    int GetBiquadType() const {
-        return mPlayerParamSet.biquadType;
     }
     int GetRemoteFilter() const {
         return mPlayerParamSet.remoteFilter;
@@ -125,7 +116,6 @@ class BasicPlayer {
     void SetLpfFreq(f32 lpfFreq) {
         mPlayerParamSet.lpfFreq = lpfFreq;
     }
-    void SetBiquadFilter(int type, f32 value);
     void SetRemoteFilter(int filter);
     void SetOutputLine(int lineFlag) {
         mPlayerParamSet.outputLineFlag = lineFlag;
@@ -152,9 +142,9 @@ class BasicPlayer {
 
   private:
     /* vtable */                    // size 0x04, offset 0x00
-    PlayerParamSet mPlayerParamSet; // size 0xcc, offset 0x04
-    u32 mId;                        // size 0x04, offset 0xd0
-}; // size 0xd4
+    PlayerParamSet mPlayerParamSet; // size 0xc8, offset 0x04
+    u32 mId;                        // size 0x04, offset 0xcc
+}; // size 0xd0
 } // NAMESPACE detail
 } // NAMESPACE snd
 } // NAMESPACE nw4r

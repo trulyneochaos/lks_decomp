@@ -11855,7 +11855,7 @@ config.libs = [
             Object(NonMatching, "nw4r/snd/text_80286050.cpp"),
             Object(Matching, "nw4r/snd/text_8028618C.cpp"),
             Object(Matching, "nw4r/snd/text_802861A8.cpp"),
-            Object(NonMatching, "nw4r/snd/snd_SeqSound.cpp"),
+            Object(Matching, "nw4r/snd/snd_SeqSound.cpp"),
             Object(Matching, "nw4r/snd/snd_SeqSound_80286330.cpp"),
             Object(Matching, "nw4r/snd/text_8028633C.cpp"),
             Object(Matching, "nw4r/snd/text_80286374.cpp"),

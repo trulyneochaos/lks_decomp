@@ -196,24 +196,24 @@ class SeqPlayer : public BasicPlayer,
     void SkipTick();
 
   private:
-    bool mActiveFlag;             // at 0xEC
-    bool mStartedFlag;            // at 0xED
-    bool mPauseFlag;              // at 0xEE
-    bool mReleasePriorityFixFlag; // at 0xEF
+    bool mActiveFlag;             // at 0xE8
+    bool mStartedFlag;            // at 0xE9
+    bool mPauseFlag;              // at 0xEA
+    bool mReleasePriorityFixFlag; // at 0xEB
 
-    f32 mPanRange;                                   // at 0xF0
-    f32 mTempoRatio;                                 // at 0xF4
-    f32 mTickFraction;                               // at 0xF8
-    u32 mSkipTickCounter;                            // at 0xFC
-    f32 mSkipTimeCounter;                            // at 0x100
-    int mVoiceOutCount;                              // at 0x104
-    ParserPlayerParam mParserParam;                  // at 0x108
-    SeqTrackAllocator *mSeqTrackAllocator;           // at 0x114
-    SeqUserprocCallback *mSeqUserprocCallback;       // at 0x118
-    void *mSeqUserprocCallbackArg;                   // at 0x11c
-    SeqTrack *mTracks[TRACK_NUM];                    // at 0x120
-    volatile s16 mLocalVariable[LOCAL_VARIABLE_NUM]; // at 0x160
-    u32 mTickCounter;                                // at 0x180
+    f32 mPanRange;                                   // at 0xEC
+    f32 mTempoRatio;                                 // at 0xF0
+    f32 mTickFraction;                               // at 0xF4
+    u32 mSkipTickCounter;                            // at 0xF8
+    f32 mSkipTimeCounter;                            // at 0xFC
+    int mVoiceOutCount;                              // at 0x100
+    ParserPlayerParam mParserParam;                  // at 0x104
+    SeqTrackAllocator *mSeqTrackAllocator;           // at 0x110
+    SeqUserprocCallback *mSeqUserprocCallback;       // at 0x114
+    void *mSeqUserprocCallbackArg;                   // at 0x118
+    SeqTrack *mTracks[TRACK_NUM];                    // at 0x11C
+    volatile s16 mLocalVariable[LOCAL_VARIABLE_NUM]; // at 0x15C
+    u32 mTickCounter;                                // at 0x17C
 
     static volatile s16 mGlobalVariable[LOCAL_VARIABLE_NUM];
 };

@@ -60,20 +60,18 @@ struct SoundParam {
   public:
     SoundParam()
         : volume(1.0f), pitch(1.0f), pan(0.0f), surroundPan(0.0f), fxSend(0.0f),
-          lpf(0.0f), biquadFilterValue(0.0f), biquadFilterType(0), priority(0) {
+          lpf(0.0f), priority(0) {
     }
 
   public:
-    f32 volume;            // size 0x04, offset 0x00
-    f32 pitch;             // size 0x04, offset 0x04
-    f32 pan;               // size 0x04, offset 0x08
-    f32 surroundPan;       // size 0x04, offset 0x0c
-    f32 fxSend;            // size 0x04, offset 0x10
-    f32 lpf;               // size 0x04, offset 0x14
-    f32 biquadFilterValue; // size 0x04, offset 0x18
-    int biquadFilterType;  // size 0x04, offset 0x1c
-    int priority;          // size 0x04, offset 0x20
-}; // size 0x24
+    f32 volume;      // size 0x04, offset 0x00
+    f32 pitch;       // size 0x04, offset 0x04
+    f32 pan;         // size 0x04, offset 0x08
+    f32 surroundPan; // size 0x04, offset 0x0c
+    f32 fxSend;      // size 0x04, offset 0x10
+    f32 lpf;         // size 0x04, offset 0x14
+    int priority;    // size 0x04, offset 0x18
+}; // size 0x1c
 
 struct SoundAmbientParam {
   public:
@@ -123,10 +121,10 @@ class BasicSound {
     };
 
   public:
-    typedef ut::LinkList<BasicSound, 0xec> PriorityLinkList;
-    typedef ut::LinkList<BasicSound, 0xf4> SoundPlayerPlayLinkList;
-    typedef ut::LinkList<BasicSound, 0xfc> SoundPlayerPriorityLinkList;
-    typedef ut::LinkList<BasicSound, 0x104> ExtSoundPlayerPlayLinkList;
+    typedef ut::LinkList<BasicSound, 0xe0> PriorityLinkList;
+    typedef ut::LinkList<BasicSound, 0xe8> SoundPlayerPlayLinkList;
+    typedef ut::LinkList<BasicSound, 0xf0> SoundPlayerPriorityLinkList;
+    typedef ut::LinkList<BasicSound, 0xf8> ExtSoundPlayerPlayLinkList;
 
   public:
     struct AmbientInfo {
@@ -290,45 +288,43 @@ class BasicSound {
     SoundActor *mSoundActor;              // size 0x04, offset 0x14
     ExternalSoundPlayer *mExtSoundPlayer; // size 0x04, offset 0x18
     AmbientInfo mAmbientInfo;             // size 0x14, offset 0x1c
-    SoundParam mAmbientParam;             // size 0x24, offset 0x30
-    SoundActorParam mActorParam;          // size 0x0c, offset 0x54
-    MoveValue<f32, int> mFadeVolume;      // size 0x10, offset 0x60
-    MoveValue<f32, int> mPauseFadeVolume; // size 0x10, offset 0x70
-    bool mStartFlag;                      // size 0x01, offset 0x80
-    bool mStartedFlag;                    // size 0x01, offset 0x81
-    bool mAutoStopFlag;                   // size 0x01, offset 0x82
-    bool mFadeOutFlag;                    // size 0x01, offset 0x83
-    PauseState mPauseState;               // size 0x04, offset 0x84
-    bool mUnPauseFlag;                    // size 0x01, offset 0x88
+    SoundParam mAmbientParam;             // size 0x1c, offset 0x30
+    SoundActorParam mActorParam;          // size 0x0c, offset 0x4c
+    MoveValue<f32, int> mFadeVolume;      // size 0x10, offset 0x58
+    MoveValue<f32, int> mPauseFadeVolume; // size 0x10, offset 0x68
+    bool mStartFlag;                      // size 0x01, offset 0x78
+    bool mStartedFlag;                    // size 0x01, offset 0x79
+    bool mAutoStopFlag;                   // size 0x01, offset 0x7a
+    bool mFadeOutFlag;                    // size 0x01, offset 0x7b
+    PauseState mPauseState;               // size 0x04, offset 0x7c
+    bool mUnPauseFlag;                    // size 0x01, offset 0x80
     /* 3 bytes padding */
-    s32 mAutoStopCounter; // size 0x04, offset 0x8c
-    u32 mUpdateCounter;   // size 0x04, offset 0x90
-    u8 mPriority;         // size 0x01, offset 0x94
-    u8 mVoiceOutCount;    // size 0x01, offset 0x95
-    u8 mBiquadFilterType; // size 0x01, offset 0x96
-    /* 1 byte padding */
-    u32 mId;                            // size 0x04, offset 0x98
-    MoveValue<f32, int> mExtMoveVolume; // size 0x10, offset 0x9c
-    f32 mInitVolume;                    // size 0x04, offset 0xac
-    f32 mExtPan;                        // size 0x04, offset 0xb0
-    f32 mExtSurroundPan;                // size 0x04, offset 0xb4
-    f32 mExtPitch;                      // size 0x04, offset 0xb8
-    f32 mLpfFreq;                       // size 0x04, offset 0xbc
-    f32 mBiquadFilterValue;             // size 0x04, offset 0xc0
-    int mOutputLineFlag;                // size 0x04, offset 0xc4
-    f32 mMainOutVolume;                 // size 0x04, offset 0xc8
-    f32 mMainSend;                      // size 0x04, offset 0xcc
-    f32 mFxSend[AUX_BUS_NUM];           // size 0x0c, offset 0xd0
-    f32 mRemoteOutVolume[4];            // size 0x10, offset 0xdc
+    s32 mAutoStopCounter; // size 0x04, offset 0x84
+    u32 mUpdateCounter;   // size 0x04, offset 0x88
+    u8 mPriority;         // size 0x01, offset 0x8c
+    u8 mVoiceOutCount;    // size 0x01, offset 0x8d
+    /* 2 bytes padding */
+    u32 mId;                            // size 0x04, offset 0x90
+    MoveValue<f32, int> mExtMoveVolume; // size 0x10, offset 0x94
+    f32 mInitVolume;                    // size 0x04, offset 0xa4
+    f32 mExtPan;                        // size 0x04, offset 0xa8
+    f32 mExtSurroundPan;                // size 0x04, offset 0xac
+    f32 mExtPitch;                      // size 0x04, offset 0xb0
+    f32 mLpfFreq;                       // size 0x04, offset 0xb4
+    int mOutputLineFlag;                // size 0x04, offset 0xb8
+    f32 mMainOutVolume;                 // size 0x04, offset 0xbc
+    f32 mMainSend;                      // size 0x04, offset 0xc0
+    f32 mFxSend[AUX_BUS_NUM];           // size 0x0c, offset 0xc4
+    f32 mRemoteOutVolume[4];            // size 0x10, offset 0xd0
   public:
-    ut::LinkListNode mPriorityLink;            // size 0x08, offset 0xec
-    ut::LinkListNode mSoundPlayerPlayLink;     // size 0x08, offset 0xf4
-    ut::LinkListNode mSoundPlayerPriorityLink; // size 0x08, offset 0xfc
-    ut::LinkListNode mExtSoundPlayerPlayLink;  // size 0x08, offset 0x104
+    ut::LinkListNode mPriorityLink;            // size 0x08, offset 0xe0
+    ut::LinkListNode mSoundPlayerPlayLink;     // size 0x08, offset 0xe8
+    ut::LinkListNode mSoundPlayerPriorityLink; // size 0x08, offset 0xf0
+    ut::LinkListNode mExtSoundPlayerPlayLink;  // size 0x08, offset 0xf8
 
   private:
     friend class snd::SoundHandle;
-}; // size 0x10C
+}; // size 0x100
 } // NAMESPACE detail
 } // NAMESPACE snd
 } // NAMESPACE nw4r

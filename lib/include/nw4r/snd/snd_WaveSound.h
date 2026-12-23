@@ -25,7 +25,7 @@ class WaveSound : public BasicSound {
 public:
     NW4R_UT_RTTI_DECL(WaveSound);
 
-    typedef ut::LinkList<WaveSound, 0xEC> PriorityLinkList;
+    typedef ut::LinkList<WaveSound, 0xE0> PriorityLinkList;
 
   public:
     WaveSound(SoundInstanceManager<WaveSound>* pManager, int priority, int ambientPriority);
@@ -54,10 +54,10 @@ public:
     void SetReleasePriorityFix(bool flag);
 
 private:
-    WsdPlayer mWsdPlayer;                      // at 0x10C
-    WaveSoundHandle* mTempSpecialHandle;       // at 0x1E4
-    SoundInstanceManager<WaveSound>* mManager; // at 0x1E8
-    bool mPreparedFlag;                        // at 0x1EC
+    WsdPlayer mWsdPlayer;                      // at 0x100
+    WaveSoundHandle* mTempSpecialHandle;       // at 0x234
+    SoundInstanceManager<WaveSound>* mManager; // at 0x238
+    bool mPreparedFlag;                        // at 0x23C
 };
 
 } // NAMESPACE detail

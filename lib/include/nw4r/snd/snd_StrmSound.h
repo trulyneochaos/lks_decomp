@@ -48,7 +48,7 @@ namespace snd {
 namespace detail {
 class StrmSound : public BasicSound {
   public:
-    typedef ut::LinkList<StrmSound, 0xec> PriorityLinkList;
+    typedef ut::LinkList<StrmSound, 0xE0> PriorityLinkList;
 
   public:
     StrmSound(SoundInstanceManager<StrmSound> *manager, int priority,

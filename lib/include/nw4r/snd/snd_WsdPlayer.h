@@ -121,29 +121,29 @@ class WsdPlayer : public BasicPlayer,
     static int const PAUSE_RELEASE_VALUE;
 
   private:
-    /* base BasicPlayer */                 // size 0x0a4, offset 0x000
-    /* base DisposeCallback */             // size 0x00c, offset 0x0a4
-    /* base SoundThread::PlayerCallback */ // size 0x00c, offset 0x0b0
-    bool mActiveFlag;                      // size 0x001, offset 0x0bc
-    bool mStartedFlag;                     // size 0x001, offset 0x0bd
-    bool mPauseFlag;                       // size 0x001, offset 0x0be
-    bool mWavePlayFlag;                    // size 0x001, offset 0x0bf
-    bool mReleasePriorityFixFlag;          // size 0x001, offset 0x0c0
+    /* base BasicPlayer */                 // size 0x0d0, offset 0x000
+    /* base DisposeCallback */             // size 0x00c, offset 0x0d0
+    /* base SoundThread::PlayerCallback */ // size 0x00c, offset 0x0dc
+    bool mActiveFlag;                      // size 0x001, offset 0x0e8
+    bool mStartedFlag;                     // size 0x001, offset 0x0e9
+    bool mPauseFlag;                       // size 0x001, offset 0x0ea
+    bool mWavePlayFlag;                    // size 0x001, offset 0x0eb
+    bool mReleasePriorityFixFlag;          // size 0x001, offset 0x0ec
     /* 3 bytes padding */
-    f32 mPanRange;      // size 0x004, offset 0x0c4
-    int mVoiceOutCount; // size 0x004, offset 0x0c8
-    u8 mPriority;       // size 0x001, offset 0x0cc
+    f32 mPanRange;      // size 0x004, offset 0x0f0
+    int mVoiceOutCount; // size 0x004, offset 0x0f4
+    u8 mPriority;       // size 0x001, offset 0x0f8
     /* 3 bytes padding */
-    WsdCallback const *mCallback;     // size 0x004, offset 0x0d0
-    u32 mCallbackData;                // size 0x004, offset 0x0d4
-    void const *mWsdData;             // size 0x004, offset 0x0d8
-    int mWsdIndex;                    // size 0x004, offset 0x0dc
-    StartOffsetType mStartOffsetType; // size 0x004, offset 0x0e0
-    int mStartOffset;                 // size 0x004, offset 0x0e4
-    LfoParam mLfoParam;               // size 0x010, offset 0x0e8
-    WaveSoundInfo mWaveSoundInfo;     // size 0x00c, offset 0x0f8
-    Channel *mChannel;                // size 0x004, offset 0x104
-}; // size 0x108
+    WsdCallback const *mCallback;     // size 0x004, offset 0x0fc
+    u32 mCallbackData;                // size 0x004, offset 0x100
+    void const *mWsdData;             // size 0x004, offset 0x104
+    int mWsdIndex;                    // size 0x004, offset 0x108
+    StartOffsetType mStartOffsetType; // size 0x004, offset 0x10c
+    int mStartOffset;                 // size 0x004, offset 0x110
+    LfoParam mLfoParam;               // size 0x010, offset 0x114
+    WaveSoundInfo mWaveSoundInfo;     // size 0x00c, offset 0x124
+    Channel *mChannel;                // size 0x004, offset 0x130
+}; // size 0x134
 } // NAMESPACE detail
 } // NAMESPACE snd
 } // NAMESPACE nw4r
