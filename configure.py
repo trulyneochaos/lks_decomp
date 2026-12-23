@@ -11995,7 +11995,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8029692C.c"),
             Object(NonMatching, "auto/text_802969C0.c"),
             Object(NonMatching, "auto/text_802969E0.c"),
-            Object(NonMatching, "nw4r/snd/snd_StrmPlayer.cpp"),
+            Object(Matching, "nw4r/snd/snd_StrmPlayer.cpp"),
             Object(NonMatching, "nw4r/snd/text_80296B48.cpp"),
             Object(NonMatching, "nw4r/snd/text_80296C3C.cpp"),
             Object(Matching, "nw4r/snd/text_80296CEC.cpp"),
