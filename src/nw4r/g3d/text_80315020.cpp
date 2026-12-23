@@ -1,145 +1,73 @@
-// g3d_fog.cpp: the game's source file of this code, named by the assert strings in it. decompdecomp merged 4 stand-in files into it;
-// each keeps its own pragmas between #pragma push and #pragma pop.
-
-// --- auto/text_80315020.c
-namespace nw4r {
-namespace db {
-
-void Panic(const char *file, int line, const char *msg, ...);
-
-} // namespace db
-} // namespace nw4r
+#include <nw4r/g3d/g3d_fog.h>
+#include <nw4r/db_assert.h>
 
 extern "C" {
+extern const float lbl_8055E450;
 extern char lbl_8048B9D0[];
-extern void GXInitFogAdjTable(void *, int, int);
-extern void GXSetFogRangeAdj(unsigned char a, unsigned short b, void *c);
-extern void GXSetFog(int a, float f1, float f2, float f3, float f4, void *p);
 }
 
-typedef struct {
-    unsigned int f_0;
-    float f_4;
-    float f_8;
-    float f_C;
-    float f_10;
-    unsigned char f_14;
-    unsigned char f_15;
-    unsigned char f_16;
-    unsigned char f_17;
-    unsigned char f_18;
-    unsigned char f_19;
-    unsigned short f_1A;
-    unsigned short f_1C;
-    unsigned short f_1E;
-    unsigned short f_20;
-    unsigned short f_22;
-    unsigned short f_24;
-    unsigned short f_26;
-    unsigned short f_28;
-    unsigned short f_2A;
-    unsigned short f_2C;
-    unsigned short f_2E;
-} Unk80315020;
+#include <cstring>
+namespace nw4r {
+namespace g3d {
 
-extern "C" void fn_80315020(Unk80315020 **self)
-{
-    Unk80315020 *p;
-    if (*self == 0) {
-        nw4r::db::Panic(lbl_8048B9D0, 0x20, lbl_8048B9D0 + 0xc);
-    }
-    p = *self;
-    if (p != 0) {
-        p->f_0 = 0;
-        p->f_4 = 0.0f;
-        p->f_8 = 0.0f;
-        p->f_C = 0.0f;
-        p->f_10 = 0.0f;
-        p->f_17 = 0;
-        p->f_16 = 0;
-        p->f_15 = 0;
-        p->f_14 = 0;
-        p->f_18 = 0;
-        p->f_19 = 0;
-        p->f_1A = 0;
-        p->f_1C = 0;
-        p->f_1E = 0;
-        p->f_20 = 0;
-        p->f_22 = 0;
-        p->f_24 = 0;
-        p->f_26 = 0;
-        p->f_28 = 0;
-        p->f_2A = 0;
-        p->f_2C = 0;
-        p->f_2E = 0;
-    }
-}
+inline Fog::Fog(FogData* pData) : ResCommon<FogData>(pData) {}
 
-// --- auto/text_803150D8.c
-typedef double Vec[6];
-extern "C" double *fn_803150D8(double **param_1, double *param_2)
-{
-    double *src;
-
-    if (((unsigned)param_2 & 3) != 0) {
-        nw4r::db::Panic(lbl_8048B9D0, 0x3d, lbl_8048B9D0 + 0x2c);
-    }
-    if (*param_1 == 0) {
-        nw4r::db::Panic(lbl_8048B9D0, 0x3e, lbl_8048B9D0 + 0xc);
-    }
-    if (param_2 != 0) {
-        src = *param_1;
-        if (src != 0) {
-            *param_2 = *src;
-            param_2[1] = src[1];
-            param_2[2] = src[2];
-            param_2[3] = src[3];
-            param_2[4] = src[4];
-            param_2[5] = src[5];
-            return param_2;
+void Fog::Init() {
+    NW4R_ASSERT(IsValid(), lbl_8048B9D0, 0x20, lbl_8048B9D0 + 0xc);
+    if (IsValid()) {
+        FogData& r = ref();
+        r.type = GX_FOG_NONE;
+        r.startz = lbl_8055E450;
+        r.endz = lbl_8055E450;
+        r.nearz = lbl_8055E450;
+        r.farz = lbl_8055E450;
+        r.color.a = 0;
+        r.color.b = 0;
+        r.color.g = 0;
+        r.color.r = 0;
+        r.adjEnable = FALSE;
+        r.PADDING_0x19 = 0;
+        r.adjCenter = 0;
+        for (int i = 0; i < 10; i++) {
+            r.adjTable.r[i] = 0;
         }
     }
-    return 0;
 }
 
-// --- auto/text_803151A0.c
-extern "C" void fn_803151A0(int *self, int a, unsigned short b, int c)
-{
-    int *obj;
-
-    if (*self == 0) {
-        nw4r::db::Panic(lbl_8048B9D0, 0x81, lbl_8048B9D0 + 0xc);
+Fog Fog::CopyTo(void* pDst) const {
+    NW4R_ASSERT(!(reinterpret_cast<u32>(pDst) & 0x3), lbl_8048B9D0, 0x3d,
+                lbl_8048B9D0 + 0x2c);
+    NW4R_ASSERT(IsValid(), lbl_8048B9D0, 0x3e, lbl_8048B9D0 + 0xc);
+    if (pDst != NULL && IsValid()) {
+        double* d = (double*)pDst;
+        const double* sp = (const double*)ptr();
+        d[0] = sp[0]; d[1] = sp[1]; d[2] = sp[2];
+        d[3] = sp[3]; d[4] = sp[4]; d[5] = sp[5];
+        return Fog(reinterpret_cast<FogData*>(pDst));
     }
-    obj = (int *)*self;
-    if (obj != 0) {
-        *(unsigned short *)((char *)obj + 0x1a) = b;
-        GXInitFogAdjTable((char *)obj + 0x1c, a, c);
+    return Fog(NULL);
+}
+
+void Fog::SetFogRangeAdjParam(u16 width, u16 center,
+                              const math::MTX44& rProjMtx) {
+    NW4R_ASSERT(IsValid(), lbl_8048B9D0, 0x81, lbl_8048B9D0 + 0xc);
+    if (IsValid()) {
+        FogData& r = ref();
+        r.adjCenter = center;
+        GXInitFogAdjTable(&r.adjTable, width, rProjMtx);
     }
 }
 
-// --- auto/text_80315230.c
-#pragma push
-#pragma optimize_for_size on
-extern "C" void fn_80315230(int **param_1)
-{
-    unsigned char local[4];
-    int *p;
-
-    if (param_1[0] == 0) {
-        nw4r::db::Panic(lbl_8048B9D0, 0x8f, lbl_8048B9D0 + 0xc);
-    }
-    p = *param_1;
-    if (p != 0) {
-        if (p[0] != 0) {
-            GXSetFogRangeAdj(*((unsigned char *)p + 0x18), *((unsigned short *)((char *)p + 0x1a)),
-                        (char *)p + 0x1c);
+void Fog::SetGP() const {
+    NW4R_ASSERT(IsValid(), lbl_8048B9D0, 0x8f, lbl_8048B9D0 + 0xc);
+    if (IsValid()) {
+        const FogData& r = ref();
+        if (r.type != GX_FOG_NONE) {
+            GXSetFogRangeAdj(r.adjEnable, r.adjCenter, &r.adjTable);
         }
-        local[0] = *((unsigned char *)p + 0x14);
-        local[1] = *((unsigned char *)p + 0x15);
-        local[2] = *((unsigned char *)p + 0x16);
-        local[3] = *((unsigned char *)p + 0x17);
-        GXSetFog(p[0], *((float *)((char *)p + 4)), *((float *)((char *)p + 8)),
-                    *((float *)((char *)p + 0xc)), *((float *)((char *)p + 0x10)), local);
+        GXSetFog(r.type, r.color, r.startz, r.endz, r.nearz, r.farz);
     }
 }
-#pragma pop
+
+} // namespace g3d
+} // namespace nw4r
