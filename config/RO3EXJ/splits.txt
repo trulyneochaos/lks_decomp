@@ -42896,9 +42896,19 @@ nw4r/snd/snd_WsdFile.cpp:
 	.text       start:0x8029D950 end:0x8029DA44
 
 nw4r/snd/snd_WsdPlayer.cpp:
-	extab       start:0x80024910 end:0x80024954
-	extabindex  start:0x80043BD8 end:0x80043BFC
-	.text       start:0x8029DA44 end:0x8029DB98
+	extab       start:0x80024910 end:0x80024944
+	extabindex  start:0x80043BD8 end:0x80043BE4
+	.text       start:0x8029DA44 end:0x8029DAB0
+
+nw4r/snd/snd_WsdPlayer_8029DAB0.cpp:
+	extab       start:0x80024944 end:0x8002494C
+	extabindex  start:0x80043BE4 end:0x80043BF0
+	.text       start:0x8029DAB0 end:0x8029DAF0
+
+nw4r/snd/snd_WsdPlayer_8029DAF0.cpp:
+	extab       start:0x8002494C end:0x80024954
+	extabindex  start:0x80043BF0 end:0x80043BFC
+	.text       start:0x8029DAF0 end:0x8029DB98
 
 nw4r/snd/text_8029DB98.cpp:
 	extab       start:0x80024954 end:0x800249DC

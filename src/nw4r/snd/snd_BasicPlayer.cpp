@@ -101,61 +101,93 @@ void fn_8027943C(char *self)
     *(float *)(self + 0xc8) = zero;
 }
 
-void fn_80279730(float *p)
-{
-    float zero = 0.0f;
-    float one = 1.0f;
-
-    p[3] = zero;
-    p[1] = one;
-    p[2] = one;
-    p[4] = zero;
-    p[5] = zero;
-    *(int *)(p + 6) = 0;
-    *(int *)(p + 7) = 1;
-    p[8] = one;
-    p[9] = zero;
-    *(int *)(p + 10) = 0;
-    *(int *)(p + 11) = 0;
-    p[12] = zero;
-    p[13] = zero;
-    p[14] = zero;
-    p[15] = one;
-    p[19] = zero;
-    p[23] = zero;
-    p[16] = one;
-    p[20] = zero;
-    p[24] = zero;
-    p[17] = one;
-    p[21] = zero;
-    p[25] = zero;
-    p[18] = one;
-    p[22] = zero;
-    p[26] = zero;
-    p[27] = one;
-    p[28] = one;
-    p[29] = zero;
-    p[30] = zero;
-    p[31] = zero;
-    p[32] = zero;
-    p[33] = one;
-    p[34] = one;
-    p[35] = zero;
-    p[36] = zero;
-    p[37] = zero;
-    p[38] = zero;
-    p[39] = one;
-    p[40] = one;
-    p[41] = zero;
-    p[42] = zero;
-    p[43] = zero;
-    p[44] = zero;
-    p[45] = one;
-    p[46] = one;
-    p[47] = zero;
-    p[48] = zero;
-    p[49] = zero;
-    p[50] = zero;
 }
 
+#include <nw4r/types_nw4r.h>
+
+namespace nw4r { namespace snd { namespace detail {
+
+// Local declaration: lib/include snd_BasicPlayer.h is another nw4r revision
+// (0xA4 bytes there, 0xD0 here).
+class BasicPlayer {
+public:
+    struct VoiceOutParam {
+        f32 volume;      // at 0x0
+        f32 pitch;       // at 0x4
+        f32 pan;         // at 0x8
+        f32 surroundPan; // at 0xC
+        f32 fxSend;      // at 0x10
+        f32 lpf;         // at 0x14
+    };
+
+    static const int AUX_BUS_NUM = 3;
+    static const int REMOTE_NUM = 4;
+    static const int VOICE_OUT_NUM = 4;
+
+    BasicPlayer();
+    virtual ~BasicPlayer() = 0;
+
+    virtual bool Start() = 0;
+    virtual void Stop() = 0;
+    virtual void Pause(bool flag) = 0;
+    virtual bool IsActive() const = 0;
+    virtual bool IsStarted() const = 0;
+    virtual bool IsPause() const = 0;
+
+    void InitParam();
+
+private:
+    f32 mVolume;                               // at 0x04
+    f32 mPitch;                                // at 0x08
+    f32 mPan;                                  // at 0x0C
+    f32 mSurroundPan;                          // at 0x10
+    f32 mLpfFreq;                              // at 0x14
+    int mBiquadType;                           // at 0x18
+    int mOutputLineFlag;                       // at 0x1C
+    f32 mMainOutVolume;                        // at 0x20
+    f32 mMainSend;                             // at 0x24
+    int mPanMode;                              // at 0x28
+    int mPanCurve;                             // at 0x2C
+    f32 mFxSend[AUX_BUS_NUM];                  // at 0x30
+    f32 mRemoteOutVolume[REMOTE_NUM];          // at 0x3C
+    f32 mRemoteSend[REMOTE_NUM];               // at 0x4C
+    f32 mRemoteFxSend[REMOTE_NUM];             // at 0x5C
+    VoiceOutParam mVoiceOutParam[VOICE_OUT_NUM]; // at 0x6C
+    int mId;                                   // at 0xCC
+};
+
+void BasicPlayer::InitParam() {
+    mVolume = 1.0f;
+    mPitch = 1.0f;
+    mPan = 0.0f;
+    mSurroundPan = 0.0f;
+    mLpfFreq = 0.0f;
+    mBiquadType = 0;
+    mOutputLineFlag = 1;
+    mMainOutVolume = 1.0f;
+    mMainSend = 0.0f;
+    mPanMode = 0;
+    mPanCurve = 0;
+
+    for (int i = 0; i < AUX_BUS_NUM; i++) {
+        mFxSend[i] = 0.0f;
+    }
+
+    for (int i = 0; i < REMOTE_NUM; i++) {
+        mRemoteOutVolume[i] = 1.0f;
+        mRemoteSend[i] = 0.0f;
+        mRemoteFxSend[i] = 0.0f;
+    }
+
+    for (int i = 0; i < VOICE_OUT_NUM; i++) {
+        VoiceOutParam& rParam = mVoiceOutParam[i];
+        rParam.volume = 1.0f;
+        rParam.pitch = 1.0f;
+        rParam.pan = 0.0f;
+        rParam.surroundPan = 0.0f;
+        rParam.fxSend = 0.0f;
+        rParam.lpf = 0.0f;
+    }
 }
+
+}}} // namespace nw4r::snd::detail
