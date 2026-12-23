@@ -23,7 +23,6 @@ extern double __ppc_fp_one;
 typedef struct { float x, y, z; } Vec3 __attribute__((aligned(8)));
 void OSPanic(const char*, int, const char*, ...);
 void cbForReadAsync(void);
-char lbl_80557100;
 
 extern unsigned int lbl_80003140;
 extern unsigned int lbl_80003144;
@@ -1058,6 +1057,7 @@ extern void __OSBootDol(int, unsigned int, int *);
 void __OSReboot(unsigned int offset, int arg);
 
 #pragma pop
+#pragma inline_max_size 1000
 extern unsigned int SaveStart;
 extern unsigned int SaveEnd;
 void OSGetSaveRegion(unsigned int* a, unsigned int* b);
@@ -1096,11 +1096,13 @@ void OSRegisterShutdownFunction(void* info_)
     }
 }
 
+#pragma push
+#pragma dont_inline off
 int __OSCallShutdownFunctions(int arg1, int arg2)
 {
     OSShutdownFunctionInfo* info;
-    int failed = 0;
     unsigned int priority = 0;
+    int failed = 0;
 
     for (info = ShutdownFunctionQueue_80557DC8.head; info != 0; info = info->next) {
         if (failed && priority != info->priority)
@@ -1111,6 +1113,79 @@ int __OSCallShutdownFunctions(int arg1, int arg2)
     failed |= __OSSyncSram() == 0;
     return !failed;
 }
+
+typedef struct OSThread_OSReset {
+    unsigned char pad0[0x2c8];
+    unsigned short state;
+    unsigned short attr;
+    int suspend;
+    int priority;
+    unsigned char pad1[0x28];
+    struct OSThread_OSReset* nextActive;
+} OSThread_OSReset;
+
+extern void __OSStopAudioSystem(void);
+extern int __PADDisableRecalibration(int disable);
+extern void LCDisable(void);
+extern int OSDisableInterrupts(void);
+extern void OSCancelThread(void* thread);
+
+static void KillThreads(void)
+{
+    OSThread_OSReset* iter;
+    OSThread_OSReset* next;
+
+    for (iter = *(OSThread_OSReset**)0x800000DC; iter != 0; iter = next) {
+        next = iter->nextActive;
+        switch (iter->state) {
+        case 1:
+        case 4:
+            OSCancelThread(iter);
+            break;
+        }
+    }
+}
+
+void __OSShutdownDevices(unsigned int arg)
+{
+    int padIntr;
+    int keepEnable;
+
+    switch (arg) {
+    case 0:
+    case 5:
+    case 6:
+        keepEnable = 0;
+        break;
+    default:
+        keepEnable = 1;
+        break;
+    }
+
+    __OSStopAudioSystem();
+
+    if (!keepEnable) {
+        padIntr = __PADDisableRecalibration(1);
+    }
+
+    while (!__OSCallShutdownFunctions(0, arg)) {
+    }
+
+    while (!__OSSyncSram()) {
+    }
+
+    OSDisableInterrupts();
+    __OSCallShutdownFunctions(1, arg);
+    LCDisable();
+
+    if (!keepEnable) {
+        __PADDisableRecalibration(padIntr);
+    }
+
+    KillThreads();
+}
+
+#pragma pop
 
 int __OSGetDiscState(unsigned int arg)
 {
@@ -1201,8 +1276,14 @@ void OSPanic(const char*, int, const char*, ...);
 extern char lbl_804B3A80[];
 extern char lbl_804B3A8C[];
 extern char lbl_804B3AB8[];
+extern char lbl_804B3A8C[];
+extern char lbl_804B3C58[];
 extern char lbl_804B3C8C[];
-extern int bootThisDol;
+extern int bootThisDol_80557DC0;
+extern void __OSStopAudioSystem(void);
+extern void __VISetRGBModeImm(void);
+extern int __OSInitSTM(void);
+extern void __OSHotReset(void);
 void OSRestart(void* self)
 {
     unsigned char state = OSGetAppType();
@@ -1218,7 +1299,7 @@ void OSRestart(void* self)
         OSDisableScheduler();
         __OSShutdownDevices(4);
         OSEnableScheduler();
-        __OSReboot((unsigned int)self, bootThisDol);
+        __OSReboot((unsigned int)self, bootThisDol_80557DC0);
     }
     OSDisableScheduler();
     __OSShutdownDevices(1);
@@ -1282,24 +1363,63 @@ void OSReturnToMenu(void)
 
 typedef void (*FnPtr)(void);
 extern FnPtr jumptable_804B3C38[8];
-extern char lbl_805570B8[];
+extern char lbl_805570B8[8];
 void __OSReturnToMenul(unsigned int, const char*, ...);
 void OSReturnToSetting(int setting)
 {
     const char* msg = lbl_804B3A80;
 
     switch (setting) {
-    case 0: msg += 0xa0; break;
-    case 1: msg += 0xc0; break;
-    case 2: msg += 0xdc; break;
-    case 3: msg += 0xf4; break;
-    case 4: msg += 0x124; break;
-    case 5: msg += 0x144; break;
-    case 6: msg += 0x16c; break;
-    case 7: OSReport(lbl_804B3A80 + 0x188, setting); return;
+    case 1: msg += 0xa0; break;
+    case 2: msg += 0xc0; break;
+    case 3: msg += 0xdc; break;
+    case 4: msg += 0xf4; break;
+    case 5: msg += 0x124; break;
+    case 6: msg += 0x144; break;
+    case 7: msg += 0x16c; break;
+    default: OSReport(msg + 0x188, setting); break;
     }
-    OSPanic(lbl_804B3A80, 0x394, lbl_805570B8);
+    OSPanic(msg, 0x394, lbl_805570B8);
     __OSReturnToMenul(1, msg, 0);
+}
+
+void __OSReturnToMenuForError(void)
+{
+    unsigned char state[32];
+    const char* msg = lbl_804B3A80;
+
+    __OSReadStateFlags(state);
+    state[6] = 2;
+    state[5] = 3;
+    __OSClearRTCFlags();
+    __OSWriteStateFlags(state);
+    __OSLaunchMenu();
+    OSDisableScheduler();
+    __VISetRGBModeImm();
+    if (__OSInNandBoot || __OSInReboot) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic(msg, 0x3d3, msg + 0xc);
+    OSPanic(msg, 0x3bb, msg + 0x1d8);
+}
+
+void __OSHotResetForError(void)
+{
+    if (__OSInNandBoot || __OSInReboot) {
+        __OSInitSTM();
+    }
+    __OSHotReset();
+    OSPanic(lbl_804B3A80, 0x3d3, lbl_804B3A8C);
+}
+
+extern unsigned int __OSRebootParams[7];
+unsigned int OSGetResetCode(void)
+{
+    if (__OSRebootParams[0] != 0) {
+        return __OSRebootParams[1] | 0x80000000;
+    }
+    return (*(volatile unsigned int*)0xCC003024) >> 3;
 }
 
 void OSResetSystem(int arg)
@@ -1996,7 +2116,7 @@ unsigned int AXRegisterCallback(unsigned int value);
 int AXRmtGetSamplesLeft(void);
 
 extern short __AXRmtOutBuffer[];
-void (*lbl_804FA560_p)(void);
+extern void (*lbl_804FA560_p)(void);
 void DCInvalidateRange(void*, unsigned int);
 int AXRmtGetSamples(int idx, short *dst, int max);
 
