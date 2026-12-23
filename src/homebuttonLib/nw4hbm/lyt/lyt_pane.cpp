@@ -150,7 +150,7 @@ extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkLi
 extern int EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(const void *a, const void *b);
 extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void *a, const void *b);
 extern void *fn_8043D68C(char *p);
-extern long long fn_80443CE8(void *self);
+extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *self);
 extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 }
 
@@ -176,7 +176,7 @@ extern "C" void fn_80443138(float *dst, char *self, char *other)
     dst[1] = zero;
     dst[2] = zero;
     dst[3] = zero;
-    r = fn_80443CE8(self);
+    r = GetVtxPos__Q36nw4hbm3lyt4PaneCFv(self);
     z = *(float *)(other + 0x40) - *(float *)(other + 0x38);
     x = *(float *)&r;
     y = *((float *)&r + 1);
@@ -192,16 +192,16 @@ extern "C" void fn_80443138(float *dst, char *self, char *other)
     }
 }
 
-extern "C" void fn_80443208(int *p)
+extern "C" void GetVtxColor__Q36nw4hbm3lyt4PaneCFUl(int *p)
 {
     p[0] = -1;
 }
 
-extern "C" void fn_80443214(void)
+extern "C" void SetVtxColor__Q36nw4hbm3lyt4PaneFUlQ36nw4hbm2ut5Color(void)
 {
 }
 
-extern "C" unsigned char fn_80443218(void *self, int id)
+extern "C" unsigned char GetColorElement__Q36nw4hbm3lyt4PaneCFUl(void *self, int id)
 {
     if (id == 0x10) {
         return ((unsigned char *)self)[0xcd];
@@ -213,7 +213,7 @@ extern "C" void fn_8044323C(void)
 {
 }
 
-extern "C" void fn_80443240(void *self, int id, unsigned char value)
+extern "C" void SetColorElement__Q36nw4hbm3lyt4PaneFUlUc(void *self, int id, unsigned char value)
 {
     switch (id) {
     case 0x10:
@@ -229,16 +229,16 @@ extern "C" void fn_80443264(void)
 {
 }
 
-extern "C" int fn_80443268(void)
+extern "C" int GetVtxColorElement__Q36nw4hbm3lyt4PaneCFUl(void)
 {
     return 0xFF;
 }
 
-extern "C" void fn_80443270(void)
+extern "C" void SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc(void)
 {
 }
 
-extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse)
+extern "C" void *FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(unsigned char *object, const void *key, int recurse)
 {
     if (EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(object + 0xb4, key))
         return object;
@@ -255,7 +255,7 @@ extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse
     return 0;
 }
 
-extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse)
+extern "C" void *FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb(unsigned char *object, const void *key, int recurse)
 {
     unsigned char *entry = *(unsigned char **)(object + 0x28);
     if (entry != 0 && EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(entry + 4, key))
@@ -273,7 +273,7 @@ extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse
     return 0;
 }
 
-extern "C" void fn_80443864(char *self, int flag)
+extern "C" void AnimateSelf__Q36nw4hbm3lyt4PaneFUl(char *self, int flag)
 {
     DispatchNode *node = *(DispatchNode **)(self + 0x20);
     DispatchNode *end = (DispatchNode *)(self + 0x20);
@@ -288,7 +288,7 @@ extern "C" void fn_80443864(char *self, int flag)
     }
 }
 
-extern "C" void fn_80443934(SearchObject *self, void *a, int b)
+extern "C" void UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb(SearchObject *self, void *a, int b)
 {
   char *new_var;
   self->slot50();
@@ -305,12 +305,12 @@ extern "C" void fn_80443934(SearchObject *self, void *a, int b)
   }
 }
 
-extern "C" void fn_804439C4(DispatchObject2 *object, int arg)
+extern "C" void UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb(DispatchObject2 *object, int arg)
 {
     object->slot48(0, arg);
 }
 
-extern "C" void fn_804439DC(char *self, DispatchObject *object)
+extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(char *self, DispatchObject *object)
 {
     DispatchNode *next;
     DispatchNode *end;
@@ -337,7 +337,7 @@ extern "C" void fn_80443A7C(char *self, void *node)
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(self + 0x1c, &it, node);
 }
 
-extern "C" void *fn_80443AB0(unsigned char *object, const void *key)
+extern "C" void *FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(unsigned char *object, const void *key)
 {
     void *r = fn_8043D68C((char *)object + 0x1c);
     if (r != 0)
@@ -351,7 +351,7 @@ extern "C" void *fn_80443AB0(unsigned char *object, const void *key)
     return 0;
 }
 
-extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int recurse)
+extern "C" void SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb(unsigned char *object, const void *key, int a, int recurse)
 {
     Returned *r = (Returned *)fn_8043D68C((char *)object + 0x1c);
     if (r != 0)
@@ -373,7 +373,7 @@ static int mod3(int v)
     return v % 3;
 }
 
-extern "C" long long fn_80443CE8(void *self)
+extern "C" long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *self)
 {
     float a;
     float b;
@@ -410,17 +410,17 @@ extern "C" long long fn_80443CE8(void *self)
     return r;
 }
 
-extern "C" unsigned int fn_80443DE8(void *self)
+extern "C" unsigned int GetMaterial__Q36nw4hbm3lyt4PaneCFv(void *self)
 {
     return *(unsigned int *)((char *)self + 0x28);
 }
 
-extern "C" void fn_80443918(int arg, ChildA *object)
+extern "C" void BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb(int arg, ChildA *object)
 {
     object->s10(arg);
 }
 
-extern "C" void fn_804436D8(char *self, int arg)
+extern "C" void Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo(char *self, int arg)
 {
     if (self[0xcf] & 1) {
         ((ParentA *)self)->s18();
@@ -439,12 +439,12 @@ extern "C" void fn_8044375C(char *self, char *other)
         int color;
         ((ParentC *)self)->s60();
         color = 0xff00ff;
-        r = fn_80443CE8(self);
+        r = GetVtxPos__Q36nw4hbm3lyt4PaneCFv(self);
         DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(&r, self + 0x4c, &color);
     }
 }
 
-extern "C" void fn_804437D8(char *self, unsigned int flags)
+extern "C" void Animate__Q36nw4hbm3lyt4PaneFUl(char *self, unsigned int flags)
 {
     ((ParentB *)self)->s20();
     if ((self[0xcf] & 1) || !(flags & 1)) {

@@ -5,11 +5,11 @@
 extern void InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl(void *, int, int);
 extern char lbl_804D32D0[];
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern char fn_8043DB50[];
+extern char __dt__Q36nw4hbm2ut5ColorFv[];
 extern void MEMFreeToAllocator(void *, void *);
 extern void Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void fn_80442FB4(void *, int);
+extern void __dt__Q36nw4hbm3lyt4PaneFv(void *, int);
 extern void __dl__FPv(void *);
 
 typedef struct {
@@ -25,7 +25,7 @@ struct S80443E00 {
     unsigned char b_e4;
 };
 
-extern void fn_80442E8C(void *);
+extern void __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void *);
 extern void __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
 extern int Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void *, unsigned char);
 extern void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *, void *);
@@ -40,7 +40,7 @@ void *fn_80443E00(char *self, char *param, char *snd)
     int i;
     char *p;
 
-    fn_80442E8C(self);
+    __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(self);
     *(void **)self = lbl_804D32D0;
     __construct_array(self + 0xd4, lbl_8043FD74, lbl_8043DB50, 4, 4);
     __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(self + 0xe4);
@@ -88,8 +88,8 @@ void *fn_80443F28(void *self, int flag)
             }
         }
         Free__Q46nw4hbm3lyt6detail11TexCoordAryFv((char *)self + 0xe4);
-        __destroy_arr((char *)self + 0xd4, fn_8043DB50, 4, 4);
-        fn_80442FB4(self, 0);
+        __destroy_arr((char *)self + 0xd4, __dt__Q36nw4hbm2ut5ColorFv, 4, 4);
+        __dt__Q36nw4hbm3lyt4PaneFv(self, 0);
         if (0 < flag) {
             __dl__FPv(self);
         }
@@ -142,7 +142,7 @@ void fn_80444224(char *p, unsigned int i, char v)
 
 extern int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(void *, unsigned char);
 extern void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(unsigned char);
-extern int fn_80443CE8(void *);
+extern int GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
 extern void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(void *, void *, unsigned char, int, void *, unsigned char);
 void fn_8044423C(char *self)
 {
@@ -165,7 +165,7 @@ void fn_8044423C(char *self)
         }
         a = *(int *)(self + 0xe8);
         b = *(unsigned char *)(self + 0xe5);
-        s[1] = fn_80443CE8(self);
+        s[1] = GetVtxPos__Q36nw4hbm3lyt4PaneCFv(self);
         s[0] = 0;
         DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(s, self + 0x4c, b, a, p, *(unsigned char *)(self + 0xce));
     }

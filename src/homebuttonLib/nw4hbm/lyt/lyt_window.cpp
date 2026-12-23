@@ -31,14 +31,14 @@ public:
     virtual void v27(long long *, int *, V4 *, int);
     virtual void v28(long long *, int *, V4 *, int);
 };
-extern "C" long long fn_80443CE8(void *);
+extern "C" long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
 extern "C" void fn_80447D7C(V4 *, int, int, int *);
-extern "C" int fn_80443AB0(void*);
-extern "C" void fn_80443B28(void*, int, int, int);
+extern "C" int FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(void*);
+extern "C" void SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb(void*, int, int, int);
 struct B4 { unsigned char a, b, c, d; };
 struct P2 { unsigned char a, b; };
-extern "C" void fn_80443864(void*);
-extern "C" void fn_804439DC(void*, void*);
+extern "C" void AnimateSelf__Q36nw4hbm3lyt4PaneFUl(void*);
+extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(void*, void*);
 class SearchObject2 {
 public:
     virtual void s08(); virtual void s0C(); virtual void *s10(const void *, int);
@@ -60,12 +60,12 @@ public:
 extern "C" void *mspAllocator__Q36nw4hbm3lyt6Layout[4];
 extern "C" void MEMFreeToAllocator(void *, void *);
 extern "C" void Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(void *);
-extern "C" void fn_8043DB50(void *, int);
+extern "C" void __dt__Q36nw4hbm2ut5ColorFv(void *, int);
 extern "C" void __destroy_arr(void *, void (*)(void *, int), int, int);
-extern "C" void fn_80442FB4(void *, int);
+extern "C" void __dt__Q36nw4hbm3lyt4PaneFv(void *, int);
 extern "C" void __dl__FPv(void *);
 #pragma optimization_level 3
-extern "C" void fn_80442E8C(void *);
+extern "C" void __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void *);
 extern "C" void fn_8043FD74(void *, int);
 extern "C" void *fn_8043FD80(void *, void *, void *);
 extern "C" void __construct_array(void *, void *, void *, int, int);
@@ -84,10 +84,10 @@ extern "C" void *fn_80445A24(char *self, char *res, char *desc)
     unsigned int cnt;
     unsigned int i;
 
-    fn_80442E8C(self);
+    __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(self);
     *(void **)self = lbl_804D3474;
     o4 = self + 0xe4;
-    __construct_array(o4, (void *)fn_8043FD74, (void *)fn_8043DB50, 0x4, 0x4);
+    __construct_array(o4, (void *)fn_8043FD74, (void *)__dt__Q36nw4hbm2ut5ColorFv, 0x4, 0x4);
     __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(o4 + 0x10);
     tx = res + *(int *)(res + 0x60);
     tblc = *(char **)(desc + 8);
@@ -160,8 +160,8 @@ extern "C" char *fn_80445C34(char *p, int del)
         }
         Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(p + 0xf4);
         if (p + 0xe4)
-            __destroy_arr(p + 0xe4, fn_8043DB50, 4, 4);
-        fn_80442FB4(p, 0);
+            __destroy_arr(p + 0xe4, __dt__Q36nw4hbm2ut5ColorFv, 4, 4);
+        __dt__Q36nw4hbm3lyt4PaneFv(p, 0);
         if (del > 0)
             __dl__FPv(p);
     }
@@ -197,7 +197,7 @@ extern "C" void *fn_80445D78(char *p, const void *key, int recurse)
 
 extern "C" int fn_80445E74(char *p, int a)
 {
-    int r = fn_80443AB0(p);
+    int r = FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(p);
     int off, i;
     if (r != 0) return r;
     for (i = 0, off = 0; i < *(unsigned char *)(p + 0x100); off += 8, i++) {
@@ -215,7 +215,7 @@ extern "C" void fn_80445F18(char *p, int a, int b, int c)
         VObj *o = *(VObj **)(*(char **)(p + 0xfc) + off + 4);
         o->v7(a, b);
     }
-    fn_80443B28(p, a, b, c);
+    SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb(p, a, b, c);
 }
 
 extern "C" void fn_80445FAC(unsigned char *d, char *s, int n)
@@ -262,7 +262,7 @@ extern "C" void fn_80446034(DrawObject *o)
     *(int *)&bounds.y0 = *(int *)&temp.y0;
     *(int *)&bounds.x1 = *(int *)&temp.x1;
     *(int *)&bounds.y1 = *(int *)&temp.y1;
-    xy = fn_80443CE8(o);
+    xy = GetVtxPos__Q36nw4hbm3lyt4PaneCFv(o);
     ((unsigned int *)&pos)[0] = xy >> 32;
     ((unsigned int *)&pos)[1] = xy;
     value[0] = xy >> 32;
@@ -285,7 +285,7 @@ extern "C" void fn_80446174(char *p, unsigned int f)
 {
   unsigned int new_var;
   new_var = f;
-  fn_80443864(p);
+  AnimateSelf__Q36nw4hbm3lyt4PaneFUl(p);
   if ((p[0xcf] & 1) || (!(new_var & 1)))
   {
     int off;
@@ -307,7 +307,7 @@ extern "C" void fn_80446204(char* p, void* a) {
         (*(VObj**)(*(char**)(p + 0xfc) + off + 4))->v3(a);
         off += 8;
     }
-    fn_804439DC(p, a);
+    UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(p, a);
 }
 
 extern "C" int fn_80447E7C(char *p, unsigned int i)

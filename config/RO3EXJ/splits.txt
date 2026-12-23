@@ -54821,11 +54821,10 @@ homebuttonLib/nw4hbm/lyt/lyt_arcResourceAccessor_8043D6C0.cpp:
 	.text       start:0x8043D6C0 end:0x8043DA4C
 
 homebuttonLib/nw4hbm/lyt/lyt_bounding.cpp:
-	.text       start:0x8043DA4C end:0x8043DB9C
-
-homebuttonLib/nw4hbm/lyt/lyt_bounding_8043DB9C.cpp:
-	.text       start:0x8043DB9C end:0x8043DBB0
+	.text       start:0x8043DA4C end:0x8043DBB0
 	.ctors      start:0x8045C1B4 end:0x8045C1B8
+	.data       start:0x804D3050 end:0x804D3138
+	.bss        start:0x805541D0 end:0x805541D8
 
 homebuttonLib/nw4hbm/lyt/lyt_common.cpp:
 	.text       start:0x8043DBB0 end:0x8043E9C4

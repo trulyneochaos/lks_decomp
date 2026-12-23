@@ -3329,10 +3329,10 @@ void fn_80432098(int a, int b) {
     *(int*)(a + 0x2c) = b;
 }
 
-extern char lbl_80554208[];
+extern char typeInfo__Q36nw4hbm3lyt4Pane[];
 void *fn_804320A0(void)
 {
-    return lbl_80554208;
+    return typeInfo__Q36nw4hbm3lyt4Pane;
 }
 
 extern unsigned int btm_esco_defaults[];
@@ -3361,9 +3361,9 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 // homebutton::gui::PaneManager::setAllBoundingBoxComponentTriggerTarget(bool)
 void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg)
 {
-    extern char lbl_805541D0[];
+    extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
     void *obj;
-    void *target = lbl_805541D0;
+    void *target = typeInfo__Q36nw4hbm3lyt8Bounding;
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
         void **entry = (void **)fn_8044A080(self + 0x18, (unsigned short)i);
@@ -3808,22 +3808,22 @@ void fn_8043D9BC(unsigned char* self, int a, int b, int c);
 extern int strcmp(const char *, const char *);
 int fn_8043D9DC(char *self, char *name);
 
-extern void* fn_80442E8C(void*);
-extern char lbl_804D3050[];
-void* fn_8043DA4C(void** p);
+extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
+extern char __vt__Q36nw4hbm3lyt8Bounding[];
+void* __ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet(void** p);
 
-extern void fn_80442FB4(void *p, int flag);
+extern void __dt__Q36nw4hbm3lyt4PaneFv(void *p, int flag);
 extern void __dl__FPv(void *p);
-void *fn_8043DA88(void *p, int flag);
+void *__dt__Q36nw4hbm3lyt8BoundingFv(void *p, int flag);
 
-extern long long fn_80443CE8(void *);
+extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
 extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
-void fn_8043DAE0(char *self, char *other);
+void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(char *self, char *other);
 
-void *fn_8043DB50(void *self, int deleting);
+void *__dt__Q36nw4hbm2ut5ColorFv(void *self, int deleting);
 
-extern char lbl_805541D0[];
-void *fn_8043DB90(void);
+extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
+void *GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv(void);
 
 char* nandGetHomeDir(void);
 

@@ -151,7 +151,7 @@ extern void *lbl_804D3190;
 extern char lbl_804D3220[];
 extern void __destroy_arr(void *, void *, int, int);
 extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(int *, int);
-extern void fn_8043DB50(void *);
+extern void __dt__Q36nw4hbm2ut5ColorFv(void *);
 
 #pragma cplusplus on
 class FObj {
@@ -436,45 +436,45 @@ extern "C" void fn_80442D30(DispatchObject* self, int a, int b);
 void fn_804430E8(char *self, char *entry);
 
 extern float lbl_80495DE8;
-extern long long fn_80443CE8(void *);
+extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
 void fn_80443138(float *dst, char *self, char *other);
 
-void fn_80443208(int *p);
+void GetVtxColor__Q36nw4hbm3lyt4PaneCFUl(int *p);
 
-void fn_80443214(void);
+void SetVtxColor__Q36nw4hbm3lyt4PaneFUlQ36nw4hbm2ut5Color(void);
 
-unsigned char fn_80443218(void *self, int id);
+unsigned char GetColorElement__Q36nw4hbm3lyt4PaneCFUl(void *self, int id);
 
 void fn_8044323C(void);
 
-void fn_80443240(void *self, int id, unsigned char value);
+void SetColorElement__Q36nw4hbm3lyt4PaneFUlUc(void *self, int id, unsigned char value);
 
 void fn_80443264(void);
 
-int fn_80443268(void);
+int GetVtxColorElement__Q36nw4hbm3lyt4PaneCFUl(void);
 
-void fn_80443270(void);
-
-#pragma cplusplus on
-extern "C" void *fn_80443274(unsigned char *object, const void *key, int recurse);
-#pragma cplusplus on
-extern "C" void *fn_80443320(unsigned char *object, const void *key, int recurse);
-extern "C" void fn_80443864(char *self, int flag);
+void SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc(void);
 
 #pragma cplusplus on
-extern "C" void fn_80443934(SearchObject *self, void *a, int b);
-
-extern "C" void fn_804439C4(DispatchObject2 *object, int arg);
+extern "C" void *FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(unsigned char *object, const void *key, int recurse);
+#pragma cplusplus on
+extern "C" void *FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb(unsigned char *object, const void *key, int recurse);
+extern "C" void AnimateSelf__Q36nw4hbm3lyt4PaneFUl(char *self, int flag);
 
 #pragma cplusplus on
-extern "C" void fn_804439DC(char *self, DispatchObject *object);
+extern "C" void UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb(SearchObject *self, void *a, int b);
+
+extern "C" void UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb(DispatchObject2 *object, int arg);
+
+#pragma cplusplus on
+extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(char *self, DispatchObject *object);
 extern "C" void fn_80443A7C(char *self, void *node);
 
 #pragma cplusplus on
-extern "C" void *fn_80443AB0(unsigned char *object, const void *key);
+extern "C" void *FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(unsigned char *object, const void *key);
 
 #pragma cplusplus on
-extern "C" void fn_80443B28(unsigned char *object, const void *key, int a, int recurse);
+extern "C" void SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb(unsigned char *object, const void *key, int a, int recurse);
 
 #pragma cplusplus on
 #pragma cplusplus reset
@@ -484,9 +484,9 @@ static int mod3(int v)
 }
 
 #ifdef __MWERKS__
-extern "C" long long fn_80443CE8(void *self);
+extern "C" long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *self);
 #else
-long long fn_80443CE8(void *self);
+long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *self);
 #endif
 
 #pragma cplusplus on
@@ -502,7 +502,7 @@ public:
     virtual void s58(const void *, int, int);
 };
 #pragma cplusplus off
-unsigned int fn_80443DE8(void* self);
+unsigned int GetMaterial__Q36nw4hbm3lyt4PaneCFv(void* self);
 #pragma cplusplus on
 class ChildA {
 public:
@@ -567,10 +567,10 @@ public:
 extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
 
 #pragma cplusplus on
-extern "C" void fn_80443918(int arg, ChildA *object);
+extern "C" void BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb(int arg, ChildA *object);
 #pragma cplusplus on
-extern "C" void fn_804436D8(char *self, int arg);
+extern "C" void Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo(char *self, int arg);
 extern "C" void fn_8044375C(char *self, char *other);
 
-extern "C" void fn_804437D8(char *self, unsigned int flags);
+extern "C" void Animate__Q36nw4hbm3lyt4PaneFUl(char *self, unsigned int flags);
 #pragma cplusplus reset

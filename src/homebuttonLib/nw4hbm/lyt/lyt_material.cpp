@@ -30,7 +30,7 @@ extern char lbl_804D3220[];
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern void MEMFreeToAllocator(void *, void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void fn_8043DB50(void *);
+extern void __dt__Q36nw4hbm2ut5ColorFv(void *);
 extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(int *, int);
 extern void __dl__FPv(void *);
 extern void *fn_8043D68C(char *p);
@@ -58,7 +58,7 @@ extern "C" void *fn_80440FCC(void *self, int flag)
             MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], *(void **)((char *)self + 0x58));
             *(void **)((char *)self + 0x58) = 0;
         }
-        __destroy_arr((char *)self + 0x3c, (void *)fn_8043DB50, 4, 4);
+        __destroy_arr((char *)self + 0x3c, (void *)__dt__Q36nw4hbm2ut5ColorFv, 4, 4);
         if ((char *)self + 0x18 != 0) {
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv((int *)((char *)self + 0x18), 0);
         }

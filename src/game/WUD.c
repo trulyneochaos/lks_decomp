@@ -12225,10 +12225,10 @@ void fn_80432098(int a, int b) {
     *(int*)(a + 0x2c) = b;
 }
 
-extern char lbl_80554208[];
+extern char typeInfo__Q36nw4hbm3lyt4Pane[];
 void *fn_804320A0(void)
 {
-    return lbl_80554208;
+    return typeInfo__Q36nw4hbm3lyt4Pane;
 }
 
 extern unsigned int lbl_80495750[];
@@ -12254,12 +12254,12 @@ unsigned int fn_804321E0(unsigned char *self, unsigned int key)
 #pragma global_optimizer off
 void fn_80432258(unsigned char *self, int arg)
 {
-    extern char lbl_805541D0[];
+    extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
     unsigned int i;
     for (i = 0; i < *(unsigned short *)(self + 0x10); i++) {
         void *obj;
         void **entry = fn_8044A080(self + 0x18, (unsigned short)i);
-        if (*(void **)((char *)entry + 4) == lbl_805541D0)
+        if (*(void **)((char *)entry + 4) == typeInfo__Q36nw4hbm3lyt8Bounding)
             obj = entry[1];
         else
             obj = 0;
@@ -13074,21 +13074,21 @@ int fn_8043D9DC(char *self, char *name)
     return 0;
 }
 
-extern void* fn_80442E8C(void*);
-extern char lbl_804D3050[];
-void* fn_8043DA4C(void** p)
+extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
+extern char __vt__Q36nw4hbm3lyt8Bounding[];
+void* __ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet(void** p)
 {
-    fn_80442E8C(p);
-    *p = lbl_804D3050;
+    __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(p);
+    *p = __vt__Q36nw4hbm3lyt8Bounding;
     return p;
 }
 
-extern void fn_80442FB4(void *p, int flag);
+extern void __dt__Q36nw4hbm3lyt4PaneFv(void *p, int flag);
 extern void __dl__FPv(void *p);
-void *fn_8043DA88(void *p, int flag)
+void *__dt__Q36nw4hbm3lyt8BoundingFv(void *p, int flag)
 {
     if (p != 0) {
-        fn_80442FB4(p, 0);
+        __dt__Q36nw4hbm3lyt4PaneFv(p, 0);
         if (flag > 0) {
             __dl__FPv(p);
         }
@@ -13096,21 +13096,21 @@ void *fn_8043DA88(void *p, int flag)
     return p;
 }
 
-extern long long fn_80443CE8(void *);
+extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
 extern void fn_8043E6D4(long long *, void *, int *);
-void fn_8043DAE0(void ***self, char *other)
+void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(void ***self, char *other)
 {
     long long r;
     int color;
     if ((other[0x50] >> 3) & 1) {
         ((void (*)(void *))(*self)[0x18])(self);
         color = 0xff00ff;
-        r = fn_80443CE8(self);
+        r = GetVtxPos__Q36nw4hbm3lyt4PaneCFv(self);
         fn_8043E6D4(&r, (char *)self + 0x4c, &color);
     }
 }
 
-void *fn_8043DB50(void *self, int deleting)
+void *__dt__Q36nw4hbm2ut5ColorFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
         __dl__FPv(self);
@@ -13118,10 +13118,10 @@ void *fn_8043DB50(void *self, int deleting)
     return self;
 }
 
-extern char lbl_805541D0[];
-void *fn_8043DB90(void)
+extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
+void *GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv(void)
 {
-    return lbl_805541D0;
+    return typeInfo__Q36nw4hbm3lyt8Bounding;
 }
 
 char* fn_803E5360(void)

@@ -459,7 +459,7 @@ float fn_804497E0(const void *self)
 }
 
 extern signed char lbl_80554228[];
-extern char fn_8043DB50[];
+extern char __dt__Q36nw4hbm2ut5ColorFv[];
 extern void *__register_global_object(void *, void *, void *);
 extern void GXSetFog(int, float, float, float, float, unsigned char *);
 extern void GXSetTevSwapModeTable(int, int, int, int, int);
@@ -491,7 +491,7 @@ void fn_80449A6C(unsigned char *a, unsigned char *b)
 
     if (lbl_80554228[0] == 0) {
         *(void **)(p + 0x10) = 0;
-        __register_global_object(p + 0x10, fn_8043DB50, p + 4);
+        __register_global_object(p + 0x10, __dt__Q36nw4hbm2ut5ColorFv, p + 4);
         lbl_80554228[0] = 1;
     }
     c[0] = p[0x10];
