@@ -6,7 +6,7 @@ extern "C" char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern "C" void OSLockMutex(void *);
 extern "C" void OSUnlockMutex(void *);
 extern "C" void fn_8029252C(char *, char *);
-extern "C" char *fn_8027CF48(void);
+extern "C" char *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern "C" void fn_8027D0E8(char *, char *);
 extern "C" void fn_80286768(void *);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
@@ -49,7 +49,7 @@ void fn_80284310(char *self, int flag) {
         if (self != 0) {
             q = self + 0xd0;
         }
-        fn_8027D0E8(fn_8027CF48(), q);
+        fn_8027D0E8(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), q);
         *(unsigned char *)(self + 0xe8) = 0;
     }
     cur = self;

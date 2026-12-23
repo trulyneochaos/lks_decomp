@@ -61,7 +61,7 @@ static inline void ListInit(void)
 
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void fn_8027D14C(char *self, int a, int len)
+void Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(char *self, int a, int len)
 {
     ListHead *head;
     char *end = self + len;

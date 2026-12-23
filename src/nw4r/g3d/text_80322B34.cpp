@@ -40,7 +40,7 @@ static inline void *deref(Pair *l)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804A9274, 0x193, lbl_804A9250);
     return l->second;
 }
-void *dtor_8027EC40(char *self, int flag)
+void *__dt__Q44nw4r3snd6detail9FrameHeapFv(char *self, int flag)
 {
     char *node;
     char *it;

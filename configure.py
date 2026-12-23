@@ -11927,7 +11927,7 @@ config.libs = [
             Object(Matching, "nw4r/snd/text_8029028C.cpp"),
             Object(Matching, "nw4r/snd/text_802902A4.cpp"),
             Object(Matching, "nw4r/snd/snd_SoundHandle.cpp"),
-            Object(NonMatching, "nw4r/snd/snd_SoundHeap.cpp"),
+            Object(Matching, "nw4r/snd/snd_SoundHeap.cpp", cflags=[*cflags_base, "-str reuse,readonly"]),
             Object(NonMatching, "nw4r/snd/text_802905CC.cpp"),
             Object(Matching, "nw4r/snd/text_80290668.cpp"),
             Object(Matching, "nw4r/snd/text_802906A8.cpp"),

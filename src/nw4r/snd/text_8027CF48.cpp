@@ -14,7 +14,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void *fn_8027D014(void *, int);
 extern void *__register_global_object(void *, void *, void *);
-void *fn_8027CF48(void)
+void *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void)
 {
     char *lock;
     int level;

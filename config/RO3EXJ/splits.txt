@@ -42287,6 +42287,9 @@ nw4r/snd/snd_SoundHeap.cpp:
 	extab       start:0x80023454 end:0x800234C8
 	extabindex  start:0x80043338 end:0x80043374
 	.text       start:0x802903E4 end:0x802905CC
+	.rodata     start:0x8047DB78 end:0x8047DB90
+	.data       start:0x804AA2C8 end:0x804AA2E8
+	.sdata      start:0x80556578 end:0x80556580
 
 nw4r/snd/text_802905CC.cpp:
 	.text       start:0x802905CC end:0x80290668

@@ -29,18 +29,18 @@ public:
 }}}
 
 extern "C" {
-void* fn_8027CF48(void);
-void fn_8027D14C(void*, int, int, int);
-void fn_8027D30C(void*, int, int, int);
+void* GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
+void Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void*, int, int, int);
+void DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void*, int, int, int);
 }
 
 extern "C" void fn_80282E48(int* self)
 {
     void* manager;
     nw4r::snd::detail::SoundThread::AutoLock lock;
-    manager = fn_8027CF48();
-    fn_8027D14C(manager, self[3], self[5] - self[3], 0);
-    manager = fn_8027CF48();
-    fn_8027D30C(manager, self[3], self[5] - self[3], 0);
+    manager = GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv();
+    Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(manager, self[3], self[5] - self[3], 0);
+    manager = GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv();
+    DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(manager, self[3], self[5] - self[3], 0);
     self[5] = self[3];
 }

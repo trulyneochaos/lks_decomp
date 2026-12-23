@@ -7,7 +7,7 @@ typedef struct Node {
 } Node;
 
 extern "C" {
-void *fn_8027CF48(void);
+void *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 void OSLockMutex(void *);
 void OSUnlockMutex(void *);
@@ -21,20 +21,20 @@ template <class T> static inline T *GetInstance(T *obj)
     return obj;
 }
 
-extern "C" void fn_8027D30C(void *self, unsigned char *msg, int msgSize)
+extern "C" void DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *self, unsigned char *msg, int msgSize)
 {
     Node *cur;
     Node *head;
 
-    OSLockMutex((char *)GetInstance((char *)fn_8027CF48()) + 0x354);
+    OSLockMutex((char *)GetInstance((char *)GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv()) + 0x354);
     msgSize = (int)msg + msgSize;
-    head = (Node *)((char *)fn_8027CF48() + 4);
+    head = (Node *)((char *)GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv() + 4);
     for (cur = head->next; cur != head; cur = cur->next) {
         if (cur == 0) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_804A8F84, 0x23d, lbl_804A8F60);
         }
         ((void (*)(void *, unsigned char *, int))cur->prev)(self, msg, msgSize);
-        fn_8027CF48();
+        GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv();
     }
-    OSUnlockMutex((char *)GetInstance((char *)fn_8027CF48()) + 0x354);
+    OSUnlockMutex((char *)GetInstance((char *)GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv()) + 0x354);
 }

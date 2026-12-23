@@ -171,7 +171,7 @@ void fn_80282C28(int *p)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void __dl__FPv(void *);
-void *dtor_80282C58(void *self, int deleting)
+void *__dt__Q34nw4r3snd22SoundMemoryAllocatableFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
         __dl__FPv(self);
@@ -214,9 +214,9 @@ inline ResourceLock::ResourceLock() { OSLockMutex(GetInstance__Q44nw4r3snd6detai
 inline ResourceLock::~ResourceLock() { OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354); }
 }
 
-extern "C" void *fn_8027CF48(void);
-extern "C" void fn_8027D14C(void *, int, int, int);
-extern "C" void fn_8027D30C(void *, int, int, int);
+extern "C" void *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
+extern "C" void Dispose__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *, int, int, int);
+extern "C" void DisposeWave__Q44nw4r3snd6detail22DisposeCallbackManagerFPvUlPv(void *, int, int, int);
 extern "C" char lbl_804A9668[];
 extern void __dl__FPv(void *);
 #pragma pop

@@ -16,7 +16,7 @@ extern char lbl_804A9E20[];
 extern char lbl_804A9E00[];
 extern char lbl_804A9588[];
 extern char lbl_804A9558[];
-extern void fn_8027CF48(void);
+extern void GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern void fn_8027D070(void *, void *);
 void fn_8028C694(char *r3)
 {
@@ -60,7 +60,7 @@ void fn_8028C694(char *r3)
     *(char **)(r3 + 0xdc) = lbl_804A9558;
     *(int *)(r3 + 0xe0) = 0;
     *(int *)(r3 + 0xe4) = 0;
-    fn_8027CF48();
+    GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv();
     fn_8027D070(r3, 0);
 }
 } // extern "C"

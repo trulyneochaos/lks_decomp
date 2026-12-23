@@ -6,7 +6,7 @@ extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
 extern void fn_8029252C(char *, void *);
-extern char *fn_8027CF48(void);
+extern char *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern void fn_8027D0E8(char *, void *);
 extern void fn_8029E638(char *);
 extern void fn_8027C6C0(void *);
@@ -41,7 +41,7 @@ void fn_8029DDAC(char *self)
         p = self != 0 ? self : self;
         if (self != 0)
             p = self + 0xd0;
-        fn_8027D0E8(fn_8027CF48(), p);
+        fn_8027D0E8(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), p);
         *(unsigned char *)(self + 0xe8) = 0;
     }
     lock = self + 0xc;

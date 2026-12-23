@@ -58,7 +58,7 @@ extern void *Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListI
 extern void fn_80299C8C(void *);
 extern void fn_80299908(void *);
 extern int fn_802995B4(void *, int, int, int, int, int);
-extern void *fn_8027CF48(void);
+extern void *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern void fn_8029A584(char *);
 extern void fn_80298B90(char *);
 extern void fn_8027D070(void *, void *);
@@ -263,7 +263,7 @@ void *fn_8029BF08(void *self, int a, int b, int prio, int d, int e)
     p = *((char **) p);
   }
 
-  fn_8027D070(fn_8027CF48(), node);
+  fn_8027D070(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), node);
   OSRestoreInterrupts(outer.mIntrStatus);
   return node;
 }
@@ -287,7 +287,7 @@ void fn_8029C334(int *self, int *node)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804813B0, 0x94, lbl_804813B0 + 0x74);
     n = node;
     outer.mIntrStatus = OSDisableInterrupts();
-    fn_8027D0E8((int *)fn_8027CF48(), n);
+    fn_8027D0E8((int *)GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), n);
     inner.mIntrStatus = OSDisableInterrupts();
     if (n == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AAB0C, 0x233, lbl_804AAAE8);
