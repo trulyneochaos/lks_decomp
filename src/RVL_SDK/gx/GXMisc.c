@@ -233,8 +233,8 @@ extern void* fn_803BC4F8(void*);
 extern char __AXDSPTask[];
 void __AXOutNewFrame(void);
 void __GXSetDirtyState(void);
-extern int FinishQueue[2];
-extern unsigned char DrawDone;
+extern int FinishQueue_80558230[2];
+extern unsigned char DrawDone_80558238;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 4; unsigned int f1 : 4; unsigned int f2 : 4; unsigned int f3 : 4; } GXW4;
 typedef struct { unsigned int pad : 16; unsigned int f0 : 3; unsigned int f1 : 3; unsigned int f2 : 3; unsigned int f3 : 3; unsigned int rest : 4; } GXW3;
 typedef struct { unsigned int hi : 16; unsigned int f : 4; unsigned int idx : 12; } GXW42;
@@ -349,7 +349,7 @@ void __AXRemoveFromStack(int* p);
 extern float lbl_8055EF44;
 void GXGetVtxDesc(int, void*);
 typedef struct { unsigned short pad : 11; unsigned short c : 1; unsigned short b : 3; unsigned short a : 1; } PE1E4;
-typedef struct { unsigned short pad0 : 10; unsigned short mode : 2; unsigned short filler : 4; } PE_AR8;
+typedef struct { unsigned short filler : 14; unsigned short mode : 2; } PE_AR8;
 typedef struct { unsigned int rest : 9; unsigned int x : 11; unsigned int pad : 1; unsigned int y : 11; } GXViewport;
 extern float lbl_8055F128;
 extern float lbl_8055F12C;
@@ -511,83 +511,83 @@ struct RenderModeObj {
 // The original PPCMf/t* functions are written in assembly; these helpers let
 // plain C callers reach the same special registers.
 #ifdef __MWERKS__
-static inline unsigned int rdMSR(void)
+static unsigned int rdMSR(void)
 {
     register unsigned int v;
     asm { mfmsr v }
     return v;
 }
 
-static inline void wrMSR(register unsigned int v)
+static void wrMSR(register unsigned int v)
 {
     asm { mtmsr v }
 }
 
-static inline unsigned int rdHID0(void)
+static unsigned int rdHID0(void)
 {
     register unsigned int v;
     asm { mfspr v, HID0 }
     return v;
 }
 
-static inline void wrHID0(register unsigned int v)
+static void wrHID0(register unsigned int v)
 {
     asm { mtspr HID0, v }
 }
 
-static inline unsigned int rdL2CR(void)
+static unsigned int rdL2CR(void)
 {
     register unsigned int v;
     asm { mfspr v, L2CR }
     return v;
 }
 
-static inline void wrL2CR(register unsigned int v)
+static void wrL2CR(register unsigned int v)
 {
     asm { mtspr L2CR, v }
 }
 
-static inline void wrDEC(register unsigned int v)
+static void wrDEC(register unsigned int v)
 {
     asm { mtdec v }
 }
 
-static inline void wrMMCR0(register unsigned int v)
+static void wrMMCR0(register unsigned int v)
 {
     asm { mtspr MMCR0, v }
 }
 
-static inline void wrMMCR1(register unsigned int v)
+static void wrMMCR1(register unsigned int v)
 {
     asm { mtspr MMCR1, v }
 }
 
-static inline void wrPMC1(register unsigned int v)
+static void wrPMC1(register unsigned int v)
 {
     asm { mtspr PMC1, v }
 }
 
-static inline void wrPMC2(register unsigned int v)
+static void wrPMC2(register unsigned int v)
 {
     asm { mtspr PMC2, v }
 }
 
-static inline void wrPMC3(register unsigned int v)
+static void wrPMC3(register unsigned int v)
 {
     asm { mtspr PMC3, v }
 }
 
-static inline void wrPMC4(register unsigned int v)
+static void wrPMC4(register unsigned int v)
 {
     asm { mtspr PMC4, v }
 }
 
-static inline void doSyscall(void)
+static void doSyscall(void)
 {
     asm { sc }
 }
 
-static inline void haltLoop(void)
+static void haltLoop(void)
 {
     asm volatile {
         sync
@@ -599,7 +599,7 @@ static inline void haltLoop(void)
     }
 }
 
-static inline unsigned int rdFPSCR(void)
+static unsigned int rdFPSCR(void)
 {
     double t[2];
     asm {
@@ -609,7 +609,7 @@ static inline unsigned int rdFPSCR(void)
     return ((unsigned int*)&t)[1];
 }
 
-static inline void wrFPSCR(register unsigned int val)
+static void wrFPSCR(register unsigned int val)
 {
     double t[2];
     asm {
@@ -621,31 +621,31 @@ static inline void wrFPSCR(register unsigned int val)
     }
 }
 
-static inline unsigned int rdHID2(void)
+static unsigned int rdHID2(void)
 {
     register unsigned int v;
     asm { mfspr v, 920 }
     return v;
 }
 #else
-static inline unsigned int rdMSR(void);
-static inline void wrMSR(unsigned int v);
-static inline unsigned int rdHID0(void);
-static inline void wrHID0(unsigned int v);
-static inline unsigned int rdL2CR(void);
-static inline void wrL2CR(unsigned int v);
-static inline void wrDEC(unsigned int v);
-static inline void wrMMCR0(unsigned int v);
-static inline void wrMMCR1(unsigned int v);
-static inline void wrPMC1(unsigned int v);
-static inline void wrPMC2(unsigned int v);
-static inline void wrPMC3(unsigned int v);
-static inline void wrPMC4(unsigned int v);
-static inline void doSyscall(void);
-static inline void haltLoop(void);
-static inline unsigned int rdFPSCR(void);
-static inline void wrFPSCR(unsigned int val);
-static inline unsigned int rdHID2(void);
+static unsigned int rdMSR(void);
+static void wrMSR(unsigned int v);
+static unsigned int rdHID0(void);
+static void wrHID0(unsigned int v);
+static unsigned int rdL2CR(void);
+static void wrL2CR(unsigned int v);
+static void wrDEC(unsigned int v);
+static void wrMMCR0(unsigned int v);
+static void wrMMCR1(unsigned int v);
+static void wrPMC1(unsigned int v);
+static void wrPMC2(unsigned int v);
+static void wrPMC3(unsigned int v);
+static void wrPMC4(unsigned int v);
+static void doSyscall(void);
+static void haltLoop(void);
+static unsigned int rdFPSCR(void);
+static void wrFPSCR(unsigned int val);
+static unsigned int rdHID2(void);
 #endif
 
 #define HID2 920
@@ -1981,105 +1981,74 @@ void GXSetMisc(int token, unsigned int val) {
 }
 
 extern volatile unsigned short* __memReg;
-#define GX_ABORT_READ_VITIME(out, reg)                                        \
-    do {                                                                     \
-        unsigned short _hi = __memReg[reg];                                  \
-        unsigned int _lo = __memReg[0x50 / 2];                               \
-        if (__memReg[reg] != _hi) {                                          \
-            (out) = 0;                                                       \
-        } else {                                                             \
-            (out) = ((unsigned int)_hi << 16) | _lo;                         \
-        }                                                                    \
-    } while (0)
+
+#pragma push
+#pragma dont_inline off
+#pragma optimize_for_size off
+static inline unsigned int __GXReadMEMCounterU32(unsigned int regAddrL, unsigned int regAddrH)
+{
+    unsigned int ctrH0;
+    unsigned int ctrH1;
+    unsigned int ctrL;
+
+    ctrH0 = __memReg[regAddrH];
+    do {
+        ctrH1 = ctrH0;
+        ctrL = __memReg[regAddrL];
+        ctrH0 = __memReg[regAddrH];
+    } while (ctrH0 != ctrH1);
+
+    return (ctrH0 << 16) | ctrL;
+}
+
+static inline void __GXAbortWait(unsigned int clocks)
+{
+    long long time0;
+    long long time1;
+
+    time0 = OSGetTime();
+    do {
+        time1 = OSGetTime();
+    } while (time1 - time0 <= (clocks / 4));
+}
+
+static inline void __GXAbortWaitPECopyDone(void)
+{
+    unsigned int peCnt0;
+    unsigned int peCnt1;
+
+    peCnt0 = __GXReadMEMCounterU32(0x28, 0x27);
+    do {
+        peCnt1 = peCnt0;
+        __GXAbortWait(32);
+        peCnt0 = __GXReadMEMCounterU32(0x28, 0x27);
+    } while (peCnt0 != peCnt1);
+}
 
 void __GXAbort(void)
 {
-    unsigned int time;
-    unsigned int lastTime;
-    unsigned int idle;
-
-    if (*(unsigned char*)((char*)__GXData + 0x5fa) == 0)
-        return;
-    if (__GXIsGPFifoReady() == 0)
-        return;
-
-    lastTime = 0;
-    {
-        unsigned int hi = __memReg[0x4e / 2];
-        unsigned int lo = __memReg[0x50 / 2];
-        if (hi == (hi = __memReg[0x4e / 2])) {
-            lastTime = (hi << 16) | lo;
-        }
-    }
-    idle = 8;
-
-    for (;;) {
-        time = OSGetTime();
-        if (OSGetTime() - time > (long long)idle)
-            break;
-    }
-
-    while ((lastTime = ((unsigned int)__memReg[0x4e / 2] << 16) | __memReg[0x50 / 2], lastTime != *(unsigned int*)&lastTime)) {
-        if ((lastTime = ((unsigned int)__memReg[0x4e / 2] << 16) | __memReg[0x50 / 2]))
-            if (lastTime == *(unsigned int*)&lastTime)
-                break;
+    if (*(unsigned char*)((char*)__GXData + 0x5fa) != 0 && __GXIsGPFifoReady() != 0) {
+        __GXAbortWaitPECopyDone();
     }
 
     *(volatile unsigned int*)0xCC003018 = 1;
-
-    idle = 50;
-    time = OSGetTime();
-    while (OSGetTime() - time < (long long)idle)
-        ;
-
+    __GXAbortWait(200);
     *(volatile unsigned int*)0xCC003018 = 0;
-
-    idle = 5;
-    time = OSGetTime();
-    while (OSGetTime() - time < (long long)idle)
-        ;
+    __GXAbortWait(20);
 }
 
 void GXAbortFrame(void)
 {
     char *gx = (char *)__GXData;
-    unsigned int last;
-    unsigned int cur;
-    unsigned short hi;
-    unsigned short hi2;
-    unsigned short lo;
-    long long t;
 
     if (*(unsigned char *)(gx + 0x5fa) != 0 && __GXIsGPFifoReady() != 0) {
-        do {
-            hi = __memReg[0x4e / 2];
-            lo = __memReg[0x50 / 2];
-            hi2 = __memReg[0x4e / 2];
-        } while (hi != hi2);
-        last = ((unsigned int)hi2 << 16) | lo;
-        t = OSGetTime();
-        while (OSGetTime() - t <= 8)
-            ;
-        do {
-            do {
-                hi = __memReg[0x4e / 2];
-                lo = __memReg[0x50 / 2];
-                hi2 = __memReg[0x4e / 2];
-            } while (hi != hi2);
-            cur = ((unsigned int)hi2 << 16) | lo;
-            if (cur == last)
-                break;
-            last = cur;
-        } while (1);
-        *(volatile unsigned int *)0xCC003018 = 1;
-        t = OSGetTime();
-        while (OSGetTime() - t <= 50)
-            ;
-        *(volatile unsigned int *)0xCC003018 = 0;
-        t = OSGetTime();
-        while (OSGetTime() - t <= 5)
-            ;
+        __GXAbortWaitPECopyDone();
     }
+    *(volatile unsigned int *)0xCC003018 = 1;
+    __GXAbortWait(200);
+    *(volatile unsigned int *)0xCC003018 = 0;
+    __GXAbortWait(20);
+
     if (__GXIsGPFifoReady() != 0) {
         __GXCleanGPFifo();
         __GXInitRevisionBits();
@@ -2094,6 +2063,7 @@ void GXAbortFrame(void)
         }
     }
 }
+#pragma pop
 
 void GXDrawDone(void) {
     int level = OSDisableInterrupts();
@@ -2107,14 +2077,14 @@ void GXDrawDone(void) {
         volatile unsigned int* w = (volatile unsigned int*)0xCC008000;
         *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z; *w = z;
         PPCSync();
-        DrawDone = z;
+        DrawDone_80558238 = z;
     }
     OSRestoreInterrupts(level);
     {
         int token = OSDisableInterrupts();
         do {
-            while (DrawDone == 0) {
-                OSSleepThread(FinishQueue);
+            while (DrawDone_80558238 == 0) {
+                OSSleepThread(FinishQueue_80558230);
             }
         } while (0);
         level = token;
@@ -2150,7 +2120,7 @@ extern int __DSP_rude_task, __DSP_rude_task_pending;
 void GXPokeAlphaRead(unsigned short v)
 {
     volatile unsigned short* reg = (volatile unsigned short*)__peReg;
-    PE_AR8 bits = { 0, 0, 0 };
+    PE_AR8 bits = { 0, 0 };
 
     bits.mode = v;
     *(volatile unsigned short*)(reg + 4) = *(unsigned short*)&bits | 4;
@@ -2201,62 +2171,62 @@ void GXPokeZMode(unsigned short a, unsigned short b, unsigned short c)
     *(unsigned short*)__peReg = *(unsigned short*)&v;
 }
 
-extern unsigned int TokenCB;
+extern unsigned int TokenCB_80558240;
 unsigned int GXSetDrawSyncCallback(unsigned int value)
 {
-    unsigned int old = TokenCB;
+    unsigned int old = TokenCB_80558240;
     int enabled = OSDisableInterrupts();
-    TokenCB = value;
+    TokenCB_80558240 = value;
     OSRestoreInterrupts(enabled);
     return old;
 }
 
-void GXTokenInterruptHandler(int unused, void *ctx)
+static void GXTokenInterruptHandler(int unused, void *ctx)
 {
     char buf[0x2c8];
     unsigned short v = ((unsigned short *)__peReg)[7];
-    if (TokenCB != 0) {
+    if (TokenCB_80558240 != 0) {
         OSClearContext(buf);
         OSSetCurrentContext(buf);
-        ((void (*)(unsigned short))TokenCB)(v);
+        ((void (*)(unsigned short))TokenCB_80558240)(v);
         OSClearContext(buf);
         OSSetCurrentContext(ctx);
     }
     ((volatile unsigned short *)__peReg)[5] |= 4;
 }
 
-extern unsigned int DrawDoneCB;
+extern unsigned int DrawDoneCB_8055823C;
 unsigned int GXSetDrawDoneCallback(unsigned int value)
 {
-    unsigned int old = DrawDoneCB;
+    unsigned int old = DrawDoneCB_8055823C;
     int enabled = OSDisableInterrupts();
-    DrawDoneCB = value;
+    DrawDoneCB_8055823C = value;
     OSRestoreInterrupts(enabled);
     return old;
 }
 
-extern unsigned char DrawDone;
-extern int FinishQueue[2];
-void GXFinishInterruptHandler(int unused, void *ctx)
+extern unsigned char DrawDone_80558238;
+extern int FinishQueue_80558230[2];
+static void GXFinishInterruptHandler(int unused, void *ctx)
 {
     char buf[0x2c8];
     *((unsigned short *)__peReg + 5) |= 8;
-    DrawDone = 1;
-    if (DrawDoneCB != 0) {
+    DrawDone_80558238 = 1;
+    if (DrawDoneCB_8055823C != 0) {
         OSClearContext(buf);
         OSSetCurrentContext(buf);
-        ((void (*)(void))DrawDoneCB)();
+        ((void (*)(void))DrawDoneCB_8055823C)();
         OSClearContext(buf);
         OSSetCurrentContext(ctx);
     }
-    OSWakeupThread(FinishQueue);
+    OSWakeupThread(FinishQueue_80558230);
 }
 
 void __GXPEInit(void)
 {
     __OSSetInterruptHandler(0x12, (void (*)(short, void*))GXTokenInterruptHandler);
     __OSSetInterruptHandler(0x13, (void (*)(short, void*))GXFinishInterruptHandler);
-    OSInitThreadQueue((unsigned int*)FinishQueue);
+    OSInitThreadQueue((unsigned int*)FinishQueue_80558230);
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
     *(volatile unsigned short*)((char*)__peReg + 0xa) |= 0xf;
@@ -2278,16 +2248,6 @@ typedef union uPPCWGPipe {
 } PPCWGPipe;
 
 extern volatile PPCWGPipe gxfifo DECL_ADDRESS(0xCC008000);
-
-static void __GXSendFlushPrim_(unsigned int numD)
-{
-    unsigned int i;
-    volatile unsigned int* w = (volatile unsigned int*)0xCC008000;
-
-    for (i = 0; i < numD; i += 4) {
-        *w = 0;
-    }
-}
 
 #pragma optimization_level 4
 #pragma opt_unroll_loops on
