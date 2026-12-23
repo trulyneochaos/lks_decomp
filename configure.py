@@ -11777,7 +11777,7 @@ config.libs = [
             Object(NonMatching, "nw4r/snd/text_8027EE00.cpp"),
             Object(Matching, "nw4r/snd/text_8027F454.cpp"),
             Object(Matching, "nw4r/snd/text_8027F458.cpp"),
-            Object(NonMatching, "nw4r/snd/snd_FxDelay.cpp"),
+            Object(Matching, "nw4r/snd/snd_FxDelay.cpp"),
             Object(NonMatching, "nw4r/snd/text_8027F560.cpp"),
             Object(Matching, "nw4r/snd/snd_FxChorus.cpp"),
             Object(NonMatching, "nw4r/snd/text_8027F6B4.cpp"),

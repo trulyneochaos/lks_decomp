@@ -1,56 +1,112 @@
+// snd_FxDelay.cpp: native C++ (nw4r::snd::FxDelay).
+
+#include <nw4r/snd/snd_global.h>
+
+#include <revolution/AXFX.h>
+
 extern "C" {
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern void *lbl_804A92E0[];
-void fn_8027F6B4(char *self, float *arg);
-void *fn_8027F498(void *self) {
-    float tmp[5];
-    *(int *)((char *)self + 0x4) = 0;
-    *(int *)((char *)self + 0x8) = 0;
-    *(void **)self = lbl_804A92E0;
-    *(char *)((char *)self + 0xc) = 0;
-    *(int *)((char *)self + 0x10) = 0;
-    *(int *)((char *)self + 0x14) = 0;
-    *(float *)((char *)self + 0x18) = 160.0f;
-    *(float *)((char *)self + 0x1c) = 0.4f;
-    *(float *)((char *)self + 0x20) = 1.0f;
-    *(float *)((char *)self + 0x24) = 160.0f;
-    *(float *)((char *)self + 0x28) = 1.0f;
-    tmp[0] = 160.0f;
-    tmp[1] = 0.4f;
-    tmp[2] = 1.0f;
-    tmp[3] = 160.0f;
-    tmp[4] = 1.0f;
-    fn_8027F6B4((char *)self, tmp);
-    return self;
-}
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-int fn_803B9B88(int);
-unsigned int fn_8027F524(int p)
-{
-    return (fn_803B9B88(p + 0x2c) + 0x87) & ~0x1f;
-}
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-void CreateHeap__Q44nw4r3snd6detail8AxfxImplFPvUl(void* p);
-void fn_8027F550(char* p) {
-    CreateHeap__Q44nw4r3snd6detail8AxfxImplFPvUl(p + 0x10);
+extern const float lbl_8055CF48;
+extern const float lbl_8055CF4C;
+extern const float lbl_8055CF50;
+u32 fn_803B9B88(const void* pFx);
 }
 
-void DestroyHeap__Q44nw4r3snd6detail8AxfxImplFv(void* p);
-void fn_8027F558(char* p) {
-    DestroyHeap__Q44nw4r3snd6detail8AxfxImplFv(p + 0x10);
+namespace nw4r { namespace ut {
+
+struct LinkListNode {
+    LinkListNode* mNext;
+    LinkListNode* mPrev;
+
+    LinkListNode() : mNext(0), mPrev(0) {}
+};
+
+}} // namespace nw4r::ut
+
+namespace nw4r { namespace snd {
+
+namespace detail {
+struct AxfxImpl {
+    void* mHeap;
+    u32 mAllocCount;
+
+    AxfxImpl() : mHeap(0), mAllocCount(0) {}
+
+    bool CreateHeap(void* pBuffer, u32 size);
+    void DestroyHeap();
+};
+} // namespace detail
+
+class FxBase {
+public:
+    virtual ~FxBase() = 0;
+    virtual bool StartUp();
+    virtual void Shutdown();
+    virtual void UpdateBuffer(int channels, void** ppBuffer, u32 size,
+                              SampleFormat format, f32 sampleRate,
+                              OutputMode mode);
+    virtual void OnChangeOutputMode();
+
+    ut::LinkListNode mFxLink;
+};
+
+class FxDelay : public FxBase {
+public:
+    struct DelayParam {
+        f32 delay;
+        f32 feedback;
+        f32 outGain;
+        f32 maxDelay;
+        f32 lpf;
+    };
+
+    FxDelay();
+
+    virtual ~FxDelay();
+    virtual bool StartUp();
+    virtual void Shutdown();
+    virtual void UpdateBuffer(int channels, void** ppBuffer, u32 size,
+                              SampleFormat format, f32 sampleRate,
+                              OutputMode mode);
+    virtual bool AssignWorkBuffer(void* pBuffer, u32 size);
+    virtual void ReleaseWorkBuffer();
+
+    u32 GetRequiredMemSize();
+    bool SetParam(const DelayParam& rParam);
+
+private:
+    bool mIsActive;
+    detail::AxfxImpl mImpl;
+    DelayParam mParam;
+    AXFX_DELAY mAxfxParam;
+};
+
+FxDelay::FxDelay() : mIsActive(false) {
+    mParam.delay = lbl_8055CF48;
+    mParam.feedback = lbl_8055CF4C;
+    mParam.outGain = lbl_8055CF50;
+    mParam.maxDelay = lbl_8055CF48;
+    mParam.lpf = lbl_8055CF50;
+
+    DelayParam param;
+    param.delay = lbl_8055CF48;
+    param.feedback = lbl_8055CF4C;
+    param.outGain = lbl_8055CF50;
+    param.maxDelay = lbl_8055CF48;
+    param.lpf = lbl_8055CF50;
+
+    SetParam(param);
 }
 
-#pragma pop
-
+u32 FxDelay::GetRequiredMemSize() {
+    return (fn_803B9B88(&mAxfxParam) + 0x87) & ~0x1f;
 }
+
+bool FxDelay::AssignWorkBuffer(void* pBuffer, u32 size) {
+    return mImpl.CreateHeap(pBuffer, size);
+}
+
+void FxDelay::ReleaseWorkBuffer() {
+    mImpl.DestroyHeap();
+}
+
+}} // namespace nw4r::snd
