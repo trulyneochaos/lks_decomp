@@ -14489,7 +14489,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/bte/hidh_conn.c"),
             Object(NonMatching, "RVL_SDK/bte/l2c_api.c"),
             Object(NonMatching, "RVL_SDK/bte/port_rfc.c"),
-            Object(NonMatching, "RVL_SDK/bte/rfc_utils.c"),
+            Object(Matching, "RVL_SDK/bte/rfc_utils.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(NonMatching, "RVL_SDK/bte/sdp_main.c"),
             Object(NonMatching, "RVL_SDK/bte/sdp_utils.c"),
             Object(NonMatching, "RVL_SDK/usb/usb.c"),

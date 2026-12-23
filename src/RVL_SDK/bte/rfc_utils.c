@@ -1064,7 +1064,6 @@ int TRKInitializeNub(void);
 void TRKNubWelcome(void);
 void TRKNubMainLoop(void);
 int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
 int TRK_main(void);
 
 void TRKLoadContext(OSContext *context, int id);
@@ -2012,28 +2011,6 @@ void btm_init(void);
 
 int BTM_PmRegister(int flags, void *idxp, void *cbp);
 
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
 
 int BTM_ReadPowerMode(void *key, unsigned char *out);
 
@@ -2560,12 +2537,12 @@ void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int co
 
 void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
 
-extern const unsigned char rfc_crctable[];
+extern const unsigned char rfc_crctable_80495798[];
 unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p)
 {
     unsigned char check = 0xff;
     while (count--)
-        check = rfc_crctable[check ^ *p++];
+        check = rfc_crctable_80495798[check ^ *p++];
     return 0xff - check;
 }
 
@@ -2573,8 +2550,88 @@ unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsign
 {
     unsigned char check = 0xff;
     while (count--)
-        check = rfc_crctable[check ^ *p++];
-    return (__cntlzw(rfc_crctable[check ^ value] - 0xcf) >> 5) & 0xff;
+        check = rfc_crctable_80495798[check ^ *p++];
+    return (__cntlzw(rfc_crctable_80495798[check ^ value] - 0xcf) >> 5) & 0xff;
+}
+
+typedef struct {
+    void *p_next;
+    void *p_prev;
+    void *p_cback;
+    int ticks;
+    void *param;
+    unsigned short event;
+    unsigned char in_use;
+} AH_TIMER_ENT;
+typedef struct {
+    AH_TIMER_ENT tle;
+    struct { void *p_first; void *p_last; unsigned short count; } cmd_q;
+    unsigned char port_inx[0x3e];
+    unsigned char bd_addr[6];
+    unsigned short lcid;
+    unsigned short peer_l2cap_mtu;
+    unsigned char state;
+    unsigned char is_initiator;
+    unsigned char local_cfg_sent;
+    unsigned char peer_cfg_rcvd;
+    unsigned char restart_required;
+    unsigned char peer_ready;
+    unsigned char flow;
+    unsigned char l2cap_congested;
+    unsigned char is_disc_initiator;
+    unsigned char pad_end[3];
+} AH_RFC_MCB;
+typedef struct {
+    unsigned char pad0[0x65];
+    unsigned char last_mux;
+    unsigned char last_port;
+    unsigned char pad1;
+} AH_RFCOMM_CB;
+typedef struct {
+    AH_RFCOMM_CB rfc;
+    unsigned char pad_port[0x334];
+    AH_RFC_MCB rfc_mcb[1];
+    unsigned char trace;
+    unsigned char pad4[3];
+} AH_RFC_CB;
+#undef AH_MCB_SIZE
+#define AH_MCB_SIZE sizeof(AH_RFC_MCB)
+#define SHOW_LOG_0(t, f) ((void (*)(int, const char *))LogMsg_0)(t, f)
+#define SHOW_LOG_1(t, f, v) ((void (*)(int, const char *, int))LogMsg_1)(t, f, v)
+
+int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
+{
+    int i, j;
+    AH_RFC_MCB *p_mcb;
+
+    for (i = 0; i < 1; i++) {
+        if (((AH_RFC_CB *)rfc_cb)->rfc_mcb[i].state
+            && memcmp(((AH_RFC_CB *)rfc_cb)->rfc_mcb[i].bd_addr, (void *)bd_addr, 6) == 0) {
+            if (((AH_RFC_CB *)rfc_cb)->trace >= 4)
+                SHOW_LOG_0(0x90003, lbl_804CDEE8);
+            btu_stop_timer((int)&((AH_RFC_CB *)rfc_cb)->rfc_mcb[i]);
+            return (int)&((AH_RFC_CB *)rfc_cb)->rfc_mcb[i];
+        }
+    }
+
+    for (i = 0, j = ((AH_RFC_CB *)rfc_cb)->rfc.last_mux + 1; i < 1; i++, j++) {
+        if (j >= 1)
+            j = 0;
+        p_mcb = &((AH_RFC_CB *)rfc_cb)->rfc_mcb[j];
+        if (p_mcb->state == 0) {
+            memset(p_mcb, 0, 0x78);
+            memcpy(p_mcb->bd_addr, (void *)bd_addr, 6);
+            GKI_init_q((int *)&p_mcb->cmd_q);
+            p_mcb->is_initiator = (unsigned char)is_initiator;
+            if (((AH_RFC_CB *)rfc_cb)->trace >= 4)
+                SHOW_LOG_1(0x90003, lbl_804CDEF8, 60);
+            p_mcb->tle.param = p_mcb;
+            btu_start_timer(&p_mcb->tle, 0xb, 60);
+            rfc_cb[0x65] = j;
+            return (int)p_mcb;
+        }
+    }
+    return 0;
 }
 
 void rfc_release_multiplexer_channel(void *self)
@@ -2666,18 +2723,22 @@ void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v)
     unsigned char local[8];
     local[0] = v;
     if (self[1] != 0) {
-        if ((self[0x68] == 2) || (self[0x68] == 3)) {
-            rfc_port_sm_execute((int)self, 0xf, (int)local);
-        }
+        if (self[0x68] == 2) goto call;
+        if (self[0x68] == 3) goto call;
     }
+    return;
+call:
+    rfc_port_sm_execute((int)self, 0xf, (int)local);
 }
 
+#pragma global_optimizer reset
 void rfc_port_closed(unsigned int self, int res)
 {
-    unsigned char *p_port = (unsigned char *)self;
-    unsigned char *p = *(unsigned char **)(p_port + 0x6c);
-    int i;
     char *str = lbl_804CDEE8;
+    unsigned char *p;
+    unsigned char *p_port = (unsigned char *)self;
+    int k;
+    p = *(unsigned char **)(p_port + 0x6c);
 
     if (rfc_cb[0x414] >= 5)
         ((void (*)(int, char *))LogMsg_0)(0x90004, str + 0x68);
@@ -2686,28 +2747,28 @@ void rfc_port_closed(unsigned int self, int res)
     btu_stop_timer((int)(p_port + 0x70));
     p_port[0x68] = 0;
     if (p != 0) {
-        *(unsigned char *)(p + 0xd + p_port[0xd] + 0x24) = 0;
+        *(unsigned char *)(p + p_port[0xd] + 0x24) = 0;
         p_port[0xd] = 0;
-        {
-            unsigned int k = 0;
-            for (; k < 0x3d; k++)
-                if (p[(unsigned short)k + 0x24] != 0)
-                    break;
+        for (k = 0; k < 0x3d; k++) {
+            if (p[(unsigned short)k + 0x24] != 0) {
+                p[0x74] = 0;
+                goto done;
+            }
         }
         if (p[0x74] != 0) {
             p[0x74] = 0;
             rfc_mx_sm_execute(p, 8, 0);
+        } else {
+            if (rfc_cb[0x414] >= 4)
+                ((void (*)(int, char *, int))LogMsg_1)(0x90003, str + 0x10, 2);
+            *(void **)(p + 0x10) = p;
+            btu_start_timer(p, 0xb, 2);
         }
     }
 done:
-    if (rfc_cb[0x414] >= 4)
-        ((void (*)(int, char *, int))LogMsg_1)(0x90003, str + 0x10, 2);
-    *(void **)(p_port + 0x10) = p_port;
-    btu_start_timer(p_port + 0x10, 0xb, 2);
     port_rfc_closed(p_port, 0x13);
 }
 
-#pragma global_optimizer reset
 void rfc_inc_credit(unsigned char* self, unsigned short v)
 {
     extern unsigned char lbl_804CDF60[];
@@ -2934,90 +2995,6 @@ extern unsigned char label_804CDEE8[];
 extern unsigned char label_804CDEF8[];
 extern unsigned char* fn_memcpy(void*, const void*, unsigned long);
 extern unsigned char* fn_memset(void*, int, unsigned long);
-typedef struct {
-    void *p_next;
-    void *p_prev;
-    void *p_cback;
-    int ticks;
-    void *param;
-    unsigned short event;
-    unsigned char in_use;
-} AH_TIMER_ENT;
-typedef struct {
-    AH_TIMER_ENT tle;
-    struct { void *p_first; void *p_last; unsigned short count; } cmd_q;
-    unsigned char port_inx[0x3e];
-    unsigned char bd_addr[6];
-    unsigned short lcid;
-    unsigned short peer_l2cap_mtu;
-    unsigned char state;
-    unsigned char is_initiator;
-    unsigned char local_cfg_sent;
-    unsigned char peer_cfg_rcvd;
-    unsigned char restart_required;
-    unsigned char peer_ready;
-    unsigned char flow;
-    unsigned char l2cap_congested;
-    unsigned char is_disc_initiator;
-    unsigned char pad_end[3];
-} AH_RFC_MCB;
-typedef struct {
-    unsigned char pad0[0x65];
-    unsigned char last_mux;
-    unsigned char last_port;
-    unsigned char pad1;
-} AH_RFCOMM_CB;
-typedef struct {
-    AH_RFCOMM_CB rfc;
-    unsigned char pad_port[0x334];
-    AH_RFC_MCB rfc_mcb[1];
-    unsigned char trace;
-    unsigned char pad4[3];
-} AH_RFC_CB;
-#undef AH_MCB_SIZE
-#define AH_MCB_SIZE sizeof(AH_RFC_MCB)
-#define SHOW_LOG_0(t, f) ((void (*)(int, const char *))LogMsg_0)(t, f)
-#define SHOW_LOG_1(t, f, v) ((void (*)(int, const char *, int))LogMsg_1)(t, f, v)
-
-int rfc_alloc_multiplexer_channel(int bd_addr, int is_initiator)
-{
-    AH_RFC_CB *p_cb = (AH_RFC_CB *)rfc_cb;
-    AH_RFC_MCB *p_mcb = 0;
-    int i, j;
-
-    for (i = 0; i < 1; i++) {
-        if (p_cb->rfc_mcb[i].state && memcmp(p_cb->rfc_mcb[i].bd_addr, (void *)bd_addr, 6) == 0) {
-            if (p_cb->trace >= 4)
-                SHOW_LOG_0(0x90003, lbl_804CDEE8);
-            p_mcb = &p_cb->rfc_mcb[i];
-            btu_stop_timer((int)p_mcb);
-            return (int)p_mcb;
-        }
-    }
-
-    for (i = 0, j = p_cb->rfc.last_mux + 1; i < 1; i++, j++) {
-        if (j >= 1)
-            j = 0;
-        p_mcb = &p_cb->rfc_mcb[j];
-        if (p_mcb->state == 0) {
-            memset(p_mcb, 0, 0x78);
-            memcpy(p_mcb->bd_addr, (void *)bd_addr, 6);
-            GKI_init_q((int *)&p_mcb->cmd_q);
-
-            p_mcb->is_initiator = (unsigned char)is_initiator;
-
-            if (p_cb->trace >= 4)
-                SHOW_LOG_1(0x90003, lbl_804CDEF8, 60);
-            p_mcb->tle.param = p_mcb;
-            btu_start_timer(&p_mcb->tle, 0xb, 60);
-
-            p_cb->rfc.last_mux = j;
-            return (int)p_mcb;
-        }
-    }
-    return 0;
-}
-
 void WPADSetSpeakerVolume(unsigned int value);
 
 int IsBusyStream(int index);
