@@ -208,7 +208,7 @@ void GXSetCurrentMtx(u32 id) {
 
 // MP8 (Sep 2006 SDK): the command word is built before the header byte is written
 // MP8 (Sep 2006 SDK): the command word is built before the header byte is written
-void GXLoadTexMtxImm(const Mtx mtx, u32 id, GXMtxType type) {
+void GXLoadTexMtxImm(const Mtx mtx, u32 id, GXTexMtxType type) {
     u32 reg;
     u32 addr;
     u32 count;

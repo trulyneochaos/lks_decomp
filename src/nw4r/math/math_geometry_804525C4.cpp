@@ -34,7 +34,7 @@ typedef struct LinkNode {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float fn_8044F2F8(void *);
+extern float __HBMSYNGetRelativePitch(void *);
 extern int __cvt_fp2unsigned(float);
 extern float lbl_80495ECC[];
 extern double lbl_80495ED0[];
@@ -71,10 +71,10 @@ typedef struct Tbl4890 {
 extern char lbl_804D6838[];
 extern char lbl_804D684C[];
 extern void HBMSYNSetMasterVolume();
-void fn_8044CEA0(void (*callback)(void));
+void HBMMIXSetSoundMode(void (*callback)(void));
 void fn_8044CC00(void *pp);
 
-void fn_8044CEA0(void (*callback)(void));
+void HBMMIXSetSoundMode(void (*callback)(void));
 
 void HBMMIXReleaseChannel(char *a);
 
@@ -108,15 +108,15 @@ extern void AXFreeVoice(void *);
 #pragma optimize_for_size on
 void fn_8044E508(int *node);
 
-extern int fn_803B5800(void);
+extern int AXIsInit(void);
 #pragma sdata_threshold 0
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void fn_8044E594(void);
+void HBMSYNInit(void);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 #pragma sdata_threshold 8
-void fn_8044E66C(void);
+void HBMSYNRunAudioFrame(void);
 
 void HBMSYNQuitSynth(char *self);
 

@@ -1,168 +1,542 @@
-// lyt_textBox.cpp: native C++ (homebuttonLib nw4hbm lyt textBox split).
+#include "revolution/hbm/nw4hbm/lyt/textBox.h"
 
-class VObj {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25();
-    virtual void v26(int a, int b, int c);
-};
+#include "revolution/hbm/nw4hbm/ut/CharStrmReader.h"
+#include "revolution/hbm/nw4hbm/ut/Font.h"
+#include "revolution/hbm/nw4hbm/ut/ResFont.h"
 
-typedef struct { int a, b, c; } V3;
-typedef struct { int tag; V3 v; } Rec;
+#include "revolution/hbm/nw4hbm/lyt/common.h"
+#include "revolution/hbm/nw4hbm/lyt/layout.h"
+#include "revolution/hbm/nw4hbm/lyt/material.h"
+#include "revolution/hbm/nw4hbm/lyt/pane.h"
 
-extern "C" {
-extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern void MEMFreeToAllocator(void *, void *);
-extern int MEMAllocFromAllocator(void *, int);
-extern void __dl__FPv(void *);
-extern char lbl_80554218[];
-extern unsigned short wcslen(int);
-extern void *memcpy(void *, const void *, unsigned int);
-extern void fn_80444904(char *p, int i, unsigned char *c);
+#include <new.h>
+
+namespace nw4hbm {
+namespace lyt {
+NW4HBM_UT_GET_DERIVED_RUNTIME_TYPEINFO(TextBox, Pane);
+}
+} // namespace nw4hbm
+
+namespace {
+using namespace nw4hbm;
+
+u8 ClampColor(s16 colVal);
+
+ut::Color GetColor(const GXColorS10& src) {
+    GXColor dst;
+
+    dst.r = ClampColor(src.r);
+    dst.g = ClampColor(src.g);
+    dst.b = ClampColor(src.b);
+    dst.a = ClampColor(src.a);
+
+    return dst;
 }
 
-void *fn_80444338(void *self, int deleting);
+u8 ClampColor(s16 value) { return value < 0 ? 0 : (value > 255 ? 255 : value); }
 
-void fn_80444378(void **p);
+template <typename T>
+int CalcLineRectImpl(ut::Rect* pRect, ut::TextWriterBase<T>* pTextWriter, const T* str, int length, f32 maxWidth,
+                     bool* pbOver) {
+    NW4HBMAssertPointerValid_Line(pTextWriter, 71);
+    NW4HBMAssertPointerValid_Line(pRect, 72);
+    NW4HBMAssertPointerValid_Line(str, 73);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 74);
+    ut::PrintContext<T> context = {pTextWriter, str, 0.0f, 0.0f, 0};
+    const ut::Font* font = pTextWriter->GetFont();
 
-int fn_80444388(void);
+    f32 x = 0.0f;
+    bool bCharSpace = false;
 
-extern "C" void fn_80444390(unsigned int *out, const short *in)
-{
-    union {
-        unsigned char channel[4];
-        unsigned int word;
-    } color;
+    NW4HBMAssertPointerValid_Line(font, 83);
+    ut::CharStrmReader reader = font->GetCharStrmReader();
+    const T* prStrPos = static_cast<const T*>(reader.GetCurrentPos());
 
-    color.channel[0] = in[0] < 0 ? 0 : in[0] > 255 ? 255 : in[0];
-    color.channel[1] = in[1] < 0 ? 0 : in[1] > 255 ? 255 : in[1];
-    color.channel[2] = in[2] < 0 ? 0 : in[2] > 255 ? 255 : in[2];
-    color.channel[3] = in[3] < 0 ? 0 : in[3] > 255 ? 255 : in[3];
-    *out = color.word;
-}
+    pRect->left = 0.0f;
+    pRect->right = 0.0f;
+    pRect->top = ut::Min(0.0f, pTextWriter->GetLineHeight());
+    pRect->bottom = ut::Max(0.0f, pTextWriter->GetLineHeight());
 
-extern "C" void fn_80444888(unsigned char *out, const char *p, unsigned int i)
-{
-    unsigned char *s;
-    i = i >> 1;
-    i = i * 4;
-    s = (unsigned char *)(p + 0xd8) + i;
-    out[0] = s[0];
-    out[1] = s[1];
-    out[2] = s[2];
-    out[3] = s[3];
-}
+    *pbOver = false;
 
-extern "C" void fn_804448BC(char *p, unsigned int i, const unsigned char *c)
-{
-    unsigned char t[4];
-    t[0] = c[0];
-    t[1] = c[1];
-    t[2] = c[2];
-    t[3] = c[3];
-    fn_80444904(p, i >> 1, t);
-}
+    reader.Set(str);
 
-extern "C" void fn_80444904(char *p, int i, unsigned char *c)
-{
-    unsigned char u0, u1, u2;
-    p = p + i * 4;
-    u0 = c[0];
-    u1 = c[1];
-    *(unsigned char *)(p + 0xd8) = u0;
-    u2 = c[2];
-    *(unsigned char *)(p + 0xd9) = u1;
-    u1 = c[3];
-    *(unsigned char *)(p + 0xda) = u2;
-    *(unsigned char *)(p + 0xdb) = u1;
-}
+    ut::Rect prMaxRect = *pRect;
 
-extern "C" unsigned char fn_80444930(char *p, unsigned int i)
-{
-    unsigned int a = i >> 1 & 0x7ffffffc;
-    unsigned int b = i & 3;
-    p += a;
-    p += b;
-    return *(unsigned char *)(p + 0xd8);
-}
+    for (u16 code = reader.Next(); static_cast<const T*>(reader.GetCurrentPos()) - str <= length;
+         prStrPos = static_cast<const T*>(reader.GetCurrentPos()), code = reader.Next(), prMaxRect = *pRect) {
+        if ((int)code < L' ') {
+            ut::Operation operation;
+            ut::Rect rect(x, 0.0f, 0.0f, 0.0f);
 
-extern "C" void fn_80444948(char *p, unsigned int i, char v) {
-    unsigned int a = i >> 1 & 0x7ffffffc;
-    unsigned int b = i & 3;
-    p += a;
-    p += b;
-    *(char *)(p + 0xd8) = v;
-}
+            context.str = static_cast<const T*>(reader.GetCurrentPos());
+            context.flags = 0;
+            context.flags |= bCharSpace ? 0 : 1;
 
-extern "C" void fn_804452F4(Rec *out, Rec *in) {
-    V3 tmp = in->v;
-    out->tag = 0;
-    out->v = tmp;
-}
+            pTextWriter->SetCursorX(x);
 
-extern "C" void fn_8044532C(VObj *o, int n)
-{
-    unsigned int size;
-    if (n != 0) {
-        size = (unsigned short)((n + 1) << 1);
-        if (size > *(unsigned short *)((char *)o + 0xf8)) {
-            o->v24();
-            *(int *)((char *)o + 0xd4) = MEMAllocFromAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], size);
-            if (*(int *)((char *)o + 0xd4) != 0)
-                *(unsigned short *)((char *)o + 0xf8) = size;
+            operation = pTextWriter->GetTagProcessor().CalcRect(&rect, code, &context);
+
+            NW4HBMAssertPointerValid_Line(context.str, 123);
+            reader.Set(context.str);
+
+            pRect->left = ut::Min(pRect->left, rect.left);
+            pRect->top = ut::Min(pRect->top, rect.top);
+            pRect->right = ut::Max(pRect->right, rect.right);
+            pRect->bottom = ut::Max(pRect->bottom, rect.bottom);
+
+            x = pTextWriter->GetCursorX();
+
+            if (pRect->GetWidth() > maxWidth) {
+                *pbOver = true;
+                break;
+            }
+
+            if (operation == ut::OPERATION_END_DRAW) {
+                return length;
+            } else if (operation == ut::OPERATION_NO_CHAR_SPACE) {
+                bCharSpace = false;
+            } else if (operation == ut::OPERATION_CHAR_SPACE) {
+                bCharSpace = true;
+            } else if (operation == ut::OPERATION_NEXT_LINE) {
+                goto end_draw;
+            }
+        } else {
+            if (bCharSpace) {
+                x += pTextWriter->GetCharSpace();
+            }
+
+            bCharSpace = true;
+
+            if (pTextWriter->IsWidthFixed()) {
+                x += pTextWriter->GetFixedWidth();
+            } else {
+                x += pTextWriter->GetFont()->GetCharWidth(code) * pTextWriter->GetScaleH();
+            }
+
+            pRect->left = ut::Min(pRect->left, x);
+            pRect->right = ut::Max(pRect->right, x);
+
+            if (pRect->GetWidth() > maxWidth) {
+                *pbOver = true;
+                goto end_draw;
+            }
         }
     }
-}
 
-extern "C" void fn_804453A8(char *self) {
-    void *p = *(void **)(self + 0xd4);
-    if (p != 0) {
-        MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], p);
-        *(void **)(self + 0xd4) = 0;
-        *(unsigned short *)(self + 0xf8) = 0;
+end_draw:
+    if (*pbOver && prStrPos) {
+        *pRect = prMaxRect;
+        return prStrPos - str;
+    } else {
+        return static_cast<const T*>(reader.GetCurrentPos()) - str;
     }
 }
 
-extern "C" void fn_804453F4(VObj *o, int a, int b)
-{
-    o->v26(a, b, wcslen(a));
+template <typename T>
+void CalcStringRectImpl(ut::Rect* pRect, ut::TextWriterBase<T>* pTextWriter, const T* str, int length, f32 maxWidth) {
+    NW4HBMAssertPointerValid_Line(pTextWriter, 218);
+    NW4HBMAssertPointerValid_Line(pRect, 219);
+    NW4HBMAssertPointerValid_Line(str, 220);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 221);
+    int remain = length;
+    const T* pos = str;
+
+    pRect->left = 0.0f;
+    pRect->right = 0.0f;
+    pRect->top = 0.0f;
+    pRect->bottom = 0.0f;
+    pTextWriter->SetCursor(0.0f, 0.0f);
+
+    do {
+        ut::Rect rect;
+        bool bOver;
+        int read = CalcLineRectImpl(&rect, pTextWriter, pos, remain, maxWidth, &bOver);
+
+        if (bOver) {
+            CalcLineRectImpl(&rect, pTextWriter, L"\n", 1, maxWidth, &bOver);
+        }
+
+        pos += read;
+        remain -= read;
+
+        pRect->left = ut::Min(pRect->left, rect.left);
+        pRect->top = ut::Min(pRect->top, rect.top);
+        pRect->right = ut::Max(pRect->right, rect.right);
+        pRect->bottom = ut::Max(pRect->bottom, rect.bottom);
+    } while (remain > 0);
 }
 
-extern "C" unsigned short fn_8044545C(char *self, void *src, unsigned short start, unsigned short count)
-{
-    unsigned char *buf;
-    unsigned int used, avail;
-    if (*(int *)(self + 0xd4) == 0)
-        return 0;
-    used = *(unsigned short *)(self + 0xf8);
-    avail = (unsigned short)((used >> 1) - (used & 1));
-    if (start >= avail)
-        return 0;
-    avail = (unsigned short)(avail - start);
-    if (count > avail)
-        count = (unsigned short)avail;
-    buf = *(unsigned char **)(self + 0xd4);
-    memcpy(buf + (unsigned short)(start * 2), src, (unsigned short)(count * 2));
-    used = (unsigned short)(start + count);
-    *(unsigned short *)(self + 0xfa) = used;
-    *(unsigned short *)(buf + (unsigned short)(used * 2)) = 0;
-    return count;
+template <typename T>
+int CalcLineStrNum(f32* pWidth, ut::TextWriterBase<T>* pTextWriter, const T* str, int length, f32 maxWidth,
+                   bool* pbOver) {
+    NW4HBMAssertPointerValid_Line(pTextWriter, 275);
+    NW4HBMAssertPointerValid_Line(str, 276);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 277);
+
+    ut::Rect rect;
+    ut::TextWriterBase<T> myCopy = *pTextWriter;
+    myCopy.SetCursor(0.0f, 0.0f);
+
+    int ret = CalcLineRectImpl(&rect, &myCopy, str, length, maxWidth, pbOver);
+
+    *pWidth = rect.GetWidth();
+    return ret;
 }
 
-extern "C" void *fn_80445524(void *self, int deleting)
-{
-    if (self != 0 && deleting > 0) {
-        __dl__FPv(self);
+template <typename T>
+void CalcStringRect(ut::Rect* pRect, ut::TextWriterBase<T>* pTextWriter, const T* str, int length, f32 maxWidth) {
+    NW4HBMAssertPointerValid_Line(pTextWriter, 311);
+    NW4HBMAssertPointerValid_Line(pRect, 312);
+    NW4HBMAssertPointerValid_Line(str, 313);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 314);
+    ut::TextWriterBase<T> myCopy = *pTextWriter;
+    CalcStringRectImpl(pRect, &myCopy, str, length, maxWidth);
+}
+
+} // namespace
+
+namespace nw4hbm {
+namespace lyt {
+
+TextBox::TextBox(u16 allocStrLen, const wchar_t* str, const ut::Font* pFont) :
+    Pane() {
+    Init(allocStrLen);
+    SetString(str);
+    SetFont(pFont);
+}
+
+TextBox::TextBox(const res::TextBox* pBlock, const ResBlockSet& resBlockSet) :
+    Pane(pBlock) {
+    u16 allocStrBufLen = pBlock->textBufBytes / sizeof(wchar_t);
+    if (allocStrBufLen) {
+        allocStrBufLen = allocStrBufLen - 1;
     }
-    return self;
+
+    Init(allocStrBufLen);
+
+    if (pBlock->textStrBytes >= 2 && mTextBuf != NULL) {
+        const wchar_t* pBlockText = detail::ConvertOffsToPtr<wchar_t>(pBlock, pBlock->textStrOffset);
+        const u16 resStrLen = pBlock->textStrBytes / sizeof(wchar_t) - 1;
+
+        SetString(pBlockText, 0, resStrLen);
+    }
+
+    for (int i = 0; i < (int)ARRAY_COUNT(mTextColors); i++) {
+        mTextColors[i] = pBlock->textCols[i];
+    }
+
+    mFontSize = pBlock->fontSize;
+    mTextPosition = pBlock->textPosition;
+    mCharSpace = pBlock->charSpace;
+    mLineSpace = pBlock->lineSpace;
+
+    NW4HBMAssertPointerNonnull_Line(resBlockSet.pFontList, 395);
+    NW4HBMAssert_Line(pBlock->fontIdx < resBlockSet.pFontList->fontNum, 396);
+
+    const res::Font* fonts = detail::ConvertOffsToPtr<res::Font>(resBlockSet.pFontList, sizeof(*resBlockSet.pFontList));
+
+    const char* fontName = detail::ConvertOffsToPtr<char>(fonts, fonts[pBlock->fontIdx].nameStrOffset);
+
+    if (ut::Font* pFont = resBlockSet.pResAccessor->GetFont(fontName)) {
+        mpFont = pFont;
+    } else if (void* fontRes = resBlockSet.pResAccessor->GetResource('font', fontName, NULL)) {
+        if (void* pMemFont = Layout::AllocMemory(sizeof(ut::ResFont))) {
+            ut::ResFont* pResFont = new (pMemFont) ut::ResFont();
+            bool bSuccess = pResFont->SetResource(fontRes);
+
+            if (!bSuccess) {
+                NW4HBMPanicMessage_Line(410, "Fail to load ResFont.");
+            }
+
+            mpFont = pResFont;
+            mTextBoxFlag.allocFont = true;
+        }
+    }
+
+    if (void* pMemMaterial = Layout::AllocMemory(sizeof(Material))) {
+        NW4HBMAssertPointerNonnull_Line(resBlockSet.pMaterialList, 420);
+
+        const u32* matOffsTbl =
+            detail::ConvertOffsToPtr<u32>(resBlockSet.pMaterialList, sizeof(*resBlockSet.pMaterialList));
+
+        const res::Material* pResMaterial =
+            detail::ConvertOffsToPtr<res::Material>(resBlockSet.pMaterialList, matOffsTbl[pBlock->materialIdx]);
+
+        mpMaterial = new (pMemMaterial) Material(pResMaterial, resBlockSet);
+    }
 }
 
-extern "C" void *fn_80445A04(void)
-{
-    return lbl_80554218;
+void TextBox::Init(u16 allocStrLen) {
+    mTextBuf = NULL;
+    mTextBufBytes = 0;
+    mTextLen = 0;
+
+    mpFont = NULL;
+    mFontSize = Size(0.0f, 0.0f);
+
+    SetTextPositionH(HORIZONTALPOSITION_CENTER);
+    SetTextPositionV(VERTICALPOSITION_CENTER);
+
+    mLineSpace = 0.0f;
+    mCharSpace = 0.0f;
+    mpTagProcessor = NULL;
+
+    memset(&mTextBoxFlag, 0, sizeof(mTextBoxFlag));
+
+    if (allocStrLen != 0) {
+        AllocStringBuffer(allocStrLen);
+    }
 }
+
+TextBox::~TextBox() {
+    SetFont(NULL);
+
+    if (mpMaterial != NULL && !mpMaterial->IsUserAllocated()) {
+        mpMaterial->~Material();
+        Layout::FreeMemory(mpMaterial);
+        mpMaterial = NULL;
+    }
+
+    FreeStringBuffer();
+}
+
+ut::Color TextBox::GetVtxColor(u32 idx) const {
+    NW4HBMAssert_Line(idx < VERTEXCOLOR_MAX, 467);
+    return GetTextColor(idx / 2);
+}
+
+void TextBox::SetVtxColor(u32 idx, ut::Color value) {
+    NW4HBMAssert_Line(idx < VERTEXCOLOR_MAX, 478);
+    SetTextColor(idx / 2, value);
+}
+
+u8 TextBox::GetVtxColorElement(u32 idx) const {
+    NW4HBMAssert_Line(idx < ANIMTARGET_VERTEXCOLOR_MAX, 486);
+    return reinterpret_cast<const u8*>(mTextColors + idx / 8)[idx % 4];
+}
+
+void TextBox::SetVtxColorElement(u32 idx, u8 value) {
+    NW4HBMAssert_Line(idx < ANIMTARGET_VERTEXCOLOR_MAX, 494);
+    reinterpret_cast<u8*>(mTextColors + idx / 8)[idx % 4] = value;
+}
+
+const ut::Rect TextBox::GetTextDrawRect(const DrawInfo& drawInfo) const {
+    ut::WideTextWriter writer;
+
+    writer.SetFont(*mpFont);
+    writer.SetFontSize(mFontSize.width, mFontSize.height);
+    writer.SetLineSpace(mLineSpace);
+    writer.SetCharSpace(mCharSpace);
+
+    if (mpTagProcessor) {
+        writer.SetTagProcessor(mpTagProcessor);
+    }
+
+    ut::Rect rect = GetTextDrawRect(&writer);
+
+    if (drawInfo.IsYAxisUp()) {
+        rect.top = -rect.top;
+        rect.bottom = -rect.bottom;
+    }
+
+    return rect;
+}
+
+void TextBox::DrawSelf(const DrawInfo& drawInfo) {
+    if (mTextBuf == NULL || mpFont == NULL || mpMaterial == NULL) {
+        return;
+    }
+
+    LoadMtx(drawInfo);
+
+    ut::WideTextWriter writer;
+    writer.SetFont(*mpFont);
+    writer.SetFontSize(mFontSize.width, mFontSize.height);
+    writer.SetLineSpace(mLineSpace);
+    writer.SetCharSpace(mCharSpace);
+
+    ut::Color topCol = detail::MultipleAlpha(mTextColors[TEXTCOLOR_TOP], mGlbAlpha);
+    ut::Color btmCol = detail::MultipleAlpha(mTextColors[TEXTCOLOR_BOTTOM], mGlbAlpha);
+    writer.SetGradationMode(topCol != btmCol ? ut::CharWriter::GRADMODE_V : ut::CharWriter::GRADMODE_NONE);
+
+    writer.SetTextColor(topCol, btmCol);
+
+    ut::Color minCol = GetColor(mpMaterial->GetTevColor(TEVCOLOR_REG0));
+    ut::Color maxCol = GetColor(mpMaterial->GetTevColor(TEVCOLOR_REG1));
+    writer.SetColorMapping(minCol, maxCol);
+
+    if (mpTagProcessor) {
+        writer.SetTagProcessor(mpTagProcessor);
+    }
+
+    writer.SetupGX();
+
+    ut::Rect textRect = GetTextDrawRect(&writer);
+
+    f32 hMag = GetTextMagH();
+    wchar_t* strPos = mTextBuf;
+    f32 textWidth = textRect.GetWidth();
+
+    writer.SetCursor(textRect.left, textRect.top);
+
+    for (int remain = mTextLen; remain > 0;) {
+        f32 lineWidth;
+        bool bOver;
+        int lineStrNum = CalcLineStrNum(&lineWidth, &writer, strPos, remain, mSize.width, &bOver);
+        f32 textPosX = hMag * (textWidth - lineWidth);
+
+        writer.SetCursorX(textRect.left + textPosX);
+        writer.Print(strPos, lineStrNum);
+
+        if (bOver) {
+            writer.Print(L"\n");
+        }
+
+        strPos += lineStrNum;
+        remain -= lineStrNum;
+    }
+}
+
+u16 TextBox::GetStringBufferLength() const {
+    if (mTextBufBytes == 0) {
+        return 0;
+    } else {
+        NW4HBMAssert_Line(mTextBufBytes >= sizeof(wchar_t), 605);
+    }
+
+    return mTextBufBytes / sizeof(wchar_t) - 1;
+}
+
+void TextBox::AllocStringBuffer(u16 minLen) {
+    if (minLen == 0) {
+        return;
+    }
+
+    u16 allocBytes = sizeof(wchar_t) * (minLen + 1);
+    if (allocBytes <= mTextBufBytes) {
+        return;
+    }
+
+    FreeStringBuffer();
+
+    mTextBuf = static_cast<wchar_t*>(Layout::AllocMemory(allocBytes));
+    if (mTextBuf != NULL) {
+        mTextBufBytes = allocBytes;
+    }
+}
+
+void TextBox::FreeStringBuffer() {
+    if (mTextBuf != NULL) {
+        Layout::FreeMemory(mTextBuf);
+        mTextBuf = NULL;
+        mTextBufBytes = 0;
+    }
+}
+
+u16 TextBox::SetString(const wchar_t* str, u16 dstIdx) { return SetString(str, dstIdx, wcslen(str)); }
+
+u16 TextBox::SetString(const wchar_t* str, u16 dstIdx, u16 strLen) {
+    if (mTextBuf == NULL) {
+        NW4HBMWarningMessage_Line(708, "mTextBuf is NULL.\n");
+        return 0;
+    }
+
+    u16 bufLen = GetStringBufferLength();
+    if (dstIdx >= bufLen) {
+        NW4HBMWarningMessage_Line(716, "dstIdx is out of range.\n");
+        return 0;
+    }
+
+    const u16 cpLen = ut::Min<u16>(strLen, bufLen - dstIdx);
+
+    if (cpLen < strLen) {
+        NW4HBMWarningMessage_Line(721, "%d character(s) droped.\n", strLen - cpLen);
+    }
+
+    memcpy(&mTextBuf[dstIdx], str, sizeof(wchar_t) * cpLen);
+
+    mTextLen = dstIdx + cpLen;
+    mTextBuf[mTextLen] = L'\0';
+
+    return cpLen;
+}
+
+const ut::Font* TextBox::GetFont() const { return mpFont; }
+
+void TextBox::SetFont(const ut::Font* pFont) {
+    if (mTextBoxFlag.allocFont) {
+        NW4HBMAssertPointerNonnull_Line(mpFont, 775);
+        mpFont->~Font();
+        Layout::FreeMemory(const_cast<ut::Font*>(mpFont));
+        mTextBoxFlag.allocFont = false;
+    }
+
+    mpFont = pFont;
+
+    if (mpFont) {
+        SetFontSize(Size(mpFont->GetWidth(), mpFont->GetHeight()));
+    } else {
+        SetFontSize(Size(0.0f, 0.0f));
+    }
+}
+
+const ut::Rect TextBox::GetTextDrawRect(ut::WideTextWriter* pWriter) const {
+    ut::Rect textRect;
+
+    pWriter->SetCursor(0.0f, 0.0f);
+    CalcStringRect(&textRect, pWriter, mTextBuf, mTextLen, mSize.width);
+
+    math::VEC2 basePt = Pane::GetVtxPos();
+
+    textRect.MoveTo(basePt.x + (mSize.width - textRect.GetWidth()) * GetTextMagH(),
+                    basePt.y + (mSize.height - textRect.GetHeight()) * GetTextMagV());
+
+    return textRect;
+}
+
+f32 TextBox::GetTextMagH() const {
+    f32 hMag = 0.0f;
+
+    switch (GetTextPositionH()) {
+        default:
+        case HORIZONTALPOSITION_LEFT: {
+            hMag = 0.0f;
+            break;
+        }
+        case HORIZONTALPOSITION_CENTER: {
+            hMag = 0.5f;
+            break;
+        }
+        case HORIZONTALPOSITION_RIGHT: {
+            hMag = 1.0f;
+            break;
+        }
+    }
+
+    return hMag;
+}
+
+f32 TextBox::GetTextMagV() const {
+    f32 vMag = 0.0f;
+
+    switch (GetTextPositionV()) {
+        default:
+        case HORIZONTALPOSITION_LEFT: {
+            vMag = 0.0f;
+            break;
+        }
+        case HORIZONTALPOSITION_CENTER: {
+            vMag = 0.5f;
+            break;
+        }
+        case HORIZONTALPOSITION_RIGHT: {
+            vMag = 1.0f;
+            break;
+        }
+    }
+
+    return vMag;
+}
+} // namespace lyt
+} // namespace nw4hbm

@@ -64,18 +64,18 @@ unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned 
 
 extern float lbl_80495E90;
 extern int lbl_8055426C[];
-void fn_804482DC(void*);
+void __ct__Q36nw4hbm2ut10CharWriterFv(void*);
 void* fn_8044B204(char* p);
-extern void fn_8044979C(void*, float, float);
-extern void fn_804497A8(void*, float);
-extern float fn_804497D8(void*);
+extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(void*, float, float);
+extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(void*, float);
+extern float GetCursorX__Q36nw4hbm2ut10CharWriterCFv(void*);
 extern float fn_8044B354(const void*);
-extern unsigned char fn_80449650(unsigned char*);
-extern float fn_80449658(void*);
-extern float fn_80449444(const void*);
-extern int fn_80448550(void*);
+extern unsigned char IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(unsigned char*);
+extern float GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv(void*);
+extern float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(const void*);
+extern int GetFont__Q36nw4hbm2ut10CharWriterCFv(void*);
 extern unsigned int fn_8044B36C(const void*);
-extern void fn_804452F4(void*, void*);
+extern void GetCharStrmReader__Q36nw4hbm2ut4FontCFv(void*, void*);
 extern float fn_8044B2B8(void*);
 extern char lbl_804D3388[];
 extern float lbl_80495E10;
@@ -89,10 +89,10 @@ extern int lbl_80554240[];
 #define lbl_80554240 (lbl_80554240[0])
 #pragma sdata_threshold 8
 #pragma sdata2_threshold 0
-void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b);
+void SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned char *dst, unsigned char *a, unsigned char *b);
 void fn_80449164(unsigned char *self, const unsigned char *c);
 #pragma sdata2_threshold 0
-void fn_804482DC(void *selfArg)
+void __ct__Q36nw4hbm2ut10CharWriterFv(void *selfArg)
 {
     unsigned char *self = (unsigned char *)selfArg;
     unsigned char tmp[8];
@@ -116,7 +116,7 @@ void fn_804482DC(void *selfArg)
 
     *(int *)(tmp + 0) = 0;
     *(int *)(tmp + 4) = -1;
-    fn_80448FD0(self + 0x18, tmp, tmp + 4);
+    SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(self + 0x18, tmp, tmp + 4);
 
     *(int *)(self + 0x20) = 0;
     self[0x08] = self[0x18];
@@ -158,7 +158,7 @@ void fn_804482DC(void *selfArg)
     *(int *)(self + 0x38) = 1;
     *(int *)(self + 0x3c) = 1;
 }
-void *fn_80448508(void *p, int flag)
+void *__dt__Q36nw4hbm2ut10CharWriterFv(void *p, int flag)
 {
     if (p != 0) {
         if (flag > 0) {
@@ -168,17 +168,17 @@ void *fn_80448508(void *p, int flag)
     return p;
 }
 
-void fn_80448548(void* p, unsigned long v)
+void SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font(void* p, unsigned long v)
 {
     *(unsigned long*)((char*)p + 0x48) = v;
 }
 
-int fn_80448550(void* self)
+int GetFont__Q36nw4hbm2ut10CharWriterCFv(void* self)
 {
     return *(int*)((char*)self + 0x48);
 }
 
-void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
+void SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned char *dst, unsigned char *a, unsigned char *b)
 {
     unsigned char a0 = a[0], a1 = a[1], a2 = a[2], a3 = a[3];
     unsigned char b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
@@ -192,7 +192,7 @@ void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b)
     dst[7] = b3;
 }
 
-void fn_80449014(unsigned char *self, int mode)
+void SetGradationMode__Q36nw4hbm2ut10CharWriterFQ46nw4hbm2ut10CharWriter13GradationMode(unsigned char *self, int mode)
 {
     unsigned char *p;
 
@@ -263,7 +263,7 @@ void fn_80449164(unsigned char *self, const unsigned char *c)
     self[0x17] = self[0x17] * self[0x42] / 255;
 }
 
-void fn_804492C4(unsigned char *self, const unsigned char *a, const unsigned char *b)
+void SetTextColor__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned char *self, const unsigned char *a, const unsigned char *b)
 {
     unsigned char *p;
 
@@ -304,19 +304,19 @@ void fn_804492C4(unsigned char *self, const unsigned char *a, const unsigned cha
     self[0x17] = self[0x17] * self[0x42] / 255;
 }
 
-float fn_80449444(const void *self)
+float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(const void *self)
 {
     return *(const float *)((const char *)self + 0x24);
 }
 
-float fn_8044944C(const void *self)
+float GetScaleV__Q36nw4hbm2ut10CharWriterCFv(const void *self)
 {
     return *(const float *)((const char *)self + 0x28);
 }
 
 #pragma cplusplus on
 #pragma sdata2_threshold 0
-extern "C" void fn_80449454(void *self, float x, float y)
+extern "C" void SetFontSize__Q36nw4hbm2ut10CharWriterFff(void *self, float x, float y)
 {
     class Dimensions {
     public:
@@ -333,7 +333,7 @@ extern "C" void fn_80449454(void *self, float x, float y)
 }
 #pragma sdata2_threshold 8
 
-extern "C" float fn_80449524(void *self)
+extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(void *self)
 {
     class Dispatch {
     public:
@@ -345,7 +345,7 @@ extern "C" float fn_80449524(void *self)
     return *(float *)((char *)self + 0x24) * value;
 }
 #pragma cplusplus on
-extern "C" float fn_80449588(void *self)
+extern "C" float GetFontHeight__Q36nw4hbm2ut10CharWriterCFv(void *self)
 {
     class Dispatch {
     public:
@@ -358,7 +358,7 @@ extern "C" float fn_80449588(void *self)
     return *(float *)((char *)self + 0x28) * (float)value;
 }
 #pragma cplusplus reset
-extern "C" float fn_804495EC(void *self)
+extern "C" float GetFontAscent__Q36nw4hbm2ut10CharWriterCFv(void *self)
 {
     class Dispatch {
     public:
@@ -372,18 +372,18 @@ extern "C" float fn_804495EC(void *self)
     return *(float *)((char *)self + 0x28) * value;
 }
 #pragma cplusplus reset
-unsigned char fn_80449650(unsigned char *p) {
+unsigned char IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(unsigned char *p) {
     return p[0x43];
 }
 
-float fn_80449658(void* self)
+float GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv(void* self)
 {
     return *(float*)((unsigned char*)self + 0x44);
 }
 
 #pragma cplusplus on
 extern "C" void fn_804497E8(void *, void *);
-extern "C" void fn_80449660(void *self, void *arg)
+extern "C" void Print__Q36nw4hbm2ut10CharWriterFUs(void *self, void *arg)
 {
     class Dispatch {
     public:
@@ -425,35 +425,35 @@ extern "C" void fn_80449660(void *self, void *arg)
 }
 #pragma cplusplus reset
 
-void fn_8044979C(void* p, float a, float b) {
+void SetCursor__Q36nw4hbm2ut10CharWriterFff(void* p, float a, float b) {
     *(float*)((char*)p + 0x2c) = a;
     *(float*)((char*)p + 0x30) = b;
 }
 
-void fn_804497A8(void* p, float a) {
+void SetCursorX__Q36nw4hbm2ut10CharWriterFf(void* p, float a) {
     *(float*)((char*)p + 0x2c) = a;
 }
 
-void fn_804497B0(void* p, float a) {
+void SetCursorY__Q36nw4hbm2ut10CharWriterFf(void* p, float a) {
     *(float*)((char*)p + 0x30) = a;
 }
 
-void fn_804497B8(void* p, float v)
+void MoveCursorX__Q36nw4hbm2ut10CharWriterFf(void* p, float v)
 {
     *(float*)((char*)p + 0x2c) += v;
 }
 
-void fn_804497C8(void* p, float v)
+void MoveCursorY__Q36nw4hbm2ut10CharWriterFf(void* p, float v)
 {
     *(float*)((char*)p + 0x30) += v;
 }
 
-float fn_804497D8(void* p)
+float GetCursorX__Q36nw4hbm2ut10CharWriterCFv(void* p)
 {
     return *(float*)((char*)p + 0x2c);
 }
 
-float fn_804497E0(const void *self)
+float GetCursorY__Q36nw4hbm2ut10CharWriterCFv(const void *self)
 {
     return *(const float *)((const char *)self + 0x30);
 }
@@ -565,7 +565,7 @@ void *fn_8044A080(void *self, int index);
 
 extern void* fn_8044A3D0(void*);
 extern char lbl_804D4668[];
-void* fn_8044A0CC(void** p);
+void* __ct__Q36nw4hbm2ut7ResFontFv(void** p);
 
 void *fn_8044A108(void *p, int flag);
 
@@ -674,7 +674,7 @@ int fn_8044B1FC(char* p);
 
 void* fn_8044B204(char* p);
 
-extern void *fn_80448508(void *p, int flag);
+extern void *__dt__Q36nw4hbm2ut10CharWriterFv(void *p, int flag);
 extern void __dl__FPv(void *p);
 #pragma dont_inline on
 void *fn_8044B260(void *p, int flag);

@@ -4732,7 +4732,7 @@ void fn_803B57B8(void)
 }
 
 extern unsigned long lbl_80558078;
-unsigned long fn_803B5800(void)
+unsigned long AXIsInit(void)
 {
     return lbl_80558078;
 }

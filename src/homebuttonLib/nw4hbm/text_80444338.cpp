@@ -8,18 +8,18 @@ extern char lbl_804D3370[];
 typedef struct UnkSub5020 { char pad[0x24]; float unk_24; float unk_28; float unk_2c; float unk_30; } UnkSub5020;
 typedef struct UnkSelf { int unk_0; int unk_4; int unk_8; int unk_c; } UnkSelf;
 typedef struct UnkV4 { int a, b, c, d; } UnkV4;
-extern int fn_80448550(void *);
+extern int GetFont__Q36nw4hbm2ut10CharWriterCFv(void *);
 extern float fn_8044B2B8(void *);
 extern float fn_8044B354(const void *);
-extern unsigned char fn_80449650(unsigned char *);
-extern float fn_80449658(void *);
-extern float fn_80449444(const void *);
-extern float fn_804497D8(void *);
+extern unsigned char IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(unsigned char *);
+extern float GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv(void *);
+extern float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(const void *);
+extern float GetCursorX__Q36nw4hbm2ut10CharWriterCFv(void *);
 extern void *fn_8044B36C(const void *);
 extern unsigned short fn_8044A53C(void *, unsigned short);
-extern void fn_804452F4(Rec *, Rec *);
+extern void GetCharStrmReader__Q36nw4hbm2ut4FontCFv(Rec *, Rec *);
 typedef struct Rgba4 { unsigned char r, g, b, a; } Rgba4;
-void fn_80444904(char *p, int i, unsigned char *c);
+void SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(char *p, int i, unsigned char *c);
 extern unsigned short wcslen(int);
 #pragma cplusplus on
 class VObj {
@@ -43,7 +43,7 @@ void *fn_80444338(void *self, int deleting)
     return self;
 }
 
-void fn_80444378(void** p) {
+void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void** p) {
     *p = lbl_804D3370;
 }
 
@@ -54,39 +54,39 @@ int fn_80444388(void)
 
 void fn_80444390(unsigned int *out, const short *in);
 
-void fn_80444888(unsigned char *out, const char *p, unsigned int i);
+void GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl(unsigned char *out, const char *p, unsigned int i);
 
-void fn_804448BC(char *p, unsigned int i, const unsigned char *c);
+void SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(char *p, unsigned int i, const unsigned char *c);
 
-void fn_80444904(char *p, int i, unsigned char *c);
+void SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(char *p, int i, unsigned char *c);
 
-unsigned char fn_80444930(char *p, unsigned int i);
+unsigned char GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl(char *p, unsigned int i);
 
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern void MEMFreeToAllocator(void *, void *);
-void fn_80444948(char *p, unsigned int i, char v);
+void SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc(char *p, unsigned int i, char v);
 
-void fn_804452F4(Rec *out, Rec *in);
+void GetCharStrmReader__Q36nw4hbm2ut4FontCFv(Rec *out, Rec *in);
 
 extern int MEMAllocFromAllocator(void *, int);
 #pragma cplusplus on
-extern "C" void fn_8044532C(VObj *o, int n);
+extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(VObj *o, int n);
 #pragma cplusplus reset
 
-void fn_804453A8(char *self);
+void FreeStringBuffer__Q36nw4hbm3lyt7TextBoxFv(char *self);
 
 #pragma cplusplus on
-extern "C" void fn_804453F4(VObj *o, int a, int b);
+extern "C" void SetString__Q36nw4hbm3lyt7TextBoxFPCwUs(VObj *o, int a, int b);
 
 #pragma cplusplus reset
 
 void *memcpy(void *, const void *, unsigned int);
-unsigned short fn_8044545C(char *self, void *src, unsigned short start, unsigned short count);
+unsigned short SetString__Q36nw4hbm3lyt7TextBoxFPCwUsUs(char *self, void *src, unsigned short start, unsigned short count);
 
 #pragma cplusplus reset
 
-void *fn_80445524(void *self, int deleting);
+void *__dt__Q36nw4hbm2ut4FontFv(void *self, int deleting);
 
-extern char lbl_80554218[];
-void *fn_80445A04(void);
+extern char typeInfo__Q36nw4hbm3lyt7TextBox[];
+void *GetRuntimeTypeInfo__Q36nw4hbm3lyt7TextBoxCFv(void);
 

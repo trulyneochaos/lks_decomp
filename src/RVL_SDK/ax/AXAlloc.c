@@ -1661,7 +1661,7 @@ void fn_803B5744(void* a, void* b);
 void fn_803B57B8(void);
 
 extern unsigned long __init;
-unsigned long fn_803B5800(void);
+unsigned long AXIsInit(void);
 
 extern void* __AXStackHead_804F7190[];
 void* __AXGetStackHead(int i)

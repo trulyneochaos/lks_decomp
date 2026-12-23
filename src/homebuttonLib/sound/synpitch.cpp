@@ -1,308 +1,242 @@
-#pragma cplusplus off
-typedef struct Vec3f { float x, y, z; } Vec3f;
-typedef struct LineVec { Vec3f p; Vec3f n; } LineVec;
-typedef struct Vec4f { float x, y, z, w; } Vec4f;
-typedef struct LineVec4 { Vec4f p; Vec4f n; } LineVec4;
+#include <revolution/hbm/sound/synpitch.h>
+#include <revolution/hbm/sound/synvoice.h>
 
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
+static f32 __HBMSYNCentsTable[100] = {
+    1.0f, 1.000578f, 1.001156f, 1.001734f, 1.002313f, 1.002892f, 1.003472f, 1.004052f, 1.004632f, 1.005212f, 1.005793f, 1.006374f, 1.006956f, 1.007537f, 1.00812f, 1.008702f, 1.009285f, 1.009868f, 1.010451f, 1.011035f, 1.011619f, 1.012204f, 1.012789f, 1.013374f, 1.013959f, 1.014545f, 1.015132f, 1.015718f, 1.016305f, 1.016892f, 1.01748f, 1.018068f, 1.018656f, 1.019244f, 1.019833f, 1.020423f, 1.021012f, 1.021602f, 1.022192f, 1.022783f, 1.023374f, 1.023965f, 1.024557f, 1.025149f, 1.025741f, 1.026334f, 1.026927f, 1.02752f, 1.028114f, 1.028708f, 1.029302f, 1.029897f, 1.030492f, 1.031087f, 1.031683f, 1.032279f, 1.032876f, 1.033472f, 1.03407f, 1.034667f, 1.035265f, 1.035863f, 1.036462f, 1.03706f, 1.03766f, 1.038259f, 1.038859f, 1.039459f, 1.04006f, 1.040661f, 1.041262f, 1.041864f, 1.042466f, 1.043068f, 1.043671f, 1.044274f, 1.044877f, 1.045481f, 1.046085f, 1.046689f, 1.047294f, 1.047899f, 1.048505f, 1.049111f, 1.049717f, 1.050323f, 1.05093f, 1.051537f, 1.052145f, 1.052753f, 1.053361f, 1.05397f, 1.054579f, 1.055188f, 1.055798f, 1.056408f, 1.057018f, 1.057629f, 1.05824f, 1.058851f
+};
 
-extern void (*lbl_805542E8[])(void);
+static f32 __HBMSYNOctavesTableUp[12] = {
+    1.0f,
+    2.0f,
+    4.0f,
+    8.0f,
+    16.0f,
+    32.0f,
+    64.0f,
+    128.0f,
+    256.0f,
+    512.0f,
+    1024.0f,
+    2048.0f
+};
 
-typedef struct LinkNode {
-    struct LinkNode *next;
-    struct LinkNode *prev;
-} LinkNode;
+static f32 __HBMSYNSemitonesTableUp[12] = {
+    1.0f,
+    1.059463f,
+    1.122462f,
+    1.189207f,
+    1.259921f,
+    1.33484f,
+    1.414214f,
+    1.498307f,
+    1.587401f,
+    1.681793f,
+    1.781797f,
+    1.887749f
+};
 
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+static f32 __HBMSYNSemitonesTableDown[128] = {
+    1.0f, 0.943874f, 0.890899f, 0.840896f, 0.793701f, 0.749154f, 0.707107f, 0.66742f, 0.629961f, 0.594604f, 0.561231f, 0.529732f,
 
-extern float fn_8044F2F8(char *);
-extern float lbl_804D59B0[];
-extern int __cvt_fp2unsigned(float);
-extern float lbl_80495ECC[];
-extern char lbl_80495EC8[];
-extern double lbl_80495ED0[];
-extern float lbl_80495ED8[];
-extern char lbl_80554288[];
-extern char lbl_80554278[];
-extern int __esFd_80557530;
-typedef struct IOSIoVector { unsigned char *base; unsigned int length; } IOSIoVector;
-extern int IOS_Ioctlv(int, int, unsigned int, unsigned int, IOSIoVector *);
-extern char lbl_80557538[];
-extern int lbl_80554E0C;
-extern int IOS_Open(const char *, unsigned int);
-extern int IOS_Close(void *);
-extern int IOS_IoctlvReboot(int, int, int, int, void *);
-#pragma sdata_threshold 0
-extern char *lbl_805542EC[];
-#define lbl_805542EC (lbl_805542EC[0])
-#pragma sdata_threshold 8
-extern void fn_8044CC00(void *p);
-extern int *lbl_80554E08[];
-extern void __HBMSEQInitTracks__FP15_HBMSEQSEQUENCEPUci(char *a, char *b, int c);
-extern void HBMSYNInitSynth(char *a, int b, int c, int d);
-extern void __HBMSEQReadHeader__FP15_HBMSEQSEQUENCEPUc(char *a, char *b);
-extern float lbl_80557540;
-extern float fabsf(float);
-extern int __HBMSYNVolumeAttenuation[];
-extern char lbl_804D4890[];
-typedef struct Tbl4890 {
-    char pad[0x790];
-    int a[0x80];
-    short b[0x80];
-    short c[0x80];
-} Tbl4890;
-extern char lbl_804D6838[];
-extern char lbl_804D684C[];
-extern void HBMSYNSetMasterVolume();
-void fn_8044CEA0(void (*callback)(void));
-void fn_8044CC00(void *pp);
+    0.5f,
+    0.471937f,
+    0.445449f,
+    0.420448f,
+    0.39685f,
+    0.374577f,
+    0.353553f,
+    0.33371f,
+    0.31498f,
+    0.297302f,
+    0.280616f,
+    0.264866f,
 
-void fn_8044CEA0(void (*callback)(void));
+    0.25f,
+    0.235969f,
+    0.222725f,
+    0.210224f,
+    0.198425f,
+    0.187288f,
+    0.176777f,
+    0.166855f,
+    0.15749f,
+    0.148651f,
+    0.140308f,
+    0.132433f,
 
-void HBMMIXReleaseChannel(char *a);
+    0.125f,
+    0.117984f,
+    0.111362f,
+    0.105112f,
+    0.099213f,
+    0.093644f,
+    0.088388f,
+    0.083427f,
+    0.078745f,
+    0.074325f,
+    0.070154f,
+    0.066216f,
 
-#pragma dont_inline on
-void HBMMIXSetInput(char *a, int b);
+    0.0625f,
+    0.058992f,
+    0.055681f,
+    0.052556f,
+    0.049606f,
+    0.046822f,
+    0.044194f,
+    0.041714f,
+    0.039373f,
+    0.037163f,
+    0.035077f,
+    0.033108f,
 
-void HBMMIXSetAuxA(char *self, int v);
+    0.03125f,
+    0.029496f,
+    0.027841f,
+    0.026278f,
+    0.024803f,
+    0.023411f,
+    0.022097f,
+    0.020857f,
+    0.019686f,
+    0.018581f,
+    0.017538f,
+    0.016554f,
 
-void HBMMIXSetPan(char *self, int v);
+    0.015625f,
+    0.014748f,
+    0.01392f,
+    0.013139f,
+    0.012402f,
+    0.011706f,
+    0.011049f,
+    0.010428f,
+    0.009843f,
+    0.009291f,
+    0.008769f,
+    0.008277f,
 
-void HBMMIXSetFader(char *self, int v);
+    0.007813f,
+    0.007374f,
+    0.00696f,
+    0.00657f,
+    0.006201f,
+    0.005853f,
+    0.005524f,
+    0.005214f,
+    0.004922f,
+    0.004645f,
+    0.004385f,
+    0.004139f,
 
-#pragma optimize_for_size on
-#pragma dont_inline reset
-int HBMAllocIndex(int x);
-#pragma optimize_for_size reset
-int HBMGetIndex(int i);
+    0.003906f,
+    0.003687f,
+    0.00348f,
+    0.003285f,
+    0.0031f,
+    0.002926f,
+    0.002762f,
+    0.002607f,
+    0.002461f,
+    0.002323f,
+    0.002192f,
+    0.002069f,
 
-void HBMFreeIndex(int i);
+    0.001953f,
+    0.001844f,
+    0.00174f,
+    0.001642f,
+    0.00155f,
+    0.001463f,
+    0.001381f,
+    0.001304f,
+    0.00123f,
+    0.001161f,
+    0.001096f,
+    0.001035f,
 
-void HBMFreeIndexByKey(int i);
+    9.77e-4f,
+    9.22e-4f,
+    8.7e-4f,
+    8.21e-4f,
+    7.75e-4f,
+    7.32e-4f,
+    6.91e-4f,
+    6.52e-4f
+};
 
-extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
-extern int *lbl_80554938[];
-extern int lbl_80554E00[];
-extern char *__HBMSYNVoice[];
-extern void __HBMSYNServiceVoice(int);
-extern void __HBMSYNRunInputBufferEvents(void *);
-extern void AXFreeVoice(void *);
-#pragma optimize_for_size on
-void fn_8044E508(int *node);
-
-extern int fn_803B5800(void);
-#pragma sdata_threshold 0
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void fn_8044E594(void);
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-#pragma sdata_threshold 8
-void fn_8044E66C(void);
-
-void HBMSYNQuitSynth(char *self);
-
-#pragma optimize_for_size reset
-void HBMSYNMidiInput(char* p, unsigned char* s);
-
-#pragma dont_inline on
-void HBMSYNSetMasterVolume();
-#pragma dont_inline reset
-
-void __HBMSYNResetAllControllers(char *p);
-
-void __HBMSYNRunInputBufferEvents(void* pp);
-
-extern int __HBMSYNAttackAttnTable[];
-void __HBMSYNRunVolumeEnvelope(char *self);
-
-void __HBMSYNSetupVolume(char* p);
-
-extern int __HBMSYNVolumeAttenuation[];
-void __HBMSYNSetupPan(char* p);
-
-int __HBMSYNGetVoiceInput(char *self);
-
-int __HBMSYNGetVoiceFader(void* self);
-
-void __HBMSYNUpdateMix(char *self);
-
-void __HBMSYNSetupPitch(char *self)
+f32 __HBMSYNGetRelativePitch(HBMSYNVOICE* voice)
 {
-    unsigned short h = *(unsigned short *)(*(char **)(self + 0x18) + 2);
-    unsigned char *q = *(unsigned char **)(self + 0x10);
-    *(float *)(self + 0x24) = (float)h / 32000.0f;
-    *(int *)(self + 0x28) = (int)((unsigned char)self[0xd] - q[0]) * 100;
-    *(int *)(self + 0x28) = (*(int *)(self + 0x28) + *(short *)(q + 2)) << 16;
+    s32 cents = voice->cents;
+    cents /= (1 << 16);
+
+    if (cents > 0)
+    {
+        s32 octaves = cents / 1200;
+        s32 semitones = cents % 1200 / 100;
+
+        cents %= 100;
+
+        return __HBMSYNOctavesTableUp[octaves]
+             * __HBMSYNSemitonesTableUp[semitones] * __HBMSYNCentsTable[cents];
+    }
+    else if (cents < 0)
+    {
+        s32 semitones = cents / 100;
+
+        cents %= 100;
+        if (cents)
+        {
+            cents += 100;
+            semitones -= 1;
+        }
+
+        semitones *= -1;
+
+        return __HBMSYNSemitonesTableDown[semitones]
+             * __HBMSYNCentsTable[cents];
+    }
+    else
+    {
+        return 1.0f;
+    }
 }
 
-void __HBMSYNSetupSrc(char *self)
+void __HBMSYNSetupPitch(HBMSYNVOICE* voice)
 {
-  char *o;
-  int r = __cvt_fp2unsigned(lbl_80495ED8[0] * ((*((float *) (self + 0x24))) * fn_8044F2F8(self)));
-  *((short *) ((*((char **) (self + 4))) + 0x30)) = 1;
-  o = *((char **) (self + 4));
-  *((short *) (o + 0xce)) = (r >> 16) & 0xFFFF;
-  *((short *) (o + 0xd0)) = r;
-  *((short *) (o + 0xd2)) = 0;
-  *((short *) (o + 0xd4)) = 0;
-  *((short *) (o + 0xd6)) = 0;
-  *((short *) (o + 0xd8)) = 0;
-  *((short *) (o + 0xda)) = 0;
-  *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) &= 0xfffdffff;
-  *((unsigned int *) ((*((char **) (self + 4))) + 0x1c)) |= 0x10001;
+    voice->srcRatio = voice->sample->sampleRate / 32000.0f;
+
+    voice->cents = (voice->keyNum - voice->region->unityNote) * 100;
+    voice->cents += voice->region->fineTune;
+    voice->cents <<= 16;
 }
 
-void __HBMSYNUpdateSrc(char *self)
+void __HBMSYNSetupSrc(HBMSYNVOICE* voice)
 {
-    unsigned int r = __cvt_fp2unsigned(lbl_80495ED8[0] * (lbl_80495ED8[0] * (*(float *)(self + 0x24) * fn_8044F2F8(self))));
-    *(int *)(*(char **)(self + 4) + 0xce) = r;
-    *(unsigned int *)(*(char **)(self + 4) + 0x1c) |= 0x20000;
+    f32 srcRatio = voice->srcRatio * __HBMSYNGetRelativePitch(voice);
+    u32 value = srcRatio * 65536.0f;
+    u16* p;
+
+    voice->axvpb->pb.srcSelect = 1;
+
+    p = (u16*)&voice->axvpb->pb.src;
+
+    *p++ = value >> 16;
+    *p++ = value;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p++ = 0;
+    *p = 0;
+
+    voice->axvpb->sync &= ~AX_PBSYNC_SRC_RATIO;
+    voice->axvpb->sync |= AX_PBSYNC_SELECT | AX_PBSYNC_SRC;
 }
 
-void __HBMSYNSetupPcm16__FP11HBMSYNVOICE(char *self);
+void __HBMSYNUpdateSrc(HBMSYNVOICE* voice)
+{
+    u32 ratio = voice->srcRatio * __HBMSYNGetRelativePitch(voice) * 65536.0f;
 
-void __HBMSYNSetupPcm8__FP11HBMSYNVOICE(char *self);
-
-void __HBMSYNClearVoiceReferences(char *self);
-
-void __HBMSYNSetVoiceToRelease(char *self);
-
-#pragma dont_inline on
-void __HBMSYNServiceVoice(int param_1);
-#pragma dont_inline reset
-void __HBMSEQReadHeader__FP15_HBMSEQSEQUENCEPUc(char *a, char *b);
-
-void HBMSEQInit(void);
-
-void HBMSEQAddSequence(int *a, char *b, int c, int d, int e);
-
-void HBMSEQRemoveSequence(int *self);
-#pragma dont_inline reset
-int HBMSEQGetState(int* p);
-
-void HBMSEQSetVolume(char *obj);
-
-int ESP_InitLib(void);
-
-int ESP_CloseLib(void);
-
-int ESP_LaunchTitle(int a, int b, unsigned int c);
-
-int ESP_DiGetTmd(unsigned int tmd, unsigned int *tmdSize);
-
-int ESP_GetConsumption(int ticketId, unsigned int entries, unsigned int param_3, unsigned int *param_4);
-
-unsigned int CXGetUncompressedSize(unsigned int *p);
-
-extern void __HBMSYNSetupAdpcm__FP11HBMSYNVOICE(char *);
-extern void __HBMSYNSetupPcm16__FP11HBMSYNVOICE(char *);
-extern void __HBMSYNSetupPcm8__FP11HBMSYNVOICE(char *);
-#pragma global_optimizer off
-extern const float lbl_8055F86C;
-extern const float lbl_8055F870;
-float FrSqrt__Q24nw4r4mathFf(float x);
-#pragma global_optimizer reset
-void MTX33Identity__Q24nw4r4mathFPQ34nw4r4math5MTX33(float* m);
-
-void MTX34Zero__Q24nw4r4mathFPQ34nw4r4math5MTX34(float m[2][3]);
-
-extern float lbl_8055F8A0;
-extern float lbl_8055F8B0;
-extern float lbl_8055F8B8;
-extern float lbl_8055F8BC;
-extern double tan(double);
-extern float fn_804528B0(void *, void *, int, int);
-extern void Set__Q34nw4r4math7FRUSTUMFffffffRCQ34nw4r4math5MTX34(void *, void *, float, float, float, float, float, float);
-extern void PSMTXRotAxisRad(float);
-void *MTX34RotAxisFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34PCQ34nw4r4math4VEC3f(void *a, float x);
-
-extern void PSVECCrossProduct(float *, float *, float *);
-extern void PSVECNormalize(float *, float *);
-void Set__Q34nw4r4math5PLANEFPCQ34nw4r4math4VEC3PCQ34nw4r4math4VEC3PCQ34nw4r4math4VEC3(float *self, float *a, float *b, float *c);
-
-void Set__Q34nw4r4math4AABBFPCQ34nw4r4math4VEC3Ui(float *dst, float *src, unsigned int count);
-
-void Set__Q34nw4r4math7FRUSTUMFffffRCQ34nw4r4math5MTX34(void *a, void *b, float x, float p, float q, float w);
-
-float fn_804525C4(float *a, float *b, float *out);
-
-extern float lbl_80557540;
-int fn_80452B3C(const LineVec *a, const LineVec *b, float *t, Vec3f *out);
-
-extern float lbl_8055F8B4;
-#pragma sdata_threshold 0
-extern float lbl_8055F8B4;
-#pragma sdata_threshold 0
-#pragma sdata_threshold 8
-int fn_80453138(float *a, float *b);
-extern float fn_804528B0(void *, void *, int, int);
-extern void Set__Q34nw4r4math7FRUSTUMFffffffRCQ34nw4r4math5MTX34(void *, void *, float, float, float, float, float, float);
-extern double tan(double);
-extern float lbl_8055F8B0;
-extern float lbl_8055F8B8;
-extern float lbl_8055F8BC;
-int fn_80453200(void *a, void *b);
-
-void List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs(void *self, unsigned short value);
-
-void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(TRKNodeList *list, void *data);
-
-void List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv(TRKNodeList *list, void *data);
-
-void* List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void* self, void* base);
-
-void* List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(void* self, void* base);
-
-void* List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs(void* self, int index);
-
-extern void __dl__FPv(void *p);
-void *__dt__Q44nw4r2ut6detail12LinkListImplFv(void *self, int flag);
-
-LinkNode *Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator(int *count, LinkNode **it);
-
-void Clear__Q44nw4r2ut6detail12LinkListImplFv(void *self);
-
-LinkNode *Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(int *count, LinkNode **it, LinkNode *node);
-
-int *Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(int *count, int *node);
-
-int IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs(void* p, unsigned long sig, unsigned short version, unsigned short count);
-
-unsigned short ReadNextCharUTF8__Q34nw4r2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
-
-unsigned short ReadNextCharUTF16__Q34nw4r2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
-
-unsigned char ReadNextCharCP1252__Q34nw4r2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
-
-void fn_80453988(void** p);
-
-void *fn_80453998(void *self, int deleting);
-
-extern float fn_80457CCC(void* obj);
-extern float GetFontWidth__Q34nw4r2ut10CharWriterCFv(void* obj);
-#pragma opt_propagation off
-int fn_804539D8(void* unused, int cmd, float* args);
-extern float GetFontHeight__Q34nw4r2ut10CharWriterCFv(void* obj);
-extern double __fsel(double, double, double);
-#pragma fp_contract off
-int fn_80453B08(void* unused, float* out, int cmd, float* args);
-void fn_80453CF0(void** p);
-
-void *fn_80453D00(void *self, int deleting);
-
-int fn_80454058(void);
-
-int fn_80454060(void);
-
+    *(u32*)&voice->axvpb->pb.src.ratioHi = ratio;
+    voice->axvpb->sync |= AX_PBSYNC_SRC_RATIO;
+}

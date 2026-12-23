@@ -54,8 +54,8 @@ extern void fn_8040FE08(unsigned char *, int);
 struct s805572A0 { unsigned short a; unsigned short b; };
 void fn_80404174(unsigned short, void *);
 void *fn_80413490(int, int, int);
-void fn_80444378(void *);
-extern unsigned char lbl_804D2FD8[];
+void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void *);
+extern unsigned char __vt__Q36nw4hbm3lyt19ArcResourceAccessor[];
 void fn_804332C8(int, int);
 int fn_80433B94(unsigned char *, int);
 int fn_80433BB0(void *, int, int);
@@ -12226,7 +12226,7 @@ void fn_80432098(int a, int b) {
 }
 
 extern char typeInfo__Q36nw4hbm3lyt4Pane[];
-void *fn_804320A0(void)
+void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void)
 {
     return typeInfo__Q36nw4hbm3lyt4Pane;
 }
@@ -12488,7 +12488,7 @@ void fn_80432E58(unsigned char *self, int value)
 
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern int fn_8043DBDC(void *);
-extern void fn_80442CF4(void *, void *);
+extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
 int fn_80432EF4(int *self, int arg) {
     if (fn_80433B94((unsigned char *)self[8], self[0]) == 0) {
         return 0;
@@ -12671,10 +12671,10 @@ void fn_80434398(void)
 {
 }
 
-extern void fn_8044CEA0(void (*callback)(void));
+extern void HBMMIXSetSoundMode(void (*callback)(void));
 void fn_8043469C(void (*cb)(void))
 {
-    fn_8044CEA0(cb);
+    HBMMIXSetSoundMode(cb);
 }
 
 int MEMAllocFromAllocator(void *, int);
@@ -12743,7 +12743,7 @@ void fn_804349C0(void) {
     fn_8043CAD4();
 }
 
-void *fn_80434CA8(char *self, int flag)
+void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag)
 {
     if (self != 0) {
         if (self + 0x24 != 0)
@@ -12925,19 +12925,19 @@ void fn_8043CAD4(unsigned char* p)
     } while (i < 4);
 }
 
-unsigned short fn_8043CDD8(const char *self)
+unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self)
 {
     const char *data = *(const char *const *)(self + 0xc);
     return *(const unsigned short *)(data + 8);
 }
 
 extern float lbl_80495D90[];
-extern unsigned char lbl_804D2F50[];
+extern unsigned char __vt__Q36nw4hbm3lyt18AnimTransformBasic[];
 #pragma global_optimizer off
-void fn_8043CDE4(unsigned char* p)
+void __ct__Q36nw4hbm3lyt18AnimTransformBasicFv(unsigned char* p)
 {
     float f = lbl_80495D90[0];
-    void* vt = lbl_804D2F50;
+    void* vt = __vt__Q36nw4hbm3lyt18AnimTransformBasic;
     *(int*)(p + 4) = 0;
     *(int*)(p + 8) = 0;
     *(int*)(p + 0xc) = 0;
@@ -12950,10 +12950,10 @@ void fn_8043CDE4(unsigned char* p)
 
 #pragma global_optimizer reset
 #pragma global_optimizer reset
-int *fn_8043CE1C(int *self, int flag) {
+int *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(int *self, int flag) {
     if (self != 0) {
         int a = self[6];
-        self[0] = (int)lbl_804D2F50;
+        self[0] = (int)__vt__Q36nw4hbm3lyt18AnimTransformBasic;
         if (a != 0) {
             MEMFreeToAllocator(mspAllocator__Q36nw4hbm3lyt6Layout[0], (void *)a);
         }
@@ -12967,7 +12967,7 @@ int *fn_8043CE1C(int *self, int flag) {
     return self;
 }
 
-void fn_8043D0F0(char *self, char *arg) {
+void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material(char *self, char *arg) {
     unsigned short i;
     char *tbl = *(char **)(self + 0xc);
     int *idx = (int *)(tbl + *(int *)(tbl + 0x10));
@@ -12977,7 +12977,7 @@ void fn_8043D0F0(char *self, char *arg) {
             char *e = *(char **)(self + 0x18) + i * 16;
             *(char **)(e + 8) = self;
             *(unsigned short *)(e + 0xc) = i;
-            fn_80442CF4(arg, *(char **)(self + 0x18) + i * 16);
+            AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(arg, *(char **)(self + 0x18) + i * 16);
         }
     }
 }
@@ -13028,13 +13028,13 @@ int fn_8043D6C0(unsigned char *self, int id)
     return result;
 }
 
-void *fn_8043D8E4(int *self)
+void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(int *self)
 {
     int *node;
-    fn_80444378(self);
+    __ct__Q36nw4hbm3lyt16ResourceAccessorFv(self);
     node = self + 10;
     *(volatile int *)(node) = 0;
-    self[0] = (int)lbl_804D2FD8;
+    self[0] = (int)__vt__Q36nw4hbm3lyt19ArcResourceAccessor;
     *(volatile int *)(node + 1) = 0;
     self[8] = 0;
     self[9] = 0;
@@ -13044,7 +13044,7 @@ void *fn_8043D8E4(int *self)
 }
 
 #pragma global_optimizer off
-int fn_8043D940(char *self, unsigned int *handle, const char *name)
+int Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(char *self, unsigned int *handle, const char *name)
 {
     int result;
     if (!fn_8042CD28(handle, (unsigned int *)(self + 4)))
@@ -13057,13 +13057,13 @@ int fn_8043D940(char *self, unsigned int *handle, const char *name)
 }
 #pragma global_optimizer reset
 extern void fn_8043D79C(void*, void*, int, int, int);
-void fn_8043D9BC(unsigned char* self, int a, int b, int c)
+void GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl(unsigned char* self, int a, int b, int c)
 {
     fn_8043D79C(self + 4, self + 0x30, a, b, c);
 }
 
 extern int strcmp(const char *, const char *);
-int fn_8043D9DC(char *self, char *name)
+int GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc(char *self, char *name)
 {
     int *node = *(int **)(self + 0x28);
     int *end = (int *)(self + 0x28);

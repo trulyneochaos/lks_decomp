@@ -54,8 +54,8 @@ extern void rfc_check_send_cmd(unsigned char *, int);
 struct s805572A0 { unsigned short a; unsigned short b; };
 void L2CA_DataWrite(unsigned short, void *);
 void *sdp_conn_originate(int, int, int);
-void fn_80444378(void *);
-extern unsigned char lbl_804D2FD8[];
+void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void *);
+extern unsigned char __vt__Q36nw4hbm3lyt19ArcResourceAccessor[];
 void ControllerCallback__Q210homebutton10ControllerFll(int, int);
 int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char *, int);
 int isPlayingId__Q210homebutton9RemoteSpkCFli(void *, int, int);
@@ -3175,7 +3175,7 @@ void fn_80431DF0(void **o, unsigned char *a);
 void fn_80432098(int a, int b);
 
 extern char typeInfo__Q36nw4hbm3lyt4Pane[];
-void *fn_804320A0(void);
+void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void);
 
 extern unsigned int btm_esco_defaults[];
 void fn_804320AC(int **o, unsigned char *a);
@@ -3246,7 +3246,7 @@ void fn_80432E58(unsigned char *self, int value);
 
 extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
 extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
-extern void fn_80442CF4(void *, void *);
+extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
 int fn_80432EF4(int *self, int arg);
 
 void fn_80432F54(unsigned char* p);
@@ -3313,7 +3313,7 @@ extern unsigned char bta_dm_reg;
 extern unsigned char bta_dm_search_reg;
 void fn_80434398(void);
 
-extern void fn_8044CEA0(void (*callback)(void));
+extern void HBMMIXSetSoundMode(void (*callback)(void));
 void fn_8043469C(void (*cb)(void));
 
 int MEMAllocFromAllocator(void *, int);
@@ -3345,7 +3345,7 @@ void fn_8043496C(void *self, int a, int b);
 void fn_8043CAD4();
 void fn_804349C0(void);
 
-void *fn_80434CA8(char *self, int flag);
+void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag);
 
 void fn_80434D14(void* a);
 
@@ -3381,18 +3381,18 @@ void fn_8043CAC4(unsigned char* p, unsigned char a, unsigned char b, unsigned ch
 
 void fn_8043CAD4(unsigned char* p);
 
-unsigned short fn_8043CDD8(const char *self);
+unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self);
 
 extern float lbl_80495D90[];
-extern unsigned char lbl_804D2F50[];
+extern unsigned char __vt__Q36nw4hbm3lyt18AnimTransformBasic[];
 #pragma global_optimizer off
-void fn_8043CDE4(unsigned char* p);
+void __ct__Q36nw4hbm3lyt18AnimTransformBasicFv(unsigned char* p);
 
 #pragma global_optimizer reset
 #pragma global_optimizer reset
-int *fn_8043CE1C(int *self, int flag);
+int *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(int *self, int flag);
 
-void fn_8043D0F0(char *self, char *arg);
+void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material(char *self, char *arg);
 
 #pragma global_optimizer reset
 void *fn_8043D68C(unsigned char *p, unsigned int key);
@@ -3406,16 +3406,16 @@ extern unsigned char lbl_804D2FD0[];
 extern unsigned char lbl_804D2FD4[];
 int fn_8043D6C0(unsigned char *self, int id);
 
-void *fn_8043D8E4(int *self);
+void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(int *self);
 
 #pragma global_optimizer off
-int fn_8043D940(char *self, unsigned int *handle, const char *name);
+int Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(char *self, unsigned int *handle, const char *name);
 #pragma global_optimizer reset
 extern void fn_8043D79C(void*, void*, int, int, int);
-void fn_8043D9BC(unsigned char* self, int a, int b, int c);
+void GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl(unsigned char* self, int a, int b, int c);
 
 extern int strcmp(const char *, const char *);
-int fn_8043D9DC(char *self, char *name);
+int GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc(char *self, char *name);
 
 extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
 extern char __vt__Q36nw4hbm3lyt8Bounding[];

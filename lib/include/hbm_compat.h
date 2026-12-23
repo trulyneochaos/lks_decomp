@@ -49,6 +49,11 @@ typedef u32 WPADDeviceType;
 #define OSSetAlarmUserDataAny(alarm_, data_) OSSetAlarmUserData(alarm_, (void*)(data_))
 #endif
 
+#ifndef DEFAULT_ALIGN
+#define DEFAULT_ALIGN 32
+#endif
+typedef f32 Mtx23[2][3];
+
 #ifndef ARRAY_COUNT
 #define ARRAY_COUNT(arr) (sizeof(arr) / sizeof((arr)[0]))
 #endif

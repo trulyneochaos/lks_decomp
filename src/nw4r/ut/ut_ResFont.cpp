@@ -84,60 +84,60 @@ unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned 
 
 extern float lbl_80495E90;
 extern int lbl_8055426C[];
-void fn_804482DC(void*);
+void __ct__Q36nw4hbm2ut10CharWriterFv(void*);
 void* fn_8044B204(char* p);
-extern void fn_8044979C(void*, float, float);
-extern void fn_804497A8(void*, float);
-extern float fn_804497D8(void*);
+extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(void*, float, float);
+extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(void*, float);
+extern float GetCursorX__Q36nw4hbm2ut10CharWriterCFv(void*);
 extern float fn_8044B354(const void*);
-extern unsigned char fn_80449650(unsigned char*);
-extern float fn_80449658(void*);
-extern float fn_80449444(const void*);
-extern int fn_80448550(void*);
+extern unsigned char IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(unsigned char*);
+extern float GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv(void*);
+extern float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(const void*);
+extern int GetFont__Q36nw4hbm2ut10CharWriterCFv(void*);
 extern unsigned int fn_8044B36C(const void*);
-extern void fn_804452F4(void*, void*);
+extern void GetCharStrmReader__Q36nw4hbm2ut4FontCFv(void*, void*);
 extern float fn_8044B2B8(void*);
 extern char lbl_804D3388[];
 extern float lbl_80495E10;
 
 unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(unsigned char **pp);
 
-void *fn_80448508(void *p, int flag);
+void *__dt__Q36nw4hbm2ut10CharWriterFv(void *p, int flag);
 
-void fn_80448548(void* p, unsigned long v);
+void SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font(void* p, unsigned long v);
 
-int fn_80448550(void* self);
+int GetFont__Q36nw4hbm2ut10CharWriterCFv(void* self);
 
-void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b);
+void SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned char *dst, unsigned char *a, unsigned char *b);
 
-float fn_80449444(const void *self);
+float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(const void *self);
 
-float fn_8044944C(const void *self);
+float GetScaleV__Q36nw4hbm2ut10CharWriterCFv(const void *self);
 
 #pragma sdata2_threshold 0
-extern "C" void fn_80449454(void *self, float x, float y);
+extern "C" void SetFontSize__Q36nw4hbm2ut10CharWriterFff(void *self, float x, float y);
 #pragma sdata2_threshold 8
 
-extern "C" float fn_80449524(void *self);
-extern "C" float fn_80449588(void *self);
-extern "C" float fn_804495EC(void *self);
-unsigned char fn_80449650(unsigned char *p);
+extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(void *self);
+extern "C" float GetFontHeight__Q36nw4hbm2ut10CharWriterCFv(void *self);
+extern "C" float GetFontAscent__Q36nw4hbm2ut10CharWriterCFv(void *self);
+unsigned char IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(unsigned char *p);
 
-float fn_80449658(void* self);
+float GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv(void* self);
 
-void fn_8044979C(void* p, float a, float b);
+void SetCursor__Q36nw4hbm2ut10CharWriterFff(void* p, float a, float b);
 
-void fn_804497A8(void* p, float a);
+void SetCursorX__Q36nw4hbm2ut10CharWriterFf(void* p, float a);
 
-void fn_804497B0(void* p, float a);
+void SetCursorY__Q36nw4hbm2ut10CharWriterFf(void* p, float a);
 
-void fn_804497B8(void* p, float v);
+void MoveCursorX__Q36nw4hbm2ut10CharWriterFf(void* p, float v);
 
-void fn_804497C8(void* p, float v);
+void MoveCursorY__Q36nw4hbm2ut10CharWriterFf(void* p, float v);
 
-float fn_804497D8(void* p);
+float GetCursorX__Q36nw4hbm2ut10CharWriterCFv(void* p);
 
-float fn_804497E0(const void *self);
+float GetCursorY__Q36nw4hbm2ut10CharWriterCFv(const void *self);
 
 extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(void *self, int encoding);
 void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *self, int flag);
@@ -158,7 +158,7 @@ void *fn_8044A080(void *self, int index);
 
 extern void* fn_8044A3D0(void*);
 extern char lbl_804D4668[];
-void* fn_8044A0CC(void** p)
+void* __ct__Q36nw4hbm2ut7ResFontFv(void** p)
 {
     fn_8044A3D0(p);
     *p = lbl_804D4668;
@@ -317,7 +317,7 @@ int fn_8044B1FC(char* p);
 
 void* fn_8044B204(char* p);
 
-extern void *fn_80448508(void *p, int flag);
+extern void *__dt__Q36nw4hbm2ut10CharWriterFv(void *p, int flag);
 extern void __dl__FPv(void *p);
 #pragma dont_inline on
 void *fn_8044B260(void *p, int flag);

@@ -54816,9 +54816,12 @@ homebuttonLib/HBMBase.cpp:
 
 homebuttonLib/nw4hbm/lyt/lyt_animation.cpp:
 	.text       start:0x8043CB24 end:0x8043D6C0
+	.rodata     start:0x80495D78 end:0x80495D98
+	.data       start:0x804D2F50 end:0x804D2FD0
 
 homebuttonLib/nw4hbm/lyt/lyt_arcResourceAccessor_8043D6C0.cpp:
 	.text       start:0x8043D6C0 end:0x8043DA4C
+	.data       start:0x804D2FD0 end:0x804D3050
 
 homebuttonLib/nw4hbm/lyt/lyt_bounding.cpp:
 	.text       start:0x8043DA4C end:0x8043DBB0
@@ -54832,51 +54835,60 @@ homebuttonLib/nw4hbm/lyt/lyt_common.cpp:
 	.bss        start:0x805541D8 end:0x80554200
 
 homebuttonLib/nw4hbm/lyt/lyt_drawInfo.cpp:
-	.text       start:0x8043E9C4 end:0x8043EA40
+	.text       start:0x8043E9C4 end:0x8043EA80
+	.rodata     start:0x80495DA8 end:0x80495DB0
+	.data       start:0x804D3138 end:0x804D3168
 
 homebuttonLib/nw4hbm/lyt/lyt_group.cpp:
-	.text       start:0x8043EA40 end:0x8043EDAC
+	.text       start:0x8043EA80 end:0x8043EDAC
 	.data       start:0x804D3168 end:0x804D3190
 
 homebuttonLib/nw4hbm/lyt/lyt_layout.cpp:
 	.text       start:0x8043EDAC end:0x8043FA58
+	.rodata     start:0x80495DB0 end:0x80495DB8
+	.data       start:0x804D3190 end:0x804D31E0
+	.bss        start:0x80554200 end:0x80554208
 
 homebuttonLib/nw4hbm/lyt/lyt_material.cpp:
 	.text       start:0x8043FA58 end:0x80442E8C
+	.rodata     start:0x80495DB8 end:0x80495DE8
+	.data       start:0x804D31E0 end:0x804D3268
 
 homebuttonLib/nw4hbm/lyt/lyt_pane.cpp:
-	.text       start:0x80442E8C end:0x80443DF0
-
-homebuttonLib/nw4hbm/lyt/lyt_pane_80443DF0.cpp:
-	.text       start:0x80443DF0 end:0x80443E00
+	.text       start:0x80442E8C end:0x80443E00
 	.ctors      start:0x8045C1B8 end:0x8045C1BC
+	.rodata     start:0x80495DE8 end:0x80495E08
+	.data       start:0x804D3268 end:0x804D32D0
+	.bss        start:0x80554208 end:0x80554210
 
 homebuttonLib/nw4hbm/lyt/lyt_picture.cpp:
-	.text       start:0x80443E00 end:0x80444324
-
-homebuttonLib/nw4hbm/lyt/lyt_picture_80444324.cpp:
-	.text       start:0x80444324 end:0x80444338
+	.text       start:0x80443E00 end:0x80444338
 	.ctors      start:0x8045C1BC end:0x8045C1C0
+	.rodata     start:0x80495E08 end:0x80495E10
+	.data       start:0x804D32D0 end:0x804D3370
+	.bss        start:0x80554210 end:0x80554218
 
 homebuttonLib/nw4hbm/text_80444338.cpp:
 	.text       start:0x80444338 end:0x80444390
 
 homebuttonLib/nw4hbm/lyt/lyt_textBox.cpp:
-	.text       start:0x80444390 end:0x80445A10
-
-homebuttonLib/nw4hbm/lyt/lyt_textBox_80445A10.cpp:
-	.text       start:0x80445A10 end:0x80445A24
+	.text       start:0x80444390 end:0x80445A24
 	.ctors      start:0x8045C1C0 end:0x8045C1C4
+	.rodata     start:0x80495E10 end:0x80495E28
+	.data       start:0x804D3388 end:0x804D3438
+	.bss        start:0x80554218 end:0x80554220
 
 homebuttonLib/nw4hbm/lyt/lyt_window.cpp:
-	.text       start:0x80445A24 end:0x80447EC0
-
-homebuttonLib/nw4hbm/lyt/lyt_window_80447EC0.cpp:
-	.text       start:0x80447EC0 end:0x80447ED4
+	.text       start:0x80445A24 end:0x80447ED4
 	.ctors      start:0x8045C1C4 end:0x8045C1C8
+	.rodata     start:0x80495E28 end:0x80495E40
+	.data       start:0x804D3438 end:0x804D3520
+	.bss        start:0x80554220 end:0x80554228
 
 homebuttonLib/nw4hbm/math/math_triangular.cpp:
 	.text       start:0x80447ED4 end:0x80448158
+	.rodata     start:0x80495E40 end:0x80495E68
+	.data       start:0x804D3520 end:0x804D4638
 
 homebuttonLib/nw4hbm/ut/ut_binaryFileFormat.cpp:
 	.text       start:0x80448158 end:0x804481CC
@@ -54905,19 +54917,23 @@ nw4r/ut/ut_ResFontBase.cpp:
 
 homebuttonLib/nw4hbm/ut/ut_TagProcessorBase.cpp:
 	.text       start:0x8044A9A0 end:0x8044B170
+	.rodata     start:0x80495E88 end:0x80495E90
+	.data       start:0x804D4808 end:0x804D4890
 
 homebuttonLib/nw4hbm/ut/ut_TextWriterBase.cpp:
-	.text       start:0x8044B170 end:0x8044CB5C
-
-homebuttonLib/nw4hbm/ut/ut_TextWriterBase_8044CB5C.cpp:
-	.text       start:0x8044CB5C end:0x8044CC00
+	.text       start:0x8044B170 end:0x8044CC00
 	.ctors      start:0x8045C1C8 end:0x8045C1CC
+	.rodata     start:0x80495E90 end:0x80495EA8
+	.bss        start:0x80554250 end:0x80554278
 
 homebuttonLib/sound/mix.cpp:
 	.text       start:0x8044CC00 end:0x8044E508
+	.data       start:0x804D4890 end:0x804D5420
+	.bss        start:0x80554278 end:0x80554938
 
 homebuttonLib/sound/syn.cpp:
 	.text       start:0x8044E508 end:0x8044E964
+	.bss        start:0x80554938 end:0x80554E08
 
 homebuttonLib/sound/synctrl.cpp:
 	.text       start:0x8044E964 end:0x8044EDFC
@@ -54933,6 +54949,8 @@ homebuttonLib/sound/synmix.cpp:
 
 homebuttonLib/sound/synpitch.cpp:
 	.text       start:0x8044F2F8 end:0x8044F568
+	.rodata     start:0x80495EC8 end:0x80495EE0
+	.data       start:0x804D59B0 end:0x804D5DA0
 
 homebuttonLib/sound/synsample.cpp:
 	.text       start:0x8044F568 end:0x8044F9D8

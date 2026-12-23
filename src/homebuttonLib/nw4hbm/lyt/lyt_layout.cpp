@@ -1,576 +1,362 @@
-#pragma cplusplus off
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+#include "revolution/hbm/nw4hbm/lyt/layout.h"
 
-extern void* fn_8043D68C(char* p);
+#include "revolution/hbm/nw4hbm/lyt/bounding.h"
+#include "revolution/hbm/nw4hbm/lyt/picture.h"
+#include "revolution/hbm/nw4hbm/lyt/textBox.h"
+#include "revolution/hbm/nw4hbm/lyt/window.h"
 
-typedef struct {
-    unsigned int w[8];
-} CopyBuf;
+#include <new.h>
 
-#pragma cplusplus on
-class Returned {
-public:
-    unsigned char pad[0xe];
-    bool unk_0xE;
-};
+#define CONVERT_OFFSET_TO_PTR(type_, ptr_, offset_) reinterpret_cast<type_*>(reinterpret_cast<u32>(ptr_) + offset_)
 
-class DispatchObject {
-public:
-    virtual void slot08();
-    virtual void slot0C();
-    virtual void slot10();
-    virtual void slot14(int);
-    virtual void slot18(unsigned short, void *);
-    virtual void slot1C(unsigned short, void *);
-    virtual Returned* slot20(int);
-};
+namespace {
+// pretend this is nw4hbm::lyt
+using namespace nw4hbm;
+using namespace nw4hbm::lyt;
 
-class DispatchObject2 {
-public:
-    virtual void slot08();
-    virtual void slot0C();
-    virtual void slot10();
-    virtual void slot14(int);
-    virtual void slot18(unsigned short, void *);
-    virtual void slot1C(unsigned short, void *);
-    virtual void *slot20(int);
-    virtual void slot24();
-    virtual void slot28();
-    virtual void slot2C();
-    virtual void slot30();
-    virtual void slot34();
-    virtual void slot38();
-    virtual void slot3C();
-    virtual void slot40();
-    virtual void slot44();
-    virtual void slot48(int, int);
-};
+void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcesssor);
 
-class Dispatch0 {
-public:
-    virtual void s08();
-    virtual void s0C();
-    virtual void s10();
-    virtual void s14();
-};
+// wait until these guys hear about c++11
+template <class T> T* CreateObject() {
+    void* pMem = Layout::AllocMemory(sizeof(T));
 
-struct DispatchNode {
-    DispatchNode *next;
-    DispatchNode *prev;
-    DispatchObject *object;
-    unsigned short id;
-    bool disabled;
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class SearchObject {
-public:
-    virtual void slot08();
-    virtual void slot0C();
-    virtual void slot10();
-    virtual void slot14();
-    virtual void slot18();
-    virtual void slot1C();
-    virtual void slot20();
-    virtual void slot24();
-    virtual void slot28();
-    virtual void slot2C();
-    virtual void slot30();
-    virtual void slot34();
-    virtual void slot38();
-    virtual void *slot3C(const void *, int);
-    virtual void *slot40(const void *, int);
-    virtual void slot44();
-    virtual void slot48(void *, int);
-    virtual void slot4C();
-    virtual void slot50();
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-class VObj {
-public:
-    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
-    virtual void s18(); virtual void s1C();
-    virtual void *s20(const void *);
-    virtual void s24(const void *, int);
-    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
-    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
-    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
-    virtual void s58(const void *, int, int);
-};
-#pragma cplusplus reset
-
-#pragma cplusplus on
-#ifndef LKS_ROTOBJECT_DEFINED
-#define LKS_ROTOBJECT_DEFINED
-class RotObject {
-public:
-    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
-    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
-    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
-    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
-    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
-    virtual void s58(); virtual void s5C(); virtual void s60(); virtual void s64();
-    virtual void s68(); virtual void s6C(); virtual void s70(); virtual void s74();
-    virtual void s78(); virtual void s7C(); virtual void s80(); virtual void s84();
-    virtual void s88(); virtual void s8C(); virtual void s90(); virtual void s94();
-    virtual void s98(); virtual void s9C(); virtual void sA0(); virtual void sA4();
-    virtual void sA8(); virtual void sAC(); virtual void sB0(); virtual void sB4();
-    virtual void sB8(); virtual void sBC(); virtual void sC0(); virtual void sC4();
-    virtual void sC8();
-    unsigned char unk_0xCC;
-    char pad[3];
-    float angle;
-    float angle2;
-};
-#pragma cplusplus reset
-
-extern float lbl_80495DE8;
-extern float lbl_80495E00;
-#endif
-
-typedef struct {
-    unsigned char f0;
-    unsigned char count;
-    unsigned char pad[2];
-    char *data;
-} Vec;
-
-typedef struct {
-    float x, y, z, w;
-} Quad;
-
-extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *list, void *iterator);
-extern void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
-extern float lbl_80495DB0;
-extern float lbl_80495DB4;
-extern void *lbl_804D3190;
-extern char lbl_804D3220[];
-extern void __destroy_arr(void *, void *, int, int);
-extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(int *, int);
-extern void __dt__Q36nw4hbm2ut5ColorFv(void *);
-
-#pragma cplusplus on
-class FObj {
-public:
-    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
-    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
-    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
-    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
-    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
-    virtual void s58(int, int, int);
-};
-
-class FObj45 {
-public:
-    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
-    virtual void s18(); virtual void s1C(); virtual void s20(); virtual void s24();
-    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
-    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44(int);
-};
-
-class FPtr2 {
-public:
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
-    virtual void f28(); virtual void f2C(); virtual void f30(); virtual void f34();
-    virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44();
-    virtual void f48(void *, int);
-};
-
-class NodeHead {
-public:
-    NodeHead *next;
-    NodeHead *prev;
-};
-
-class FPtr {
-public:
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();
-    virtual void f28(); virtual void f2C(); virtual void f30(); virtual void f34();
-    virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44();
-    virtual void f48(); virtual void f4C(); virtual void f50(); virtual void f54();
-    virtual void f58(int, int, int);
-};
-#pragma cplusplus reset
-extern int strncmp(const void* a, const void* b, unsigned long n);
-extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern void MEMFreeToAllocator(void *, void *);
-extern void *MEMAllocFromAllocator(void *, int);
-extern float lbl_80495DA8;
-extern float lbl_80495DAC;
-extern char lbl_804D3138[];
-extern char __vt__Q36nw4hbm3lyt5Group[];
-extern int PSMTXIdentity(void *);
-
-#pragma cplusplus on
-extern "C" int EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
-extern "C" int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
-#pragma cplusplus reset
-int EqualsPaneName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
-
-int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(const void* a, const void* b);
-
-int TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeader(unsigned short* p);
-
-int TestFileHeader__Q36nw4hbm3lyt6detailFRCQ46nw4hbm3lyt3res16BinaryFileHeaderUl(unsigned int* p, unsigned int v);
-
-void __ct__Q46nw4hbm3lyt6detail11TexCoordAryFv(unsigned char* p);
-
-void Free__Q46nw4hbm3lyt6detail11TexCoordAryFv(unsigned char *self);
-
-void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(unsigned char *self, unsigned char b);
-
-extern signed char lbl_805541D8[];
-extern float lbl_805541E0[];
-extern float lbl_80495D98[], lbl_80495D9C[];
-#define lbl_805541D8 (*lbl_805541D8)
-#define lbl_80495D98 (*lbl_80495D98)
-#define lbl_80495D9C (*lbl_80495D9C)
-#pragma optimize_for_size on
-void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(Vec *self, int count);
-#pragma optimize_for_size reset
-void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(Vec *self, float *src, int count);
-
-typedef unsigned char u8;
-typedef unsigned int u32;
-int IsModulateVertexColor__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut5ColorUc(u32* p, u8 v);
-
-void MultipleAlpha__Q36nw4hbm3lyt6detailFQ36nw4hbm2ut5ColorUc(volatile unsigned char *dst, volatile unsigned char *src, unsigned char alpha);
-
-void GXClearVtxDesc(void);
-void GXSetVtxDesc(int attr, int type);
-void GXSetVtxAttrFmt(int format, int attr, int count, int type, int frac);
-void SetVertexFormat__Q36nw4hbm3lyt6detailFbUc(int normals, int texCoords);
-
-void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5Color(void *, void *, void *, void *, u32 *);
-#pragma push
-#pragma auto_inline off
-#pragma optimization_level 4
-#pragma optimize_for_size on
-void DrawQuad__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeUcPA4_CQ36nw4hbm4math4VEC2PCQ36nw4hbm2ut5ColorUc(void *a, void *b, void *c, void *d, u8 *colors, u8 alpha);
-#pragma pop
-float lbl_80495DA8;
-float lbl_80495DAC;
-char *fn_8043E9C4(char *self);
-
-extern void __dl__FPv(void *);
-void *__dt__Q36nw4hbm2ut12LinkListNodeFv(void *self, int deleting);
-
-extern float lbl_80495DA8;
-extern float lbl_80495DAC;
-extern char lbl_804D3138[];
-extern int PSMTXIdentity(void *);
-extern char __vt__Q36nw4hbm3lyt5Group[];
-void *__dt__Q36nw4hbm3lyt5GroupFv(void *self, int deleting);
-
-void *__dt__Q36nw4hbm3lyt14GroupContainerFv(void *self, int deleting);
-
-#pragma cplusplus on
-extern "C" void AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group(char *self, char *node);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void *FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc(char *self, void *key);
-
-#pragma cplusplus on
-extern "C" void *fn_8043EF4C(char *self)
-{
-    float zero = lbl_80495DB0;
-    char *node = self + 0x8;
-    void *vtable = lbl_804D3190;
-
-    *(int *)(self + 0x8) = 0;
-    *(int *)(self + 0xc) = 0;
-    *(void **)self = vtable;
-    *(int *)(self + 0x4) = 0;
-    *(char **)(self + 0x8) = node;
-    *(char **)(self + 0xc) = node;
-    *(int *)(self + 0x10) = 0;
-    *(int *)(self + 0x14) = 0;
-    *(float *)(self + 0x18) = zero;
-    *(float *)(self + 0x1c) = zero;
-    *(unsigned char *)(self + 0x20) = 0;
-    return self;
-}
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_8043F548(void *p, int a)
-{
-    FObj45 *o = *(FObj45 **)((char *)p + 0x10);
-    if (o != 0)
-        o->s44(1);
-}
-
-#pragma cplusplus on
-extern "C" void fn_8043F56C(void *p)
-{
-    FPtr *o = *(FPtr **)((char *)p + 0x10);
-    if (o != 0)
-        o->f48();
-}
-extern "C" void fn_8043F590(DispatchObject *object)
-{
-    object->slot14(0);
-}
-
-#pragma cplusplus on
-extern "C" void fn_8043F5A4(void *p, int a, int b)
-{
-    FObj *o = *(FObj **)((char *)p + 0x10);
-    if (o != 0)
-        o->s58(a, b, 1);
-}
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_8043F5C8(void* p) { DispatchObject* o = *(DispatchObject**)((char*)p + 0x10); if (o) o->slot10(); }
-
-#pragma cplusplus on
-extern "C" void fn_8043F5E8(char *self)
-{
-    Dispatch0 *object = *(Dispatch0 **)(self + 0x10);
-    if (object != 0)
-        object->s14();
-}
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_8043F608(void *p)
-{
-    FObj *o = *(FObj **)((char *)p + 0x10);
-    if (o != 0)
-        o->s1C();
-}
-#pragma cplusplus reset
-
-void fn_8043F628(float *out, unsigned char *src)
-{
-    if (src[0x20] == 1) {
-        float x = *(float *)(src + 0x18);
-        float y = *(float *)(src + 0x1c);
-        float k = lbl_80495DB4;
-        out[2] = x * k;
-        out[1] = y * k;
-        out[0] = -x * k;
-        out[3] = -y * k;
+    if (pMem) {
+        return new (pMem) T();
     } else {
-        float zero = lbl_80495DB0;
-        out[0] = zero;
-        out[1] = zero;
-        out[2] = *(float *)(src + 0x18);
-        out[3] = *(float *)(src + 0x1c);
+        NW4HBMWarningMessage_Line(47, "can't alloc memory.");
+        return NULL;
     }
 }
 
-#pragma cplusplus reset
+template <class T, typename Param1> T* CreateObject(Param1 p1) {
+    void* pMem = Layout::AllocMemory(sizeof(T));
 
-#pragma cplusplus reset
-
-void fn_8043FD74(int *p);
-
-extern int __cntlzw(unsigned int);
-#pragma cplusplus on
-extern "C" void *fn_80440FCC(void *self, int flag);
-#pragma cplusplus reset
-int fn_804417F4(void *p);
-
-int fn_80441808(void *p);
-
-int fn_80441828(void *p);
-
-void fn_80441880(void *self, unsigned int count);
-
-void fn_80441A64(void *self, unsigned char index, void *arg);
-
-extern int GXInitTexObjUserData(unsigned int *object, unsigned int value);
-void fn_80441AE8(char *self, unsigned char index, unsigned int *src);
-
-#pragma cplusplus on
-extern "C" void fn_80442BCC(int arg, DispatchObject *object);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_80442BE8(char *self, DispatchObject *object);
-#pragma cplusplus reset
-
-#pragma cplusplus on
-extern "C" void fn_80442C68(DispatchObject *object);
-
-#pragma cplusplus on
-extern "C" void fn_80442C7C(char *self);
-
-#ifdef __MWERKS__
-extern "C" void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
-#else
-void *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *list, void *iterator, void *node);
-#endif
-extern "C" void fn_80442CF4(char *self, void *node);
-#pragma cplusplus reset
-
-#pragma cplusplus reset
-void* fn_80442D28(char* p);
-
-#pragma cplusplus on
-#ifdef __MWERKS__
-extern "C" void* fn_8043D68C(char* p);
-#else
-void* fn_8043D68C(char* p);
-#endif
-extern "C" void fn_80442D30(DispatchObject* self, int a, int b);
-#pragma cplusplus reset
-
-void fn_804430E8(char *self, char *entry);
-
-extern float lbl_80495DE8;
-extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
-void fn_80443138(float *dst, char *self, char *other);
-
-void GetVtxColor__Q36nw4hbm3lyt4PaneCFUl(int *p);
-
-void SetVtxColor__Q36nw4hbm3lyt4PaneFUlQ36nw4hbm2ut5Color(void);
-
-unsigned char GetColorElement__Q36nw4hbm3lyt4PaneCFUl(void *self, int id);
-
-void fn_8044323C(void);
-
-void SetColorElement__Q36nw4hbm3lyt4PaneFUlUc(void *self, int id, unsigned char value);
-
-void fn_80443264(void);
-
-int GetVtxColorElement__Q36nw4hbm3lyt4PaneCFUl(void);
-
-void SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc(void);
-
-#pragma cplusplus on
-extern "C" void *FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(unsigned char *object, const void *key, int recurse);
-#pragma cplusplus on
-extern "C" void *FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb(unsigned char *object, const void *key, int recurse);
-extern "C" void AnimateSelf__Q36nw4hbm3lyt4PaneFUl(char *self, int flag);
-
-#pragma cplusplus on
-extern "C" void UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb(SearchObject *self, void *a, int b);
-
-extern "C" void UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb(DispatchObject2 *object, int arg);
-
-#pragma cplusplus on
-extern "C" void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(char *self, DispatchObject *object);
-extern "C" void fn_80443A7C(char *self, void *node);
-
-#pragma cplusplus on
-extern "C" void *FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(unsigned char *object, const void *key);
-
-#pragma cplusplus on
-extern "C" void SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb(unsigned char *object, const void *key, int a, int recurse);
-
-#pragma cplusplus on
-#pragma cplusplus reset
-static int mod3(int v)
-{
-    return v % 3;
+    if (pMem) {
+        return new (pMem) T(p1);
+    } else {
+        return NULL;
+    }
 }
 
-#ifdef __MWERKS__
-extern "C" long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *self);
-#else
-long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *self);
-#endif
+template <class T, typename Param1, typename Param2> T* CreateObject(Param1 p1, Param2 p2) {
+    void* pMem = Layout::AllocMemory(sizeof(T));
 
-#pragma cplusplus on
-class VChild {
-public:
-    virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14();
-    virtual void s18(); virtual void s1C();
-    virtual void *s20(const void *);
-    virtual void s24(const void *, int);
-    virtual void s28(); virtual void s2C(); virtual void s30(); virtual void s34();
-    virtual void s38(); virtual void s3C(); virtual void s40(); virtual void s44();
-    virtual void s48(); virtual void s4C(); virtual void s50(); virtual void s54();
-    virtual void s58(const void *, int, int);
-};
-#pragma cplusplus off
-unsigned int GetMaterial__Q36nw4hbm3lyt4PaneCFv(void* self);
-#pragma cplusplus on
-class ChildA {
-public:
-    virtual void s08();
-    virtual void s0C();
-    virtual void s10(int);
-    virtual void s14(int);
-};
-class ChildB {
-public:
-    virtual void s08();
-    virtual void s0C();
-    virtual void s10();
-    virtual void s14();
-    virtual void s18();
-    virtual void s1C(int);
-};
-class ParentA {
-public:
-    virtual void s08();
-    virtual void s0C();
-    virtual void s10();
-    virtual void s14();
-    virtual void s18();
-};
-class ParentB {
-public:
-    virtual void s08();
-    virtual void s0C();
-    virtual void s10();
-    virtual void s14();
-    virtual void s18();
-    virtual void s1C();
-    virtual void s20();
-};
-class ParentC {
-public:
-    virtual void s08();
-    virtual void s0C();
-    virtual void s10();
-    virtual void s14();
-    virtual void s18();
-    virtual void s1C();
-    virtual void s20();
-    virtual void s24();
-    virtual void s28();
-    virtual void s2C();
-    virtual void s30();
-    virtual void s34();
-    virtual void s38();
-    virtual void s3C();
-    virtual void s40();
-    virtual void s44();
-    virtual void s48();
-    virtual void s4C();
-    virtual void s50();
-    virtual void s54();
-    virtual void s58();
-    virtual void s5C();
-    virtual void s60();
-};
-extern "C" void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
+    if (pMem) {
+        return new (pMem) T(p1, p2);
+    } else {
+        return NULL;
+    }
+}
+} // unnamed namespace
 
-#pragma cplusplus on
-extern "C" void BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb(int arg, ChildA *object);
-#pragma cplusplus on
-extern "C" void Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo(char *self, int arg);
-extern "C" void fn_8044375C(char *self, char *other);
+namespace nw4hbm {
+namespace lyt {
 
-extern "C" void Animate__Q36nw4hbm3lyt4PaneFUl(char *self, unsigned int flags);
-#pragma cplusplus reset
+MEMAllocator* Layout::mspAllocator;
+} // namespace lyt
+} // namespace nw4hbm
+
+namespace {
+
+void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcessor) {
+    if (TextBox* pTextBox = ut::DynamicCast<TextBox*>(pPane)) {
+        pTextBox->SetTagProcessor(pTagProcessor);
+    }
+
+    for (PaneList::Iterator it = pPane->GetChildList().GetBeginIter(); it != pPane->GetChildList().GetEndIter(); ++it) {
+        SetTagProcessorImpl(&(*it), pTagProcessor);
+    }
+}
+
+} // anonymous namespace
+
+namespace nw4hbm {
+namespace lyt {
+
+Layout::Layout() :
+    mpRootPane(NULL),
+    mpGroupContainer(NULL),
+    mLayoutSize(0.0f, 0.0f),
+    mOriginType(0) {}
+
+Layout::~Layout() {
+    if (mpGroupContainer) {
+        mpGroupContainer->~GroupContainer();
+        FreeMemory(mpGroupContainer);
+    }
+
+    if (mpRootPane && !mpRootPane->IsUserAllocated()) {
+        mpRootPane->~Pane();
+        FreeMemory(mpRootPane);
+    }
+
+    for (AnimTransformList::Iterator it = mAnimTransList.GetBeginIter(); it != mAnimTransList.GetEndIter();) {
+        AnimTransformList::Iterator currIt = it++;
+
+        mAnimTransList.Erase(currIt);
+        currIt->~AnimTransform();
+        FreeMemory(&*currIt);
+    }
+}
+
+bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
+    NW4HBMAssertPointerNonnull_Line(mspAllocator, 171);
+    NW4HBMAssertPointerNonnull_Line(lytResBuf, 172);
+
+    const res::BinaryFileHeader* fileHead = static_cast<const res::BinaryFileHeader*>(lytResBuf);
+
+    if (!detail::TestFileHeader(*fileHead, res::FILE_HEADER_SIGNATURE_LAYOUT)) {
+        return false;
+    }
+
+    if (fileHead->version != 8) {
+        NW4HBMPanicMessage_Line(187, "Version check faild ('%d.%d' must be '%d.%d').", (fileHead->version >> 8) & 0xFF,
+                                fileHead->version & 0xFF, 0, 8);
+    }
+
+    ResBlockSet resBlockSet = {};
+    resBlockSet.pResAccessor = pResAcsr;
+
+    Pane* pParentPane = NULL;
+    Pane* pLastPane = NULL;
+    bool bReadRootGroup = false;
+    int groupNestLevel = 0;
+    void* dataPtr = CONVERT_OFFSET_TO_PTR(void, lytResBuf, fileHead->headerSize);
+
+    for (int i = 0; i < fileHead->dataBlocks; i++) {
+        res::DataBlockHeader* pDataBlockHead = static_cast<res::DataBlockHeader*>(dataPtr);
+
+        switch (detail::GetSignatureInt(pDataBlockHead->kind)) {
+            case 'lyt1': {
+                res::Layout* pResLyt = static_cast<res::Layout*>(dataPtr);
+
+                mOriginType = pResLyt->originType != 0; // ?
+                mLayoutSize = pResLyt->layoutSize;
+            }
+
+            break;
+
+            case 'txl1':
+                resBlockSet.pTextureList = static_cast<res::TextureList*>(dataPtr);
+                break;
+
+            case 'fnl1':
+                resBlockSet.pFontList = static_cast<res::FontList*>(dataPtr);
+                break;
+
+            case 'mat1':
+                resBlockSet.pMaterialList = static_cast<res::MaterialList*>(dataPtr);
+                break;
+
+            case 'pan1':
+            case 'bnd1':
+            case 'pic1':
+            case 'txt1':
+            case 'wnd1':
+                if (Pane* pPane = BuildPaneObj(detail::GetSignatureInt(pDataBlockHead->kind), dataPtr, resBlockSet)) {
+                    if (!mpRootPane) {
+                        mpRootPane = pPane;
+                    }
+
+                    if (pParentPane) {
+                        pParentPane->AppendChild(pPane);
+                    }
+
+                    pLastPane = pPane;
+                }
+
+                break;
+
+            case 'pas1': // pane start?
+                NW4HBMAssertPointerNonnull_Line(pLastPane, 249);
+                pParentPane = pLastPane;
+                break;
+
+            case 'pae1': // pane end?
+                pLastPane = pParentPane;
+                pParentPane = pLastPane->GetParent();
+                break;
+
+            case 'grp1':
+                if (!bReadRootGroup) {
+                    bReadRootGroup = true;
+                    mpGroupContainer = CreateObject<GroupContainer>();
+                } else if (mpGroupContainer && groupNestLevel == 1) {
+                    if (Group* pGroup =
+                            CreateObject<Group>(reinterpret_cast<const res::Group*>(pDataBlockHead), mpRootPane)) {
+                        mpGroupContainer->AppendGroup(pGroup);
+                    }
+                }
+                break;
+
+            case 'grs1': // group start?
+                groupNestLevel++;
+                break;
+
+            case 'gre1': // group end?
+                groupNestLevel--;
+                break;
+        }
+
+        dataPtr = CONVERT_OFFSET_TO_PTR(void, dataPtr, pDataBlockHead->size);
+    }
+
+    return true;
+}
+
+AnimTransform* Layout::CreateAnimTransform(const void* anmResBuf, ResourceAccessor* pResAcsr) {
+    NW4HBMAssertPointerNonnull_Line(mspAllocator, 295);
+    NW4HBMAssertPointerNonnull_Line(anmResBuf, 296);
+
+    const res::BinaryFileHeader* pFileHead = static_cast<const res::BinaryFileHeader*>(anmResBuf);
+
+    if (!detail::TestFileHeader(*pFileHead)) {
+        return NULL;
+    }
+
+    if (pFileHead->version != 8) {
+        NW4HBMPanicMessage_Line(311, "Version check faild ('%d.%d' must be '%d.%d').", (pFileHead->version >> 8) & 0xFF,
+                                pFileHead->version & 0xFF, 0, 8);
+    }
+
+    const res::AnimationBlock* pInfoBlock = NULL;
+    const res::DataBlockHeader* pDataBlockHead =
+        detail::ConvertOffsToPtr<res::DataBlockHeader>(pFileHead, pFileHead->headerSize);
+
+    AnimTransform* ret = NULL;
+
+    for (int i = 0; i < pFileHead->dataBlocks; i++) {
+        switch (detail::GetSignatureInt(pDataBlockHead->kind)) {
+            case 'pai1': // painting? idk
+                NW4HBMAssert_Line(ret == 0, 321);
+
+                switch (detail::GetSignatureInt(pFileHead->signature)) {
+                    case 'RLAN':
+                    case res::AnimationInfo::ANIM_INFO_PANE_PAIN_SRT:
+                    case res::AnimationInfo::ANIM_INFO_PANE_VISIBILITY:
+                    case res::AnimationInfo::ANIM_INFO_PANE_VERTEX_COLOR:
+                    case res::AnimationInfo::ANIM_INFO_MATERIAL_COLOR:
+                    case res::AnimationInfo::ANIM_INFO_MATERIAL_TEXTURE_SRT:
+                    case res::AnimationInfo::ANIM_INFO_MATERIAL_TEXTURE_PATTERN:
+                        if (AnimTransformBasic* pAnimTrans = CreateObject<AnimTransformBasic>()) {
+                            pInfoBlock = reinterpret_cast<const res::AnimationBlock*>(pDataBlockHead);
+
+                            pAnimTrans->SetResource(pInfoBlock, pResAcsr);
+                            ret = pAnimTrans;
+                        }
+                }
+
+                if (ret) {
+                    mAnimTransList.PushBack(ret);
+                }
+        }
+
+        pDataBlockHead = detail::ConvertOffsToPtr<res::DataBlockHeader>(pDataBlockHead, pDataBlockHead->size);
+    }
+
+    return ret;
+}
+
+void Layout::BindAnimation(AnimTransform* pAnimTrans) {
+    if (mpRootPane) {
+        mpRootPane->BindAnimation(pAnimTrans, true);
+    }
+}
+
+void Layout::UnbindAnimation(AnimTransform* pAnimTrans) {
+    if (mpRootPane) {
+        mpRootPane->UnbindAnimation(pAnimTrans, true);
+    }
+}
+
+void Layout::UnbindAllAnimation() { UnbindAnimation(NULL); }
+
+void Layout::SetAnimationEnable(AnimTransform* pAnimTrans, bool bEnable) {
+    if (mpRootPane) {
+        mpRootPane->SetAnimationEnable(pAnimTrans, bEnable, true);
+    }
+}
+
+void Layout::CalculateMtx(const DrawInfo& drawInfo) {
+    if (mpRootPane) {
+        mpRootPane->CalculateMtx(drawInfo);
+    }
+}
+
+void Layout::Draw(const DrawInfo& drawInfo) {
+    if (mpRootPane) {
+        mpRootPane->Draw(drawInfo);
+    }
+}
+
+void Layout::Animate(u32 option) {
+    if (mpRootPane) {
+        mpRootPane->Animate(option);
+    }
+}
+
+const ut::Rect Layout::GetLayoutRect() const {
+    if (mOriginType == 1) {
+        return ut::Rect(-mLayoutSize.width / 2.0f, mLayoutSize.height / 2.0f, mLayoutSize.width / 2.0f,
+                        -mLayoutSize.height / 2.0f);
+    } else {
+        return ut::Rect(0.0f, 0.0f, mLayoutSize.width, mLayoutSize.height);
+    }
+}
+
+void Layout::SetTagProcessor(ut::TagProcessorBase<wchar_t>* pTagProcessor) {
+    SetTagProcessorImpl(mpRootPane, pTagProcessor);
+}
+
+Pane* Layout::BuildPaneObj(s32 kind, const void* dataPtr, const ResBlockSet& resBlockSet) {
+    Pane* pPane;
+
+    switch (kind) {
+        case res::OBJECT_SIGNATURE_PANE: {
+            const res::Pane* pResPane = static_cast<const res::Pane*>(dataPtr);
+
+            pPane = CreateObject<Pane>(pResPane);
+            break;
+        }
+
+        case res::OBJECT_SIGNATURE_PICTURE: {
+            const res::Picture* pResPic = static_cast<const res::Picture*>(dataPtr);
+
+            pPane = CreateObject<Picture>(pResPic, resBlockSet);
+            break;
+        }
+
+        case res::OBJECT_SIGNATURE_TEXT_BOX: {
+            // block?
+            const res::TextBox* pBlock = static_cast<const res::TextBox*>(dataPtr);
+
+            pPane = CreateObject<TextBox>(pBlock, resBlockSet);
+            break;
+        }
+
+        case res::OBJECT_SIGNATURE_WINDOW: {
+            // block?
+            const res::Window* pBlock = static_cast<const res::Window*>(dataPtr);
+
+            pPane = CreateObject<Window>(pBlock, resBlockSet);
+            break;
+        }
+
+        case res::OBJECT_SIGNATURE_BOUNDING: {
+            const res::Bounding* pResBounding = static_cast<const res::Bounding*>(dataPtr);
+
+            pPane = CreateObject<Bounding>(pResBounding, resBlockSet);
+            break;
+        }
+
+        default:
+            NW4HBMPanicMessage_Line(503, "unknown data type");
+            pPane = NULL;
+            break;
+    }
+
+    return pPane;
+}
+
+} // namespace lyt
+} // namespace nw4hbm

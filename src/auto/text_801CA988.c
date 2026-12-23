@@ -4,7 +4,7 @@
 extern const char lbl_80472BDD[];
 extern int lbl_80555F58;
 extern char *fn_801CB904(int, int);
-extern int strcasecmp(const char *, const char *);
+extern int stricmp(const char *, const char *);
 extern int atoi(const char *);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -13,7 +13,7 @@ void fn_801CA988(int a, unsigned char **cursor)
     const char *name = fn_801CB904(0, lbl_80555F58);
     unsigned short v = 0;
 
-    if (strcasecmp(name, lbl_80472BDD + 0xb9) == 0) {
+    if (stricmp(name, lbl_80472BDD + 0xb9) == 0) {
         v = 0;
     } else {
         v = (unsigned char)atoi(name);

@@ -1,358 +1,491 @@
-#pragma cplusplus off
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
+#include "revolution/hbm/nw4hbm/ut/TextWriterBase.h"
 
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+#include "revolution/hbm/nw4hbm/ut/CharWriter.h"
+#include "revolution/hbm/nw4hbm/ut/inlines.h"
 
-// Positions consumed or produced by the text writer's layout pass, in the
-// original's member order (float members scaled from int sizes).
-typedef struct Nw4rTextPos {
-    int field_0x00;
-    int field_0x04;
-    float x;
-    int field_0x0c;
-    int field_0x10;
-    int field_0x14;
-    int field_0x18;
-    int field_0x1c;
-    int field_0x20;
-    float scaleX;
-    float scaleY;
-    float lineHeight;
-    int field_0x34;
-    int field_0x38;
-    int field_0x3c;
-    int field_0x40;
-    int field_0x44;
-    void *layout;
-} Nw4rTextPos;
+#include "revolution/hbm/nw4hbm/ut/Font.h"
 
-extern char lbl_804D4850[];
+#include "decomp.h"
+#include "revolution/hbm/nw4hbm/db.h"
 
-typedef struct LinkNode {
-    struct LinkNode *next;
-    struct LinkNode *prev;
-} LinkNode;
-extern void *fn_8044A414(void *p, int flag);
-extern void __dl__FPv(void *p);
-extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-extern void fn_8044A89C(void* p, void* a, unsigned short index);
-typedef struct { unsigned char r, g, b; } Rgb3;
-typedef struct { unsigned char r, g, b, a; } Rgba4;
-typedef struct { Rgba4 c0; Rgba4 c1; } Rgba4Pair;
-int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs(void* p, unsigned long sig, unsigned short version, unsigned short count);
+namespace nw4hbm {
+namespace ut {
 
-typedef struct { float angle, value; } TrigEntry;
-extern TrigEntry lbl_804D3520[];
-extern float lbl_80495E40[];
-extern float lbl_80495E44[];
+template <typename charT> u32 TextWriterBase<charT>::mFormatBufferSize = 0x100;
+template <typename charT> charT* TextWriterBase<charT>::mFormatBuffer;
+template <typename charT> TagProcessorBase<charT> TextWriterBase<charT>::mDefaultTagProcessor;
 
-unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+template <typename charT>
+TextWriterBase<charT>::TextWriterBase() :
+    mCharSpace(0.0f),
+    mLineSpace(0.0f),
+    mTabWidth(4),
+    mDrawFlag(0),
+    mTagProcessor(&mDefaultTagProcessor) {}
 
-unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+template <typename charT> TextWriterBase<charT>::~TextWriterBase() {}
 
-unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
+template <typename charT> void TextWriterBase<charT>::SetLineHeight(f32 lineHeight) {
+    const Font* font = GetFont();
+    int linefeed = font ? font->GetLineFeed() : 0;
 
-extern float lbl_80495E90;
-extern int lbl_8055426C[];
-void fn_804482DC(void*);
-void* fn_8044B204(char* p);
-extern void fn_8044979C(void*, float, float);
-extern void fn_804497A8(void*, float);
-extern float fn_804497D8(void*);
-extern float fn_8044B354(const void*);
-extern unsigned char fn_80449650(unsigned char*);
-extern float fn_80449658(void*);
-extern float fn_80449444(const void*);
-extern int fn_80448550(void*);
-extern unsigned int fn_8044B36C(const void*);
-extern void fn_804452F4(void*, void*);
-extern float fn_8044B2B8(void*);
-extern char lbl_804D3388[];
-extern float lbl_80495E10;
-
-unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(unsigned char **pp);
-
-void *fn_80448508(void *p, int flag);
-
-void fn_80448548(void* p, unsigned long v);
-
-int fn_80448550(void* self);
-
-void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b);
-
-float fn_80449444(const void *self);
-
-float fn_8044944C(const void *self);
-
-#pragma cplusplus on
-#pragma sdata2_threshold 0
-extern "C" void fn_80449454(void *self, float x, float y);
-#pragma sdata2_threshold 8
-
-extern "C" float fn_80449524(void *self);
-#pragma cplusplus on
-extern "C" float fn_80449588(void *self);
-#pragma cplusplus reset
-extern "C" float fn_804495EC(void *self);
-#pragma cplusplus reset
-unsigned char fn_80449650(unsigned char *p);
-
-float fn_80449658(void* self);
-
-void fn_8044979C(void* p, float a, float b);
-
-void fn_804497A8(void* p, float a);
-
-void fn_804497B0(void* p, float a);
-
-void fn_804497B8(void* p, float v);
-
-void fn_804497C8(void* p, float v);
-
-float fn_804497D8(void* p);
-
-float fn_804497E0(const void *self);
-
-#pragma cplusplus on
-extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(void *self, int encoding);
-#pragma cplusplus reset
-void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *self, int flag);
-
-LinkNode *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(int *count, LinkNode **it);
-
-LinkNode *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(int *count, LinkNode **it, LinkNode *node);
-
-void fn_80449F6C(void *self, unsigned short value);
-
-void fn_80449F84(TRKNodeList *list, void *data);
-
-void fn_80449FF4(TRKNodeList *list, void *data);
-
-void* fn_8044A060(void* self, void* base);
-
-void *fn_8044A080(void *self, int index);
-
-extern void* fn_8044A3D0(void*);
-extern char lbl_804D4668[];
-void* fn_8044A0CC(void** p);
-
-void *fn_8044A108(void *p, int flag);
-
-void *fn_8044A2A4(void *p);
-
-extern char lbl_804D47B0[];
-extern char lbl_804D4758[];
-typedef struct { unsigned int words[3]; } FontDefaults;
-extern FontDefaults lbl_804D4748;
-void *fn_8044A3D0(void *p);
-
-void *fn_8044A414(void *p, int flag);
-
-void fn_8044A454(void* p, void* a, void* b);
-
-unsigned char fn_8044A460(void* p);
-
-unsigned char fn_8044A46C(void *p);
-
-unsigned char fn_8044A478(void *p);
-
-int fn_8044A484(void *p);
-
-int fn_8044A498(void* p);
-
-unsigned char fn_8044A4AC(void* p);
-
-unsigned char fn_8044A4BC(void* p);
-
-unsigned char fn_8044A4CC(void *self);
-
-int fn_8044A4DC(void);
-
-unsigned short fn_8044A4E4(void *p);
-
-int fn_8044A4F4(void *p);
-
-unsigned int fn_8044A504(void* p);
-
-unsigned char fn_8044A51C(char* p, volatile unsigned char* c);
-
-unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-int fn_8044A53C(void* p, unsigned short code);
-
-void fn_8044A5D4(void *self, unsigned char value);
-
-signed char fn_8044A5E0(void *self);
-
-Rgb3 fn_8044A62C(void *self, unsigned short code);
-
-void fn_8044A718(void *self, void *a, unsigned short code);
-
-unsigned char fn_8044A7BC(void *self);
-
-unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-
-void fn_8044A9A0(void** p);
-
-void *fn_8044A9B0(void *self, int deleting);
-
-extern float fn_8044B170(void *);
-extern int fn_8044B1FC(char *);
-/* Retail pools this TU's double constants in .rodata (lbl_80495E88,
- * lbl_80495E98): the original unit's first conversion sat under
- * sdata2_threshold 0, and MWCC places a pooled constant where it first uses it. */
-#pragma sdata2_threshold 0
-#pragma push
-#pragma optimization_level 3
-#pragma dont_inline on
-#pragma fp_contract off
-extern const double lbl_80495E88;
-int fn_8044A9F0(int unused, int cmd, float *args);
-#pragma pop
-extern double __fsel(double, double, double);
-#pragma cplusplus on
-extern double __fsel(double, double, double);
-#pragma dont_inline on
-#pragma fp_contract off
-extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args);
-#pragma fp_contract reset
-#pragma dont_inline reset
-#pragma cplusplus reset
-extern char lbl_804D4808[];
-void fn_8044AD88(void** p);
-
-void *fn_8044AD98(void *self, int deleting);
-
-#pragma cplusplus on
-#pragma dont_inline on
-#pragma fp_contract off
-#ifdef __MWERKS__
-extern "C" float fn_8044B170(void *self)
-#else
-float fn_8044B170(void *self)
-#endif
-{
-    class Dimensions {
-    public:
-        virtual void unk_8() = 0;
-        virtual void unk_c() = 0;
-        virtual void unk_10() = 0;
-        virtual void unk_14() = 0;
-        virtual void unk_18() = 0;
-        virtual void unk_1c() = 0;
-        virtual void unk_20() = 0;
-        virtual void unk_24() = 0;
-        virtual void unk_28() = 0;
-        virtual void unk_2c() = 0;
-        virtual void unk_30() = 0;
-        virtual int height() = 0;
-    };
-    Dimensions *object = (Dimensions *)fn_80448550(self);
-    int height = object ? object->height() : 0;
-    float scale = fn_8044944C(self);
-    return *(float *)((char *)self + 0x50) + (float)height * scale;
-}
-#pragma fp_contract reset
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma fp_contract off
-#ifdef __MWERKS__
-extern "C" float fn_8044B2B8(void *self)
-#else
-float fn_8044B2B8(void *self)
-#endif
-{
-    class Dimensions {
-    public:
-        virtual void unk_8() = 0;
-        virtual void unk_c() = 0;
-        virtual void unk_10() = 0;
-        virtual void unk_14() = 0;
-        virtual void unk_18() = 0;
-        virtual void unk_1c() = 0;
-        virtual void unk_20() = 0;
-        virtual void unk_24() = 0;
-        virtual void unk_28() = 0;
-        virtual void unk_2c() = 0;
-        virtual void unk_30() = 0;
-        virtual int height() = 0;
-    };
-    Dimensions *object = (Dimensions *)fn_80448550(self);
-    int height = object ? object->height() : 0;
-    float scale = fn_8044944C(self);
-    return *(float *)((char *)self + 0x50) + height * scale;
-}
-#pragma fp_contract reset
-#pragma dont_inline reset
-#pragma sdata2_threshold 8
-#pragma cplusplus reset
-int fn_8044B1FC(char* p) {
-    return *(int*)(p + 0x54);
+    mLineSpace = lineHeight - linefeed * GetScaleV();
 }
 
-void* fn_8044B204(char* p)
-{
-    fn_804482DC(p);
-    *(float*)(p + 0x4c) = lbl_80495E90;
-    *(float*)(p + 0x50) = lbl_80495E90;
-    *(int*)(p + 0x54) = 4;
-    *(int*)(p + 0x58) = 0;
-    *(int**)(p + 0x5c) = lbl_8055426C;
-    return p;
+template <typename charT> f32 TextWriterBase<charT>::GetLineHeight() const {
+    NW4HBMAssertPointerValid_Line(this, 241);
+    const Font* font = GetFont();
+    int linefeed = font ? font->GetLineFeed() : 0;
+
+    return mLineSpace + linefeed * GetScaleV();
 }
 
-extern void *fn_80448508(void *p, int flag);
-extern void __dl__FPv(void *p);
-#pragma dont_inline on
-void *fn_8044B260(void *p, int flag)
-{
-    if (p != 0) {
-        fn_80448508(p, 0);
-        if (flag > 0) {
-            __dl__FPv(p);
+template <typename charT> void TextWriterBase<charT>::SetLineSpace(f32 lineSpace) {
+    NW4HBMAssertPointerValid_Line(this, 261);
+    mLineSpace = lineSpace;
+}
+
+template <typename charT> void TextWriterBase<charT>::SetCharSpace(f32 charSpace) {
+    NW4HBMAssertPointerValid_Line(this, 278);
+    mCharSpace = charSpace;
+}
+
+template <typename charT> f32 TextWriterBase<charT>::GetLineSpace() const { return mLineSpace; }
+
+template <typename charT> f32 TextWriterBase<charT>::GetCharSpace() const {
+    NW4HBMAssertPointerValid_Line(this, 312);
+    return mCharSpace;
+}
+
+template <typename charT> void TextWriterBase<charT>::SetTabWidth(int tabWidth) { mTabWidth = tabWidth; }
+
+template <typename charT> int TextWriterBase<charT>::GetTabWidth() const {
+    NW4HBMAssertPointerValid_Line(this, 346);
+    return mTabWidth;
+}
+
+template <typename charT> void TextWriterBase<charT>::SetDrawFlag(u32 flags) { mDrawFlag = flags; }
+
+template <typename charT> u32 TextWriterBase<charT>::GetDrawFlag() const { return mDrawFlag; }
+
+template <typename charT> void TextWriterBase<charT>::SetTagProcessor(TagProcessorBase<charT>* tagProcessor) {
+    NW4HBMAssertPointerValid_Line(this, 114);
+    NW4HBMAssertPointerValid_Line(tagProcessor, 115);
+    mTagProcessor = tagProcessor;
+}
+
+template <typename charT> void TextWriterBase<charT>::ResetTagProcessor() { mTagProcessor = &mDefaultTagProcessor; }
+
+template <typename charT> TagProcessorBase<charT>& TextWriterBase<charT>::GetTagProcessor() const {
+    NW4HBMAssertPointerValid_Line(this, 151);
+    return *mTagProcessor;
+}
+
+template <typename charT> f32 TextWriterBase<charT>::CalcFormatStringWidth(const charT* format, ...) const {
+    Rect rect;
+    va_list vargs;
+
+    va_start(vargs, format);
+    CalcVStringRect(&rect, format, vargs);
+    va_end(vargs);
+
+    return rect.GetWidth();
+}
+
+template <typename charT> f32 TextWriterBase<charT>::CalcFormatStringHeight(const charT* format, ...) const {
+    Rect rect;
+    va_list vargs;
+
+    va_start(vargs, format);
+    CalcVStringRect(&rect, format, vargs);
+    va_end(vargs);
+
+    return rect.GetHeight();
+}
+
+template <typename charT>
+void TextWriterBase<charT>::CalcFormatStringRect(Rect* pRect, const charT* format, ...) const {
+    va_list vargs;
+
+    va_start(vargs, format);
+    CalcVStringRect(pRect, format, vargs);
+    va_end(vargs);
+}
+
+template <typename charT>
+f32 TextWriterBase<charT>::AdjustCursor(float* xOrigin, float* yOrigin, const charT* str, int length) {
+    f32 textWidth = 0.0f;
+    f32 textHeight = 0.0f;
+
+    if (!IsDrawFlagSet(0x333, 0x300) && !IsDrawFlagSet(0x333, 0x0)) {
+        Rect textRect;
+
+        CalcStringRect(&textRect, str, length);
+        textWidth = textRect.left + textRect.right;
+        textHeight = textRect.top + textRect.bottom;
+    }
+
+    if (IsDrawFlagSet(0x30, 0x10)) {
+        *xOrigin -= textWidth / 2.0f;
+    } else if (IsDrawFlagSet(0x30, 0x20)) {
+        *xOrigin -= textWidth;
+    }
+
+    if (IsDrawFlagSet(0x300, 0x100)) {
+        *yOrigin -= textHeight / 2.0f;
+    } else if (IsDrawFlagSet(0x300, 0x200)) {
+        *yOrigin -= textHeight;
+    }
+
+    if (IsDrawFlagSet(0x3, 0x1)) {
+        f32 width = CalcLineWidth(str, length);
+        f32 offset = (textWidth - width) / 2.0f;
+        SetCursorX(*xOrigin + offset);
+    } else if (IsDrawFlagSet(0x3, 0x2)) {
+        f32 width = CalcLineWidth(str, length);
+        f32 offset = textWidth - width;
+        SetCursorX(*xOrigin + offset);
+    } else {
+        SetCursorX(*xOrigin);
+    }
+
+    if (IsDrawFlagSet(0x300, 0x300)) {
+        SetCursorY(*yOrigin);
+    } else {
+        SetCursorY(*yOrigin + GetFontAscent());
+    }
+
+    return textWidth;
+}
+
+template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str, int length) {
+    NW4HBMAssertPointerValid_Line(this, 1055);
+    NW4HBMAssertPointerValid_Line(str, 1056);
+    NW4HBMAssertPointerValid_Line(GetFont(), 1057);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 1058);
+    f32 xOrigin = GetCursorX();
+    f32 yOrigin = GetCursorY();
+    f32 orgCursorX = xOrigin;
+    f32 orgCursorY = yOrigin;
+    f32 xCursorAdj = 0.0f;
+    f32 yCursorAdj = 0.0f;
+    f32 textWidth = 0.0f;
+    bool bCharSpace = false;
+
+    textWidth = AdjustCursor(&xOrigin, &yOrigin, str, length);
+    xCursorAdj = orgCursorX - GetCursorX();
+    yCursorAdj = orgCursorY - GetCursorY();
+
+    PrintContext<charT> context = {this, str, xOrigin, yOrigin, 0};
+    CharStrmReader reader = GetFont()->GetCharStrmReader();
+    reader.Set(str);
+
+    u16 code = reader.Next();
+
+    while (static_cast<const charT*>(reader.GetCurrentPos()) - str <= length) {
+        if (code < ' ') { // C0 control characters under space
+            context.str = static_cast<const charT*>(reader.GetCurrentPos());
+            context.flags = 0;
+            context.flags |= (bCharSpace ? 0 : 1);
+
+            Operation operation = mTagProcessor->Process(code, &context);
+
+            if (operation == OPERATION_NEXT_LINE) {
+                NW4HBMAssertPointerValid_Line(context.str, 1097);
+
+                if (IsDrawFlagSet(0x3, 0x1)) {
+                    int remain = length - (context.str - str);
+                    f32 width = CalcLineWidth(context.str, remain);
+                    f32 offset = (textWidth - width) / 2.0f;
+
+                    SetCursorX(context.xOrigin + offset);
+                } else if (IsDrawFlagSet(0x3, 0x2)) {
+                    int remain = length - (context.str - str);
+                    f32 width = CalcLineWidth(context.str, remain);
+                    f32 offset = textWidth - width;
+
+                    SetCursorX(context.xOrigin + offset);
+                } else {
+                    f32 width = GetCursorX() - context.xOrigin;
+
+                    textWidth = Max(textWidth, width);
+                    SetCursorX(context.xOrigin);
+                }
+                bCharSpace = false;
+            } else if (operation == OPERATION_NO_CHAR_SPACE) {
+                bCharSpace = false;
+            } else if (operation == OPERATION_CHAR_SPACE) {
+                bCharSpace = true;
+            } else if (operation == OPERATION_END_DRAW) {
+                break;
+            }
+
+            NW4HBMAssertPointerValid_Line(context.str, 1137);
+            reader.Set(context.str);
+        } else {
+            f32 baseY = GetCursorY();
+
+            if (bCharSpace) {
+                MoveCursorX(GetCharSpace());
+            }
+
+            bCharSpace = true;
+
+            {
+                const Font* pFont = GetFont();
+                f32 adj = -pFont->GetBaselinePos() * GetScaleV();
+
+                MoveCursorY(adj);
+            }
+
+            CharWriter::Print(code);
+            SetCursorY(baseY);
+        }
+
+        code = reader.Next();
+    }
+
+    if (IsDrawFlagSet(0x300, 0x100) || IsDrawFlagSet(0x300, 0x200)) {
+        SetCursorY(orgCursorY);
+    } else {
+        MoveCursorY(yCursorAdj);
+    }
+
+    return textWidth;
+}
+
+template <typename charT> void TextWriterBase<charT>::CalcStringRectImpl(Rect* pRect, const charT* str, int length) {
+    NW4HBMAssertPointerValid_Line(this, 1010);
+    NW4HBMAssertPointerValid_Line(pRect, 1011);
+    NW4HBMAssertPointerValid_Line(str, 1012);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 1013);
+    int remain = length;
+    const charT* pos = str;
+
+    pRect->left = 0.0;
+    pRect->right = 0.0;
+    pRect->top = 0.0;
+    pRect->bottom = 0.0;
+
+    SetCursor(0.0f, 0.0f);
+
+    do {
+        Rect rect;
+        int read = CalcLineRectImpl(&rect, pos, remain);
+
+        pos += read;
+        remain -= read;
+
+        pRect->left = Min(pRect->left, rect.left);
+        pRect->top = Min(pRect->top, rect.top);
+        pRect->right = Max(pRect->right, rect.right);
+        pRect->bottom = Max(pRect->bottom, rect.bottom);
+    } while (remain > 0);
+}
+
+template <typename charT> int TextWriterBase<charT>::CalcLineRectImpl(Rect* pRect, const charT* str, int length) {
+    NW4HBMAssertPointerValid_Line(this, 893);
+    NW4HBMAssertPointerValid_Line(pRect, 894);
+    NW4HBMAssertPointerValid_Line(str, 895);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 896);
+    PrintContext<charT> context = {this, str, 0.0f, 0.0f, 0};
+
+    const Font* font = GetFont();
+    f32 x = 0.0f;
+    bool bCharSpace = false;
+
+    NW4HBMAssertPointerValid_Line(font, 902);
+    CharStrmReader reader = font->GetCharStrmReader();
+
+    pRect->left = 0.0f;
+    pRect->right = 0.0f;
+    pRect->top = Min(0.0f, GetLineHeight());
+    pRect->bottom = Max(0.0f, GetLineHeight());
+
+    reader.Set(str);
+
+    for (u16 code = reader.Next(); static_cast<const charT*>(reader.GetCurrentPos()) - str <= length;
+         code = reader.Next()) {
+        if (code < ' ') {
+            Operation operation;
+            Rect rect(x, 0.0f, 0.0f, 0.0f);
+
+            context.str = static_cast<const charT*>(reader.GetCurrentPos());
+            context.flags = 0;
+            context.flags |= (bCharSpace ? 0 : 1);
+
+            SetCursorX(x);
+
+            operation = mTagProcessor->CalcRect(&rect, code, &context);
+
+            NW4HBMAssertPointerValid_Line(context.str, 936);
+            reader.Set(context.str);
+
+            pRect->left = Min(pRect->left, rect.left);
+            pRect->top = Min(pRect->top, rect.top);
+            pRect->right = Max(pRect->right, rect.right);
+            pRect->bottom = Max(pRect->bottom, rect.bottom);
+
+            x = GetCursorX();
+
+            if (operation == OPERATION_END_DRAW) {
+                return length;
+            } else if (operation == OPERATION_NO_CHAR_SPACE) {
+                bCharSpace = false;
+            } else if (operation == OPERATION_CHAR_SPACE) {
+                bCharSpace = true;
+            } else if (operation == OPERATION_NEXT_LINE) {
+                break;
+            }
+        } else {
+            if (bCharSpace) {
+                x += GetCharSpace();
+            }
+
+            bCharSpace = true;
+
+            if (IsWidthFixed()) {
+                x += GetFixedWidth();
+            } else {
+                x += GetFont()->GetCharWidth(code) * GetScaleH();
+            }
+
+            pRect->left = Min(pRect->left, x);
+            pRect->right = Max(pRect->right, x);
         }
     }
-    return p;
+
+    return static_cast<const charT*>(reader.GetCurrentPos()) - str;
 }
 
-void fn_8044B344(void *self, float value)
-{
-    *(float *)((char *)self + 0x50) = value;
+template <typename charT> f32 TextWriterBase<charT>::CalcLineWidth(const charT* str, int length) {
+    NW4HBMAssertPointerValid_Line(this, 861);
+    NW4HBMAssertPointerValid_Line(str, 862);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 863);
+    Rect rect;
+    TextWriterBase<charT> myCopy(*this);
+
+    myCopy.SetCursor(0.0f, 0.0f);
+    myCopy.CalcLineRectImpl(&rect, str, length);
+    return rect.GetWidth();
 }
 
-#pragma dont_inline reset
+template <typename charT> charT* TextWriterBase<charT>::GetBuffer() { return mFormatBuffer; }
 
-void fn_8044B34C(void* p, float v)
-{
-    *(float*)((char*)p + 0x4c) = v;
+template <typename charT> u32 TextWriterBase<charT>::GetBufferSize() { return mFormatBufferSize; }
+
+template <typename charT> charT* TextWriterBase<charT>::SetBuffer(u32 size) {
+    NW4HBMAssertHeaderMinimumValue(size, 1);
+    charT* oldBuffer = mFormatBuffer;
+
+    mFormatBuffer = NULL;
+    mFormatBufferSize = size;
+
+    return oldBuffer;
 }
 
-float fn_8044B354(const void *p)
-{
-    return *(const float *)((const char *)p + 0x4c);
+template <typename charT> charT* TextWriterBase<charT>::SetBuffer(charT* buffer, u32 size) {
+    NW4HBMAssertPointerValid(buffer);
+    NW4HBMAssertHeaderMinimumValue(size, 1);
+    charT* oldBuffer = mFormatBuffer;
+
+    mFormatBuffer = buffer;
+    mFormatBufferSize = size;
+
+    return oldBuffer;
 }
 
-int fn_8044B35C(char* p) {
-    return *(int*)(p + 0x54);
+template <typename charT> f32 TextWriterBase<charT>::Print(const charT* str) {
+    NW4HBMAssertPointerValid_Line(this, 733);
+    NW4HBMAssertPointerValid_Line(str, 734);
+    return Print(str, StrLen(str));
 }
 
-void fn_8044B364(void *self, unsigned int value)
-{
-    *(unsigned int *)((char *)self + 0x5c) = value;
+template <typename charT> f32 TextWriterBase<charT>::Print(const charT* str, int length) {
+    NW4HBMAssertPointerValid_Line(this, 705);
+    NW4HBMAssertPointerValid_Line(str, 706);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 707);
+    TextWriterBase<charT> myCopy(*this);
+
+    f32 width = myCopy.PrintImpl(str, length);
+    SetCursor(myCopy.GetCursorX(), myCopy.GetCursorY());
+
+    return width;
 }
 
-unsigned int fn_8044B36C(const void *self)
-{
-    return *(const unsigned int *)((const char *)self + 0x5c);
+template <typename charT> f32 TextWriterBase<charT>::VPrintf(const charT* format, va_list args) {
+    NW4HBMAssertPointerValid_Line(this, 678);
+    NW4HBMAssertPointerValid_Line(format, 679);
+
+    charT* buffer = mFormatBuffer ? mFormatBuffer : static_cast<charT*>(__alloca(mFormatBufferSize));
+
+    int length = VSNPrintf(buffer, mFormatBufferSize, format, args);
+    f32 width = Print(buffer, length);
+    return width;
 }
 
+template <typename charT> f32 TextWriterBase<charT>::Printf(const charT* format, ...) {
+    NW4HBMAssertPointerValid_Line(this, 650);
+    NW4HBMAssertPointerValid_Line(format, 651);
+    va_list vargs;
+
+    va_start(vargs, format);
+    f32 width = VPrintf(format, vargs);
+    va_end(vargs);
+
+    return width;
+}
+
+template <typename charT> void TextWriterBase<charT>::CalcStringRect(Rect* pRect, const charT* str) const {
+    CalcStringRect(pRect, str, StrLen(str));
+}
+
+template <typename charT> void TextWriterBase<charT>::CalcStringRect(Rect* pRect, const charT* str, int length) const {
+    NW4HBMAssertPointerValid_Line(this, 548);
+    NW4HBMAssertPointerValid_Line(pRect, 549);
+    NW4HBMAssertPointerValid_Line(str, 550);
+    NW4HBMAssertHeaderMinimumValue_Line(length, 0, 551);
+    TextWriterBase<charT> myCopy(*this);
+
+    myCopy.CalcStringRectImpl(pRect, str, length);
+}
+
+template <typename charT> f32 TextWriterBase<charT>::CalcStringHeight(const charT* str) const {
+    return CalcStringHeight(str, StrLen(str));
+}
+
+template <typename charT> f32 TextWriterBase<charT>::CalcStringHeight(const charT* str, int length) const {
+    Rect rect;
+
+    CalcStringRect(&rect, str, length);
+    return rect.GetHeight();
+}
+
+template <typename charT> f32 TextWriterBase<charT>::CalcStringWidth(const charT* str) const {
+    return CalcStringWidth(str, StrLen(str));
+}
+
+template <typename charT> f32 TextWriterBase<charT>::CalcStringWidth(const charT* str, int length) const {
+    Rect rect;
+
+    CalcStringRect(&rect, str, length);
+    return rect.GetWidth();
+}
+
+template <typename charT>
+void TextWriterBase<charT>::CalcVStringRect(Rect* pRect, const charT* format, va_list args) const {
+    NW4HBMAssertPointerValid_Line(this, 0);
+    NW4HBMAssertPointerValid_Line(format, 0);
+    NW4HBMAssertPointerValid_Line(pRect, 0);
+    charT* buffer = mFormatBuffer ? mFormatBuffer : static_cast<charT*>(__alloca(mFormatBufferSize));
+
+    int length = VSNPrintf(buffer, mFormatBufferSize, format, args);
+    CalcStringRect(pRect, buffer, length);
+}
+
+template class TextWriterBase<char>;
+template class TextWriterBase<wchar_t>;
+
+
+} // namespace ut
+} // namespace nw4hbm

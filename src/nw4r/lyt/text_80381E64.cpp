@@ -5,7 +5,7 @@ int ARCOpenDir(void*, const char*, void*);
 int ARCReadDir(void*, void*);
 int ARCChangeDir(void*, const char*);
 int ARCCloseDir(void*);
-int strcasecmp(const char*, const char*);
+int stricmp(const char*, const char*);
 void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 }
 
@@ -31,7 +31,7 @@ extern "C" int fn_80381E64(void* arc, const char* name) {
             if (result == -1)
                 continue;
             break;
-        } else if (!strcasecmp(name, entry.name)) {
+        } else if (!stricmp(name, entry.name)) {
             result = entry.index;
             break;
         }

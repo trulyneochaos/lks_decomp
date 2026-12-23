@@ -1,357 +1,459 @@
-#pragma cplusplus off
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
-
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-// Positions consumed or produced by the text writer's layout pass, in the
-// original's member order (float members scaled from int sizes).
-typedef struct Nw4rTextPos {
-    int field_0x00;
-    int field_0x04;
-    float x;
-    int field_0x0c;
-    int field_0x10;
-    int field_0x14;
-    int field_0x18;
-    int field_0x1c;
-    int field_0x20;
-    float scaleX;
-    float scaleY;
-    float lineHeight;
-    int field_0x34;
-    int field_0x38;
-    int field_0x3c;
-    int field_0x40;
-    int field_0x44;
-    void *layout;
-} Nw4rTextPos;
-
-extern char lbl_804D4850[];
-
-typedef struct LinkNode {
-    struct LinkNode *next;
-    struct LinkNode *prev;
-} LinkNode;
-extern void *fn_8044A414(void *p, int flag);
-extern void __dl__FPv(void *p);
-extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-extern void fn_8044A89C(void* p, void* a, unsigned short index);
-typedef struct { unsigned char r, g, b; } Rgb3;
-typedef struct { unsigned char r, g, b, a; } Rgba4;
-typedef struct { Rgba4 c0; Rgba4 c1; } Rgba4Pair;
-int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs(void* p, unsigned long sig, unsigned short version, unsigned short count);
-
-typedef struct { float angle, value; } TrigEntry;
-extern TrigEntry lbl_804D3520[];
-extern float lbl_80495E40[];
-extern float lbl_80495E44[];
-typedef struct { float x, y, z, a, b, c, d, e, f, g; } ColorWheelHdr;
-typedef struct { float key, scale; } ColorWheelEntry;
-extern ColorWheelEntry lbl_804D4530[];
-
-unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
-
-unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
-
-unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(const unsigned char *volatile *cursor);
-
-extern float lbl_80495E90;
-extern int lbl_8055426C[];
-void fn_804482DC(void*);
-void* fn_8044B204(char* p);
-extern void fn_8044979C(void*, float, float);
-extern void fn_804497A8(void*, float);
-extern float fn_804497D8(void*);
-extern float fn_8044B354(const void*);
-extern unsigned char fn_80449650(unsigned char*);
-extern float fn_80449658(void*);
-extern float fn_80449444(const void*);
-extern int fn_80448550(void*);
-extern unsigned int fn_8044B36C(const void*);
-extern void fn_804452F4(void*, void*);
-extern float fn_8044B2B8(void*);
-extern char lbl_804D3388[];
-extern float lbl_80495E10;
-
-unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(unsigned char **pp);
-
-void *fn_80448508(void *p, int flag);
-
-void fn_80448548(void* p, unsigned long v);
-
-int fn_80448550(void* self);
-
-void fn_80448FD0(unsigned char *dst, unsigned char *a, unsigned char *b);
-
-float fn_80449444(const void *self);
-
-float fn_8044944C(const void *self);
-
-#pragma cplusplus on
-#pragma sdata2_threshold 0
-extern "C" void fn_80449454(void *self, float x, float y);
-#pragma sdata2_threshold 8
-
-extern "C" float fn_80449524(void *self);
-#pragma cplusplus on
-extern "C" float fn_80449588(void *self);
-#pragma cplusplus reset
-extern "C" float fn_804495EC(void *self);
-#pragma cplusplus reset
-unsigned char fn_80449650(unsigned char *p);
-
-float fn_80449658(void* self);
-
-void fn_8044979C(void* p, float a, float b);
-
-void fn_804497A8(void* p, float a);
-
-void fn_804497B0(void* p, float a);
-
-void fn_804497B8(void* p, float v);
-
-void fn_804497C8(void* p, float v);
-
-float fn_804497D8(void* p);
-
-float fn_804497E0(const void *self);
-
-#pragma cplusplus on
-extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(void *self, int encoding);
-#pragma cplusplus reset
-void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *self, int flag);
-
-LinkNode *Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(int *count, LinkNode **it);
-
-LinkNode *Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(int *count, LinkNode **it, LinkNode *node);
-
-void fn_80449F6C(void *self, unsigned short value);
-
-void fn_80449F84(TRKNodeList *list, void *data);
-
-void fn_80449FF4(TRKNodeList *list, void *data);
-
-void* fn_8044A060(void* self, void* base);
-
-void *fn_8044A080(void *self, int index);
-
-extern void* fn_8044A3D0(void*);
-extern char lbl_804D4668[];
-void* fn_8044A0CC(void** p);
-
-void *fn_8044A108(void *p, int flag);
-
-void *fn_8044A2A4(void *p);
-
-extern char lbl_804D47B0[];
-extern char lbl_804D4758[];
-typedef struct { unsigned int words[3]; } FontDefaults;
-extern FontDefaults lbl_804D4748;
-void *fn_8044A3D0(void *p);
-
-void *fn_8044A414(void *p, int flag);
-
-void fn_8044A454(void* p, void* a, void* b);
-
-unsigned char fn_8044A460(void* p);
-
-unsigned char fn_8044A46C(void *p);
-
-unsigned char fn_8044A478(void *p);
-
-int fn_8044A484(void *p);
-
-int fn_8044A498(void* p);
-
-unsigned char fn_8044A4AC(void* p);
-
-unsigned char fn_8044A4BC(void* p);
-
-unsigned char fn_8044A4CC(void *self);
-
-int fn_8044A4DC(void);
-
-unsigned short fn_8044A4E4(void *p);
-
-int fn_8044A4F4(void *p);
-
-unsigned int fn_8044A504(void* p);
-
-unsigned char fn_8044A51C(char* p, volatile unsigned char* c);
-
-unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-int fn_8044A53C(void* p, unsigned short code);
-
-void fn_8044A5D4(void *self, unsigned char value);
-
-signed char fn_8044A5E0(void *self);
-
-Rgb3 fn_8044A62C(void *self, unsigned short code);
-
-void fn_8044A718(void *self, void *a, unsigned short code);
-
-unsigned char fn_8044A7BC(void *self);
-
-unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-
-void fn_8044A9A0(void** p);
-
-void *fn_8044A9B0(void *self, int deleting);
-
-extern float fn_8044B170(void *);
-extern int fn_8044B1FC(char *);
-#pragma push
-#pragma optimization_level 3
-#pragma dont_inline on
-#pragma fp_contract off
-extern const double lbl_80495E88;
-int fn_8044A9F0(int unused, int cmd, float *args);
-#pragma pop
-extern double __fsel(double, double, double);
-#pragma cplusplus on
-extern double __fsel(double, double, double);
-#pragma dont_inline on
-#pragma fp_contract off
-extern "C" int fn_8044AB50(void *unused, float *out, int cmd, float *args);
-#pragma fp_contract reset
-#pragma dont_inline reset
-#pragma cplusplus reset
-extern char lbl_804D4808[];
-void fn_8044AD88(void** p);
-
-void *fn_8044AD98(void *self, int deleting);
-
-#pragma cplusplus on
-#pragma dont_inline on
-#pragma fp_contract off
-#ifdef __MWERKS__
-extern "C" float fn_8044B170(void *self);
-#else
-float fn_8044B170(void *self);
-#endif
-#pragma fp_contract reset
-#pragma dont_inline reset
-
-#pragma dont_inline on
-#pragma fp_contract off
-#ifdef __MWERKS__
-extern "C" float fn_8044B2B8(void *self);
-#else
-float fn_8044B2B8(void *self);
-#endif
-#pragma fp_contract reset
-#pragma dont_inline reset
-#pragma cplusplus reset
-int fn_8044B1FC(char* p);
-
-void* fn_8044B204(char* p);
-
-extern void *fn_80448508(void *p, int flag);
-extern void __dl__FPv(void *p);
-#pragma dont_inline on
-void *fn_8044B260(void *p, int flag);
-
-void fn_8044B344(void *self, float value);
-
-#pragma dont_inline reset
-
-void fn_8044B34C(void* p, float v);
-
-float fn_8044B354(const void *p);
-
-int fn_8044B35C(char* p);
-
-void fn_8044B364(void *self, unsigned int value);
-
-unsigned int fn_8044B36C(const void *self);
-
-float fn_80447FA8(float x, float y)
-{
-    ColorWheelHdr *h = (ColorWheelHdr *)lbl_80495E40;
-    float f0;
-    float f3;
-    float f4;
-    int r0;
-
-    if (h->y == y && h->y == x) {
-        x = h->y;
-        goto out;
-    }
-
-    f4 = h->y;
-    if (y > f4) {
-        if (x > f4) {
-            if (y > x) {
-                f3 = y;
-                r0 = 0;
-            } else {
-                f3 = x;
-                f4 = h->z;
-                x = y;
-                r0 = 1;
-            }
-        } else {
-            x = -x;
-            if (y > x) {
-                f3 = y;
-                r0 = 1;
-            } else {
-                f3 = x;
-                f4 = h->c;
-                x = y;
-                r0 = 0;
-            }
-        }
-    } else {
-        if (x > f4) {
-            f0 = -y;
-            if (f0 > x) {
-                f3 = f0;
-                f4 = h->d;
-                r0 = 1;
-            } else {
-                f3 = x;
-                f4 = h->z;
-                x = f0;
-                r0 = 0;
-            }
-        } else {
-            f0 = -y;
-            x = -x;
-            if (f0 > x) {
-                f3 = f0;
-                f4 = h->a;
-                r0 = 0;
-            } else {
-                f3 = x;
-                f4 = h->c;
-                x = f0;
-                r0 = 1;
-            }
-        }
-    }
-
-    if (r0) {
-        float t = (x / f3) * h->x;
-        int idx = (int)t & 0xffff;
-        float frac = t - (float)idx;
-        x = f4 - (lbl_804D4530[idx].key + frac * lbl_804D4530[idx].scale);
-    } else {
-        float t = (x / f3) * h->x;
-        int idx = (int)t & 0xffff;
-        float frac = t - (float)idx;
-        x = f4 + (lbl_804D4530[idx].key + frac * lbl_804D4530[idx].scale);
-    }
-out:
-    return x;
+#include "revolution/hbm/nw4hbm/math/arithmetic.h"
+#include "revolution/types.h"
+
+typedef struct {
+    /* 0x00 */ f32 sin_val;
+    /* 0x04 */ f32 cos_val;
+    /* 0x08 */ f32 sin_delta;
+    /* 0x0C */ f32 cos_delta;
+} SinCosSample; // size = 0x10
+
+typedef struct {
+    /* 0x00 */ f32 atan_val;
+    /* 0x04 */ f32 atan_delta;
+} ArcTanSample; // size = 0x08
+
+namespace nw4hbm {
+namespace math {
+namespace {
+f32 AtanFIdx_(f32 x);
+
+static SinCosSample sSinCosTbl[] = {
+    {0.0f, 1.0f, 0.024541f, -3.01e-4f},
+    {0.024541f, 0.999699f, 0.024526f, -9.03e-4f},
+    {0.049068f, 0.998795f, 0.024497f, -0.001505f},
+    {0.073565f, 0.99729f, 0.024453f, -0.002106f},
+    {0.098017f, 0.995185f, 0.024394f, -0.002705f},
+    {0.122411f, 0.99248f, 0.02432f, -0.003303f},
+    {0.14673f, 0.989177f, 0.024231f, -0.003899f},
+    {0.170962f, 0.985278f, 0.024128f, -0.004492f},
+    {0.19509f, 0.980785f, 0.024011f, -0.005083f},
+    {0.219101f, 0.975702f, 0.023879f, -0.005671f},
+    {0.24298f, 0.970031f, 0.023733f, -0.006255f},
+    {0.266713f, 0.963776f, 0.023572f, -0.006836f},
+    {0.290285f, 0.95694f, 0.023397f, -0.007412f},
+    {0.313682f, 0.949528f, 0.023208f, -0.007984f},
+    {0.33689f, 0.941544f, 0.023005f, -0.008551f},
+    {0.359895f, 0.932993f, 0.022788f, -0.009113f},
+    {0.382683f, 0.92388f, 0.022558f, -0.00967f},
+    {0.405241f, 0.91421f, 0.022314f, -0.01022f},
+    {0.427555f, 0.903989f, 0.022056f, -0.010765f},
+    {0.449611f, 0.893224f, 0.021785f, -0.011303f},
+    {0.471397f, 0.881921f, 0.021501f, -0.011834f},
+    {0.492898f, 0.870087f, 0.021205f, -0.012358f},
+    {0.514103f, 0.857729f, 0.020895f, -0.012875f},
+    {0.534998f, 0.844854f, 0.020573f, -0.013384f},
+    {0.55557f, 0.83147f, 0.020238f, -0.013885f},
+    {0.575808f, 0.817585f, 0.019891f, -0.014377f},
+    {0.595699f, 0.803208f, 0.019532f, -0.014861f},
+    {0.615232f, 0.788346f, 0.019162f, -0.015336f},
+    {0.634393f, 0.77301f, 0.01878f, -0.015802f},
+    {0.653173f, 0.757209f, 0.018386f, -0.016258f},
+    {0.671559f, 0.740951f, 0.017982f, -0.016704f},
+    {0.689541f, 0.724247f, 0.017566f, -0.01714f},
+    {0.707107f, 0.707107f, 0.01714f, -0.017566f},
+    {0.724247f, 0.689541f, 0.016704f, -0.017982f},
+    {0.740951f, 0.671559f, 0.016258f, -0.018386f},
+    {0.757209f, 0.653173f, 0.015802f, -0.01878f},
+    {0.77301f, 0.634393f, 0.015336f, -0.019162f},
+    {0.788346f, 0.615232f, 0.014861f, -0.019532f},
+    {0.803208f, 0.595699f, 0.014377f, -0.019891f},
+    {0.817585f, 0.575808f, 0.013885f, -0.020238f},
+    {0.83147f, 0.55557f, 0.013384f, -0.020573f},
+    {0.844854f, 0.534998f, 0.012875f, -0.020895f},
+    {0.857729f, 0.514103f, 0.012358f, -0.021205f},
+    {0.870087f, 0.492898f, 0.011834f, -0.021501f},
+    {0.881921f, 0.471397f, 0.011303f, -0.021785f},
+    {0.893224f, 0.449611f, 0.010765f, -0.022056f},
+    {0.903989f, 0.427555f, 0.01022f, -0.022314f},
+    {0.91421f, 0.405241f, 0.00967f, -0.022558f},
+    {0.92388f, 0.382683f, 0.009113f, -0.022788f},
+    {0.932993f, 0.359895f, 0.008551f, -0.023005f},
+    {0.941544f, 0.33689f, 0.007984f, -0.023208f},
+    {0.949528f, 0.313682f, 0.007412f, -0.023397f},
+    {0.95694f, 0.290285f, 0.006836f, -0.023572f},
+    {0.963776f, 0.266713f, 0.006255f, -0.023733f},
+    {0.970031f, 0.24298f, 0.005671f, -0.023879f},
+    {0.975702f, 0.219101f, 0.005083f, -0.024011f},
+    {0.980785f, 0.19509f, 0.004492f, -0.024128f},
+    {0.985278f, 0.170962f, 0.003899f, -0.024231f},
+    {0.989177f, 0.14673f, 0.003303f, -0.02432f},
+    {0.99248f, 0.122411f, 0.002705f, -0.024394f},
+    {0.995185f, 0.098017f, 0.002106f, -0.024453f},
+    {0.99729f, 0.073565f, 0.001505f, -0.024497f},
+    {0.998795f, 0.049068f, 9.03e-4f, -0.024526f},
+    {0.999699f, 0.024541f, 3.01e-4f, -0.024541f},
+    {1.0f, 0.0f, -3.01e-4f, -0.024541f},
+    {0.999699f, -0.024541f, -9.03e-4f, -0.024526f},
+    {0.998795f, -0.049068f, -0.001505f, -0.024497f},
+    {0.99729f, -0.073565f, -0.002106f, -0.024453f},
+    {0.995185f, -0.098017f, -0.002705f, -0.024394f},
+    {0.99248f, -0.122411f, -0.003303f, -0.02432f},
+    {0.989177f, -0.14673f, -0.003899f, -0.024231f},
+    {0.985278f, -0.170962f, -0.004492f, -0.024128f},
+    {0.980785f, -0.19509f, -0.005083f, -0.024011f},
+    {0.975702f, -0.219101f, -0.005671f, -0.023879f},
+    {0.970031f, -0.24298f, -0.006255f, -0.023733f},
+    {0.963776f, -0.266713f, -0.006836f, -0.023572f},
+    {0.95694f, -0.290285f, -0.007412f, -0.023397f},
+    {0.949528f, -0.313682f, -0.007984f, -0.023208f},
+    {0.941544f, -0.33689f, -0.008551f, -0.023005f},
+    {0.932993f, -0.359895f, -0.009113f, -0.022788f},
+    {0.92388f, -0.382683f, -0.00967f, -0.022558f},
+    {0.91421f, -0.405241f, -0.01022f, -0.022314f},
+    {0.903989f, -0.427555f, -0.010765f, -0.022056f},
+    {0.893224f, -0.449611f, -0.011303f, -0.021785f},
+    {0.881921f, -0.471397f, -0.011834f, -0.021501f},
+    {0.870087f, -0.492898f, -0.012358f, -0.021205f},
+    {0.857729f, -0.514103f, -0.012875f, -0.020895f},
+    {0.844854f, -0.534998f, -0.013384f, -0.020573f},
+    {0.83147f, -0.55557f, -0.013885f, -0.020238f},
+    {0.817585f, -0.575808f, -0.014377f, -0.019891f},
+    {0.803208f, -0.595699f, -0.014861f, -0.019532f},
+    {0.788346f, -0.615232f, -0.015336f, -0.019162f},
+    {0.77301f, -0.634393f, -0.015802f, -0.01878f},
+    {0.757209f, -0.653173f, -0.016258f, -0.018386f},
+    {0.740951f, -0.671559f, -0.016704f, -0.017982f},
+    {0.724247f, -0.689541f, -0.01714f, -0.017566f},
+    {0.707107f, -0.707107f, -0.017566f, -0.01714f},
+    {0.689541f, -0.724247f, -0.017982f, -0.016704f},
+    {0.671559f, -0.740951f, -0.018386f, -0.016258f},
+    {0.653173f, -0.757209f, -0.01878f, -0.015802f},
+    {0.634393f, -0.77301f, -0.019162f, -0.015336f},
+    {0.615232f, -0.788346f, -0.019532f, -0.014861f},
+    {0.595699f, -0.803208f, -0.019891f, -0.014377f},
+    {0.575808f, -0.817585f, -0.020238f, -0.013885f},
+    {0.55557f, -0.83147f, -0.020573f, -0.013384f},
+    {0.534998f, -0.844854f, -0.020895f, -0.012875f},
+    {0.514103f, -0.857729f, -0.021205f, -0.012358f},
+    {0.492898f, -0.870087f, -0.021501f, -0.011834f},
+    {0.471397f, -0.881921f, -0.021785f, -0.011303f},
+    {0.449611f, -0.893224f, -0.022056f, -0.010765f},
+    {0.427555f, -0.903989f, -0.022314f, -0.01022f},
+    {0.405241f, -0.91421f, -0.022558f, -0.00967f},
+    {0.382683f, -0.92388f, -0.022788f, -0.009113f},
+    {0.359895f, -0.932993f, -0.023005f, -0.008551f},
+    {0.33689f, -0.941544f, -0.023208f, -0.007984f},
+    {0.313682f, -0.949528f, -0.023397f, -0.007412f},
+    {0.290285f, -0.95694f, -0.023572f, -0.006836f},
+    {0.266713f, -0.963776f, -0.023733f, -0.006255f},
+    {0.24298f, -0.970031f, -0.023879f, -0.005671f},
+    {0.219101f, -0.975702f, -0.024011f, -0.005083f},
+    {0.19509f, -0.980785f, -0.024128f, -0.004492f},
+    {0.170962f, -0.985278f, -0.024231f, -0.003899f},
+    {0.14673f, -0.989177f, -0.02432f, -0.003303f},
+    {0.122411f, -0.99248f, -0.024394f, -0.002705f},
+    {0.098017f, -0.995185f, -0.024453f, -0.002106f},
+    {0.073565f, -0.99729f, -0.024497f, -0.001505f},
+    {0.049068f, -0.998795f, -0.024526f, -9.03e-4f},
+    {0.024541f, -0.999699f, -0.024541f, -3.01e-4f},
+    {0.0f, -1.0f, -0.024541f, 3.01e-4f},
+    {-0.024541f, -0.999699f, -0.024526f, 9.03e-4f},
+    {-0.049068f, -0.998795f, -0.024497f, 0.001505f},
+    {-0.073565f, -0.99729f, -0.024453f, 0.002106f},
+    {-0.098017f, -0.995185f, -0.024394f, 0.002705f},
+    {-0.122411f, -0.99248f, -0.02432f, 0.003303f},
+    {-0.14673f, -0.989177f, -0.024231f, 0.003899f},
+    {-0.170962f, -0.985278f, -0.024128f, 0.004492f},
+    {-0.19509f, -0.980785f, -0.024011f, 0.005083f},
+    {-0.219101f, -0.975702f, -0.023879f, 0.005671f},
+    {-0.24298f, -0.970031f, -0.023733f, 0.006255f},
+    {-0.266713f, -0.963776f, -0.023572f, 0.006836f},
+    {-0.290285f, -0.95694f, -0.023397f, 0.007412f},
+    {-0.313682f, -0.949528f, -0.023208f, 0.007984f},
+    {-0.33689f, -0.941544f, -0.023005f, 0.008551f},
+    {-0.359895f, -0.932993f, -0.022788f, 0.009113f},
+    {-0.382683f, -0.92388f, -0.022558f, 0.00967f},
+    {-0.405241f, -0.91421f, -0.022314f, 0.01022f},
+    {-0.427555f, -0.903989f, -0.022056f, 0.010765f},
+    {-0.449611f, -0.893224f, -0.021785f, 0.011303f},
+    {-0.471397f, -0.881921f, -0.021501f, 0.011834f},
+    {-0.492898f, -0.870087f, -0.021205f, 0.012358f},
+    {-0.514103f, -0.857729f, -0.020895f, 0.012875f},
+    {-0.534998f, -0.844854f, -0.020573f, 0.013384f},
+    {-0.55557f, -0.83147f, -0.020238f, 0.013885f},
+    {-0.575808f, -0.817585f, -0.019891f, 0.014377f},
+    {-0.595699f, -0.803208f, -0.019532f, 0.014861f},
+    {-0.615232f, -0.788346f, -0.019162f, 0.015336f},
+    {-0.634393f, -0.77301f, -0.01878f, 0.015802f},
+    {-0.653173f, -0.757209f, -0.018386f, 0.016258f},
+    {-0.671559f, -0.740951f, -0.017982f, 0.016704f},
+    {-0.689541f, -0.724247f, -0.017566f, 0.01714f},
+    {-0.707107f, -0.707107f, -0.01714f, 0.017566f},
+    {-0.724247f, -0.689541f, -0.016704f, 0.017982f},
+    {-0.740951f, -0.671559f, -0.016258f, 0.018386f},
+    {-0.757209f, -0.653173f, -0.015802f, 0.01878f},
+    {-0.77301f, -0.634393f, -0.015336f, 0.019162f},
+    {-0.788346f, -0.615232f, -0.014861f, 0.019532f},
+    {-0.803208f, -0.595699f, -0.014377f, 0.019891f},
+    {-0.817585f, -0.575808f, -0.013885f, 0.020238f},
+    {-0.83147f, -0.55557f, -0.013384f, 0.020573f},
+    {-0.844854f, -0.534998f, -0.012875f, 0.020895f},
+    {-0.857729f, -0.514103f, -0.012358f, 0.021205f},
+    {-0.870087f, -0.492898f, -0.011834f, 0.021501f},
+    {-0.881921f, -0.471397f, -0.011303f, 0.021785f},
+    {-0.893224f, -0.449611f, -0.010765f, 0.022056f},
+    {-0.903989f, -0.427555f, -0.01022f, 0.022314f},
+    {-0.91421f, -0.405241f, -0.00967f, 0.022558f},
+    {-0.92388f, -0.382683f, -0.009113f, 0.022788f},
+    {-0.932993f, -0.359895f, -0.008551f, 0.023005f},
+    {-0.941544f, -0.33689f, -0.007984f, 0.023208f},
+    {-0.949528f, -0.313682f, -0.007412f, 0.023397f},
+    {-0.95694f, -0.290285f, -0.006836f, 0.023572f},
+    {-0.963776f, -0.266713f, -0.006255f, 0.023733f},
+    {-0.970031f, -0.24298f, -0.005671f, 0.023879f},
+    {-0.975702f, -0.219101f, -0.005083f, 0.024011f},
+    {-0.980785f, -0.19509f, -0.004492f, 0.024128f},
+    {-0.985278f, -0.170962f, -0.003899f, 0.024231f},
+    {-0.989177f, -0.14673f, -0.003303f, 0.02432f},
+    {-0.99248f, -0.122411f, -0.002705f, 0.024394f},
+    {-0.995185f, -0.098017f, -0.002106f, 0.024453f},
+    {-0.99729f, -0.073565f, -0.001505f, 0.024497f},
+    {-0.998795f, -0.049068f, -9.03e-4f, 0.024526f},
+    {-0.999699f, -0.024541f, -3.01e-4f, 0.024541f},
+    {-1.0f, -0.0f, 3.01e-4f, 0.024541f},
+    {-0.999699f, 0.024541f, 9.03e-4f, 0.024526f},
+    {-0.998795f, 0.049068f, 0.001505f, 0.024497f},
+    {-0.99729f, 0.073565f, 0.002106f, 0.024453f},
+    {-0.995185f, 0.098017f, 0.002705f, 0.024394f},
+    {-0.99248f, 0.122411f, 0.003303f, 0.02432f},
+    {-0.989177f, 0.14673f, 0.003899f, 0.024231f},
+    {-0.985278f, 0.170962f, 0.004492f, 0.024128f},
+    {-0.980785f, 0.19509f, 0.005083f, 0.024011f},
+    {-0.975702f, 0.219101f, 0.005671f, 0.023879f},
+    {-0.970031f, 0.24298f, 0.006255f, 0.023733f},
+    {-0.963776f, 0.266713f, 0.006836f, 0.023572f},
+    {-0.95694f, 0.290285f, 0.007412f, 0.023397f},
+    {-0.949528f, 0.313682f, 0.007984f, 0.023208f},
+    {-0.941544f, 0.33689f, 0.008551f, 0.023005f},
+    {-0.932993f, 0.359895f, 0.009113f, 0.022788f},
+    {-0.92388f, 0.382683f, 0.00967f, 0.022558f},
+    {-0.91421f, 0.405241f, 0.01022f, 0.022314f},
+    {-0.903989f, 0.427555f, 0.010765f, 0.022056f},
+    {-0.893224f, 0.449611f, 0.011303f, 0.021785f},
+    {-0.881921f, 0.471397f, 0.011834f, 0.021501f},
+    {-0.870087f, 0.492898f, 0.012358f, 0.021205f},
+    {-0.857729f, 0.514103f, 0.012875f, 0.020895f},
+    {-0.844854f, 0.534998f, 0.013384f, 0.020573f},
+    {-0.83147f, 0.55557f, 0.013885f, 0.020238f},
+    {-0.817585f, 0.575808f, 0.014377f, 0.019891f},
+    {-0.803208f, 0.595699f, 0.014861f, 0.019532f},
+    {-0.788346f, 0.615232f, 0.015336f, 0.019162f},
+    {-0.77301f, 0.634393f, 0.015802f, 0.01878f},
+    {-0.757209f, 0.653173f, 0.016258f, 0.018386f},
+    {-0.740951f, 0.671559f, 0.016704f, 0.017982f},
+    {-0.724247f, 0.689541f, 0.01714f, 0.017566f},
+    {-0.707107f, 0.707107f, 0.017566f, 0.01714f},
+    {-0.689541f, 0.724247f, 0.017982f, 0.016704f},
+    {-0.671559f, 0.740951f, 0.018386f, 0.016258f},
+    {-0.653173f, 0.757209f, 0.01878f, 0.015802f},
+    {-0.634393f, 0.77301f, 0.019162f, 0.015336f},
+    {-0.615232f, 0.788346f, 0.019532f, 0.014861f},
+    {-0.595699f, 0.803208f, 0.019891f, 0.014377f},
+    {-0.575808f, 0.817585f, 0.020238f, 0.013885f},
+    {-0.55557f, 0.83147f, 0.020573f, 0.013384f},
+    {-0.534998f, 0.844854f, 0.020895f, 0.012875f},
+    {-0.514103f, 0.857729f, 0.021205f, 0.012358f},
+    {-0.492898f, 0.870087f, 0.021501f, 0.011834f},
+    {-0.471397f, 0.881921f, 0.021785f, 0.011303f},
+    {-0.449611f, 0.893224f, 0.022056f, 0.010765f},
+    {-0.427555f, 0.903989f, 0.022314f, 0.01022f},
+    {-0.405241f, 0.91421f, 0.022558f, 0.00967f},
+    {-0.382683f, 0.92388f, 0.022788f, 0.009113f},
+    {-0.359895f, 0.932993f, 0.023005f, 0.008551f},
+    {-0.33689f, 0.941544f, 0.023208f, 0.007984f},
+    {-0.313682f, 0.949528f, 0.023397f, 0.007412f},
+    {-0.290285f, 0.95694f, 0.023572f, 0.006836f},
+    {-0.266713f, 0.963776f, 0.023733f, 0.006255f},
+    {-0.24298f, 0.970031f, 0.023879f, 0.005671f},
+    {-0.219101f, 0.975702f, 0.024011f, 0.005083f},
+    {-0.19509f, 0.980785f, 0.024128f, 0.004492f},
+    {-0.170962f, 0.985278f, 0.024231f, 0.003899f},
+    {-0.14673f, 0.989177f, 0.02432f, 0.003303f},
+    {-0.122411f, 0.99248f, 0.024394f, 0.002705f},
+    {-0.098017f, 0.995185f, 0.024453f, 0.002106f},
+    {-0.073565f, 0.99729f, 0.024497f, 0.001505f},
+    {-0.049068f, 0.998795f, 0.024526f, 9.03e-4f},
+    {-0.024541f, 0.999699f, 0.024541f, 3.01e-4f},
+    {-0.0f, 1.0f, 0.024541f, -3.01e-4f},
+};
+
+static ArcTanSample sArcTanTbl[] = {
+    {0.0f, 1.2728254f},        {1.2728254f, 1.2703458f},  {2.5431712f, 1.2654155f},  {3.8085866f, 1.2580916f},
+    {5.0666785f, 1.2484571f},  {6.3151355f, 1.2366195f},  {7.551755f, 1.2227072f},   {8.774462f, 1.2068666f},
+    {9.981329f, 1.1892582f},   {11.170587f, 1.1700529f},  {12.34064f, 1.149428f},    {13.4900675f, 1.1275644f},
+    {14.617632f, 1.1046423f},  {15.722275f, 1.0808387f},  {16.803114f, 1.0563251f},  {17.859438f, 1.0312649f},
+    {18.890703f, 1.005812f},   {19.896515f, 0.98010963f}, {20.876625f, 0.9542891f},  {21.830914f, 0.9284698f},
+    {22.759384f, 0.90275896f}, {23.662142f, 0.87725157f}, {24.539394f, 0.8520309f},  {25.391424f, 0.8271689f},
+    {26.218594f, 0.802727f},   {27.02132f, 0.77875656f},  {27.800077f, 0.7553001f},  {28.555378f, 0.7323915f},
+    {29.28777f, 0.7100574f},   {29.997826f, 0.6883175f},  {30.686144f, 0.66718566f}, {31.353329f, 0.6466705f},
+    {32.0f, 0.62677616f},
+};
+
+} // namespace
+
+namespace {
+
+f32 AtanFIdx_(f32 x) {
+    u16 idx;
+    f32 val;
+    f32 r;
+
+    x *= 32.0f;
+
+    idx = F32ToU16(x);
+    r = x - U16ToF32(idx);
+    val = sArcTanTbl[idx].atan_val + r * sArcTanTbl[idx].atan_delta;
+
+    return val;
 }
+
+} // unnamed namespace
+
+f32 SinFIdx(f32 fidx) {
+    f32 abs_fidx = FAbs(fidx);
+    f32 val;
+    u16 idx;
+    f32 r;
+
+    while (abs_fidx >= 65536.0f) {
+        abs_fidx -= 65536.0f;
+    }
+
+    idx = F32ToU16(abs_fidx);
+    r = abs_fidx - U16ToF32(idx);
+
+    idx &= 0xff;
+    val = sSinCosTbl[idx].sin_val + r * sSinCosTbl[idx].sin_delta;
+
+    return fidx < 0.0f ? -val : val;
+}
+
+f32 CosFIdx(f32 fidx) {
+    u16 idx;
+    f32 r;
+
+    fidx = FAbs(fidx);
+    while (fidx >= 65536.0f) {
+        fidx -= 65536.0f;
+    }
+
+    idx = F32ToU16(fidx);
+    r = fidx - U16ToF32(idx);
+
+    idx &= 0xff;
+
+    return sSinCosTbl[idx].cos_val + r * sSinCosTbl[idx].cos_delta;
+}
+
+void SinCosFIdx(f32* pSin, f32* pCos, f32 fidx) {
+    f32 abs_fidx = FAbs(fidx);
+
+    while (abs_fidx >= 65536.0f) {
+        abs_fidx -= 65536.0f;
+    }
+
+    u16 idx = F32ToU16(abs_fidx);
+    f32 r = abs_fidx - U16ToF32(idx);
+
+    f32 sin = sSinCosTbl[idx & 255].sin_val + r * sSinCosTbl[idx & 255].sin_delta;
+
+    f32 cos = sSinCosTbl[idx & 255].cos_val + r * sSinCosTbl[idx & 255].cos_delta;
+
+    *pSin = (fidx < 0.0f) ? -sin : sin;
+    *pCos = cos;
+}
+
+f32 AtanFIdx(f32 x) {
+    if (x >= 0.0f) {
+        if (x > 1.0f) {
+            return 64.0f - AtanFIdx_(1.0f / x);
+        } else {
+            return AtanFIdx_(x);
+        }
+    } else {
+        if (x < -1.0f) {
+            return AtanFIdx_(-1.0f / x) + -64.0f;
+        } else {
+            return -AtanFIdx_(-x);
+        }
+    }
+}
+
+f32 Atan2FIdx(f32 y, f32 x) {
+    f32 a;
+    f32 b;
+    f32 c;
+    bool minus;
+
+    if (x == 0.0f && y == 0.0f) {
+        return 0.0f;
+    }
+
+    if (x >= 0.0f) {
+        if (y >= 0.0f) {
+            if (x >= y) {
+                a = x;
+                b = y;
+                c = 0.0f;
+
+                minus = false;
+            } else {
+                a = y;
+                b = x;
+                c = 64.0f;
+
+                minus = true;
+            }
+        } else {
+            if (x >= -y) {
+                a = x;
+                b = -y;
+                c = 0.0f;
+
+                minus = true;
+            } else {
+                a = -y;
+                b = x;
+                c = -64.0f;
+
+                minus = false;
+            }
+        }
+    } else {
+        if (y >= 0.0f) {
+            if (-x >= y) {
+                a = -x;
+                b = y;
+                c = 128.0f;
+
+                minus = true;
+            } else {
+                a = y;
+                b = -x;
+                c = 64.0f;
+
+                minus = false;
+            }
+        } else {
+            if (-x >= -y) {
+                a = -x;
+                b = -y;
+                c = -128.0f;
+
+                minus = false;
+            } else {
+                a = -y;
+                b = -x;
+                c = -64.0f;
+
+                minus = true;
+            }
+        }
+    }
+
+    return minus ? c - AtanFIdx_(b / a) : c + AtanFIdx_(b / a);
+}
+
+} // namespace math
+} // namespace nw4hbm
