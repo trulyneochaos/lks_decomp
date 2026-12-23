@@ -54792,9 +54792,12 @@ RVL_SDK/thp/THPAudio.c:
 
 homebuttonLib/HBMFrameController.cpp:
 	.text       start:0x80430F04 end:0x804310AC
+	.rodata     start:0x804959B8 end:0x804959C0
+	.data       start:0x804D1BC0 end:0x804D1BE8
 
 homebuttonLib/HBMAnmController.cpp:
 	.text       start:0x804310AC end:0x804311B8
+	.data       start:0x804D1BE8 end:0x804D1C30
 
 homebuttonLib/HBMGUIManager.cpp:
 	.text       start:0x804311B8 end:0x8043284C
@@ -54898,6 +54901,8 @@ homebuttonLib/nw4hbm/ut/ut_CharStrmReader.cpp:
 
 homebuttonLib/nw4hbm/ut/ut_CharWriter.cpp:
 	.text       start:0x804482DC end:0x80449DCC
+	.rodata     start:0x80495E68 end:0x80495E88
+	.bss        start:0x80554228 end:0x80554250
 
 homebuttonLib/nw4hbm/ut/ut_Font.cpp:
 	.text       start:0x80449DCC end:0x80449E74
