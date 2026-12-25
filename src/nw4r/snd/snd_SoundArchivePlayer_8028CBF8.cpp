@@ -690,10 +690,10 @@ int fn_8028E1A4(void *obj, int id)
 
 // --- auto/text_8028E2F8.c
 #pragma push
-extern void fn_8028E30C(int, int, int, int, int, int, int);
+extern void detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound11AmbientInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo(int, int, int, int, int, int, int);
 void fn_8028E2F8(int a, int b, int c, int d, int e)
 {
-    fn_8028E30C(a, b, c, 0, 0, d, e);
+    detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound11AmbientInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo(a, b, c, 0, 0, d, e);
 }
 
 #pragma optimize_for_size off

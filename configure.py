@@ -11987,7 +11987,7 @@ config.libs = [
             Object(NonMatching, "nw4r/snd/snd_Sound3DManager_80289924.cpp"),
             Object(Matching, "nw4r/snd/text_802899E4.cpp"),
             Object(Matching, "nw4r/snd/text_80289A2C.cpp"),
-            Object(NonMatching, "nw4r/snd/snd_SoundActor.cpp"),
+            Object(Matching, "nw4r/snd/snd_SoundActor.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(NonMatching, "auto/text_80289D8C.c"),
             Object(Matching, "nw4r/misc/SoundArchive.cpp"),
             Object(NonMatching, "auto/text_80289EFC.c"),

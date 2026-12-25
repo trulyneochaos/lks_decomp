@@ -1,7 +1,7 @@
 // snd_Sound3DActor_80287BD8.cpp: native C++ (nw4r::snd::Sound3DActor).
 
 extern "C" {
-extern void fn_80289A44(void *);
+extern void __ct__Q34nw4r3snd10SoundActorFRQ34nw4r3snd18SoundArchivePlayer(void *);
 extern const float lbl_8055D040;
 extern char __vt__Q34nw4r3snd12Sound3DActor[];
 }
@@ -24,7 +24,7 @@ Sound3DActor::Sound3DActor(SoundArchivePlayer& rPlayer, Sound3DManager& rMgr) {
     unsigned char *self = (unsigned char *)this;
     float zero;
 
-    fn_80289A44(self);
+    __ct__Q34nw4r3snd10SoundActorFRQ34nw4r3snd18SoundArchivePlayer(self);
     zero = lbl_8055D040;
     *(char **)self = __vt__Q34nw4r3snd12Sound3DActor;
     *(char **)(self + 0x54) = __vt__Q34nw4r3snd12Sound3DActor + 0x1c;

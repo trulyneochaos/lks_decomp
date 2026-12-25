@@ -1,144 +1,76 @@
-// snd_SoundActor.cpp: native C++ (nw4r::snd::SoundActor).
+#include <nw4r/snd/snd_SoundActor.h>
 
-extern "C" {
-extern char lbl_804A9A38[];
-extern const float lbl_8055D0D8;
-extern const float lbl_8055D0DC;
-void __dt__Q44nw4r3snd6detail19ExternalSoundPlayerFv(void *);
-void __ct__Q44nw4r3snd6detail19ExternalSoundPlayerFv(void *);
-extern void __construct_array(void *, void *, void *, int, int);
-extern void SetPlayableSoundCount__Q44nw4r3snd6detail19ExternalSoundPlayerFi(void *, int);
-extern void __dl__FPv(void *);
-extern void __destroy_arr(void *, void *, int, int);
-extern void DetachSoundActorAll__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ34nw4r3snd10SoundActor(char *, void *);
-extern void StopAllSound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(char *a, int b);
-extern void Panic__Q24nw4r2dbFPCciPCce(void *, int, void *, ...);
-extern void fn_8028E30C(int, int, int, int, void *, int, int);
-extern char lbl_8047CE50[];
-}
+#include <nw4r/snd/snd_SoundArchivePlayer.h>
 
-namespace nw4r { namespace snd {
+#include <climits>
 
-class SoundActor {
-public:
-    void StopAllSound(int frames);
-};
+#define NW4R_SND_NULL_ASSERT(line, p)                                          \
+    ((p) != NULL ? (void)0                                                     \
+                 : nw4r::db::Panic("snd_SoundActor.cpp", line,                 \
+                                   "NW4R:Pointer must not be NULL (" #p ")"))
 
-}} // namespace nw4r::snd
+namespace nw4r {
+namespace snd {
 
-extern "C" {
-
-void *fn_80289A44(void *self, int arg) {
-    char *p = (char *)self;
-    int off, i;
-    *(int *)(p + 4) = arg;
-    *(void **)p = lbl_804A9A38;
-    __construct_array(p + 8, (void *)__ct__Q44nw4r3snd6detail19ExternalSoundPlayerFv, (void *)__dt__Q44nw4r3snd6detail19ExternalSoundPlayerFv, 0x10, 4);
-    *(float *)(p + 0x48) = lbl_8055D0D8;
-    *(float *)(p + 0x4c) = lbl_8055D0D8;
-    *(float *)(p + 0x50) = lbl_8055D0DC;
-    i = 0;
-    off = 0;
-    do {
-        SetPlayableSoundCount__Q44nw4r3snd6detail19ExternalSoundPlayerFi(p + 8 + off, i == 0 ? 0x7fffffff : 1);
-        i++;
-        off += 0x10;
-    } while (i < 4);
-    return self;
-}
-
-void *dtor_80289B04(void *self, int deleting)
-{
-    if (self != 0 && deleting > 0) {
-        __dl__FPv(self);
+SoundActor::SoundActor(SoundArchivePlayer& rPlayer)
+    : mSoundArchivePlayer(rPlayer) {
+    for (int i = 0; i < ACTOR_PLAYER_COUNT; i++) {
+        mActorPlayer[i].SetPlayableSoundCount(i == 0 ? INT_MAX : 1);
     }
-    return self;
 }
 
-#pragma global_optimizer off
-void *fn_80289B44(void *self, int destroy)
-{
-    char *p;
-    int i;
-
-    if (self != 0) {
-        *(void **)self = lbl_804A9A38;
-        p = (char *)self + 8;
-        for (i = 0; i < 4; i++, p += 0x10) {
-            DetachSoundActorAll__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ34nw4r3snd10SoundActor(p, self);
-        }
-        __destroy_arr((char *)self + 8, (void *)__dt__Q44nw4r3snd6detail19ExternalSoundPlayerFv, 0x10, 4);
-        if (destroy > 0) {
-            __dl__FPv(self);
-        }
+SoundActor::~SoundActor() {
+    for (int i = 0; i < ACTOR_PLAYER_COUNT; i++) {
+        mActorPlayer[i].DetachSoundActorAll(this);
     }
-    return self;
 }
-#pragma global_optimizer reset
 
-#pragma push
-#pragma use_lmw_stmw on
-void fn_80289C48(int *self, int a, int b, int c, unsigned char *d) {
-    if (d == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047CE50, 0xa0, lbl_8047CE50 + 0x5e);
+void SoundActor::StopAllSound(int fadeFrames) {
+    for (int i = 0; i < ACTOR_PLAYER_COUNT; i++) {
+        mActorPlayer[i].StopAllSound(fadeFrames);
     }
-    fn_8028E30C(self[1], a, b, 0, self, *d, c);
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
-void fn_80289CC0(int *self, int a, int b, int c, int e, unsigned char *f)
-{
-    if (f == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_8047CE50, 0xb8, lbl_8047CE50 + 0x5e);
+// Not referenced by the game (the linker drops it); kept for its assert
+// message, which retail pools ahead of SetupSound's.
+int SoundActor::GetPlayingSoundCount(int actorPlayerId) const {
+    if (!(0 <= actorPlayerId && actorPlayerId < ACTOR_PLAYER_COUNT)) {
+        db::Panic("snd_SoundActor.cpp", 135,
+                  "actorPlayerId is out of bounds(%d)\n"
+                  "%d <= actorPlayerId < %d not satisfied.",
+                  actorPlayerId, 0, ACTOR_PLAYER_COUNT);
     }
-    fn_8028E30C(self[1], a, b, e, self, *f, c);
-}
-#pragma pop
-
+    return mActorPlayer[actorPlayerId].GetPlayingSoundCount();
 }
 
-namespace nw4r { namespace snd {
-
-void SoundActor::StopAllSound(int x)
-{
-    char *p = (char *)this;
-    char *q = p + 8;
-    int i = 0;
-    do {
-        StopAllSound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(q, x);
-        i++;
-        q += 0x10;
-    } while (i < 4);
+SoundStartable::StartResult
+SoundActor::SetupSound(SoundHandle* pHandle, u32 soundId,
+                       const StartInfo* pStartInfo, void* setupArg) {
+    NW4R_SND_NULL_ASSERT(160, setupArg);
+    return mSoundArchivePlayer.detail_SetupSoundImpl(
+        pHandle, soundId, NULL, this, *static_cast<bool*>(setupArg),
+        pStartInfo);
 }
 
-}} // namespace nw4r::snd
-
-extern "C" {
-
-class VObj {
-    char unk[8];
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-};
-
-struct Unk80289D78 {
-    int unk0;
-    VObj *obj;
-};
-
-void fn_80289D78(Unk80289D78 *self)
-{
-    self->obj->v28();
+SoundStartable::StartResult SoundActor::detail_SetupSoundWithAmbientInfo(
+    SoundHandle* pHandle, u32 soundId, const StartInfo* pStartInfo,
+    detail::BasicSound::AmbientInfo* pAmbientInfo, void* setupArg) {
+    NW4R_SND_NULL_ASSERT(184, setupArg);
+    return mSoundArchivePlayer.detail_SetupSoundImpl(
+        pHandle, soundId, pAmbientInfo, this, *static_cast<bool*>(setupArg),
+        pStartInfo);
 }
 
+SoundStartable::StartResult
+SoundActor::detail_SetupSound(SoundHandle* pHandle, u32 soundId,
+                              bool holdFlag, const StartInfo* pStartInfo) {
+    bool setupArg = holdFlag;
+    return SetupSound(pHandle, soundId, pStartInfo, &setupArg);
 }
+
+u32 SoundActor::detail_ConvertLabelStringToSoundId(const char* pLabel) {
+    return mSoundArchivePlayer.detail_ConvertLabelStringToSoundId(pLabel);
+}
+
+} // namespace snd
+} // namespace nw4r
