@@ -41348,14 +41348,13 @@ nw4r/snd/text_802774E4.cpp:
 	.text       start:0x802774E4 end:0x80277664
 
 nw4r/snd/snd_AxVoiceManager.cpp:
-	extab       start:0x800213F4 end:0x8002140C
-	extabindex  start:0x80042438 end:0x8004245C
-	.text       start:0x80277664 end:0x802777D8
-
-nw4r/snd/text_802777D8.cpp:
-	extab       start:0x8002140C end:0x80021730
-	extabindex  start:0x8004245C end:0x800424B0
-	.text       start:0x802777D8 end:0x80278874
+	extab       start:0x800213F4 end:0x80021730
+	extabindex  start:0x80042438 end:0x800424B0
+	.text       start:0x80277664 end:0x80278874
+	.rodata     start:0x80479C00 end:0x80479CA0
+	.data       start:0x804A8D40 end:0x804A8E00
+	.bss        start:0x804DF9D0 end:0x804DFA08
+	.sbss       start:0x80557AA8 end:0x80557AB0
 
 nw4r/snd/snd_Bank.cpp:
 	extab       start:0x80021730 end:0x80021740

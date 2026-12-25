@@ -15,7 +15,7 @@ extern void fn_8027BAC0(void);
 extern void GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void Shutdown__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
-extern void fn_802778B4(void);
+extern void Shutdown__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
 extern void GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void Shutdown__Q44nw4r3snd6detail9AxManagerFv(void);
 }
@@ -45,7 +45,7 @@ void SoundSystem::ShutdownSoundSystem() {
         GetInstance__Q44nw4r3snd6detail12VoiceManagerFv();
         Shutdown__Q44nw4r3snd6detail12VoiceManagerFv();
         GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv();
-        fn_802778B4();
+        Shutdown__Q44nw4r3snd6detail14AxVoiceManagerFv();
         GetInstance__Q44nw4r3snd6detail9AxManagerFv();
         Shutdown__Q44nw4r3snd6detail9AxManagerFv();
         lbl_80557AF0 = 0;

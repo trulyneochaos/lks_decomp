@@ -56,7 +56,7 @@ void *dtor_802747B4(void *self, int deleting)
 // --- snd_AxVoice_802747F4.c
 #pragma push
 extern void __dl__FPv(void *);
-void *fn_802747F4(void *self, int deleting)
+void *__dt__Q44nw4r3snd6detail7AxVoiceFv(void *self, int deleting)
 {
     if (self != 0 && deleting > 0) {
         __dl__FPv(self);
@@ -266,7 +266,7 @@ int fn_80274FE4(unsigned int* self, unsigned int lower, unsigned int upper) {
 #pragma push
 extern char lbl_80479B70[];
 extern void *GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
-extern void fn_802784D4(void *, void *);
+extern void ReserveForFreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(void *, void *);
 #pragma pop
 
 // --- snd_AxVoice_802752F4.c

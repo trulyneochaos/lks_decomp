@@ -44,7 +44,7 @@ typedef struct {
 
 extern void* lbl_804AA9A4[];
 extern void* GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
-extern void fn_80278358(void*, void*);
+extern void FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(void*, void*);
 extern void __dl__FPv(void*);
 void* fn_80298E34(void* p, int n) {
     int i, j;
@@ -55,7 +55,7 @@ void* fn_80298E34(void* p, int n) {
             for (j = 0; j < 4; j++) {
                 void* v = *(void**)(q + 0xc);
                 if (v != 0) {
-                    fn_80278358(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), v);
+                    FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), v);
                 }
                 q += 4;
             }
@@ -233,7 +233,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void* GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void* GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
-extern void fn_80278358(void*, void*);
+extern void FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(void*, void*);
 extern void FreeVoice__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(void*, void*);
 #pragma use_lmw_stmw on
 void Free__Q44nw4r3snd6detail5VoiceFv(char* self)
@@ -252,7 +252,7 @@ void Free__Q44nw4r3snd6detail5VoiceFv(char* self)
         for (cell = row, j = 0; j < *(int *)(self + 0x90); cell += 4, j++) {
             void *v = *(void **)(cell + 0xc);
             if (v != 0) {
-                fn_80278358(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), v);
+                FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), v);
                 *(void **)(cell + 0xc) = 0;
             }
         }

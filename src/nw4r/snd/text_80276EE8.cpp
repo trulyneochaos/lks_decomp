@@ -14,7 +14,7 @@ typedef struct S80276EE8 {
 
 extern char lbl_80479B70[];
 void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
-void fn_80276EE8(S80276EE8 *self, int v)
+void Set__Q44nw4r3snd6detail17AxVoiceParamBlockFP6_AXVPB(S80276EE8 *self, int v)
 {
     unsigned short f = 0x8000;
 
