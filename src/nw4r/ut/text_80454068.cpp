@@ -3,11 +3,11 @@
 
 extern "C" {
 
-extern unsigned long lbl_80558588;
+extern unsigned long typeInfo__Q34nw4r2ut8IOStream;
 
 void fn_80454068(void)
 {
-    lbl_80558588 = 0;
+    typeInfo__Q34nw4r2ut8IOStream = 0;
 }
 
 }

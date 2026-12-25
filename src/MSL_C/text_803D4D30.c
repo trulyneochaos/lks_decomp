@@ -576,7 +576,7 @@ double sin(double x);
 
 double tan(double x);
 
-void fn_803D4D30(void) {
+void acos(void) {
     __ieee754_acos();
 }
 

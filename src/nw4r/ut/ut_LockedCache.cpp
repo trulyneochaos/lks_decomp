@@ -1,64 +1,104 @@
-// ut_LockedCache.cpp: native C++ (nw4r::ut::LC).
-// Locked-cache synchronization wrappers.
+#include <nw4r/ut.h>
 
-namespace nw4r { namespace ut {
+namespace nw4r {
+namespace ut {
+namespace {
 
-class LC {
+class LCImpl {
 public:
-    static int Lock();
-    static void Unlock();
-    static void LoadBlocks(void* pDst, void* pSrc, unsigned long blocks);
-    static void StoreBlocks(void* pDst, void* pSrc, unsigned long blocks);
-    static void StoreData(void* pDst, void* pSrc, unsigned long size);
+    class Lock_ {
+    public:
+        Lock_(LCImpl& rImpl) : mMutex(rImpl.mMutex) {
+            OSLockMutex(&mMutex);
+        }
+        ~Lock_() {
+            OSUnlockMutex(&mMutex);
+        }
+
+    private:
+        OSMutex& mMutex; // at 0x0
+    };
+
+public:
+    LCImpl() : mIsEnabled(false) {
+        OSInitMutex(&mMutex);
+    }
+
+    void Enable() {
+        Lock_ lock(*this);
+
+        if (!mIsEnabled) {
+            LCEnable();
+            mIsEnabled = true;
+        }
+    }
+
+    void Disable() {
+        Lock_ lock(*this);
+
+        if (mIsEnabled) {
+            LC::QueueWaitEx(0);
+            LCDisable();
+            mIsEnabled = false;
+        }
+    }
+
+    bool Lock() {
+        OSLockMutex(&mMutex);
+
+        if (mIsEnabled) {
+            LC::QueueWaitEx(0);
+            return true;
+        }
+
+        OSUnlockMutex(&mMutex);
+        return false;
+    }
+
+    void Unlock() {
+        LC::QueueWaitEx(0);
+        OSUnlockMutex(&mMutex);
+    }
+
+private:
+    bool mIsEnabled;        // at 0x0
+    mutable OSMutex mMutex; // at 0x4
 };
 
-}} // namespace nw4r::ut
+static LCImpl sLCImpl;
 
-typedef struct { unsigned char flag; char pad[3]; char mutex[0x20]; } Lbl;
-extern "C" {
-extern Lbl lbl_80554E28;
-void OSLockMutex(void *);
-void OSUnlockMutex(void *);
-void OSYieldThread(void);
-int LCQueueLength(void);
-void LCStoreBlocks(void);
-void LCEnable(void);
-void LCLoadBlocks(void);
-void LCDisable(void);
-void LCStoreData(void);
+} // namespace
+
+namespace LC {
+
+void Enable() {
+    sLCImpl.Enable();
 }
 
-using namespace nw4r::ut;
-
-// nw4r::ut::LC::Lock()
-int LC::Lock() {
-    int r;
-    OSLockMutex(lbl_80554E28.mutex);
-    if (lbl_80554E28.flag != 0) {
-        while (LCQueueLength() != 0) {
-            OSYieldThread();
-        }
-        r = 1;
-    } else {
-        OSUnlockMutex(lbl_80554E28.mutex);
-        r = 0;
-    }
-    return r;
+void Disable() {
+    sLCImpl.Disable();
 }
 
-// nw4r::ut::LC::Unlock()
-void LC::Unlock() {
-    while (LCQueueLength() != 0) {
-        OSYieldThread();
-    }
-    OSUnlockMutex(lbl_80554E28.mutex);
+bool Lock() {
+    return sLCImpl.Lock();
 }
 
-// nw4r::ut::LC::LoadBlocks(void*, void*, unsigned long)
-void LC::LoadBlocks(void* pDst, void* pSrc, unsigned long blocks) { LCLoadBlocks(); }
+void Unlock() {
+    sLCImpl.Unlock();
+}
 
-// nw4r::ut::LC::StoreBlocks(void*, void*, unsigned long)
-void LC::StoreBlocks(void* pDst, void* pSrc, unsigned long blocks) { LCStoreBlocks(); }
+void LoadBlocks(void* pDst, void* pSrc, u32 blocks) {
+    LCLoadBlocks(pDst, pSrc, blocks);
+}
 
-// nw4r::ut::LC::StoreData(void*, void*, unsigned long)
-void LC::StoreData(void* pDst, void* pSrc, unsigned long size) { LCStoreData(); }
+void StoreBlocks(void* pDst, void* pSrc, u32 blocks) {
+    LCStoreBlocks(pDst, pSrc, blocks);
+}
+
+void StoreData(void* pDst, void* pSrc, u32 size) {
+    LCStoreData(pDst, pSrc, size);
+}
+
+} // namespace LC
+} // namespace ut
+} // namespace nw4r

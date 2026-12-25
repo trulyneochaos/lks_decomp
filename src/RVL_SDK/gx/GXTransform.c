@@ -217,12 +217,12 @@ void GXLoadTexMtxImm(const Mtx mtx, u32 id, GXTexMtxType type) {
                ? (id - GX_PTTEXMTX0) * sizeof(f32) + GX_XF_MEM_DUALTEXMTX
                : id * 4 + (u64)GX_XF_MEM_POSMTX;
 
-    count = type == GX_MTX_2x4 ? (u64)(2 * 4) : 3 * 4;
+    count = type == GX_MTX2x4 ? (u64)(2 * 4) : 3 * 4;
     reg = count - 1;
     reg = addr | reg << 16;
     GX_XF_LOAD_REG_HDR(reg);
 
-    if (type == GX_MTX_3x4) {
+    if (type == GX_MTX3x4) {
         WriteMTXPS4x3(&WGPIPE, mtx);
     } else {
         WriteMTXPS4x2(&WGPIPE, mtx);

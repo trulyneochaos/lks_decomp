@@ -579,7 +579,7 @@ double sin(double x);
 
 double tan(double x);
 
-void fn_803D4D30(void);
+void acos(void);
 
 void fn_803D4D34(void);
 

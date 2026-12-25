@@ -1,23 +1,61 @@
-// ut_FileStream.cpp: native C++ (nw4r::ut::FileStream).
-// The base FileStream virtuals that live in this unit.
+#include <nw4r/ut.h>
 
-namespace nw4r { namespace ut {
+namespace nw4r {
+namespace ut {
 
-class IOStream;
+NW4R_UT_RTTI_DEF_DERIVED(FileStream, IOStream);
 
-class FileStream {
-public:
-    void Cancel();
-    int CancelAsync(void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
-};
+void FileStream::Cancel() {}
 
-// nw4r::ut::FileStream::Cancel()
-void FileStream::Cancel() {
+bool FileStream::CancelAsync(StreamCallback pCallback, void* pCallbackArg) {
+#pragma unused(pCallback)
+#pragma unused(pCallbackArg)
+    return true;
 }
 
-// nw4r::ut::FileStream::CancelAsync(void (*)(long, nw4r::ut::IOStream*, void*), void*)
-int FileStream::CancelAsync(void (*pCallback)(long, IOStream*, void*), void* pCallbackArg) {
-    return 0x1;
+u32 FileStream::FilePosition::Skip(s32 offset) {
+    if (offset != 0) {
+        s64 newOffset = mPosition + offset;
+        mPosition = Clamp<s64>(newOffset, 0, mFileSize);
+    }
+
+    return mPosition;
 }
 
-}} // namespace nw4r::ut
+u32 FileStream::FilePosition::Append(s32 offset) {
+    s64 newOffset = mPosition + offset;
+
+    if (newOffset < 0) {
+        mPosition = 0;
+    } else {
+        mPosition = newOffset;
+        mFileSize = Max(mPosition, mFileSize);
+    }
+
+    return mPosition;
+}
+
+void FileStream::FilePosition::Seek(s32 offset, u32 origin) {
+    switch (origin) {
+    case SEEK_ORIGIN_BEG: {
+        mPosition = 0;
+        break;
+    }
+
+    case SEEK_ORIGIN_END: {
+        mPosition = mFileSize;
+        break;
+    }
+
+    case SEEK_ORIGIN_CUR:
+    default: {
+        break;
+    }
+    }
+
+    Skip(offset);
+}
+
+
+} // namespace ut
+} // namespace nw4r

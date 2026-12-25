@@ -53012,6 +53012,8 @@ nw4r/lyt/lyt_init.cpp:
 	extab       start:0x8002BCCC end:0x8002BCD4
 	extabindex  start:0x8004A3AC end:0x8004A3B8
 	.text       start:0x80383904 end:0x80383958
+	.rodata     start:0x80492A28 end:0x80492A70
+	.sdata      start:0x80556FA8 end:0x80556FB0
 
 nw4r/lyt/text_80383958.cpp:
 	extab       start:0x8002BCD4 end:0x8002BCDC
@@ -53739,6 +53741,7 @@ RVL_SDK/os/OSMessage.c:
 
 RVL_SDK/os/OSMemory.c:
 	.text       start:0x8039FA84 end:0x803A0298
+	.data       start:0x804B3A70 end:0x804B3A80
 
 RVL_SDK/os/OSMutex.c:
 	.text       start:0x803A0298 end:0x803A059C
@@ -53829,6 +53832,8 @@ RVL_SDK/mtx/vec.c:
 
 RVL_SDK/mtx/quat.c:
 	.text       start:0x803A78F0 end:0x803A7C58
+	.rodata     start:0x80493F48 end:0x80493F58
+	.sdata2     start:0x8055EF88 end:0x8055EF98
 
 RVL_SDK/dvd/dvdfs.c:
 	.text       start:0x803A7C58 end:0x803A86A0
@@ -55039,11 +55044,9 @@ nw4r/ut/text_80454068.cpp:
 	.ctors      start:0x8045C1CC end:0x8045C1D0
 
 nw4r/ut/ut_FileStream.cpp:
-	.text       start:0x80454074 end:0x804541CC
-
-nw4r/ut/ut_FileStream_804541CC.cpp:
-	.text       start:0x804541CC end:0x804541D8
+	.text       start:0x80454074 end:0x804541D8
 	.ctors      start:0x8045C1D0 end:0x8045C1D4
+	.sbss       start:0x80558590 end:0x80558598
 
 nw4r/ut/ut_DvdFileStream.cpp:
 	.text       start:0x804541D8 end:0x804547A4
@@ -55067,11 +55070,9 @@ nw4r/ut/ut_NandFileStream_804557DC.cpp:
 	.ctors      start:0x8045C1DC end:0x8045C1E0
 
 nw4r/ut/ut_LockedCache.cpp:
-	.text       start:0x804557E8 end:0x8045597C
-
-nw4r/ut/ut_LockedCache_8045597C.cpp:
-	.text       start:0x8045597C end:0x80455994
+	.text       start:0x804557E8 end:0x80455994
 	.ctors      start:0x8045C1E0 end:0x8045C1E4
+	.bss        start:0x80554E28 end:0x80554E48
 
 nw4r/ut/ut_Font.cpp:
 	.text       start:0x80455994 end:0x80455A3C

@@ -702,7 +702,7 @@ double fn_803D4CB8(double x) {
     return fn_803D40D4(y[0], y[1], 1 - ((n & 1) << 1));
 }
 
-void fn_803D4D30(void) {
+void acos(void) {
     fn_803D0D54();
 }
 

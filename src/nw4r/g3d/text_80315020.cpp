@@ -65,7 +65,7 @@ void Fog::SetGP() const {
         if (r.type != GX_FOG_NONE) {
             GXSetFogRangeAdj(r.adjEnable, r.adjCenter, &r.adjTable);
         }
-        GXSetFog(r.type, r.color, r.startz, r.endz, r.nearz, r.farz);
+        GXSetFog(r.type, r.startz, r.endz, r.nearz, r.farz, r.color);
     }
 }
 

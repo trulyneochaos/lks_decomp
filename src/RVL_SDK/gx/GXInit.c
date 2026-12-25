@@ -9,10 +9,7 @@
 #include "revolution/GX/shortcut_xf_mem.h"
 #include "revolution/VI.h"
 #include "revolution/VI/vitypes.h"
-#define GXSetFog GXSetFog_unused
 #include "revolution/GX.h"
-#undef GXSetFog
-void GXSetFog(GXFogType, f32, f32, f32, f32, GXColor);
 #include "revolution/GX/GXFifo.h"
 #include "revolution/GX/GXRegs.h"
 #include "revolution/MTX.h"

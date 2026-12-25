@@ -12,7 +12,7 @@ extern void *fn_8032DEE4(void *p, int idx);
 extern int fn_80316200(void *p, int v);
 extern int fn_80316114(void *p, unsigned int idx, int v);
 extern void *fn_8032D5A0(void *p, unsigned int idx);
-extern float fn_803D4D30(void *a, float f);
+extern float acos(void *a, float f);
 extern void PSMTXIdentity(float *m);
 extern void PSMTXMultVec(float *mtx, Vec3_80227BA4 *src, Vec3_80227BA4 *dst);
 extern float PSVECMag(Vec3_80227BA4 *v);
@@ -128,7 +128,7 @@ void fn_80227BA4(Vec3_80227BA4 *pos, char *self, int *lightSet)
         } else if (dot < lbl_8055C800) {
             ang = lbl_8055C708;
         } else {
-            ang = fn_803D4D30(&tmp, dot);
+            ang = acos(&tmp, dot);
         }
         PSVECCrossProduct(&dir1, &dir2, &tmp);
         if (tmp.z < 0.0f) {

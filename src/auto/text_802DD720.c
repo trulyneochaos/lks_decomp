@@ -7,7 +7,7 @@ extern void *fn_8004CCE0(void *out, float, float, float);
 extern void fn_8009897C(void *out, void *a, void *b);
 extern float PSVECMag(const VEC3 *v);
 extern float *PSVECNormalize(const VEC3 *src, VEC3 *dst);
-extern double fn_803D4D30(double);
+extern double acos(double);
 extern float *PSVECCrossProduct(const VEC3 *a, const VEC3 *b, VEC3 *out);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(MTX34 *m, float x, float y, float z);
 extern void PSMTXIdentity(MTX34 *m);
@@ -31,7 +31,7 @@ void fn_802DD720(MTX34 *out, char *a, int b, void *c)
         ang = v.x * v.x;
         if (ang > 1.0f) ang = 1.0f;
         if (ang < -1.0f) ang = -1.0f;
-        ang = fn_803D4D30(ang);
+        ang = acos(ang);
         if (cross.x < 0.0f) {
             ang = -ang;
         }

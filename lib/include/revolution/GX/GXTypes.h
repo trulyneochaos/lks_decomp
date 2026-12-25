@@ -427,11 +427,6 @@ typedef enum _GXLogicOp {
     GX_LO_SET ,
 } GXLogicOp;
 
-typedef enum _GXMtxType {
-    GX_MTX_3x4 ,
-    GX_MTX_2x4 ,
-} GXMtxType;
-
 typedef enum _GXPixelFmt {
     GX_PF_RGB8_Z24 ,
     GX_PF_RGBA6_Z24 ,

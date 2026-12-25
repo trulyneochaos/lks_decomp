@@ -13,7 +13,7 @@ static inline void PSVECSubtract(const Vec *a, const Vec *b, Vec *out)
     out->y = a->y - b->y;
     out->z = a->z - b->z;
 }
-extern double fn_803D4D30(double);
+extern double acos(double);
 extern void PSMTXIdentity(void *);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(void *, float, float, float);
 extern void PSMTXTransApply(void *, void *, float, float, float);
@@ -51,7 +51,7 @@ void fn_8015D474(char *self, int idx, Vec *a, Vec *b)
         ang = lbl_8055AA80;
     if (ang < lbl_8055AAE0)
         ang = lbl_8055AAE0;
-    s = fn_803D4D30(ang);
+    s = acos(ang);
     if (cross.y < lbl_8055AA98)
         s = -s;
     PSMTXIdentity(mtx);

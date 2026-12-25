@@ -1,6 +1,6 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 199,
+ "sources": 204,
  "objects": 197,
  "units": [
   {
@@ -4807,6 +4807,22 @@
    "objdiff": "code and data 100%"
   },
   {
+   "unit": "RVL_SDK/mtx/quat.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/MTX/quat.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/mtx/quat.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "RVL_SDK/mtx/vec.c",
    "repo_url": "https://github.com/benhazey/marioparty8-decomp.git",
    "commit": "47a3d4b6541ca14cb83da9921297eb1dfb5ea281",
@@ -5196,6 +5212,22 @@
    "retail_banner": null,
    "files": [
     "src/RVL_SDK/os/OSError.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSMemory.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/OS/OSMemory.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSMemory.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
@@ -10632,6 +10664,22 @@
    "objdiff": "1 functions newly 100%, 4 at 100% in span"
   },
   {
+   "unit": "nw4r/lyt/lyt_init.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/lyt/lyt_init.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/lyt/lyt_init.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "nw4r/math/math_arithmetic.cpp",
    "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
    "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
@@ -12614,6 +12662,22 @@
    "objdiff": "code and data 100%"
   },
   {
+   "unit": "nw4r/ut/ut_FileStream.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/ut/ut_FileStream.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/ut/ut_FileStream.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "nw4r/ut/ut_Font.cpp",
    "repo_url": "https://github.com/ACreTeam/cf-decomp",
    "commit": "ecef279ab1d55d74c40b0ad86c0964951495a9ca",
@@ -12804,6 +12868,22 @@
     "lib/include/nw4r/ut/ut_NonCopyable.h",
     "lib/include/revolution/types.h",
     "src/nw4r/ut/ut_LinkList.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "nw4r/ut/ut_LockedCache.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/ut/ut_LockedCache.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/ut/ut_LockedCache.cpp"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
