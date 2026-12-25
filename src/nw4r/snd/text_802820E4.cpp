@@ -27,7 +27,7 @@ extern int typeInfo__Q34nw4r2ut14NandFileStream;
 void __dt__Q34nw4r3snd12SoundArchiveFv(void*, int);
 extern char lbl_8047BA5C[];
 extern char lbl_804A95B0[];
-extern char lbl_804A9668[];
+extern char __vt__Q44nw4r3snd6detail10PlayerHeap[];
 extern char lbl_80557AD0;
 extern char lbl_80557AD4[];
 
@@ -273,4 +273,4 @@ extern "C" int fn_80282C20(void)
     return 0x0;
 }
 
-extern "C" void fn_80282C28(int* p);
+extern "C" void __ct__Q44nw4r3snd6detail10PlayerHeapFv(int* p);

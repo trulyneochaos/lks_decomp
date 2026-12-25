@@ -10,7 +10,7 @@ extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...)
 extern "C" char lbl_8047DB90[];
 extern "C" char lbl_804AA39C[];
 extern "C" char lbl_804AA378[];
-extern "C" void fn_80282F98(void *, void *);
+extern "C" void DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(void *, void *);
 extern "C" void fn_8027AE9C(void *, void *);
 extern "C" void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
 extern "C" char **It_Node(char *);
@@ -31,7 +31,7 @@ extern "C" void fn_8029170C(char *self, char *arg1)
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         return;
     }
-    fn_80282F98(node, arg1);
+    DetachSound__Q44nw4r3snd6detail10PlayerHeapFPQ44nw4r3snd6detail10BasicSound(node, arg1);
     fn_8027AE9C(arg1, node);
     if (arg1 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AA39C, 0x233, lbl_804AA378);

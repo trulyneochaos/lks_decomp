@@ -41644,34 +41644,12 @@ nw4r/snd/text_802820E4.cpp:
 	.text       start:0x802820E4 end:0x80282C28
 
 nw4r/snd/snd_PlayerHeap.cpp:
-	extab       start:0x80021ECC end:0x80021F08
-	extabindex  start:0x80042B1C end:0x80042B40
-	.text       start:0x80282C28 end:0x80282DC8
-
-nw4r/snd/text_80282DC8.cpp:
-	extab       start:0x80021F08 end:0x80021F10
-	extabindex  start:0x80042B40 end:0x80042B4C
-	.text       start:0x80282DC8 end:0x80282E48
-
-nw4r/snd/text_80282E48.cpp:
-	extab       start:0x80021F10 end:0x80021F3C
-	extabindex  start:0x80042B4C end:0x80042B58
-	.text       start:0x80282E48 end:0x80282ECC
-
-nw4r/snd/text_80282ECC.cpp:
-	extab       start:0x80021F3C end:0x80021F44
-	extabindex  start:0x80042B58 end:0x80042B64
-	.text       start:0x80282ECC end:0x80282F1C
-
-nw4r/snd/text_80282F1C.cpp:
-	extab       start:0x80021F44 end:0x80021F4C
-	extabindex  start:0x80042B64 end:0x80042B70
-	.text       start:0x80282F1C end:0x80282F98
-
-nw4r/snd/text_80282F98.cpp:
-	extab       start:0x80021F4C end:0x80021F54
-	extabindex  start:0x80042B70 end:0x80042B7C
-	.text       start:0x80282F98 end:0x80283018
+	extab       start:0x80021ECC end:0x80021F54
+	extabindex  start:0x80042B1C end:0x80042B7C
+	.text       start:0x80282C28 end:0x80283018
+	.rodata     start:0x8047BCC8 end:0x8047BE08
+	.data       start:0x804A9668 end:0x804A9688
+	.sdata      start:0x80556440 end:0x80556450
 
 nw4r/snd/snd_RemoteSpeaker.cpp:
 	extab       start:0x80021F54 end:0x80021F5C

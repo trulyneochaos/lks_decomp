@@ -437,7 +437,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
 
 // --- auto/text_8028D5E8.c
 #pragma push
-int fn_80282C28(int p);
+int __ct__Q44nw4r3snd6detail10PlayerHeapFv(int p);
 int Create__Q44nw4r3snd6detail10PlayerHeapFPvUl(int p, int a, int n);
 void fn_803C7660(int, int, int);
 #pragma use_lmw_stmw on
@@ -456,7 +456,7 @@ int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n) {
     *size = c;
     if (old != 0) {
         x = (unsigned int)&a;
-        fn_80282C28(old);
+        __ct__Q44nw4r3snd6detail10PlayerHeapFv(old);
     } else {
         x = 0;
         fn_803C7660(0, 0, 0);
@@ -730,7 +730,7 @@ extern double lbl_8055D0F0;
 extern int fn_8027CDC0(int);
 extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 extern int fn_80289F7C(char *, int, int, int, void *, int);
-extern int fn_80282ECC(int);
+extern int GetFreeSize__Q44nw4r3snd6detail10PlayerHeapCFv(int);
 extern void fn_80285B3C(void *, void *, void *, void *);
 extern void fn_80285FBC(void *, int);
 extern void fn_80286040(void *, unsigned char);
