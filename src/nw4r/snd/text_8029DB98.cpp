@@ -6,7 +6,7 @@ extern void OSRestoreInterrupts(int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern void Erase__Q44nw4r2ut6detail12LinkListImplFPQ34nw4r2ut12LinkListNode(void*, void*);
 extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void*, void*, void*);
-extern void fn_8029A584(void*);
+extern void UpdateVoicesPriority__Q44nw4r3snd6detail5VoiceFv(void*);
 extern char lbl_804AA9F8[], lbl_804AAA1C[], lbl_804AAA28[], lbl_804AAA4C[], lbl_804AAA58[];
 extern char lbl_804AAA7C[], lbl_804AAA88[], lbl_804AAAAC[], lbl_804AAAE8[], lbl_804AAB0C[];
 extern char lbl_804AAB18[], lbl_804AAB3C[];
@@ -92,7 +92,7 @@ void fn_8029C5C4(char* self, char* p)
                 if (t == 0) {
                     Panic__Q24nw4r2dbFPCciPCce(lbl_804AAA7C, 0x23d, lbl_804AAA58);
                 }
-                fn_8029A584(p);
+                UpdateVoicesPriority__Q44nw4r3snd6detail5VoiceFv(p);
             }
         }
     }
