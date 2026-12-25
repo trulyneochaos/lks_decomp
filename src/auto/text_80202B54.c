@@ -18,7 +18,7 @@ extern "C" void fn_800C7CFC(void *, int, short, float, int);
 extern "C" char *fn_80059AB4();
 extern "C" int *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int,int,int);
+extern "C" void __throw(int,int,int);
 extern "C" void fn_8008FBA8(void *, void *);
 extern "C" int *fn_80224698(void *);
 extern "C" char *fn_8005FE94(int);
@@ -109,7 +109,7 @@ extern "C" int fn_80202B54(int *args)
                     *p = (int)lbl_8049A640;
                 } catch (...) {
                     fn_8007347C(p, queue + 16);
-                    fn_803C7660(0,0,0);
+                    __throw(0,0,0);
                 }
             }
             if (p) {

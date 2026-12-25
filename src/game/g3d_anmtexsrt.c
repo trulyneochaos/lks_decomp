@@ -867,7 +867,7 @@ extern "C" void fn_80307A88(unsigned char *self, int idx, const char *p, unsigne
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void fn_803063C0(void *, void *, void *, void *, int, int);
-extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void __throw(void *, void *, void *);
 extern char lbl_804AE4DC[];
 extern "C" void *fn_80307CB0(void *arg1, void *model, int **res, int id)
 {
@@ -902,7 +902,7 @@ extern "C" void *fn_80307CB0(void *arg1, void *model, int **res, int id)
         PTRCHK_9630((unsigned long)mem, 0xb0, 0x3c);
         return mem;
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     return mem;
 }
 #pragma cplusplus reset

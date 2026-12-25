@@ -7,7 +7,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int fn_80337004(const void *);
 extern void *MEMAllocFromAllocator(void *, u32);
 extern void fn_802F730C(void *, void *, void *, void *, void *, int, void *, int, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 
 static inline void nw4r_ut_CheckPointer(int a, int line, int off)
 {
@@ -63,6 +63,6 @@ void *fn_802F6F2C(void *pAllocator, int pNode, const void **ppv, int a4)
         fn_802F730C((void *)(r + 0x24), pAllocator, (void *)r, (void *)(r + w1),
                     (void *)(r + w2), a4, (void *)(r + w3), u, (void *)pNode);
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     return (void *)r;
 }

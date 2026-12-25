@@ -6,7 +6,7 @@ void *fn_800733DC(int, void *);
 void *__alloca();
 #endif
 void fn_8007347C(void *, void *);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *memcpy(void *, const void *, unsigned long);
 void *fn_8008FBA8(void *, void *);
 void *fn_800C1014(void *);
@@ -27,7 +27,7 @@ int fn_801A61A4(char *self, void *src)
         volatile void *sp = __alloca(0);
         fn_800C1014(dest);
         fn_8007347C(dest, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     if (dest == 0)
         return 0;

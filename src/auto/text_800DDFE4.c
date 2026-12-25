@@ -24,7 +24,7 @@ extern void fn_800DE114(void* p);
 extern void fn_800DDF9C(void* p);
 extern int fn_800733DC(int a, void* obj);
 extern void fn_8007347C(void* arg, void* obj);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void* memcpy(void* dst, const void* src, unsigned long n);
 extern void fn_8008FBA8(void* p, void* x);
 extern void* dtor_8004B6C8(void* self, int deleting);
@@ -48,7 +48,7 @@ void fn_800DDFE4(void)
             fn_800DDF9C(buf);
             fn_8007347C(r29, r30);
         }
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         if (r29 != 0) {
             memcpy(r29, buf, 0x98);
         }

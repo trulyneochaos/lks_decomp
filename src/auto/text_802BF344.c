@@ -25,7 +25,7 @@ extern char *LoadPackage__9CPackFileFPcPvUi(void *, char *, void *, unsigned int
 extern void *fn_8007342C(unsigned int, void *);
 extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void __dt__9CPackFileFv(void *, int);
 extern int fn_80073208(void *);
 extern void fn_80052F0C(int *, int, int);
@@ -71,7 +71,7 @@ int fn_802BF344(int a, int b, void *c)
     if (p != 0)
         p = __construct_new_array(p, fn_802BEC70, fn_802BF664, 0xc, type);
     fn_8007351C(p, c);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)a = p;
     if (p == 0) {
         __dt__9CPackFileFv(pack, -1);

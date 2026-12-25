@@ -24,7 +24,7 @@ extern "C" void fn_8007BCC8(void);
 extern "C" void dtor_8007BE34(void);
 extern "C" void fn_8018B880(void);
 extern "C" void dtor_8018B89C(void);
-extern "C" void fn_803C7660(int a, int b, int c);
+extern "C" void __throw(int a, int b, int c);
 extern "C" float lbl_8055DC00;
 extern "C" void *lbl_80557BAC;
 
@@ -35,7 +35,7 @@ extern void fn_8007BCC8(void);
 extern void dtor_8007BE34(void);
 extern void fn_8018B880(void);
 extern void dtor_8018B89C(void);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern float lbl_8055DC00;
 extern void *lbl_80557BAC;
 extern "C" void fn_802D5F2C(void *arg)
@@ -57,6 +57,6 @@ extern "C" void fn_802D5F2C(void *arg)
         }
         fn_8007347C(p, arg);
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     lbl_80557BAC = p;
 }

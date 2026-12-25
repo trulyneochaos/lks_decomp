@@ -11,7 +11,7 @@ extern void fn_800518EC(void *);
 extern void *fn_8007342C(unsigned int, void *);
 extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *fn_8014E8E0(void *, short);
 extern void fn_8004B3F8(char *, short, void *);
 extern void fn_80051F70(void *, int, void *);
@@ -54,7 +54,7 @@ void fn_80063444(char *self)
         arr = (char *)__construct_new_array(arr, (void *)fn_8004B020, (void *)fn_800516A0, 0x4cc, 0x144);
     }
     fn_8007351C(arr, self + 0x24);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (arr != 0) {
         for (i = 0; i < 0x144; i++) {
             e = (char *)fn_8014E8E0(ctx, i);
@@ -68,7 +68,7 @@ void fn_80063444(char *self)
         arr2 = (char *)__construct_new_array(arr2, (void *)fn_80100404, (void *)dtor_80063650, 0xa54, n);
     }
     fn_8007351C(arr2, self);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     fn_8006512C(self + 0x24);
     fn_800651A8();
     fn_80065568(q);

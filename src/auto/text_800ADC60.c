@@ -3,7 +3,7 @@
 
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8007288C(void *);
 extern void fn_800728C0(void *);
 extern void fn_800728E4(void *, void *, int, int);
@@ -87,7 +87,7 @@ void *fn_800ADC60(char *arg)
         }
     } else {
         fn_8007347C(p, arg);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     lbl_805576A0 = p;
     if (p != 0) {
@@ -126,7 +126,7 @@ void *fn_800ADC60(char *arg)
 }
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8007288C(void *);
 extern void fn_800728C0(void *);
 extern void fn_800728E4(void *, void *, int, int);

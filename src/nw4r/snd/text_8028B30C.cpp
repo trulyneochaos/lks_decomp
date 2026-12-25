@@ -13,11 +13,11 @@ extern void *GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-extern int fn_8029BC34(void *, int);
+extern int GetRequiredMemSize__Q44nw4r3snd6detail12VoiceManagerFi(void *, int);
 extern int fn_802777CC(void *, int);
 extern int fn_8027BA1C(void *, int);
 extern void fn_802777D8(void *, void *, int);
-extern void fn_8029BC3C(void *, void *, int);
+extern void Setup__Q44nw4r3snd6detail12VoiceManagerFPvUl(void *, void *, int);
 extern void fn_8027BA28(void *, void *, int);
 extern void fn_802840BC(void);
 extern void fn_80272EC8(void *);
@@ -46,7 +46,7 @@ void fn_80291970(unsigned char *self, int a, int b)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047DD70, 0x6d, lbl_8047DD70 + 0x4e);
     }
     voices = AXGetMaxVoices();
-    v1 = fn_8029BC34(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), voices);
+    v1 = GetRequiredMemSize__Q44nw4r3snd6detail12VoiceManagerFi(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), voices);
     v2 = fn_802777CC(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), voices);
     base = v2 + *(int *)(self + 4);
     ptr = v1 + *(int *)(self + 0xc);
@@ -87,7 +87,7 @@ void fn_80291970(unsigned char *self, int a, int b)
         v1 = p + *(int *)(self + 4);
         lbl_80557AF4 = AXGetMaxVoices();
         fn_802777D8(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), (void *)p, fn_802777CC(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), lbl_80557AF4));
-        fn_8029BC3C(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), (void *)v1, fn_8029BC34(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), lbl_80557AF4));
+        Setup__Q44nw4r3snd6detail12VoiceManagerFPvUl(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), (void *)v1, GetRequiredMemSize__Q44nw4r3snd6detail12VoiceManagerFi(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), lbl_80557AF4));
         fn_8027BA28(GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(), (void *)p, fn_8027BA1C(GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(), lbl_80557AF4));
         fn_802840BC();
     }

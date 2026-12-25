@@ -5,7 +5,7 @@ extern int lbl_80557B74;
 extern unsigned short lbl_80557B80;
 extern void *fn_8007342C(int size, int align);
 extern void fn_8007351C(void *p, int align);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern int fn_80052AA4(int);
 extern void *__construct_new_array(void *self, void (*ctor)(void *, int), void (*dtor)(void *, int), int stride, int count);
 extern void fn_802BE7C4(void *p, int flag);

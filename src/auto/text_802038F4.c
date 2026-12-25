@@ -17,7 +17,7 @@ extern void fn_800C9C98(void *p, int val, unsigned int mode);
 extern char *fn_80059AB4(void);
 extern void *fn_800733DC(unsigned long size, void *desc);
 extern void fn_8007347C(void *p, void *desc);
-extern int fn_803C7660(int, int, int);
+extern int __throw(int, int, int);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern int fn_8008FBA8(void *a, void *b);
 extern void dtor_800728BC(void *p, int flag);
@@ -79,7 +79,7 @@ int fn_802038F4(Arg *args)
                 fn_800C9A8C(&big);
             } else {
                 fn_8007347C(obj, base + 0x164c + 0x10);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
             if (obj != 0) {
                 memcpy(obj, &big, 0x1d00);
@@ -100,7 +100,7 @@ int fn_802038F4(Arg *args)
                 fn_800CC214(&big2);
             } else {
                 fn_8007347C(obj, base + 0x164c + 0x10);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
             if (obj != 0) {
                 memcpy(obj, &big2, 0x380);

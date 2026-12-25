@@ -10,7 +10,7 @@ extern "C" void fn_8007351C(void *, void *) throw();
 extern "C" void fn_8007351C(void *, void *) throw(...);
 #endif
 extern "C" void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
-extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void __throw(void *, void *, void *);
 extern "C" void fn_801851C0(void);
 extern "C" void fn_801851EC(void *, int);
 extern char lbl_8046DC1A[];

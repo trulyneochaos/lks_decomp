@@ -38,7 +38,7 @@ extern void fn_802F06C0(void *p, int a);
 extern void *fn_800733DC(int a, void *p);
 extern void fn_8005F18C(void);
 extern void fn_8007347C(void *p, void *q);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void fn_801C09EC(void);
 extern void fn_801C0814(void *p);
 extern void fn_80090F34(void *p);
@@ -173,7 +173,7 @@ void fn_800611CC(unsigned char *self)
         fn_8005F18C();
     } else {
         fn_8007347C(p, self);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     lbl_805575C4 = (int)p;
     lbl_804D6D58[0] = (int)p;
@@ -183,7 +183,7 @@ void fn_800611CC(unsigned char *self)
         fn_801C09EC();
     } else {
         fn_8007347C(p, self + 0x24);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     lbl_804D6D58[2] = (int)p;
     fn_801C0814(self + 0x24);

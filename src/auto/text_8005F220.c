@@ -35,7 +35,7 @@ extern int fn_800731B4(void *);
 extern void fn_800728C0(void *);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_802237CC(void);
 extern void fn_80224354(void);
 extern void fn_8005F07C(void);
@@ -80,7 +80,7 @@ void fn_8005F220(Ctx *self, Cfg *cfg)
     if (p == 0) {
         fn_802237CC();
         fn_8007347C(p, lbl_804D6CCC);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     lbl_80557588 = p;
     *(void **)(p + 0x368) = fn_8005F07C;

@@ -8,7 +8,7 @@ extern int lbl_80557670;
 extern "C" int fn_800733DC(int, int);
 extern "C" void fn_80097918(int);
 extern "C" void fn_8007347C(int, int);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 
 extern "C" int fn_800979E8(int param)
 {
@@ -22,7 +22,7 @@ extern "C" int fn_800979E8(int param)
         }
     }
     fn_8007347C(p, param);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     lbl_80557670 = p;
     return p;
 }

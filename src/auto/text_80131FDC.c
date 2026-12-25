@@ -27,7 +27,7 @@ typedef struct {
 
 extern void *fn_8007342C(unsigned int size, void *heap);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_801321DC(void *);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern int strlen(const char *);
@@ -55,7 +55,7 @@ int fn_80131FDC(char *mgr, char *ctl, void *buf)
     if (items != 0)
         items = (Item *)__construct_new_array(items, (void *)fn_801321DC, 0, 8, n);
     fn_8007351C(items, buf);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(Item **)(mgr + 4) = items;
     base = ctl + 0xc;
     task = 0;

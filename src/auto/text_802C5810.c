@@ -16,7 +16,7 @@ extern "C" void fn_802C5734(void);
 extern "C" void fn_8008FBA8(int, void *);
 #pragma cplusplus on
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void fn_802C5810(void *param_1)
 {
     int obj;

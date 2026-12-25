@@ -20,7 +20,7 @@ extern void OSReport(const char *fmt, ...);
 extern void *fn_800733DC(int, void **);
 extern void fn_8007FD28();
 extern void fn_8007347C(void *, void **);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8007FD9C();
 extern void *fn_80073314(char *, void **);
 extern void fn_8007FEF4(void *, void *);
@@ -45,7 +45,7 @@ int fn_8018E28C(UnkStruct *arg) {
     if (res != 0) {
         fn_8007FD28();
         fn_8007347C(res, lbl_805578A0);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
 
     if (res == 0) {

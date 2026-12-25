@@ -25,7 +25,7 @@ int fn_800DB380(void *p);
 void fn_800DB7A8(char *obj, int a, int b);
 void *fn_800733DC(unsigned long size, void *desc);
 void fn_8007347C(void *p, void *desc);
-void fn_803C7660(int a, int b, int c);
+void __throw(int a, int b, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 int sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);

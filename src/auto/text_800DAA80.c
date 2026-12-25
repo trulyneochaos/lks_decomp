@@ -17,7 +17,7 @@ void fn_800DABB4(void *p);
 char *fn_80059AB4(void);
 char *fn_800733DC(int size, void *obj);
 void fn_8007347C(void *arg, Unk800DAA80 *obj);
-void fn_803C7660(unsigned long a, unsigned long b, int c);
+void __throw(unsigned long a, unsigned long b, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 void fn_8008FBA8(void *a, void *b);
 void *dtor_800DAB4C(void *p, short deleting);
@@ -48,7 +48,7 @@ extern "C" void fn_800DAA80(void)
             }
         }
         fn_8007347C(p, arg);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         if (p == 0) goto done;
         memcpy(p, buf, 0xb0);
         fn_8008FBA8(obj, p);

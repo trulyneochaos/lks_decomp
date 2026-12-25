@@ -21,7 +21,7 @@ extern "C" {
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void fn_8010FCD0(void *, void *, int);
 extern void *fn_800730CC(unsigned char *);
 extern void *fn_8031F828(void *, int, int);
@@ -54,7 +54,7 @@ extern "C" void fn_800FD428(S800FD428 *self, void *heap)
         obj = __construct_new_array(obj, (void *)fn_8009B300, (void *)fn_80065FC8, 0xc, count);
     }
     fn_8007351C(obj, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self->unk28 = obj;
     fn_8010FCD0(self->unk2c, heap, count);
     self->unk24 = 0;

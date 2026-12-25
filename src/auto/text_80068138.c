@@ -15,7 +15,7 @@ extern int fn_8008AED8(void *, void *);
 extern int fn_8008B0C0(void *, void *);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void *fn_803C7660(void);
+extern void *__throw(void);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void *fn_8008FBA8(void *, void *);
 extern void *fn_8008FB58(void *, unsigned int);
@@ -55,7 +55,7 @@ int fn_80068138(char *self, char *arg)
     } else {
         fn_8007347C(o, g + 0x10);
     }
-    fn_803C7660();
+    __throw();
     if (o != 0) {
         memcpy(o, &entry[0x20], 0xac);
     }

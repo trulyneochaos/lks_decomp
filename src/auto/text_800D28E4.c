@@ -14,7 +14,7 @@ extern void fn_800D28C0(void *object, void *entry);
 extern void fn_800D2824(char *p);
 extern void *fn_800733DC(unsigned long size, void *desc);
 extern void fn_8007347C(void *p, void *desc);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern void fn_8008FBA8(void *a, void *b);
 extern void *dtor_800D29DC(void *p, int flag);
@@ -39,7 +39,7 @@ void fn_800D28E4(char *arg)
             if (entry == 0) {
                 fn_800D2824(buf.obj);
                 fn_8007347C(entry, list + 0x10);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
             if (entry != 0) {
                 memcpy(entry, buf.obj, 0x58);

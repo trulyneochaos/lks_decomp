@@ -7,7 +7,7 @@ extern int fn_802F84A8(void *resRes);
 extern unsigned int fn_80337004(const void *);
 extern void *MEMAllocFromAllocator(void *, u32);
 extern void fn_802F850C(void *, void *, void *, void *, void *, void *, void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 
 static inline void nw4r_ut_CheckPointer(u32 a, int line, int off)
 {
@@ -77,6 +77,6 @@ void *fn_802F804C(void *pAllocator, void *resRes, void **ppv, void *pNode, int f
         pInfo[2] = pAllocator;
         fn_802F850C(pBlock, pInfo, resRes, pNode, pMat, pTex, (void *)n, (void *)pNode);
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     return pBlock;
 }

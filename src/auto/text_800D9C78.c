@@ -17,7 +17,7 @@ void fn_800D9BEC(void *p);
 char *fn_80059AB4(void);
 void *fn_800733DC(int size, void *obj);
 void fn_8007347C(void *arg, Unk800D9C78 *obj);
-void fn_803C7660(void *a, void *b, void *c);
+void __throw(void *a, void *b, void *c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 void fn_8008FBA8(void *a, void *b);
 void *dtor_800D9D48(void *p, short deleting);

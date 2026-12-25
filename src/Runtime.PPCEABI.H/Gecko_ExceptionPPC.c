@@ -254,7 +254,7 @@ extern int OSCreateHeap(void *, void *);
 extern void *OSSetCurrentHeap(void *);
 extern void OSFreeToHeap(int, void *);
 void fn_803C7260(char *self);
-void fn_803C7660(int a, int b, int c)
+void __throw(int a, int b, int c)
 {
     ((void (*)(char *, void *, void *))fn_803C7260)((char *)&a, (void *)b, (void *)c);
 }

@@ -13,7 +13,7 @@ typedef struct Grid8029AAB8 {
     void* items[16][4];
 } Grid8029AAB8;
 
-void fn_8029AAB8(Grid8029AAB8* grid) {
+void ResetDelta__Q44nw4r3snd6detail5VoiceFv(Grid8029AAB8* grid) {
     char* row;
     char* cell;
     int i;

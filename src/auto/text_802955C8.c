@@ -10,8 +10,8 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void fn_80296824(void);
-extern int fn_8029BF08(void *self, int channels, int voices, int priority, void *callback, void *callbackArg);
-extern void fn_80299908(void *);
+extern int AllocVoice__Q44nw4r3snd6detail12VoiceManagerFiiiPFPQ44nw4r3snd6detail5VoiceQ54nw4r3snd6detail5Voice19VoiceCallbackStatusPv_vPv(void *self, int channels, int voices, int priority, void *callback, void *callbackArg);
+extern void Free__Q44nw4r3snd6detail5VoiceFv(void *);
 #pragma use_lmw_stmw on
 static inline int LockInterrupts(AutoInterruptLock *lock)
 {
@@ -38,12 +38,12 @@ int fn_802955C8(void *self, int voices)
     while (count < *(int *)((char *)self + 0x828)) {
         if (*(unsigned char *)p != 0) {
             instance = GetInstance__Q44nw4r3snd6detail12VoiceManagerFv();
-            if (fn_8029BF08(instance, *(int *)(p + 0xc), voices, 0xff, fn_80296824, p) == 0) {
+            if (AllocVoice__Q44nw4r3snd6detail12VoiceManagerFiiiPFPQ44nw4r3snd6detail5VoiceQ54nw4r3snd6detail5Voice19VoiceCallbackStatusPv_vPv(instance, *(int *)(p + 0xc), voices, 0xff, fn_80296824, p) == 0) {
                 param = 0;
                 i = 0;
                 while (i < count) {
                     if (*(void **)(entry + 4) != 0) {
-                        fn_80299908(*(void **)(entry + 4));
+                        Free__Q44nw4r3snd6detail5VoiceFv(*(void **)(entry + 4));
                         *(void **)(entry + 4) = 0;
                     }
                     entry += 0x38;

@@ -21,7 +21,7 @@ int fn_80059AB4(void);
 void fn_80090110(char *, void *, void *);
 void *fn_800733DC(int, char *);
 void fn_8007347C(void *, char *);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void fn_8008FBA8(char *, void *);
 void *memcpy(void *, const void *, unsigned long);
 void fn_802C60BC(void);
@@ -50,7 +50,7 @@ void fn_802C63EC(void *param_1)
                 fn_802C61C4();
             } catch (...) {
                 fn_8007347C(dest, (char *)iVar1 + 0x1694);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
         }
         if (dest != 0) {

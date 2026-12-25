@@ -17,7 +17,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
 extern void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void fn_80332888(void *);
 extern void fn_803327B0(void *, void *);
 extern int fn_803310A4(void *);
@@ -112,7 +112,7 @@ int fn_800F1E5C(struct F1E5CObj *self, unsigned int arg2, void *heap)
         arr = __construct_new_array(arr, (void *)fn_800F21D4, 0, 0x34, count);
     }
     fn_8007351C(arr, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self->array = arr;
     for (i = 0, off = 0; i < (unsigned)self->count; i++, off += 0x34) {
         *(void **)((char *)self->array + off) = (void *)fn_803310A0((char *)self + 0x8, i);

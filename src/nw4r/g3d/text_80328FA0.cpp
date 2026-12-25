@@ -11,7 +11,7 @@ extern "C" void fn_80287304(char *);
 extern "C" int fn_80285074(char *, int);
 extern "C" void fn_8029252C(char *, char *);
 extern "C" char *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
-extern "C" void fn_8027D0E8(char *, char *);
+extern "C" void UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(char *, char *);
 extern "C" void fn_80286768(void *);
 extern "C" char lbl_8047C130[];
 extern "C" double lbl_8055D000;
@@ -71,7 +71,7 @@ void fn_80285678(char *self)
                     if (self != 0) {
                         q = self + 0xd0;
                     }
-                    fn_8027D0E8(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), q);
+                    UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), q);
                     *(unsigned char *)(self + 0xe8) = 0;
                 }
                 {

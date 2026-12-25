@@ -6,7 +6,7 @@ extern void *lbl_80557968;
 extern float lbl_8055BC08;
 extern void *fn_800733DC(int size, void *heap);
 extern void fn_8007347C(void *p, void *heap);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_801C41A4(void *);
 extern void fn_801C2008(void *, void *, int);
 extern void fn_801C4048(void *, void *, int);

@@ -20,7 +20,7 @@ void fn_800CD9C4(void *, void *, int);
 void *fn_80059AB4(void);
 void *fn_800733DC(unsigned long, void *);
 void fn_8007347C(void *, void *);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *memcpy(void *, const void *, unsigned long);
 void fn_8008FBA8(void *, void *);
 
@@ -77,7 +77,7 @@ int fn_801EE5A8(int *self)
             fn_800CD920(self);
         } else {
             fn_8007347C(v, (char *)base + 0x10);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     list = v;

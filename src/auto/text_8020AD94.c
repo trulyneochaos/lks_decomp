@@ -13,7 +13,7 @@ extern void *fn_80126334(void *);
 extern void *fn_8007342C(unsigned int, void *);
 extern void *__construct_new_array(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
 extern void fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern int OSReport(const char *, ...);
 extern char *fn_8007CAA0(void *);
 extern char *fn_80073314(char *, void *);
@@ -39,7 +39,7 @@ void fn_8020AD94(int arg0, char *arg1)
             arr = __construct_new_array(arr, fn_80074090, 0, 8, (unsigned char)(arg0 - 1));
         }
         fn_8007351C(arr, lbl_805579B0);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         *(char **)(s + 8) = arr;
     } else {
         OSReport(lbl_804744A1 + 0x3f);

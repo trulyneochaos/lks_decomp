@@ -16,7 +16,7 @@ extern void *fn_800C4680(void *);
 extern void fn_8004BDB4(void *, void *);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern int fn_8008FBA8(void *, void *);
 extern void dtor_8004B6C8(void *, int);
@@ -50,7 +50,7 @@ int fn_800C46D0(Buf800C46D0 *b, int a)
                 fn_800C4680(b->head);
             }
             fn_8007347C(p, desc);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (p != 0) {
                 memcpy(p, b->head, 0x34);
                 r = fn_8008FBA8(obj, p);

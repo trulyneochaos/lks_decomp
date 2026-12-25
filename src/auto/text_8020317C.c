@@ -8,7 +8,7 @@ extern void fn_80083F70(void *);
 extern int fn_8012EDDC(void);
 extern void fn_801813B0(void *, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(void *, int, int);
+extern void __throw(void *, int, int);
 extern void fn_8008FBA8(void *, void *);
 extern void dtor_8023C924(void *, short);
 extern void __destroy_arr(void *, void (*)(void *, int), int, int);
@@ -147,7 +147,7 @@ extern "C" int fn_8020317C(char *self)
             fn_80083F70(item + 0x6e0);
             } catch (...) {
                 fn_8007347C(item, heap);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
         }
         if (item) {

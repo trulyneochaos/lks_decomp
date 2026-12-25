@@ -25,7 +25,7 @@ extern "C" float lbl_8055ABB0;
 extern "C" void OSReport(const char *, ...);
 extern "C" void *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void *fn_80163C5C(void *);
 extern "C" void *fn_80383CC0(void *);
 extern "C" int fn_80382164(void *, void *);
@@ -77,7 +77,7 @@ extern "C" int fn_80163950(Object80163950 *self, void *vt, char *name, void *des
         fn_80383CC0(r);
     }
     fn_8007347C(r, path);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)((char *)self + 0x10) = r;
     if (*(void **)((char *)self + 0xc) == 0 || r == 0) {
         OSReport(lbl_80468528 + 0x41, 0x75, lbl_804A24D0, name);

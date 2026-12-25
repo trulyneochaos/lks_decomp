@@ -11,7 +11,7 @@ void fn_800CD620(void*, unsigned int);
 char* fn_80059AB4();
 void* fn_800733DC(unsigned long, void*);
 void fn_8007347C(void*, void*);
-void* fn_803C7660(void*, void*, void*);
+void* __throw(void*, void*, void*);
 void* fn_8008FBA8(void*, void*);
 void* memcpy(void*, const void*, unsigned long);
 }

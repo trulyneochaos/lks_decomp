@@ -234,9 +234,9 @@ extern void OSRestoreInterrupts(int);
 extern void* GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void* GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
 extern void fn_80278358(void*, void*);
-extern void fn_8029C334(void*, void*);
+extern void FreeVoice__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(void*, void*);
 #pragma use_lmw_stmw on
-void fn_80299908(char* self)
+void Free__Q44nw4r3snd6detail5VoiceFv(char* self)
 {
     volatile int enabled;
     char *row;
@@ -258,7 +258,7 @@ void fn_80299908(char* self)
         }
     }
     *(int *)(self + 0x8c) = 0;
-    fn_8029C334(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), self);
+    FreeVoice__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), self);
     *(unsigned char *)(self + 0x9c) = 0;
     OSRestoreInterrupts(enabled + 0);
 }
@@ -598,7 +598,7 @@ void fn_8029A3DC(char *self, int index, float *src)
 extern char lbl_804810C4[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *str, ...);
 extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
-extern void fn_8029C5C4(void *, int);
+extern void ChangeVoicePriority__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(void *, int);
 extern void fn_80275398(void **, int);
 
 #pragma use_lmw_stmw on
@@ -620,7 +620,7 @@ void fn_8029A4A4(char *self, int level)
         Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x319, lbl_804810C4 + 0x229, level, 0, 0xff);
     }
     *(int *)(self + 0xa4) = level;
-    fn_8029C5C4(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), (int)self);
+    ChangeVoicePriority__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), (int)self);
     if (*(int *)(self + 0xa4) == 1) {
         for (row = self, i = 0; i < *(int *)(self + 0x8c); row += 0x10, i++) {
             for (cell = row, j = 0; j < *(int *)(self + 0x90); cell += 4, j++) {
@@ -642,7 +642,7 @@ void fn_8029A4A4(char *self, int level)
 extern void fn_80275398(void **, int);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void fn_8029A584(char *grid)
+void UpdateVoicesPriority__Q44nw4r3snd6detail5VoiceFv(char *grid)
 {
     char *row;
     char *cell;

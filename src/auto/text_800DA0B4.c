@@ -7,7 +7,7 @@ extern "C" int fn_80059AB4(void);
 extern "C" void *fn_800733DC(int a, void *obj);
 extern "C" void fn_800DA184(void);
 extern "C" void fn_8007347C(void *arg, void *obj);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void *memcpy(void *dst, const void *src, unsigned long n);
 extern "C" int fn_8008FBA8(void *p, void *x);
 
@@ -30,7 +30,7 @@ extern "C" int fn_800DA0B4(void *param_1)
         fn_800DA184();
     } else {
         fn_8007347C(0, obj + 0x10);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         return 0;
     }
     memcpy(dest, param_1, 0x34);

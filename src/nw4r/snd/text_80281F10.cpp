@@ -3,7 +3,7 @@
 extern "C" {
 int fn_8028063C(void*);
 void* fn_80281E68(void*);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 }
 
 extern "C" int fn_80281F10(char* self, int val)
@@ -17,7 +17,7 @@ extern "C" int fn_80281F10(char* self, int val)
     try {
         fn_80281E68((void*)r);
     } catch (...) {
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
 end:
     if (r != 0) {

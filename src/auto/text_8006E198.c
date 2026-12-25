@@ -5,7 +5,7 @@
 extern "C" void *fn_8007342C(unsigned int, void *);
 extern "C" void fn_8007351C(void *, void *) throw();
 extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
-extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void __throw(void *, void *, void *);
 extern "C" int OSReport(const char *, ...);
 extern "C" void fn_8006D868(void *);
 extern "C" void dtor_8006D89C(void *);

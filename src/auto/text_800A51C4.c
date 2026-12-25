@@ -59,7 +59,7 @@ extern int fn_80090AD4(void *, void *);
 extern void *fn_8007342C(unsigned size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_800A384C(void *);
 extern void fn_800A3874(void *);
 extern void fn_800A3C08(void *);
@@ -95,7 +95,7 @@ int fn_800A51C4(void *a, Out *o, char *src, void *heap)
         mem = __construct_new_array(mem, fn_800A384C, fn_800A3874, 0x54, n);
     }
     fn_8007351C(mem, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     o->sub = mem;
     if (mem == 0) {
         return 0;
@@ -140,7 +140,7 @@ int fn_800A51C4(void *a, Out *o, char *src, void *heap)
                     mem = __construct_new_array(mem, fn_800A3C08, fn_800A3C3C, 0x20, n2);
                 }
                 fn_8007351C(mem, heap);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
                 e->unk44 = (char *)mem;
                 for (j = 0; j < (unsigned)n2; j++) {
                     int id = e2[j].unk0;

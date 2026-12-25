@@ -13,7 +13,7 @@ typedef struct {
 extern void *fn_8007342C(unsigned size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_800EA170(void *);
 extern void *fn_800730CC(void *heap);
 extern void *fn_8031F828(void *heap, int, int);
@@ -34,7 +34,7 @@ extern int fn_800F5C8C(void *self, void *heap, unsigned int count)
     if (mem != 0)
         mem = __construct_new_array(mem, (void *)fn_800EA070, (void *)fn_800EB768, 0x198, count);
     fn_8007351C(mem, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)((char *)self + 8) = mem;
     if (mem == 0)
         return 0;

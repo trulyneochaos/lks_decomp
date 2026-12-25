@@ -9,7 +9,7 @@ extern void fn_8007347C(void *, void *);
 extern void *fn_802D8F60(void *);
 extern void *fn_802D9008(void *, int);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 #endif
 #pragma cplusplus on
 extern "C" void *fn_800733DC(int, void *);
@@ -17,7 +17,7 @@ extern "C" void fn_8007347C(void *, void *);
 extern "C" void *fn_802D8F60(void *);
 extern "C" void *fn_802D9008(void *, int);
 extern "C" void __construct_array(void *, void *, void *, int, int);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 #pragma cplusplus on
 #pragma exceptions on
 extern "C" int fn_802D90D8(void *arg)
@@ -32,7 +32,7 @@ extern "C" int fn_802D90D8(void *arg)
                 *((char *)p + 0x6604) = 3;
             } catch (...) {
                 fn_8007347C(p, arg);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
         }
         lbl_80557BD0 = p;

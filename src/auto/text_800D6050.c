@@ -12,7 +12,7 @@ extern int fn_800D6308(void *, short);
 extern void *fn_80059AB4(void);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void *fn_8008FBA8(void *, void *);
 extern void dtor_8004B6C8(void *, int);
@@ -41,7 +41,7 @@ int fn_800D6050(short id)
                 fn_800D6004(buf);
             }
             fn_8007347C(p, desc);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (p == 0) {
                 ret = 0;
             } else {

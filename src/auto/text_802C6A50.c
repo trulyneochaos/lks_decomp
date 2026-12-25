@@ -15,7 +15,7 @@ extern void fn_802C6D0C(char *, short, int);
 extern void *fn_80059AB4(void);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void fn_8008FBA8(void *, void *);
 extern void dtor_802C6B84(void *, int);
@@ -45,7 +45,7 @@ void fn_802C6A50(short idx, int arg)
                     id = -1;
                 } else {
                     fn_8007347C(r29, r28 + 0x1694);
-                    fn_803C7660(0, 0, 0);
+                    __throw(0, 0, 0);
                 }
             } else {
                 r29 = 0;

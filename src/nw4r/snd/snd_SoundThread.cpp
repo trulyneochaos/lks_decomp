@@ -32,7 +32,7 @@ extern void OSInitMutex(void *);
 extern char lbl_804AA54C[], lbl_804AA528[];
 extern void OSSendMessage(void *, void *, int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_8029C544(void *);
+extern void NotifyVoiceUpdate__Q44nw4r3snd6detail12VoiceManagerFv(void *);
 extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void fn_802734FC(void* a, void* b, void* c);
@@ -113,7 +113,7 @@ void fn_80292318(void)
         (*(void (**)(char *))(*(char **)test + 0x10))(test);
         node = next;
     }
-    fn_8029C544(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv());
+    NotifyVoiceUpdate__Q44nw4r3snd6detail12VoiceManagerFv(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv());
 }
 #pragma use_lmw_stmw reset
 

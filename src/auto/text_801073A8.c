@@ -6,7 +6,7 @@ void fn_8007351C(void *, void *);
 extern void *fn_8010936C(void *);
 extern void *fn_80107460(void *);
 extern void *__construct_new_array(void *, void *, void *, int, int);
-extern void fn_803C7660(void *, void *, void *) __attribute__((noreturn));
+extern void __throw(void *, void *, void *) __attribute__((noreturn));
 extern void fn_80109454(void *);
 static void *constructArray(void *array)
 {
@@ -40,7 +40,7 @@ extern "C" void fn_801073A8(void **self, void *heap)
             array = __construct_new_array(array, (void *)fn_8010936C, (void *)fn_80107460, 0x320, 9);
         } catch (void *&) {
             fn_8007351C(array, heap);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     *self = array;

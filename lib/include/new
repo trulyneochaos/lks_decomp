@@ -13,5 +13,13 @@ inline void* operator new[](size_t size, void* ptr) {
     return ptr;
 }
 
+inline void operator delete(void* ptr, void* place) {
+#pragma unused(ptr, place)
+}
+
+inline void operator delete[](void* ptr, void* place) {
+#pragma unused(ptr, place)
+}
+
 #endif
 #endif

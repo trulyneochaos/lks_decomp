@@ -8,7 +8,7 @@ extern void *fn_800733D0(int);
 extern void dtor_800733D8(void *);
 extern void fn_80074090(void *);
 extern void *__construct_new_array(void *, void (*)(void *), void (*)(void *), int, int);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_80077EB8(void *, void *);
 extern void exit(int);
 
@@ -44,7 +44,7 @@ int fn_80073E74(char *self, int count, void *arg)
     if (arg != 0) {
         arr = __construct_new_array(arg, (void *)0x80074090, 0, 8, count);
     } else {
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         arr = 0;
     }
     *(void **)self = arr;

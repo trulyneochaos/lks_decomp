@@ -11,7 +11,7 @@ extern void fn_8007347C(void *, void *);
 extern void fn_8007288C(void);
 extern void fn_800728C0(void *);
 extern void fn_800728E4(void *, void *, int, int);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void OSReport(const char *, ...);
 extern int fn_80073194(void *);
 extern int fn_80073208(void *);
@@ -46,7 +46,7 @@ char *fn_80073888(char *self, char *str)
         node[0x24] = 0;
     }
     fn_8007347C(node, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (node == 0) {
         OSReport(lbl_8045F334 + 0xd, lbl_80497CF8);
         p = List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv(self + 0x48, 0);

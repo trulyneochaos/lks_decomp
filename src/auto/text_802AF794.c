@@ -12,7 +12,7 @@ void* fn_800733DC(unsigned long, void*);
 void fn_8007347C(void*, void*);
 void* fn_8008FBA8(void*, void*);
 void fn_8008FB58(void*, void*);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void* memcpy(void*, const void*, unsigned long);
 }
 inline void* operator new(unsigned long n, void* heap) { return fn_800733DC(n, heap); }
@@ -57,7 +57,7 @@ inline void Entry802AF794::init()
     body.field80 = 1;
 }
 
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void fn_802AF794(int arg0, int arg1)
 {
     Entry802AF794 entry;
@@ -80,7 +80,7 @@ extern "C" void fn_802AF794(int arg0, int arg1)
     } else {
         node = 0;
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (node == 0) {
         node = 0;
     }

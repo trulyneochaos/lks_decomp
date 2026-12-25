@@ -6,7 +6,7 @@ extern "C" int fn_80052AA4(const int *entry);
 extern "C" void *fn_8007342C(int size);
 extern "C" void fn_8007351C(void *p, void *arg);
 extern "C" void *__construct_new_array(void *p, void *ctor, void *dtor, int a, int b);
-extern "C" void fn_803C7660(int a, int b, int c);
+extern "C" void __throw(int a, int b, int c);
 extern "C" void fn_80209288();
 extern "C" void fn_80208170();
 extern void *lbl_80557990;
@@ -14,7 +14,7 @@ extern int lbl_804DF314[8];
 extern unsigned short lbl_80557998;
 extern int lbl_80557994;
 #pragma cplusplus on
-extern "C" void fn_803C7660(int a, int b, int c);
+extern "C" void __throw(int a, int b, int c);
 struct Unit80208080 {
     int pad[4];
     int ids[4];
@@ -40,7 +40,7 @@ extern "C" int fn_80208080(int a, int b)
                 p = __construct_new_array(p, (void *)fn_80209288, (void *)fn_80208170, 0x3c, id);
                 fn_8007351C(p, pool);
             } catch (...) {
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
         }
         lbl_804DF314[1] = (int)p;

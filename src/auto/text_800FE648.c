@@ -49,7 +49,7 @@ extern int fn_8008AED8(void *, void *);
 extern int fn_8008B0C0(void *, void *);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, void *, unsigned long);
 extern void *fn_8008FBA8(void *, void *);
 extern int fn_8008FB58(void *, void *);

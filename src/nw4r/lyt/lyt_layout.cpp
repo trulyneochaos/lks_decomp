@@ -21,7 +21,7 @@ extern float lbl_8055ED68;
 void fn_80383CC0(Obj383* o);
 extern void MEMAllocFromAllocator();
 extern void Warning__Q24nw4r2dbFPCciPCce();
-extern void fn_803C7660();
+extern void __throw();
 extern void Panic__Q24nw4r2dbFPCciPCce(char*, int, char*, ...);
 }
 

@@ -39,7 +39,7 @@ typedef void *(*AllocFn)(void *, int);
 extern void fn_800728C0(void *);
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_800728E4(void *, void *, int, int);
 extern void *fn_8010D098(void *);
 extern void dtor_8005EAF8(void *);
@@ -62,7 +62,7 @@ int fn_8010A7A8(ObjA7A8 *self, void *heap, void *list)
         if (mem != 0)
             mem = __construct_new_array(mem, (void *)fn_8010D098, (void *)dtor_8005EAF8, 0x140, self->count);
         fn_8007351C(mem, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         self->rects = mem;
     }
     fn_800728E4((char *)self + 8,

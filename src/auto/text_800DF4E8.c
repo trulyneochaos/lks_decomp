@@ -8,7 +8,7 @@ void fn_800DF65C(void*, short, void*, float, float);
 void* fn_800733DC(unsigned long, void*);
 void fn_8007347C(void*, void*);
 void* fn_8008FBA8(void*, void*);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void dtor_800DF5FC(void*, short);
 void* memcpy(void*, const void*, unsigned long);
 }

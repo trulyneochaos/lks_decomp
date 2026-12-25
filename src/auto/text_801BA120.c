@@ -12,7 +12,7 @@ extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *
 #pragma cplusplus on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void __throw(void *, void *, void *);
 #pragma cplusplus on
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
@@ -25,7 +25,7 @@ extern "C" void fn_801BA120(void **self, void *heap, int count)
             array = __construct_new_array(array, fn_801B92A8, fn_801BA1C8, 0x1c8, count);
         } catch (...) {
             fn_8007351C(array, heap);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     self[5] = array;

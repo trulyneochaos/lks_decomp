@@ -28,7 +28,7 @@ void fn_802A6824(void *);
 void *fn_80059AB4(void);
 void *fn_800733DC(int, void *);
 void fn_8007347C(void *, void *);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void fn_8008FBA8(void *, void *);
 void dtor_8007BE34(void *, short);
 void dtor_800728BC(void *, short);
@@ -97,7 +97,7 @@ void fn_802B1D94(int obj, s16 id, ArgSource *src, void *out1, void *out2, Handle
                 fn_802A6824(buf);
             } else {
                 fn_8007347C(p, base + 0x10);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
         }
         if (p != 0) {

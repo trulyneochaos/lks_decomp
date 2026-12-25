@@ -742,7 +742,7 @@ extern "C" void fn_8030402C(unsigned char *, void *, void *, void *, void *, voi
 #ifdef __MWERKS__ /* redundant C-linkage redeclarations; clang parses the file as C++ */
 extern "C" char *MEMAllocFromAllocator(void *, unsigned);
 #endif
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" char *fn_80303B6C(void *allocator, unsigned *size, void **anim, void **model, int cache)
@@ -799,18 +799,18 @@ extern "C" char lbl_804AE2FC[];
 extern "C" char *MEMAllocFromAllocator(void *, unsigned);
 extern "C" int fn_80337CD8(void *);
 extern "C" void fn_80301AFC(void *, void *, void *, void *, int, int);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 #endif
 extern char *MEMAllocFromAllocator(void *, unsigned);
 extern int fn_80337CD8(void *);
 extern void fn_80301AFC(void *self, void *a, void *b, void *c, void *d, void *e);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, const char *, ...);
 int fn_80337CD8(void *);
 void fn_80301AFC(void *, void *, void *, void *, void *, void *);
 char *MEMAllocFromAllocator(void *, unsigned);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 static inline int ISV803033EC(const void *p)
 {
     unsigned long v = (unsigned long)p;

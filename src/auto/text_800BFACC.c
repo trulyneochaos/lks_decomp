@@ -8,7 +8,7 @@ extern char *fn_8008FEC8(void *, int);
 extern char *fn_800BFE90(char *);
 extern char *fn_800733DC(unsigned long, void *);
 extern char *fn_8007347C(char *, char *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern char *fn_8008FBA8(char *, char *);
 extern char *fn_8019BAA0(void);
@@ -52,7 +52,7 @@ void fn_800BFACC(void)
                 fn_800BFE90(buf);
             }
             fn_8007347C(obj, desc);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (obj == 0) {
                 obj = 0;
             } else {

@@ -10,14 +10,14 @@ typedef void (*Destructor)(void *);
 extern void __construct_array(void *, Constructor, Destructor, unsigned long, unsigned long);
 extern int fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8007288C(void *);
 extern void fn_802B5830(void *);
 extern int lbl_80557A78;
 
 extern int fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8007288C(void *);
 extern void fn_802B5830(void *);
 extern int lbl_80557A78;
@@ -46,7 +46,7 @@ int fn_8023E36C(void *arg)
         *(short *)(p + 0x6852) = 0;
     } else {
         fn_8007347C(p, arg);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     lbl_80557A78 = (int)p;
     return p != 0 ? 1 : 0;

@@ -21,7 +21,7 @@ static inline int same_key(void *list, int k, void *base, int n)
 
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
 extern void qsort(void *, unsigned int, unsigned int, void *);
 extern int fn_8020A560();
@@ -45,7 +45,7 @@ void fn_8020A388(SoundHeap *self, void *heap)
         arr = __construct_new_array(arr, 0, 0, 8, 0x190);
     }
     fn_8007351C(arr, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
 
     n = 0;
     k = 0;

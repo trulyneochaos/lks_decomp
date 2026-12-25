@@ -16,7 +16,7 @@ extern void fn_802A51CC(void *p);
 extern void fn_802A53DC(void *p);
 extern void *fn_800733DC(int size, void *list);
 extern void fn_8007347C(void *p, void *list);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern int fn_8008FBA8(void *a, void *b);
 extern void dtor_8004B6C8(void *p, short flag);
@@ -42,7 +42,7 @@ extern "C" void fn_802A5214(void)
             fn_802A51CC(&buf[0x10]);
         }
         fn_8007347C(p, desc);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         if (p != 0) {
             memcpy(p, &buf[0x10], 0x28);
             fn_8008FBA8(list, p);

@@ -14,7 +14,7 @@ extern char lbl_804810C4[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* expr, ...);
 extern void* GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
 extern void fn_80278358(void*, void*);
-extern void fn_80299908(void*);
+extern void Free__Q44nw4r3snd6detail5VoiceFv(void*);
 extern void AXSetVoiceState(void* voice, int state);
 #pragma use_lmw_stmw on
 void fn_8029AB30(void* self, int priority, char* list)
@@ -72,7 +72,7 @@ void fn_8029AB30(void* self, int priority, char* list)
     *(unsigned char *)(list + 0x9d) = 0;
     *(int *)(list + 0x8c) = 0;
     if (changed != 0) {
-        fn_80299908(list);
+        Free__Q44nw4r3snd6detail5VoiceFv(list);
     }
     if (*(void (**)(void*, int, void*))(list + 0x94) != 0) {
         (*(void (**)(void*, int, void*))(list + 0x94))(list, prio, *(void **)(list + 0x98));

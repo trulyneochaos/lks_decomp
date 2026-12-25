@@ -7,7 +7,7 @@ extern void fn_8018F070(void *p);
 extern char *fn_8018F3D8(int unused, char *p);
 extern void *memset(void *p, int c, unsigned long n);
 extern char *strncpy(char *dst, const char *src, unsigned long n);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void OSReport(const char *fmt, ...);
 extern void List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv(void *list, void *data);
 extern char lbl_804A635C[];

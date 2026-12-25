@@ -13,7 +13,7 @@ extern void fn_800D87D4(char *, short, void *, float, float);
 extern char *fn_80059AB4(void);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8008FBA8(void *, void *);
 extern void *fn_801722A4(char *);
 extern void fn_800D8830(char *, short, void *);
@@ -55,7 +55,7 @@ int fn_80173B38(char *self)
                 fn_800D85F4(buf + 0x28);
             }
             fn_8007347C(p, desc);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (p != 0) {
                 memcpy(p, buf + 0x28, 0x44);
                 fn_8008FBA8(obj, p);

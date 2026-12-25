@@ -18,7 +18,7 @@ extern void fn_800D8AE8(void *);
 extern int fn_800D8B70(void *, short, float, float, float);
 extern void OSReport(const char *fmt, ...);
 extern int sprintf(char *str, const char *fmt, ...);
-extern int fn_803C7660(int, int, int);
+extern int __throw(int, int, int);
 extern unsigned long fn_80059AB4(void);
 extern void *fn_800733DC(unsigned long size, void *desc);
 extern void fn_8007347C(void *p, void *desc);
@@ -100,7 +100,7 @@ int fn_801E8478(Arg *self, int n)
                 fn_800D8AE8(work);
             }
             fn_8007347C(m, p + 0x10);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (m != 0) {
                 memcpy(m, work, 0x70);
                 fn_8008FBA8(p, m);

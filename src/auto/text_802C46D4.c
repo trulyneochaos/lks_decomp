@@ -23,7 +23,7 @@ extern void fn_802C45B4(void *);
 extern char *strcpy(char *, const char *);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void *fn_8008FBA8(void *, void *);
 extern void dtor_802C4870(void *, short);
@@ -60,7 +60,7 @@ int fn_802C46D4(char *self, float *pos)
                 fn_802C45B4(buf + 0x20);
             } else {
                 fn_8007347C(p, desc);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
             if (p == 0) {
                 r = 0;

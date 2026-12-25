@@ -13,7 +13,7 @@ typedef struct S80128CD0 {
 extern void *fn_8007E62C(void *);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_80318598(void *, void *, int);
 extern void fn_80128C20(void *);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
@@ -38,7 +38,7 @@ void fn_80128CD0(S80128CD0 *self, void *arg1, void **pp, int arg3)
             fn_80318598(p, self->unk14, *pp ? *(int *)((char *)*pp + 0xc) : 0);
         } else {
             fn_8007347C(pp, arg1);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
         self->unk18 = p;
         if (p != 0 && *(int *)p == 0)

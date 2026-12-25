@@ -25,7 +25,7 @@ extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
 extern void fn_8007A104(void *);
 extern void dtor_8007A114(void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -52,7 +52,7 @@ int fn_8007A364(struct Obj7A364 *self, unsigned int count, void *arg)
                                                   (void *)dtor_8007A114, 0x14, (int)count);
     }
     fn_8007351C(arr, arg);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self->unk_17c = arr;
     if (arr != 0) {
         for (i = 0; i < count; i++) {

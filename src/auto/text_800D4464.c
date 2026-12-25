@@ -15,7 +15,7 @@ extern void *fn_80182810(void);
 extern void *fn_8018298C(void *, short);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8020E10C(void *);
 extern void fn_8020E120(void *);
 extern void fn_802B2FCC(void *, void *, void *, short);
@@ -54,7 +54,7 @@ void fn_800D4464(char *self, short id, void *heap, int *a, short count)
         (void)tmp;
     }
     fn_8007347C(obj, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)(self + 0x34) = obj;
     fn_802B2FCC(obj, res, heap, count);
     ((void (*)(void *, void *, int))((void **)(*(void **)res))[8])(res, (char *)&w, *a);

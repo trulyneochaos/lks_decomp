@@ -21,7 +21,7 @@ void fn_801B65A4(int self, char value) {
                 fn_800CD378();
             }
             fn_8007347C(p, desc);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (p != 0) {
                 memcpy(p, buf, 0x24);
                 fn_8008FBA8(obj, p);

@@ -11,6 +11,6 @@ typedef struct {
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void *fn_8020C898(void *);
 extern void *fn_8020A9F4(void *);

@@ -5,7 +5,7 @@
 extern int fn_800733DC(int size, void *heap);
 extern void fn_8007347C(void *p, void *heap);
 extern void fn_8014845C(int self, int *arg, int a, int b);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 #endif
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -13,7 +13,7 @@ extern void fn_803C7660(int a, int b, int c);
 extern "C" int fn_800733DC(int size, void *heap);
 extern "C" void fn_8007347C(void *p, void *heap);
 extern "C" void fn_8014845C(int self, int *arg, int a, int b);
-extern "C" void fn_803C7660(int a, int b, int c);
+extern "C" void __throw(int a, int b, int c);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -27,7 +27,7 @@ extern "C" int fn_8014B094(int self, int *obj, int arg, void *heap)
             fn_8014845C(p, obj, arg, (int)heap);
         } catch (...) {
             fn_8007347C((void *)p, heap);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     if (p == 0) {

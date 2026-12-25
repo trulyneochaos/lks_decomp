@@ -16,7 +16,7 @@ extern int fn_800D8E28(char *, const float *, float, float, float, float);
 extern void *fn_80059AB4(void);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern int fn_803C7660(int, int, int);
+extern int __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void fn_8008FBA8(void *, void *);
 extern void OSReport(const char *, ...);
@@ -123,7 +123,7 @@ int fn_801E88B8(int *args, int n)
                 fn_800D8DA8(work);
             }
             fn_8007347C(m, p + 16);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (m != 0) {
                 memcpy(m, work, 0x7c);
                 fn_8008FBA8(p, m);

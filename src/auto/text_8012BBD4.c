@@ -17,7 +17,7 @@ extern int OSReport(const char* fmt, ...);
 extern char lbl_80466AD7[];
 extern void* fn_800733DC(unsigned long size, void* desc);
 extern void fn_8007347C(void* p, void* desc);
-extern void fn_803C7660(int a, int b, int c) __attribute__((noreturn));
+extern void __throw(int a, int b, int c) __attribute__((noreturn));
 extern void* fn_80317F38(void* stack, void* a, void* b);
 #pragma cplusplus on
 #pragma optimize_for_size on
@@ -42,7 +42,7 @@ extern "C" int fn_8012BBD4(Manager* self, void* a, void* b, void* d, void* e)
             fn_80317F38(p, a, b);
         } catch (...) {
             fn_8007347C(p, e);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     *(void**)(self->data + ofs + 8) = p;

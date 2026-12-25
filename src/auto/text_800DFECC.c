@@ -8,7 +8,7 @@ int fn_80059AB4(void);
 int fn_800733DC(int a, void *obj);
 void *fn_800DFF9C(void *p);
 void fn_8007347C(void *arg, void *obj);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *memcpy(void *dst, const void *src, unsigned long n);
 int fn_8008FBA8(void *p, void *x);
 }
@@ -17,7 +17,7 @@ int fn_80059AB4(void);
 int fn_800733DC(int a, void *obj);
 void *fn_800DFF9C(void *p);
 void fn_8007347C(void *arg, void *obj);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *memcpy(void *dst, const void *src, unsigned long n);
 int fn_8008FBA8(void *p, void *x);
 extern "C" int fn_800DFECC(void *param_1)

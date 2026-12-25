@@ -12,7 +12,7 @@ extern void fn_802FDF0C();
 #else
 extern void fn_802FDF0C(...);
 #endif
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 typedef struct { int *data; } ResHandle_802FDA6C;
 #pragma cplusplus on
 struct Inst_802FDA6C {

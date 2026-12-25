@@ -6,7 +6,7 @@
 extern "C" int *fn_800733DC(unsigned long, void *);
 extern "C" void fn_801B40E4(void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void fn_801B454C(void *);
 extern "C" void fn_800A9580(char *);
 extern unsigned long lbl_805578F8;
@@ -19,7 +19,7 @@ static inline int *try_new_obj(void *arg)
     try {
         return fn_800733DC(0xb38, arg);
     } catch (...) {
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         return 0;
     }
 }
@@ -33,7 +33,7 @@ extern "C" unsigned long fn_801B4478(void *arg)
             fn_801B40E4(p);
         } catch (...) {
             fn_8007347C(p, arg);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     p = (int *)lbl_805578F8;

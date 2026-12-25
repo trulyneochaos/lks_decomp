@@ -27,7 +27,7 @@ typedef struct F2288Entry F2288Entry;
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
 extern void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern int fn_80332350(void *);
 extern int fn_803310A4(void *);
 extern int fn_803310A0(void *, int);
@@ -60,7 +60,7 @@ int fn_800F2288(F2288Obj *self, void *heap)
         arr = (F2288Entry **)__construct_new_array(arr, (void *)fn_800F21D4, 0, 0x34, count);
     }
     fn_8007351C(arr, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self->array = arr;
     for (i = 0; i < self->count; i++) {
         arr[i * 13] = (F2288Entry *)fn_803310A0(&self->unk_8, i);

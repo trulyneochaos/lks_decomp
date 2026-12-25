@@ -14,7 +14,7 @@ extern char lbl_80498180[];
 extern char lbl_80498174[];
 extern void *fn_800733DC(int size, void *arg);
 extern void fn_8007347C(void *p, void *arg);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8007BCC8(void *p);
 extern void fn_8007BBFC(void *p);
 extern void OSReport(const char *str, ...);
@@ -78,7 +78,7 @@ extern "C" void *fn_801C08C4(void *self, void *arg) {
         }
     }
     fn_8007347C(p, arg);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     (*(Object8007B64C **)p)->slot0C();
     fn_8007C800(p, (char *)self);
     fn_8007E994(p, lbl_8055BA88, lbl_8055BA88, lbl_8055BA88);

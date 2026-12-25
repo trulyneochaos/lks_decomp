@@ -439,7 +439,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
 #pragma push
 int __ct__Q44nw4r3snd6detail10PlayerHeapFv(int p);
 int Create__Q44nw4r3snd6detail10PlayerHeapFPvUl(int p, int a, int n);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma global_optimizer off
@@ -459,7 +459,7 @@ int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n) {
         __ct__Q44nw4r3snd6detail10PlayerHeapFv(old);
     } else {
         x = 0;
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     a = (*size + 0x1f) & 0xffffffe0;
     b = (n + a + 3) & 0xfffffffc;
@@ -500,7 +500,7 @@ int fn_8028D6BC(char *self, void *arc, unsigned int *size, unsigned int limit)
         if (obj != 0) {
             fn_802905CC(obj);
         } else {
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
         if (fn_80289F3C(arc, i, info)) {
             fn_80291204(obj, info[0]);
@@ -536,7 +536,7 @@ int fn_8028DF90(char **p)
 #pragma push
 extern int fn_80289EE4(void *);
 extern int fn_80289F3C(void *, int, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw on

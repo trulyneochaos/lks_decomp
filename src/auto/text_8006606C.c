@@ -18,7 +18,7 @@ extern void fn_800728E4(void *, void *, int, int);
 extern void fn_801073A8(void **, void *);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *fn_800F4100(void *);
 extern void fn_800F4228(void *, int);
 extern void fn_800FD428(void *, void *, void *);
@@ -40,7 +40,7 @@ void fn_8006606C(char *self, Vt *vt, void *arg)
         fn_800F4100(obj);
     }
     fn_8007347C(obj, arg);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)(self + 0x17fc) = obj;
     fn_800F4228(obj, 0);
     *(void **)(self + 0x17f8) = 0;

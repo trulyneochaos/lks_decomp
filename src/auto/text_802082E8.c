@@ -26,7 +26,7 @@ extern void *fn_80052AA4(int *);
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void *fn_8020932C(void *);
 extern void *fn_802083B0(void *);
 extern char lbl_80557990;
@@ -47,7 +47,7 @@ void *fn_802082E8(S802082E8 *self, int *src)
             obj = __construct_new_array(obj, (void *)fn_8020932C, (void *)fn_802083B0, 0x1c, n);
         }
         fn_8007351C(obj, &lbl_80557990);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         lbl_8055799C->unk8 = obj;
     }
     lbl_80557994 = 0;

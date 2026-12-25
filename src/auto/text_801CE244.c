@@ -4,7 +4,7 @@
 extern void *fn_800733DC(int, void *);
 extern void fn_8018F070(void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void OSReport(const char *, ...);
 extern char *fn_8018F3D8(void *, char *);
 extern int atoi(const char *);
@@ -27,7 +27,7 @@ char *fn_801CE244(void ***self, void *list, char *str)
     } else {
         fn_8007347C(e, pool);
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (e == 0) {
         OSReport(lbl_80472E60);
         return 0;

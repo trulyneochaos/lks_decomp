@@ -13,7 +13,7 @@ typedef struct {
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void fn_8020E0F8(void *);
 extern unsigned int fn_80336DCC(void **, const char *);
 extern void fn_8020E214(S8020E370 *self, void *src, void *dst);
@@ -42,7 +42,7 @@ extern "C" void fn_8020E370(S8020E370 *self, void *heap, void *src, u16 count)
         mem = __construct_new_array(mem, (void *)fn_8020E0F8, 0, 0x20, count);
     }
     fn_8007351C(mem, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self->unk0 = 0;
     self->unk2 = count;
     self->unk4 = mem;

@@ -9,7 +9,7 @@
 
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int lbl_80557848;
 extern char lbl_8046C6C0[];
@@ -78,7 +78,7 @@ int fn_801688A4(void *a)
         *(void **)(p + 0x18130) = (void *)0x804B2258;
     } else {
         fn_8007347C(p, a);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     r = (int)p;
     lbl_80557848 = r;

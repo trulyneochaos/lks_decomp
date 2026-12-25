@@ -5,7 +5,7 @@
 extern "C" void *fn_800733DC(unsigned long, void *);
 extern "C" void fn_802AF00C(void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern void *lbl_80557B38;
 extern int lbl_80557B30;
 extern int lbl_80557B34;

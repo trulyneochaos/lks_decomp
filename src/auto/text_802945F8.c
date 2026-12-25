@@ -11,10 +11,10 @@ extern "C" void OSUnlockMutex(void *);
 extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" int fn_802805DC(void *);
-extern "C" void fn_80299C8C(void *);
+extern "C" void Stop__Q44nw4r3snd6detail5VoiceFv(void *);
 extern "C" void fn_8029252C(char *, void *);
 extern "C" void fn_802929EC(void *, unsigned int);
-extern "C" void fn_80299908(void *);
+extern "C" void Free__Q44nw4r3snd6detail5VoiceFv(void *);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" char lbl_8047E4CC[];
 extern "C" char lbl_804AA7D0[];
@@ -45,7 +45,7 @@ extern "C" void fn_802945F8(char *self)
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     for (i = 0, p = self; i < 8; i++, p += 0x38) {
         if (p[0xb74] != 0 && *(void **)(p + 0xb78) != 0) {
-            fn_80299C8C(*(void **)(p + 0xb78));
+            Stop__Q44nw4r3snd6detail5VoiceFv(*(void **)(p + 0xb78));
         }
     }
     if (*(u8 *)(self + 0x11d) != 0) {
@@ -86,7 +86,7 @@ extern "C" void fn_802945F8(char *self)
         for (i = 0; i < *(int *)(self + 0x828); i++) {
             char *e = self + 0xb74 + i * 0x38;
             if (*(u8 *)(e) != 0 && *(void **)(e + 4) != 0) {
-                fn_80299908(*(void **)(e + 4));
+                Free__Q44nw4r3snd6detail5VoiceFv(*(void **)(e + 4));
             }
             *(void **)(e + 4) = 0;
         }

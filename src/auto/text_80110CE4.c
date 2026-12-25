@@ -26,7 +26,7 @@ extern void fn_8012E014(char *p);
 extern void *fn_800EC4A0(char *p, void *a, int b);
 extern void *fn_8007342C(int size, void *heap);
 extern void *fn_8007351C(void *p, void *a);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void Panic__Q24nw4r2dbFPCciPCce(char *a, int b, char *c, char *d, char *e);
 extern char lbl_8049723F[];
 extern char lbl_80497225[];
@@ -60,7 +60,7 @@ int fn_80110CE4(char *self, char *heap, char *list)
             arr = (struct Arr *)__construct_new_array(arr, fn_8012D490, dtor_8012D5A8, 0x4c, cnt);
         }
         fn_8007351C(arr, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         *(struct Arr **)(self + 0x5a0) = arr;
         for (i = 0; i < *(unsigned char *)(self + 0x59d); i++) {
             e = fn_8023189C(self + 0x368, (unsigned short)i);

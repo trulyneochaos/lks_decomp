@@ -12,7 +12,7 @@ extern void *fn_8012FDE8();
 extern float fn_800514DC();
 extern void *fn_800733DC();
 extern void fn_8007347C();
-extern void fn_803C7660();
+extern void __throw();
 extern void fn_8008FBA8();
 extern void dtor_800DF258();
 
@@ -49,7 +49,7 @@ void fn_800DF11C(void *self, void *data)
                 if (p == 0) {
                     fn_800DEFB4(buf);
                     fn_8007347C(0, desc);
-                    fn_803C7660(0, 0, 0);
+                    __throw(0, 0, 0);
                 }
                 if (p != 0) {
                     memcpy(p, buf, 0x3fc);

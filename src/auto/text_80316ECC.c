@@ -32,7 +32,7 @@ struct Front80316ECCC {
     int pad[7];
     int field20;                 // +0x20
 };
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 
 struct Tree80316ECC {
     void *vtable;                // +0x00
@@ -91,13 +91,13 @@ void *fn_80316ECC(void *self, struct Tree80316ECC *tree, int idx, int count, voi
                         (void *)count, frontEnd->token, count, frontEnd);
         }
     } else {
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
 
     if (mem != 0) {
         fn_8031747C((char *)mem + 0xec, tree, idx, count, mem, (char *)mem + size, (char *)mem, (void *)1);
     } else {
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     return mem;
 }

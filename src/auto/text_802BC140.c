@@ -31,7 +31,7 @@ extern "C" void fn_800A6064(void *dst, void *src);
 extern "C" int fn_800A60CC(void *p);
 extern "C" void *fn_800733DC(int a, void *b, float *c);
 extern "C" void fn_8007347C(void *a, void *b);
-extern "C" void fn_803C7660(int a, int b, int c);
+extern "C" void __throw(int a, int b, int c);
 extern "C" char *fn_802BBBE8(char *self);
 extern "C" void fn_802BBD6C(void *self, int a);
 extern "C" void fn_802BBC8C(void *self, void *str);
@@ -59,7 +59,7 @@ extern "C" int fn_802BC140(char *a, int b, Node802BC140 *c, void **d)
             *(void **)((char *)obj + 0x10) = fn_802BBBE8((char *)obj + 0x10);
         }
         fn_8007347C(obj, (void *)b);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         if (obj == 0)
             return 0;
         ((Obj802BC140 *)obj)->slot1();

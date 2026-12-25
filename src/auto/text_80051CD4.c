@@ -22,7 +22,7 @@ extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
 extern void fn_800730CC(void *);
 extern void *fn_8031F828(void *, int, int);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_80055FB4(void *, int, int);
 extern void fn_80051F18(void);
 extern void fn_8012E75C(void *);
@@ -55,7 +55,7 @@ void fn_80051CD4(char *self, struct VT51CD4 *a, struct VT51CD4 *c)
         obj = (char *)__construct_new_array(obj, (void *)fn_8012E674, (void *)fn_8012E700, 0x170, 0xdc);
     }
     fn_8007351C(obj, c);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(char **)(self + 0x3ba8) = obj;
     for (i = 0; i < 0xdc; i++) {
         fn_8012E75C(*(char **)(self + 0x3ba8) + i * 0x170);

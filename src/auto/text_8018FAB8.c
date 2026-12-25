@@ -8,7 +8,7 @@ extern unsigned char lbl_804A47C0[];
 extern void *fn_800733DC(int size, void *param);
 extern void fn_800F73D8(void *p);
 extern void fn_8007347C(void *a, void *b);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 void fn_8018FAB8(void *param_1);
 }
 #pragma cplusplus on
@@ -31,7 +31,7 @@ void fn_8018FAB8(void *param_1)
             p[0x1450] = 0;
             p[0x143d] = 0;
             fn_8007347C(p, param_1);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
         *(unsigned char **)&lbl_805578C0 = p;
         *(int *)(p + 4) = 0;

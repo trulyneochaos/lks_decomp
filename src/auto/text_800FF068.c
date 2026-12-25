@@ -10,7 +10,7 @@ extern void fn_8007347C(void *, void *);
 extern void *fn_8008CE08(void *);
 extern void *fn_8008CEB8(void *);
 extern void fn_8008CE54(char *, const char *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern int fn_80073194(void *);
 extern int fn_80073208(void *);
 extern int fn_8009B3D8(char *, void *);
@@ -25,7 +25,7 @@ int fn_800FF068(char *self, int a, char *str)
         fn_8008CE08(heap + 0x1c);
     }
     fn_8007347C(obj, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (obj == 0) {
         OSReport(lbl_80465786 + 0x47);
         return 0;

@@ -4,7 +4,7 @@
 #ifdef __MWERKS__
 extern void* fn_800733DC(unsigned long size, void* desc);
 extern void fn_8007347C(void* p, void* desc);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void* fn_8019BA4C(void* p);
 extern void fn_8019BAE0(void* self, int a, int b);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* msg);
@@ -16,7 +16,7 @@ extern char lbl_8046FD57[];
 #pragma optimize_for_size on
 extern "C" void* fn_800733DC(unsigned long size, void* desc);
 extern "C" void fn_8007347C(void* p, void* desc);
-extern "C" void fn_803C7660(int a, int b, int c);
+extern "C" void __throw(int a, int b, int c);
 extern "C" void* fn_8019BA4C(void* p);
 extern "C" void fn_8019BAE0(void* self, int a, int b);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* msg);
@@ -43,7 +43,7 @@ extern "C" int fn_8019B96C(char* self)
             fn_8019BA4C((void*)p);
         } catch (...) {
             fn_8007347C((void*)p, self);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     lbl_805578C8 = p;

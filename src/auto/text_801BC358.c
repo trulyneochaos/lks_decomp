@@ -4,11 +4,11 @@
 extern void *fn_800733DC(int size, void *heap);
 extern void fn_8007347C(void *p, void *heap);
 extern void __construct_array(void *p, void *ctor, void *dtor, int a, int b);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void fn_8007BCC8(void);
 extern void dtor_8007BE34(void);
 extern void *lbl_80557928;
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 
 typedef struct UnkEntry_s {
     void **vt;
@@ -50,7 +50,7 @@ void *fn_801BC358(void *heap)
         }
     } else {
         fn_8007347C(p, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     lbl_80557928 = p;
     return p;

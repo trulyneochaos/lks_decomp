@@ -38,7 +38,7 @@ extern void* fn_800733DC(unsigned long, void*);
 extern void fn_8007347C(void*, void*);
 extern int GetCamera__Q34nw4r3g3d7ScnRootFi(void*, int);
 extern void fn_80089640(void*, void*);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_803106FC(void*, float, float, float, float);
 extern void fn_8031082C(void*, float, float);
 extern void fn_803208E4(void*, int);
@@ -70,7 +70,7 @@ void fn_800649F0(char* self, void* desc, char* cfg, void* arg4, unsigned char* u
             fn_80089640(obj, &cam);
         }
         fn_8007347C(obj, desc);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         *(void**)(self + 8 + i * 4) = obj;
         if (obj != 0) {
             box = *(void**)((char*)obj + 0x20);

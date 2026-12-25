@@ -7,7 +7,7 @@ extern short fn_80153D5C(void *, void *, void *);
 extern void *fn_800733DC(unsigned long, void *);
 extern void *fn_80153F20(void *, short, void *, short, short);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 short fn_80153B70(char *self, void *b, void *c)
 {
     short id;
@@ -26,7 +26,7 @@ short fn_80153B70(char *self, void *b, void *c)
         fn_80153F20(used, id, b, def, def);
     } else {
         fn_8007347C(used, obj);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     if (used == 0) {
         return lbl_8055AA38;

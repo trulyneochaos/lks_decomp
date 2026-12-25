@@ -7,7 +7,7 @@ extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
 extern void fn_8029252C(char *, void *);
 extern char *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
-extern void fn_8027D0E8(char *, void *);
+extern void UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(char *, void *);
 extern void fn_8029E638(char *);
 extern void fn_8027C6C0(void *);
 extern void fn_8027CDA8(void *);
@@ -41,7 +41,7 @@ void fn_8029DDAC(char *self)
         p = self != 0 ? self : self;
         if (self != 0)
             p = self + 0xd0;
-        fn_8027D0E8(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), p);
+        UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), p);
         *(unsigned char *)(self + 0xe8) = 0;
     }
     lock = self + 0xc;

@@ -16,7 +16,7 @@ extern void *fn_8020B8D4(char *self, unsigned int i);
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
 extern void *__construct_new_array(void *, void *, void *, int, int);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *lbl_805579B0;
 extern unsigned short lbl_805579B4;
 extern char lbl_804DF54C[];
@@ -47,7 +47,7 @@ int fn_8020B7A8(void *self, const int *entry)
         table = __construct_new_array(table, fn_8020B8F8, 0, 0x1c, n);
     }
     fn_8007351C(table, lbl_805579B0);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)(obj + 0x18) = table;
     lbl_805579D0 = table;
     lbl_805579B4 = lbl_805579B4 + 1;

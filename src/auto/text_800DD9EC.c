@@ -6,7 +6,7 @@ extern int fn_8008FE10(void* p, int n);
 extern void* fn_800DD9B0(void* p);
 extern void* fn_800733DC(int size, void* p);
 extern int fn_8007347C(int cmd, void* p);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void fn_8008FBA8(void* a, void* b);
 extern void* dtor_800D95D4(char* p, int f);
 extern char lbl_8049B0A0[];
@@ -32,7 +32,7 @@ void fn_800DD9EC(void)
         }
     } else {
         fn_8007347C(0, base + 0x10);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         p = 0;
     }
     if (p != 0) {

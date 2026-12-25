@@ -8,7 +8,7 @@ extern int OSReport(const char *, ...);
 extern void *fn_8007342C(int size, int a2);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, int a2);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *fn_800728E4(void *p, void *base, int size, int mode);
 extern void *fn_8010D474(void *);
 extern void *fn_8010D4A4(void *, int);
@@ -59,7 +59,7 @@ void fn_8010D26C(char *self, void *heap)
     if (mem != 0)
         mem = __construct_new_array(mem, (void *)fn_8010D474, (void *)fn_8010D4A4, 1, w);
     fn_8007351C(mem, (int)heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)(self + 0x14) = mem;
     if ((p = (void *)((int (*)(void *, void *))(**(char ***)heap + 0xc))(heap, *(void **)(self + 0x24))) != 0) {
         if (*(void **)(self + 0x14) == 0)

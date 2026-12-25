@@ -4,7 +4,7 @@
 #ifdef __MWERKS__
 void *fn_800733DC(int, void *);
 void fn_8007347C(void *, void *);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *memcpy(void *, const void *, unsigned long);
 int fn_8008FBA8(void *, void *);
 void fn_800DEB18(void);
@@ -15,7 +15,7 @@ void fn_800DEB18(void);
 #pragma cplusplus on
 extern "C" void *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void *memcpy(void *, const void *, unsigned long);
 extern "C" int fn_8008FBA8(void *, void *);
 extern "C" void fn_800DEB18(void);

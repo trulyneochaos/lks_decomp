@@ -8,7 +8,7 @@ extern char lbl_80461E90[];
 extern void *fn_800733DC(int size, void *heap);
 extern void fn_8007347C(void *obj, void *heap);
 extern void fn_800E960C(void);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void OSReport(const char *fmt, ...);
 extern void fn_802317C4(void *buf);
 extern void fn_802317D0(void *buf, int v);
@@ -31,7 +31,7 @@ int fn_800B0218(char *self, char *arg)
         fn_800E960C();
     }
     fn_8007347C(obj, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (obj == 0) {
         OSReport(lbl_80461E90 + 0x8c);
         return 0;

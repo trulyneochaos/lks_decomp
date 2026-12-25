@@ -22,7 +22,7 @@ extern int fn_802089FC(void *a, void *b);
 extern void *fn_800733DC(int size, void *heap);
 extern void fn_8009703C(void);
 extern void fn_8007347C(void *p, void *heap);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern int lbl_80554EC8;
 extern void fn_8004EEA8(void *self, char *buf);
 extern float lbl_80558684;
@@ -94,7 +94,7 @@ int fn_8004DB9C(char *self, char *a, char *b, char *c)
         if (r != 0) {
             fn_8009703C();
             fn_8007347C(r, obj);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     } else {
         r = 0;
@@ -142,7 +142,7 @@ int fn_8004DB9C(char *self, char *a, char *b, char *c)
         if (r != 0) {
             fn_8020E630();
             fn_8007347C(r, obj);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
         *(void **)(self + 0x374) = r;
         fn_8020E7A0(r, *(void **)(self + 0x3b4));

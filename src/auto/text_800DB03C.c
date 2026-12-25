@@ -7,7 +7,7 @@ char *fn_800733DC(int, void *);
 void fn_8007347C(char *, char *);
 void fn_8008FBA8(char *, char *);
 void dtor_800DB118(char *, int);
-void fn_803C7660(void *, void *, void *);
+void __throw(void *, void *, void *);
 char *strcpy(char *, const char *);
 void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus on
@@ -34,7 +34,7 @@ extern "C" void fn_800DB03C(char *src)
         } catch (...) {
         }
         fn_8007347C(obj, arg);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         if (obj != 0) {
             memcpy(obj, buf, 0x70);
             fn_8008FBA8(base, obj);

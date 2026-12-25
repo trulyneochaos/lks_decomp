@@ -5,7 +5,7 @@
 extern "C" void *fn_8007342C(unsigned int, void *);
 extern "C" void fn_8007351C(void *, void *);
 extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
-extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void __throw(void *, void *, void *);
 extern "C" void dtor_8009EF30(void *);
 
 struct Entry {

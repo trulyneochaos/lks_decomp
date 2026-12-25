@@ -29,7 +29,7 @@ extern int fn_80090AD4(void *, void *);
 extern void *fn_8007342C(unsigned size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_800A595C(Mgr *, char *, int);
 extern void fn_800A5F98(void *);
 extern void fn_800A5FBC(void *, int);

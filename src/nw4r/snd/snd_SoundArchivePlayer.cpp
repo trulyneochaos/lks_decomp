@@ -69,7 +69,7 @@ private:
 } // namespace nw4r
 
 extern "C" void *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv();
-extern "C" void fn_8027D0E8(void *, void *);
+extern "C" void UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(void *, void *);
 
 namespace nw4r {
 namespace snd {
@@ -115,7 +115,7 @@ namespace nw4r {
 namespace snd {
 
 SoundArchivePlayer::~SoundArchivePlayer() {
-    fn_8027D0E8(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), this);
+    UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(), this);
 }
 
 bool SoundArchivePlayer::IsAvailable() const {

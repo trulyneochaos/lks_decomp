@@ -6,7 +6,7 @@ int fn_80052AA4(void *);
 void *fn_8007342C(int, void *);
 void fn_8007351C(void *, void *);
 void *__construct_new_array(void *, void *, void *, int, int);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 extern void *lbl_80557B48;
 extern int lbl_80557B4C;
 extern void *lbl_80557B50;
@@ -29,7 +29,7 @@ int fn_802BD350(void *self, void *a)
     }
     {
         void *sp = self;
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         lbl_80557B50 = mem;
         lbl_80557B54 = 0;
         (void)sp;

@@ -13,7 +13,7 @@ extern int fn_8018DAC0(void *, int, int *, int *);
 extern void *fn_800733DC(int, void *);
 extern void fn_80182098(void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_80182BBC(void *, void *, void *, void *, int);
 extern void fn_80182F84(void *, void *, void *);
 extern int fn_80182884(void *, void *, short);
@@ -77,7 +77,7 @@ int fn_8018CF4C(char *self, int mode)
                     fn_80182098(desc);
                 else
                     fn_8007347C(desc, (void *)cnt);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
                 fn_80182BBC(buf, desc, (void *)cnt, self, 0);
                 fn_80182F84(buf, desc, (void *)cnt);
                 r = -1;
@@ -102,7 +102,7 @@ int fn_8018CF4C(char *self, int mode)
                     fn_80182098(d2);
                 else
                     fn_8007347C(d2, (void *)cnt);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
                 fn_80182BBC(buf, d2, (void *)cnt, self, 0);
                 fn_8018278C(desc, (short)(i - 1), d2);
             }

@@ -5,7 +5,7 @@ extern int fn_8008FEC8(int, int);
 extern int fn_800733DC(int, void *);
 extern int fn_8008FBA8(int, void *);
 extern void fn_8007347C(int, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void dtor_8004B6C8(void *, int);
 extern void fn_800D42A4(void *);
@@ -37,7 +37,7 @@ void fn_800D4314(short a, int b, int c, short d)
             } else {
                 fn_8007347C(0, 0);
             }
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (dest != 0) {
                 memcpy(dest, obj, 0x38);
                 fn_8008FBA8((int)self, dest);

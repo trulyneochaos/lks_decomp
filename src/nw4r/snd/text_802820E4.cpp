@@ -36,7 +36,7 @@ int NANDClose(void*);
 int NANDSeek(void*, int, int);
 int NANDRead(void*, void*, int);
 int fn_80454B7C(char*, int, int, int);
-int fn_803C7660(int, int, int);
+int __throw(int, int, int);
 void fn_8028A790(int, void*);
 void DCStoreRange(int, int);
 void dtor_80454C5C(void* p, int flag);
@@ -119,7 +119,7 @@ extern "C" int fn_802825B4(Unk802825B4* self, char* name, unsigned int len, char
         }
         return 1;
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (self->unk_1d8 == 0) {
         (*(void (**)(char*, int))(*(char**)self + 0xc))((char*)self, -1);
     }

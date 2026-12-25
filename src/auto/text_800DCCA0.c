@@ -7,7 +7,7 @@ extern u8 *fn_80059AB4(void);
 extern void *fn_800733DC(u32, void *);
 extern void fn_800DC8E8(void);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void *memcpy(void *, const void *, u32);
 extern int fn_8008FBA8(void *, void *);
 extern void fn_8007347C(void *, void *);
@@ -33,7 +33,7 @@ int fn_800DCCA0(void *src)
         fn_800DC8E8();
     } else {
         fn_8007347C(0, p + 0x10);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         return 0;
     }
     memcpy(dest, src, 0x54);

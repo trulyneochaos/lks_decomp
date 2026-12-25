@@ -7,7 +7,7 @@ void* fn_800733DC(unsigned long size, void* desc);
 void fn_8007347C(void* p, void* desc);
 void fn_8008FBA8(void* a, void* b);
 void dtor_8004B6C8(void* p, short x);
-void fn_803C7660(int a, int b, int c);
+void __throw(int a, int b, int c);
 void* memcpy(void* dst, const void* src, unsigned long n);
 void fn_800D36B8(void)
 {
@@ -21,7 +21,7 @@ void fn_800D36B8(void)
         p = fn_800733DC(0x20, obj + 0x1624);
         if (p == 0) {
             fn_8007347C(p, obj + 0x1624);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
         if (p != 0) {
             memcpy(p, buf, 0x20);

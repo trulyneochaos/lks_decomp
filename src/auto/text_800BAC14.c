@@ -15,7 +15,7 @@ public:
 char *fn_800733DC(int, void *);
 char *fn_800BF500(char *);
 void fn_8007347C(void *, void *);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *memcpy(void *, const void *, unsigned long);
 int fn_8008FBA8(void *, void *);
 #pragma use_lmw_stmw on
@@ -37,7 +37,7 @@ extern "C" int fn_800BAC14(char *self, void *src)
         } catch (...) {
         }
         fn_8007347C(dest, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     if (dest == 0)
         return 0;

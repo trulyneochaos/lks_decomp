@@ -14,7 +14,7 @@ extern int fn_8027DA94(void *, void *, unsigned long);
 extern int fn_8028CFBC(void *, void *);
 extern int fn_8028D114(void *, void *);
 extern int fn_8028CBF8(void *, void *, void *, void *, void *, unsigned int, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *fn_80072F54(void *, int, char);
 extern void __ct__Q34nw4r3snd15DvdSoundArchiveFv(void *);
 extern void Create__Q34nw4r3snd9SoundHeapFPvUl(void *, void *, unsigned long);
@@ -46,7 +46,7 @@ int fn_80081458(char *self, char *info)
     if (p != 0) {
         __ct__Q34nw4r3snd15DvdSoundArchiveFv(p);
         fn_8007347C(p, arc);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     *(void **)(self + 4) = p;
     if (fn_8027D548(p, info + 0xc) == 0) {

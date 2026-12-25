@@ -12,7 +12,7 @@ typedef struct {
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 #pragma cplusplus on
 struct E134Entry {
     char data[0x20];
@@ -43,7 +43,7 @@ void fn_8020E134(S8020E134 *self, void *heap, u16 count)
     } else {
         mem = 0;
     }
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self->unk4 = mem;
     if (mem != 0) {
         i = 0;

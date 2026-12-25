@@ -22,7 +22,7 @@ extern void *fn_8009FEA4(char *);
 extern void fn_800BA6CC(char *, unsigned int);
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void fn_8008FBA8(void *, void *);
 extern void dtor_8004B6C8(void *, int);
@@ -67,7 +67,7 @@ void fn_800E70B8(char *self)
             *(Obj **)(buf + 0x24) = (Obj *)desc;
             fn_8007347C(p, desc);
         }
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         if (p != 0) {
             memcpy(p, buf, 0xb0);
             fn_8008FBA8(s, p);

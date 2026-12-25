@@ -5,7 +5,7 @@
 extern "C" void *fn_8007342C(unsigned int, void *);
 extern "C" void fn_8007351C(void *, void *) throw();
 extern "C" void *__construct_new_array(void *, void (*)(void *), void (*)(void *), unsigned int, unsigned int);
-extern "C" void fn_803C7660(void *, void *, void *);
+extern "C" void __throw(void *, void *, void *);
 extern "C" void fn_8007288C(void *);
 extern "C" void dtor_800728BC(void *);
 extern "C" void fn_800728C0(void *);
@@ -42,7 +42,7 @@ extern "C" void fn_801537A8(void **self, Unk801537A8 *arg)
     self[0] = fn_8007342C(lbl_80555B10 * 4, arg);
     array = new (arg) Unk801537A8[lbl_80555B10];
     fn_8007351C(array, arg);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self[1] = array;
     for (i = 0, sizeOff = 0, objOff = 0; i < lbl_80555B10; i++, sizeOff += 4, objOff += 0x24) {
         *(int *)((char *)self[0] + sizeOff) = 0;

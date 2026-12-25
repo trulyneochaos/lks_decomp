@@ -16,8 +16,8 @@ public:
 }}} // namespace nw4r::snd::detail
 
 extern "C" {
-void fn_80299C8C(void *);
-void fn_80299908(void *);
+void Stop__Q44nw4r3snd6detail5VoiceFv(void *);
+void Free__Q44nw4r3snd6detail5VoiceFv(void *);
 void fn_802999D0(void *, int, int);
 void fn_80299C6C(void *);
 void fn_8029A4A4(void *, int);
@@ -265,8 +265,8 @@ void fn_8027C79C(char *self)
     char *node;
 
     if (*(void **)(self + 0xec) != 0) {
-        fn_80299C8C(*(void **)(self + 0xec));
-        fn_80299908(*(void **)(self + 0xec));
+        Stop__Q44nw4r3snd6detail5VoiceFv(*(void **)(self + 0xec));
+        Free__Q44nw4r3snd6detail5VoiceFv(*(void **)(self + 0xec));
         fp = *(int (**)(void *, int))(self + 0xdc);
         *(void **)(self + 0xec) = 0;
         *(char *)(self + 0x35) = 0;

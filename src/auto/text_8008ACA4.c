@@ -8,7 +8,7 @@ extern int fn_8006E404(unsigned char *, char *);
 extern int fn_800733DC(int, void *);
 extern void *fn_800A2108(void *);
 extern void fn_8007347C(void *, void *);
-extern void *fn_803C7660();
+extern void *__throw();
 extern int fn_8008FB58(int *, unsigned int);
 extern int fn_8008FBA8(int *, int *);
 extern char lbl_804D6FBC[];
@@ -37,7 +37,7 @@ int fn_8008ACA4(int *self, Item *item)
     } else {
         fn_8007347C(p, p);
     }
-    buf = fn_803C7660();
+    buf = __throw();
     if (buf == 0)
         return 0;
     memcpy(buf, item, 0xa0);

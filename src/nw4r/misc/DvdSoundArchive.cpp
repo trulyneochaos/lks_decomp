@@ -35,7 +35,7 @@ extern char lbl_804A8FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *obj, long pos, unsigned long origin);
 extern void fn_80454834(void *a, void *b, int c);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 
 #pragma pop
 #pragma push
@@ -47,7 +47,7 @@ extern void fn_804547B0(void *stream, int entrynum);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern void Seek__Q34nw4r2ut13DvdFileStreamFlUl(void *stream, long offset, unsigned long origin);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern char lbl_8047A544[];
 extern char lbl_804A8FC0[];
 
@@ -87,7 +87,7 @@ void *fn_8027D888(void *self, void *buffer, unsigned int size, unsigned int offs
         }
         Seek__Q34nw4r2ut13DvdFileStreamFlUl(stream, *(unsigned int *)((char *)buffer + 0x70), 0);
     } else {
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     return (void *)buffer;
 }

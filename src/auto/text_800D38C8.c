@@ -61,7 +61,7 @@ void *fn_800D388C(void **p);
 int fn_80059AB4();
 void *fn_800733DC(int size, void *p);
 void fn_8007347C(void *p, void *q);
-void fn_803C7660(int a, int b, int c);
+void __throw(int a, int b, int c);
 void *memcpy(void *dst, void *src, int n);
 int fn_8008FBA8(void *p, void *x);
 void fn_800906B4(void *p, int x);

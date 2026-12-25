@@ -6,7 +6,7 @@
 #pragma optimize_for_size on
 extern "C" void *fn_800733DC(unsigned long, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void fn_8022AE6C(void);
 extern "C" void fn_8022AED0(void *, float, float, float, float);
 extern "C" void fn_801C41A4(void *, void *);
@@ -30,7 +30,7 @@ extern "C" void *fn_8022C8B8(void *arg)
             fn_801C41A4(p + 0x20, lbl_804A7418);
         } catch (...) {
             fn_8007347C(p, arg);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             return 0;
         }
     }

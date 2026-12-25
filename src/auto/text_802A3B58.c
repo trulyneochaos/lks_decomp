@@ -6,7 +6,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern char *fn_80059AB4(void);
 extern void *fn_800733DC(int size, void *list);
 extern void fn_8007347C(void *p, void *list);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern int fn_8008FBA8(void *p, void *x);
 extern int fn_802A3CF0(void *p);
 extern void dtor_8004B6C8(void *p, short flag);
@@ -36,7 +36,7 @@ extern "C" int fn_802A3B58(int arg)
                 fn_802A3CF0(buf);
             } catch (...) {
                 fn_8007347C(p, list + 0x10);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
         }
         if (p == 0) {

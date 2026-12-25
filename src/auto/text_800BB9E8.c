@@ -7,7 +7,7 @@ extern "C" void fn_800BA488(void*);
 extern "C" int fn_8008FBA8(void*, void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
-extern "C" void fn_803C7660(void*, int);
+extern "C" void __throw(void*, int);
 
 class Unk800BB9E8 {
 public:

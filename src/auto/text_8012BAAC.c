@@ -16,6 +16,6 @@ extern void OSReport(const char *fmt, ...);
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, u32 size, u32 count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *fn_80090FAC(void);
 extern void fn_8012BBC8(void);

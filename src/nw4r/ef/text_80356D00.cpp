@@ -25,7 +25,7 @@ extern const float lbl_8055CE70;
 extern const float lbl_8055CE74;
 extern const float lbl_8055CE80;
 extern char *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
-extern void fn_8029C898(char *, int);
+extern void UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(char *, int);
 extern void fn_80273EDC(void *, int);
 extern void fn_803B6FF4(unsigned int);
 extern void AXSetAuxAReturnVolume(unsigned short);
@@ -100,7 +100,7 @@ void fn_802730D8(FadeSelf *self)
         if (self->pos28 < self->total24) {
             self->pos28++;
         }
-        fn_8029C898(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), 8);
+        UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), 8);
     }
     FadeInc(&self->b3c);
     FadeInc(&self->b2c);

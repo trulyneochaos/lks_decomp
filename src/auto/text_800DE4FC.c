@@ -11,7 +11,7 @@ extern void *fn_8008FEC8(void *list, int id);
 extern void *fn_800733DC(int size, void *heap);
 extern void fn_8007347C(void *a, void *b);
 extern void fn_8008FBA8(void *list, void *item);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 extern int fn_800DE40C(void *self);
 extern void fn_800DE494(void *self);
@@ -46,7 +46,7 @@ void fn_800DE4FC(int self)
             if (p == 0) {
                 fn_800DE40C(*(void **)(buf + 0x1c));
                 fn_8007347C(p, desc);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
             if (p != 0) {
                 memcpy(p, buf + 0x20, 0x184);

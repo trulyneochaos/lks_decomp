@@ -12,7 +12,7 @@ int fn_800517E0(int arg)
         fn_80051880(r);
     } else {
         fn_8007347C(r, arg);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     lbl_80557568 = (void *)r;
     if (r != 0) {

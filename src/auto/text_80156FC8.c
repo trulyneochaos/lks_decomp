@@ -26,7 +26,7 @@ struct Unk80156FC8 {
 extern struct Unk80156FC8 *lbl_80557820;
 extern void *fn_800733DC(unsigned long size, void *heap);
 extern void fn_8007347C(void *p, void *heap);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *fn_801571DC(void *p);
 extern void fn_80082374(void *p);
 extern void fn_800826D4(void);
@@ -55,7 +55,7 @@ void fn_80156FC8(char *desc)
         fn_801571DC(p);
     }
     fn_8007347C(p, desc);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     lbl_80557820 = g = (struct Unk80156FC8 *)p;
     if (g != 0) {
         fn_80082374(&g->unk1c);
@@ -87,7 +87,7 @@ void fn_80156FC8(char *desc)
             arr = (char *)__construct_new_array(arr, (void *)fn_80157EA4, (void *)fn_80157F9C, 0xc4, i);
         }
         fn_8007351C(arr, desc);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         lbl_80557820->unk130 = arr;
         for (i = 0; i < (unsigned int)lbl_80557820->unk12c; i++) {
             lbl_80557820->unk130[i * 0xc4 + 4] = 0;

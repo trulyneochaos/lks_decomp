@@ -19,7 +19,7 @@ extern int fn_80052AA4(void *);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007FD28(void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8007FD9C(void *);
 extern int fn_80073314(void *, void *);
 extern void fn_8007FEF4(void *, void *);
@@ -54,7 +54,7 @@ int fn_8007D290(int a, int b)
         fn_8007FD28((void *)r30);
     } else {
         fn_8007347C((void *)r30, *(void **)(lbl_804D8EE0 + 8));
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     if (r30 == 0) {
         OSReport(lbl_8045FDD0 + 0x6d);

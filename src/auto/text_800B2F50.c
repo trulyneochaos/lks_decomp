@@ -41,7 +41,7 @@ void fn_800BEE6C(void *);
 void fn_800BEEDC(void *, int, int, VecB2F *, VecB2F *);
 void *fn_800733DC(unsigned, void *);
 void fn_8007347C(void *, void *);
-void fn_803C7660(void *, void *, int);
+void __throw(void *, void *, int);
 void *memcpy(void *, const void *, unsigned);
 void fn_8008FBA8(void *, void *);
 }

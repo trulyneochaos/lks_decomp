@@ -3,7 +3,7 @@
 
 int fn_800733DC(int, void*);
 void* fn_8007347C(int, void*);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *fn_80166558(void **);
 int fn_801666D4(int, int, int);
 void LytInit__Q24nw4r3lytFv(void);
@@ -24,7 +24,7 @@ int fn_80166498(char* self)
         fn_80166558((void **)buf);
     }
     fn_8007347C(r, self);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     lbl_80557840 = r;
     fn = *(int (**)(char*, int))(*(char**)(self + 0x20) + 0xc);
     fn_801666D4(lbl_80557840, fn(self, 0x13e800), 0x13e800);
@@ -33,7 +33,7 @@ int fn_80166498(char* self)
 }
 int fn_800733DC(int, void*);
 void* fn_8007347C(int, void*);
-void fn_803C7660(int, int, int);
+void __throw(int, int, int);
 void *fn_80166558(void **);
 int fn_801666D4(int, int, int);
 void LytInit__Q24nw4r3lytFv(void);

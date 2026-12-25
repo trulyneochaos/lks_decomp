@@ -12,7 +12,7 @@ extern int fn_8010DBF0(int self, int a, int* out, unsigned int n);
 extern int fn_8010C8F4(void* a, void* b, int c);
 extern int fn_800733DC(int a, void* obj);
 extern void fn_8007347C(void* a, void* obj);
-extern void fn_803C7660(int a, int b, int c);
+extern void __throw(int a, int b, int c);
 void fn_8010AD04(char* self)
 {
     int i, j, k;
@@ -63,7 +63,7 @@ void fn_8010AD04(char* self)
                 if (a != 0)
                     fn_8010E970(a);
                 fn_8007347C(a, self + 8);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
                 *(int*) ((char*) a + 0xc) = node;
                 *(int*) ((char*) a + 0x10) = (int) item;
                 fn_8010E9A4((int*) slot, a);

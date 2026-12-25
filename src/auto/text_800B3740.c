@@ -36,7 +36,7 @@ extern void fn_801185F0(void *);
 extern void fn_80114510(void *);
 extern void fn_80114534(void *);
 extern void fn_80114540(void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern short lbl_8055AA38;
 extern int lbl_805576AC;
 #define V1(n) virtual void n##a();

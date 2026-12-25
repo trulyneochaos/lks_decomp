@@ -13,7 +13,7 @@ extern "C" char *lbl_805577CC;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" char *fn_80138698(void *heap)
 {
     if (heap != 0) {
@@ -25,7 +25,7 @@ extern "C" char *fn_80138698(void *heap)
                 *(int *)(p + 0x400) = 0;
             } catch (...) {
                 fn_8007347C(p, heap);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
         }
         lbl_805577CC = p;

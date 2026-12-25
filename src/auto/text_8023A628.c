@@ -9,7 +9,7 @@ extern int fn_80073208(void *);
 extern void *fn_800733DC(int, void *);
 extern void fn_8028967C(void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern char lbl_804D9398[];
 extern int fn_802896D8(void *, int);
 extern void *fn_8007342C(int, void *);
@@ -47,7 +47,7 @@ int fn_8023A628(char *self, int idx, char *out, void *pos, void *heap)
         fn_8028967C(a);
     }
     fn_8007347C(a, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)(out + 4) = a;
     ent = *(char **)(lbl_804D9398 + 0x28) + idx * 0x150;
     arch = ent + 8;
@@ -62,7 +62,7 @@ int fn_8023A628(char *self, int idx, char *out, void *pos, void *heap)
         __ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(b, arch, *(void **)(out + 4));
     }
     fn_8007347C(b, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(void **)(out + 8) = b;
     t3 = fn_80073208(heap);
     PSMTXIdentity(mtx);

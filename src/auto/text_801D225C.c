@@ -16,7 +16,7 @@ extern int fn_802A2238(void*, int, float);
 extern void* fn_80059AB4(void);
 extern void* fn_800733DC(int, void*);
 extern void fn_8007347C(void*, void*);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8008FBA8(void*, void*);
 extern int fn_80099408(void);
 extern void fn_8005E180(void);
@@ -77,7 +77,7 @@ int fn_801D225C(Arg801D225C* q)
                 *(int*)((char*)q + 0x10) = 0;
                 fn_802A21F4((char*)q + 0x14);
                 fn_8007347C((void*)b, p + 0x10);
-                fn_803C7660(0, 0, 0);
+                __throw(0, 0, 0);
             }
             if (b != 0) {
                 memcpy(buf3, (void*)b, 0x28);

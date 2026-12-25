@@ -42,7 +42,7 @@ class Voice : public DisposeCallback {
     };
 
   public:
-    typedef ut::LinkList<Voice, 0x11c> LinkList;
+    typedef ut::LinkList<Voice, 0x114> LinkList;
 
     typedef void Callback(Voice *dropVoice, VoiceCallbackStatus status,
                           void *callbackData);
@@ -200,34 +200,31 @@ class Voice : public DisposeCallback {
     bool mPauseFlag;                     // size 0x01, offset 0x9f
     bool mPausingFlag;                   // size 0x01, offset 0xa0
     bool mVoiceOutParamPitchDisableFlag; // size 0x01, offset 0xa1
-    u16 mSyncFlag;                       // size 0x02, offset 0xa2
-    u8 mRemoteFilter;                    // size 0x01, offset 0xa4
-    u8 mBiquadType;                      // size 0x01, offset 0xa5
-    /* 2 bytes padding */
-    int mPriority;            // size 0x04, offset 0xa8
-    f32 mPan;                 // size 0x04, offset 0xac
-    f32 mSurroundPan;         // size 0x04, offset 0xb0
-    f32 mLpfFreq;             // size 0x04, offset 0xb4
-    f32 mBiquadValue;         // size 0x04, offset 0xb8
-    int mOutputLineFlag;      // size 0x04, offset 0xbc
-    f32 mMainOutVolume;       // size 0x04, offset 0xc0
-    f32 mMainSend;            // size 0x04, offset 0xc4
-    f32 mFxSend[AUX_BUS_NUM]; // size 0x0c, offset 0xc8
-    f32 mRemoteOutVolume[4];  // offset 0xd4
-    f32 mRemoteSend[4];       // offset 0xe4
-    f32 mRemoteFxSend[4];     // offset 0xf4
-    f32 mPitch;               // size 0x04, offset 0x104
-    f32 mVolume;              // size 0x04, offset 0x108
-    f32 mVeInitVolume;        // size 0x04, offset 0x10c
-    f32 mVeTargetVolume;      // size 0x04, offset 0x110
-    PanMode mPanMode;         // size 0x04, offset 0x114
-    PanCurve mPanCurve;       // size 0x04, offset 0x118
+    u8 mSyncFlag;                        // size 0x01, offset 0xa2
+    u8 mRemoteFilter;                    // size 0x01, offset 0xa3
+    int mPriority;                       // size 0x04, offset 0xa4
+    f32 mPan;                 // size 0x04, offset 0xa8
+    f32 mSurroundPan;         // size 0x04, offset 0xac
+    f32 mLpfFreq;             // size 0x04, offset 0xb0
+    int mOutputLineFlag;      // size 0x04, offset 0xb4
+    f32 mMainOutVolume;       // size 0x04, offset 0xb8
+    f32 mMainSend;            // size 0x04, offset 0xbc
+    f32 mFxSend[AUX_BUS_NUM]; // size 0x0c, offset 0xc0
+    f32 mRemoteOutVolume[4];  // offset 0xcc
+    f32 mRemoteSend[4];       // offset 0xdc
+    f32 mRemoteFxSend[4];     // offset 0xec
+    f32 mPitch;               // size 0x04, offset 0xfc
+    f32 mVolume;              // size 0x04, offset 0x100
+    f32 mVeInitVolume;        // size 0x04, offset 0x104
+    f32 mVeTargetVolume;      // size 0x04, offset 0x108
+    PanMode mPanMode;         // size 0x04, offset 0x10c
+    PanCurve mPanCurve;       // size 0x04, offset 0x110
   public:
-    ut::LinkListNode mLinkNode; // size 0x08, offset 0x11c
+    ut::LinkListNode mLinkNode; // size 0x08, offset 0x114
 
   private:
     friend class VoiceManager;
-}; // size 0x124
+}; // size 0x11c
 } // NAMESPACE detail
 } // NAMESPACE snd
 } // NAMESPACE nw4r

@@ -10,7 +10,7 @@ extern "C" int fn_800733DC(int, int);
 extern "C" void fn_802C5B20(void);
 extern "C" void fn_8008FBA8(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 class C802C331C {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -48,7 +48,7 @@ extern "C" void fn_802C5CB0(void *param_1)
             }
             fn_8007347C(__dest, base + 4);
         }
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         if (__dest != 0) {
             memcpy(__dest, param_1, 0x6c);
             fn_8008FBA8((int)base, __dest);

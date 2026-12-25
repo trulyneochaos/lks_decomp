@@ -5,7 +5,7 @@ extern int fn_8008B0C0(void *, void *);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
 extern void fn_800F0440(void *);
-extern void *fn_803C7660(int, int, int);
+extern void *__throw(int, int, int);
 extern int fn_8008FB58(void *, unsigned int);
 extern int fn_8008FBA8(void *, void *);
 // split_file divides it into the game's real files (file_status shows its range).
@@ -40,7 +40,7 @@ int fn_800F0494(unsigned char *self, void *item)
     } else {
         fn_8007347C(self + 0x10, self + 0x10);
     }
-    ret = fn_803C7660(0, 0, 0);
+    ret = __throw(0, 0, 0);
     if (ret == 0)
         return 0;
     memcpy(ret, item, 0xa4);

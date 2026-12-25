@@ -12,7 +12,7 @@ extern int fn_80052AA4(const int *entry);
 extern void *fn_8007342C(u32 size, void *heap);
 extern void *__construct_new_array(void *mem, void *ctor, void *dtor, int size, int count);
 extern void fn_8007351C(void *mem, void *heap);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void *fn_8020B200(void *);
 extern void *fn_8020B218(void *);
 extern void *lbl_805579B0;
@@ -35,7 +35,7 @@ int fn_8020B12C(int *entry)
             mem = __construct_new_array(mem, fn_8020B200, fn_8020B218, 0x18, count);
         }
         fn_8007351C(mem, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         lbl_804DF54C.unk8 = mem;
     }
     lbl_805579B4 = 0;

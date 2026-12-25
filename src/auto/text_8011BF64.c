@@ -6,7 +6,7 @@ extern void fn_801226BC(void *, int);
 extern void fn_80122774(void *, void *, void *);
 extern void *fn_8007342C(int, int);
 extern void fn_8007351C(void *, int);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_8012D714(void *, void *, float);
 extern void fn_8012E29C(void *, void *);
@@ -27,7 +27,7 @@ void fn_8011BF64(char *self, int heap)
         ptr = __construct_new_array(ptr, (void *)fn_8012D490, (void *)dtor_8012D5A8, 0x4c, 1);
     }
     fn_8007351C(ptr, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     *(char **)(self + 0x63c) = ptr;
     {
         V3 v;

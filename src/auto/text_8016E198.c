@@ -30,7 +30,7 @@ extern void OSReport(const char *, ...);
 #endif
 extern void *fn_800733DC(unsigned long, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_800728E4(void *, void *, int, int);
 extern int fn_8016E5B0(char *);
 extern void fn_8016E6C4(char *);
@@ -95,7 +95,7 @@ extern "C" void *fn_8016E198(char *self, void *v2, int a3, int *a4)
         fn_8016E6C4(obj);
     } else {
         fn_8007347C(obj, a2);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     if (!obj) {
         goto fail;
@@ -106,7 +106,7 @@ extern "C" void *fn_8016E198(char *self, void *v2, int a3, int *a4)
         fn_8007BCC8(o2);
     } else {
         fn_8007347C(o2, obj + 0x4c);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     *(char **)(obj + 0x70) = o2;
     if (o2 != 0) {

@@ -37,7 +37,7 @@ extern void fn_800728C0(void *);
 extern void fn_800728E4(void *, void *, int, int);
 extern void fn_80073114(void *, signed char);
 extern void fn_802CCCB8(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_801486DC(char *);
 extern void fn_80149A88(char *);
 extern void *fn_800733DC(int, void *);
@@ -79,7 +79,7 @@ void fn_8014845C(char *self, char *vobj, char *arg, void *heap)
         fn_8013227C(o, vobj, ((short (*)(char *))(*(void ***)vobj)[0x10 / 4])(vobj), heap);
     } else {
         fn_8007347C(o, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     *(void **)(self + 0x34) = o;
     fn_800728C0(self + 0x33c);

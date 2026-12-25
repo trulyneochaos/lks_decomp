@@ -5,7 +5,7 @@
 extern "C" void *fn_800733DC(unsigned long, void *);
 extern "C" void fn_800AEAD8(void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void fn_800AEE78(void *, void *);
 extern void *lbl_805576A8;
 extern "C" void *fn_800AED54(void *arg)
@@ -19,7 +19,7 @@ extern "C" void *fn_800AED54(void *arg)
             fn_800AEAD8(p);
         } catch (...) {
             fn_8007347C(p, arg);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
         }
     }
     lbl_805576A8 = p;

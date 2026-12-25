@@ -17,7 +17,7 @@ extern "C" void *fn_80072160(void *self, float f);
 extern "C" void *fn_80059AB4(void);
 extern "C" void *fn_800733DC(int, void *);
 extern "C" void fn_8007347C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *fn_8008FBA8(void *, void *);
 extern "C" void dtor_8004B6C8(void *, short);
@@ -50,7 +50,7 @@ extern "C" void *fn_802A1BC0(int a, void *b, float f)
         fn_802A1A3C(tmp + 0x20);
     }
     fn_8007347C(p, desc);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     if (p == 0) {
         v = 0;
         goto done;

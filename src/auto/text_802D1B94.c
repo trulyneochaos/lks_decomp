@@ -3,7 +3,7 @@
 
 extern void* fn_800733DC(unsigned long, void*);
 extern void fn_8007347C(void*, void*);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void* memcpy(void*, const void*, unsigned long);
 extern int fn_8008FBA8(void*, void*);
 extern void* __alloca(unsigned int);
@@ -26,7 +26,7 @@ int fn_802D1B94(char* self, void* src)
         volatile void* sp = __alloca(0);
         fn_800BD5B0();
         fn_8007347C(dest, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
     }
     if (dest == 0)
         return 0;

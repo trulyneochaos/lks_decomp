@@ -33,7 +33,7 @@ typedef struct F2478Sprites F2478Sprites;
 
 extern void *fn_8007342C(unsigned int, void *);
 extern void *__construct_new_array(void *, void *, void *, unsigned int, unsigned int);
-extern void fn_803C7660(void *, void *, void *);
+extern void __throw(void *, void *, void *);
 extern int fn_803322C4(void *);
 extern int fn_80330CC4(void *);
 extern int fn_80330CC0(void *, int);
@@ -67,7 +67,7 @@ int fn_800F2478(F2478Obj *self, void *heap)
         arr = (F2478Entry **)__construct_new_array(arr, (void *)fn_800F2654, 0, 0x10, count);
     }
     fn_8007351C(arr, heap);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self->unk_18 = arr;
     for (i = 0, off = 0; i < (unsigned)self->count; i++, off += 0x10) {
         tmp = (F2478Entry *)fn_80330CC0(&self->unk_8, i);

@@ -16,7 +16,7 @@ extern void OSReport(const char *, ...);
 extern void *fn_8007342C(unsigned int, void *);
 extern void __construct_new_array(void *, void *, void *, int, int);
 extern void fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern int fn_80073208(void *);
 extern int fn_80073114(void *, signed char);
 extern void *fn_801C798C(void *);
@@ -40,7 +40,7 @@ extern "C" void OSReport(const char *, ...);
 extern "C" void *fn_8007342C(unsigned int, void *);
 extern "C" void __construct_new_array(void *, void *, void *, int, int);
 extern "C" void fn_8007351C(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" int fn_80073208(void *);
 extern "C" int fn_80073114(void *, signed char);
 extern "C" void *fn_801C798C(void *);
@@ -73,7 +73,7 @@ int fn_80137C8C(int *self, char *a1, char *a2)
     __construct_new_array((void *)k, (void *)fn_80137EA8, (void *)fn_80137F18, 0x14, n);
 out:
     fn_8007351C((void *)0, a2);
-    fn_803C7660(0, 0, 0);
+    __throw(0, 0, 0);
     self[0] = k;
     if (k == 0) {
         OSReport(lbl_804671BE + 0x10, self[1]);

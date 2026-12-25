@@ -12,7 +12,7 @@ extern int fn_80052AA4(void *);
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007351C(void *, void *);
 extern void *__construct_new_array(void *, void *, void *, int, int);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *lbl_805579B0;
 extern unsigned short lbl_805579B4;
 extern Mgr lbl_804DF54C;
@@ -49,7 +49,7 @@ extern "C" int fn_8020AA34(void *param_1, void *param_2)
     if (count != 0) {
         array = new (heap) AA34Entry[count];
         fn_8007351C(array, heap);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         lbl_804DF54C.array = array;
     }
     lbl_805579B4 = 0;

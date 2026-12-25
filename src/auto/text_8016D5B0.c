@@ -3,7 +3,7 @@
 
 extern void *fn_800733DC(unsigned long size, void *desc);
 extern void *fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_800728E4(int, int, int);
 extern void *fn_8007342C(int size, void *desc);
 extern void fn_8016D56C(void *);

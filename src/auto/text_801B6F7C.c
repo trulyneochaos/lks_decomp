@@ -6,7 +6,7 @@ extern "C" void StopAllSound__Q34nw4r3snd10SoundActorFi(int, int);
 extern "C" void *fn_800735BC(int, void *);
 extern "C" void __ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager(void *, int, int);
 extern "C" void fn_80073618(void *, void *);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" char lbl_804A53D8[];
 
 struct Arg {

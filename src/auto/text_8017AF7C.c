@@ -19,7 +19,7 @@ extern void fn_8008FF40(void*, int, void*);
 extern void fn_800D8830(void*, short, void*);
 extern void* fn_800733DC(int, void*);
 extern void fn_8007347C(void*, void*);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void* memcpy(void*, void*, int);
 extern void fn_8008FBA8(void*, void*);
 extern void dtor_800CC27C(void*, short);
@@ -64,7 +64,7 @@ int fn_8017AF7C(int a, int b)
                 fn_8017B1DC(sp48);
             }
             fn_8007347C(res, base + 0x10);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (res != 0) {
                 memcpy(res, sp48, 0x44);
             }
@@ -85,7 +85,7 @@ int fn_8017AF7C(int a, int b)
                 fn_800D9574(sp160);
             }
             fn_8007347C(res, base + 0x10);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             if (res != 0) {
                 memcpy(res, sp160, 0x228);
             }

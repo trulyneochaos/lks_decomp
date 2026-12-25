@@ -16,6 +16,10 @@ void Panic(const char* pFile, int line, const char* pFmt, ...);
     ((p) != NULL ? (void)0                                                     \
                  : nw4r::db::Panic("LinkList.h", line,                         \
                                    "NW4R:Pointer must not be NULL (" #p ")"))
+#define NW4R_UT_LINKLIST_ASSERT(line, exp)                                     \
+    ((exp) ? (void)0                                                           \
+           : nw4r::db::Panic("LinkList.h", line,                               \
+                             "NW4R:Failed assertion " #exp))
 
 namespace nw4r {
 namespace ut {
@@ -127,8 +131,9 @@ public:
     };
 
 protected:
-    static Iterator GetIteratorFromPointer(LinkListNode* pNode) {
-        return Iterator(pNode);
+    static Iterator GetIteratorFromPointer(LinkListNode* p) {
+        NW4R_UT_LINKLIST_NULL_ASSERT(328, p);
+        return Iterator(p);
     }
 
     LinkListImpl() {
@@ -385,6 +390,7 @@ public:
     }
 
     T& GetFront() {
+        NW4R_UT_LINKLIST_ASSERT(497, !IsEmpty());
         return *GetBeginIter();
     }
     const T& GetFront() const {
@@ -392,18 +398,21 @@ public:
     }
 
     T& GetBack() {
+        NW4R_UT_LINKLIST_ASSERT(507, !IsEmpty());
         return *--GetEndIter();
     }
     const T& GetBack() const {
         return *--GetEndIter();
     }
 
-    static Iterator GetIteratorFromPointer(T* pElem) {
-        return GetIteratorFromPointer(GetNodeFromPointer(pElem));
+    static Iterator GetIteratorFromPointer(LinkListNode* p) {
+        NW4R_UT_LINKLIST_NULL_ASSERT(542, p);
+        return Iterator(LinkListImpl::GetIteratorFromPointer(p));
     }
 
-    static Iterator GetIteratorFromPointer(LinkListNode* pNode) {
-        return Iterator(LinkListImpl::GetIteratorFromPointer(pNode));
+    static Iterator GetIteratorFromPointer(T* p) {
+        NW4R_UT_LINKLIST_NULL_ASSERT(552, p);
+        return GetIteratorFromPointer(GetNodeFromPointer(p));
     }
 
     static LinkListNode* GetNodeFromPointer(T* p) {

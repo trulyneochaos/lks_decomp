@@ -11,11 +11,11 @@ extern "C" void dtor_80137ED8();
 extern "C" void fn_80391594(void *);
 extern "C" void fn_80391638(void *);
 extern "C" void fn_801C3FFC(void *, void *, int);
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 extern "C" char lbl_804A5CD8;
 extern "C" void *lbl_80557968;
 #pragma cplusplus on
-extern "C" void fn_803C7660(int, int, int);
+extern "C" void __throw(int, int, int);
 #pragma cplusplus on
 extern "C" void fn_801C7B28(void *heap)
 {
@@ -34,7 +34,7 @@ extern "C" void fn_801C7B28(void *heap)
                     throw;
                 } catch (...) {
                     fn_8007347C(p, heap);
-                    fn_803C7660(0, 0, 0);
+                    __throw(0, 0, 0);
                 }
             }
             (void)e;

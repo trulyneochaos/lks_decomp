@@ -8,7 +8,7 @@ extern void *fn_80065FC8(void *, int);
 extern void *fn_8007342C(unsigned int, void *);
 extern void fn_8007347C(void *, void *);
 extern void fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8008CE08(void *);
 extern void fn_8008CE54(void *, const char *);
 extern int fn_8009AE8C(void *);
@@ -77,7 +77,7 @@ void fn_80065BB0(char *self, char *arg1, void *arg2)
             p = __construct_new_array(p, fn_8009B300, fn_80065FC8, 0xc, type);
         }
         fn_8007347C(p, arg2);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         *(int *)(self + 0xd0c) = (int)p;
     }
     SetPackHeader__9CPackInfoFPQ29CPackInfo16PackHeaderAccessP9CPackInfo(self + 0xc, self + 0x10);

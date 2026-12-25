@@ -28,7 +28,7 @@ extern void fn_80341FCC(void *, int);
 extern void fn_80342018(void *);
 extern void *fn_8007342C(int, void *);
 extern void *fn_8007351C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void *memcpy(void *, void *, unsigned);
 #pragma use_lmw_stmw on
 extern void Panic__Q24nw4r2dbFPCciPCce();

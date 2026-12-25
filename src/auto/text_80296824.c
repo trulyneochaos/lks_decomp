@@ -8,7 +8,7 @@ typedef struct AutoInterruptLock {
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
-extern void fn_80299908(void *);
+extern void Free__Q44nw4r3snd6detail5VoiceFv(void *);
 void fn_80296824(void *self, int type, void **obj)
 {
     int state;
@@ -22,7 +22,7 @@ void fn_80296824(void *self, int type, void **obj)
     switch (type) {
     case 0:
     case 1:
-        fn_80299908(self);
+        Free__Q44nw4r3snd6detail5VoiceFv(self);
         obj[1] = 0;
         break;
     case 2:

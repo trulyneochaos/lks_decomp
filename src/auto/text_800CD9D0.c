@@ -19,7 +19,7 @@ extern char *fn_800CDEF8(char *);
 extern char *fn_80059AB4(void);
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(void);
+extern void __throw(void);
 extern void *memcpy(void *, const void *, unsigned long);
 extern int fn_8008FBA8(void *, void *);
 extern void *fn_8008FB58(void *, int);
@@ -56,7 +56,7 @@ int fn_800CD9D0(char *self)
                 } else {
                     fn_800CDEF8(buf);
                 }
-                fn_803C7660();
+                __throw();
                 if (p == 0) {
                     p = 0;
                 } else {

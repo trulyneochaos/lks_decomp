@@ -9,7 +9,7 @@ extern void *lbl_8055759C;
 extern void *lbl_805575A0;
 extern void *fn_800733DC(int, void *);
 extern void fn_8007347C(void *, void *);
-extern void fn_803C7660(int, int, int);
+extern void __throw(int, int, int);
 extern void fn_8006082C(void *);
 extern void fn_8005FAA4(void *);
 extern void fn_80181D64(void *);
@@ -54,7 +54,7 @@ void fn_8005FD1C(void *arg)
     }
     if (seen == FALSE) {
         fn_8007347C(res, arg);
-        fn_803C7660(0, 0, 0);
+        __throw(0, 0, 0);
         lbl_80557598 = res;
         if (res != 0) {
             fn_80060068(res);
@@ -64,7 +64,7 @@ void fn_8005FD1C(void *arg)
             fn_8016C350(obj);
         } else {
             fn_8007347C(obj, arg);
-            fn_803C7660(0, 0, 0);
+            __throw(0, 0, 0);
             lbl_805575A0 = obj;
             if (obj != 0) {
                 fn_8016C398(obj);
