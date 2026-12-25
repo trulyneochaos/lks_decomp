@@ -53730,6 +53730,7 @@ RVL_SDK/os/OSArena.c:
 
 RVL_SDK/os/OSAudioSystem.c:
 	.text       start:0x80399FDC end:0x8039A490
+	.data       start:0x804B2708 end:0x804B2788
 
 RVL_SDK/os/OSCache.c:
 	.text       start:0x8039A490 end:0x8039AAC0
@@ -53739,6 +53740,9 @@ RVL_SDK/os/OSContext.c:
 
 RVL_SDK/os/OSError.c:
 	.text       start:0x8039B348 end:0x8039B9EC
+	.data       start:0x804B2BA0 end:0x804B2EC0
+	.bss        start:0x804F0D50 end:0x804F0D94
+	.sdata      start:0x80557090 end:0x80557098
 
 RVL_SDK/os/OSExec.c:
 	.text       start:0x8039B9EC end:0x8039D05C
@@ -53772,6 +53776,7 @@ RVL_SDK/os/OSReset.c:
 
 RVL_SDK/os/OSRtc.c:
 	.text       start:0x803A0E84 end:0x803A1910
+	.bss        start:0x804F10A0 end:0x804F10F8
 
 RVL_SDK/os/OSSemaphore.c:
 	.text       start:0x803A1910 end:0x803A1A38
@@ -53791,6 +53796,7 @@ RVL_SDK/os/OSTime.c:
 
 RVL_SDK/os/OSUtf.c:
 	.text       start:0x803A371C end:0x803A3954
+	.data       start:0x804B3D68 end:0x804BFBA8
 
 RVL_SDK/os/text_803A3954.c:
 	.text       start:0x803A3954 end:0x803A3964
@@ -53806,6 +53812,8 @@ RVL_SDK/os/OSPlayRecord.c:
 
 RVL_SDK/os/OSStateFlags.c:
 	.text       start:0x803A4728 end:0x803A4934
+	.data       start:0x804BFCB8 end:0x804BFCE0
+	.bss        start:0x804F1DC0 end:0x804F1DE0
 
 RVL_SDK/os/OSNet.c:
 	.text       start:0x803A4934 end:0x803A4E98
@@ -54242,6 +54250,8 @@ MSL_C/e_pow.c:
 
 MSL_C/e_rem_pio2.c:
 	.text       start:0x803D2460 end:0x803D27F8
+	.rodata     start:0x80494DB0 end:0x80494F38
+	.sdata2     start:0x8055F4F8 end:0x8055F550
 
 MSL_C/k_cos.c:
 	.text       start:0x803D27F8 end:0x803D2908
@@ -54249,6 +54259,8 @@ MSL_C/k_cos.c:
 
 MSL_C/k_rem_pio2.c:
 	.text       start:0x803D2908 end:0x803D4014
+	.rodata     start:0x80494F38 end:0x80494F88
+	.sdata2     start:0x8055F598 end:0x8055F5D8
 
 MSL_C/k_sin.c:
 	.text       start:0x803D4014 end:0x803D40D4
@@ -54256,9 +54268,13 @@ MSL_C/k_sin.c:
 
 MSL_C/k_tan.c:
 	.text       start:0x803D40D4 end:0x803D432C
+	.rodata     start:0x80494F88 end:0x80494FF0
+	.sdata2     start:0x8055F610 end:0x8055F648
 
 MSL_C/s_atan.c:
 	.text       start:0x803D432C end:0x803D456C
+	.rodata     start:0x80494FF0 end:0x80495088
+	.sdata2     start:0x8055F648 end:0x8055F670
 
 MSL_C/s_ceil.c:
 	.text       start:0x803D456C end:0x803D46AC
@@ -54480,6 +54496,7 @@ RVL_SDK/ipc/ipcclt.c:
 
 RVL_SDK/ipc/memory.c:
 	.text       start:0x803E2638 end:0x803E2B5C
+	.bss        start:0x8050FD40 end:0x8050FDC0
 
 RVL_SDK/ipc/ipcProfile.c:
 	.text       start:0x803E2B5C end:0x803E2D20
@@ -54614,6 +54631,8 @@ RVL_SDK/bte/stack/btm/btm_pm.c:
 
 RVL_SDK/bte/btm_sco.c:
 	.text       start:0x803F7B04 end:0x803F893C
+	.rodata     start:0x80495750 end:0x80495760
+	.data       start:0x804CA5A8 end:0x804CA8A8
 
 RVL_SDK/bte/btm_sec.c:
 	.text       start:0x803F893C end:0x803FB900
@@ -55002,6 +55021,8 @@ RVL_SDK/cx/CXSecureUncompression.c:
 
 nw4r/math/math_arithmetic.cpp:
 	.text       start:0x804512D4 end:0x80451410
+	.data       start:0x804D5E20 end:0x804D6730
+	.sdata2     start:0x8055F858 end:0x8055F878
 
 nw4r/math/math_triangular.cpp:
 	.text       start:0x80451410 end:0x804516E4
