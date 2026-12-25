@@ -14,7 +14,7 @@ extern "C" char lbl_804AA42C[];
 extern "C" char lbl_804AA408[];
 extern "C" void __dl__FPv(void *);
 extern "C" void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
-extern "C" void fn_80279E34(void *, int);
+extern "C" void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 
 class Guard80290720 {
 public:
@@ -34,7 +34,7 @@ extern "C" char lbl_804AA42C[];
 extern "C" char lbl_804AA408[];
 extern "C" void __dl__FPv(void *);
 extern "C" void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
-extern "C" void fn_80279E34(void *, int);
+extern "C" void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -56,7 +56,7 @@ extern "C" char *fn_80290720(char *self, int deleting)
             if (p == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804AA42C, 0x23d, lbl_804AA408);
             }
-            fn_80279E34(next - 0xe8, 0);
+            Stop__Q44nw4r3snd6detail10BasicSoundFi(next - 0xe8, 0);
             p = next;
         }
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);

@@ -5,6 +5,19 @@
 #include <nw4r/ut/ut_NonCopyable.h>
 
 namespace nw4r {
+namespace db {
+void Panic(const char* pFile, int line, const char* pFmt, ...);
+} // NAMESPACE db
+} // NAMESPACE nw4r
+
+// Retail NW4R keeps the LinkList.h asserts: each reports the original header's
+// file name and line number, so both are spelled out here.
+#define NW4R_UT_LINKLIST_NULL_ASSERT(line, p)                                  \
+    ((p) != NULL ? (void)0                                                     \
+                 : nw4r::db::Panic("LinkList.h", line,                         \
+                                   "NW4R:Pointer must not be NULL (" #p ")"))
+
+namespace nw4r {
 namespace ut {
 
 // Forward declarations
@@ -254,7 +267,9 @@ public:
         }
 
         T& operator*() const {
-            return *this->operator->();
+            T* p = this->operator->();
+            NW4R_UT_LINKLIST_NULL_ASSERT(403, p);
+            return *p;
         }
 
         friend bool operator==(Iterator lhs, Iterator rhs) {
@@ -391,13 +406,15 @@ public:
         return Iterator(LinkListImpl::GetIteratorFromPointer(pNode));
     }
 
-    static LinkListNode* GetNodeFromPointer(T* pElem) {
-        return reinterpret_cast<LinkListNode*>(reinterpret_cast<char*>(pElem) +
+    static LinkListNode* GetNodeFromPointer(T* p) {
+        NW4R_UT_LINKLIST_NULL_ASSERT(563, p);
+        return reinterpret_cast<LinkListNode*>(reinterpret_cast<char*>(p) +
                                                Ofs);
     }
 
-    static T* GetPointerFromNode(LinkListNode* pNode) {
-        return reinterpret_cast<T*>(reinterpret_cast<char*>(pNode) - Ofs);
+    static T* GetPointerFromNode(LinkListNode* p) {
+        NW4R_UT_LINKLIST_NULL_ASSERT(573, p);
+        return reinterpret_cast<T*>(reinterpret_cast<char*>(p) - Ofs);
     }
 
     static const T* GetPointerFromNode(const LinkListNode* pNode) {

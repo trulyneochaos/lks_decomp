@@ -296,7 +296,7 @@ typedef struct R8027ACB4 {
 extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
 extern void fn_8029170C(void *, void *);
 extern void fn_80291124(void *, void *);
-extern void fn_8027EA68(void *, void *);
+extern void RemoveSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10BasicSound(void *, void *);
 #pragma pop
 
 // --- auto/text_8027AE20.c
@@ -381,7 +381,7 @@ void fn_8027B018(char *self, int arg)
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
-void fn_8027B094(unsigned int *self, unsigned int p) {
+void DetachSoundActor__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd10SoundActor(unsigned int *self, unsigned int p) {
     if (p == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x295, lbl_80479FC0 + 0x167);
     if (p != self[5]) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x296, lbl_80479FC0 + 0x1b7);
     self[5] = 0;
@@ -392,7 +392,7 @@ void fn_8027B094(unsigned int *self, unsigned int p) {
 #pragma push
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_8027B114(char *self, int arg)
+void AttachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(char *self, int arg)
 {
     if (arg == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x2a7, lbl_80479FC0 + 0x1e2);
@@ -408,7 +408,7 @@ void fn_8027B114(char *self, int arg)
 #pragma push
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_8027B190(char *self, int arg)
+void DetachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer(char *self, int arg)
 {
     if (arg == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x2b8, lbl_80479FC0 + 0x1e2);

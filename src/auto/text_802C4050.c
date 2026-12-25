@@ -6,7 +6,7 @@
 extern const char lbl_80484138[];
 extern void OSReport(const char *, ...);
 extern int fn_802C40CC(unsigned int);
-extern void fn_80279E34(void *, int);
+extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 
 void fn_802C4050(char *self, unsigned long arg)
 {
@@ -17,7 +17,7 @@ void fn_802C4050(char *self, unsigned long arg)
     if (p != 0) {
         arg = fn_802C40CC(arg);
         if (*p != 0) {
-            fn_80279E34(*p, arg);
+            Stop__Q44nw4r3snd6detail10BasicSoundFi(*p, arg);
         }
     }
     *(unsigned int *)(self + 0x3c) &= ~0x400;

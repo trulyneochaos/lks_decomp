@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80279E34(void *object);
+extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *object);
 
 void *fn_8015815C(char *self, int id)
 {
@@ -30,7 +30,7 @@ void fn_8015819C(char *self)
 
     if (p == 0)
         return;
-    fn_80279E34(p);
+    Stop__Q44nw4r3snd6detail10BasicSoundFi(p);
 }
 
 int *fn_801581B0(char *self)

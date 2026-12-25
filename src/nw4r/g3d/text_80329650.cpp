@@ -3,7 +3,7 @@
 
 extern char lbl_8047C3A8[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *format, ...);
-extern void fn_80279E34(void *, int);
+extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 extern void fn_802848FC(void *self, void *data, int count);
 extern void fn_80284C34(void *self, void *data, int count);
 void fn_80285D58(void *a, void *data, char *self)
@@ -13,7 +13,7 @@ void fn_80285D58(void *a, void *data, char *self)
     }
     self[0x294] = 0;
     if (a == 0) {
-        fn_80279E34(self, 0);
+        Stop__Q44nw4r3snd6detail10BasicSoundFi(self, 0);
         return;
     }
     if (data == 0) {

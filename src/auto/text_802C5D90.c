@@ -43,7 +43,7 @@ extern int fn_802B67F0(char *);
 extern void fn_80159A84(void *, int, char *, void *, int);
 extern float fn_801581C4(void);
 extern void fn_8027B454(void *, float);
-extern void fn_80279E34(void *, int);
+extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
 extern int fn_8015B3AC(void *, int);
 extern float lbl_8055DA10, lbl_8055DA28;
@@ -112,7 +112,7 @@ int fn_802C5D90(Obj5D *self)
         }
         if ((unsigned int)++self->field50 > (unsigned int)self->field54) {
             if (fn_80081F30((void **)&self->field3c) != 0 && self->field3c != 0) {
-                fn_80279E34((void *)self->field3c, 0);
+                Stop__Q44nw4r3snd6detail10BasicSoundFi((void *)self->field3c, 0);
             }
             DetachSound__Q34nw4r3snd11SoundHandleFv(&self->field3c);
             return 1;

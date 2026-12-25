@@ -4,14 +4,14 @@ extern "C" {
 extern char lbl_804A9A38[];
 extern const float lbl_8055D0D8;
 extern const float lbl_8055D0DC;
-void dtor_8027E580(void *);
-void fn_8027E518(void *);
+void __dt__Q44nw4r3snd6detail19ExternalSoundPlayerFv(void *);
+void __ct__Q44nw4r3snd6detail19ExternalSoundPlayerFv(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void fn_8027E934(void *, int);
+extern void SetPlayableSoundCount__Q44nw4r3snd6detail19ExternalSoundPlayerFi(void *, int);
 extern void __dl__FPv(void *);
 extern void __destroy_arr(void *, void *, int, int);
-extern void fn_8027E694(char *, void *);
-extern void fn_8027E624(char *a, int b);
+extern void DetachSoundActorAll__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ34nw4r3snd10SoundActor(char *, void *);
+extern void StopAllSound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(char *a, int b);
 extern void Panic__Q24nw4r2dbFPCciPCce(void *, int, void *, ...);
 extern void fn_8028E30C(int, int, int, int, void *, int, int);
 extern char lbl_8047CE50[];
@@ -33,14 +33,14 @@ void *fn_80289A44(void *self, int arg) {
     int off, i;
     *(int *)(p + 4) = arg;
     *(void **)p = lbl_804A9A38;
-    __construct_array(p + 8, (void *)fn_8027E518, (void *)dtor_8027E580, 0x10, 4);
+    __construct_array(p + 8, (void *)__ct__Q44nw4r3snd6detail19ExternalSoundPlayerFv, (void *)__dt__Q44nw4r3snd6detail19ExternalSoundPlayerFv, 0x10, 4);
     *(float *)(p + 0x48) = lbl_8055D0D8;
     *(float *)(p + 0x4c) = lbl_8055D0D8;
     *(float *)(p + 0x50) = lbl_8055D0DC;
     i = 0;
     off = 0;
     do {
-        fn_8027E934(p + 8 + off, i == 0 ? 0x7fffffff : 1);
+        SetPlayableSoundCount__Q44nw4r3snd6detail19ExternalSoundPlayerFi(p + 8 + off, i == 0 ? 0x7fffffff : 1);
         i++;
         off += 0x10;
     } while (i < 4);
@@ -65,9 +65,9 @@ void *fn_80289B44(void *self, int destroy)
         *(void **)self = lbl_804A9A38;
         p = (char *)self + 8;
         for (i = 0; i < 4; i++, p += 0x10) {
-            fn_8027E694(p, self);
+            DetachSoundActorAll__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ34nw4r3snd10SoundActor(p, self);
         }
-        __destroy_arr((char *)self + 8, (void *)dtor_8027E580, 0x10, 4);
+        __destroy_arr((char *)self + 8, (void *)__dt__Q44nw4r3snd6detail19ExternalSoundPlayerFv, 0x10, 4);
         if (destroy > 0) {
             __dl__FPv(self);
         }
@@ -107,7 +107,7 @@ void SoundActor::StopAllSound(int x)
     char *q = p + 8;
     int i = 0;
     do {
-        fn_8027E624(q, x);
+        StopAllSound__Q44nw4r3snd6detail19ExternalSoundPlayerFi(q, x);
         i++;
         q += 0x10;
     } while (i < 4);
