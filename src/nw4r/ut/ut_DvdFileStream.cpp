@@ -1,276 +1,188 @@
-// ut_DvdFileStream.cpp: native C++ (nw4r::ut::DvdFileStream).
-// DvdFileStream virtuals and async completion callbacks.
+#include <nw4r/ut.h>
 
-typedef unsigned long u32;
-typedef long s32;
-typedef unsigned long ulong;
+namespace nw4r {
+namespace ut {
 
-struct DVDFileInfo;
-struct DVDCommandBlock;
+NW4R_UT_RTTI_DEF_DERIVED(DvdFileStream, FileStream);
 
-namespace nw4r { namespace ut {
+void DvdFileStream::DvdAsyncCallback_(s32 result, DVDFileInfo* pInfo) {
+    DvdFileStream* p = reinterpret_cast<DvdFileStreamInfo*>(pInfo)->stream;
 
-class IOStream;
+    p->mIsBusy = false;
+    p->mAsyncResult = result;
 
-class DvdFileStream {
-public:
-    DvdFileStream(long entrynum);
-    virtual void* GetRuntimeTypeInfo() const;
-    virtual ~DvdFileStream();
-    virtual void Close();
-    virtual int Read(void* pDst, u32 size);
-    virtual int ReadAsync(void* pDst, u32 size,
-                  void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual int CanCancel() const;
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual int GetSize() const;
-    virtual void Seek(long offset, u32 origin);
-    virtual void Cancel();
-    virtual unsigned int CancelAsync(void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
-    virtual void v50();
-    virtual void v54();
-    virtual int Tell() const;
-    virtual int Peek(void* pDst, u32 size);
-    virtual int PeekAsync(void* pDst, u32 size,
-                  void (*pCallback)(long, IOStream*, void*), void* pCallbackArg);
-
-    static void DvdAsyncCallback_(s32 result, DVDFileInfo* pInfo);
-    static void DvdCBAsyncCallback_(s32 result, DVDCommandBlock* pBlock);
-};
-
-void DvdFileStream::v1C() {}
-void DvdFileStream::v20() {}
-void DvdFileStream::v24() {}
-void DvdFileStream::v2C() {}
-void DvdFileStream::v30() {}
-void DvdFileStream::v34() {}
-void DvdFileStream::v38() {}
-void DvdFileStream::v3C() {}
-void DvdFileStream::v50() {}
-void DvdFileStream::v54() {}
-
-}} // namespace nw4r::ut
-
-class V454418 { public: virtual void v0(); virtual void v1(); virtual void v2(); };
-
-extern "C" {
-
-void Seek__Q44nw4r2ut10FileStream12FilePositionFlUl(void*, long, unsigned long);
-void Skip__Q44nw4r2ut10FileStream12FilePositionFl(void*, long);
-int DVDReadPrio(void*, void*, unsigned int, unsigned int, int, unsigned int);
-int DVDReadAsyncPrio(void*, void*, unsigned int, unsigned int, void (*)(long, DVDFileInfo*), int);
-void DVDCancel(void*);
-int DVDFastOpen(long, void*);
-void DVDClose(void*);
-unsigned int DVDCancelAsync(void*, void (*)(long, DVDCommandBlock*));
-extern int typeInfo__Q34nw4r2ut13DvdFileStream;
-
-}
-
-using namespace nw4r::ut;
-
-// nw4r::ut::DvdFileStream::DvdAsyncCallback_(long, DVDFileInfo*)
-void DvdFileStream::DvdAsyncCallback_(s32 a, DVDFileInfo* b)
-{
-    char *p = *(char **)((char *)b + 0x3c);
-    void (*fn)(int, char *, int);
-    p[0x6c] = 0;
-    *(int *)(p + 8) = a;
-    fn = *(void (**)(int, char *, int))(p + 0xc);
-    if (fn != 0) {
-        fn(a, p, *(int *)(p + 0x10));
+    if (p->mCallback != NULL) {
+        p->mCallback(result, p, p->mArg);
     }
 }
 
-// nw4r::ut::DvdFileStream::DvdCBAsyncCallback_(long, DVDCommandBlock*)
-void DvdFileStream::DvdCBAsyncCallback_(s32 a, DVDCommandBlock* b)
-{
-    char *p = *(char **)((char *)b + 0x3c);
-    void (*fn)(int, char *, int);
-    p[0x24] = 0;
-    fn = *(void (**)(int, char *, int))(p + 0x1c);
-    if (fn != 0) {
-        fn(a, p, *(int *)(p + 0x20));
+void DvdFileStream::DvdCBAsyncCallback_(s32 result, DVDCommandBlock* pBlock) {
+    DvdFileStream* p = reinterpret_cast<DvdFileStreamInfo*>(pBlock)->stream;
+
+    p->mIsCanceling = false;
+
+    if (p->mCancelCallback != NULL) {
+        p->mCancelCallback(result, p, p->mCancelArg);
     }
 }
 
-// nw4r::ut::DvdFileStream::DvdFileStream(long)
-DvdFileStream::DvdFileStream(long a)
-{
-    char *p = (char *)this;
-    int ok;
-    p[0x6c] = 0;
-    *(int *)(p + 0x14) = 0;
-    *(int *)(p + 0x18) = 0;
-    p[0x6d] = 0;
-    p[0x6e] = 0;
-    p[4] = 0;
-    *(int *)(p + 0x68) = 2;
-    *(int *)(p + 0xc) = 0;
-    *(int *)(p + 0x10) = 0;
-    *(int *)(p + 8) = 0;
-    *(int *)(p + 0x1c) = 0;
-    p[0x24] = 0;
-    *(int *)(p + 0x20) = 0;
-    *(char **)(p + 0x64) = p;
-    ok = DVDFastOpen(a, p + 0x28);
-    if (ok) {
-        char *q = p + 0x14;
-        int v = *(int *)(p + 0x5c);
-        *(int *)q = v;
-        Seek__Q44nw4r2ut10FileStream12FilePositionFlUl(q, 0, 0);
-        p[0x6d] = 1;
-        p[0x6e] = 1;
-        p[4] = 1;
+void DvdFileStream::Initialize_() {
+    mCloseOnDestroyFlg = false;
+    mCloseEnableFlg = false;
+
+    mAvailable = false;
+    mPriority = DVD_PRIO_MEDIUM;
+    mIsBusy = false;
+
+    mCallback = NULL;
+    mArg = NULL;
+    mAsyncResult = DVD_RESULT_GOOD;
+
+    mCancelCallback = NULL;
+    mIsCanceling = false;
+    mCancelArg = NULL;
+
+    mFileInfo.stream = this;
+}
+
+DvdFileStream::DvdFileStream(s32 entrynum) {
+    Initialize_();
+    Open(entrynum);
+}
+
+DvdFileStream::DvdFileStream(const DVDFileInfo* pInfo, bool close) {
+    Initialize_();
+    Open(pInfo, close);
+}
+
+DvdFileStream::~DvdFileStream() {
+    if (mCloseOnDestroyFlg) {
+        Close();
     }
 }
 
-// nw4r::ut::DvdFileStream::~DvdFileStream()
-DvdFileStream::~DvdFileStream()
-{
-    char *self = (char *)this;
-    if ((self[0x6d] & 0xFFu) != 0)
-    {
-        ((V454418 *) self)->v2();
+bool DvdFileStream::Open(s32 entrynum) {
+    if (mCloseOnDestroyFlg) {
+        Close();
+    }
+
+    if (DVDFastOpen(entrynum, &mFileInfo.dvdInfo)) {
+        mFilePosition.SetFileSize(mFileInfo.dvdInfo.size);
+        mFilePosition.Seek(0, SEEK_ORIGIN_BEG);
+
+        mCloseOnDestroyFlg = true;
+        mCloseEnableFlg = true;
+        mAvailable = true;
+
+        return true;
+    }
+
+    return false;
+}
+
+bool DvdFileStream::Open(const DVDFileInfo* pInfo, bool close) {
+    if (mCloseOnDestroyFlg) {
+        Close();
+    }
+
+    mFileInfo.dvdInfo = *pInfo;
+    mFilePosition.SetFileSize(mFileInfo.dvdInfo.size);
+    mFilePosition.Seek(0, SEEK_ORIGIN_BEG);
+
+    mCloseOnDestroyFlg = false;
+    mCloseEnableFlg = close;
+    mAvailable = true;
+
+    return true;
+}
+
+void DvdFileStream::Close() {
+    if (mCloseEnableFlg && mAvailable) {
+        DVDClose(&mFileInfo.dvdInfo);
+        mAvailable = false;
     }
 }
 
-// nw4r::ut::DvdFileStream::Close()
-void DvdFileStream::Close()
-{
-    char *p = (char *)this;
-    if (*(unsigned char *)(p + 0x6e) != 0 && *(unsigned char *)(p + 4) != 0) {
-        DVDClose(p + 0x28);
-        *(unsigned char *)(p + 4) = 0;
+s32 DvdFileStream::Read(void* pDst, u32 size) {
+    size = AdjustReadLength_(size);
+
+    s32 result = DVDReadPrio(&mFileInfo.dvdInfo, pDst, size,
+                             mFilePosition.Tell(), mPriority);
+
+    if (result > 0) {
+        mFilePosition.Skip(result);
     }
+
+    return result;
 }
 
-// nw4r::ut::DvdFileStream::Read(void*, unsigned long)
-int DvdFileStream::Read(void* x, unsigned long size)
-{
-    char *p = (char *)this;
-    unsigned int b = *(unsigned int *)(p + 0x18);
-    unsigned int a = *(unsigned int *)(p + 0x14);
-    int r;
-    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
-        size = (a - b + 0x1f) & ~0x1f;
-    }
-    r = DVDReadPrio(p + 0x28, x, size, b, *(int *)(p + 0x68), a);
-    if (r > 0) {
-        Skip__Q44nw4r2ut10FileStream12FilePositionFl(p + 0x14, r);
-    }
-    return r;
-}
+bool DvdFileStream::ReadAsync(void* pDst, u32 size, StreamCallback pCallback,
+                              void* pCallbackArg) {
+    size = AdjustReadLength_(size);
 
-// nw4r::ut::DvdFileStream::ReadAsync(void*, unsigned long, void (*)(long, nw4r::ut::IOStream*, void*), void*)
-int DvdFileStream::ReadAsync(void* x, unsigned long size,
-                             void (*c)(long, IOStream*, void*), void* d)
-{
-    char *p = (char *)this;
-    unsigned int a = *(unsigned int *)(p + 0x14);
-    unsigned int b = *(unsigned int *)(p + 0x18);
-    int r;
-    int res;
-    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
-        size = (a - b + 0x1f) & ~0x1f;
-    }
-    *(void **)(p + 0xc) = (void *)c;
-    *(void **)(p + 0x10) = d;
-    p[0x6c] = 1;
-    r = DVDReadAsyncPrio(p + 0x28, x, size, b, DvdAsyncCallback_, *(int *)(p + 0x68)) != 0;
-    if (r != 0) {
-        Skip__Q44nw4r2ut10FileStream12FilePositionFl(p + 0x14, size);
-        res = r;
+    bool success =
+        DvdFileStream::PeekAsync(pDst, size, pCallback, pCallbackArg);
+
+    if (success) {
+        mFilePosition.Skip(size);
     } else {
-        p[0x6c] = 0;
-        res = r;
+        mIsBusy = false;
     }
-    return res;
+
+    return success;
 }
 
-// nw4r::ut::DvdFileStream::Peek(void*, unsigned long)
-int DvdFileStream::Peek(void* x, unsigned long size)
-{
-    char *p = (char *)this;
-    unsigned int b = *(unsigned int *)(p + 0x18);
-    unsigned int a = *(unsigned int *)(p + 0x14);
-    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
-        size = (a - b + 0x1f) & ~0x1f;
+s32 DvdFileStream::Peek(void* pDst, u32 size) {
+    size = AdjustReadLength_(size);
+
+    return DVDReadPrio(&mFileInfo.dvdInfo, pDst, size, mFilePosition.Tell(),
+                       mPriority);
+}
+
+bool DvdFileStream::PeekAsync(void* pDst, u32 size, StreamCallback pCallback,
+                              void* pCallbackArg) {
+    mCallback = pCallback;
+    mArg = pCallbackArg;
+    mIsBusy = true;
+
+    size = AdjustReadLength_(size);
+
+    return DVDReadAsyncPrio(&mFileInfo.dvdInfo, pDst, size,
+                            mFilePosition.Tell(), DvdAsyncCallback_, mPriority);
+}
+
+void DvdFileStream::Seek(s32 offset, u32 origin) {
+    mFilePosition.Seek(offset, origin);
+}
+
+void DvdFileStream::Cancel() {
+    DVDCancel(&mFileInfo.dvdInfo.block);
+}
+
+bool DvdFileStream::CancelAsync(StreamCallback pCallback, void* pCallbackArg) {
+    mCancelCallback = pCallback;
+    mCancelArg = pCallbackArg;
+
+    BOOL success =
+        DVDCancelAsync(&mFileInfo.dvdInfo.block, DvdCBAsyncCallback_);
+
+    if (success) {
+        mIsCanceling = true;
     }
-    return DVDReadPrio(p + 0x28, x, size, b, *(int *)(p + 0x68), a);
+
+    return success;
 }
 
-// nw4r::ut::DvdFileStream::PeekAsync(void*, unsigned long, void (*)(long, nw4r::ut::IOStream*, void*), void*)
-int DvdFileStream::PeekAsync(void* x, unsigned long size,
-                             void (*c)(long, IOStream*, void*), void* d)
-{
-    char *p = (char *)this;
-    unsigned int a = *(unsigned int *)(p + 0x14);
-    unsigned int b = *(unsigned int *)(p + 0x18);
-    *(void **)(p + 0xc) = (void *)c;
-    *(void **)(p + 0x10) = d;
-    p[0x6c] = 1;
-    if (((b + size + 0x1f) & ~0x1f) > ((a + 0x1f) & ~0x1f)) {
-        size = (a - b + 0x1f) & ~0x1f;
+u32 DvdFileStream::AdjustReadLength_(u32 len) {
+    u32 currOffset = mFilePosition.Tell();
+    u32 fileSize = mFilePosition.GetFileSize();
+
+    if (RoundUp(currOffset + len, 32) > RoundUp(fileSize, 32)) {
+        len = RoundUp(fileSize - currOffset, 32);
     }
-    return DVDReadAsyncPrio(p + 0x28, x, size, b, DvdAsyncCallback_, *(int *)(p + 0x68)) != 0;
+
+    return len;
 }
 
-// nw4r::ut::DvdFileStream::Seek(long, unsigned long)
-void DvdFileStream::Seek(long offset, unsigned long origin)
-{
-    char *obj = (char *)this;
-    Seek__Q44nw4r2ut10FileStream12FilePositionFlUl(obj + 0x14, offset, origin);
-}
-
-// nw4r::ut::DvdFileStream::Cancel()
-void DvdFileStream::Cancel()
-{
-    char *p = (char *)this;
-    DVDCancel(p + 0x28);
-}
-
-// nw4r::ut::DvdFileStream::CancelAsync(void (*)(long, nw4r::ut::IOStream*, void*), void*)
-unsigned int DvdFileStream::CancelAsync(void (*a)(long, IOStream*, void*), void* b)
-{
-    char *p = (char *)this;
-    unsigned int r;
-    *(void **)(p + 0x1c) = (void *)a;
-    *(void **)(p + 0x20) = b;
-    r = DVDCancelAsync(p + 0x28, DvdCBAsyncCallback_);
-    if (r != 0) {
-        p[0x24] = 1;
-    }
-    return (-r | r) >> 31;
-}
-
-// nw4r::ut::DvdFileStream::CanCancel() const
-int DvdFileStream::CanCancel() const
-{
-    return 0x1;
-}
-
-// nw4r::ut::DvdFileStream::GetSize() const
-int DvdFileStream::GetSize() const
-{
-    return *(int*)((char*)this + 0x14);
-}
-
-// nw4r::ut::DvdFileStream::Tell() const
-int DvdFileStream::Tell() const
-{
-    return *(int*)((char*)this + 0x18);
-}
-
-// nw4r::ut::DvdFileStream::GetRuntimeTypeInfo() const
-void* DvdFileStream::GetRuntimeTypeInfo() const
-{
-    return &typeInfo__Q34nw4r2ut13DvdFileStream;
-}
+} // namespace ut
+} // namespace nw4r

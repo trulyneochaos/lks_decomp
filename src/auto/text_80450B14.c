@@ -266,9 +266,9 @@ void fn_80453CF0(void** p);
 
 void *fn_80453D00(void *self, int deleting);
 
-int fn_80454058(void);
+int Write__Q34nw4r2ut8IOStreamFPCvUl(void);
 
-int fn_80454060(void);
+int WriteAsync__Q34nw4r2ut8IOStreamFPCvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(void);
 
 extern void Panic(const char *file, int line, const char *msg, ...);
 #pragma dont_inline on

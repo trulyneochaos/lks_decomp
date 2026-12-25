@@ -258,17 +258,17 @@ void fn_8027DC44(Unk8027DC44 *p, int v, int idx)
     }
     Seek__Q34nw4r2ut13DvdFileStreamFlUl((char *)p, v, 0);
 }
-int fn_8027DCDC(void)
+int GetBufferAlign__Q34nw4r2ut13DvdFileStreamCFv(void)
 {
     return 0x20;
 }
 
-int fn_8027DCE4(void)
+int GetSizeAlign__Q34nw4r2ut13DvdFileStreamCFv(void)
 {
     return 0x20;
 }
 
-int fn_8027DCEC(void)
+int GetOffsetAlign__Q34nw4r2ut13DvdFileStreamCFv(void)
 {
     return 0x4;
 }
@@ -278,22 +278,22 @@ int fn_8027DCF4(void)
     return 0x1;
 }
 
-int fn_8027DCFC(void)
+int CanWrite__Q34nw4r2ut13DvdFileStreamCFv(void)
 {
     return 0x0;
 }
 
-int fn_8027DD04(void)
+int CanRead__Q34nw4r2ut13DvdFileStreamCFv(void)
 {
     return 0x1;
 }
 
-int fn_8027DD0C(void)
+int CanSeek__Q34nw4r2ut13DvdFileStreamCFv(void)
 {
     return 0x1;
 }
 
-int fn_8027DD14(Unk8027DC44 *p)
+int IsBusy__Q34nw4r2ut13DvdFileStreamCFv(Unk8027DC44 *p)
 {
     return p->unk_6C;
 }

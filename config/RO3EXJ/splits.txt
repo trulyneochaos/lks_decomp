@@ -54938,11 +54938,13 @@ homebuttonLib/nw4hbm/ut/ut_LinkList.cpp:
 nw4r/ut/ut_list.cpp:
 	.text       start:0x80449F6C end:0x8044A0CC
 
-nw4r/ut/ut_ResFont.cpp:
+homebuttonLib/nw4hbm/ut/ut_ResFont.cpp:
 	.text       start:0x8044A0CC end:0x8044A3D0
+	.data       start:0x804D4668 end:0x804D4748
 
-nw4r/ut/ut_ResFontBase.cpp:
+homebuttonLib/nw4hbm/ut/ut_ResFontBase.cpp:
 	.text       start:0x8044A3D0 end:0x8044A9A0
+	.data       start:0x804D4748 end:0x804D4808
 
 homebuttonLib/nw4hbm/ut/ut_TagProcessorBase.cpp:
 	.text       start:0x8044A9A0 end:0x8044B170
@@ -55042,6 +55044,8 @@ nw4r/ut/ut_CharStrmReader.cpp:
 
 nw4r/ut/ut_TagProcessorBase.cpp:
 	.text       start:0x80453988 end:0x80454058
+	.data       start:0x804D6838 end:0x804D6860
+	.sdata2     start:0x8055F8E0 end:0x8055F8E8
 
 nw4r/ut/text_80454058.cpp:
 	.text       start:0x80454058 end:0x80454068
@@ -55056,11 +55060,10 @@ nw4r/ut/ut_FileStream.cpp:
 	.sbss       start:0x80558590 end:0x80558598
 
 nw4r/ut/ut_DvdFileStream.cpp:
-	.text       start:0x804541D8 end:0x804547A4
-
-nw4r/ut/ut_DvdFileStream_804547A4.cpp:
-	.text       start:0x804547A4 end:0x804547B0
+	.text       start:0x804541D8 end:0x804547B0
 	.ctors      start:0x8045C1D4 end:0x8045C1D8
+	.data       start:0x804D6860 end:0x804D68C8
+	.sbss       start:0x80558598 end:0x805585A0
 
 nw4r/ut/ut_DvdLockedFileStream.cpp:
 	.text       start:0x804547B0 end:0x80454B44
@@ -55100,6 +55103,8 @@ nw4r/ut/ut_TextWriterBase.cpp:
 nw4r/ut/ut_TextWriterBase_8045BA9C.cpp:
 	.text       start:0x8045BA9C end:0x8045BB20
 	.ctors      start:0x8045C1E4 end:0x8045C1E8
+	.bss        start:0x80554E68 end:0x80554E80
+	.sbss       start:0x805585C8 end:0x805585D8
 
 nw4r/db/db_console.cpp:
 	.text       start:0x8045BB20 end:0x8045BBF4

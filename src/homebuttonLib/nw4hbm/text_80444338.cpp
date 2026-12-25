@@ -16,7 +16,7 @@ extern float GetFixedWidth__Q36nw4hbm2ut10CharWriterCFv(void *);
 extern float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(const void *);
 extern float GetCursorX__Q36nw4hbm2ut10CharWriterCFv(void *);
 extern void *fn_8044B36C(const void *);
-extern unsigned short fn_8044A53C(void *, unsigned short);
+extern unsigned short SetAlternateChar__Q46nw4hbm2ut6detail11ResFontBaseFUs(void *, unsigned short);
 extern void GetCharStrmReader__Q36nw4hbm2ut4FontCFv(Rec *, Rec *);
 typedef struct Rgba4 { unsigned char r, g, b, a; } Rgba4;
 void SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(char *p, int i, unsigned char *c);

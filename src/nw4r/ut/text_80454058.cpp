@@ -3,12 +3,12 @@
 
 extern "C" {
 
-int fn_80454058(void)
+int Write__Q34nw4r2ut8IOStreamFPCvUl(void)
 {
     return 0x0;
 }
 
-int fn_80454060(void)
+int WriteAsync__Q34nw4r2ut8IOStreamFPCvUlPFlPQ34nw4r2ut8IOStreamPv_vPv(void)
 {
     return 0x0;
 }

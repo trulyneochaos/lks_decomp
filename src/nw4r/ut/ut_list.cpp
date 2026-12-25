@@ -44,10 +44,10 @@ typedef struct LinkNode {
     struct LinkNode *next;
     struct LinkNode *prev;
 } LinkNode;
-extern void *fn_8044A414(void *p, int flag);
+extern void *__dt__Q46nw4hbm2ut6detail11ResFontBaseFv(void *p, int flag);
 extern void __dl__FPv(void *p);
-extern unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-extern void fn_8044A89C(void* p, void* a, unsigned short index);
+extern unsigned short FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs(void* p, void* node, unsigned short code);
+extern void GetGlyphFromIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs(void* p, void* a, unsigned short index);
 typedef struct { unsigned char r, g, b; } Rgb3;
 typedef struct { unsigned char r, g, b, a; } Rgba4;
 typedef struct { Rgba4 c0; Rgba4 c1; } Rgba4Pair;
@@ -193,64 +193,64 @@ void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *self, int index)
     return 0;
 }
 
-extern void* fn_8044A3D0(void*);
-extern char lbl_804D4668[];
+extern void* __ct__Q46nw4hbm2ut6detail11ResFontBaseFv(void*);
+extern char __vt__Q36nw4hbm2ut7ResFont[];
 void* __ct__Q36nw4hbm2ut7ResFontFv(void** p);
 
-void *fn_8044A108(void *p, int flag);
+void *__dt__Q36nw4hbm2ut7ResFontFv(void *p, int flag);
 
-void *fn_8044A2A4(void *p);
+void *Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(void *p);
 
-extern char lbl_804D47B0[];
-extern char lbl_804D4758[];
+extern char __vt__Q36nw4hbm2ut4Font[];
+extern char __vt__Q46nw4hbm2ut6detail11ResFontBase[];
 typedef struct { unsigned int words[3]; } FontDefaults;
 extern FontDefaults lbl_804D4748;
-void *fn_8044A3D0(void *p);
+void *__ct__Q46nw4hbm2ut6detail11ResFontBaseFv(void *p);
 
-void *fn_8044A414(void *p, int flag);
+void *__dt__Q46nw4hbm2ut6detail11ResFontBaseFv(void *p, int flag);
 
-void fn_8044A454(void* p, void* a, void* b);
+void SetResourceBuffer__Q46nw4hbm2ut6detail11ResFontBaseFPvPQ36nw4hbm2ut15FontInformation(void* p, void* a, void* b);
 
-unsigned char fn_8044A460(void* p);
+unsigned char GetWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_8044A46C(void *p);
+unsigned char GetHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv(void *p);
 
-unsigned char fn_8044A478(void *p);
+unsigned char GetAscent__Q46nw4hbm2ut6detail11ResFontBaseCFv(void *p);
 
-int fn_8044A484(void *p);
+int GetDescent__Q46nw4hbm2ut6detail11ResFontBaseCFv(void *p);
 
-int fn_8044A498(void* p);
+int GetBaselinePos__Q46nw4hbm2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_8044A4AC(void* p);
+unsigned char GetCellHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_8044A4BC(void* p);
+unsigned char GetCellWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_8044A4CC(void *self);
+unsigned char GetMaxCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv(void *self);
 
-int fn_8044A4DC(void);
+int GetType__Q46nw4hbm2ut6detail11ResFontBaseCFv(void);
 
-unsigned short fn_8044A4E4(void *p);
+unsigned short GetTextureFormat__Q46nw4hbm2ut6detail11ResFontBaseCFv(void *p);
 
-int fn_8044A4F4(void *p);
+int GetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseCFv(void *p);
 
-unsigned int fn_8044A504(void* p);
+unsigned int GetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_8044A51C(char* p, volatile unsigned char* c);
+unsigned char SetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseFRCQ36nw4hbm2ut10CharWidths(char* p, volatile unsigned char* c);
 
-unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
-int fn_8044A53C(void* p, unsigned short code);
+unsigned short FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs(void* p, void* node, unsigned short code);
+int SetAlternateChar__Q46nw4hbm2ut6detail11ResFontBaseFUs(void* p, unsigned short code);
 
-void fn_8044A5D4(void *self, unsigned char value);
+void SetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseFi(void *self, unsigned char value);
 
-signed char fn_8044A5E0(void *self);
+signed char GetCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFUs(void *self);
 
-Rgb3 fn_8044A62C(void *self, unsigned short code);
+Rgb3 GetCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFUs(void *self, unsigned short code);
 
-void fn_8044A718(void *self, void *a, unsigned short code);
+void GetGlyph__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs(void *self, void *a, unsigned short code);
 
-unsigned char fn_8044A7BC(void *self);
+unsigned char GetEncoding__Q46nw4hbm2ut6detail11ResFontBaseCFv(void *self);
 
-unsigned short fn_8044A7C8(void* p, void* node, unsigned short code);
+unsigned short FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs(void* p, void* node, unsigned short code);
 
 void fn_8044A9A0(void** p);
 

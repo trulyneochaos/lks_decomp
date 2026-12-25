@@ -1,6 +1,6 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 237,
+ "sources": 241,
  "objects": 197,
  "units": [
   {
@@ -7153,6 +7153,38 @@
    "objdiff": "code and data 100%"
   },
   {
+   "unit": "homebuttonLib/nw4hbm/ut/ut_ResFont.cpp",
+   "repo_url": "https://github.com/ACreTeam/cf-decomp",
+   "commit": "ecef279ab1d55d74c40b0ad86c0964951495a9ca",
+   "ref_source": "lib/RVL_SDK/hbm/nw4hbm/ut/ut_ResFont.cpp",
+   "ref_version": "RUUE01_01",
+   "ref_build": "cf-decomp-RUUE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/homebuttonLib/nw4hbm/ut/ut_ResFont.cpp"
+   ],
+   "status": "NonMatching",
+   "objdiff": "code 100%; data differs only by weak RTTI/vtable copies the linker drops"
+  },
+  {
+   "unit": "homebuttonLib/nw4hbm/ut/ut_ResFontBase.cpp",
+   "repo_url": "https://github.com/ACreTeam/cf-decomp",
+   "commit": "ecef279ab1d55d74c40b0ad86c0964951495a9ca",
+   "ref_source": "lib/RVL_SDK/hbm/nw4hbm/ut/ut_ResFontBase.cpp",
+   "ref_version": "RUUE01_01",
+   "ref_build": "cf-decomp-RUUE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/homebuttonLib/nw4hbm/ut/ut_ResFontBase.cpp"
+   ],
+   "status": "NonMatching",
+   "objdiff": "code 100%; data differs only by weak RTTI/vtable copies the linker drops"
+  },
+  {
    "unit": "homebuttonLib/nw4hbm/ut/ut_binaryFileFormat.cpp",
    "repo_url": "https://github.com/ACreTeam/cf-decomp",
    "commit": "ecef279ab1d55d74c40b0ad86c0964951495a9ca",
@@ -12401,6 +12433,22 @@
    "objdiff": "code and data 100%"
   },
   {
+   "unit": "nw4r/ut/ut_DvdFileStream.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/ut/ut_DvdFileStream.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/ut/ut_DvdFileStream.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "nw4r/ut/ut_FileStream.cpp",
    "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
    "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
@@ -12623,6 +12671,22 @@
    "retail_banner": null,
    "files": [
     "src/nw4r/ut/ut_LockedCache.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "nw4r/ut/ut_TagProcessorBase.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/ut/ut_TagProcessorBase.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/ut/ut_TagProcessorBase.cpp"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
