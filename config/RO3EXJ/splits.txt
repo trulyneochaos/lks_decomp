@@ -42719,13 +42719,11 @@ nw4r/snd/text_802983B8.cpp:
 	extabindex  start:0x800438A8 end:0x800438B4
 	.text       start:0x802983B8 end:0x8029840C
 
-nw4r/snd/text_8029840C.cpp:
-	.text       start:0x8029840C end:0x80298420
-
-nw4r/snd/text_80298420.cpp:
+nw4r/snd/snd_TaskThread.cpp:
 	extab       start:0x80024428 end:0x80024448
 	extabindex  start:0x800438B4 end:0x800438E4
-	.text       start:0x80298420 end:0x80298700
+	.text       start:0x8029840C end:0x80298700
+	.rodata     start:0x8047EB58 end:0x8047EC30
 
 nw4r/snd/snd_Util.cpp:
 	extab       start:0x80024448 end:0x80024468

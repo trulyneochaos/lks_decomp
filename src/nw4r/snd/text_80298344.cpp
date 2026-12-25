@@ -12,7 +12,7 @@ struct IntLock298344 {
     IntLock298344() { en = OSDisableInterrupts(); }
     ~IntLock298344() { OSRestoreInterrupts(en); }
 };
-extern "C" void fn_80298344(unsigned char *self)
+extern "C" void WaitTask__Q44nw4r3snd6detail11TaskManagerFv(unsigned char *self)
 {
     IntLock298344 lock;
     IntLock298344 *volatile p = &lock;

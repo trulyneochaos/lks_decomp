@@ -23,7 +23,7 @@ extern void fn_802840BC(void);
 extern void fn_80272EC8(void *);
 extern void fn_80273618(void *, int);
 extern void Setup__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void *);
-extern int fn_802984C4(void *, void *, int, int);
+extern int Create__Q44nw4r3snd6detail10TaskThreadFlPvUl(void *, void *, int, int);
 extern int fn_8029203C(void *, int, void *, int);
 extern unsigned int SCInit(void);
 extern unsigned int SCCheckStatus(void);
@@ -91,7 +91,7 @@ void fn_80291970(unsigned char *self, int a, int b)
         fn_8027BA28(GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(), (void *)p, fn_8027BA1C(GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(), lbl_80557AF4));
         fn_802840BC();
     }
-    if (!fn_802984C4(sTaskThread__Q34nw4r3snd11SoundSystem, (void *)(a + *(int *)(self + 0xc)), *(int *)(self + 8), 0)) {
+    if (!Create__Q44nw4r3snd6detail10TaskThreadFlPvUl(sTaskThread__Q34nw4r3snd11SoundSystem, (void *)(a + *(int *)(self + 0xc)), *(int *)(self + 8), 0)) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047DD70, 0xf9, lbl_8047DD70 + 0x141);
     }
     if (!fn_8029203C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), *(int *)self, (void *)base, *(int *)(self + 0x4))) {

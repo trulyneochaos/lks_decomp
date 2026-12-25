@@ -7,7 +7,7 @@ extern void GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void fn_802921D8(void);
 extern void GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_802981F8(void);
-extern void fn_802985FC(char *);
+extern void Destroy__Q44nw4r3snd6detail10TaskThreadFv(char *);
 extern void GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
 extern void Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv(void);
 extern void GetInstance__Q44nw4r3snd6detail14ChannelManagerFv(void);
@@ -37,7 +37,7 @@ void SoundSystem::ShutdownSoundSystem() {
         fn_802921D8();
         GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
         fn_802981F8();
-        fn_802985FC(sTaskThread__Q34nw4r3snd11SoundSystem);
+        Destroy__Q44nw4r3snd6detail10TaskThreadFv(sTaskThread__Q34nw4r3snd11SoundSystem);
         GetInstance__Q44nw4r3snd6detail20RemoteSpeakerManagerFv();
         Shutdown__Q44nw4r3snd6detail20RemoteSpeakerManagerFv();
         GetInstance__Q44nw4r3snd6detail14ChannelManagerFv();

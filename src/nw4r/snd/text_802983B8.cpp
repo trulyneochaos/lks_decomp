@@ -6,7 +6,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void OSWakeupThread(void *p);
 #pragma optimize_for_size on
-void fn_802983B8(char *self)
+void CancelWaitTask__Q44nw4r3snd6detail11TaskManagerFv(char *self)
 {
     volatile int en;
     volatile int *pe = &en;
