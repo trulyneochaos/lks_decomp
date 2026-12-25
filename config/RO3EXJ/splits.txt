@@ -41717,6 +41717,7 @@ nw4r/snd/text_80283E10.cpp:
 	extab       start:0x800220D0 end:0x800220E8
 	extabindex  start:0x80042C30 end:0x80042C54
 	.text       start:0x80283E10 end:0x802840BC
+	.rodata     start:0x8047BFA0 end:0x8047C130
 
 nw4r/snd/snd_SeqPlayer_802840BC.cpp:
 	.text       start:0x802840BC end:0x80284108

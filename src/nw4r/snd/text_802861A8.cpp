@@ -35,8 +35,8 @@ struct SeqTask {
 
 extern "C" {
 extern char lbl_8047C3A8[];
-void* fn_80283E10(unsigned int*, unsigned int*);
-void* fn_80283F70(int*);
+void* __ct__Q44nw4r3snd6detail13SeqFileReaderFPCv(unsigned int*, unsigned int*);
+void* GetBaseAddress__Q44nw4r3snd6detail13SeqFileReaderCFv(int*);
 }
 
 extern "C" void fn_802861A8(SeqTask* self)
@@ -60,8 +60,8 @@ extern "C" void fn_802861A8(SeqTask* self)
             self->callback(0, 0, self->arg);
         return;
     }
-    fn_80283E10(reader, self->buffer);
-    data = fn_80283F70((int*)reader);
+    __ct__Q44nw4r3snd6detail13SeqFileReaderFPCv(reader, self->buffer);
+    data = GetBaseAddress__Q44nw4r3snd6detail13SeqFileReaderCFv((int*)reader);
     if (self->callback)
         self->callback(1, data, self->arg);
 }

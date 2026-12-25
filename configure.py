@@ -11948,7 +11948,7 @@ config.libs = [
             Object(NonMatching, "nw4r/snd/text_80283A0C.cpp"),
             Object(NonMatching, "nw4r/snd/text_80283A58.cpp"),
             Object(NonMatching, "nw4r/snd/snd_RemoteSpeakerManager.cpp"),
-            Object(NonMatching, "nw4r/snd/text_80283E10.cpp"),
+            Object(NonMatching, "nw4r/snd/text_80283E10.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(Matching, "nw4r/snd/snd_SeqPlayer_802840BC.cpp"),
             Object(NonMatching, "nw4r/snd/text_80284108.cpp"),
             Object(Matching, "nw4r/snd/text_80284250.cpp"),

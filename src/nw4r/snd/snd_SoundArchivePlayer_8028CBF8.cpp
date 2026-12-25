@@ -737,9 +737,9 @@ extern void fn_80286040(void *, unsigned char);
 extern void fn_80286048(void *, unsigned char);
 extern void fn_80285BDC(void *, void *, int, void *, int);
 extern void fn_80285C64(void *, void *, int, int, int);
-int fn_80283E10(void *, void *);
-int fn_80283F70(void *);
-int fn_80283FC8(void *, void *, void *);
+int __ct__Q44nw4r3snd6detail13SeqFileReaderFPCv(void *, void *);
+int GetBaseAddress__Q44nw4r3snd6detail13SeqFileReaderCFv(void *);
+int ReadOffsetByLabel__Q44nw4r3snd6detail13SeqFileReaderCFPCcPUl(void *, void *, void *);
 int fn_80281DB0(int, void *, void *);
 extern char lbl_804AA10C[];
 

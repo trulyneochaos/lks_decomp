@@ -1,97 +1,107 @@
-// nw4r/snd/snd_SeqFile.cpp: native C++.
+// snd_SeqFile.cpp: nw4r::snd::detail::SeqFileReader.
 
-namespace nw4r { namespace db {
-void Panic(const char* file, int line, const char* msg, ...);
-}}
+#include <nw4r/snd/snd_SeqFile.h>
 
-extern "C" {
-extern char lbl_8047BFA0[];
-unsigned int strlen(const char*);
-int strncmp(const char*, const char*, unsigned int);
+#include <nw4r/ut/ut_algorithm.h>
+
+#include <cstring>
+
+namespace nw4r {
+namespace db {
+void Panic(const char* pFile, int line, const char* pFmt, ...);
+} // namespace db
+} // namespace nw4r
+
+#define NW4R_SND_SEQFILE_ASSERTMSG(line, exp, msg)                             \
+    ((exp) ? (void)0 : nw4r::db::Panic("snd_SeqFile.cpp", line, msg))
+#define NW4R_SND_SEQFILE_ASSERT(line, exp)                                     \
+    NW4R_SND_SEQFILE_ASSERTMSG(line, exp, "NW4R:Failed assertion " #exp)
+#define NW4R_SND_SEQFILE_NULL_ASSERT(line, p)                                  \
+    NW4R_SND_SEQFILE_ASSERTMSG(line, (p) != NULL,                              \
+                               "NW4R:Pointer must not be NULL (" #p ")")
+
+namespace nw4r {
+namespace snd {
+namespace detail {
+
+bool SeqFileReader::IsValidFileHeader(const void* seqData) {
+    const ut::BinaryFileHeader* pFileHeader =
+        static_cast<const ut::BinaryFileHeader*>(seqData);
+
+    NW4R_SND_SEQFILE_ASSERTMSG(
+        43, pFileHeader->signature == SeqFile::SIGNATURE_FILE,
+        "invalid file signature. seq data is not available.");
+    if (pFileHeader->signature != SeqFile::SIGNATURE_FILE) {
+        return false;
+    }
+
+    NW4R_SND_SEQFILE_ASSERTMSG(
+        51, pFileHeader->version >= SUPPORTED_FILE_VERSION,
+        "seq file is not supported version.\n"
+        "  please reconvert file using new version tools.\n");
+    u16 version = pFileHeader->version;
+    if (version < SUPPORTED_FILE_VERSION) {
+        return false;
+    }
+
+    NW4R_SND_SEQFILE_ASSERTMSG(
+        59, version <= SUPPORTED_FILE_VERSION,
+        "seq file is not supported version.\n"
+        "  please reconvert file using new version tools.\n");
+    return version <= SUPPORTED_FILE_VERSION;
 }
 
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-struct S80283F70 {
-    void* unk0;
-    char* data;
-};
-typedef struct {
-    unsigned int flag;
-    unsigned int offset;
-} seq_t;
-#pragma optimize_for_size off
-#pragma use_lmw_stmw off
+SeqFileReader::SeqFileReader(const void* seqData)
+    : mHeader(NULL), mDataBlock(NULL) {
+    NW4R_SND_SEQFILE_NULL_ASSERT(78, seqData);
 
-extern "C" void* fn_80283E10(unsigned int* self, unsigned int* seq)
-{
-    unsigned int n;
-    int valid;
+    if (!IsValidFileHeader(seqData)) {
+        return;
+    }
 
-    self[0] = 0;
-    self[1] = 0;
-    if (seq == 0)
-        nw4r::db::Panic(lbl_8047BFA0, 0x4e, lbl_8047BFA0 + 0x98);
-    if (seq[0] != 0x52534551)
-        nw4r::db::Panic(lbl_8047BFA0, 0x2b, lbl_8047BFA0 + 0x10);
-    if (seq[0] != 0x52534551)
-        { valid = 0; goto done; }
-    if (*(unsigned short*)((char*)seq + 6) < 0x100)
-        nw4r::db::Panic(lbl_8047BFA0, 0x33, lbl_8047BFA0 + 0x43);
-    n = *(unsigned short*)((char*)seq + 6);
-    if (n < 0x100)
-        { valid = 0; goto done; }
-    if (n > 0x100)
-        nw4r::db::Panic(lbl_8047BFA0, 0x3b, lbl_8047BFA0 + 0x43);
-    valid = n <= 0x100;
-done:
-    if (!valid) return self;
-    self[0] = (unsigned int)seq;
-    self[1] = seq[4] + (unsigned int)seq;
-    if (*(unsigned int*)self[1] != 0x44415441)
-        nw4r::db::Panic(lbl_8047BFA0, 0x57, lbl_8047BFA0 + 0xc0);
-    return self;
+    mHeader = static_cast<const SeqFile::Header*>(seqData);
+    mDataBlock = static_cast<const SeqFile::DataBlock*>(
+        ut::AddOffsetToPtr(mHeader, mHeader->dataBlockOffset));
+
+    NW4R_SND_SEQFILE_ASSERT(
+        87, mDataBlock->blockHeader.kind == SeqFile::SIGNATURE_DATA_BLOCK);
 }
 
-extern "C" void* fn_80283F70(int* self)
-{
-    if (self[0] == 0)
-        nw4r::db::Panic(lbl_8047BFA0, 0x65, lbl_8047BFA0 + 0x114);
-    {
-        int* q = (int*)self[1];
-        return (char*)(q[2] + (int)q);
-    }
+const void* SeqFileReader::GetBaseAddress() const {
+    NW4R_SND_SEQFILE_NULL_ASSERT(101, mHeader);
+    return ut::AddOffsetToPtr(mDataBlock, mDataBlock->baseOffset);
 }
 
-extern "C" int fn_80283FC8(int* self, const char* name, unsigned int* out)
-{
-    int* table;
-    int* entry;
-    int* q;
-    unsigned int i;
-    unsigned int len;
+bool SeqFileReader::ReadOffsetByLabel(const char* labelName,
+                                      u32* offsetPtr) const {
+    NW4R_SND_SEQFILE_NULL_ASSERT(117, offsetPtr);
 
-    if (out == 0) {
-        nw4r::db::Panic(lbl_8047BFA0, 0x75, lbl_8047BFA0 + 0x13c);
+    const SeqFile::LabelBlock* labelBlock =
+        static_cast<const SeqFile::LabelBlock*>(
+            ut::AddOffsetToPtr(mHeader, mHeader->labelBlockOffset));
+    if (labelBlock == NULL) {
+        return false;
     }
-    q = (int*)((char*)*self + *(int*)(*self + 0x18));
-    if (q == 0) {
-        return 0;
-    }
-    len = strlen(name);
-    table = q;
-    for (i = 0; i < (unsigned int)table[2]; i++) {
-        int* const e = (int*)((int)q + *(int*)((int)q + 0xc) + 8);
-        entry = e;
-        if (e == 0) {
-            nw4r::db::Panic(lbl_8047BFA0, 0x85, lbl_8047BFA0 + 0x166);
+
+    u32 labelNameLen = std::strlen(labelName);
+
+    for (u32 i = 0; i < labelBlock->labelInfoTable.count; i++) {
+        const SeqFile::LabelInfo* labelInfo =
+            static_cast<const SeqFile::LabelInfo*>(ut::AddOffsetToPtr(
+                &labelBlock->labelInfoTable,
+                labelBlock->labelInfoTable.items[i]));
+        NW4R_SND_SEQFILE_NULL_ASSERT(133, labelInfo);
+
+        if (labelNameLen == labelInfo->nameLen &&
+            std::strncmp(labelName, labelInfo->name, labelNameLen) == 0) {
+            *offsetPtr = labelInfo->offset;
+            return true;
         }
-        if (len == (unsigned int)e[1] &&
-            strncmp(name, (const char*)(e + 2), len) == 0) {
-            *out = (unsigned int)e[0];
-            return 1;
-        }
-        q++;
     }
-    return 0;
+
+    return false;
 }
+
+} // namespace detail
+} // namespace snd
+} // namespace nw4r
