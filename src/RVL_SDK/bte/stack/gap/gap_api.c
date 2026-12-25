@@ -1,5 +1,16 @@
 /******************************************************************************
  *
+ *  NOTICE OF CHANGES
+ *  2026/12/23:
+ *      - Write this file from the game code, using the types of the newer
+ *        BTE headers. The names are a guess where no header has them.
+ *
+ ******************************************************************************/
+
+
+
+/******************************************************************************
+ *
  *  Copyright (C) 2009-2013 Broadcom Corporation
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
@@ -16,39 +27,30 @@
  *
  ******************************************************************************/
 
-/* Original source:
- * bluedroid <android.googlesource.com/platform/external/bluetooth/bluedroid>
- * stack/gap/gap_api.c
- */
-
-/* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
-
-/******************************************************************************
- *
- *  This file contains the GAP API functions.
- *
- ******************************************************************************/
-
-#include "gap_api.h"
-
-#include <cstring>
+#include <string.h>
 
 #include "bt_target.h"
-#include "bt_trace.h"
 #include "bt_types.h"
-#include "data_types.h"
-
-#include "btm_api.h"
 #include "gap_int.h"
-#include "profiles_api.h"
-#include "sdp_api.h"
+#include "gki.h"
 
-void GAP_Init(void)
+tGAP_CB gap_cb;
+
+/*******************************************************************************
+**
+** Function         GAP_Init
+**
+** Description      Initializes the control blocks used by GAP. This routine
+**                  should not be called except once per stack invocation.
+**
+*******************************************************************************/
+void GAP_Init (void)
 {
-    memset(&gap_cb, 0, sizeof gap_cb);
+    memset (&gap_cb, 0, sizeof (tGAP_CB));
 
-    gap_cb.btm_cback[0] = &gap_btm_cback0;
-    gap_cb.btm_cback[1] = &gap_btm_cback1;
+    /*** Initialize the callbacks for BTM; Needs to be one per GAP_MAX_BLOCKS ***/
+    gap_cb.btm_cback[0] = gap_btm_cback0;
+    gap_cb.btm_cback[1] = gap_btm_cback1;
 
     gap_cb.trace_level = BT_TRACE_LEVEL_DEBUG;
 

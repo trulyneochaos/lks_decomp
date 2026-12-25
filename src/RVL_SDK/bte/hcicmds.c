@@ -1,4238 +1,3703 @@
-#ifndef __MWERKS__
-#pragma clang diagnostic ignored "-Wreturn-type" /* MWCC accepts bare return in non-void functions */
-#endif
-#ifndef DECL_ADDRESS
-#ifdef __MWERKS__
-#define DECL_ADDRESS(addr) : (addr)
+/******************************************************************************
+ *
+ *  NOTICE OF CHANGES
+ *  2026/12/23:
+ *      - Let the caller allocate the buffer of some commands
+ *      - Remove the controller id
+ *      - Remove the paging reset from btsnd_hcic_reset
+ *      - Let the caller give the buffer of the power mode commands
+ *      - Do not queue commands while a page is in progress
+ *      - Remove the callback of vendor specific commands
+ * 
+ *  Compile with REVOLUTION defined to include these changes.
+ * 
+ ******************************************************************************/
+
+
+
+/******************************************************************************
+ *
+ *  Copyright (C) 1999-2012 Broadcom Corporation
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at:
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ ******************************************************************************/
+
+/******************************************************************************
+ *
+ *  This file contains function of the HCIC unit to format and send HCI
+ *  commands.
+ *
+ ******************************************************************************/
+
+#include "bt_target.h"
+#include "gki.h"
+#include "hcidefs.h"
+#include "hcimsgs.h"
+#include "hcidefs.h"
+#include "btu.h"
+
+#include <stddef.h>
+#include <string.h>
+
+#if defined (LMP_TEST)
+#include <script.h>
+#define btu_hcif_send_cmd(p1, p2) HCI_CMD_TO_LOWER((p2))
 #else
-#define DECL_ADDRESS(addr)
+#include "btm_int.h"    /* Included for UIPC_* macro definitions */
+#endif
+
+#ifdef REVOLUTION
+/* There is only one controller */
+#define btu_hcif_send_cmd(controller_id, p) btu_hcif_send_cmd(p)
+#endif
+
+BOOLEAN btsnd_hcic_inquiry(const LAP inq_lap, UINT8 duration, UINT8 response_cnt)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_INQUIRY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_INQUIRY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_INQUIRY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_INQUIRY);
+
+    LAP_TO_STREAM   (pp, inq_lap);
+    UINT8_TO_STREAM (pp, duration);
+    UINT8_TO_STREAM (pp, response_cnt);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_inq_cancel(void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_INQ_CANCEL)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_INQ_CANCEL;
+    p->offset = 0;
+    UINT16_TO_STREAM (pp, HCI_INQUIRY_CANCEL);
+    UINT8_TO_STREAM (pp, HCIC_PARAM_SIZE_INQ_CANCEL);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_per_inq_mode (UINT16 max_period, UINT16 min_period,
+                                 const LAP inq_lap, UINT8 duration, UINT8 response_cnt)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_PER_INQ_MODE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_PER_INQ_MODE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_PERIODIC_INQUIRY_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_PER_INQ_MODE);
+
+    UINT16_TO_STREAM (pp, max_period);
+    UINT16_TO_STREAM (pp, min_period);
+    LAP_TO_STREAM    (pp, inq_lap);
+    UINT8_TO_STREAM  (pp, duration);
+    UINT8_TO_STREAM  (pp, response_cnt);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_exit_per_inq (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_EXIT_PER_INQ)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_EXIT_PER_INQ;
+    p->offset = 0;
+    UINT16_TO_STREAM (pp, HCI_EXIT_PERIODIC_INQUIRY_MODE);
+    UINT8_TO_STREAM (pp, HCIC_PARAM_SIZE_EXIT_PER_INQ);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+
+BOOLEAN btsnd_hcic_create_conn(BD_ADDR dest, UINT16 packet_types,
+                               UINT8 page_scan_rep_mode, UINT8 page_scan_mode,
+                               UINT16 clock_offset, UINT8 allow_switch)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CREATE_CONN)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+#ifndef BT_10A
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CREATE_CONN;
+#else
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CREATE_CONN - 1;
+#endif
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_CREATE_CONNECTION);
+#ifndef BT_10A
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CREATE_CONN);
+#else
+    UINT8_TO_STREAM  (pp, (HCIC_PARAM_SIZE_CREATE_CONN - 1));
+#endif
+    BDADDR_TO_STREAM (pp, dest);
+    UINT16_TO_STREAM (pp, packet_types);
+    UINT8_TO_STREAM  (pp, page_scan_rep_mode);
+    UINT8_TO_STREAM  (pp, page_scan_mode);
+    UINT16_TO_STREAM (pp, clock_offset);
+#if !defined (BT_10A)
+    UINT8_TO_STREAM  (pp, allow_switch);
+#endif
+/* If calling from LMP_TEST or ScriptEngine, then send HCI command immediately */
+#if (!defined (LMP_TEST) && !defined(BTISE) && !defined(REVOLUTION))
+    btm_acl_paging (p, dest);
+#else
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+#endif
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_disconnect (UINT16 handle, UINT8 reason)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_DISCONNECT)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_DISCONNECT;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_DISCONNECT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_DISCONNECT);
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM  (pp, reason);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+/* If calling from LMP_TEST or ScriptEngine, then send HCI command immediately */
+#if (!defined (LMP_TEST) && !defined(BTISE))
+// btla-specific ++
+    // btm_acl_set_discing(TRUE);
+// btla-specific --
+#endif
+    return (TRUE);
+}
+
+#if BTM_SCO_INCLUDED == TRUE
+BOOLEAN btsnd_hcic_add_SCO_conn (UINT16 handle, UINT16 packet_types)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_ADD_SCO_CONN)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_ADD_SCO_CONN;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_ADD_SCO_CONNECTION);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_ADD_SCO_CONN);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, packet_types);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+#endif /* BTM_SCO_INCLUDED */
+
+BOOLEAN btsnd_hcic_create_conn_cancel(BD_ADDR dest)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CREATE_CONN_CANCEL)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CREATE_CONN_CANCEL;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_CREATE_CONNECTION_CANCEL);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CREATE_CONN_CANCEL);
+
+    BDADDR_TO_STREAM (pp, dest);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_accept_conn (void *buffer, BD_ADDR dest, UINT8 role)
+#else
+BOOLEAN btsnd_hcic_accept_conn (BD_ADDR dest, UINT8 role)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_ACCEPT_CONN)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_ACCEPT_CONN;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_ACCEPT_CONNECTION_REQUEST);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_ACCEPT_CONN);
+    BDADDR_TO_STREAM (pp, dest);
+    UINT8_TO_STREAM  (pp, role);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_reject_conn (void *buffer, BD_ADDR dest, UINT8 reason)
+#else
+BOOLEAN btsnd_hcic_reject_conn (BD_ADDR dest, UINT8 reason)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_REJECT_CONN)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_REJECT_CONN;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_REJECT_CONNECTION_REQUEST);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_REJECT_CONN);
+
+    BDADDR_TO_STREAM (pp, dest);
+    UINT8_TO_STREAM (pp, reason);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_link_key_req_reply (BD_ADDR bd_addr, LINK_KEY link_key)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_LINK_KEY_REQ_REPLY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_LINK_KEY_REQ_REPLY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM  (pp, HCI_LINK_KEY_REQUEST_REPLY);
+    UINT8_TO_STREAM   (pp, HCIC_PARAM_SIZE_LINK_KEY_REQ_REPLY);
+
+    BDADDR_TO_STREAM  (pp, bd_addr);
+    ARRAY16_TO_STREAM (pp, link_key);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_link_key_neg_reply (BD_ADDR bd_addr)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_LINK_KEY_NEG_REPLY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_LINK_KEY_NEG_REPLY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_LINK_KEY_REQUEST_NEG_REPLY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_LINK_KEY_NEG_REPLY);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_pin_code_req_reply (BD_ADDR bd_addr, UINT8 pin_code_len,
+                                    PIN_CODE pin_code)
+{
+    BT_HDR *p;
+    UINT8  *pp;
+    int     i;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_PIN_CODE_REQ_REPLY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_PIN_CODE_REQ_REPLY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM  (pp, HCI_PIN_CODE_REQUEST_REPLY);
+    UINT8_TO_STREAM   (pp, HCIC_PARAM_SIZE_PIN_CODE_REQ_REPLY);
+
+    BDADDR_TO_STREAM  (pp, bd_addr);
+    UINT8_TO_STREAM   (pp, pin_code_len);
+
+    for (i = 0; i < pin_code_len; i++)
+        *pp++ = *pin_code++;
+
+    for (; i < PIN_CODE_LEN; i++)
+        *pp++ = 0;
+
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_pin_code_neg_reply (BD_ADDR bd_addr)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_PIN_CODE_NEG_REPLY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_PIN_CODE_NEG_REPLY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_PIN_CODE_REQUEST_NEG_REPLY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_PIN_CODE_NEG_REPLY);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_change_conn_type (UINT16 handle, UINT16 packet_types)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CHANGE_CONN_TYPE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CHANGE_CONN_TYPE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_CHANGE_CONN_PACKET_TYPE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CHANGE_CONN_TYPE);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, packet_types);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_auth_request (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_AUTHENTICATION_REQUESTED);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_set_conn_encrypt (UINT16 handle, BOOLEAN enable)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SET_CONN_ENCRYPT)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SET_CONN_ENCRYPT;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_SET_CONN_ENCRYPTION);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SET_CONN_ENCRYPT);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM  (pp, enable);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_change_link_key (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_CHANGE_CONN_LINK_KEY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_master_link_key (BOOLEAN key_flag)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_MASTER_LINK_KEY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_MASTER_LINK_KEY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_MASTER_LINK_KEY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_MASTER_LINK_KEY);
+
+    UINT8_TO_STREAM  (pp, key_flag);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_rmt_name_req (BD_ADDR bd_addr, UINT8 page_scan_rep_mode,
+                                 UINT8 page_scan_mode, UINT16 clock_offset)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_RMT_NAME_REQ)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_RMT_NAME_REQ;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_RMT_NAME_REQUEST);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_RMT_NAME_REQ);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM  (pp, page_scan_rep_mode);
+    UINT8_TO_STREAM  (pp, page_scan_mode);
+    UINT16_TO_STREAM (pp, clock_offset);
+
+/* If calling from LMP_TEST or ScriptEngine, then send HCI command immediately */
+#if (!defined (LMP_TEST) && !defined(BTISE) && !defined(REVOLUTION))
+    btm_acl_paging (p, bd_addr);
+#else
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+#endif
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_rmt_name_req_cancel (BD_ADDR bd_addr)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_RMT_NAME_REQ_CANCEL)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_RMT_NAME_REQ_CANCEL;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_RMT_NAME_REQUEST_CANCEL);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_RMT_NAME_REQ_CANCEL);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_rmt_features_req (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_RMT_FEATURES);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_rmt_ext_features (UINT16 handle, UINT8 page_num)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_RMT_EXT_FEATURES)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_RMT_EXT_FEATURES;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_RMT_EXT_FEATURES);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_RMT_EXT_FEATURES);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM (pp, page_num);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_rmt_ver_req (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_RMT_VERSION_INFO);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID, p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_rmt_clk_offset (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_RMT_CLOCK_OFFSET);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_lmp_handle (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_LMP_HANDLE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_setup_esco_conn (UINT16 handle, UINT32 tx_bw,
+                                    UINT32 rx_bw, UINT16 max_latency, UINT16 voice,
+                                    UINT8 retrans_effort, UINT16 packet_types)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SETUP_ESCO)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SETUP_ESCO;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_SETUP_ESCO_CONNECTION);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SETUP_ESCO);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT32_TO_STREAM (pp, tx_bw);
+    UINT32_TO_STREAM (pp, rx_bw);
+    UINT16_TO_STREAM (pp, max_latency);
+    UINT16_TO_STREAM (pp, voice);
+    UINT8_TO_STREAM  (pp, retrans_effort);
+    UINT16_TO_STREAM (pp, packet_types);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_accept_esco_conn (void *buffer, BD_ADDR bd_addr, UINT32 tx_bw,
+                                     UINT32 rx_bw, UINT16 max_latency,
+                                     UINT16 content_fmt, UINT8 retrans_effort,
+                                     UINT16 packet_types)
+#else
+BOOLEAN btsnd_hcic_accept_esco_conn (BD_ADDR bd_addr, UINT32 tx_bw,
+                                     UINT32 rx_bw, UINT16 max_latency,
+                                     UINT16 content_fmt, UINT8 retrans_effort,
+                                     UINT16 packet_types)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_ACCEPT_ESCO)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_ACCEPT_ESCO;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_ACCEPT_ESCO_CONNECTION);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_ACCEPT_ESCO);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT32_TO_STREAM (pp, tx_bw);
+    UINT32_TO_STREAM (pp, rx_bw);
+    UINT16_TO_STREAM (pp, max_latency);
+    UINT16_TO_STREAM (pp, content_fmt);
+    UINT8_TO_STREAM  (pp, retrans_effort);
+    UINT16_TO_STREAM (pp, packet_types);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_reject_esco_conn (void *buffer, BD_ADDR bd_addr, UINT8 reason)
+#else
+BOOLEAN btsnd_hcic_reject_esco_conn (BD_ADDR bd_addr, UINT8 reason)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_REJECT_ESCO)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_REJECT_ESCO;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_REJECT_ESCO_CONNECTION);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_REJECT_ESCO);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM  (pp, reason);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_hold_mode (void *buffer, UINT16 handle, UINT16 max_hold_period,
+                              UINT16 min_hold_period)
+#else
+BOOLEAN btsnd_hcic_hold_mode (UINT16 handle, UINT16 max_hold_period,
+                              UINT16 min_hold_period)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifdef REVOLUTION
+    /* Only allocate a buffer when the caller did not give one */
+    if (p == NULL)
+#endif
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_HOLD_MODE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_HOLD_MODE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_HOLD_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_HOLD_MODE);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, max_hold_period);
+    UINT16_TO_STREAM (pp, min_hold_period);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_sniff_mode (void *buffer, UINT16 handle, UINT16 max_sniff_period,
+                               UINT16 min_sniff_period, UINT16 sniff_attempt,
+                               UINT16 sniff_timeout)
+#else
+BOOLEAN btsnd_hcic_sniff_mode (UINT16 handle, UINT16 max_sniff_period,
+                               UINT16 min_sniff_period, UINT16 sniff_attempt,
+                               UINT16 sniff_timeout)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifdef REVOLUTION
+    /* Only allocate a buffer when the caller did not give one */
+    if (p == NULL)
+#endif
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SNIFF_MODE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SNIFF_MODE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_SNIFF_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SNIFF_MODE);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, max_sniff_period);
+    UINT16_TO_STREAM (pp, min_sniff_period);
+    UINT16_TO_STREAM (pp, sniff_attempt);
+    UINT16_TO_STREAM (pp, sniff_timeout);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_exit_sniff_mode (void *buffer, UINT16 handle)
+#else
+BOOLEAN btsnd_hcic_exit_sniff_mode (UINT16 handle)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifdef REVOLUTION
+    /* Only allocate a buffer when the caller did not give one */
+    if (p == NULL)
+#endif
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_EXIT_SNIFF_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return TRUE;
+}
+
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_park_mode (void *buffer, UINT16 handle, UINT16 beacon_max_interval,
+                              UINT16 beacon_min_interval)
+#else
+BOOLEAN btsnd_hcic_park_mode (UINT16 handle, UINT16 beacon_max_interval,
+                              UINT16 beacon_min_interval)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifdef REVOLUTION
+    /* Only allocate a buffer when the caller did not give one */
+    if (p == NULL)
+#endif
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_PARK_MODE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_PARK_MODE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_PARK_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_PARK_MODE);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, beacon_max_interval);
+    UINT16_TO_STREAM (pp, beacon_min_interval);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_exit_park_mode (void *buffer, UINT16 handle)
+#else
+BOOLEAN btsnd_hcic_exit_park_mode (UINT16 handle)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifdef REVOLUTION
+    /* Only allocate a buffer when the caller did not give one */
+    if (p == NULL)
+#endif
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_EXIT_PARK_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return TRUE;
+}
+
+BOOLEAN btsnd_hcic_qos_setup (UINT16 handle, UINT8 flags, UINT8 service_type,
+                              UINT32 token_rate, UINT32 peak, UINT32 latency,
+                              UINT32 delay_var)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_QOS_SETUP)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_QOS_SETUP;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_QOS_SETUP);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_QOS_SETUP);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM  (pp, flags);
+    UINT8_TO_STREAM  (pp, service_type);
+    UINT32_TO_STREAM (pp, token_rate);
+    UINT32_TO_STREAM (pp, peak);
+    UINT32_TO_STREAM (pp, latency);
+    UINT32_TO_STREAM (pp, delay_var);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_role_discovery (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_ROLE_DISCOVERY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_switch_role (BD_ADDR bd_addr, UINT8 role)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SWITCH_ROLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SWITCH_ROLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_SWITCH_ROLE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SWITCH_ROLE);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM  (pp, role);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_policy_set (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_POLICY_SETTINGS);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_policy_set (UINT16 handle, UINT16 settings)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_POLICY_SET)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_POLICY_SET;
+    p->offset = 0;
+    UINT16_TO_STREAM (pp, HCI_WRITE_POLICY_SETTINGS);
+    UINT8_TO_STREAM (pp, HCIC_PARAM_SIZE_WRITE_POLICY_SET);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, settings);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_def_policy_set (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_DEF_POLICY_SET)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_DEF_POLICY_SET;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_DEF_POLICY_SETTINGS);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_READ_DEF_POLICY_SET);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_def_policy_set (UINT16 settings)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_DEF_POLICY_SET)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_DEF_POLICY_SET;
+    p->offset = 0;
+    UINT16_TO_STREAM (pp, HCI_WRITE_DEF_POLICY_SETTINGS);
+    UINT8_TO_STREAM (pp, HCIC_PARAM_SIZE_WRITE_DEF_POLICY_SET);
+
+    UINT16_TO_STREAM (pp, settings);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_flow_specification(UINT16 handle, UINT8 flags, UINT8 flow_direct,
+                                      UINT8  service_type, UINT32 token_rate,
+                                      UINT32 token_bucket_size, UINT32 peak,
+                                      UINT32 latency)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_FLOW_SPEC)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_FLOW_SPEC;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_FLOW_SPECIFICATION);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_FLOW_SPEC);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM  (pp, flags);
+    UINT8_TO_STREAM  (pp, flow_direct);
+    UINT8_TO_STREAM  (pp, service_type);
+    UINT32_TO_STREAM (pp, token_rate);
+    UINT32_TO_STREAM (pp, token_bucket_size);
+    UINT32_TO_STREAM (pp, peak);
+    UINT32_TO_STREAM (pp, latency);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_set_event_mask(UINT8 local_controller_id, BT_EVENT_MASK event_mask)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SET_EVENT_MASK)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SET_EVENT_MASK;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_SET_EVENT_MASK);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SET_EVENT_MASK);
+    ARRAY8_TO_STREAM (pp, event_mask);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_set_event_mask_page_2 (UINT8 local_controller_id, BT_EVENT_MASK event_mask)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SET_EVENT_MASK_PAGE_2)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SET_EVENT_MASK_PAGE_2;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_SET_EVENT_MASK_PAGE_2);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SET_EVENT_MASK_PAGE_2);
+    ARRAY8_TO_STREAM (pp, event_mask);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_reset (void)
+#else
+BOOLEAN btsnd_hcic_reset (UINT8 local_controller_id)
+#endif
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_RESET)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_RESET;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_RESET);
+    UINT8_TO_STREAM (pp, HCIC_PARAM_SIZE_RESET);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+#ifndef REVOLUTION
+/* If calling from LMP_TEST or ScriptEngine, then send HCI command immediately */
+#if (!defined (LMP_TEST) && !defined(BTISE))
+    if (local_controller_id == LOCAL_BR_EDR_CONTROLLER_ID)
+    {
+        btm_acl_reset_paging ();
+        btm_acl_set_discing (FALSE);
+    }
 #endif
 #endif
-extern unsigned char _speakerVolume;
+    return (TRUE);
+}
 
-// WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
-// each keeps its own pragmas between #pragma push and #pragma pop.
-
-// --- auto/text_803D0CAC.c
-#pragma push
-typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
-typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern unsigned char hd_cb[];
-extern const char lbl_804CB708[];
-extern const char lbl_804CB720[];
-extern const char lbl_804CB738[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char rfc_cb[];
-extern void rfcomm_l2cap_if_init(void);
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-extern int _initialized;
-extern unsigned char _sensorBarPos;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-extern void rfc_check_send_cmd(unsigned char *, int);
-struct s805572A0 { unsigned short a; unsigned short b; };
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void *);
-extern unsigned char __vt__Q36nw4hbm3lyt19ArcResourceAccessor[];
-void ControllerCallback__Q210homebutton10ControllerFll(int, int);
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char *, int);
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *, int, int);
-int WPADGetInfoAsync(int, int, void (*)(int, int));
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void PORT_DlcEstablishCnf(unsigned char *, unsigned int, int, int);
-extern const char *__HBMVersion[];
-#define __HBMVersion (__HBMVersion[0])
-extern unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-extern void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(void *, void *);
-extern int getSelectBtnNum__Q210homebutton10HomeButtonFv(void *);
-extern void __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, int);
-extern void OSRegisterShutdownFunction(void *);
-extern int WUDInit(void);
-extern void __dl__FPv(void *);
-extern void WPADiExcludeButton(void *);
-extern void WPADiCopyOut(void *);
-extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void WUD_DEBUGPrint(const char *, ...);
-extern const char lbl_804D09C4[];
-extern void WPADiInitSub(void);
-extern unsigned char _regShutdown;
-extern int _startup, _initialized, _recFlag, _recCnt;
-extern unsigned char ShutdownFunctionInfo[];
-extern void init__Q210homebutton10HomeButtonFv(void);
-extern const char lbl_804CD2E8[];
-extern const char lbl_804CD48C[];
-extern void port_rfc_closed(void *, int);
-extern const char lbl_804CD4A0[];
-extern void rfc_release_multiplexer_channel(void *);
-extern void RFCOMM_StartRsp(void *, unsigned short);
-extern const float lbl_804959D4[];
-extern unsigned char lbl_804CA4BC[];
-typedef struct {
-    unsigned char flags[8];
-    unsigned char firstAlarm[4][0x30];
-    unsigned char secondAlarm[4][0x30];
-    unsigned char *entries[4];
-} StateAlarmTable;
-extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
-extern unsigned char* _wpdcb[];
-extern unsigned char _dev_handle_index[];
-extern const char lbl_804CEF28[];
-extern const char lbl_804CEF40[];
-extern int WPADiHIDParser();
-extern const char lbl_804D0A30[];
-extern const char lbl_804D1074[];
-extern const char lbl_804D0A58[];
-extern unsigned int __THPLCWork512[];
-extern unsigned int __THPLCWork672[];
-extern const char* __THPVersion;
-extern int __THPInitFlag;
-extern void __mtspr(int, unsigned int);
-unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btu_cb[];
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-extern void btm_cback_803FD850(int, int);
-extern unsigned char lbl_804C9738[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_80557438[];
-extern int memcmp(void*, void*, int);
-extern char lbl_804CA8A8[];
-extern int btsnd_hcic_reset(void);
-extern int btsnd_hcic_read_local_features(void);
-extern void btsnd_hcic_change_name(void*, void*);
-extern unsigned char lbl_804C90A0[];
-extern void bta_dm_search_timer_cback(void);
-extern void bta_dm_discover_next_device(void);
-extern unsigned char bta_sys_cb[];
-extern void bta_hh_co_data(int, void*, int, int, int, int);
-extern char bta_hh_reg;
-extern void btm_sec_init(int);
-extern void btm_sco_init(void);
-extern unsigned int btm_esco_defaults[];
-typedef struct { unsigned int a, b, c, d; } Q4;
-typedef struct { unsigned int x, y; } Q2;
-typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
-typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* lbl_80557410;
-extern unsigned char appl_trace_level;
-extern unsigned char bta_dm_cb[];
-extern unsigned char bta_hh_cb[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_804C9354[];
-extern unsigned char HID_HostDeregister(void);
-extern unsigned char HID_HostCloseDev(unsigned int);
-extern void bta_hh_sm_execute(void* a, int b, void* c);
-extern void bta_hh_start_sdp(void* a, void* b);
-typedef struct S805448F4 {
-    unsigned char pad[0x72];
-    unsigned char b72;
-    unsigned char pad73;
-    unsigned char t74[8];
-    void (*cb)(void);
-} S805448F4;
-extern unsigned char lbl_8055F748;
-typedef struct {
-    unsigned char pad0[0x31];
-    unsigned char conn;
-    unsigned char pad32[2];
-    unsigned short unk34;
-    unsigned char pad36[4];
-    unsigned short unk3a;
-    unsigned char pad3c[0x18];
-    unsigned short unk54;
-    unsigned char pad56[2];
-    int unk58;
-    unsigned char pad5c[0xc0];
-} Slot80544C58;
-typedef struct {
-    Slot80544C58 slots[5];
-    unsigned char pad58c[0x38];
-    void (*cb)(void*);
-} Global80544C58;
-typedef struct {
-    unsigned char b0;
-    unsigned char pad[7];
-    unsigned short w8;
-} Msg80544C58;
-typedef struct {
-    unsigned char pad[0x10];
-    unsigned int unk10;
-} P80544C58;
-#define G80544C58 ((Global80544C58*)btm_cb)
-void btm_inq_db_reset(void);
-void btm_discovery_db_reset(void);
-void btm_acl_device_down(void);
-void btm_db_reset(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-extern unsigned char lbl_804C9080[];
-extern unsigned char lbl_804C9708[];
-void L2CA_SetIdleTimeoutByBdAddr(int, int);
-void bta_sys_disable(void);
-void* GKI_getpoolbuf(int);
-void btsnd_hcic_write_scan_enable(void*, int);
-void BTM_SendHciReset(void (*)(void));
-int L2CA_SetIdleTimeout(int, int, int);
-extern unsigned char lbl_804CC228[];
-extern unsigned char lbl_80552988[];
-extern unsigned char gap_cb[];
-extern unsigned char lbl_804CB040[];
-void gap_connect_ind(void);
-void gap_connect_cfm(void);
-void gap_config_ind(void);
-void gap_config_cfm(void);
-void gap_disconnect_ind(void);
-void gap_data_ind(void);
-void gap_congestion_ind(void);
-void btu_hcif_send_cmd(void);
-void bta_dm_reset_complete(void);
-void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
-void btsnd_hcic_write_inqscan_type(void*, int);
-void BTM_SetDiscoverability(int, int, int);
-void BTM_SetConnectability(int, int, int);
-void bta_dm_disable_pm(void);
-unsigned short BTM_GetNumAclLinks(void);
-void bta_dm_disable_conn_down_timer_cback(void);
-int btm_remove_acl(void*);
-void bta_dm_disable_timer_cback(void);
-void ptim_init(void*, int, unsigned char);
-extern void (*bta_dm_action[])(unsigned short*);
-extern unsigned char bta_dm_st_table[];
-extern unsigned char bta_dm_conn_srvcs[];
-extern unsigned char* lbl_805573F0;
-extern void btsnd_hcic_write_dev_class(void*, void*);
-extern void bta_dm_pm_cback(void);
-extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
-extern int BTM_PmRegister(int, void*, void*);
-extern void bta_dm_pm_set_mode(void*, int);
-extern unsigned char l2cb[];
-extern void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, int);
-extern void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
-extern void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
-extern void __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, int);
-extern int ARCFastOpen(unsigned int *, int, unsigned int *);
-extern int ARCGetStartAddrInMem(unsigned int *);
-extern unsigned int ARCGetLength(const unsigned int *);
-extern int ARCClose(void);
-extern const char *scBtnName__Q210homebutton10HomeButton[];
-extern const char *scFuncTouchPaneName__Q210homebutton10HomeButton[];
-extern const char lbl_804CB8B4[];
-extern int L2CA_DisconnectReq(void *);
-extern const char lbl_804CBD00[], lbl_804CBD34[];
-extern unsigned char *l2cu_find_rcb_by_psm(int);
-extern const char lbl_804CBFB0[], lbl_804CBFD0[];
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void PORT_LineStatusInd(unsigned char *, unsigned int, unsigned int);
-extern void rfc_send_rls(unsigned char *, unsigned int, int, unsigned int);
-extern void rfc_port_timer_stop(unsigned char *);
-extern void rfc_send_fcon(unsigned char *, int);
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void rfc_send_fcoff(unsigned char *, int);
-extern void rfc_send_buf_uih(unsigned char *, int, unsigned char *);
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-extern unsigned char lbl_804CA218[];
-extern unsigned char lbl_804CA258[];
-extern void btsnd_hcic_write_page_tout(void*, int);
-extern void btsnd_hcic_write_pagescan_type(void*, int);
-extern void btsnd_hcic_write_inquiry_mode(void*, int);
-extern unsigned char btsnd_hcic_rmt_name_req_cancel(void*);
-extern unsigned char lbl_804CA49C[];
-void ptim_timer_update(void*);
-void GKI_remove_from_timer_list(void*, int);
-void ptim_stop_timer(void*, int);
-void WUDiInitSub(void);
-void WUDGetAllocatedMemSize(void);
-typedef struct S80540EC0 {
-    int w0;
-    int pad[3];
-    unsigned char b10, b11, b12, b13;
-    int pad2[3];
-    void (*cb)(int, int);
-    int pad3;
-    unsigned char b28, b29;
-    unsigned char pad4[2];
-    unsigned short w34;
-    unsigned char pad5[2];
-    unsigned char b38;
-} S80540EC0;
-extern S80540EC0 usb;
-extern unsigned char uusb_g_usb_devid_found;
-extern unsigned char uusb_g_trace_state_initialized;
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void hcisu_h2_usb_cback(int, signed char);
-void bta_usb_close_evt(int);
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-typedef struct S80544C58Entry {
-    unsigned short id;
-    unsigned char pad0[0x108];
-    unsigned short w10a;
-    unsigned short w10c;
-    unsigned char pad2[0xa];
-    unsigned char b118;
-    unsigned char enabled;
-    unsigned char pad3[2];
-} S80544C58Entry;
-extern unsigned char btm_cb[];
-extern void OSCreateAlarm(void *);
-extern long long OSGetTime(void);
-extern unsigned int OS_BUS_CLOCK_SPEED;
-extern unsigned int OS_BUS_CLOCK;
-extern void OSSetPeriodicAlarm(void *, long long, long long, void *);
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2c_csm_execute(void *, int, void *);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-extern int l2c_link_hci_disc_comp(unsigned short, int);
-extern void rfc_port_timer_start(unsigned char *, int);
-extern void* memcpy(void*, const void*, unsigned long);
-extern void* memset(void*, int, unsigned long);
-extern void TRK_memcpy(void *, const void *, unsigned long);
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb(unsigned char*);
-extern void bta_dm_inq_cmpl_cb(unsigned char*);
-extern void BTM_DeviceAuthorized(void*, int, void*);
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
-
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-typedef struct {
-    void (*f0)(int, int, int);
-    void (*f1)(void*);
-    void (*f2)(void);
-} CbTable;
-extern CbTable* p_hcisu_if;
-extern void* p_hcisu_cfg;
-extern int WUDStopSyncSimple(void);
-extern void GKI_send_msg(int, int, int);
-extern void ptim_start_timer(void*, int, int, int);
-extern int __ntd_get_allocated_mem_size(void);
-typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
-extern void OSClearContext(OSContext *context);
-extern void OSSetCurrentContext(OSContext *context);
-extern int OSDisableInterrupts(void);
-extern int OSRestoreInterrupts(int level);
-typedef struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list_struct;
-typedef __va_list_struct va_list[1];
-extern void __builtin_va_info(void *);
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-extern char lbl_80542F20[];
-extern char lbl_80557418[];
-extern void vsprintf(char *, const char *, va_list);
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned char gki_cb[];
-extern unsigned char bta_sys_cb[];
-extern void WUDRegisterAllocator();
-extern unsigned char btu_count;
-extern int execute_btu;
-extern int _btu_g_count;
-extern int _btu_last_timer_tick;
-extern void btu_init_core(void);
-extern void BTE_InitStack(void);
-extern void bta_sys_init(void);
-extern void GKI_add_to_timer_list(void*, void*);
-typedef struct LNode LNode;
-struct LNode {
-    LNode* next;
-    int pad[2];
-    int count;
-};
-typedef struct LHead {
-    LNode* first;
-    int unk_4;
-    int total;
-} LHead;
-extern void* memset(void*, int, unsigned long);
-extern void gki_buffer_init(void);
-extern void gki_timers_init(void);
-extern int OSEnableInterrupts(void);
-extern char Control_80510200[];
-extern int SCReplaceIntegerItem(void *, unsigned int, unsigned int);
-void CloseCallbackFromReloadError(void);
-extern void IUSB_CloseDeviceAsync(int, void (*)(void), int);
-extern void WUDStartFastSyncSimple(void);
-extern void uusb_CloseDeviceCB(char);
-extern int BTM_CancelRemoteDeviceName(void);
-extern void* bta_sys_sendmsg(void* p);
-extern void BTM_ClearInqDb(int);
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-int GKI_get_taskid(void);
-extern void GKI_disable(void);
-extern void GKI_enable(void);
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-extern void *memmove(void *dst, const void *src, unsigned long n);
-extern unsigned short _dev_handle_queue_size[];
-void fn_803E3988(int result, void* block);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern void IPCSetBufferLo(int);
-extern int iosCreateHeap(void *base, unsigned int size);
-extern int hid_8055727C;
-extern int __ios_Ipc2(void *request, int (*callback)(int, void *));
-extern unsigned char bUseSerialIO[];
-extern unsigned char gRecvCB[];
-extern int DBQueryData(void);
-extern int DBRead(unsigned char *buf, int len);
-extern void CircleBufferWriteBytes(void *table, unsigned char *buf, int len);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
-
-typedef void (*EXICallback)(int chan, OSContext *context);
-
-typedef struct EXIControl {
-    EXICallback exiCallback;
-    EXICallback tcCallback;
-    EXICallback extCallback;
-    unsigned int state;
-    int immLen;
-    unsigned char *immBuf;
-    unsigned int dev;
-    unsigned int id;
-    int idTime;
-    int items;
-    struct {
-        unsigned int dev;
-        EXICallback callback;
-    } queue[3];
-} EXIControl;
-
-extern int __ieee754_rem_pio2(double, double *);
-extern double __kernel_cos(double, double);
-extern double __kernel_sin(double, double, int);
-extern double __kernel_tan(double, double, int);
-extern unsigned char __WPADiManageHandlerStack[];
-extern void WPADiManageHandler(void);
-extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char lbl_80558380;
-extern void LogMsg(const char*, ...);
-typedef struct TRKEvent {
-    int type;
-    unsigned int id;
-    int bufferId;
-} TRKEvent;
-
-typedef struct TRKEventQueue {
-    int mutex;
-    int count;
-    int head;
-    TRKEvent events[2];
-    unsigned int nextId;
-} TRKEventQueue;
-
-extern TRKEventQueue gTRKEventQueue;
-extern void Connect__Q210homebutton9RemoteSpkFl(void *self, int index);
-extern void TRKReleaseBuffer(int bufferId);
-extern int TRKReleaseMutex(int *mutex);
-extern int TRKAcquireMutex(int *mutex);
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern void *spAllocator;
-extern int MEMAllocFromAllocator(void *object, int value);
-extern void TRK_board_display(const char *message);
-extern void TRK_memset(void *dst, int value, unsigned long size);
-extern unsigned int g_CurrentSequence[];
-static inline unsigned int trk_next_id(unsigned int *p)
+#ifdef REVOLUTION
+void btsnd_hcic_set_event_filter (void *buffer, UINT8 filt_type, UINT8 filt_cond_type,
+                                     UINT8 *filt_cond, UINT8 filt_cond_len)
+#else
+BOOLEAN btsnd_hcic_set_event_filter (UINT8 filt_type, UINT8 filt_cond_type,
+                                     UINT8 *filt_cond, UINT8 filt_cond_len)
+#endif
 {
-    unsigned int id = *p;
-    *p = id + 1;
-    return id;
-}
-typedef struct WUDBuf {
-    unsigned char pad0[4];
-    int inUse;
-    unsigned char rest[0x888];
-} WUDBuf;
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
 
-extern WUDBuf gTRKMsgBufs[3];
-extern int TRKGetFreeBuffer(int *bufferId, void **buffer);
-extern int TRKAppendBuffer_ui8(void *buffer, const void *data, unsigned long length);
-extern int TRKRequestSend(void *buffer, int *bufferId, int a, int b, int c);
-extern void *TRKGetBuffer(int bufferId);
-extern int TRKWriteUARTN(const void *data, unsigned long length);
-#pragma fp_contract off
+    /* Use buffer large enough to hold all sizes in this command */
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(2 + filt_cond_len)) == NULL)
+        return (FALSE);
+#endif
 
-typedef struct DBCommTable {
-    void (*unk_0x0)(void *arg0, void *arg1);
-    int (*unk_0x4)(struct DBCommTable *table);
-    void (*unk_0x8)(void);
-    int (*unk_0xC)(struct DBCommTable *table);
-    int (*unk_0x10)(void *arg0, int arg1);
-    int (*unk_0x14)(void);
-    void (*unk_0x18)(struct DBCommTable *table);
-    void (*unk_0x20)(void);
-    void (*unk_0x24)(void);
-} DBCommTable;
+    pp = (UINT8 *)(p + 1);
 
-extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA;
+    p->offset = 0;
 
-typedef struct WUDBufRing {
-    unsigned char pad[8];
-    unsigned long head;
-    unsigned long tail;
-    unsigned char buf[0x880];
-} WUDBufRing;
+    UINT16_TO_STREAM (pp, HCI_SET_EVENT_FILTER);
 
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
-
-#pragma dont_inline on
-
-extern unsigned int _current_locale[];
-int strcasecmp(const signed char* left, const signed char* right);
-
-double __kernel_sin(double x, double y, int iy);
-
-double copysign(double x, double y);
-
-double cos(double x);
-
-#pragma dont_inline reset
-#pragma fp_contract on
-
-double frexp(double x, int *exp);
-
-double modf(double x, double *integer);
-
-double sin(double x);
-
-double tan(double x);
-
-void acos(void);
-
-void fn_803D4D34(void);
-
-void fn_803D4D38(void);
-
-void fn_803D4D3C(void);
-
-void log10(void);
-
-void pow(void);
-
-extern double __ieee754_sqrt(double);
-
-void fn_803D4F90(void);
-
-double sqrt(double x);
-
-extern void (*IsTRKConnected[])(void);
-extern unsigned char gTRKCPUState[];
-extern unsigned char gTRKStepStatus[];
-extern EXIControl Ecb_8050D4D0[];
-extern unsigned int __OSMaskInterrupts(unsigned int);
-extern unsigned int __OSUnmaskInterrupts(unsigned int);
-extern int __OSGetInterruptHandler(int);
-#pragma scheduling off
-void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling reset
-extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
-extern int EXISync(int chan);
-int EXIImmEx(int chan, char *bytes, int length, int mode);
-
-#pragma scheduling off
-#pragma opt_propagation off
-int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback);
-#pragma opt_propagation reset
-#pragma scheduling reset
-extern void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling off
-#pragma dont_inline on
-EXICallback EXISetExiCallback(int chan, EXICallback callback);
-#pragma dont_inline reset
-#pragma scheduling reset
-extern unsigned long spHomeButtonObj__Q210homebutton10HomeButton[8];
-#pragma scheduling off
-void EXTIntrruptHandler(short interrupt, OSContext *context);
-#pragma dont_inline on
-int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback);
-int EXIUnlock(int chan);
-#pragma dont_inline reset
-extern int EXIGetID(int, unsigned int, unsigned int *);
-extern void OSRegisterVersion(const char *);
-extern void SISetSamplingRate(void *);
-extern void SIInterruptHandler(int, void *);
-extern void __OSSetInterruptHandler(int, void (*)(int, void *));
-extern unsigned int SIGetType(int);
-extern int OSRestoreInterrupts(int);
-extern const char *__SIVersion;
-extern int Si_804C87B8[];
-extern int Packet_8050D590[][8];
-extern int MEMAllocFromExpHeapEx(void *, int, int);
-void UnlockedHandler(int chan, void *context);
-
-void SIInit(void);
-
-unsigned int SISetXY(unsigned int x, unsigned int y);
-
-extern unsigned char Alarm[];
-extern int __SITransfer(int, int, int, int, int);
-int AlarmHandler(void *p);
-
-#pragma optimize_for_size reset
-#pragma scheduling reset
-extern unsigned long SamplingRate_805582A8;
-void SISetSamplingRate(void* p);
-void SIRefreshSamplingRate(void);
-
-void TRKDestructEvent(TRKEvent *event);
-
-void TRKConstructEvent(TRKEvent *event, int type);
-
-int TRKPostEvent(const TRKEvent *event);
-
-int TRKGetNextEvent(TRKEvent *event);
-
-int TRKInitializeEventQueue(void);
-
-void TRKNubWelcome(void);
-
-int TRKTerminateNub(void* arg);
-
-int TRKMessageSend(unsigned char *self);
-
-int TRKAppendBuffer_ui8(void *ring, const void *src, unsigned long n);
-
-int TRKReadBuffer(WUDBufRing *ring, void *src, unsigned long len);
-
-int TRKAppendBuffer(unsigned char *self, unsigned char *data, unsigned int len);
-
-int TRKSetBufferPosition(unsigned char *self, unsigned int len);
-
-void TRKResetBuffer(unsigned char *self, int flag);
-
-void TRKReleaseBuffer(int bufferId);
-
-void *TRKGetBuffer(int bufferId);
-
-int TRKInitializeMessageBuffers(void);
-
-int TRKTerminateSerialHandler(void);
-
-extern unsigned char gTRKFramingState[];
-extern char lbl_8050F190c[];
-extern void TRKConstructEvent(TRKEvent *event, int type);
-extern int TRKPostEvent(const TRKEvent *event);
-extern int TRKTestForPacket(void);
-int TRKInitializeSerialHandler(void);
-
-void TRKProcessInput(int a);
-
-void TRKGetInput(void);
-
-void usr_put_initialize(void);
-
-int TRKInitializeDispatcher(void);
-
-int TRKDoSupportMask(void);
-
-int TRKDoVersions(void);
-
-int __TRK_copy_vectors(void);
-int TRKDoOverride(void);
-
-void TRKDoDisconnect(void);
-
-#pragma global_optimizer off
-int TRKDoConnect(void);
-#pragma global_optimizer reset
-void SetTRKConnected(void (*callback)(void));
-
-#pragma scheduling off
-extern int nandCreate(void*, void*, void*, int*, int, int);
-extern void nandGenerateAbsPath(char*, const char*);
-extern char s_currentDir_804C8A40[];
-extern void nandConvertPath(char*, const char*, const char*);
-extern int nandIsPrivatePath(const char*);
-extern int nandIsRelativePath(const char*);
-extern int ISFS_Delete(const char*);
-#pragma global_optimizer off
-int GetTRKConnected(void);
-#pragma global_optimizer reset
-#pragma scheduling reset
-int HandleCloseFileSupportRequest(int arg0, int *arg1);
-
-void SetTRKConnected(void (*callback)(void));
-
-int TRKReleaseMutex(int *mutex);
-
-int TRKAcquireMutex(int *mutex);
-
-int TRKInitializeMutex(int *mutex);
-
-int TRKDoNotifyStopped(int arg0);
-
-extern void DCFlushRange(void *, unsigned long);
-extern void ICInvalidateRange(void *, unsigned long);
-void __dcbf(void *addr, int size);
-void __sync(void);
-void __icbi(void *addr, int size);
-void __isync(void);
-void __dcbst(void *addr, int reg);
-void __dcbf(void *addr, int reg);
-void __icbi(void *addr, int reg);
-void TRK_flush_cache(void *addr, unsigned long size);
-
-void TRK_fill_mem(unsigned char *dst, unsigned char value, unsigned int count);
-
-int TRK_strlen(const char *s);
-
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern unsigned int PPCMfmsr(void);
-extern unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __TRK_get_MSR(void);
-void __TRK_set_MSR(unsigned int value);
-extern void PPCMtmsr(unsigned int value);
-extern void __mtmsr(unsigned int value);
-#pragma inline on
-void __TRK_set_MSR(unsigned int value);
-
-unsigned int TRK_ppc_memcpy(unsigned char *dst, const unsigned char *src, unsigned int count, unsigned int msr1, unsigned int msr2);
-
-extern unsigned char gTRKExceptionStatus_804C892C[];
-extern unsigned int PPCMfsrr0(void);
-extern void PPCMtsrr0(unsigned int value);
-extern void TerminalReport(void);
-extern void __restorecr(void);
-extern void __restoregpr(void);
-extern void __restoregpr3(void);
-extern unsigned int __mfsrr0(void);
-extern void __mtsrr0(unsigned int);
-#pragma inline on
-void TRKExceptionHandler(unsigned short exceptionID);
-
-unsigned char gTRKState[];
-extern void TRKPostInterruptEvent(void);
-void TRKInterruptHandlerEnableInterrupts(void);
-
-double __mffs(void);
-#pragma inline on
-void ReadFPSCR(double *p);
-void WriteFPSCR(unsigned int *value);
-
-extern unsigned char gTRKState[];
-void TRKTargetSetInputPendingPtr(void *p);
-
-int TRKTargetStop(void);
-
-int TRKTargetStopped(void);
-
-int TRKTargetGetPC(void);
-
-int TRKTargetStepOutOfRange(int arg0, int arg1, int arg2);
-
-int TRKTargetSingleStep(int arg0, int arg1);
-
-int TRKTargetAddExceptionInfo(int arg0);
-
-int TRKTargetAddStopInfo(int bufferId);
-
-void TRKPostInterruptEvent(void);
-
-int TRKTargetReadInstruction(void);
-extern int TRKTargetAccessMemory(void *, void *, int *, int);
-int TRKTargetReadInstruction(void);
-
-int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
-
-extern unsigned char GetUseSerialIO(void);
-extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
-extern int GetTRKConnected(void);
-int __read_console(int *ctx, int offset, int *out);
-
-void TRKUARTInterruptHandler(void);
-
-int TRKReadUARTN(void *arg0, int arg1);
-
-extern unsigned long strnlen(const char *, unsigned long);
-extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
-extern int IOS_Seek(int);
-extern int IOS_SeekAsync(int, void *, int, int (*)(int, void *), void *);
-#pragma push
-#pragma optimize_for_size off
-#pragma global_optimizer off
-void TRKPollUART(void);
-#pragma pop
-#pragma push
-#pragma optimize_for_size off
-void EnableEXI2Interrupts(void);
-#pragma pop
-#pragma optimize_for_size reset
-extern unsigned char bta_dm_search_cb[];
-extern void OSEnableScheduler(void);
-extern void TRKLoadContext(OSContext* context, int id);
-extern void TRKTargetSetStopped(int stopped);
-extern void UnreserveEXI2Port(void);
-extern void TRKSwapAndGo(void);
-extern void ReserveEXI2Port(void);
-extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma push
-#pragma optimization_level 1
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable);
-#pragma pop
-void TRKEXICallBack(int chan, OSContext* context);
-
-int TRKTargetContinue(void);
-
-#pragma opt_propagation off
-unsigned char GetUseSerialIO(void);
-#pragma opt_propagation reset
-void SetUseSerialIO(unsigned char value);
-
-int udp_cc_post_stop(void);
-
-int udp_cc_pre_continue(void);
-
-int udp_cc_peek(void);
-
-int udp_cc_write(void);
-
-int udp_cc_read(void);
-
-int udp_cc_close(void);
-
-int udp_cc_open(void);
-
-int udp_cc_shutdown(void);
-
-int udp_cc_initialize(void);
-
-extern void DBInitInterrupts(void*);
-int gdev_cc_initinterrupts(void* arg);
-
-int gdev_cc_peek(void);
-
-extern void DBOpen(void*);
-int gdev_cc_post_stop(void* arg);
-
-extern void DBClose(void*);
-int gdev_cc_pre_continue(void* arg);
-
-extern int gIsInitialized;
-extern int DBWrite(void *, unsigned long);
-int gdev_cc_write(void* buf, int len);
-
-extern void *CBGetBytesAvailableForRead(void *p);
-extern void CircleBufferReadBytes(void *, void *, unsigned long);
-#pragma push
-#pragma use_lmw_stmw on
-#pragma optimization_level 1
-int gdev_cc_read(void* buf, int len);
-#pragma pop
-int gdev_cc_close(void);
-
-int gdev_cc_shutdown(void);
-
-int gdev_cc_initialize(void);
-
-#pragma push
-#pragma optimization_level 2
-void OutputData(void *p, int n);
-#pragma pop
-extern void DCInvalidateRange(void *addr, unsigned long len);
-extern void __IntrBlkMsgInt(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
-#pragma push
-#pragma peephole off
-void CircleBufferInitialize(void *p, void *buf, int size);
-#pragma pop
-void* CBGetBytesAvailableForRead(void* p);
-
-void MWExitCriticalSection(int* level);
-
-#pragma push
-#pragma scheduling off
-void MWEnterCriticalSection(int* level);
-#pragma pop
-void MWInitializeCriticalSection(void* p);
-
-typedef void (*IntrCb)(int);
-typedef void (*VoidCb)(void);
-extern IntrCb __DBMtrCallback;
-extern VoidCb __DBDbgCallback;
-extern unsigned char __DBEXIInputFlag;
-extern void __DBEXIInit(void);
-void __DBMtrHandler(void);
-
-volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
-void __DBIntrHandler(int chan, void* ctx);
-
-#pragma push
-#pragma optimize_for_size on
-void DBInitComm(unsigned char** p, IntrCb cb);
-#pragma pop
-void DBInitInterrupts(void* arg);
-
-extern unsigned int __DBRecvMail;
-extern int __DBRecvDataSize;
-extern void __DBEXIReadReg(unsigned int, void*, int);
-int DBQueryData(void);
-
-extern void __DBEXIReadRam(unsigned int, void*, unsigned int);
-int DBRead(unsigned char* buf, int len);
-
-extern int hId_80558304;
-extern void *__iosAlloc(int, unsigned, unsigned);
-extern int IpcNumPendingReqs_80558330;
-extern int IpcNumUnIssuedReqs_80558334;
-extern void *IpcReqPtrArray_8050FE40[32];
-extern int IpcFdArray_8050FDC0[32];
-extern void* iosAllocAligned(int, unsigned, unsigned);
-extern void _isfsFuncCb(int, void*);
-extern int IOS_ReadAsync(int, void*, int, void (*)(int, void*), void*);
-extern unsigned __OSMaskInterrupts(unsigned);
-extern int __EXI2Imm(void*, int, int);
-void DBOpen(void* arg);
-
-void DBClose(void* arg);
-
-void __DBEXIInit(void);
-
-void __DBEXIReadRam(unsigned int arg0, void *arg1, unsigned int arg2);
-
-int __DBEXIWriteRam(int arg0, unsigned *arg1, int arg2);
-
-int AllocFromHead_(void *heap, unsigned int start, int end);
-
-int AllocUsedBlockFromFreeBlock_(void *, void *, int, int, int);
-int AllocFromTail_(char *self, unsigned int start, int end);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyExpHeap(void* p);
-
-void MEMFreeToExpHeap();
-
-int MEMGetSizeForMBlockExpHeap(int p);
-
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-extern void MEMiInitHeapHead(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned int MEMCreateFrmHeapEx(unsigned int base, unsigned int size, unsigned int flags);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyFrmHeap(void* p);
-
-void MEMFreeToFrmHeap(unsigned int *heap, unsigned int mode);
-
-#pragma push
-#pragma optimize_for_size on
-unsigned int MEMGetAllocatableSizeForFrmHeapEx(unsigned int *heap, int alignment);
-#pragma pop
-// --- MEMGetAllocatableSizeForExpHeapEx
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-void* MEMDestroyUnitHeap(void* p);
-
-extern void *memset(void *, int, unsigned long);
-void *MEMAllocFromUnitHeap(unsigned int *pool);
-
-void MEMFreeToUnitHeap(unsigned int *pool, unsigned int *block);
-
-int fn_803DF124(void **args, int alignment);
-
-void MEMFreeToExpHeap();
-void fn_803DF134(void* self);
-
-extern int MEMAllocFromFrmHeapEx(void *, int, int);
-int fn_803DF13C(void **args, int alignment);
-
-void fn_803DF14C(void);
-
-int MEMAllocFromAllocator(void *object, int value);
-
-void MEMFreeToAllocator(void* self, void* arg);
-
-extern char lbl_8055F6E8[];
-void MEMInitAllocatorForExpHeap(int *p, int a, int b);
-
-void MEMInitList(void *self, unsigned short value);
-
-void MEMAppendListObject(TRKNodeList *list, void *data);
-
-void MEMRemoveListObject(TRKNodeList *list, void *data);
-
-extern unsigned char lc_base[];
-extern char lbl_8049518C[];
-extern void OSReport(const char *, ...);
-extern void PPCHalt(void);
-extern void ICInvalidateRange(void *, unsigned long);
-extern void DCFlushRange(void *, unsigned long);
-extern char EndofProgramInstruction_80495188[];
-#pragma push
-#pragma peephole off
-void TRK_board_display(const char *message);
-
-void UnreserveEXI2Port(void);
-
-void ReserveEXI2Port(void);
-
-int TRKWriteUARTN(const void *data, unsigned long length);
-
-#pragma pop
-
-void InitializeProgramEndTrap(void);
-
-void TRKInitializeTarget(void);
-
-int TRKTargetTranslate(unsigned int addr);
-
-int TRKInitializeNub(void);
-void TRKNubWelcome(void);
-void TRKNubMainLoop(void);
-int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
-int TRK_main(void);
-
-void TRKLoadContext(OSContext *context, int id);
-
-void* MEMGetNextListObject(void* self, void* base);
-
-int InitializeUART(void);
-
-extern unsigned int OSGetConsoleType(void);
-extern unsigned int Enabled;
-extern int __fsFd_80557268;
-extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
-int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg);
-
-extern void* memcpy(void *, const void *, unsigned long);
-extern int IOS_IoctlvAsync(int, int, unsigned int, unsigned int, void *, void (*)(int, void *), void *);
-int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int, void*), void* context);
-
-#pragma push
-#pragma dont_inline on
-#pragma optimize_for_size on
-extern unsigned long strnlen(const char*, unsigned long);
-extern void* iosAllocAligned(int, unsigned int, unsigned int);
-int ISFS_DeleteAsync(char* path, void (*callback)(int, void*), void* context);
-#pragma pop
-
-#pragma global_optimizer off
-int ISFS_Open(const char *path, int mode);
-#pragma global_optimizer reset
-extern void *memcpy(void *, const void *, unsigned long);
-int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg);
-
-#pragma global_optimizer off
-extern int IOS_Ioctl(int, int, void*, int, void*, int);
-extern int iosFree(int, void*);
-int ISFS_GetFileStats(int fd, void *buf);
-#pragma global_optimizer reset
-
-int ISFS_Seek(int fd);
-
-int ISFS_SeekAsync(int fd, void *buf, int size, void (*callback)(int, void *), void *arg);
-
-int ISFS_ReadAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_WriteAsync(int, void*, int, void (*)(int, void*), void*);
-int ISFS_WriteAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_Close(void *);
-extern int IOS_CloseAsync(void *, int (*)(int, void *), void *);
-int ISFS_Close(void *usage);
-
-int ISFS_CloseAsync(void *usage, void (*callback)(int, void *), void *arg);
-
-int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-
-extern unsigned char lbl_80558308;
-extern unsigned long IPCBufferHi, IPCBufferLo, IPCCurrentBufferHi, IPCCurrentBufferLo;
-extern unsigned long fn_803A3954(void);
-extern unsigned long fn_803A395C(void);
-#pragma dont_inline on
-void IPCInit(void);
-#pragma dont_inline reset
-
-void IPCReInit(void);
-
-#pragma peephole off
-unsigned int IPCReadReg(int reg);
-
-#pragma dont_inline on
-void IPCWriteReg(int index, unsigned int value);
-#pragma dont_inline reset
-
-#pragma peephole reset
-extern unsigned long IPCCurrentBufferHi;
-#pragma dont_inline on
-unsigned long IPCGetBufferHi(void);
-
-extern unsigned long IPCCurrentBufferLo;
-unsigned long IPCGetBufferLo(void);
-
-void IPCSetBufferLo(int arg0);
-#pragma dont_inline reset
-
-unsigned long strnlen(const char *str, unsigned long maxlen);
-
-extern void IPCInit(void);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern int iosCreateHeap(void *, unsigned int);
-extern void IPCSetBufferLo(int);
-extern void IPCInterruptHandler(int, void *);
-extern void IPCiProfInit(void);
-extern int hid_8055727C;
-#pragma push
-#pragma inline off
-int IPCCltInit(void);
-
-int IPCCltReInit(void);
-
-#pragma auto_inline off
-int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context);
-
-#pragma auto_inline off
-int IOS_Close(void *fd);
-
-#pragma auto_inline off
-int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *context);
-
-int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context);
-
-extern int __ios_Ioctlv(void *, int, unsigned int, unsigned int, unsigned int *);
-extern void *iosAllocAligned(int, unsigned int, unsigned int);
-int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector);
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma pop
-void *iosAllocAligned(int heap, unsigned size, unsigned alignment);
-
-void IPCiProfInit(void);
-
-void IPCiProfQueueReq(void *request, int fd);
-#pragma align_loops reset
-void IPCiProfAck(void);
-
-void IPCiProfReply(void* req, int fd);
-
-int NANDCreate(void* path, void* out, void* count);
-
-int NANDPrivateCreate(void* path, void* out, void* count);
-
-extern int nandCreate(void* a, void* b, void* c, int* d, int e, int f);
-#pragma push
-#pragma optimize_for_size on
-int NANDCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDDelete(const char* path);
-
-typedef struct { unsigned int w[16]; } NandAbsPath;
-#pragma always_inline on
-static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
-{
-    int result = 0;
-    if (!out) {
-        result = -4;
-    } else {
-        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        *out = packet;
-        if (!packet) {
-            result = -22;
-        } else {
-            packet[8] = 0;
-            (*out)[9] = 0;
-            (*out)[10] = 0;
-            packet[0] = 2;
-            packet[2] = (unsigned int)fd;
-        }
-    }
-    return result;
-}
-#pragma always_inline reset
-int NANDPrivateDelete(const char* path);
-
-extern void nandGenerateAbsPath(char *, const char *);
-extern int nandIsPrivatePath(const char *);
-#pragma optimize_for_size on
-int fn_803E3168(const char* path, int callback, int* block);
-extern void nandCallback(int, void *);
-#pragma optimize_for_size off
-int NANDPrivateDeleteAsync(const char *path, int callback, int *block);
-
-extern int nandIsInitialized(void);
-extern int nandConvertErrorCode(int);
-extern int ISFS_Read(int, void *, unsigned long);
-int NANDRead(int* ctx, void* buf, unsigned long len);
-
-extern void nandCallback(int, void*);
-extern int ISFS_ReadAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDReadAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-
-extern int ISFS_Write(int, void *, unsigned long);
-int NANDWrite(int* ctx, void* buf, unsigned long len);
-
-extern int ISFS_WriteAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDWriteAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-extern int ISFS_DeleteAsync(char *, void (*)(int, void *), void *);
-#pragma global_optimizer off
-int NANDSeek(int *ctx, int offset, int whence);
-#pragma global_optimizer reset
-int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
-
-extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
-int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-#pragma inline off
-int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
-#pragma inline reset
-void fn_803E3988(int result, void* block);
-
-void fn_803E3988(int, void*);
-extern int ISFS_GetFileStats(int, void*);
-#pragma optimize_for_size on
-int NANDGetLength(int* file, unsigned int* length);
-#pragma optimize_for_size reset
-void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
-
-void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
-
-#pragma inline_depth 0
-void nandGetStatusCallback(int result, void *block);
-#pragma inline_depth reset
-extern int nandGetStatus(void*, void*, void**, int, int);
-#pragma push
-#pragma optimize_for_size on
-int NANDGetStatus(void* path, void* status);
-
-int NANDPrivateGetStatus(void* path, void* status);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block);
-#pragma pop
-
-void NANDSetUserData(int* arg0, int arg1);
-
-void* NANDGetUserData(void* p);
-
-extern int nandOpen(const char*, unsigned char, void*, int, int);
-#pragma push
-#pragma optimize_for_size off
-int NANDOpen(const char* path, int* info, unsigned char accType);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateOpen(const char* path, int* info, unsigned char accType);
-
-int NANDOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-void nandOpenCallback(int result, void** block);
-
-void nandCloseCallback(int, void*);
-
-int NANDClose(void** info);
-
-#pragma push
-#pragma auto_inline off
-int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block);
-#pragma pop
-void nandCloseCallback(int result, void* block);
-
-extern int strlen(const char *);
-extern char* strcpy(char *, const char *);
-extern void strncpy(void *, const void *, int);
-void nandRemoveTailToken(char *dst, const char *src);
-
-void nandGetHeadToken(char *arg0, char *arg1, char *arg2);
-
-void nandCloseCallback(int, void*);
-extern int strncmp(const void*, const void*, unsigned int);
-extern const char lbl_804C8A90[];
-int nandIsPrivatePath(const char* path);
-
-int nandIsUnderPrivatePath(const char *path);
-
-extern const char lbl_804C8A9C[];
-extern int s_libState_80558338;
-int nandIsInitialized(void);
-
-void nandReportErrorCode(void);
-
-void nandGenerateAbsPath(char *absPath, const char *path);
-
-extern long long OSGetTime(void);
-extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
-void nandShutdownCallback(int result, int *done);
-int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
-#pragma optimize_for_size reset
-void nandShutdownCallback(int result, int *done);
-
-extern int fn_803E4B24(int *, int *, int, int);
-int fn_803E4DB8(int *info);
-
-int fn_803E4DFC(int *info, int callback, int *block);
-
-extern char s_currentDir_804C8A40[];
-void fn_803E4E44(int result, void* block);
-
-int NANDGetCurrentDir(char* path);
-
-extern char s_homeDir_8050FEC0[];
-#pragma push
-#pragma opt_branch off
-int NANDGetHomeDir(char* path);
-#pragma pop
-void nandCallback(int result, void* block);
-
-extern int nandGetType(void*, void*, int*, int, int);
-int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block);
-
-void nandGetTypeCallback(int result, void* block);
-
-extern int ISFS_GetUsage(char*, void*, void*);
-int NANDSecretGetUsage(const char* path, void* a, void* b);
-
-int nandCalcUsage(int* a, int* b, int* list);
-
-extern char* nandGetHomeDir(void);
-int fn_803E56C4(int a, int b, int c, int d, int* blk);
-
-int reserveFileDescriptor(void);
-
-extern unsigned char Initialized_8055835E;
-extern unsigned char BgJobStatus_80558348;
-extern unsigned char IsDevKit_8055835C;
-extern const char *__SCVersion;
-extern void OSInitThreadQueue(void *);
-extern int NANDInit(void);
-extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
-void SCInit(void);
-
-extern void ReadCallbackFromReload(void);
-#pragma push
-int NANDReadAsync(int *, void *, void *, int, int *);
-void OpenCallbackFromReload(int result, void *block);
-#pragma pop
-void CloseCallbackFromReload(int p);
-
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-void CloseCallbackFromReloadError(void);
-
-#pragma pop
-
-#pragma pop
-
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned int ItemIDMaxPlus1, ItemIDOffsetTblOffset_80558358;
-
-int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id);
-
-extern int UnpackItem(void*, void*);
-extern void* memcpy(void*, const void*, unsigned long);
-int SCFindU8Item(void* dst, unsigned int id);
-
-#pragma optimize_for_size on
-int SCFindU32Item(void* dst, unsigned int id);
-#pragma optimize_for_size reset
-#pragma dont_inline on
-int SCReplaceU8Item(int c, int x);
-#pragma dont_inline reset
-
-extern char Control_80510200[];
-void OSWakeupThread(void *p);
-void __SCFlushSyncCallback(void);
-
-unsigned char SCGetAspectRatio(void);
-
-int SCFindS8Item(void* dst, unsigned int id);
-int SCGetDisplayOffsetH(void);
-
-int SCGetIdleMode(void* p);
-
-extern signed char SCGetProductArea(void);
-unsigned char SCGetLanguage(void);
-
-unsigned char SCGetScreenSaverMode(void);
-
-#pragma global_optimizer off
-unsigned char SCGetSoundMode(void);
-#pragma global_optimizer reset
-unsigned int SCGetCounterBias(void);
-
-extern int SCFindByteArrayItem(void *, unsigned int, unsigned int);
-int SCGetBtDeviceInfoArray(void *data);
-
-extern int SCReplaceByteArrayItem(void *, unsigned int, unsigned int);
-int SCSetBtDeviceInfoArray(void *data);
-
-void SCGetBtCmpDevInfoArray(void *a);
-
-int SCSetBtCmpDevInfoArray(void *a);
-
-unsigned int SCGetBtDpdSensibility(void);
-
-unsigned char SCGetWpadMotorMode(void);
-
-void SCSetWpadMotorMode(int p);
-
-unsigned char SCGetWpadSensorBarPosition(void);
-
-unsigned char SCGetWpadSpeakerVolume(void);
-
-int SCSetWpadSpeakerVolume(int a);
-
-signed char SCGetProductArea(void);
-
-signed char SCGetProductGameRegion(void);
-
-void GKI_init_q(int* p);
-
-unsigned short GKI_get_buf_size(int p);
-
-int* GKI_read_mbox(unsigned int n);
-
-void* GKI_dequeue(int* p);
-
-void* GKI_remove_from_queue(int* p, int node);
-
-void* GKI_getfirst(void* p);
-
-int* GKI_getnext(int* p);
-
-unsigned char GKI_queue_is_empty(int p);
-
-void gki_timers_init(void);
-
-unsigned int GKI_get_tick_count(void);
-
-#pragma global_optimizer off
-void GKI_stop_timer(int type);
-#pragma global_optimizer reset
-void GKI_init_timer_list(unsigned int *p);
-
-int GKI_update_timer_list(LHead* h, int n);
-
-void GKI_init(void);
-
-void GKI_shutdown(void);
-
-void GKI_run(void);
-
-#pragma dont_inline on
-void GKI_sched_lock(void);
-
-void GKI_sched_unlock(void);
-#pragma dont_inline reset
-
-int SCFindU32Item(void *dst, unsigned int id);
-void GKI_delay(void);
-
-int GKI_send_event(unsigned int a, unsigned short b);
-
-#pragma dont_inline on
-int GKI_get_taskid(void);
-#pragma dont_inline reset
-
-void GKI_enable(void);
-
-void GKI_disable(void);
-
-extern int SCReplaceU8Item(int, int);
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-void GKI_exception(void);
-
-int GKI_os_malloc(void);
-
-extern void App_MEMfree();
-void GKI_os_free(void);
-
-void hcisu_h2_usb_cback(int a, signed char b);
-
-void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c);
-
-int hcisu_h2_open(unsigned short *p);
-
-void hcisu_h2_close(void);
-
-int hcisu_h2_send(int a);
-
-int hcisu_h2_handle_event(int a);
-
-int __ntd_get_allocated_mem_size(void);
-
-void uusb_CloseDeviceCB(char a);
-
-int UUSB_WriteBuf(void);
-
-void UUSB_Unregister(void);
-
-void bte_hcisu_task(void);
-
-void bte_hcisu_close(void);
-
-void bta_ci_hci_msg_handler(int a);
-
-void LogMsg(const char *a, ...);
-
-void LogMsg_0(int type, const char *fmt);
-
-void LogMsg_1(const char* fmt);
-
-void LogMsg_2(const char* fmt);
-
-void LogMsg_3(const char* fmt);
-
-void LogMsg_4(const char* fmt);
-
-void LogMsg_5(const char* fmt);
-
-void LogMsg_6(const char* fmt);
-
-void BTUInterruptHandler(void);
-
-void BTA_CleanUp(int a);
-
-void btu_task_init(void);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btu_start_timer(void* p, short a, int b);
-#pragma pop
-#pragma dont_inline on
-void btu_stop_timer(int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void bdcpy(unsigned char* dst, const unsigned char* src);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-int bdcmp(unsigned char* a, unsigned char* b);
-#pragma global_optimizer reset
-void bta_sys_rm_register(unsigned int v);
-
-void bta_sys_compress_register(unsigned int v);
-
-void bta_sys_pm_register(unsigned int v);
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void bta_sys_conn_open(int a, int b, int c);
-
-#pragma use_lmw_stmw on
-void bta_sys_conn_close(int a, int b, int c);
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-void bta_sys_sco_close(int a, int b, int c);
-
-void bta_sys_idle(int a, int b, int c);
-
-void bta_sys_busy(int a, int b, int c);
-
-void bta_sys_init(void);
-
-void bta_sys_timer_update(void);
-
-#pragma dont_inline on
-void bta_sys_register(unsigned char idx, int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void* bta_sys_sendmsg(void* a);
-#pragma dont_inline reset
-
-void bta_sys_start_timer(int a, int b, int c);
-
-#pragma dont_inline on
-void bta_sys_stop_timer(int value);
-#pragma dont_inline reset
-
-void bta_sys_disable(void);
-#pragma pop
-extern unsigned char appl_trace_level;
-void bta_sys_set_trace_level(unsigned char a);
-
-#pragma dont_inline on
-void ptim_init(void* p, int a, unsigned char b);
-#pragma dont_inline reset
-#pragma pop
-void* GKI_freebuf(void*);
-extern void* GKI_getbuf(int n);
-extern void strncpy(void*, const void*, int);
-#pragma dont_inline on
-void fn_803EBD30(void** p);
-#pragma dont_inline reset
-
-void bta_dm_disable(void);
-
-void bta_dm_disable_timer_cback(void);
-
-extern int BTM_SetLocalDeviceName(void *self);
-void bta_dm_set_dev_name(void *self);
-
-void bta_dm_set_visibility(unsigned char *p);
-
-void bta_dm_bond(unsigned char* p);
-
-void bta_dm_pin_reply(unsigned char* p);
-
-void bta_dm_auth_reply(unsigned char* p);
-
-void bta_dm_search_start(unsigned char* p);
-
-void bta_dm_search_cancel(void);
-
-void bta_dm_disc_rmt_name(unsigned char* p);
-
-void bta_dm_search_cmpl(void);
-
-void bta_dm_disc_result(unsigned char* self);
-
-void bta_dm_search_result(unsigned char* self);
-
-void bta_dm_search_timer_cback(void);
-
-void bta_dm_free_sdp_db(void);
-
-void bta_dm_queue_search(void* src);
-
-void bta_dm_queue_disc(void* src);
-
-void bta_dm_search_clear_queue(void);
-
-void bta_dm_search_cancel_cmpl(void);
-
-void bta_dm_search_cancel_transac_cmpl(void);
-
-void bta_dm_search_cancel_notify(void);
-
-extern int BTM_InqDbNext(int);
-int BTM_IsAclConnectionUp(unsigned char*);
-int BTM_SecAddRmtNameNotifyCallback(unsigned int);
-void bdcpy(unsigned char*, const unsigned char*);
-void bta_dm_find_services(void*);
-void* GKI_getbuf(int);
-void* bta_sys_sendmsg(void*);
-void bta_dm_service_search_remname_cback(int, int, void*);
-void bta_dm_discover_next_device(void);
-
-void bta_dm_sdp_callback(short a);
-
-void bta_dm_inq_results_cb(unsigned char* self);
-
-void bta_dm_inq_cmpl_cb(unsigned char* self);
-
-void bta_dm_service_search_remname_cback(int a, int b, void* c);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void bta_dm_remname_cback(unsigned char* a);
-extern void strncpy(void*, const void*, int);
-void bta_dm_disc_remname_cback(unsigned char* a);
-#pragma pop
-void bta_dm_cancel_rmt_name(void);
-
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
-extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
-
-void bta_dm_pinname_cback(unsigned short* a);
-
-int bta_dm_link_key_request_cback_803ED534(void);
-
-int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
-
-int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
-
-void bta_dm_local_addr_cback(void* a);
-
-extern void bta_dm_signal_strength_timer_cback(int a);
-void bta_dm_signal_strength(unsigned char* self);
-
-void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
-
-void bta_dm_disable_conn_down_timer_cback(void);
-
-#pragma global_optimizer off
-void bta_dm_rssi_cback(unsigned char* self);
-
-void bta_dm_link_quality_cback(unsigned char* self);
-
-extern unsigned char bta_dm_compress_srvcs[];
-extern char lbl_804C9114[];
-extern int bdcmp(unsigned char*, unsigned char*);
-extern int bta_dm_co_get_compress_memory();
-#pragma dont_inline on
-int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c);
-#pragma dont_inline reset
-void bta_dm_keep_acl(unsigned char* self);
-
-void bta_dm_immediate_disable(void);
-void bta_dm_immediate_disable(void);
-
-#pragma global_optimizer reset
-void bta_dm_reset_complete(void);
-
-void bta_dm_send_hci_reset(void);
-
-int BTA_EnableBluetooth(int a);
-
-void BTA_DisableBluetooth(void);
-
-int BTA_DmIsDeviceUp(void);
-
-void BTA_DmSetDeviceName(void* src);
-
-void BTA_DmSetVisibility(unsigned char a, unsigned char b);
-
-void BTA_DmSearch(void* src, int a, int b);
-
-void BTA_DmSearchCancel(void);
-
-void BTA_DmPinReply(unsigned char* a, int b, unsigned int c, void* d);
-
-#pragma dont_inline on
-unsigned char BTA_DmRemoveDevice(void* a);
-#pragma dont_inline reset
-void BTA_DmSendHciReset(void);
-
-int bta_dm_sm_execute(unsigned short* p);
-
-extern unsigned char *bta_dm_search_st_tbl[];
-extern void (*bta_dm_search_action[])(unsigned short *);
-int bta_dm_search_sm_execute(unsigned short *p);
-
-#pragma dont_inline on
-void bta_dm_init_pm(void);
-#pragma dont_inline reset
-void bta_dm_disable_pm(void);
-
-void bta_dm_pm_btm_cback(unsigned char* a, unsigned char b, unsigned short c, unsigned char d);
-
-void bta_dm_pm_timer(unsigned char* p);
-
-void bta_hh_disc_cmpl(void);
-
-void bta_hh_api_disc_act(unsigned char* self, unsigned short* o);
-
-#pragma global_optimizer off
-void bta_hh_open_act(unsigned char* self, unsigned short* o);
-#pragma global_optimizer reset
-void bta_hh_data_act(unsigned char* a, unsigned char* b);
-
-void bta_hh_get_dscp_act(int a);
-
-void BTA_HhEnable(unsigned char a, int b);
-
-void BTA_HhDisable(void);
-
-#pragma peephole off
-void BTA_HhClose(unsigned short a);
-#pragma peephole reset
-void BTA_HhOpen(unsigned char* src, unsigned char a, unsigned char b);
-#pragma global_optimizer reset
-void BTA_HhSendData(unsigned short a, int b);
-
-#pragma peephole off
-void BTA_HhAddDev(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e);
-#pragma peephole reset
-void BTA_HhRemoveDev(unsigned short a);
-
-extern void* GKI_getbuf(int);
-extern void* bta_sys_sendmsg(void*);
-extern unsigned char lbl_804C9738[];
-extern void fn_803EBD30(void**);
-void bta_hh_clean_up_kdev(unsigned char* p);
-
-void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
-
-int bta_hh_tod_spt(unsigned char* obj, unsigned int id);
-
-extern char lbl_804C9A18[];
-void bta_hh_trace_dev_db(void);
-
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btm_acl_init(void);
-#pragma dont_inline reset
-
-unsigned int btm_handle_to_acl_index(unsigned int id);
-
-void btm_acl_removed(void* key);
-
-#pragma dont_inline on
-void btm_acl_device_down(void);
-#pragma dont_inline reset
-
-void BTM_SetDefaultLinkPolicy(unsigned short v);
-
-#pragma optimize_for_size on
-void btm_read_remote_version_complete(unsigned char *p);
-#pragma optimize_for_size reset
-extern unsigned char btsnd_hcic_disconnect(unsigned short, int);
-extern void BTM_DeleteStoredLinkKey(void*, int);
-void BTM_SetDefaultLinkSuperTout(unsigned short v);
-
-extern unsigned char lbl_804C9EB8[];
-int BTM_IsAclConnectionUp(unsigned char* p);
-
-unsigned short BTM_GetNumAclLinks(void);
-
-unsigned char btm_get_acl_disc_reason_code(void);
-
-unsigned short BTM_GetHCIConnHandle(void* key);
-
-void btm_process_clk_off_comp_evt(unsigned int id, unsigned short v);
-
-void btm_acl_timeout(P80544C58* p);
-
-int BTM_AclRegisterForChanges(int v);
-
-extern void btu_stop_timer(int);
-extern unsigned char lbl_804C9F5C[];
-void btm_qos_setup_complete(signed char a, short b, unsigned char *p);
-
-int btm_remove_acl(void* key);
-
-int BTM_SecDeleteDevice(void* key);
-
-int BTM_SecReadDevName(void *key);
-
-#pragma dont_inline on
-unsigned char* btm_find_dev_by_handle(unsigned int id);
-
-unsigned char* btm_find_dev(void* key);
-
-void btm_dev_init(void);
-
-void btm_db_reset(void);
-
-void BTM_DeviceReset(unsigned int a);
-
-void BTM_SendHciReset(void (*a)(void));
-
-#pragma dont_inline on
-int BTM_IsDeviceUp(void);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-void btm_read_local_version_complete(unsigned char* p);
-#pragma global_optimizer reset
-int BTM_SetLocalDeviceName(void* p);
-
-#pragma dont_inline reset
-void btm_read_local_name_complete(unsigned char* self);
-#pragma global_optimizer reset
-#pragma dont_inline reset
-int BTM_ReadLocalDeviceAddr(void (*cb)(void*));
-
-void btm_read_local_addr_complete(unsigned char* p);
-
-int BTM_ReadLocalVersion(unsigned short* p);
-
-int BTM_SetDeviceClass(void* p);
-
-void *BTM_ReadDeviceClass(void);
-
-unsigned char* BTM_ReadLocalFeatures(void);
-
-int BTM_RegisterForDeviceStatusNotif(int v);
-
-void btm_vsc_complete(void* src, short a, unsigned long n);
-
-int BTM_RegisterForVSEvents(int v);
-
-void btm_vendor_specific_evt(void* a, void* b);
-
-int BTM_WritePageTimeout(int n);
-
-extern unsigned char lbl_804CA2C8[];
-extern unsigned char lbl_804CA2F4[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
-int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*));
-
-extern char lbl_804CA320[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void LogMsg_1(const char *);
-extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
-void BTM_DeleteStoredLinkKey(void *pv, int flag);
-
-void btm_read_stored_link_key_complete(unsigned char* p);
-
-void btm_write_stored_link_key_complete(unsigned char* p);
-
-void btm_delete_stored_link_key_complete(unsigned char* p);
-
-void btm_report_device_status(void* a);
-
-void btm_discovery_db_init(void);
-
-void btm_discovery_db_reset(void);
-
-void btm_discovery_timeout(void);
-
-int BTM_SetInquiryScanType(int a);
-
-int BTM_SetPageScanType(int n);
-
-int BTM_SetInquiryMode(int n);
-
-#pragma dont_inline on
-int BTM_IsInquiryActive(void);
-
-int BTM_CancelRemoteDeviceName(void);
-
-int BTM_IsAclConnectionUp(unsigned char* p);
-unsigned char* BTM_InqDbRead(unsigned char* p);
-
-#pragma opt_propagation off
-unsigned char* BTM_InqDbFirst(void);
-#pragma opt_propagation reset
-
-#pragma dont_inline on
-void btm_inq_db_init(void);
-
-int btm_inq_find_bdaddr(unsigned char *key);
-
-#pragma dont_inline reset
-
-void btm_inq_rmt_name_failed(void);
-
-void btm_init(void);
-
-int BTM_PmRegister(int flags, void *idxp, void *cbp);
-
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
-        return;
-    }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
-    }
-}
-
-int BTM_ReadPowerMode(void *key, unsigned char *out);
-
-void btm_pm_reset(void);
-
-void btm_pm_sm_alloc(int i);
-
-void btm_pm_proc_cmd_status(int a);
-
-void btm_sco_init(void);
-
-extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
-void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out);
-
-#pragma global_optimizer reset
-int BTM_RemoveSco(unsigned int i);
-
-void btm_remove_sco_links(void *k);
-
-void btm_sco_acl_removed(void *key);
-
-void* btm_route_sco_data(void* p);
-
-int btm_is_sco_active(unsigned int a);
-
-#pragma global_optimizer off
-int btm_num_sco_links_active(void);
-#pragma global_optimizer reset
-int btm_is_sco_active_by_bdaddr(void* mac);
-
-#pragma optimize_for_size on
-int BTM_SecRegister(unsigned int* s);
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size on
-int BTM_SecAddRmtNameNotifyCallback(unsigned int v);
-#pragma optimize_for_size reset
-extern unsigned char lbl_804CA940[];
-extern int btsnd_hcic_write_pin_type(int);
-extern int btsnd_hcic_write_auth_enable(unsigned char);
-extern int btsnd_hcic_write_encr_mode(int);
-#pragma optimize_for_size on
-int BTM_SecDeleteRmtNameNotifyCallback(unsigned int id);
-#pragma optimize_for_size reset
-void BTM_SetPinType(int a, void *b, int c);
-
-void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e);
-
-void btm_sec_init(int v);
-
-void btm_sec_dev_reset(void);
-
-void btm_sec_abort_access_req(unsigned int id);
-
-int btm_sec_is_bonding(unsigned int id);
-
-int btm_sec_disconnect(unsigned int id, int arg);
-
-void btm_sec_pin_code_request_timeout(void);
-
-void btm_sec_update_clock_offset(unsigned int id, unsigned short v);
-
-extern unsigned char btm_sec_execute_procedure(unsigned char *);
-extern unsigned char lbl_804CB29C[];
-extern void LogMsg_0(int, const char *);
-unsigned char btm_sec_collision_timeout(void);
-
-void* btm_read_trusted_mask(void* key);
-
-void btu_hcif_connection_comp_evt(unsigned char *p);
-
-#pragma global_optimizer off
-void btu_hcif_connection_request_evt(unsigned char* p);
-
-void btu_hcif_link_key_notification_evt(unsigned char *p);
-
-#pragma global_optimizer reset
-void BTE_Init(void);
-
-extern unsigned short SDP_GetLocalDiRecord(unsigned short *, int *);
-extern unsigned short SDP_SetLocalDiRecord(unsigned char *, int *);
-extern void SDP_AddUuidSequence(unsigned int, unsigned short, int, unsigned short *);
-extern int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-int WBT_ExtCreateRecord(void);
-
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-void GAP_Init(void);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-#pragma optimize_for_size on
-void GAP_Init(void);
-#pragma optimize_for_size reset
-
-#pragma push
-#pragma optimization_level 2
-void gap_conn_init(void);
-#pragma pop
-
-extern void btm_cback_803FD850(int, int);
-void gap_btm_cback0(int a);
-
-void gap_btm_cback1(void);
-
-int gap_convert_btm_status(unsigned int param_1);
-
-int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3)
-{
-    unsigned char a, b, c;
-    unsigned char *p = GKI_getpoolbuf(2);
-
-    if (p == 0) {
-        return 0;
-    }
-    *(unsigned short *)(p + 2) = 8;
-    *(unsigned short *)(p + 4) = 0;
-    a = param_1[2];
-    p[8] = 1;
-    b = param_1[1];
-    p[9] = 4;
-    c = param_1[0];
-    p[10] = 5;
-    p[0xb] = a;
-    p[0xc] = b;
-    p[0xd] = c;
-    p[0xe] = param_2;
-    p[0xf] = param_3;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-int btsnd_hcic_inq_cancel(void) {
-    short *p = (short *)GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    p[1] = 3;
-    p[2] = 0;
-    ((char *)p)[8] = 2;
-    ((char *)p)[9] = 4;
-    ((char *)p)[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-#pragma optimize_for_size on
-int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    unsigned char c2, c1, c0;
-    if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 12;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 3;
-    p[9] = 4;
-    p[10] = 9;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    p[15] = c[2];
-    p[16] = c[1];
-    p[17] = c[0];
-    p[18] = d;
-    p[19] = e;
-    btu_hcif_send_cmd();
-    return 1;
-}
-unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    int t;
-    if (p == 0) return 0;
-    t = (d >> 8) & 0xff;
-    *(unsigned short *)(p + 2) = 0x10;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 5;
-    p[9] = 4;
-    p[10] = 0xd;
-    p[11] = k[5];
-    p[12] = k[4];
-    p[13] = k[3];
-    p[14] = k[2];
-    p[15] = k[1];
-    p[16] = k[0];
-    p[17] = a;
-    p[18] = a >> 8;
-    p[19] = b;
-    p[20] = c;
-    p[21] = d;
-    p[22] = t;
-    p[23] = e;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-unsigned char btsnd_hcic_disconnect(unsigned short a, int b) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    
+    if (filt_type)
     {
-    unsigned short len = 6, offset = 0;
-    unsigned char group = 4, size = 3, hi = a >> 8;
-    *(unsigned short *)(p + 2) = len;
-    *(unsigned short *)(p + 4) = offset;
-    p[8] = len;
-    p[9] = group;
-    p[10] = size;
-    p[11] = a;
-    p[12] = hi;
-    p[13] = b;
-    
-    
+        p->len = (UINT16)(HCIC_PREAMBLE_SIZE + 2 + filt_cond_len);
+        UINT8_TO_STREAM (pp, (UINT8)(2 + filt_cond_len));
+
+        UINT8_TO_STREAM (pp, filt_type);
+        UINT8_TO_STREAM (pp, filt_cond_type);
+
+        if (filt_cond_type == HCI_FILTER_COND_DEVICE_CLASS)
+        {
+            DEVCLASS_TO_STREAM (pp, filt_cond);
+            filt_cond += DEV_CLASS_LEN;
+            DEVCLASS_TO_STREAM (pp, filt_cond);
+            filt_cond += DEV_CLASS_LEN;
+
+            filt_cond_len -= (2 * DEV_CLASS_LEN);
+        }
+        else if (filt_cond_type == HCI_FILTER_COND_BD_ADDR)
+        {
+            BDADDR_TO_STREAM (pp, filt_cond);
+            filt_cond += BD_ADDR_LEN;
+
+            filt_cond_len -= BD_ADDR_LEN;
+        }
+
+        if (filt_cond_len)
+            ARRAY_TO_STREAM (pp, filt_cond, filt_cond_len);
     }
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma optimize_for_size reset
-int btsnd_hcic_add_SCO_conn(int a, unsigned short b) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    
-    *(unsigned short *)(p + 2) = 7;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 7;
-    p[9] = 4;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma scheduling reset
-void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c) {
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 9;
-    p[9] = 4;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-}
-
-void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c) {
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 10;
-    p[9] = 4;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-}
-
-int btsnd_hcic_link_key_neg_reply(unsigned char *k) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(short*)(p + 2) = 9;
-    *(short*)(p + 4) = 0;
-    *(p + 8) = 0xc;
-    *(p + 9) = 4;
-    *(p + 10) = 6;
-    *(p + 11) = *(k + 5);
-    *(p + 12) = *(k + 4);
-    *(p + 13) = *(k + 3);
-    *(p + 14) = *(k + 2);
-    *(p + 15) = *(k + 1);
-    *(p + 16) = *k;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-int btsnd_hcic_pin_code_neg_reply(unsigned char *s)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((volatile unsigned short *)p)[1] = 9;
-    ((volatile unsigned short *)p)[2] = 0;
-    p[8] = 14;
-    p[9] = 4;
-    p[10] = 6;
-    p[11] = s[5];
-    p[12] = s[4];
-    p[13] = s[3];
-    p[14] = s[2];
-    p[15] = s[1];
-    p[16] = s[0];
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b)
-{
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short*)(p + 2) = 7;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0xf;
-    p[9] = 4;
-    p[0xa] = 4;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
-    p[0xd] = b;
-    p[0xe] = b >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-int btsnd_hcic_auth_request(unsigned short a)
-{
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short*)(p + 2) = 5;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x11;
-    p[9] = 4;
-    p[0xa] = 2;
-    p[0xb] = a;
-    p[0xc] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma optimize_for_size on
-int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 6;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 19;
-    p[9] = 4;
-    p[10] = 3;
-    p[11] = a; p[12] = a >> 8; p[13] = b;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-#pragma push
-#pragma optimize_for_size off
-#pragma use_lmw_stmw off
-int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c)
-{
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    if (!header) return 0;
-    header[1] = 13;
-    header[2] = 0;
-    p[8] = 0x19;
-    p[9] = 4;
-    p[10] = 0xa;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = a;
-    p[0x12] = b;
-    p[0x13] = c;
-    p[0x14] = c >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma pop
-unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr) {
-    unsigned char *a = addr;
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    if (p == 0) return 0;
-    header[1] = 9;
-    header[2] = 0;
-    p[8] = 26;
-    p[9] = 4;
-    p[10] = 6;
-    p[11] = a[5];
-    p[12] = a[4];
-    p[13] = a[3];
-    p[14] = a[2];
-    p[15] = a[1];
-    p[16] = a[0];
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma optimize_for_size reset
-int btsnd_hcic_rmt_features_req(unsigned short a) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 27;
-    p[9] = 4;
-    p[10] = 2;
-    p[11] = a; p[12] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma global_optimizer reset
-int btsnd_hcic_rmt_ver_req(unsigned short v)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(volatile unsigned short *)(p + 2) = 5;
-    *(volatile unsigned short *)(p + 4) = 0;
-    p[8] = 29;
-    p[9] = 4;
-    p[10] = 2;
-    p[0xb] = v;
-    p[0xc] = v >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma optimize_for_size reset
-int btsnd_hcic_read_rmt_clk_offset(unsigned short v)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(volatile unsigned short *)(p + 2) = 5;
-    *(volatile unsigned short *)(p + 4) = 0;
-    p[8] = 31;
-    p[9] = 4;
-    p[10] = 2;
-    p[0xb] = v;
-    p[0xc] = v >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-unsigned char btsnd_hcic_setup_esco_conn(unsigned short handle, unsigned int tx_bw, unsigned int rx_bw, unsigned short max_latency, unsigned short voice, unsigned char retrans_effort, unsigned short packet_types) {
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short *)(p + 2) = 0x14;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x28;
-    p[9] = 4;
-    p[10] = 0x11;
-    p[11] = handle;
-    p[12] = handle >> 8;
-    p[13] = tx_bw;
-    p[14] = tx_bw >> 8;
-    p[15] = tx_bw >> 16;
-    p[16] = tx_bw >> 24;
-    p[17] = rx_bw;
-    p[18] = rx_bw >> 8;
-    p[19] = rx_bw >> 16;
-    p[20] = rx_bw >> 24;
-    p[21] = max_latency;
-    p[22] = max_latency >> 8;
-    p[23] = voice;
-    p[24] = voice >> 8;
-    p[25] = retrans_effort;
-    p[26] = packet_types;
-    p[27] = packet_types >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-int btsnd_hcic_accept_esco_conn(unsigned char *p, unsigned char *k, int b, int c, int d, int e, int f) {
-    int t, b1, b2, b3, c1, c2, c3, e1, f1;
-    *(unsigned short *)(p + 2) = 0x18;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x29;
-    p[9] = 4;
-    p[10] = 0x15;
-    p[11] = k[5];
-    p[12] = k[4];
-    p[13] = k[3];
-    p[14] = k[2];
-    p[15] = k[1];
-    p[16] = k[0];
-    p[17] = b;
-    b1 = (b >> 8) & 0xff;
-    b2 = (b >> 16) & 0xff;
-    b3 = (b >> 24) & 0xff;
-    p[18] = b1;
-    p[19] = b2;
-    p[20] = b3;
-    p[21] = c;
-    c1 = (c >> 8) & 0xff;
-    c2 = (c >> 16) & 0xff;
-    c3 = (c >> 24) & 0xff;
-    p[22] = c1;
-    p[23] = c2;
-    p[24] = c3;
-    p[25] = d;
-    t = (d >> 8) & 0xff;
-    p[26] = t;
-    p[27] = e;
-    e1 = (e >> 8) & 0xff;
-    p[28] = e1;
-    p[29] = f;
-    f1 = (f >> 8) & 0xff;
-    p[30] = f1;
-    btu_hcif_send_cmd();
-    return;
-}
-
-void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c)
-{
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x2a;
-    p[9] = 4;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-}
-
-#pragma global_optimizer off
-int btsnd_hcic_hold_mode(unsigned char *p, int a, int b, unsigned short c)
-{
-    if (p == 0 && (p = GKI_getpoolbuf(2)) == 0)
-        return 0;
-    *(unsigned short *)(p + 2) = 9;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 1;
-    p[9] = 8;
-    p[10] = 6;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    p[15] = c;
-    p[16] = c >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-#pragma schedule on
-int btsnd_hcic_sniff_mode(unsigned char *p, int a, int b, int c, int d, unsigned short e)
-{
-    int highE, highD, highC, highB, highA;
-    unsigned char size, group, command;
-    unsigned short offset, length;
-
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0) return 0;
-    }
-    length = 13;
-    highA = a >> 8;
-    *(unsigned short *)(p + 2) = length;
-    offset = 0;
-    highB = b >> 8;
-    command = 3;
-    *(unsigned short *)(p + 4) = offset;
-    highC = c >> 8;
-    group = 8;
-    size = 10;
-    p[8] = command;
-    highD = d >> 8;
-    highE = e >> 8;
-    p[9] = group;
-    p[10] = size;
-    p[11] = a;
-    p[12] = highA;
-    p[13] = b;
-    p[14] = highB;
-    p[15] = c;
-    p[16] = highC;
-    p[17] = d;
-    p[18] = highD;
-    p[19] = e;
-    p[20] = highE;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-#pragma global_optimizer reset
-int btsnd_hcic_exit_sniff_mode(unsigned char *p, unsigned int value)
-{
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0)
-            return 0;
-    }
+    else
     {
-    unsigned short length = 5, offset = 0;
-    unsigned char command = 4, group = 8, size = 2;
-    *(unsigned short *)(p + 2) = length;
-    *(unsigned short *)(p + 4) = offset;
-    p[8] = command;
-    p[9] = group;
-    p[10] = size;
-    p[11] = value;
-    p[12] = value >> 8;
+        p->len = (UINT16)(HCIC_PREAMBLE_SIZE + 1);
+        UINT8_TO_STREAM (pp, 1);
+
+        UINT8_TO_STREAM (pp, filt_type);
     }
-    btu_hcif_send_cmd();
-    return 1;
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
 }
 
-int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value)
+BOOLEAN btsnd_hcic_flush (UINT8 local_controller_id, UINT16 handle)
 {
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0)
-            return 0;
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+    UINT16_TO_STREAM (pp, HCI_FLUSH);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_pin_type (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_PIN_TYPE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_pin_type (UINT8 type)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_PIN_TYPE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM (pp, type);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_new_unit_key (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_NEW_UNIT_KEY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_NEW_UNIT_KEY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_CREATE_NEW_UNIT_KEY);
+    UINT8_TO_STREAM (pp, HCIC_PARAM_SIZE_NEW_UNIT_KEY);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_read_stored_key (void *buffer, BD_ADDR bd_addr, BOOLEAN read_all_flag)
+#else
+BOOLEAN btsnd_hcic_read_stored_key (BD_ADDR bd_addr, BOOLEAN read_all_flag)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_STORED_KEY)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_STORED_KEY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_STORED_LINK_KEY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_READ_STORED_KEY);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM  (pp, read_all_flag);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_write_stored_key (void *buffer, UINT8 num_keys, BD_ADDR *bd_addr,
+                                     LINK_KEY *link_key)
+#else
+BOOLEAN btsnd_hcic_write_stored_key (UINT8 num_keys, BD_ADDR *bd_addr,
+                                     LINK_KEY *link_key)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+    int j;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(1 + (num_keys * (BD_ADDR_LEN + LINK_KEY_LEN)))) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+
+    p->len    = HCIC_PREAMBLE_SIZE + 1 + (num_keys * (BD_ADDR_LEN + LINK_KEY_LEN));
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_STORED_LINK_KEY);
+    UINT8_TO_STREAM  (pp, p->len - HCIC_PREAMBLE_SIZE);
+
+    if(num_keys > HCI_MAX_NUM_OF_LINK_KEYS_PER_CMMD)
+        num_keys = HCI_MAX_NUM_OF_LINK_KEYS_PER_CMMD;
+
+    UINT8_TO_STREAM (pp, num_keys);
+
+    for (j = 0; j < num_keys; j++)
+    {
+        BDADDR_TO_STREAM  (pp, bd_addr[j]);
+        ARRAY16_TO_STREAM (pp, link_key[j]);
     }
-    *(unsigned short *)(p + 2) = 9;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 5;
-    p[9] = 8;
-    p[10] = 6;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    p[15] = value;
-    p[16] = value >> 8;
-    btu_hcif_send_cmd();
-    return 1;
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
 }
 
-int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value)
+BOOLEAN btsnd_hcic_delete_stored_key (BD_ADDR bd_addr, BOOLEAN delete_all_flag)
 {
-    if (p == 0) {
-        p = GKI_getpoolbuf(2);
-        if (p == 0)
-            return 0;
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_DELETE_STORED_KEY)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_DELETE_STORED_KEY;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_DELETE_STORED_LINK_KEY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_DELETE_STORED_KEY);
+
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM  (pp, delete_all_flag);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_change_name (void *buffer, BD_NAME name)
+#else
+BOOLEAN btsnd_hcic_change_name (BD_NAME name)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+    UINT16 len = strlen ((char *)name) + 1;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CHANGE_NAME)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CHANGE_NAME;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_CHANGE_LOCAL_NAME);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CHANGE_NAME);
+
+    ARRAY_TO_STREAM (pp, name, len);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_read_name (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_LOCAL_NAME);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_conn_acc_tout (UINT8 local_controller_id)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_CONN_ACCEPT_TOUT);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_conn_acc_tout (UINT8 local_controller_id, UINT16 timeout)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM2)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM2;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_CONN_ACCEPT_TOUT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM2);
+
+    UINT16_TO_STREAM (pp, timeout);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_page_tout (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_PAGE_TOUT);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_write_page_tout (void *buffer, UINT16 timeout)
+#else
+BOOLEAN btsnd_hcic_write_page_tout (UINT16 timeout)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM2)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM2;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_PAGE_TOUT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM2);
+
+    UINT16_TO_STREAM  (pp, timeout);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_read_scan_enable (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_SCAN_ENABLE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_write_scan_enable (void *buffer, UINT8 flag)
+#else
+BOOLEAN btsnd_hcic_write_scan_enable (UINT8 flag)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_SCAN_ENABLE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM  (pp, flag);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_read_pagescan_cfg(void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_PAGESCAN_CFG);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_write_pagescan_cfg(void *buffer, UINT16 interval, UINT16 window)
+#else
+BOOLEAN btsnd_hcic_write_pagescan_cfg(UINT16 interval, UINT16 window)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PAGESCAN_CFG)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PAGESCAN_CFG;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_PAGESCAN_CFG);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PAGESCAN_CFG);
+
+    UINT16_TO_STREAM (pp, interval);
+    UINT16_TO_STREAM (pp, window);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_read_inqscan_cfg(void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_INQUIRYSCAN_CFG);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_write_inqscan_cfg(void *buffer, UINT16 interval, UINT16 window)
+#else
+BOOLEAN btsnd_hcic_write_inqscan_cfg(UINT16 interval, UINT16 window)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_INQSCAN_CFG)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_INQSCAN_CFG;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_INQUIRYSCAN_CFG);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_INQSCAN_CFG);
+
+    UINT16_TO_STREAM (pp, interval);
+    UINT16_TO_STREAM (pp, window);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_read_auth_enable (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_AUTHENTICATION_ENABLE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_auth_enable (UINT8 flag)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_AUTHENTICATION_ENABLE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM (pp, flag);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_encr_mode (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_ENCRYPTION_MODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_encr_mode (UINT8 mode)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_ENCRYPTION_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM (pp, mode);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_dev_class(void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_CLASS_OF_DEVICE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_write_dev_class(void *buffer, DEV_CLASS dev_class)
+#else
+BOOLEAN btsnd_hcic_write_dev_class(DEV_CLASS dev_class)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM3)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM3;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_CLASS_OF_DEVICE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM3);
+
+    DEVCLASS_TO_STREAM (pp, dev_class);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_read_voice_settings(void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_VOICE_SETTINGS);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_voice_settings(UINT16 flags)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM2)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM2;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_VOICE_SETTINGS);
+    UINT8_TO_STREAM (pp, HCIC_PARAM_SIZE_WRITE_PARAM2);
+
+    UINT16_TO_STREAM (pp, flags);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_auto_flush_tout (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_AUTO_FLUSH_TOUT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+#ifdef REVOLUTION
+void btsnd_hcic_write_auto_flush_tout (void *buffer, UINT16 handle, UINT16 tout)
+#else
+BOOLEAN btsnd_hcic_write_auto_flush_tout (UINT16 handle, UINT16 tout)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
+
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_AUTO_FLUSH_TOUT)) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_AUTO_FLUSH_TOUT;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_AUTO_FLUSH_TOUT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_AUTO_FLUSH_TOUT);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, tout);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
+
+BOOLEAN btsnd_hcic_read_num_bcast_xmit (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_NUM_BCAST_REXMITS);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_num_bcast_xmit (UINT8 num)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_NUM_BCAST_REXMITS);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM (pp, num);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_hold_mode_act (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_HOLD_MODE_ACTIVITY);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_hold_mode_act (UINT8 flags)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_HOLD_MODE_ACTIVITY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM (pp, flags);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_tx_power (UINT16 handle, UINT8 type)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_TX_POWER)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_TX_POWER;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_TRANSMIT_POWER_LEVEL);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_READ_TX_POWER);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM  (pp, type);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_read_sco_flow_enable (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_SCO_FLOW_CTRL_ENABLE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_write_sco_flow_enable (UINT8 flag)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_SCO_FLOW_CTRL_ENABLE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM (pp, flag);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_set_host_flow_ctrl (UINT8 value)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_SET_HC_TO_HOST_FLOW_CTRL);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
+
+    UINT8_TO_STREAM (pp, value);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_set_host_buf_size (UINT16 acl_len, UINT8 sco_len,
+                                      UINT16 acl_num, UINT16 sco_num)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SET_HOST_BUF_SIZE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SET_HOST_BUF_SIZE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_HOST_BUFFER_SIZE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SET_HOST_BUF_SIZE);
+
+    UINT16_TO_STREAM (pp, acl_len);
+    UINT8_TO_STREAM  (pp, sco_len);
+    UINT16_TO_STREAM (pp, acl_num);
+    UINT16_TO_STREAM (pp, sco_num);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+
+BOOLEAN btsnd_hcic_host_num_xmitted_pkts (UINT8 num_handles, UINT16 *handle,
+                                          UINT16 *num_pkts)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+    int j;
+
+    if ((p = HCI_GET_CMD_BUF(1 + (num_handles * 4))) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + 1 + (num_handles * 4);
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_HOST_NUM_PACKETS_DONE);
+    UINT8_TO_STREAM  (pp, p->len - HCIC_PREAMBLE_SIZE);
+
+    UINT8_TO_STREAM (pp, num_handles);
+
+    for (j = 0; j < num_handles; j++)
+    {
+        UINT16_TO_STREAM (pp, handle[j]);
+        UINT16_TO_STREAM (pp, num_pkts[j]);
     }
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 6;
-    p[9] = 8;
-    p[10] = 2;
-    p[11] = value;
-    p[12] = value >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma global_optimizer off
-int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode)
-{
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    if (!header) return 0;
-    header[1] = 10;
-    header[2] = 0;
-    p[8] = 11;
-    p[9] = 8;
-    p[10] = 7;
-    p[11] = addr[5];
-    p[12] = addr[4];
-    p[13] = addr[3];
-    p[14] = addr[2];
-    p[15] = addr[1];
-    p[16] = addr[0];
-    p[17] = mode;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma global_optimizer reset
-int btsnd_hcic_write_policy_set(int first, unsigned short second)
-{
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    unsigned char firstHi, secondHi;
-    if (!header) return 0;
-    header[1] = 7;
-    header[2] = 0;
-    firstHi = first >> 8;
-    secondHi = second >> 8;
-    p[8] = 13;
-    p[9] = 8;
-    p[10] = 4;
-    p[11] = first;
-    p[12] = firstHi;
-    p[13] = second;
-    p[14] = secondHi;
-    btu_hcif_send_cmd();
-    return 1;
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
 }
 
-#pragma global_optimizer off
-int btsnd_hcic_reset(void)
+BOOLEAN btsnd_hcic_read_link_super_tout (UINT8 local_controller_id, UINT16 handle)
 {
-    unsigned short *header = GKI_getpoolbuf(2);
-    unsigned char *p = (unsigned char *)header;
-    if (!header) return 0;
-    header[1] = 3;
-    header[2] = 0;
-    p[8] = 3;
-    p[9] = 12;
-    p[10] = 0;
-    
-    btu_hcif_send_cmd();
-    return 1;
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_LINK_SUPER_TOUT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
+
+    UINT16_TO_STREAM (pp, handle);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
 }
 
-int btsnd_hcic_write_pin_type(int a)
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_write_link_super_tout (UINT16 handle, UINT16 timeout)
+#else
+BOOLEAN btsnd_hcic_write_link_super_tout (UINT8 local_controller_id, UINT16 handle, UINT16 timeout)
+#endif
 {
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 4;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0xa;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[0xb] = a;
-    btu_hcif_send_cmd();
-    return 1;
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_LINK_SUPER_TOUT)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_LINK_SUPER_TOUT;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_LINK_SUPER_TOUT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_LINK_SUPER_TOUT);
+
+    UINT16_TO_STREAM (pp, handle);
+    UINT16_TO_STREAM (pp, timeout);
+
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
 }
 
-#pragma global_optimizer reset
-void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned char c)
+BOOLEAN btsnd_hcic_read_max_iac (void)
 {
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0xd;
-    p[9] = 0xc;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_NUM_SUPPORTED_IAC);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
 }
 
-#pragma global_optimizer off
-int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c)
+BOOLEAN btsnd_hcic_read_cur_iac_lap (void)
 {
-    unsigned char* p = GKI_getpoolbuf(2);
-    if (p == 0) return 0;
-    *(unsigned short*)(p + 2) = 10;
-    *(unsigned short*)(p + 4) = 0;
-    p[8] = 0x12;
-    p[9] = 0xc;
-    p[10] = 7;
-    p[0xb] = k[5];
-    p[0xc] = k[4];
-    p[0xd] = k[3];
-    p[0xe] = k[2];
-    p[0xf] = k[1];
-    p[0x10] = k[0];
-    p[0x11] = c;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma global_optimizer reset
-void btsnd_hcic_write_page_tout(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    *(unsigned short *)(p + 2) = 5;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x18;
-    p[9] = 0xc;
-    p[10] = 2;
-    p[11] = value;
-    p[12] = (unsigned int)value >> 8;
-    btu_hcif_send_cmd();
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_READ_CURRENT_IAC_LAP);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
 }
 
-void btsnd_hcic_write_scan_enable(void *buffer, int value)
+#ifdef REVOLUTION
+void btsnd_hcic_write_cur_iac_lap (void *buffer, UINT8 num_cur_iac, LAP * const iac_lap)
+#else
+BOOLEAN btsnd_hcic_write_cur_iac_lap (UINT8 num_cur_iac, LAP * const iac_lap)
+#endif
 {
-    unsigned char *p = buffer;
-    *(unsigned short *)(p + 2) = 4;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1a;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
-
-void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second)
-{
-    *(unsigned short *)(p + 2) = 7;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1c;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = value;
-    p[12] = value >> 8;
-    p[13] = second;
-    p[14] = second >> 8;
-    btu_hcif_send_cmd();
-}
-
-void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b)
-{
-    *(unsigned short *)(p + 2) = 7;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0x1e;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = b >> 8;
-    btu_hcif_send_cmd();
-}
-
-int btsnd_hcic_write_auth_enable(unsigned char c)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    unsigned short type, flags;
-    unsigned char a, b, d;
-    if (p == 0) return 0;
-    type = 4;
-    flags = 0;
-    a = 0x20;
-    b = 0xc;
-    d = 1;
-    *(unsigned short *)(p + 2) = type;
-    *(unsigned short *)(p + 4) = flags;
-    p[8] = a;
-    p[9] = b;
-    p[10] = d;
-    p[0xb] = c;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-#pragma optimize_for_size on
-int btsnd_hcic_write_encr_mode(int value)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((volatile short *)p)[1] = 4;
-    ((volatile short *)p)[2] = 0;
-    p[8] = 0x22;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma optimize_for_size reset
-void btsnd_hcic_write_dev_class(void *packet, void *data)
-{
-    unsigned char *p = packet;
-    unsigned char *value = data;
-    ((short *)p)[1] = 6;
-    ((short *)p)[2] = 0;
-    p[8] = 0x24;
-    p[9] = 0xc;
-    p[10] = 3;
-    p[11] = value[2];
-    p[12] = value[1];
-    p[13] = value[0];
-    btu_hcif_send_cmd();
-}
-
-void btsnd_hcic_write_auto_flush_tout(unsigned char *p, unsigned int a, unsigned int b)
-{
-    ((short *)p)[1] = 7;
-    ((short *)p)[2] = 0;
-    p[8] = 0x28;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = (a >> 8) & 0xff;
-    p[13] = b;
-    p[14] = (b >> 8) & 0xff;
-    btu_hcif_send_cmd();
-}
-
-int btsnd_hcic_set_host_buf_size(int a, int b, int c, unsigned int e)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    unsigned char highA, highB;
-    if (!p)
-        return 0;
-    highA = a >> 8;
-    highB = e >> 8;
-    ((short *)p)[1] = 10;
-    ((short *)p)[2] = 0;
-    p[8] = 0x33;
-    p[9] = 0xc;
-    p[10] = 7;
-    p[11] = a;
-    p[12] = highA;
-    p[13] = b;
-    p[14] = c;
-    p[15] = c >> 8;
-    p[16] = e;
-    p[17] = highB;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-int btsnd_hcic_write_link_super_tout(int a, unsigned int b)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((unsigned short *)p)[1] = 7;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 0x37;
-    p[9] = 0xc;
-    p[10] = 4;
-    p[11] = a;
-    p[12] = a >> 8;
-    p[13] = b;
-    p[14] = (b >> 8) & 0xff;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-#pragma optimize_for_size on
-void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data)
-{
-    int length = (unsigned char)count * 4 - count + 4;
-    unsigned char *dst = p + 12;
-    int remaining;
-    ((short *)p)[1] = length;
-    ((short *)p)[2] = 0;
-    p[8] = 0x3a;
-    p[9] = 0xc;
-    p[10] = (unsigned short)length - 3;
-    p[11] = count;
-    for (remaining = count; remaining > 0; --remaining) {
-        unsigned char low;
-        dst[0] = data[2];
-        dst[1] = data[1];
-        low = data[0];
-        data += 3;
-        dst[2] = low;
-        dst += 3;
-    }
-    btu_hcif_send_cmd();
-}
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_ver(void)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short *)(p + 2) = 3;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 1;
-    p[9] = 0x10;
-    p[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_features(void)
-{
-    volatile short *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    p[1] = 3;
-    p[2] = 0;
-    ((unsigned char *)p)[8] = 3;
-    ((unsigned char *)p)[9] = 0x10;
-    ((unsigned char *)p)[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma schedule reset
-
-#pragma schedule reset
-void btsnd_hcic_read_buffer_size(unsigned char *p)
-{
-    ((short *)p)[1] = 3;
-    ((short *)p)[2] = 0;
-    p[8] = 5;
-    p[9] = 0x10;
-    p[10] = 0;
-    btu_hcif_send_cmd();
-}
-
-#pragma optimize_for_size on
-int btsnd_hcic_read_bd_addr(void)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (p == 0)
-        return 0;
-    *(unsigned short *)(p + 2) = 3;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 9;
-    p[9] = 0x10;
-    p[10] = 0;
-    btu_hcif_send_cmd();
-    return 1;
-}
-#pragma optimize_for_size reset
-int btsnd_hcic_get_link_quality(unsigned short a)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((unsigned short *)p)[1] = 5;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 3;
-    p[9] = 0x14;
-    p[10] = 2;
-    p[11] = a;
-    p[12] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-int btsnd_hcic_read_rssi(unsigned short a)
-{
-    unsigned char *p = GKI_getpoolbuf(2);
-    if (!p)
-        return 0;
-    ((unsigned short *)p)[1] = 5;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 5;
-    p[9] = 0x14;
-    p[10] = 2;
-    p[11] = a;
-    p[12] = a >> 8;
-    btu_hcif_send_cmd();
-    return 1;
-}
-
-void btsnd_hcic_write_inqscan_type(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    ((unsigned short *)p)[1] = 4;
-    ((unsigned short *)p)[2] = 0;
-    p[8] = 0x43;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
-
-void btsnd_hcic_write_inquiry_mode(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    ((unsigned short *)buffer)[1] = 4;
-    ((unsigned short *)buffer)[2] = 0;
-    p[8] = 0x45;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
-
-void btsnd_hcic_write_pagescan_type(void *buffer, int value)
-{
-    unsigned char *p = buffer;
-    ((unsigned short *)buffer)[1] = 4;
-    ((unsigned short *)buffer)[2] = 0;
-    p[8] = 0x47;
-    p[9] = 0xc;
-    p[10] = 1;
-    p[11] = value;
-    btu_hcif_send_cmd();
-}
-
-int btsnd_hcic_vendor_spec_cmd(unsigned char *p, int cmd_len, unsigned char *buf)
-{
-    unsigned char *q;
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
     int i;
 
-    *(unsigned short *)(p + 2) = cmd_len + 3;
-    *(unsigned short *)(p + 4) = 0;
-    p[8] = 0xfc;
-    p[9] = 0;
-    p[10] = cmd_len;
-    q = p + 11;
-    for (i = 0; i < cmd_len; i++)
-        q[i] = buf[i];
-    btu_hcif_send_cmd();
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(1 + (LAP_LEN * num_cur_iac))) == NULL)
+        return (FALSE);
+#endif
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + 1 + (LAP_LEN * num_cur_iac);
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_WRITE_CURRENT_IAC_LAP);
+    UINT8_TO_STREAM  (pp, p->len - HCIC_PREAMBLE_SIZE);
+
+    UINT8_TO_STREAM (pp, num_cur_iac);
+
+    for (i = 0; i < num_cur_iac; i++)
+        LAP_TO_STREAM (pp, iac_lap[i]);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
 }
 
-extern void rfc_mx_sm_execute(void *, int, unsigned short *);
-extern unsigned char hd_cb[];
-extern unsigned char hh_cb[];
-extern void SDP_InitDiscoveryDb(void *, int, int, void *, int, int);
-extern int SDP_ServiceSearchRequest(int, int, int (*)(int, int));
-extern void hidd_proc_repage_timeout(void);
-void HID_DevInit(void);
+BOOLEAN btsnd_hcic_read_page_scan_per (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-int hidd_conn_initiate(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-void hidd_proc_repage_timeout(void);
+    pp = (UINT8 *)(p + 1);
 
-void hidd_pm_inact_timeout(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-extern const char lbl_804CB708[], lbl_804CB720[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char hh_cb[];
-void HID_HostInit(void);
+    UINT16_TO_STREAM (pp, HCI_READ_PAGESCAN_PERIOD_MODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-extern unsigned int hidh_conn_reg(void);
-unsigned int HID_HostRegister(int callback);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern void btu_stop_timer(int value);
-extern unsigned char hidh_conn_disconnect(unsigned int index);
-#pragma optimize_for_size on
-unsigned char HID_HostRemoveDev(unsigned int id);
-#pragma optimize_for_size reset
-extern int hidh_conn_initiate(unsigned int);
-int HID_HostOpenDev(unsigned int id);
+BOOLEAN btsnd_hcic_write_page_scan_per (UINT8 mode)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern unsigned char hidh_conn_disconnect(unsigned int);
-#pragma optimize_for_size on
-unsigned char HID_HostCloseDev(unsigned int id);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
 
-unsigned char hidh_conn_disconnect(unsigned int index);
+    pp = (UINT8 *)(p + 1);
 
-extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
 
-#pragma optimize_for_size reset
+    UINT16_TO_STREAM (pp, HCI_WRITE_PAGESCAN_PERIOD_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
 
-extern void L2CA_Deregister(int);
-void hidh_conn_dereg(void);
+    UINT8_TO_STREAM  (pp, mode);
 
-extern void l2cu_release_rcb(unsigned char *);
-void L2CA_Deregister(int handle);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma global_optimizer off
-int L2CA_ConfigReq(void *handle, unsigned char *data);
+BOOLEAN btsnd_hcic_read_page_scan_mode (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern char lbl_804CBFFC[];
-extern char lbl_804CC028[];
-int L2CA_ConfigRsp(void *arg, unsigned short *data);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-#pragma global_optimizer reset
-extern unsigned char lbl_804CC054[], lbl_804CC078[];
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-int L2CA_DisconnectReq(void *arg);
+    pp = (UINT8 *)(p + 1);
 
-extern unsigned char lbl_804CC0A4[], lbl_804CC0C8[];
-int L2CA_DisconnectRsp(void *arg);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-int L2CA_SetIdleTimeout(int arg, int value, int flag);
+    UINT16_TO_STREAM (pp, HCI_READ_PAGESCAN_MODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-unsigned char L2CA_SetTraceLevel(unsigned int v);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-int App_MEMalloc();
-void L2CA_RegisterCompression(void);
+BOOLEAN btsnd_hcic_write_page_scan_mode (UINT8 mode)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern void l2c_csm_closed_804044CC(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
-extern void l2c_csm_config_80404E54(void *, int, void *);
-extern void l2c_csm_open_8040521C(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
-void l2c_csm_execute(void *entry, int event, void *data);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
 
-#pragma opt_loop_invariants off
-void l2c_link_sec_comp(void *address, int unused, unsigned int enabled);
-int l2c_link_hci_disc_comp(unsigned short id, int reason);
+    pp = (UINT8 *)(p + 1);
 
-int l2c_link_hci_qos_violation(unsigned short id);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
 
-void l2c_link_processs_num_bufs(unsigned short v);
+    UINT16_TO_STREAM (pp, HCI_WRITE_PAGESCAN_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
 
-#pragma global_optimizer off
-int l2cap_link_chk_pkt_end(void);
-#pragma global_optimizer reset
-void l2c_link_role_changed(void *id, unsigned char value);
+    UINT8_TO_STREAM (pp, mode);
 
-void l2c_link_role_change_failed(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void l2c_pin_code_request(void *key);
+/******************************************
+**    Lisbon Features
+*******************************************/
+#if BTM_SSR_INCLUDED == TRUE
 
-extern void l2c_link_timeout(void *);
-extern void l2c_process_held_packets(int);
-#pragma global_optimizer off
-void l2c_process_timeout(void *message);
+BOOLEAN btsnd_hcic_sniff_sub_rate(UINT16 handle, UINT16 max_lat,
+                                  UINT16 min_remote_lat, UINT16 min_local_lat)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern void l2c_link_adjust_allocation(int, void *);
-void *l2cu_allocate_lcb(void *id);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SNIFF_SUB_RATE)) == NULL)
+        return (FALSE);
 
-char *l2cu_find_lcb_by_bd_addr(void *key);
+    pp = (UINT8 *)(p + 1);
 
-char *l2cu_find_lcb_by_handle(unsigned short id);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SNIFF_SUB_RATE;
+    p->offset = 0;
 
-#pragma global_optimizer reset
+    UINT16_TO_STREAM (pp, HCI_SNIFF_SUB_RATE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SNIFF_SUB_RATE);
 
-unsigned char l2cu_get_conn_role(void);
+    UINT16_TO_STREAM  (pp, handle);
+    UINT16_TO_STREAM  (pp, max_lat);
+    UINT16_TO_STREAM  (pp, min_remote_lat);
+    UINT16_TO_STREAM  (pp, min_local_lat);
 
-unsigned char *l2cu_build_header(unsigned short a, int b, int c, int d);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+#endif /* BTM_SSR_INCLUDED */
 
-void l2cu_send_peer_connect_req(int param_1);
+#if (BTM_EIR_SERVER_INCLUDED == TRUE)
+/**** Extended Inquiry Response Commands ****/
+BOOLEAN btsnd_hcic_read_ext_inquiry_response (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void l2cu_send_peer_connect_rsp(unsigned char *p, unsigned short a, unsigned short b);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-void l2cu_reject_connection(unsigned char *p, int a, int b, unsigned short c);
+    pp = (UINT8 *)(p + 1);
 
-void WPADControlMotor(int, int);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void GKI_enqueue(void *, void *);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void l2cu_send_peer_disc_rsp(unsigned char *p, int a, int b, unsigned short c);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-void l2cu_send_peer_info_rsp(void *self, int flags, unsigned short value);
+    UINT16_TO_STREAM (pp, HCI_READ_EXT_INQ_RESPONSE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-void *l2cu_find_ccb_by_cid(int owner, void *arg);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma optimize_for_size on
-unsigned char *l2cu_allocate_rcb(unsigned short value);
-#pragma optimize_for_size reset
+void btsnd_hcic_write_ext_inquiry_response (void *buffer, UINT8 fec_req)
+{
+    BT_HDR *p = (BT_HDR *)buffer;
+    UINT8 *pp = (UINT8 *)(p + 1);
 
-void l2cu_release_rcb(unsigned char* p);
-
-extern char lbl_804CDEE8[];
-extern char lbl_804CDEF8[];
-#pragma global_optimizer off
-#pragma optimize_for_size on
-unsigned char *l2cu_find_rcb_by_psm(int handle);
-#pragma optimize_for_size reset
-#pragma global_optimizer reset
-void l2cu_process_peer_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_process_our_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_device_reset(void);
-
-extern unsigned char* BTM_ReadLocalFeatures(void);
-extern unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btsnd_hcic_create_conn(unsigned char*, int, int, int, int, int);
-extern void LogMsg_0(int, const char*);
-extern void btu_start_timer(void*, short, int);
-extern void l2cu_release_lcb(void*);
-extern char lbl_804CD250[];
-void l2cu_create_conn_after_switch(void *self);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_EXT_INQ_RESP;
+    p->offset = 0;
 
-int l2cu_find_lcb_by_state(int id);
+    UINT16_TO_STREAM (pp, HCI_WRITE_EXT_INQ_RESPONSE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_EXT_INQ_RESP);
 
-void RFCOMM_Init(void);
+    UINT8_TO_STREAM (pp, fec_req);
 
-void PORT_StartInd(void *self);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+}
+#endif  /* BTM_EIR_SERVER_INCLUDED == TRUE */
 
-#pragma global_optimizer off
-void PORT_ControlCnf(unsigned char *self);
+/**** Simple Pairing Commands ****/
+BOOLEAN btsnd_hcic_write_simple_pairing_mode (UINT8 mode)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_W_SIMP_PAIR)) == NULL)
+        return (FALSE);
 
-#pragma global_optimizer reset
-void PORT_DlcReleaseInd(unsigned char *self, unsigned int index);
+    pp = (UINT8 *)(p + 1);
 
-void PORT_CloseInd(unsigned int id);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_W_SIMP_PAIR;
+    p->offset = 0;
 
-void Port_TimeOutCloseMux(unsigned int id);
+    UINT16_TO_STREAM (pp, HCI_WRITE_SIMPLE_PAIRING_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_W_SIMP_PAIR);
 
-extern const char lbl_804CD6A8[];
-extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self);
+    UINT8_TO_STREAM (pp, mode);
 
-#pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
-#pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id);
-#pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
+BOOLEAN btsnd_hcic_read_simple_pairing_mode (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern void L2CA_Register(int);
-extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
-extern void RFCOMM_ConnectCnf(void);
-extern void RFCOMM_ConfigInd(void);
-extern void RFCOMM_ConfigCnf(void);
-extern void RFCOMM_DisconnectInd(void);
-extern void RFCOMM_QoSViolationInd(void);
-extern void RFCOMM_BufDataInd(void);
-extern void RFCOMM_CongestionStatusInd(void);
-#pragma global_optimizer off
-void rfcomm_l2cap_if_init(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_R_SIMP_PAIR)) == NULL)
+        return (FALSE);
 
-void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d);
+    pp = (UINT8 *)(p + 1);
 
-#pragma global_optimizer reset
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-void RFCOMM_QoSViolationInd(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_R_SIMP_PAIR;
+    p->offset = 0;
 
-extern unsigned char rfc_cb[];
-extern char lbl_804CA8A8[];
-void rfc_save_lcid_mcb(unsigned int v, int i);
+    UINT16_TO_STREAM (pp, HCI_READ_SIMPLE_PAIRING_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_R_SIMP_PAIR);
 
-void rfc_mx_sm_execute(void* self, int event, unsigned short* data);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern int _initialized;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-void rfc_port_sm_execute(int self, int event, int data);
-#pragma global_optimizer reset
-void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
-#pragma global_optimizer reset
-void rfc_process_nsc(void);
+BOOLEAN btsnd_hcic_write_simp_pair_debug_mode(UINT8 debug_mode)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void rfc_process_test_rsp(int a, void* b);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SIMP_PAIR_DBUG)) == NULL)
+        return (FALSE);
 
-void rfc_process_fcon(unsigned char *p, int status);
+    pp = (UINT8 *)(p + 1);
 
-void rfc_process_fcoff(unsigned char *p, int status);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SIMP_PAIR_DBUG;
+    p->offset = 0;
 
-void rfc_process_l2cap_congestion(unsigned char *p, int mode);
+    UINT16_TO_STREAM (pp, HCI_WRITE_SIMP_PAIR_DEBUG_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SIMP_PAIR_DBUG);
 
-void rfc_set_port_state(unsigned char *out, unsigned char *in);
+    UINT8_TO_STREAM (pp, debug_mode);
 
-void RFCOMM_StartRsp(void *self, unsigned short value);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
+BOOLEAN btsnd_hcic_io_cap_req_reply (BD_ADDR bd_addr, UINT8 capability,
+                                UINT8 oob_present, UINT8 auth_req)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_IO_CAP_RESP)) == NULL)
+        return (FALSE);
 
-extern void rfc_send_pn(char *, int, int, int, int, int);
-void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e);
+    pp = (UINT8 *)(p + 1);
 
-void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_IO_CAP_RESP;
+    p->offset = 0;
 
-void RFCOMM_PortNegRsp(char *self, int a, int b, int c);
+    UINT16_TO_STREAM (pp, HCI_IO_CAPABILITY_RESPONSE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_IO_CAP_RESP);
 
-void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode);
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM  (pp, capability);
+    UINT8_TO_STREAM  (pp, oob_present);
+    UINT8_TO_STREAM  (pp, auth_req);
 
-#pragma global_optimizer off
-void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled);
-#pragma global_optimizer reset
-void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index);
+BOOLEAN btsnd_hcic_io_cap_req_neg_reply (BD_ADDR bd_addr, UINT8 err_code)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_IO_CAP_NEG_REPLY)) == NULL)
+        return (FALSE);
 
-#pragma optimize_for_size on
-void rfc_send_sabme(unsigned char *entry, unsigned char channel);
+    pp = (UINT8 *)(p + 1);
 
-#pragma global_optimizer off
-void rfc_send_ua(unsigned char *self, unsigned char channel);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_IO_CAP_NEG_REPLY;
+    p->offset = 0;
 
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
+    UINT16_TO_STREAM (pp, HCI_IO_CAP_REQ_NEG_REPLY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_IO_CAP_NEG_REPLY);
 
-#pragma global_optimizer reset
-void rfc_send_disc(unsigned char *self, unsigned char channel);
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM  (pp, err_code);
 
-void rfc_send_pn(char *self, int a, int flag, int b, int c, int d);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma optimize_for_size reset
-void rfc_send_fcon(unsigned char *self, int flag);
+BOOLEAN btsnd_hcic_read_local_oob_data (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void rfc_send_fcoff(unsigned char *p, int flag);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_R_LOCAL_OOB)) == NULL)
+        return (FALSE);
 
-void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config);
+    pp = (UINT8 *)(p + 1);
 
-void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_R_LOCAL_OOB;
+    p->offset = 0;
 
-extern const unsigned char rfc_crctable[];
-unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p);
+    UINT16_TO_STREAM (pp, HCI_READ_LOCAL_OOB_DATA);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_R_LOCAL_OOB);
 
-unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void rfc_release_multiplexer_channel(void *self);
+BOOLEAN btsnd_hcic_user_conf_reply (BD_ADDR bd_addr, BOOLEAN is_yes)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void rfc_timer_start(void *self, int arg);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_UCONF_REPLY)) == NULL)
+        return (FALSE);
 
-void rfc_timer_stop(int self);
+    pp = (UINT8 *)(p + 1);
 
-void rfc_port_timer_start(unsigned char *entry, int ticks);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_UCONF_REPLY;
+    p->offset = 0;
 
-extern const char lbl_804CDF18[];
-extern const char lbl_804CDF3C[];
-void rfc_port_timer_stop(unsigned char *entry);
+    if (!is_yes)
+    {
+        /* Negative reply */
+        UINT16_TO_STREAM (pp, HCI_USER_CONF_VALUE_NEG_REPLY);
+    }
+    else
+    {
+        /* Confirmation */
+        UINT16_TO_STREAM (pp, HCI_USER_CONF_REQUEST_REPLY);
+    }
 
-void rfc_check_mcb_active(unsigned char *self);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_UCONF_REPLY);
 
-void rfcomm_process_timeout(unsigned char *timer);
+    BDADDR_TO_STREAM (pp, bd_addr);
 
-#pragma global_optimizer off
-void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v);
-#pragma global_optimizer reset
-void rfc_inc_credit(unsigned char* self, unsigned short v);
-#pragma global_optimizer reset
-void rfc_dec_credit(unsigned char* self);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void rfc_check_send_cmd(unsigned char *self, int packet);
+BOOLEAN btsnd_hcic_user_passkey_reply (BD_ADDR bd_addr, UINT32 value)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int));
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_U_PKEY_REPLY)) == NULL)
+        return (FALSE);
 
-int SDP_ServiceSearchAttributeRequest(int a, int b, int c);
+    pp = (UINT8 *)(p + 1);
 
-char *SDP_FindAttributeInRec(char *p, unsigned int id);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_U_PKEY_REPLY;
+    p->offset = 0;
 
-#pragma optimize_for_size on
-void *SDP_FindServiceInDb(void *self, unsigned id, void *after);
-#pragma optimize_for_size reset
-extern unsigned char sdp_cb[];
-unsigned char SDP_SetTraceLevel(unsigned int v);
+    UINT16_TO_STREAM (pp, HCI_USER_PASSKEY_REQ_REPLY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_U_PKEY_REPLY);
 
-unsigned int* sdp_db_find_record(unsigned int key);
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT32_TO_STREAM (pp, value);
 
-unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsigned int hi);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-int SDP_CreateRecord(void);
+BOOLEAN btsnd_hcic_user_passkey_neg_reply (BD_ADDR bd_addr)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern const char lbl_804CE004[];
-int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_U_PKEY_NEG_REPLY)) == NULL)
+        return (FALSE);
 
-#pragma global_optimizer off
-void sdp_disc_connected(unsigned char *p);
+    pp = (UINT8 *)(p + 1);
 
-void* add_record(unsigned char* self, void* data);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_U_PKEY_NEG_REPLY;
+    p->offset = 0;
 
-extern char *sdpu_allocate_ccb();
-extern int L2CA_ConfigReq(void *, unsigned char *);
-extern char lbl_804CE238[];
-void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4);
+    UINT16_TO_STREAM (pp, HCI_USER_PASSKEY_REQ_NEG_REPLY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_U_PKEY_NEG_REPLY);
 
-void sdp_data_ind(int id, int arg);
+    BDADDR_TO_STREAM (pp, bd_addr);
 
-extern char lbl_804CE37C[];
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern char lbl_804CE498[];
-extern char lbl_804CE4C8[];
-extern char lbl_804CE4F0[];
-extern void sdpu_release_ccb(unsigned char *);
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-void sdp_disconnect(unsigned char *self, unsigned short status);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void sdp_disconnect_cfm(int id);
+BOOLEAN btsnd_hcic_rem_oob_reply (BD_ADDR bd_addr, UINT8 *p_c, UINT8 *p_r)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void sdp_conn_timeout(unsigned char *self);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_REM_OOB_REPLY)) == NULL)
+        return (FALSE);
 
-char *sdpu_find_ccb_by_cid(unsigned int id);
+    pp = (UINT8 *)(p + 1);
 
-#pragma optimize_for_size on
-#pragma opt_lifetimes off
-char *sdpu_allocate_ccb(void);
-#pragma opt_lifetimes reset
-#pragma optimize_for_size reset
-void sdpu_release_ccb(unsigned char *self);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_REM_OOB_REPLY;
+    p->offset = 0;
 
-#pragma global_optimizer off
-unsigned char find_uuid_in_seq(unsigned char *p, int size, int a, int b, int depth);
-unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen);
+    UINT16_TO_STREAM (pp, HCI_REM_OOB_DATA_REQ_REPLY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_REM_OOB_REPLY);
 
-const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned flags, unsigned *out);
+    BDADDR_TO_STREAM (pp, bd_addr);
+    ARRAY16_TO_STREAM (pp, p_c);
+    ARRAY16_TO_STREAM (pp, p_r);
 
-extern const unsigned char sdp_base_uuid[];
-int sdpu_is_base_uuid(const unsigned char *arg0);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma global_optimizer reset
+BOOLEAN btsnd_hcic_rem_oob_neg_reply (BD_ADDR bd_addr)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-unsigned char sdpu_compare_uuid_with_attr(unsigned char *key, unsigned char *entry);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_REM_OOB_NEG_REPLY)) == NULL)
+        return (FALSE);
 
-void sdpu_sort_attr_list(unsigned int count, unsigned char *data);
+    pp = (UINT8 *)(p + 1);
 
-#pragma push
-#pragma optimize_for_size on
-void USB_LOG(const char *fmt, ...);
-#pragma pop
-void USB_ERR(const char *fmt, ...);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_REM_OOB_NEG_REPLY;
+    p->offset = 0;
 
-#pragma global_optimizer reset
-int IUSB_CloseLib(void);
+    UINT16_TO_STREAM (pp, HCI_REM_OOB_DATA_REQ_NEG_REPLY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_REM_OOB_NEG_REPLY);
 
-void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
+    BDADDR_TO_STREAM (pp, bd_addr);
 
-#pragma push
-#pragma optimize_for_size on
-void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern void DCFlushRange(void *addr, unsigned long len);
-void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
 
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i);
+BOOLEAN btsnd_hcic_read_inq_tx_power (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-#pragma pop
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_R_TX_POWER)) == NULL)
+        return (FALSE);
 
-extern void DEBUGPrint(const char *fmt, ...);
-extern const char lbl_804CED34[];
-int noAlloc(void);
+    pp = (UINT8 *)(p + 1);
 
-extern const char lbl_804CED50[];
-int noFree(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_R_TX_POWER;
+    p->offset = 0;
 
-int WPADiManageHandler0(void *arg0, void *arg1);
+    UINT16_TO_STREAM (pp, HCI_READ_INQ_TX_POWER_LEVEL);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_R_TX_POWER);
 
-void WPADInit(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void WPADStartFastSimpleSync(void);
+BOOLEAN btsnd_hcic_write_inq_tx_power (INT8 level)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void WPADStopSimpleSync(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_W_TX_POWER)) == NULL)
+        return (FALSE);
 
-extern int WUDSetSyncSimpleCallback(int);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-void WPADSetSimpleSyncCallback(int value);
+    pp = (UINT8 *)(p + 1);
 
-void WPADRegisterAllocator(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_W_TX_POWER;
+    p->offset = 0;
 
-void WPADGetWorkMemorySize(void);
+    UINT16_TO_STREAM (pp, HCI_WRITE_INQ_TX_POWER_LEVEL);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_W_TX_POWER);
 
-int WUDGetStatus(void);
-int WPADGetStatus(void);
+    INT8_TO_STREAM (pp, level);
 
-unsigned char WPADGetRadioSensitivity(int index);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-unsigned char WPADGetSensorBarPosition(void);
+#if 0 /* currently not been used */
+BOOLEAN btsnd_hcic_read_default_erroneous_data_rpt (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern unsigned int _WUDGetDevAddr(unsigned int index);
-void setupCallback(int index, int channel);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_R_ERR_DATA_RPT)) == NULL)
+        return (FALSE);
 
-void WPADiRecvCallback(int index);
+    pp = (UINT8 *)(p + 1);
 
-void WPADGetAccGravityUnit(int index, int type, unsigned short *out);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_R_ERR_DATA_RPT;
+    p->offset = 0;
 
-extern unsigned char *_wpdcb[];
-void DisconnectCallback(int index, int channel);
+    UINT16_TO_STREAM (pp, HCI_READ_ERRONEOUS_DATA_RPT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_R_ERR_DATA_RPT);
 
-extern unsigned char _scArray[];
-extern unsigned char _scFlush;
-extern void WPADControlLed(int, int, void (*)(int, int));
-void DisconnectCallback(int, int);
-void WPADDisconnect(int index);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+#endif
 
-int WPADProbe(int index, int* out);
+BOOLEAN btsnd_hcic_write_default_erroneous_data_rpt (UINT8 flag)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern char lbl_804CEF6C[];
-extern char lbl_804CEF88[];
-extern char lbl_804CEFA4[];
-int WPADSetSamplingCallback(int idx, int value);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_W_ERR_DATA_RPT)) == NULL)
+        return (FALSE);
 
-int WPADSetConnectCallback(int idx, int value);
+    pp = (UINT8 *)(p + 1);
 
-int WPADSetExtensionCallback(int idx, int value);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_W_ERR_DATA_RPT;
+    p->offset = 0;
 
-int WPADGetDataFormat(int index);
+    UINT16_TO_STREAM (pp, HCI_WRITE_ERRONEOUS_DATA_RPT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_W_ERR_DATA_RPT);
 
-int fn_8041D6B8(void *, unsigned int, unsigned char, int);
-int fn_80419C34(int index, unsigned int value);
+    UINT8_TO_STREAM (pp, flag);
 
-void __infoCallback(int index, int status);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void WPADControlMotor(int index, int enabled);
+BOOLEAN btsnd_hcic_send_keypress_notif (BD_ADDR bd_addr, UINT8 notif)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void WPADEnableMotor(int enable);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SEND_KEYPRESS_NOTIF)) == NULL)
+        return (FALSE);
 
-extern unsigned int _rumble;
-unsigned int WPADIsMotorEnabled(void);
+    pp = (UINT8 *)(p + 1);
 
-#pragma global_optimizer off
-int WPADSaveConfig(void (*callback)(int));
-#pragma global_optimizer reset
-unsigned int WPADGetLatestIndexInBuf(int index);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SEND_KEYPRESS_NOTIF;
+    p->offset = 0;
 
-void WPADiExcludeButton(void *a);
+    UINT16_TO_STREAM (pp, HCI_SEND_KEYPRESS_NOTIF);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SEND_KEYPRESS_NOTIF);
 
-int WPADIsSpeakerEnabled(int index);
+    BDADDR_TO_STREAM (pp, bd_addr);
+    UINT8_TO_STREAM (pp, notif);
 
-unsigned char WPADGetSpeakerVolume(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma global_optimizer off
-extern unsigned char _speakerVolume;
-void WPADSetSpeakerVolume(unsigned int value);
+/**** end of Simple Pairing Commands ****/
 
-int IsBusyStream(int index);
-int WPADCanSendStreamData(int index);
+#if L2CAP_NON_FLUSHABLE_PB_INCLUDED == TRUE
+BOOLEAN btsnd_hcic_enhanced_flush (UINT16 handle, UINT8 packet_type)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-#pragma global_optimizer reset
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_ENHANCED_FLUSH)) == NULL)
+        return (FALSE);
 
-extern unsigned char _dpdSensitivity;
-unsigned char WPADGetDpdSensitivity(void);
+    pp = (UINT8 *)(p + 1);
 
-int WPADIsDpdEnabled(int index);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_ENHANCED_FLUSH;
+    p->offset = 0;
+    UINT16_TO_STREAM (pp, HCI_ENHANCED_FLUSH);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_ENHANCED_FLUSH);
 
-char *l2cu_find_lcb_by_bd_addr(void *);
-void l2cu_create_conn_after_switch(void *);
-void __dpdCb(int index);
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM  (pp, packet_type);
 
-void WPADiClearQueue(unsigned char *p);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+#endif
 
-#pragma global_optimizer off
-int WPADiHIDParser(void *p, unsigned char *event);
-#pragma global_optimizer reset
-void __a1_3d_data_type(void);
 
-void __a1_unused_report(void);
+BOOLEAN btsnd_hcic_refresh_encryption_key (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void DEBUGPrint(const char *fmt, ...);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
 
-int App_MEMalloc(void *p);
+    pp = (UINT8 *)(p + 1);
 
-void App_MEMfree(int a);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
+    UINT16_TO_STREAM (pp, HCI_REFRESH_ENCRYPTION_KEY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
 
-void SyncFlushCallback(int a);
+    UINT16_TO_STREAM (pp, handle);
 
-void DeleteFlushCallback(int a);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+/*************************
+** End of Lisbon Commands
+**************************/
 
-void ShutFlushCallback(int a);
+#ifdef REVOLUTION
+BOOLEAN btsnd_hcic_read_local_ver (void)
+#else
+BOOLEAN btsnd_hcic_read_local_ver (UINT8 local_controller_id)
+#endif
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void InitFlushCallback(int a);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-extern unsigned char __WUDHandlerStack[];
-extern void SyncHandler(void);
-int SyncHandler0(void *arg0, void *arg1);
+    pp = (UINT8 *)(p + 1);
 
-int WUDiTerminateDevice(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-extern void WUDiRemoveDevice(void *);
-int WUDiDeleteDevice(void);
+    UINT16_TO_STREAM (pp, HCI_READ_LOCAL_VERSION_INFO);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-extern void DeleteAllHandler_80425478(void);
-int DeleteAllHandler0(void *arg0, void *arg1);
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
 
-extern void EnableStackHandler(void);
-int EnableStackHandler0(void *arg0, void *arg1);
+BOOLEAN btsnd_hcic_read_local_supported_cmds (UINT8 local_controller_id)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern void InitHandler(void);
-int InitHandler0(void *arg0, void *arg1);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-extern unsigned int _readNand;
-extern int SCSetBtCmpDevInfoArray(void *);
-void ShutdownHandler(void);
+    pp = (UINT8 *)(p + 1);
 
-extern void ShutdownHandler(void);
-int ShutdownHandler0(void *arg0, void *arg1);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-void WUDRegisterAllocator(int a, int b);
+    UINT16_TO_STREAM (pp, HCI_READ_LOCAL_SUPPORTED_CMDS);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-#pragma dont_inline on
-void WUDGetAllocatedMemSize(void);
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
 
-extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
-int WUDGetStatus(void);
+BOOLEAN btsnd_hcic_read_local_features (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-unsigned char WUDGetBufferStatus(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-#pragma global_optimizer off
-void WUDSetSniffMode(int channel, int size);
-#pragma global_optimizer reset
-int WUDSetSyncSimpleCallback(int value);
+    pp = (UINT8 *)(p + 1);
 
-extern char lbl_804D0D3C[];
-extern char lbl_804D09D4[];
-extern char lbl_804D09E4[];
-extern char lbl_804D0A08[];
-extern void StartSyncDevice(int, int, int, int);
-void WUDStartFastSyncSimple(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-extern const char lbl_804D0D70[];
-extern int _abortSync;
-extern void BTA_DmSearchCancel(void);
-#pragma global_optimizer off
-int WUDCancelSyncDevice(void);
+    UINT16_TO_STREAM (pp, HCI_READ_LOCAL_FEATURES);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-#pragma global_optimizer off
-int WUDStopSyncSimple(void);
-#pragma global_optimizer reset
-void *WUDSetHidRecvCallback(void *callback);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void *WUDSetHidConnCallback(void *callback);
+BOOLEAN btsnd_hcic_read_local_ext_features (UINT8 page_num)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void WUDSetVisibility(unsigned char a, unsigned char b);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_LOCAL_EXT_FEATURES)) == NULL)
+        return (FALSE);
 
-#pragma global_optimizer reset
-void reset_again_cb(void);
+    pp = (UINT8 *)(p + 1);
 
-extern void BTM_DeviceReset(unsigned int);
-extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
-extern void reset_again_cb(void);
-extern unsigned char patch_install[];
-extern unsigned char install_num;
-extern unsigned char patch_num;
-void install_patch_cb(int a);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_LOCAL_EXT_FEATURES;
+    p->offset = 0;
 
-void* WUDiGetDevInfo(void* key);
+    UINT16_TO_STREAM (pp, HCI_READ_LOCAL_EXT_FEATURES);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_LOCAL_EXT_FEATURES);
 
-extern int __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(void*, void*);
-extern const char lbl_804D1074[];
-void* WUDiGetNewDevInfo(void);
+    UINT8_TO_STREAM (pp, page_num);
 
-int WUDIsBusy(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void CleanupCallback(int a);
+#ifdef REVOLUTION
+void btsnd_hcic_read_buffer_size (void *buffer)
+#else
+BOOLEAN btsnd_hcic_read_buffer_size (void)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
 
-extern char lbl_804D14A8[];
-extern char lbl_804D14C4[];
-extern unsigned int _dev_handle_to_bda[];
-void WUDDeviceStatusCallback(unsigned int status);
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+#endif
 
-unsigned int _WUDGetDevAddr(unsigned int index);
+    pp = (UINT8 *)(p + 1);
 
-#pragma global_optimizer off
-int _WUDGetQueuedSize(signed char chan);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-extern unsigned short _dev_handle_notack_num[];
-int _WUDGetNotAckedSize(signed char chan);
+    UINT16_TO_STREAM (pp, HCI_READ_BUFFER_SIZE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-#pragma global_optimizer reset
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-unsigned char _WUDGetLinkNumber(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
 
-#pragma global_optimizer off
-void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
+BOOLEAN btsnd_hcic_read_country_code (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void bta_hh_co_open(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-void bta_hh_co_close(void);
+    pp = (UINT8 *)(p + 1);
 
-#pragma global_optimizer reset
-int bta_dm_co_get_compress_memory(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-void WUD_DEBUGPrint(const char *fmt, ...);
+    UINT16_TO_STREAM (pp, HCI_READ_COUNTRY_CODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-extern unsigned char lbl_805526E8[];
-extern void fn_804293FC(int, void*, int);
-void fn_804293EC(int a);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma fp_contract off
-void fn_8042957C(int index, float x, float y);
-#pragma fp_contract reset
-void fn_8042960C(int i, float a, float b);
+BOOLEAN btsnd_hcic_read_bd_addr (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern unsigned char lbl_80552988[];
-void fn_80429628(int i, float a, float b);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-void fn_80429644(int i, float a, float b);
+    pp = (UINT8 *)(p + 1);
 
-void fn_80429660(int idx, float a, float b);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-#pragma fp_contract off
-void fn_804299E4(unsigned char *self, float *value, float target);
-#pragma fp_contract reset
-extern float lbl_805574C0;
-extern float kp_err_dist_min;
-extern float kp_dist_vv1;
-void fn_8042C2F8(void);
+    UINT16_TO_STREAM (pp, HCI_READ_BD_ADDR);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-#pragma fp_contract reset
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void fn_8042C398(int param_1);
+BOOLEAN btsnd_hcic_read_fail_contact_count (UINT8 local_controller_id, UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void fn_8042C3B4(int i);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
 
-void fn_8042C6A8(int index, int result);
+    pp = (UINT8 *)(p + 1);
 
-int TPLGet(unsigned char* p, unsigned int idx);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
 
-extern float lbl_805574C0, kp_err_dist_min, kp_dist_vv1;
-extern const float lbl_8055F7CC;
-extern const char lbl_80557520[];
-extern const char lbl_804D1B08[];
-extern const char lbl_80557520[8];
-int ARCInitHandle(unsigned int *data, unsigned int *archive);
+    UINT16_TO_STREAM (pp, HCI_READ_FAILED_CONTACT_COUNT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
 
-int ARCFastOpen(unsigned int *archive, int index, unsigned int *entry);
+    UINT16_TO_STREAM (pp, handle);
 
-int ARCGetStartAddrInMem(unsigned int* p);
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
 
-unsigned int ARCGetLength(const unsigned int *words);
+BOOLEAN btsnd_hcic_reset_fail_contact_count (UINT8 local_controller_id, UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-int ARCClose(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
 
-int ARCChangeDir(unsigned char* p);
+    pp = (UINT8 *)(p + 1);
 
-int ARCOpenDir(unsigned char *p, int a2, int *out);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
 
-int ARCReadDir(int* p, int* out);
+    UINT16_TO_STREAM (pp, HCI_RESET_FAILED_CONTACT_COUNT);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
 
-int ARCCloseDir(void);
+    UINT16_TO_STREAM (pp, handle);
 
-int THPInit(void);
+    btu_hcif_send_cmd (local_controller_id,  p);
+    return (TRUE);
+}
 
-void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, float a, float b, float c);
+BOOLEAN btsnd_hcic_get_link_quality (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
 
-extern char __vt__Q210homebutton18GroupAnmController[];
-void __ct__Q210homebutton18GroupAnmControllerFv(void **o);
+    pp = (UINT8 *)(p + 1);
 
-void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
 
-void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
+    UINT16_TO_STREAM (pp, HCI_GET_LINK_QUALITY);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
 
-int isVisible__Q310homebutton3gui9ComponentFv(void);
+    UINT16_TO_STREAM (pp, handle);
 
-extern unsigned char* lbl_80557408;
-extern unsigned char lbl_804C9A9C[];
-unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void onMove__Q310homebutton3gui9ComponentFff(void);
+BOOLEAN btsnd_hcic_read_rssi (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-#pragma global_optimizer off
-void onEvent__Q310homebutton3gui7ManagerFUlUlPv(void *self);
-void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
 
-int getID__Q310homebutton3gui9ComponentFv(char* p);
+    pp = (UINT8 *)(p + 1);
 
-void setPointed__Q310homebutton3gui9ComponentFib(int param_1, int param_2, unsigned char param_3);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
 
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb();
-extern void bta_dm_inq_cmpl_cb();
-void onPoint__Q310homebutton3gui9ComponentFv(void);
+    UINT16_TO_STREAM (pp, HCI_READ_RSSI);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
 
-void offPoint__Q310homebutton3gui9ComponentFv(void);
+    UINT16_TO_STREAM (pp, handle);
 
-void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma optimize_for_size on
-void init__Q310homebutton3gui7ManagerFv(unsigned char *p);
-#pragma optimize_for_size reset
-void init__Q310homebutton3gui9ComponentFv(unsigned char *p);
+BOOLEAN btsnd_hcic_read_loopback_mode (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern void *__nw__FUl(int);
-extern void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, char *obj);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v);
+    pp = (UINT8 *)(p + 1);
 
-void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(unsigned char *p, void *obj);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-unsigned int getComponent__Q310homebutton3gui7ManagerFUl(unsigned char *p, int index);
+    UINT16_TO_STREAM (pp, HCI_READ_LOOPBACK_MODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-unsigned char isTriggerTarger__Q310homebutton3gui9ComponentFv(unsigned char* p);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask, float *position);
+BOOLEAN btsnd_hcic_write_loopback_mode (UINT8 mode)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void calc__Q310homebutton3gui7ManagerFv(unsigned char* self);
-#pragma frame_pointer reset
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-void calc__Q310homebutton3gui9InterfaceFv(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
 
-void draw__Q310homebutton3gui7ManagerFv(unsigned char *p);
+    pp = (UINT8 *)(p + 1);
 
-extern void bta_dm_discover_next_device(void);
-extern unsigned char lbl_804C90A0[];
-void draw__Q310homebutton3gui9InterfaceFv(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
 
-void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg);
-#pragma global_optimizer reset
-#pragma optimize_for_size reset
-void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned char v);
+    UINT16_TO_STREAM (pp, HCI_WRITE_LOOPBACK_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
 
-void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f);
+    UINT8_TO_STREAM (pp, mode);
 
-void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern unsigned int suIDCounter__Q310homebutton3gui11PaneManager;
-void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void *self, unsigned char *arg);
+BOOLEAN btsnd_hcic_enable_test_mode (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void **o, unsigned char *a);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(int a, int b);
+    pp = (UINT8 *)(p + 1);
 
-extern char typeInfo__Q36nw4hbm3lyt4Pane[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-extern unsigned int btm_esco_defaults[];
-void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(int **o, unsigned char *a);
+    UINT16_TO_STREAM (pp, HCI_ENABLE_DEV_UNDER_TEST_MODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-#pragma frame_pointer off
-unsigned int getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(unsigned char *self, unsigned int key);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-#pragma global_optimizer off
-void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg);
-#pragma global_optimizer reset
+BOOLEAN btsnd_hcic_write_afh_channel_assessment_mode (UINT8 mode)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
 
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void *);
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int *);
-int fn_804325FC(void *arg0);
+    pp = (UINT8 *)(p + 1);
 
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void* p);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
 
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int* p);
+    UINT16_TO_STREAM (pp, HCI_WRITE_AFH_ASSESSMENT_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
 
-int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1);
+    UINT8_TO_STREAM  (pp, mode);
 
-void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void create__Q310homebutton3gui9InterfaceFv(void);
+BOOLEAN btsnd_hcic_read_afh_channel_assessment_mode(void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-int update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-void setDraggingButton__Q310homebutton3gui9ComponentFUl(void* self, int value);
+    pp = (UINT8 *)(p + 1);
 
-void onDrag__Q310homebutton3gui9ComponentFff(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-int getPane__Q310homebutton3gui13PaneComponentFv(char *p);
+    UINT16_TO_STREAM (pp, HCI_READ_AFH_ASSESSMENT_MODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-#pragma global_optimizer off
-void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj);
-#pragma global_optimizer reset
-void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(int* p, int v);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void);
+BOOLEAN btsnd_hcic_set_afh_channels (UINT8 first, UINT8 last)
+{
+    BT_HDR *p;
+    UINT8  *pp;
+    UINT8  channels[10] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x7F};
+    int    i;
 
-void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(void *self, void *arg);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SET_AFH_CHANNELS)) == NULL)
+        return (FALSE);
 
-void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void);
+    pp = (UINT8 *)(p + 1);
 
-#pragma global_optimizer off
-unsigned char *__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk(unsigned char *self, int index, int value);
-#pragma global_optimizer reset
-void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SET_AFH_CHANNELS;
+    p->offset = 0;
 
-void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p);
+    UINT16_TO_STREAM (pp, HCI_SET_AFH_CHANNELS);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SET_AFH_CHANNELS);
 
-void connect__Q210homebutton10ControllerFv(void *self);
+    /* Just make sure that caller did not exceed 79 Bluetooth channels */
+    if ((first <= last) && (last <= 78))
+    {
+        for (i = first; i <= last; i++)
+        {
+            int byte_offset = i / 8;
+            int bit_offset  = i % 8;
+            channels[byte_offset] &= ~(1 << bit_offset);
+        }
+    }
+    for (i = 0; i < 10; i++)
+        *pp++ = channels[i];
 
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void disconnect__Q210homebutton10ControllerFv(void);
+BOOLEAN btsnd_hcic_set_afh_host_channel_class (UINT8 *p_afhchannelmap)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+    int    i;
 
-void setSpeakerVol__Q210homebutton10ControllerFf(void* p, float f);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_SET_AFH_CHANNELS)) == NULL)
+        return (FALSE);
 
-void InitAxSound__10homebuttonFPCvPvUl(void *, int, int);
-void wpadConnectCallback__Q210homebutton10ControllerFll(void);
-void wpadExtensionCallback__Q210homebutton10ControllerFll(void);
-extern const float lbl_804959D8;
-void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
-long long OSGetTime(void);
-void playSound__Q210homebutton10ControllerFi(unsigned char *self, int value);
+    pp = (UINT8 *)(p + 1);
 
-extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
-extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-int isPlayingSoundId__Q210homebutton10ControllerCFi(int *self, int arg);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_SET_AFH_CHANNELS;
+    p->offset = 0;
 
-void initSound__Q210homebutton10ControllerFv(unsigned char* p);
+    UINT16_TO_STREAM (pp, HCI_SET_AFH_CHANNELS);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_SET_AFH_CHANNELS);
 
-extern int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-void isPlayReady__Q210homebutton10ControllerCFv(void *self);
+    /* Copy and convert */
+    for (i = 0; i < 10; i++)
+        *pp++ = p_afhchannelmap[9-i];
 
-void getController__Q210homebutton10ControllerFv(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-void startMotor__Q210homebutton10ControllerFv(char *p);
+BOOLEAN btsnd_hcic_read_afh_channel_map (UINT16 handle)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-#pragma global_optimizer off
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *p);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_CMD_HANDLE)) == NULL)
+        return (FALSE);
 
-int getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(int *self, int arg);
-#pragma optimize_for_size reset
+    pp = (UINT8 *)(p + 1);
 
-#pragma global_optimizer reset
-void ControllerCallback__Q210homebutton10ControllerFll(int i, int status);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_CMD_HANDLE;
+    p->offset = 0;
 
-int getBatteryFlag__Q210homebutton10ControllerCFv(int* p);
+    UINT16_TO_STREAM (pp, HCI_READ_AFH_CH_MAP);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_CMD_HANDLE);
 
-void clrBatteryFlag__Q210homebutton10ControllerFv(int* p);
+    UINT16_TO_STREAM (pp, handle);
 
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-void ClearPcm__Q210homebutton9RemoteSpkFv(int *p);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern void UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-extern unsigned int OS_BUS_CLOCK;
-void Start__Q210homebutton9RemoteSpkFv(unsigned char *p, int arg);
+BOOLEAN btsnd_hcic_read_clock (UINT16 handle, UINT8 which_clock)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void Stop__Q210homebutton9RemoteSpkFv(unsigned char *p);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CLOCK)) == NULL)
+        return (FALSE);
 
-extern void OSGetAlarmUserData(void);
-extern void SpeakerOnCallback__Q210homebutton9RemoteSpkFll(int, int);
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern void WPADControlSpeaker(void *, int, void (*)(void));
-void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
+    pp = (UINT8 *)(p + 1);
 
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CLOCK;
+    p->offset = 0;
 
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i);
+    UINT16_TO_STREAM (pp, HCI_READ_CLOCK);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_READ_CLOCK);
 
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *self, int index, int value);
+    UINT16_TO_STREAM (pp, handle);
+    UINT8_TO_STREAM  (pp, which_clock);
 
-int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern char *lbl_80554198;
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern char __vt__Q210homebutton9RemoteSpk[];
-extern void OSSendMessage(void *, int, int);
-extern int ARCInitHandle(unsigned int *, unsigned int *);
-void fn_80433DB8(void);
+BOOLEAN btsnd_hcic_read_inqscan_type(void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-extern int BTM_IsDeviceUp(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-void AxSoundMain__10homebuttonFv(void);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-extern void HBMMIXSetSoundMode(void (*callback)(void));
-void SetSoundMode__10homebuttonFUl(void (*cb)(void));
+    pp = (UINT8 *)(p + 1);
 
-int MEMAllocFromAllocator(void *, int);
-int MEMAllocFromAllocator(void *p, int value);
-int HBMAllocMem__FUl(int value);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-void HBMInit(void);
+    UINT16_TO_STREAM (pp, HCI_READ_INQSCAN_TYPE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-void HBMCalc(void *p);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-void draw__Q210homebutton10HomeButtonFv(void);
-void HBMDraw(void);
-int getSelectBtnNum__Q210homebutton10HomeButtonFv();
-void HBMGetSelectBtnNum(void);
+#ifdef REVOLUTION
+void btsnd_hcic_write_inqscan_type (void *buffer, UINT8 type)
+#else
+BOOLEAN btsnd_hcic_write_inqscan_type (UINT8 type)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
 
-extern void* setAdjustFlag__Q210homebutton10HomeButtonFi(void* self, void* id);
-void HBMSetAdjustFlag(void* arg0);
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+#endif
 
-void startBlackOut__Q210homebutton10HomeButtonFv(void);
-void HBMStartBlackOut(void);
+    pp = (UINT8 *)(p + 1);
 
-unsigned char HBMIsReassignedControllers(void);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
 
-void HBMSetBlackOutColor(unsigned char a, unsigned char b, unsigned char c);
+    UINT16_TO_STREAM (pp, HCI_WRITE_INQSCAN_TYPE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
 
-void HBMCreateSound(void *self, int a, int b);
+    UINT8_TO_STREAM  (pp, type);
 
-void update_sound__Q210homebutton10HomeButtonFv();
-void HBMUpdateSound(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
 
-void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag);
+BOOLEAN btsnd_hcic_read_inquiry_mode (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(void* a);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
+    pp = (UINT8 *)(p + 1);
 
-void set_text__Q210homebutton10HomeButtonFv(unsigned char *p);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-void OSGetAlarmUserData(void);
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *);
-void fn_804382BC(void);
+    UINT16_TO_STREAM (pp, HCI_READ_INQUIRY_MODE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-extern void OSSetAlarmUserData(void *, int);
-extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
-extern void WPADStartFastSimpleSync(void);
-extern void WPADStopSimpleSync(void);
-#pragma opt_common_subs off
-void fn_804382E0(void *alarm, void *context);
-#pragma opt_common_subs reset
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void fn_804383AC(int a);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-int getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(unsigned char *p, const char *record);
+#ifdef REVOLUTION
+void btsnd_hcic_write_inquiry_mode (void *buffer, UINT8 mode)
+#else
+BOOLEAN btsnd_hcic_write_inquiry_mode (UINT8 mode)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
 
-int getSelectBtnNum__Q210homebutton10HomeButtonFv(void* self);
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+#endif
 
-void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(void *, int, unsigned int *);
-void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(void **self, int unused, int event, unsigned int *flags);
+    pp = (UINT8 *)(p + 1);
 
-void setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(unsigned char* p, unsigned char a, unsigned char b, unsigned char c);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
 
-void update_sound__Q210homebutton10HomeButtonFv(unsigned char* p);
+    UINT16_TO_STREAM (pp, HCI_WRITE_INQUIRY_MODE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
 
-unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self);
+    UINT8_TO_STREAM  (pp, mode);
 
-extern float lbl_80495D90[];
-extern unsigned char __vt__Q36nw4hbm3lyt18AnimTransformBasic[];
-#pragma global_optimizer off
-void __ct__Q36nw4hbm3lyt18AnimTransformBasicFv(unsigned char* p);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
 
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-int *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(int *self, int flag);
+BOOLEAN btsnd_hcic_read_pagescan_type (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
 
-void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material(char *self, char *arg);
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
 
-#pragma global_optimizer reset
-void *fn_8043D68C(unsigned char *p, unsigned int key);
+    pp = (UINT8 *)(p + 1);
 
-int strcasecmp(const signed char *left, const signed char *right);
-int ARCChangeDir(unsigned char *p);
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-int ARCReadDir(int *p, int *out);
-int ARCCloseDir(void);
-extern unsigned char lbl_804D2FD0[];
-extern unsigned char lbl_804D2FD4[];
-int fn_8043D6C0(unsigned char *self, int id);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
 
-void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(int *self);
+    UINT16_TO_STREAM (pp, HCI_READ_PAGESCAN_TYPE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
 
-#pragma global_optimizer off
-int Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(char *self, unsigned int *handle, const char *name);
-#pragma global_optimizer reset
-extern void fn_8043D79C(void*, void*, int, int, int);
-void GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl(unsigned char* self, int a, int b, int c);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
 
-extern int strcmp(const char *, const char *);
-int GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc(char *self, char *name);
+#ifdef REVOLUTION
+void btsnd_hcic_write_pagescan_type (void *buffer, UINT8 type)
+#else
+BOOLEAN btsnd_hcic_write_pagescan_type (UINT8 type)
+#endif
+{
+#ifdef REVOLUTION
+    BT_HDR *p = (BT_HDR *)buffer;
+#else
+    BT_HDR *p;
+#endif
+    UINT8 *pp;
 
-extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
-extern char __vt__Q36nw4hbm3lyt8Bounding[];
-void* __ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet(void** p);
+#ifndef REVOLUTION
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_WRITE_PARAM1)) == NULL)
+        return (FALSE);
+#endif
 
-extern void __dt__Q36nw4hbm3lyt4PaneFv(void *p, int flag);
-extern void __dl__FPv(void *p);
-void *__dt__Q36nw4hbm3lyt8BoundingFv(void *p, int flag);
+    pp = (UINT8 *)(p + 1);
 
-extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
-extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
-void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(void ***self, char *other);
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_WRITE_PARAM1;
+    p->offset = 0;
 
-void *__dt__Q36nw4hbm2ut5ColorFv(void *self, int deleting);
+    UINT16_TO_STREAM (pp, HCI_WRITE_PAGESCAN_TYPE);
+    UINT8_TO_STREAM  (pp, HCIC_PARAM_SIZE_WRITE_PARAM1);
 
-extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv(void);
+    UINT8_TO_STREAM  (pp, type);
 
-char* nandGetHomeDir(void);
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+#ifndef REVOLUTION
+    return (TRUE);
+#endif
+}
 
-extern void wcsncpy(unsigned short *, const unsigned short *, int);
-extern int wcscmp(const unsigned short *, const unsigned short *);
-extern unsigned short lbl_805572A4[];
-extern unsigned char lbl_805572A0[];
-void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
+/* Must have room to store BT_HDR + max VSC length + callback pointer */
+#if !defined (LMP_TEST) && (HCI_CMD_POOL_BUF_SIZE < 268)
+#error "HCI_CMD_POOL_BUF_SIZE must be larger than 268"
+#endif
 
-#pragma pop
-// --- auto/text_8042C858.c
-typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
-typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
-    unsigned int unk4;
-    unsigned int unk8;
-    unsigned int unkC;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    float unk1C;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-} WUEntry_8042C858;
-extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
-extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+#ifdef REVOLUTION
+void btsnd_hcic_vendor_spec_cmd (void *buffer, UINT16 opcode, UINT8 len,
+                                 UINT8 *p_data)
+#else
+void btsnd_hcic_vendor_spec_cmd (void *buffer, UINT16 opcode, UINT8 len,
+                                 UINT8 *p_data, void *p_cmd_cplt_cback)
+#endif
+{
+    BT_HDR *p = (BT_HDR *)buffer;
+    UINT8 *pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + len;
+#ifdef REVOLUTION
+    p->offset = 0;
+#else
+    p->offset = sizeof(void *);
+
+    *((void **)pp) = p_cmd_cplt_cback;  /* Store command complete callback in buffer */
+    pp += sizeof(void *);               /* Skip over callback pointer */
+#endif
+
+    UINT16_TO_STREAM (pp, HCI_GRP_VENDOR_SPECIFIC | opcode);
+    UINT8_TO_STREAM  (pp, len);
+    ARRAY_TO_STREAM  (pp, p_data, len);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+}
+
+void btsnd_hcic_data (BT_HDR *p_buf, UINT16 len, UINT16 handle, UINT8 boundary, UINT8 broadcast)
+{
+    UINT8   *p;
+
+    /* Higher layer should have left 4 bytes for us to fill the header */
+    p_buf->offset -= 4;
+    p_buf->len    += 4;
+
+    /* Find the pointer to the beginning of the data */
+    p = (UINT8 *)(p_buf + 1) + p_buf->offset;
+
+    UINT16_TO_STREAM (p, handle | ((boundary & 3) << 12) | ((broadcast & 3) << 14));
+    UINT16_TO_STREAM (p, len);
+
+    HCI_ACL_DATA_TO_LOWER (p_buf);
+}
+
+BOOLEAN btsnd_hcic_nop (void)
+{
+    BT_HDR *p;
+    UINT8 *pp;
+
+    if ((p = HCI_GET_CMD_BUF(HCIC_PARAM_SIZE_READ_CMD)) == NULL)
+        return (FALSE);
+
+    pp = (UINT8 *)(p + 1);
+
+    p->len    = HCIC_PREAMBLE_SIZE + HCIC_PARAM_SIZE_READ_CMD;
+    p->offset = 0;
+
+    UINT16_TO_STREAM (pp, HCI_COMMAND_NONE);
+    UINT8_TO_STREAM  (pp,  HCIC_PARAM_SIZE_READ_CMD);
+
+    btu_hcif_send_cmd (LOCAL_BR_EDR_CONTROLLER_ID,  p);
+    return (TRUE);
+}
+

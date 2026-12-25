@@ -54504,6 +54504,10 @@ RVL_SDK/bte/rvl/gki_ppc.c:
 
 RVL_SDK/bte/hcisu_h2.c:
 	.text       start:0x803E9B54 end:0x803EA1F0
+	.rodata     start:0x80495430 end:0x80495448
+	.data       start:0x804C8FD8 end:0x804C9048
+	.bss        start:0x80540E80 end:0x80540EC0
+	.sdata2     start:0x8055F6F8 end:0x8055F708
 
 RVL_SDK/bte/uusb_ppc.c:
 	.text       start:0x803EA1F0 end:0x803EADF4
@@ -54517,12 +54521,20 @@ RVL_SDK/bte/bte_init.c:
 
 RVL_SDK/bte/bte_logmsg.c:
 	.text       start:0x803EAED8 end:0x803EB03C
+	.bss        start:0x80542F20 end:0x805436F0
+	.sdata      start:0x80557418 end:0x80557420
 
 RVL_SDK/bte/bte_main.c:
 	.text       start:0x803EB03C end:0x803EB194
+	.bss        start:0x80543700 end:0x80544730
+	.sdata      start:0x80557420 end:0x80557428
+	.sbss       start:0x80558380 end:0x80558388
 
 RVL_SDK/bte/btu_task1.c:
 	.text       start:0x803EB194 end:0x803EB5E4
+	.bss        start:0x80544730 end:0x805447B8
+	.sdata      start:0x80557428 end:0x80557430
+	.sbss       start:0x80558388 end:0x80558390
 
 RVL_SDK/bte/bd.c:
 	.text       start:0x803EB5E4 end:0x803EB6B8
@@ -54532,6 +54544,9 @@ RVL_SDK/bte/bta_sys_conn.c:
 
 RVL_SDK/bte/bta_sys_main.c:
 	.text       start:0x803EB90C end:0x803EBB50
+	.data       start:0x804C9048 end:0x804C9080
+	.bss        start:0x805447B8 end:0x80544848
+	.sbss       start:0x80558390 end:0x80558398
 
 RVL_SDK/bte/ptim.c:
 	.text       start:0x803EBB50 end:0x803EBD30
@@ -54544,6 +54559,7 @@ RVL_SDK/bte/bta_dm_act.c:
 
 RVL_SDK/bte/bta_dm_api.c:
 	.text       start:0x803EE0B0 end:0x803EE51C
+	.sdata2     start:0x8055F718 end:0x8055F728
 
 RVL_SDK/bte/bta_dm_main.c:
 	.text       start:0x803EE51C end:0x803EE67C
@@ -54552,33 +54568,45 @@ RVL_SDK/bte/bta_dm_main.c:
 
 RVL_SDK/bte/bta_dm_pm.c:
 	.text       start:0x803EE67C end:0x803EF098
+	.data       start:0x804C91C0 end:0x804C9210
+	.bss        start:0x805449F8 end:0x80544A28
 
 RVL_SDK/bte/bta_hh_act.c:
 	.text       start:0x803EF098 end:0x803F07E0
 
 RVL_SDK/bte/bta_hh_api.c:
 	.text       start:0x803F07E0 end:0x803F0BB0
+	.data       start:0x804C9708 end:0x804C9738
+	.sdata2     start:0x8055F728 end:0x8055F730
 
 RVL_SDK/bte/bta_hh_main.c:
 	.text       start:0x803F0BB0 end:0x803F1104
 
 RVL_SDK/bte/bta_hh_utils.c:
 	.text       start:0x803F1104 end:0x803F14B0
+	.data       start:0x804C9A18 end:0x804C9CD8
+	.sbss2      start:0x8055F930 end:0x8055F936
 
 RVL_SDK/bte/btm_acl.c:
 	.text       start:0x803F14B0 end:0x803F31F4
+	.data       start:0x804C9CD8 end:0x804CA0F8
 
 RVL_SDK/bte/btm_dev.c:
 	.text       start:0x803F31F4 end:0x803F38C0
 
 RVL_SDK/bte/btm_devctl.c:
 	.text       start:0x803F38C0 end:0x803F5248
+	.data       start:0x804CA0F8 end:0x804CA358
+	.sdata      start:0x80557438 end:0x80557450
 
 RVL_SDK/bte/stack/btm/btm_inq.c:
 	.text       start:0x803F5248 end:0x803F6E14
+	.data       start:0x804CA358 end:0x804CA568
+	.sdata2     start:0x8055F730 end:0x8055F738
 
 RVL_SDK/bte/btm_main.c:
 	.text       start:0x803F6E14 end:0x803F6E70
+	.bss        start:0x80544C58 end:0x80547420
 
 RVL_SDK/bte/stack/btm/btm_pm.c:
 	.text       start:0x803F6E70 end:0x803F7B04
@@ -54593,18 +54621,23 @@ RVL_SDK/bte/btm_sco.c:
 
 RVL_SDK/bte/btm_sec.c:
 	.text       start:0x803F893C end:0x803FB900
+	.data       start:0x804CA8A8 end:0x804CB2B8
+	.sdata2     start:0x8055F740 end:0x8055F748
 
 RVL_SDK/bte/btu_hcif.c:
 	.text       start:0x803FB900 end:0x803FCB5C
+	.data       start:0x804CB2B8 end:0x804CB348
 
 RVL_SDK/bte/btu_init.c:
 	.text       start:0x803FCB5C end:0x803FCBD4
+	.sdata2     start:0x8055F748 end:0x8055F750
 
 RVL_SDK/bte/wbt_ext.c:
 	.text       start:0x803FCBD4 end:0x803FCCB4
 
 RVL_SDK/bte/stack/gap/gap_api.c:
 	.text       start:0x803FCCB4 end:0x803FCD14
+	.bss        start:0x80547420 end:0x805477D0
 
 RVL_SDK/bte/gap_conn.c:
 	.text       start:0x803FCD14 end:0x803FD850
@@ -54616,17 +54649,15 @@ RVL_SDK/bte/gap_utils.c:
 
 RVL_SDK/bte/hcicmds.c:
 	.text       start:0x803FDE6C end:0x80400588
+	.rodata     start:0x80495760 end:0x80495770
 
 RVL_SDK/bte/stack/hid/hidd_api.c:
 	.text       start:0x80400588 end:0x804005F0
+	.bss        start:0x805477D0 end:0x80547918
 
 RVL_SDK/bte/hidd_conn.c:
-	.text       start:0x804005F0 end:0x804006B0
-	.data       start:0x804CB708 end:0x804CB738
-
-RVL_SDK/bte/stack/hid/hidd_mgmt.c:
-	.text       start:0x804006B0 end:0x80400778
-	.data       start:0x804CB738 end:0x804CB758
+	.text       start:0x804005F0 end:0x80400778
+	.data       start:0x804CB708 end:0x804CB758
 
 RVL_SDK/bte/stack/hid/hidd_pm.c:
 	.text       start:0x80400778 end:0x80400AF4
@@ -54641,6 +54672,7 @@ RVL_SDK/bte/hidh_conn.c:
 
 RVL_SDK/bte/l2c_api.c:
 	.text       start:0x804038B4 end:0x80404480
+	.data       start:0x804CBC58 end:0x804CC3E8
 
 RVL_SDK/bte/l2c_csm.c:
 	.text       start:0x80404480 end:0x8040595C
@@ -54665,6 +54697,7 @@ RVL_SDK/bte/port_api.c:
 
 RVL_SDK/bte/port_rfc.c:
 	.text       start:0x80409A2C end:0x8040AE28
+	.data       start:0x804CD278 end:0x804CD5A8
 
 RVL_SDK/bte/port_utils.c:
 	.text       start:0x8040AE28 end:0x8040B400
@@ -54693,6 +54726,8 @@ RVL_SDK/bte/rfc_ts_frames.c:
 
 RVL_SDK/bte/rfc_utils.c:
 	.text       start:0x8040F68C end:0x8040FE6C
+	.rodata     start:0x80495798 end:0x80495898
+	.data       start:0x804CDEE8 end:0x804CDF78
 
 RVL_SDK/bte/sdp_api.c:
 	.text       start:0x8040FE6C end:0x80410CD4
@@ -54708,6 +54743,8 @@ RVL_SDK/bte/sdp_discovery.c:
 
 RVL_SDK/bte/sdp_main.c:
 	.text       start:0x80412C18 end:0x80413784
+	.data       start:0x804CE1C0 end:0x804CE520
+	.bss        start:0x80548920 end:0x8054CF54
 
 RVL_SDK/bte/sdp_server.c:
 	.text       start:0x80413784 end:0x80414494
@@ -54715,6 +54752,8 @@ RVL_SDK/bte/sdp_server.c:
 
 RVL_SDK/bte/sdp_utils.c:
 	.text       start:0x80414494 end:0x804154D4
+	.rodata     start:0x80495898 end:0x804958A8
+	.data       start:0x804CE560 end:0x804CE658
 
 RVL_SDK/usb/usb.c:
 	.text       start:0x804154D4 end:0x80416600

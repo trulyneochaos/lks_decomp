@@ -1,10 +1,3 @@
-#include <bd.h>
-
-/* Original source:
- * bluedroid <android.googlesource.com/platform/external/bluetooth/bluedroid>
- * bta/sys/bd.c
- */
-
 /******************************************************************************
  *
  *  Copyright (C) 2003-2012 Broadcom Corporation
@@ -23,56 +16,97 @@
  *
  ******************************************************************************/
 
-/* Includes changes by muff1n1634 */
+/******************************************************************************
+ *
+ *  BD address services.
+ *
+ ******************************************************************************/
+
+#include "data_types.h"
+#include "bd.h"
+
+/*****************************************************************************
+**  Constants
+*****************************************************************************/
+
+/* global constant for "any" bd addr */
+const BD_ADDR bd_addr_any = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+const BD_ADDR bd_addr_null= {0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+/*****************************************************************************
+**  Functions
+*****************************************************************************/
 
 /*******************************************************************************
- * headers
- */
+**
+** Function         bdcpy
+**
+** Description      Copy bd addr b to a.
+**
+**
+** Returns          void
+**
+*******************************************************************************/
+void bdcpy(BD_ADDR a, const BD_ADDR b)
+{
+    int i;
 
-#include <bt_types.h>
+    for (i = BD_ADDR_LEN; i != 0; i--)
+    {
+        *a++ = *b++;
+    }
+}
 
 /*******************************************************************************
- * variables
- */
+**
+** Function         bdcmp
+**
+** Description      Compare bd addr b to a.
+**
+**
+** Returns          Zero if b==a, nonzero otherwise (like memcmp).
+**
+*******************************************************************************/
+int bdcmp(const BD_ADDR a, const BD_ADDR b)
+{
+    int i;
 
-// .sdata2
-BD_ADDR const bd_addr_any = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-
-// .sbss2
-BD_ADDR const bd_addr_null = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    for (i = BD_ADDR_LEN; i != 0; i--)
+    {
+        if (*a++ != *b++)
+        {
+            return -1;
+        }
+    }
+    return 0;
+}
 
 /*******************************************************************************
- * functions
- */
-
-void bdcpy(BD_ADDR a, BD_ADDR const b)
+**
+** Function         bdcmpany
+**
+** Description      Compare bd addr to "any" bd addr.
+**
+**
+** Returns          Zero if a equals bd_addr_any.
+**
+*******************************************************************************/
+int bdcmpany(const BD_ADDR a)
 {
-	int i;
-
-	for (i = BD_ADDR_LEN; i != 0; --i)
-		*a++ = *b++;
+    return bdcmp(a, bd_addr_any);
 }
 
-int bdcmp(BD_ADDR const a, BD_ADDR const b)
-{
-	int i;
-
-	for (i = BD_ADDR_LEN; i != 0; i--)
-	{
-		if (*a++ != *b++)
-			return -1;
-	}
-
-	return 0;
-}
-
-int bdcmpany(BD_ADDR const a)
-{
-	return bdcmp(a, bd_addr_any);
-}
-
+/*******************************************************************************
+**
+** Function         bdsetany
+**
+** Description      Set bd addr to "any" bd addr.
+**
+**
+** Returns          void
+**
+*******************************************************************************/
 void bdsetany(BD_ADDR a)
 {
-	bdcpy(a, bd_addr_any);
+    bdcpy(a, bd_addr_any);
 }
-

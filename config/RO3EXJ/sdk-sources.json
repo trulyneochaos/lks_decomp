@@ -1,6 +1,6 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 204,
+ "sources": 225,
  "objects": 197,
  "units": [
   {
@@ -1710,107 +1710,143 @@
   },
   {
    "unit": "RVL_SDK/bte/bd.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/bd.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/sys/bd.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bd.h",
-    "lib/include/bt_types.h",
-    "lib/include/data_types.h",
-    "lib/include/stdint.h",
     "src/RVL_SDK/bte/bd.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "1 functions newly 100%, 2 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/bta_dm_api.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/dm/bta_dm_api.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/bta_dm_api.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "RVL_SDK/bte/bta_dm_main.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/bta_dm_main.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/dm/bta_dm_main.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_types.h",
-    "lib/include/bta_api.h",
-    "lib/include/bta_dm_int.h",
-    "lib/include/bta_sys.h",
-    "lib/include/btm_api.h",
-    "lib/include/data_types.h",
-    "lib/include/decomp.h",
-    "lib/include/decomp/decomp.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/macros.h",
-    "lib/include/revolution/BTE/bta/include/bta_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stdint.h",
-    "lib/include/uipc_msg.h",
     "src/RVL_SDK/bte/bta_dm_main.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/bta_sys_conn.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/bta_sys_conn.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "unit": "RVL_SDK/bte/bta_dm_pm.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/dm/bta_dm_pm.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_types.h",
-    "lib/include/bta_sys.h",
-    "lib/include/bta_sys_int.h",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/ptim.h",
-    "lib/include/stdint.h",
+    "src/RVL_SDK/bte/bta_dm_pm.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/bta_hh_api.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/hh/bta_hh_api.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/bta_hh_api.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/bta_hh_utils.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/hh/bta_hh_utils.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/bta_hh_utils.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/bta_sys_conn.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/sys/bta_sys_conn.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/bta_sys_conn.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/bte_hcisu.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/bte_hcisu.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "unit": "RVL_SDK/bte/bta_sys_main.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/sys/bta_sys_main.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_types.h",
-    "lib/include/bte.h",
-    "lib/include/btu.h",
-    "lib/include/data_types.h",
-    "lib/include/decomp.h",
-    "lib/include/decomp/decomp.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hci.h",
-    "lib/include/macros.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bte.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/stdint.h",
+    "src/RVL_SDK/bte/bta_sys_main.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/bte_hcisu.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/main/bte_hcisu.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/bte_hcisu.c"
    ],
    "status": "Matching",
@@ -1818,70 +1854,112 @@
   },
   {
    "unit": "RVL_SDK/bte/bte_init.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/bte_init.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/main/bte_init.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_types.h",
-    "lib/include/bte.h",
-    "lib/include/btm_api.h",
-    "lib/include/data_types.h",
-    "lib/include/gap_api.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hidd_api.h",
-    "lib/include/hiddefs.h",
-    "lib/include/hidh_api.h",
-    "lib/include/port_api.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bte.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stdint.h",
     "src/RVL_SDK/bte/bte_init.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/btm_dev.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/btm_dev.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "unit": "RVL_SDK/bte/bte_logmsg.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/main/bte_logmsg.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
+    "src/RVL_SDK/bte/bte_logmsg.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/bte_main.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/main/bte_main.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/bte_main.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/btm_acl.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btm/btm_acl.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/btm_acl.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/btm_dev.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btm/btm_dev.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/btm_dev.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/btm_devctl.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btm/btm_devctl.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/btm_devctl.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/btm_main.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btm/btm_main.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/btm_main.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
@@ -1903,81 +1981,80 @@
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/btu_init.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/btu_init.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "unit": "RVL_SDK/bte/btm_sec.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btm/btm_sec.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2c_int.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/sdp_int.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
+    "src/RVL_SDK/bte/btm_sec.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/btu_hcif.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btu/btu_hcif.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/btu_hcif.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/btu_init.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btu/btu_init.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/btu_init.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "1 functions newly 100%, 2 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/btu_task1.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btu/btu_task.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/btu_task1.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "RVL_SDK/bte/gap_conn.c",
-   "repo_url": "https://github.com/TheSoraHD/TheLastStoryDecomp",
-   "commit": "0a5252afbccf9d127fd4a2e9ed64240ed2f10d19",
-   "ref_source": "libs/smg2/src/RVL_SDK/bte/gap_conn.c",
-   "ref_version": "SLSP01",
-   "ref_build": "TheLastStoryDecomp-SLSP01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/gap/gap_conn.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a5.2",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gap_api.h",
-    "lib/include/gap_int.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/gap_conn.c"
    ],
    "status": "Matching",
@@ -1985,23 +2062,15 @@
   },
   {
    "unit": "RVL_SDK/bte/gki_buffer.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/gki_buffer.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/gki/common/gki_buffer.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_common.h",
-    "lib/include/gki_int.h",
-    "lib/include/gki_target.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
     "src/RVL_SDK/bte/gki_buffer.c"
    ],
    "status": "Matching",
@@ -2009,64 +2078,63 @@
   },
   {
    "unit": "RVL_SDK/bte/gki_time.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/gki_time.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/gki/common/gki_time.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_common.h",
-    "lib/include/gki_int.h",
-    "lib/include/gki_target.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
     "src/RVL_SDK/bte/gki_time.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/hidd_conn.c",
-   "repo_url": "https://github.com/TheSoraHD/TheLastStoryDecomp",
-   "commit": "0a5252afbccf9d127fd4a2e9ed64240ed2f10d19",
-   "ref_source": "libs/smg2/src/RVL_SDK/bte/hidd_conn.c",
-   "ref_version": "SLSP01",
-   "ref_build": "TheLastStoryDecomp-SLSP01",
+   "unit": "RVL_SDK/bte/hcicmds.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/hcic/hcicmds.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a5.2",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hid_conn.h",
-    "lib/include/hidd_api.h",
-    "lib/include/hidd_int.h",
-    "lib/include/hiddefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
+    "src/RVL_SDK/bte/hcicmds.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/hcisu_h2.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/hci/src/hcisu_h2.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/hcisu_h2.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/hidd_conn.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/hid/hidd_conn.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/hidd_conn.c"
    ],
    "status": "Matching",
@@ -2074,77 +2142,47 @@
   },
   {
    "unit": "RVL_SDK/bte/hidh_api.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/hidh_api.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/hid/hidh_api.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hid_conn.h",
-    "lib/include/hiddefs.h",
-    "lib/include/hidh_api.h",
-    "lib/include/hidh_int.h",
-    "lib/include/l2c_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/sdp_api.h",
-    "lib/include/sdpdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/hidh_api.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "6 functions newly 100%, 9 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/l2c_api.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/l2cap/l2c_api.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/l2c_api.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "RVL_SDK/bte/l2c_csm.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/l2c_csm.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/l2cap/l2c_csm.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/btu.h",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2c_int.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
     "src/RVL_SDK/bte/l2c_csm.c"
    ],
    "status": "Matching",
@@ -2152,39 +2190,15 @@
   },
   {
    "unit": "RVL_SDK/bte/l2c_link.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/l2c_link.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/l2cap/l2c_link.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hcimsgs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2c_int.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/l2c_link.c"
    ],
    "status": "Matching",
@@ -2192,40 +2206,15 @@
   },
   {
    "unit": "RVL_SDK/bte/l2c_main.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/l2c_main.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/l2cap/l2c_main.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hcimsgs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2c_int.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/l2c_main.c"
    ],
    "status": "Matching",
@@ -2233,40 +2222,15 @@
   },
   {
    "unit": "RVL_SDK/bte/l2c_utils.c",
-   "repo_url": "https://github.com/TheSoraHD/TheLastStoryDecomp",
-   "commit": "0a5252afbccf9d127fd4a2e9ed64240ed2f10d19",
-   "ref_source": "libs/smg2/src/RVL_SDK/bte/l2c_utils.c",
-   "ref_version": "SLSP01",
-   "ref_build": "TheLastStoryDecomp-SLSP01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/l2cap/l2c_utils.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a5.2",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hcimsgs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2c_int.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/l2c_utils.c"
    ],
    "status": "Matching",
@@ -2274,73 +2238,47 @@
   },
   {
    "unit": "RVL_SDK/bte/port_api.c",
-   "repo_url": "https://github.com/lemiur/gormiti-decomp.git",
-   "commit": "8acf41c736adf6703e401768323b4ae861cc7406",
-   "ref_source": "src/revolution/bte/port_api.c",
-   "ref_version": "GORMITI",
-   "ref_build": "gormiti-decomp-GORMITI",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/port_api.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/revolution/BTE/bt_target.h",
-    "lib/include/revolution/BTE/bt_trace.h",
-    "lib/include/revolution/BTE/bt_types.h",
-    "lib/include/revolution/BTE/bte.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
-    "lib/include/revolution/BTE/gki_target.h",
-    "lib/include/revolution/BTE/hci.h",
-    "lib/include/revolution/BTE/l2c_api.h",
-    "lib/include/revolution/BTE/port_api.h",
-    "lib/include/revolution/BTE/port_int.h",
-    "lib/include/revolution/BTE/profiles_api.h",
-    "lib/include/revolution/BTE/rfc_int.h",
-    "lib/include/revolution/BTE/rfcdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/port_api.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/port_utils.c",
-   "repo_url": "https://github.com/Cenzo239/radiant-dawn-decomp.git",
-   "commit": "d3cba40c26ce9a5ba832b9ad6c4732a0e5750395",
-   "ref_source": "lib/petari/src/RVL_SDK/bte/port_utils.c",
-   "ref_version": "RFEE01",
-   "ref_build": "radiant-dawn-decomp-RFEE01",
+   "unit": "RVL_SDK/bte/port_rfc.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/port_rfc.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a5.2",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/port_api.h",
-    "lib/include/port_int.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfc_int.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
+    "src/RVL_SDK/bte/port_rfc.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/port_utils.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/port_utils.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/port_utils.c"
    ],
    "status": "Matching",
@@ -2348,24 +2286,15 @@
   },
   {
    "unit": "RVL_SDK/bte/ptim.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/ptim.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/sys/ptim.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_types.h",
-    "lib/include/bta_sys.h",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/ptim.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
     "src/RVL_SDK/bte/ptim.c"
    ],
    "status": "Matching",
@@ -2373,72 +2302,31 @@
   },
   {
    "unit": "RVL_SDK/bte/rfc_l2cap_if.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/rfc_l2cap_if.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/rfc_l2cap_if.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/port_api.h",
-    "lib/include/port_int.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/rfc_int.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
     "src/RVL_SDK/bte/rfc_l2cap_if.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "1 functions newly 100%, 4 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "RVL_SDK/bte/rfc_mx_fsm.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/rfc_mx_fsm.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/rfc_mx_fsm.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/port_api.h",
-    "lib/include/port_int.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfc_int.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/rfc_mx_fsm.c"
    ],
    "status": "Matching",
@@ -2446,40 +2334,15 @@
   },
   {
    "unit": "RVL_SDK/bte/rfc_port_fsm.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/rfc_port_fsm.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/rfc_port_fsm.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/port_api.h",
-    "lib/include/port_int.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfc_int.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/rfc_port_fsm.c"
    ],
    "status": "Matching",
@@ -2487,158 +2350,63 @@
   },
   {
    "unit": "RVL_SDK/bte/rfc_port_if.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/rfc_port_if.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
-   "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
-   "retail_banner": null,
-   "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_types.h",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/port_api.h",
-    "lib/include/port_int.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/rfc_int.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "src/RVL_SDK/bte/rfc_port_if.c"
-   ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "1 functions newly 100%, 12 at 100% in span"
-  },
-  {
-   "unit": "RVL_SDK/bte/rfc_ts_frames.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/rfc_ts_frames.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
-   "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
-   "retail_banner": null,
-   "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/port_api.h",
-    "lib/include/port_int.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/rfc_int.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "src/RVL_SDK/bte/rfc_ts_frames.c"
-   ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "11 functions newly 100%, 13 at 100% in span"
-  },
-  {
-   "unit": "RVL_SDK/bte/rvl/gki_ppc.c",
-   "repo_url": "https://github.com/doldecomp/forecast",
-   "commit": "92a5782ad2ffd30b4d84c17ac9777d696b5a2f17",
-   "ref_source": "src/revolution/BTE/rvl/gki_ppc.c",
-   "ref_version": "HAFE",
-   "ref_build": "forecast-HAFE",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/rfc_port_if.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/cstdarg",
-    "lib/include/data_types.h",
-    "lib/include/decomp.h",
-    "lib/include/decomp/decomp.h",
-    "lib/include/gki.h",
-    "lib/include/gki_common.h",
-    "lib/include/gki_int.h",
-    "lib/include/gki_target.h",
-    "lib/include/internal/va_list.h",
-    "lib/include/lang.h",
-    "lib/include/macros.h",
-    "lib/include/revolution/BASE/PPCArch.h",
-    "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/DVD/dvd.h",
-    "lib/include/revolution/FS.h",
-    "lib/include/revolution/FS/fs.h",
-    "lib/include/revolution/GX/GXTypes.h",
-    "lib/include/revolution/IPC.h",
-    "lib/include/revolution/IPC/ipcHardware.h",
-    "lib/include/revolution/IPC/ipcMain.h",
-    "lib/include/revolution/IPC/ipcProfile.h",
-    "lib/include/revolution/IPC/ipcclt.h",
-    "lib/include/revolution/IPC/memory.h",
-    "lib/include/revolution/NAND.h",
-    "lib/include/revolution/NAND/NANDCheck.h",
-    "lib/include/revolution/NAND/NANDCore.h",
-    "lib/include/revolution/NAND/NANDOpenClose.h",
-    "lib/include/revolution/NAND/nand.h",
-    "lib/include/revolution/OS.h",
-    "lib/include/revolution/OS/OS.h",
-    "lib/include/revolution/OS/OSAddress.h",
-    "lib/include/revolution/OS/OSAlarm.h",
-    "lib/include/revolution/OS/OSAlloc.h",
-    "lib/include/revolution/OS/OSArena.h",
-    "lib/include/revolution/OS/OSAudioSystem.h",
-    "lib/include/revolution/OS/OSCache.h",
-    "lib/include/revolution/OS/OSContext.h",
-    "lib/include/revolution/OS/OSError.h",
-    "lib/include/revolution/OS/OSExec.h",
-    "lib/include/revolution/OS/OSFastCast.h",
-    "lib/include/revolution/OS/OSFatal.h",
-    "lib/include/revolution/OS/OSFont.h",
-    "lib/include/revolution/OS/OSHardware.h",
-    "lib/include/revolution/OS/OSInterrupt.h",
-    "lib/include/revolution/OS/OSIpc.h",
-    "lib/include/revolution/OS/OSLink.h",
-    "lib/include/revolution/OS/OSMemory.h",
-    "lib/include/revolution/OS/OSMessage.h",
-    "lib/include/revolution/OS/OSMutex.h",
-    "lib/include/revolution/OS/OSNet.h",
-    "lib/include/revolution/OS/OSPlayRecord.h",
-    "lib/include/revolution/OS/OSPlayTime.h",
-    "lib/include/revolution/OS/OSReset.h",
-    "lib/include/revolution/OS/OSRtc.h",
-    "lib/include/revolution/OS/OSSemaphore.h",
-    "lib/include/revolution/OS/OSStateFlags.h",
-    "lib/include/revolution/OS/OSStateTM.h",
-    "lib/include/revolution/OS/OSStopwatch.h",
-    "lib/include/revolution/OS/OSSync.h",
-    "lib/include/revolution/OS/OSThread.h",
-    "lib/include/revolution/OS/OSTime.h",
-    "lib/include/revolution/OS/OSUtf.h",
-    "lib/include/revolution/OS/__ppc_eabi_init.h",
-    "lib/include/revolution/SC.h",
-    "lib/include/revolution/WUD.h",
-    "lib/include/revolution/WUD/WUD.h",
-    "lib/include/revolution/WUD/WUDInternal.h",
-    "lib/include/revolution/WUD/debug_msg.h",
-    "lib/include/revolution/types.h",
-    "lib/include/stdarg.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/types.h",
-    "lib/include/va_list.h",
+    "src/RVL_SDK/bte/rfc_port_if.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/rfc_ts_frames.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/rfc_ts_frames.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/rfc_ts_frames.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/rfc_utils.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/rfcomm/rfc_utils.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/rfc_utils.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/rvl/gki_ppc.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/rvl/gki_ppc.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/rvl/gki_ppc.c"
    ],
    "status": "Matching",
@@ -2646,34 +2414,15 @@
   },
   {
    "unit": "RVL_SDK/bte/sdp_api.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/sdp_api.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/sdp/sdp_api.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/sdp_api.h",
-    "lib/include/sdp_int.h",
-    "lib/include/sdpdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/sdp_api.c"
    ],
    "status": "Matching",
@@ -2681,35 +2430,15 @@
   },
   {
    "unit": "RVL_SDK/bte/sdp_db.c",
-   "repo_url": "https://github.com/TheSoraHD/TheLastStoryDecomp",
-   "commit": "0a5252afbccf9d127fd4a2e9ed64240ed2f10d19",
-   "ref_source": "libs/smg2/src/RVL_SDK/bte/sdp_db.c",
-   "ref_version": "SLSP01",
-   "ref_build": "TheLastStoryDecomp-SLSP01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/sdp/sdp_db.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a5.2",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/sdp_api.h",
-    "lib/include/sdp_int.h",
-    "lib/include/sdpdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
-    "lib/include/wbt_api.h",
     "src/RVL_SDK/bte/sdp_db.c"
    ],
    "status": "Matching",
@@ -2717,131 +2446,95 @@
   },
   {
    "unit": "RVL_SDK/bte/sdp_discovery.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/sdp_discovery.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/sdp/sdp_discovery.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/sdp_api.h",
-    "lib/include/sdp_int.h",
-    "lib/include/sdpdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/sdp_discovery.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "3 functions newly 100%, 5 at 100% in span"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/sdp_main.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/sdp/sdp_main.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/sdp_main.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "RVL_SDK/bte/sdp_server.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/sdp_server.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/sdp/sdp_server.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/l2c_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/sdp_api.h",
-    "lib/include/sdp_int.h",
-    "lib/include/sdpdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/sdp_server.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/stack/btm/btm_pm.c",
-   "repo_url": "https://github.com/doldecomp/forecast",
-   "commit": "92a5782ad2ffd30b4d84c17ac9777d696b5a2f17",
-   "ref_source": "src/revolution/BTE/stack/btm/btm_pm.c",
-   "ref_version": "HAFE",
-   "ref_build": "forecast-HAFE",
+   "unit": "RVL_SDK/bte/sdp_utils.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/sdp/sdp_utils.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/btu.h",
-    "lib/include/cstdarg",
-    "lib/include/cstdio",
-    "lib/include/cstdlib",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/decomp.h",
-    "lib/include/decomp/decomp.h",
-    "lib/include/file_io.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hcimsgs.h",
-    "lib/include/internal/FILE_POS.h",
-    "lib/include/internal/file_io.h",
-    "lib/include/internal/printf.h",
-    "lib/include/internal/scanf.h",
-    "lib/include/internal/va_list.h",
-    "lib/include/internal/wchar_io.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2c_int.h",
-    "lib/include/lang.h",
-    "lib/include/macros.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/revolution/types.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/size_t.h",
-    "lib/include/stdarg.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/stdio.h",
-    "lib/include/string.h",
-    "lib/include/types.h",
-    "lib/include/va_list.h",
-    "lib/include/wchar_t.h",
+    "src/RVL_SDK/bte/sdp_utils.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/stack/btm/btm_inq.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btm/btm_inq.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/stack/btm/btm_inq.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/stack/btm/btm_pm.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/btm/btm_pm.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/stack/btm/btm_pm.c"
    ],
    "status": "Matching",
@@ -2849,38 +2542,15 @@
   },
   {
    "unit": "RVL_SDK/bte/stack/gap/gap_api.c",
-   "repo_url": "https://github.com/doldecomp/forecast",
-   "commit": "92a5782ad2ffd30b4d84c17ac9777d696b5a2f17",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
    "ref_source": "src/revolution/BTE/stack/gap/gap_api.c",
-   "ref_version": "HAFE",
-   "ref_build": "forecast-HAFE",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btm_int.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/gap_api.h",
-    "lib/include/gap_int.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/profiles_api.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/rfcdefs.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/stack/gap/gap_api.c"
    ],
    "status": "Matching",
@@ -2888,154 +2558,63 @@
   },
   {
    "unit": "RVL_SDK/bte/stack/hid/hidd_api.c",
-   "repo_url": "https://github.com/doldecomp/forecast",
-   "commit": "92a5782ad2ffd30b4d84c17ac9777d696b5a2f17",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
    "ref_source": "src/revolution/BTE/stack/hid/hidd_api.c",
-   "ref_version": "HAFE",
-   "ref_build": "forecast-HAFE",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/decomp.h",
-    "lib/include/decomp/decomp.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hid_conn.h",
-    "lib/include/hidd_api.h",
-    "lib/include/hidd_int.h",
-    "lib/include/hiddefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/macros.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
-    "lib/include/wcassert.h",
     "src/RVL_SDK/bte/stack/hid/hidd_api.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/stack/hid/hidd_mgmt.c",
-   "repo_url": "https://github.com/benhazey/marioparty8-decomp.git",
-   "commit": "47a3d4b6541ca14cb83da9921297eb1dfb5ea281",
-   "ref_source": "src/revolution/BTE/stack/hid/hidd_mgmt.c",
-   "ref_version": "RM8E01",
-   "ref_build": "marioparty8-decomp-RM8E01",
-   "license": "CC0-1.0",
-   "mw_version": "GC/3.0a5",
-   "retail_banner": null,
-   "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btu.h",
-    "lib/include/data_types.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hid_conn.h",
-    "lib/include/hidd_api.h",
-    "lib/include/hidd_int.h",
-    "lib/include/hiddefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/l2cdefs.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
-    "src/RVL_SDK/bte/stack/hid/hidd_mgmt.c"
-   ],
-   "status": "Matching",
-   "objdiff": "code and data 100%"
-  },
-  {
    "unit": "RVL_SDK/bte/stack/hid/hidd_pm.c",
-   "repo_url": "https://github.com/doldecomp/forecast",
-   "commit": "92a5782ad2ffd30b4d84c17ac9777d696b5a2f17",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
    "ref_source": "src/revolution/BTE/stack/hid/hidd_pm.c",
-   "ref_version": "HAFE",
-   "ref_build": "forecast-HAFE",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_trace.h",
-    "lib/include/bt_types.h",
-    "lib/include/btm_api.h",
-    "lib/include/btu.h",
-    "lib/include/cstring",
-    "lib/include/data_types.h",
-    "lib/include/decomp.h",
-    "lib/include/decomp/decomp.h",
-    "lib/include/gki.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/hid_conn.h",
-    "lib/include/hidd_api.h",
-    "lib/include/hidd_int.h",
-    "lib/include/hiddefs.h",
-    "lib/include/l2c_api.h",
-    "lib/include/macros.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/bt_trace.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-    "lib/include/sdp_api.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
     "src/RVL_SDK/bte/stack/hid/hidd_pm.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
   },
   {
-   "unit": "RVL_SDK/bte/wbt_ext.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
-   "ref_source": "src/RVL_SDK/bte/wbt_ext.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "unit": "RVL_SDK/bte/utl.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/bta/sys/utl.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5",
    "retail_banner": null,
    "files": [
-    "lib/include/bt_target.h",
-    "lib/include/bt_types.h",
-    "lib/include/data_types.h",
-    "lib/include/gki_target.h",
-    "lib/include/hcidefs.h",
-    "lib/include/internal/mem.h",
-    "lib/include/macros.h",
-    "lib/include/mem.h",
-    "lib/include/revolution/BTE/include/bt_target.h",
-    "lib/include/revolution/BTE/include/gki_target.h",
-    "lib/include/sdp_api.h",
-    "lib/include/sdpdefs.h",
-    "lib/include/stddef.h",
-    "lib/include/stdint.h",
-    "lib/include/string.h",
-    "lib/include/wbt_api.h",
+    "src/RVL_SDK/bte/utl.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/wbt_ext.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/BTE/stack/wbt/wbt_ext.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
     "src/RVL_SDK/bte/wbt_ext.c"
    ],
    "status": "Matching",
@@ -5643,8 +5222,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -6000,8 +5577,6 @@
     "lib/include/macros.h",
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/FS.h",
     "lib/include/revolution/FS/fs.h",
@@ -6086,8 +5661,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -6307,8 +5880,6 @@
     "lib/include/macros.h",
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/FS.h",
     "lib/include/revolution/FS/fs.h",
@@ -6396,8 +5967,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -6646,8 +6215,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -7953,8 +7520,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -10100,8 +9665,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -10322,8 +9885,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -10544,8 +10105,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -10913,7 +10472,6 @@
     "lib/include/nw4r/ut/ut_NonCopyable.h",
     "lib/include/nw4r/ut/ut_algorithm.h",
     "lib/include/nw4r/ut/ut_lock.h",
-    "lib/include/revolution/AI/ai.h",
     "lib/include/revolution/AX/AX.h",
     "lib/include/revolution/AX/AXAlloc.h",
     "lib/include/revolution/AX/AXAux.h",
@@ -11234,8 +10792,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -11520,8 +11076,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -11805,8 +11359,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -11968,7 +11520,6 @@
     "lib/include/nw4r/ut/ut_LinkList.h",
     "lib/include/nw4r/ut/ut_NonCopyable.h",
     "lib/include/nw4r/ut/ut_algorithm.h",
-    "lib/include/revolution/AI/ai.h",
     "lib/include/revolution/AX/AX.h",
     "lib/include/revolution/AX/AXAlloc.h",
     "lib/include/revolution/AX/AXAux.h",
@@ -12170,8 +11721,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -12532,8 +12081,6 @@
     "lib/include/revolution/BASE/PPCArch.h",
     "lib/include/revolution/BASE/PPCWGPipe.h",
     "lib/include/revolution/BTE.h",
-    "lib/include/revolution/BTE/data_types.h",
-    "lib/include/revolution/BTE/gki.h",
     "lib/include/revolution/DVD.h",
     "lib/include/revolution/DVD/dvd.h",
     "lib/include/revolution/DVD/dvd_broadway.h",
@@ -13612,73 +13159,6 @@
   "lib/include/assert.h": [
    "cf-decomp/lib/RVL_SDK/hbm/support/assert.h"
   ],
-  "lib/include/bd.h": [
-   "Petari/src/RVL_SDK/bte/bd.h"
-  ],
-  "lib/include/bt_target.h": [
-   "Petari/src/RVL_SDK/bte/bt_target.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/bt_target.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/bt_target.h"
-  ],
-  "lib/include/bt_trace.h": [
-   "Petari/src/RVL_SDK/bte/bt_trace.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/bt_trace.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/bt_trace.h"
-  ],
-  "lib/include/bt_types.h": [
-   "Petari/src/RVL_SDK/bte/bt_types.h",
-   "Rhae/include/revolution/BTE/stack/include/bt_types.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/bt_types.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/bt_types.h",
-   "forecast/include/revolution/BTE/stack/include/bt_types.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/bt_types.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/bt_types.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/bt_types.h"
-  ],
-  "lib/include/bta_api.h": [
-   "Petari/src/RVL_SDK/bte/bta_api.h"
-  ],
-  "lib/include/bta_dm_int.h": [
-   "Petari/src/RVL_SDK/bte/bta_dm_int.h"
-  ],
-  "lib/include/bta_sys.h": [
-   "Petari/src/RVL_SDK/bte/bta_sys.h",
-   "Rhae/include/revolution/BTE/bta/sys/bta_sys.h",
-   "battalion-wars-2/include/revolution/BTE/bta/sys/bta_sys.h",
-   "forecast/include/revolution/BTE/bta/sys/bta_sys.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/bta/sys/bta_sys.h"
-  ],
-  "lib/include/bta_sys_int.h": [
-   "Petari/src/RVL_SDK/bte/bta_sys_int.h"
-  ],
-  "lib/include/bte.h": [
-   "Petari/src/RVL_SDK/bte/bte.h"
-  ],
-  "lib/include/btm_api.h": [
-   "Petari/src/RVL_SDK/bte/btm_api.h",
-   "Rhae/include/revolution/BTE/stack/include/btm_api.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/btm_api.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/btm_api.h",
-   "forecast/include/revolution/BTE/stack/include/btm_api.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/btm_api.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/btm_api.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/btm_api.h"
-  ],
-  "lib/include/btm_int.h": [
-   "Petari/src/RVL_SDK/bte/btm_int.h",
-   "Rhae/include/revolution/BTE/stack/btm/btm_int.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/btm_int.h",
-   "battalion-wars-2/include/revolution/BTE/stack/btm/btm_int.h",
-   "forecast/include/revolution/BTE/stack/btm/btm_int.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/btm/btm_int.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/btm_int.h"
-  ],
-  "lib/include/btu.h": [
-   "Petari/src/RVL_SDK/bte/btu.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/btu.h",
-   "forecast/include/revolution/BTE/stack/include/btu.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/btu.h"
-  ],
   "lib/include/buffer_io.h": [
    "Petari/libs/MSL_C/include/buffer_io.h"
   ],
@@ -13768,16 +13248,6 @@
    "forecast/include/nw4r_compat/cwchar",
    "radiant-dawn-decomp/lib/ogws/include/MSL/cwchar"
   ],
-  "lib/include/data_types.h": [
-   "Petari/src/RVL_SDK/bte/data_types.h",
-   "Rhae/include/revolution/BTE/gki/platform/data_types.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/data_types.h",
-   "battalion-wars-2/include/revolution/BTE/gki/platform/data_types.h",
-   "forecast/include/revolution/BTE/gki/platform/data_types.h",
-   "marioparty8-decomp/include/revolution/BTE/gki/platform/data_types.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/gki/platform/data_types.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/data_types.h"
-  ],
   "lib/include/decomp.h": [
    "Castaway/include/decomp.h",
    "Petari/libs/RVL_SDK/include/decomp.h",
@@ -13810,38 +13280,6 @@
    "TheLastStoryDecomp/libs/ss_nw4r/msl/MSL_C/MSL_Common/Include/float.h",
    "lks_decomp/lib/MSL/include/float.h"
   ],
-  "lib/include/gap_api.h": [
-   "Petari/src/RVL_SDK/bte/gap_api.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/gap_api.h",
-   "forecast/include/revolution/BTE/stack/include/gap_api.h"
-  ],
-  "lib/include/gap_int.h": [
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/gap_int.h",
-   "forecast/include/revolution/BTE/stack/gap/gap_int.h"
-  ],
-  "lib/include/gki.h": [
-   "Petari/src/RVL_SDK/bte/gki.h",
-   "Rhae/include/revolution/BTE/gki/common/gki.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/gki.h",
-   "battalion-wars-2/include/revolution/BTE/gki/common/gki.h",
-   "forecast/include/revolution/BTE/gki/common/gki.h",
-   "marioparty8-decomp/include/revolution/BTE/gki/common/gki.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/gki/common/gki.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/gki.h"
-  ],
-  "lib/include/gki_common.h": [
-   "Petari/src/RVL_SDK/bte/gki_common.h",
-   "forecast/include/revolution/BTE/gki/common/gki_common.h"
-  ],
-  "lib/include/gki_int.h": [
-   "Petari/src/RVL_SDK/bte/gki_int.h",
-   "forecast/include/revolution/BTE/gki/platform/gki_int.h"
-  ],
-  "lib/include/gki_target.h": [
-   "Petari/src/RVL_SDK/bte/gki_target.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/gki_target.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/gki_target.h"
-  ],
   "lib/include/global.h": [
    "LegoCloneWarsWii/include/global.h"
   ],
@@ -13853,59 +13291,6 @@
   ],
   "lib/include/hbm_sound_compat.h": [
    "TheLastStoryDecomp/libs/tp_revolution/tpinc/hbm_sound_compat.h"
-  ],
-  "lib/include/hci.h": [
-   "Petari/src/RVL_SDK/bte/hci.h"
-  ],
-  "lib/include/hcidefs.h": [
-   "Petari/src/RVL_SDK/bte/hcidefs.h",
-   "Rhae/include/revolution/BTE/stack/include/hcidefs.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/hcidefs.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/hcidefs.h",
-   "forecast/include/revolution/BTE/stack/include/hcidefs.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/hcidefs.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/hcidefs.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/hcidefs.h"
-  ],
-  "lib/include/hcimsgs.h": [
-   "Petari/src/RVL_SDK/bte/hcimsgs.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/hcimsgs.h",
-   "forecast/include/revolution/BTE/stack/include/hcimsgs.h"
-  ],
-  "lib/include/hid_conn.h": [
-   "Petari/src/RVL_SDK/bte/hid_conn.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/hid_conn.h",
-   "forecast/include/revolution/BTE/stack/hid/hid_conn.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/hid/hid_conn.h"
-  ],
-  "lib/include/hidd_api.h": [
-   "Petari/src/RVL_SDK/bte/hidd_api.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/hidd_api.h",
-   "forecast/include/revolution/BTE/stack/include/hidd_api.h"
-  ],
-  "lib/include/hidd_int.h": [
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/hidd_int.h",
-   "forecast/include/revolution/BTE/stack/hid/hidd_int.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/hid/hidd_int.h"
-  ],
-  "lib/include/hiddefs.h": [
-   "Petari/src/RVL_SDK/bte/hiddefs.h",
-   "Rhae/include/revolution/BTE/stack/include/hiddefs.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/hiddefs.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/hiddefs.h",
-   "forecast/include/revolution/BTE/stack/include/hiddefs.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/hiddefs.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/hiddefs.h"
-  ],
-  "lib/include/hidh_api.h": [
-   "Petari/src/RVL_SDK/bte/hidh_api.h",
-   "Rhae/include/revolution/BTE/stack/include/hidh_api.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/hidh_api.h",
-   "forecast/include/revolution/BTE/stack/include/hidh_api.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/hidh_api.h"
-  ],
-  "lib/include/hidh_int.h": [
-   "Petari/src/RVL_SDK/bte/hidh_int.h"
   ],
   "lib/include/internal/FILE_POS.h": [
    "Castaway/include/MSL/internal/FILE_POS.h",
@@ -14016,26 +13401,6 @@
   "lib/include/iterator": [
    "Rhae/include/MSL/iterator",
    "cf-decomp/include/lib/MSL/iterator"
-  ],
-  "lib/include/l2c_api.h": [
-   "Petari/src/RVL_SDK/bte/l2c_api.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/l2c_api.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/l2c_api.h"
-  ],
-  "lib/include/l2c_int.h": [
-   "Petari/src/RVL_SDK/bte/l2c_int.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/l2c_int.h",
-   "forecast/include/revolution/BTE/stack/l2cap/l2c_int.h"
-  ],
-  "lib/include/l2cdefs.h": [
-   "Petari/src/RVL_SDK/bte/l2cdefs.h",
-   "Rhae/include/revolution/BTE/stack/include/l2cdefs.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/l2cdefs.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/l2cdefs.h",
-   "forecast/include/revolution/BTE/stack/include/l2cdefs.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/l2cdefs.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/l2cdefs.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/l2cdefs.h"
   ],
   "lib/include/lang.h": [
    "Castaway/include/lang.h",
@@ -15333,15 +14698,6 @@
    "forecast/include/nw4r/ut/ut_lock.h",
    "radiant-dawn-decomp/lib/ogws/include/nw4r/ut/ut_lock.h"
   ],
-  "lib/include/port_api.h": [
-   "Petari/src/RVL_SDK/bte/port_api.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/port_api.h"
-  ],
-  "lib/include/port_int.h": [
-   "Petari/src/RVL_SDK/bte/port_int.h",
-   "mlab-decomp/libs/RVL_SDK/include/private/bte/port_int.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/port_int.h"
-  ],
   "lib/include/ppc/Export/targsupp.h": [
    "Petari/libs/MetroTRK/include/ppc/Export/targsupp.h"
   ],
@@ -15536,15 +14892,6 @@
   "lib/include/private/xf_mem.h": [
    "Petari/libs/RVL_SDK/include/private/xf_mem.h"
   ],
-  "lib/include/profiles_api.h": [
-   "Petari/src/RVL_SDK/bte/profiles_api.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/profiles_api.h",
-   "forecast/include/revolution/BTE/stack/include/profiles_api.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/profiles_api.h"
-  ],
-  "lib/include/ptim.h": [
-   "Petari/src/RVL_SDK/bte/ptim.h"
-  ],
   "lib/include/ptmf.h": [
    "pokepark-wii-decomp/src/sdk/PowerPC_EABI_Support/Runtime/ptmf.h"
   ],
@@ -15560,12 +14907,6 @@
    "cf-decomp/include/lib/revolution/ai.h",
    "radiant-dawn-decomp/lib/ogws/include/revolution/AI.h",
    "tp/libs/revolution/include/revolution/ai.h"
-  ],
-  "lib/include/revolution/AI/ai.h": [
-   "Rhae/include/revolution/AI/ai.h",
-   "TheLastStoryDecomp/libs/ss_nw4r/include/rvl/AI/ai.h",
-   "battalion-wars-2/include/revolution/AI/ai.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/AI/ai.h"
   ],
   "lib/include/revolution/ARALT.h": [
    "lks_decomp/lib/RVL_SDK/include/revolution/aralt.h"
@@ -15708,95 +15049,193 @@
    "wii-news-channel/include/revolution/base/PPCWGPipe.h"
   ],
   "lib/include/revolution/BTE.h": [
-   "Petari/libs/RVL_SDK/include/revolution/bte.h",
-   "Rhae/include/revolution/BTE.h",
-   "battalion-wars-2/include/revolution/BTE.h",
-   "forecast/include/revolution/BTE.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE.h"
+   "wii-sports-decompilation/include/revolution/BTE.h"
   ],
-  "lib/include/revolution/BTE/bt_target.h": [
-   "gormiti-decomp/include/revolution/bte/bt_target.h"
+  "lib/include/revolution/BTE/bta/dm/bta_dm_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/dm/bta_dm_int.h"
   ],
-  "lib/include/revolution/BTE/bt_trace.h": [
-   "gormiti-decomp/include/revolution/bte/bt_trace.h"
+  "lib/include/revolution/BTE/bta/hh/bta_hh_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/hh/bta_hh_int.h"
   ],
-  "lib/include/revolution/BTE/bt_types.h": [
-   "gormiti-decomp/include/revolution/bte/bt_types.h"
+  "lib/include/revolution/BTE/bta/include/bd.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/bd.h"
   ],
   "lib/include/revolution/BTE/bta/include/bta_api.h": [
-   "Rhae/include/revolution/BTE/bta/include/bta_api.h",
-   "battalion-wars-2/include/revolution/BTE/bta/include/bta_api.h",
-   "forecast/include/revolution/BTE/bta/include/bta_api.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/bta/include/bta_api.h"
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/bta_api.h"
   ],
-  "lib/include/revolution/BTE/bte.h": [
-   "gormiti-decomp/include/revolution/bte/bte.h"
+  "lib/include/revolution/BTE/bta/include/bta_dm_co.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/bta_dm_co.h"
   ],
-  "lib/include/revolution/BTE/data_types.h": [
-   "Petari/libs/RVL_SDK/include/revolution/bte/data_types.h",
-   "gormiti-decomp/include/revolution/bte/data_types.h"
+  "lib/include/revolution/BTE/bta/include/bta_hh_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/bta_hh_api.h"
   ],
-  "lib/include/revolution/BTE/gki.h": [
-   "Petari/libs/RVL_SDK/include/revolution/bte/gki.h",
-   "gormiti-decomp/include/revolution/bte/gki.h"
+  "lib/include/revolution/BTE/bta/include/bta_hh_co.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/bta_hh_co.h"
   ],
-  "lib/include/revolution/BTE/gki_target.h": [
-   "gormiti-decomp/include/revolution/bte/gki_target.h"
+  "lib/include/revolution/BTE/bta/include/bta_sys_ci.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/bta_sys_ci.h"
   ],
-  "lib/include/revolution/BTE/hci.h": [
-   "gormiti-decomp/include/revolution/bte/hci.h"
+  "lib/include/revolution/BTE/bta/include/bta_sys_co.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/bta_sys_co.h"
+  ],
+  "lib/include/revolution/BTE/bta/include/ptim.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/ptim.h"
+  ],
+  "lib/include/revolution/BTE/bta/include/utl.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/include/utl.h"
+  ],
+  "lib/include/revolution/BTE/bta/sys/bta_sys.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/sys/bta_sys.h"
+  ],
+  "lib/include/revolution/BTE/bta/sys/bta_sys_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/bta/sys/bta_sys_int.h"
+  ],
+  "lib/include/revolution/BTE/gki/common/gki.h": [
+   "wii-sports-decompilation/include/revolution/BTE/gki/common/gki.h"
+  ],
+  "lib/include/revolution/BTE/gki/common/gki_common.h": [
+   "wii-sports-decompilation/include/revolution/BTE/gki/common/gki_common.h"
+  ],
+  "lib/include/revolution/BTE/gki/platform/data_types.h": [
+   "wii-sports-decompilation/include/revolution/BTE/gki/platform/data_types.h"
+  ],
+  "lib/include/revolution/BTE/gki/platform/gki_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/gki/platform/gki_int.h"
+  ],
+  "lib/include/revolution/BTE/hci/include/hcisu.h": [
+   "wii-sports-decompilation/include/revolution/BTE/hci/include/hcisu.h"
   ],
   "lib/include/revolution/BTE/include/bt_target.h": [
-   "Rhae/include/revolution/BTE/include/bt_target.h",
-   "battalion-wars-2/include/revolution/BTE/include/bt_target.h",
-   "forecast/include/revolution/BTE/include/bt_target.h",
-   "marioparty8-decomp/include/revolution/BTE/include/bt_target.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/include/bt_target.h"
+   "wii-sports-decompilation/include/revolution/BTE/include/bt_target.h"
   ],
   "lib/include/revolution/BTE/include/bt_trace.h": [
-   "Rhae/include/revolution/BTE/include/bt_trace.h",
-   "battalion-wars-2/include/revolution/BTE/include/bt_trace.h",
-   "forecast/include/revolution/BTE/include/bt_trace.h",
-   "marioparty8-decomp/include/revolution/BTE/include/bt_trace.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/include/bt_trace.h"
+   "wii-sports-decompilation/include/revolution/BTE/include/bt_trace.h"
   ],
   "lib/include/revolution/BTE/include/bte.h": [
-   "Rhae/include/revolution/BTE/include/bte.h",
-   "battalion-wars-2/include/revolution/BTE/include/bte.h",
-   "forecast/include/revolution/BTE/include/bte.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/include/bte.h"
+   "wii-sports-decompilation/include/revolution/BTE/include/bte.h"
+  ],
+  "lib/include/revolution/BTE/include/bte_appl.h": [
+   "wii-sports-decompilation/include/revolution/BTE/include/bte_appl.h"
+  ],
+  "lib/include/revolution/BTE/include/bte_common.h": [
+   "wii-sports-decompilation/include/revolution/BTE/include/bte_common.h"
   ],
   "lib/include/revolution/BTE/include/gki_target.h": [
-   "Rhae/include/revolution/BTE/include/gki_target.h",
-   "battalion-wars-2/include/revolution/BTE/include/gki_target.h",
-   "forecast/include/revolution/BTE/include/gki_target.h",
-   "marioparty8-decomp/include/revolution/BTE/include/gki_target.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/include/gki_target.h"
+   "wii-sports-decompilation/include/revolution/BTE/include/gki_target.h"
   ],
-  "lib/include/revolution/BTE/l2c_api.h": [
-   "gormiti-decomp/include/revolution/bte/l2c_api.h"
+  "lib/include/revolution/BTE/rvl/uusb_ppc.h": [
+   "wii-sports-decompilation/include/revolution/BTE/rvl/uusb_ppc.h"
   ],
-  "lib/include/revolution/BTE/port_api.h": [
-   "gormiti-decomp/include/revolution/bte/port_api.h"
+  "lib/include/revolution/BTE/stack/avdt/avdt_defs.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/avdt/avdt_defs.h"
   ],
-  "lib/include/revolution/BTE/port_int.h": [
-   "gormiti-decomp/include/revolution/bte/port_int.h"
+  "lib/include/revolution/BTE/stack/avdt/avdt_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/avdt/avdt_int.h"
   ],
-  "lib/include/revolution/BTE/profiles_api.h": [
-   "gormiti-decomp/include/revolution/bte/profiles_api.h"
+  "lib/include/revolution/BTE/stack/btm/btm_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/btm/btm_int.h"
   ],
-  "lib/include/revolution/BTE/rfc_int.h": [
-   "gormiti-decomp/include/revolution/bte/rfc_int.h"
+  "lib/include/revolution/BTE/stack/gap/gap_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/gap/gap_int.h"
   ],
-  "lib/include/revolution/BTE/rfcdefs.h": [
-   "gormiti-decomp/include/revolution/bte/rfcdefs.h"
+  "lib/include/revolution/BTE/stack/hid/hid_conn.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/hid/hid_conn.h"
+  ],
+  "lib/include/revolution/BTE/stack/hid/hidd_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/hid/hidd_int.h"
+  ],
+  "lib/include/revolution/BTE/stack/hid/hidh_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/hid/hidh_int.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/avct_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/avct_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/avdt_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/avdt_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/avdtc_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/avdtc_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/bnep_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/bnep_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/bt_types.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/bt_types.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/btm_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/btm_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/btu.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/btu.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/dyn_mem.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/dyn_mem.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/gap_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/gap_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/hcidefs.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/hcidefs.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/hcimsgs.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/hcimsgs.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/hidd_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/hidd_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/hiddefs.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/hiddefs.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/hidh_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/hidh_api.h"
   ],
   "lib/include/revolution/BTE/stack/include/l2c_api.h": [
-   "Rhae/include/revolution/BTE/stack/include/l2c_api.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/l2c_api.h",
-   "forecast/include/revolution/BTE/stack/include/l2c_api.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/l2c_api.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/l2c_api.h"
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/l2c_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/l2cdefs.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/l2cdefs.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/pan_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/pan_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/port_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/port_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/port_ext.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/port_ext.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/profiles_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/profiles_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/rfcdefs.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/rfcdefs.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/sdp_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/sdp_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/sdpdefs.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/sdpdefs.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/uipc_msg.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/uipc_msg.h"
+  ],
+  "lib/include/revolution/BTE/stack/include/wbt_api.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/include/wbt_api.h"
+  ],
+  "lib/include/revolution/BTE/stack/l2cap/l2c_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/l2cap/l2c_int.h"
+  ],
+  "lib/include/revolution/BTE/stack/pan/pan_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/pan/pan_int.h"
+  ],
+  "lib/include/revolution/BTE/stack/rfcomm/port_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/rfcomm/port_int.h"
+  ],
+  "lib/include/revolution/BTE/stack/rfcomm/rfc_int.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/rfcomm/rfc_int.h"
+  ],
+  "lib/include/revolution/BTE/stack/sdp/sdpint.h": [
+   "wii-sports-decompilation/include/revolution/BTE/stack/sdp/sdpint.h"
   ],
   "lib/include/revolution/CARD.h": [
    "lks_decomp/lib/RVL_SDK/include/revolution/card.h"
@@ -16058,9 +15497,6 @@
    "tp/libs/revolution/include/revolution/gx/GXDraw.h",
    "wii-news-channel/include/revolution/gx/GXDraw.h",
    "wiiplay/include/revolution/GX/GXDraw.h"
-  ],
-  "lib/include/revolution/GX/GXEnum.h": [
-   "lks_decomp/lib/RVL_SDK/include/revolution/gx/GXEnum.h"
   ],
   "lib/include/revolution/GX/GXFDLShortcut.h": [
    "Petari/libs/RVL_SDK/include/revolution/gx/GXFDLShortcut.h",
@@ -16423,9 +15859,6 @@
    "Rhae/include/revolution/MEM.h",
    "cf-decomp/include/lib/revolution/mem.h",
    "radiant-dawn-decomp/lib/ogws/include/revolution/MEM.h"
-  ],
-  "lib/include/revolution/MEM/allocator.h": [
-   "lks_decomp/lib/RVL_SDK/include/revolution/mem/allocator.h"
   ],
   "lib/include/revolution/MEM/expHeap.h": [
    "lks_decomp/lib/RVL_SDK/include/revolution/mem/expHeap.h"
@@ -17551,9 +16984,6 @@
   "lib/include/revolution/hbm/HBMAssert.hpp": [
    "cf-decomp/include/lib/revolution/hbm/HBMAssert.hpp"
   ],
-  "lib/include/revolution/hbm/HBMBase.h": [
-   "lks_decomp/lib/RVL_SDK/include/revolution/hbm/HBMBase.h"
-  ],
   "lib/include/revolution/hbm/nw4hbm/db.h": [
    "cf-decomp/include/lib/revolution/hbm/nw4hbm/db.h"
   ],
@@ -17700,44 +17130,8 @@
    "radiant-dawn-decomp/lib/petari/libs/RVL_SDK/include/revolution/types.h",
    "tp/libs/revolution/include/revolution/types.h"
   ],
-  "lib/include/rfc_int.h": [
-   "Petari/src/RVL_SDK/bte/rfc_int.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/rfc_int.h"
-  ],
-  "lib/include/rfcdefs.h": [
-   "Petari/src/RVL_SDK/bte/rfcdefs.h",
-   "Rhae/include/revolution/BTE/stack/include/rfcdefs.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/rfcdefs.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/rfcdefs.h",
-   "forecast/include/revolution/BTE/stack/include/rfcdefs.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/rfcdefs.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/rfcdefs.h"
-  ],
   "lib/include/runtime.ppceabi.h/runtime.h": [
    "LegoCloneWarsWii/include/runtime.ppceabi.h/runtime.h"
-  ],
-  "lib/include/sdp_api.h": [
-   "Petari/src/RVL_SDK/bte/sdp_api.h",
-   "Rhae/include/revolution/BTE/stack/include/sdp_api.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/sdp_api.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/sdp_api.h",
-   "forecast/include/revolution/BTE/stack/include/sdp_api.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/sdp_api.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/sdp_api.h",
-   "radiant-dawn-decomp/lib/petari/src/RVL_SDK/bte/sdp_api.h"
-  ],
-  "lib/include/sdp_int.h": [
-   "Petari/src/RVL_SDK/bte/sdp_int.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/sdp_int.h"
-  ],
-  "lib/include/sdpdefs.h": [
-   "Petari/src/RVL_SDK/bte/sdpdefs.h",
-   "Rhae/include/revolution/BTE/stack/include/sdpdefs.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/sdpdefs.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/sdpdefs.h",
-   "forecast/include/revolution/BTE/stack/include/sdpdefs.h",
-   "marioparty8-decomp/include/revolution/BTE/stack/include/sdpdefs.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/sdpdefs.h"
   ],
   "lib/include/signal.h": [
    "Petari/libs/MSL_C/include/signal.h"
@@ -17855,12 +17249,6 @@
    "wii-news-channel/include/types.h",
    "wiiplay/include/types.h"
   ],
-  "lib/include/uipc_msg.h": [
-   "Rhae/include/revolution/BTE/stack/include/uipc_msg.h",
-   "battalion-wars-2/include/revolution/BTE/stack/include/uipc_msg.h",
-   "forecast/include/revolution/BTE/stack/include/uipc_msg.h",
-   "radiant-dawn-decomp/lib/ogws/include/revolution/BTE/stack/include/uipc_msg.h"
-  ],
   "lib/include/utils/common/CircleBuffer.h": [
    "Petari/libs/MetroTRK/include/utils/common/CircleBuffer.h"
   ],
@@ -17870,13 +17258,6 @@
   "lib/include/va_list.h": [
    "Petari/libs/MSL_C/include/va_list.h",
    "TheLastStoryDecomp/libs/ss_nw4r/msl/MSL_C/MSL_Common/Include/va_list.h"
-  ],
-  "lib/include/wbt_api.h": [
-   "Petari/src/RVL_SDK/bte/wbt_api.h",
-   "TheLastStoryDecomp/libs/smg2/src/RVL_SDK/bte/wbt_api.h"
-  ],
-  "lib/include/wcassert.h": [
-   "forecast/include/revolution/BTE/stack/include/wcassert.h"
   ],
   "lib/include/wchar.h": [
    "Rhae/include/MSL/wchar.h",
@@ -17897,129 +17278,120 @@
  "notice_file": "lib/NOTICE",
  "file_notices": {
   "Apache-2.0": [
-   "lib/include/bd.h",
-   "lib/include/bt_types.h",
-   "lib/include/bta_dm_int.h",
-   "lib/include/bta_sys.h",
-   "lib/include/bta_sys_int.h",
-   "lib/include/btm_api.h",
-   "lib/include/btm_int.h",
-   "lib/include/btu.h",
-   "lib/include/data_types.h",
-   "lib/include/gap_api.h",
-   "lib/include/gap_int.h",
-   "lib/include/gki.h",
-   "lib/include/gki_common.h",
-   "lib/include/gki_int.h",
-   "lib/include/hci.h",
-   "lib/include/hcidefs.h",
-   "lib/include/hcimsgs.h",
-   "lib/include/hid_conn.h",
-   "lib/include/hidd_api.h",
-   "lib/include/hiddefs.h",
-   "lib/include/hidh_api.h",
-   "lib/include/hidh_int.h",
-   "lib/include/l2c_int.h",
-   "lib/include/l2cdefs.h",
-   "lib/include/port_api.h",
-   "lib/include/port_int.h",
-   "lib/include/profiles_api.h",
-   "lib/include/ptim.h",
-   "lib/include/revolution/BTE/bt_target.h",
-   "lib/include/revolution/BTE/bt_trace.h",
-   "lib/include/revolution/BTE/bt_types.h",
+   "lib/include/revolution/BTE/bta/dm/bta_dm_int.h",
+   "lib/include/revolution/BTE/bta/hh/bta_hh_int.h",
+   "lib/include/revolution/BTE/bta/include/bd.h",
    "lib/include/revolution/BTE/bta/include/bta_api.h",
-   "lib/include/revolution/BTE/bte.h",
-   "lib/include/revolution/BTE/gki.h",
-   "lib/include/revolution/BTE/gki_target.h",
-   "lib/include/revolution/BTE/hci.h",
+   "lib/include/revolution/BTE/bta/include/bta_dm_co.h",
+   "lib/include/revolution/BTE/bta/include/bta_hh_api.h",
+   "lib/include/revolution/BTE/bta/include/bta_hh_co.h",
+   "lib/include/revolution/BTE/bta/include/bta_sys_ci.h",
+   "lib/include/revolution/BTE/bta/include/bta_sys_co.h",
+   "lib/include/revolution/BTE/bta/include/ptim.h",
+   "lib/include/revolution/BTE/bta/include/utl.h",
+   "lib/include/revolution/BTE/bta/sys/bta_sys.h",
+   "lib/include/revolution/BTE/bta/sys/bta_sys_int.h",
+   "lib/include/revolution/BTE/gki/common/gki.h",
+   "lib/include/revolution/BTE/gki/common/gki_common.h",
+   "lib/include/revolution/BTE/gki/platform/data_types.h",
+   "lib/include/revolution/BTE/gki/platform/gki_int.h",
    "lib/include/revolution/BTE/include/bt_target.h",
    "lib/include/revolution/BTE/include/bt_trace.h",
    "lib/include/revolution/BTE/include/bte.h",
+   "lib/include/revolution/BTE/include/bte_appl.h",
    "lib/include/revolution/BTE/include/gki_target.h",
-   "lib/include/revolution/BTE/l2c_api.h",
-   "lib/include/revolution/BTE/port_api.h",
-   "lib/include/revolution/BTE/port_int.h",
-   "lib/include/revolution/BTE/profiles_api.h",
-   "lib/include/revolution/BTE/rfc_int.h",
-   "lib/include/revolution/BTE/rfcdefs.h",
+   "lib/include/revolution/BTE/stack/avdt/avdt_defs.h",
+   "lib/include/revolution/BTE/stack/avdt/avdt_int.h",
+   "lib/include/revolution/BTE/stack/btm/btm_int.h",
+   "lib/include/revolution/BTE/stack/gap/gap_int.h",
+   "lib/include/revolution/BTE/stack/hid/hid_conn.h",
+   "lib/include/revolution/BTE/stack/hid/hidd_int.h",
+   "lib/include/revolution/BTE/stack/hid/hidh_int.h",
+   "lib/include/revolution/BTE/stack/include/avct_api.h",
+   "lib/include/revolution/BTE/stack/include/avdt_api.h",
+   "lib/include/revolution/BTE/stack/include/avdtc_api.h",
+   "lib/include/revolution/BTE/stack/include/bnep_api.h",
+   "lib/include/revolution/BTE/stack/include/bt_types.h",
+   "lib/include/revolution/BTE/stack/include/btm_api.h",
+   "lib/include/revolution/BTE/stack/include/btu.h",
+   "lib/include/revolution/BTE/stack/include/dyn_mem.h",
+   "lib/include/revolution/BTE/stack/include/gap_api.h",
+   "lib/include/revolution/BTE/stack/include/hcidefs.h",
+   "lib/include/revolution/BTE/stack/include/hcimsgs.h",
+   "lib/include/revolution/BTE/stack/include/hidd_api.h",
+   "lib/include/revolution/BTE/stack/include/hiddefs.h",
+   "lib/include/revolution/BTE/stack/include/hidh_api.h",
    "lib/include/revolution/BTE/stack/include/l2c_api.h",
-   "lib/include/rfc_int.h",
-   "lib/include/rfcdefs.h",
-   "lib/include/sdp_api.h",
-   "lib/include/sdp_int.h",
-   "lib/include/sdpdefs.h",
-   "lib/include/uipc_msg.h",
-   "lib/include/wbt_api.h",
-   "lib/include/wcassert.h",
+   "lib/include/revolution/BTE/stack/include/l2cdefs.h",
+   "lib/include/revolution/BTE/stack/include/pan_api.h",
+   "lib/include/revolution/BTE/stack/include/port_api.h",
+   "lib/include/revolution/BTE/stack/include/port_ext.h",
+   "lib/include/revolution/BTE/stack/include/profiles_api.h",
+   "lib/include/revolution/BTE/stack/include/rfcdefs.h",
+   "lib/include/revolution/BTE/stack/include/sdp_api.h",
+   "lib/include/revolution/BTE/stack/include/sdpdefs.h",
+   "lib/include/revolution/BTE/stack/include/uipc_msg.h",
+   "lib/include/revolution/BTE/stack/include/wbt_api.h",
+   "lib/include/revolution/BTE/stack/l2cap/l2c_int.h",
+   "lib/include/revolution/BTE/stack/pan/pan_int.h",
+   "lib/include/revolution/BTE/stack/rfcomm/port_int.h",
+   "lib/include/revolution/BTE/stack/rfcomm/rfc_int.h",
+   "lib/include/revolution/BTE/stack/sdp/sdpint.h",
    "src/RVL_SDK/bte/bd.c",
-   "src/RVL_SDK/bte/bd.h",
-   "src/RVL_SDK/bte/bt_target.h",
-   "src/RVL_SDK/bte/bt_trace.h",
-   "src/RVL_SDK/bte/bt_types.h",
-   "src/RVL_SDK/bte/bta_api.h",
-   "src/RVL_SDK/bte/bta_dm_int.h",
+   "src/RVL_SDK/bte/bta_dm_api.c",
    "src/RVL_SDK/bte/bta_dm_main.c",
-   "src/RVL_SDK/bte/bta_sys.h",
+   "src/RVL_SDK/bte/bta_dm_pm.c",
+   "src/RVL_SDK/bte/bta_hh_api.c",
+   "src/RVL_SDK/bte/bta_hh_utils.c",
    "src/RVL_SDK/bte/bta_sys_conn.c",
-   "src/RVL_SDK/bte/bta_sys_int.h",
-   "src/RVL_SDK/bte/bte.h",
+   "src/RVL_SDK/bte/bta_sys_main.c",
    "src/RVL_SDK/bte/bte_init.c",
-   "src/RVL_SDK/bte/btm_api.h",
+   "src/RVL_SDK/bte/bte_logmsg.c",
+   "src/RVL_SDK/bte/bte_main.c",
+   "src/RVL_SDK/bte/btm_acl.c",
    "src/RVL_SDK/bte/btm_dev.c",
-   "src/RVL_SDK/bte/btm_int.h",
+   "src/RVL_SDK/bte/btm_devctl.c",
+   "src/RVL_SDK/bte/btm_main.c",
    "src/RVL_SDK/bte/btm_sco.c",
-   "src/RVL_SDK/bte/btu.h",
+   "src/RVL_SDK/bte/btm_sec.c",
+   "src/RVL_SDK/bte/btu_hcif.c",
    "src/RVL_SDK/bte/btu_init.c",
-   "src/RVL_SDK/bte/data_types.h",
-   "src/RVL_SDK/bte/gap_api.h",
+   "src/RVL_SDK/bte/btu_task1.c",
    "src/RVL_SDK/bte/gap_conn.c",
-   "src/RVL_SDK/bte/gki.h",
    "src/RVL_SDK/bte/gki_buffer.c",
-   "src/RVL_SDK/bte/gki_common.h",
-   "src/RVL_SDK/bte/gki_int.h",
-   "src/RVL_SDK/bte/gki_target.h",
    "src/RVL_SDK/bte/gki_time.c",
-   "src/RVL_SDK/bte/hci.h",
-   "src/RVL_SDK/bte/hcidefs.h",
-   "src/RVL_SDK/bte/hid_conn.h",
-   "src/RVL_SDK/bte/hiddefs.h",
+   "src/RVL_SDK/bte/hcicmds.c",
+   "src/RVL_SDK/bte/hidd_conn.c",
    "src/RVL_SDK/bte/hidh_api.c",
-   "src/RVL_SDK/bte/hidh_api.h",
-   "src/RVL_SDK/bte/hidh_int.h",
-   "src/RVL_SDK/bte/l2c_api.h",
+   "src/RVL_SDK/bte/l2c_api.c",
    "src/RVL_SDK/bte/l2c_csm.c",
-   "src/RVL_SDK/bte/l2c_int.h",
    "src/RVL_SDK/bte/l2c_link.c",
    "src/RVL_SDK/bte/l2c_main.c",
    "src/RVL_SDK/bte/l2c_utils.c",
-   "src/RVL_SDK/bte/l2cdefs.h",
    "src/RVL_SDK/bte/port_api.c",
-   "src/RVL_SDK/bte/port_api.h",
-   "src/RVL_SDK/bte/port_int.h",
+   "src/RVL_SDK/bte/port_rfc.c",
    "src/RVL_SDK/bte/port_utils.c",
-   "src/RVL_SDK/bte/profiles_api.h",
    "src/RVL_SDK/bte/ptim.c",
-   "src/RVL_SDK/bte/ptim.h",
-   "src/RVL_SDK/bte/rfc_int.h",
    "src/RVL_SDK/bte/rfc_l2cap_if.c",
    "src/RVL_SDK/bte/rfc_mx_fsm.c",
    "src/RVL_SDK/bte/rfc_port_fsm.c",
    "src/RVL_SDK/bte/rfc_port_if.c",
    "src/RVL_SDK/bte/rfc_ts_frames.c",
-   "src/RVL_SDK/bte/rfcdefs.h",
+   "src/RVL_SDK/bte/rfc_utils.c",
    "src/RVL_SDK/bte/rvl/gki_ppc.c",
    "src/RVL_SDK/bte/sdp_api.c",
-   "src/RVL_SDK/bte/sdp_api.h",
    "src/RVL_SDK/bte/sdp_db.c",
    "src/RVL_SDK/bte/sdp_discovery.c",
-   "src/RVL_SDK/bte/sdp_int.h",
+   "src/RVL_SDK/bte/sdp_main.c",
    "src/RVL_SDK/bte/sdp_server.c",
-   "src/RVL_SDK/bte/sdpdefs.h",
+   "src/RVL_SDK/bte/sdp_utils.c",
+   "src/RVL_SDK/bte/stack/btm/btm_inq.c",
    "src/RVL_SDK/bte/stack/btm/btm_pm.c",
    "src/RVL_SDK/bte/stack/gap/gap_api.c",
-   "src/RVL_SDK/bte/stack/hid/hidd_mgmt.c",
-   "src/RVL_SDK/bte/wbt_api.h"
+   "src/RVL_SDK/bte/stack/hid/hidd_api.c",
+   "src/RVL_SDK/bte/stack/hid/hidd_pm.c",
+   "src/RVL_SDK/bte/utl.c",
+   "src/RVL_SDK/bte/wbt_ext.c"
   ],
   "SunPro": [
    "lib/include/internal/fdlibm.h",

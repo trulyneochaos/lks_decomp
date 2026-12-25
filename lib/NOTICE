@@ -53,13 +53,19 @@ Copyright (C) 2000-2012 Broadcom Corporation
 Copyright (C) 2001-2012 Broadcom Corporation
 Copyright (C) 2002-2012 Broadcom Corporation
 Copyright (C) 2003-2012 Broadcom Corporation
+Copyright (C) 2005-2012 Broadcom Corporation
+Copyright (C) 2006-2012 Broadcom Corporation
 Copyright (C) 2009-2012 Broadcom Corporation
 Copyright (C) 2009-2013 Broadcom Corporation
+Copyright (C) 2010-2012 Broadcom Corporation
 Copyright (C) 2016 The Android Open Source Project
 
 Includes changes by muff1n1634, KoopTheKoopa and the mscharged-decomp
-contributors. The lks_decomp project adapted the SDK include paths and
-consolidated the headers.
+contributors, and by the wii-sports-decompilation contributors
+(https://github.com/EliteDro2003/wii-sports-decompilation, commit
+5c4cbbac046db080e22da69c77f6894625a75da7; their NOTICE OF CHANGES blocks are
+kept in each file). The lks_decomp project adapted the SDK include paths,
+resolved the REVOLUTION conditionals and consolidated the headers.
 
                                  Apache License
                            Version 2.0, January 2004

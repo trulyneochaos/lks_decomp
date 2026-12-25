@@ -1,175 +1,184 @@
-#include "hidd_int.h"
+/******************************************************************************
+ *
+ *  NOTICE OF CHANGES
+ *  2026/12/23:
+ *      - Write this file from the game code, using the types of the newer
+ *        BTE headers. The names are a guess where no header has them.
+ *
+ ******************************************************************************/
 
-#include <cstring>
 
-#include <decomp.h>
 
-#include "data_types.h"
+/******************************************************************************
+ *
+ *  Copyright (C) 2002-2012 Broadcom Corporation
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at:
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ ******************************************************************************/
 
-#include "btm_api.h"
-#include "btu.h"
+#include <string.h>
+
 #include "gki.h"
+#include "bt_types.h"
+#include "hiddefs.h"
 #include "hidd_api.h"
+#include "hidd_int.h"
+#include "btu.h"
+#include "btm_api.h"
 
-static tHID_DEV_PWR_MD const pwr_modes[3] =
+/*******************************************************************************
+**
+** Function         hidd_pm_set_now
+**
+** Description      This function asks BTM for a power mode. If the link must
+**                  become active first, the wanted mode is set after the mode
+**                  change. Returns TRUE if the mode is set or was requested,
+**                  FALSE on error.
+**
+*******************************************************************************/
+BOOLEAN hidd_pm_set_now (tBTM_PM_PWR_MD *p_req_mode)
 {
-    {320, 160, 10, 20, 0},
-    {320, 160, 10, 20, 2},
-    {640, 320,  0,  0, 3},
-};
+    tBTM_PM_PWR_MD  act = {0, 0, 0, 0, BTM_PM_MD_ACTIVE};
+    UINT8           st = BTM_SUCCESS;
 
-
-UINT8 hidd_pm_set_now(tHID_DEV_PWR_MD *p_req_mode)
-{
-    tHID_DEV_PWR_MD act_pm = {0};
-    tBTM_STATUS st = 0;
-
-    if (hd_cb.pm_ctrl_busy
-        || (p_req_mode->mode == hd_cb.curr_pm.mode
-            && (p_req_mode->mode == 0
-                || (hd_cb.curr_pm.interval >= p_req_mode->min
-                    && hd_cb.curr_pm.interval <= p_req_mode->max))))
+    /* Nothing to do if a change is in progress or the mode is already right */
+    if ((hd_cb.pm.pm_in_progress)
+     || ((p_req_mode->mode == hd_cb.pm.curr_mode)
+      && ((p_req_mode->mode == BTM_PM_MD_ACTIVE)
+       || ((hd_cb.pm.curr_interval >= p_req_mode->min)
+        && (hd_cb.pm.curr_interval <= p_req_mode->max)))))
     {
-        hd_cb.final_pm.mode = 0xff;
-        return 1;
+        hd_cb.pm.pending_mode.mode = HIDD_PM_MD_NONE;
+        return (TRUE);
     }
 
     switch (p_req_mode->mode)
     {
-    case 0:
-        if (hd_cb.curr_pm.mode == 2)
+    case BTM_PM_MD_ACTIVE:
+        if (hd_cb.pm.curr_mode == BTM_PM_MD_SNIFF)
         {
-            st = BTM_SetPowerMode(0x80, hd_cb.host_addr,
-                                  (tBTM_PM_PWR_MD *)&act_pm);
-            hd_cb.pm_ctrl_busy = TRUE;
+            st = BTM_SetPowerMode (BTM_PM_SET_ONLY_ID, hd_cb.host_bdaddr, &act);
+            hd_cb.pm.pm_in_progress = TRUE;
         }
-        else if (hd_cb.curr_pm.mode == 3)
+        else if (hd_cb.pm.curr_mode == BTM_PM_MD_PARK)
         {
-            st = BTM_SetPowerMode(0x80, hd_cb.host_addr,
-                                  (tBTM_PM_PWR_MD *)&act_pm);
-            hd_cb.pm_ctrl_busy = TRUE;
+            st = BTM_SetPowerMode (BTM_PM_SET_ONLY_ID, hd_cb.host_bdaddr, &act);
+            hd_cb.pm.pm_in_progress = TRUE;
         }
-
         break;
 
-    case 2:
-        if (hd_cb.curr_pm.mode != 0)
+    case BTM_PM_MD_SNIFF:
+        if (hd_cb.pm.curr_mode != BTM_PM_MD_ACTIVE)
         {
-            hidd_pm_set_now(&act_pm);
+            hidd_pm_set_now (&act);
         }
         else
         {
-            st = BTM_SetPowerMode(0x80, hd_cb.host_addr,
-                                  (tBTM_PM_PWR_MD *)p_req_mode);
-            hd_cb.pm_ctrl_busy = TRUE;
+            st = BTM_SetPowerMode (BTM_PM_SET_ONLY_ID, hd_cb.host_bdaddr, p_req_mode);
+            hd_cb.pm.pm_in_progress = TRUE;
         }
-
         break;
 
-    case 3:
-        if (hd_cb.curr_pm.mode != 0)
+    case BTM_PM_MD_PARK:
+        if (hd_cb.pm.curr_mode != BTM_PM_MD_ACTIVE)
         {
-            hidd_pm_set_now(&act_pm);
+            hidd_pm_set_now (&act);
         }
         else
         {
-            st = BTM_SetPowerMode(0x80, hd_cb.host_addr,
-                                  (tBTM_PM_PWR_MD *)p_req_mode);
-            hd_cb.pm_ctrl_busy = TRUE;
+            st = BTM_SetPowerMode (BTM_PM_SET_ONLY_ID, hd_cb.host_bdaddr, p_req_mode);
+            hd_cb.pm.pm_in_progress = TRUE;
         }
+        break;
 
+    default:
         break;
     }
 
-    if (st == 0 || st == 1)
-        return 1;
+    if ((st == BTM_SUCCESS) || (st == BTM_CMD_STARTED))
+        return (TRUE);
 
-    st += 55;
-
+    st += HIDD_PM_ERR_BASE;
     if (hd_cb.callback)
-        (*hd_cb.callback)(4, hd_cb.conn_substate,
-                          (tHID_DEV_REG_INFO_CBACK_DATA *)&st);
+        (*hd_cb.callback) (HID_DHOST_EVT_PM_FAILED, hd_cb.pm.conn_substate, &st);
 
-    return 0;
+    return (FALSE);
 }
 
-#ifdef __MWERKS__
-static
-#endif
-UINT8 hidd_pm_set_power_mode(tHID_DEV_PWR_MD *p_req_mode)
-{
-    memcpy(&hd_cb.final_pm, p_req_mode, sizeof hd_cb.final_pm);
-
-    return hidd_pm_set_now(p_req_mode);
-}
-
-void hidd_pm_proc_mode_change(UINT8 hci_status, UINT8 mode, UINT16 interval)
+/*******************************************************************************
+**
+** Function         hidd_pm_proc_mode_change
+**
+** Description      This function is called by BTU when the power mode of a
+**                  link has changed. It sets the next mode, and tells the
+**                  user about the change.
+**
+*******************************************************************************/
+void hidd_pm_proc_mode_change (UINT8 hci_status, UINT8 mode, UINT16 interval)
 {
     if (!hd_cb.reg_flag)
         return;
 
-    hd_cb.pm_ctrl_busy = FALSE;
+    hd_cb.pm.pm_in_progress = FALSE;
 
-    if (hci_status != 0)
+    if (hci_status != HCI_SUCCESS)
     {
-        if (!hd_cb.callback)
-            return;
-
-        (*hd_cb.callback)(4, hd_cb.conn_substate,
-                          (tHID_DEV_REG_INFO_CBACK_DATA *)&hci_status);
-
+        if (hd_cb.callback)
+            (*hd_cb.callback) (HID_DHOST_EVT_PM_FAILED, hd_cb.pm.conn_substate, &hci_status);
         return;
     }
 
-    hd_cb.curr_pm.mode = mode;
-    hd_cb.curr_pm.interval = interval;
+    hd_cb.pm.curr_mode = mode;
+    hd_cb.pm.curr_interval = interval;
 
-    if (hd_cb.final_pm.mode != 0xff)
+    if (hd_cb.pm.pending_mode.mode != HIDD_PM_MD_NONE)
     {
-        if (hd_cb.final_pm.mode != hd_cb.curr_pm.mode
-            || (hd_cb.final_pm.mode != 0
-                && (hd_cb.curr_pm.interval < hd_cb.final_pm.min
-                    || hd_cb.curr_pm.interval > hd_cb.final_pm.max)))
-        {
-            hidd_pm_set_now(&hd_cb.final_pm);
-        }
+        /* Set the pending mode, unless the link has it now */
+        if ((hd_cb.pm.pending_mode.mode != mode)
+         || ((hd_cb.pm.pending_mode.mode != BTM_PM_MD_ACTIVE)
+          && ((interval < hd_cb.pm.pending_mode.min)
+           || (interval > hd_cb.pm.pending_mode.max))))
+            hidd_pm_set_now (&hd_cb.pm.pending_mode);
         else
-        {
-            hd_cb.final_pm.mode = 0xff;
-        }
+            hd_cb.pm.pending_mode.mode = HIDD_PM_MD_NONE;
     }
-    else if (hd_cb.curr_pm.mode == 0)
+    else if (mode == BTM_PM_MD_ACTIVE)
     {
-        hidd_pm_start();
+        /* The link became active by itself. Use the busy mode until there is no activity. */
+        memcpy (&hd_cb.pm.pending_mode, &hd_cb.pm.busy_mode, sizeof (tBTM_PM_PWR_MD));
+        hidd_pm_set_now (&hd_cb.pm.busy_mode);
+        hd_cb.pm.conn_substate = HIDD_BUSY_CONN_ST;
+
+        hd_cb.pm.idle_timer.param = (UINT32)hidd_pm_inact_timeout;
+        btu_start_timer (&hd_cb.pm.idle_timer, BTU_TTYPE_USER_FUNC, HID_DEV_INACT_TIMEOUT);
     }
 
     if (hd_cb.callback)
-    {
-        (*hd_cb.callback)(3, mode,
-                          (tHID_DEV_REG_INFO_CBACK_DATA *)&interval);
-    }
+        (*hd_cb.callback) (HID_DHOST_EVT_MODECHG, mode, &interval);
 }
 
-void hidd_pm_inact_timeout(void)
+/*******************************************************************************
+**
+** Function         hidd_pm_inact_timeout
+**
+** Description      This function is called when there was no activity for
+**                  some time. It sets the idle mode.
+**
+*******************************************************************************/
+void hidd_pm_inact_timeout (TIMER_LIST_ENT *p_tle)
 {
-    hidd_pm_set_power_mode(&hd_cb.pm_params[1]);
-
-    hd_cb.conn_substate = 1;
+    memcpy (&hd_cb.pm.pending_mode, &hd_cb.pm.idle_mode, sizeof (tBTM_PM_PWR_MD));
+    hidd_pm_set_now (&hd_cb.pm.idle_mode);
+    hd_cb.pm.conn_substate = HIDD_IDLE_CONN_ST;
 }
-
-#ifdef __MWERKS__
-static
-#endif
-UINT8 hidd_pm_start(void)
-{
-    hidd_pm_set_power_mode(&hd_cb.pm_params[0]);
-
-    hd_cb.conn_substate = 0;
-
-    hd_cb.idle_tle.param = (TIMER_PARAM_TYPE)&hidd_pm_inact_timeout;
-    btu_start_timer(&hd_cb.idle_tle, 22, 60);
-
-    return 0;
-}
-
-

@@ -138,7 +138,7 @@ typedef struct { unsigned int a, b, c, d; } Q4;
 typedef struct { unsigned int x, y; } Q2;
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* lbl_80557410;
+extern unsigned char* p_bta_sys_cfg;
 extern unsigned char lbl_80558390;
 extern unsigned char lbl_805448F4[];
 extern unsigned char lbl_80544A28[];
@@ -155,7 +155,7 @@ typedef struct S805448F4 {
     unsigned char t74[8];
     void (*cb)(void);
 } S805448F4;
-extern unsigned char lbl_8055F748;
+extern unsigned char BT_BD_ANY;
 typedef struct {
     unsigned char pad0[0x31];
     unsigned char conn;
@@ -224,7 +224,7 @@ void fn_803EBB50(void*, int, unsigned char);
 extern void (*lbl_80495590[])(unsigned short*);
 extern unsigned char lbl_804955C4[];
 extern unsigned char lbl_805449F8[];
-extern unsigned char* lbl_805573F0;
+extern unsigned char* p_bta_dm_pm_cfg;
 extern void fn_803FFB64(void*, void*);
 extern void fn_803EE6FC(void);
 extern void fn_803EEDFC(unsigned char*, unsigned char, unsigned short, unsigned char);
@@ -473,7 +473,7 @@ extern double fn_803D40D4(double, double, int);
 extern unsigned char lbl_8054CFA0[];
 extern void fn_80417AC8(void);
 extern int fn_8039AF0C(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char lbl_80558380;
+extern unsigned char bte_target_mode;
 extern void fn_803EAED8(const char*, ...);
 typedef struct TRKEvent {
     int type;
@@ -4814,37 +4814,37 @@ void fn_803EAED8(const char *a, ...)
 }
 
 void fn_803EAF94(int type, const char *fmt) {
-    if (lbl_80558380 == 0)
+    if (bte_target_mode == 0)
         fn_803EAED8((const char *)type, fmt);
 }
 
 void fn_803EAFAC(const char* fmt) {
-    if (lbl_80558380 == 0)
+    if (bte_target_mode == 0)
         fn_803EAED8(fmt);
 }
 
 void fn_803EAFC4(const char* fmt) {
-    if (lbl_80558380 == 0)
+    if (bte_target_mode == 0)
         fn_803EAED8(fmt);
 }
 
 void fn_803EAFDC(const char* fmt) {
-    if (lbl_80558380 == 0)
+    if (bte_target_mode == 0)
         fn_803EAED8(fmt);
 }
 
 void fn_803EAFF4(const char* fmt) {
-    if (lbl_80558380 == 0)
+    if (bte_target_mode == 0)
         fn_803EAED8(fmt);
 }
 
 void fn_803EB00C(const char* fmt) {
-    if (lbl_80558380 == 0)
+    if (bte_target_mode == 0)
         fn_803EAED8(fmt);
 }
 
 void fn_803EB024(const char* fmt) {
-    if (lbl_80558380 == 0)
+    if (bte_target_mode == 0)
         fn_803EAED8(fmt);
 }
 
@@ -4999,9 +4999,9 @@ void fn_803EB8D8(int a, int b, int c)
 void fn_803EB90C(void)
 {
     memset(lbl_805447B8, 0, 0x8c);
-    fn_803EBB50(lbl_805447B8 + 0x68, 0x3e8, lbl_80557410[3]);
+    fn_803EBB50(lbl_805447B8 + 0x68, 0x3e8, p_bta_sys_cfg[3]);
     lbl_805447B8[0x7d] = fn_803E9AB0();
-    lbl_80558390 = lbl_80557410[4];
+    lbl_80558390 = p_bta_sys_cfg[4];
 }
 
 void fn_803EBA5C(void)
@@ -5022,7 +5022,7 @@ void fn_803EBA7C(unsigned char idx, int value)
 #pragma dont_inline on
 void* fn_803EBA90(void* a)
 {
-    fn_803E8844(lbl_805447B8[0x7d], lbl_80557410[2], (int)a);
+    fn_803E8844(lbl_805447B8[0x7d], p_bta_sys_cfg[2], (int)a);
 }
 #pragma dont_inline reset
 
@@ -5073,7 +5073,7 @@ void* fn_803E8690(void*);
 extern void* fn_803E8408(int n);
 extern void fn_803CE4F0(void*, const void*, int);
 #pragma dont_inline on
-void fn_803EBD30(void** p) {
+void utl_freebuf(void** p) {
     if (*p != 0) {
         fn_803E8690(*p);
         *p = 0;
@@ -5083,7 +5083,7 @@ void fn_803EBD30(void** p) {
 
 void fn_803EBE84(void)
 {
-    fn_80404360((int)&lbl_8055F748, 0);
+    fn_80404360((int)&BT_BD_ANY, 0);
     fn_803EBAE0();
     fn_803F537C(0, 0, 0);
     fn_803F57F8(0, 0, 0);
@@ -5564,10 +5564,10 @@ void fn_803EDFBC(unsigned char* self)
     unsigned short s = *(unsigned short*)(self + 6);
     lbl_805448F4[0x101] = s;
     if ((s & 0xff) != 0) {
-        fn_80404360((int)&lbl_8055F748, (unsigned short)0xffff);
+        fn_80404360((int)&BT_BD_ANY, (unsigned short)0xffff);
         fn_80404298(0, (unsigned short)0xffff, 1);
     } else {
-        fn_80404360((int)&lbl_8055F748, 2);
+        fn_80404360((int)&BT_BD_ANY, 2);
         fn_80404298(0, 2, 1);
     }
 }
@@ -5746,7 +5746,7 @@ int fn_803EE5B4(unsigned short *p)
 void fn_803EE67C(void)
 {
     memset(lbl_805449F8, 0, 0x2e);
-    if (lbl_805573F0[1] != 0) {
+    if (p_bta_dm_pm_cfg[1] != 0) {
         fn_803EB6D8((unsigned int)fn_803EE6FC);
         fn_803F6E70(3, lbl_805448F4 + 0x95, fn_803EEDFC);
     }
@@ -5784,9 +5784,9 @@ void fn_803EF310(void) {
         buf[0] = 6;
     }
     for (i = 0; i < 0x10; i++) {
-        fn_803EBD30((void**)(lbl_80544A28 + i * 0x20 + 0x14));
+        utl_freebuf((void**)(lbl_80544A28 + i * 0x20 + 0x14));
     }
-    fn_803EBD30((void**)(lbl_80544A28 + 0x228));
+    utl_freebuf((void**)(lbl_80544A28 + 0x228));
     (*(void (**)(int, void*))(lbl_80544A28 + 0x224))(1, buf);
     memset(lbl_80544A28, 0, 0x230);
 }
@@ -5831,7 +5831,7 @@ void fn_803EF974(unsigned char* self, unsigned short* o) {
 void fn_803EFA2C(unsigned char* a, unsigned char* b) {
     unsigned char* d = *(unsigned char**)(b + 0xc);
     fn_80429338(*(unsigned short*)(b + 6) & 0xff, d + *(unsigned short*)(d + 4) + 8, *(unsigned short*)(d + 2), a[0x1b], a[0x13], a[0x15]);
-    fn_803EBD30((void**)&d);
+    utl_freebuf((void**)&d);
 }
 
 void fn_803F00E4(int a) {
@@ -5943,13 +5943,13 @@ void fn_803F0AF0(unsigned short a)
 extern void* fn_803E8408(int);
 extern void* fn_803EBA90(void*);
 extern unsigned char lbl_804C9738[];
-extern void fn_803EBD30(void**);
+extern void utl_freebuf(void**);
 void fn_803F1240(unsigned char* p) {
     unsigned char v;
     if (p[0x16] != 0xff)
         (lbl_80544A28 + p[0x16])[0x214] = 0x10;
     v = p[0x12];
-    fn_803EBD30((void**)(p + 4));
+    utl_freebuf((void**)(p + 4));
     memset(p, 0, 0x20);
     p[0x12] = v;
     p[0x1c] = 1;
@@ -5960,7 +5960,7 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
 {
     extern unsigned char lbl_804C9A9C[];
     extern void* fn_803E8408(int);
-    extern void fn_803EBD30(void**);
+    extern void utl_freebuf(void**);
     unsigned char* o = (unsigned char*)obj;
     int has;
     if (lbl_80558390 >= 5) {
@@ -5973,7 +5973,7 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
     o[0x13] = a4;
     o[0x15] = a5;
     if (has) {
-        fn_803EBD30((void**)(o + 4));
+        utl_freebuf((void**)(o + 4));
         if (*(unsigned short*)a3 != 0) {
             *(void**)(o + 4) = fn_803E8408(*(unsigned short*)a3);
             if (*(void**)(o + 4) != 0) {
@@ -5986,13 +5986,13 @@ void fn_803F12C0(void* obj, unsigned char a1, unsigned short a2, unsigned char* 
 
 int fn_803F137C(unsigned char* obj, unsigned int id)
 {
-    extern unsigned char* lbl_80557408;
-    unsigned char* base = lbl_80557408;
+    extern unsigned char* p_bta_hh_cfg;
+    unsigned char* base = p_bta_hh_cfg;
     unsigned char i;
     unsigned int key = (id >> 2) & 0x3f;
     for (i = 0; i < base[0]; i++) {
-        if (key == *(unsigned char*)(*(unsigned char**)(lbl_80557408 + 4) + i * 2)) {
-            obj[0x15] = *(unsigned char*)(*(unsigned char**)(lbl_80557408 + 4) + i * 2 + 1);
+        if (key == *(unsigned char*)(*(unsigned char**)(p_bta_hh_cfg + 4) + i * 2)) {
+            obj[0x15] = *(unsigned char*)(*(unsigned char**)(p_bta_hh_cfg + 4) + i * 2 + 1);
             return 1;
         }
     }
@@ -11987,7 +11987,7 @@ int fn_80431584(void)
     return 0x1;
 }
 
-extern unsigned char* lbl_80557408;
+extern unsigned char* p_bta_hh_cfg;
 extern unsigned char lbl_804C9A9C[];
 unsigned char fn_8043158C(unsigned char* p, int n)
 {

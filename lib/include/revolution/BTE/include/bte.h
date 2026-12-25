@@ -3,10 +3,12 @@
  *  NOTICE OF CHANGES
  *  2024/03/25:
  *      - Remove Linux #includes for RVL target
- *
+ * 
  *  Compile with REVOLUTION defined to include these changes.
- *
+ * 
  ******************************************************************************/
+
+
 
 /******************************************************************************
  *
@@ -34,12 +36,7 @@
 #ifndef BTE_H
 #define BTE_H
 
-#ifndef REVOLUTION
-#include <semaphore.h>
-#include <signal.h>
-#include <pthread.h>
-#endif
-#include "revolution/BTE/include/bt_target.h"
+#include <revolution/BTE/include/bt_target.h>
 
 /* by default on shutdown, baudrate is reset 115kbits. this should NOT be need for platforms
  * that kill BTE driver and remove/reset BT chip
@@ -49,78 +46,51 @@
 #endif
 
 /* Target Modes (based on jumper settings on hardware [see user manual]) */
-#if 0
-enum {
-    BTE_MODE_SERIAL_APP ,
-    BTE_MODE_APPL ,
-    BTE_MODE_RESERVED ,
-    BTE_MODE_SAMPLE_APPS ,
-    BTE_MODE_DONGLE ,
-    BTE_MODE_APPL_PROTOCOL_TRACE ,
-    BTE_MODE_INVALID ,
+enum
+{
+                            /* BTE                  BBY                     */
+                            /* J3   J4              SW3-3   SW3-2   SW3-1   */
+                            /* -------------------------------------------- */
+    BTE_MODE_SERIAL_APP,    /* OUT  OUT             OFF     OFF     OFF     Sample serial port application      */
+    BTE_MODE_APPL,    	    /* IN   OUT             OFF     OFF     ON      Target used with Tester through RPC */
+    BTE_MODE_RESERVED,      /* OUT  IN              OFF     ON      OFF     Reserved                            */
+    BTE_MODE_SAMPLE_APPS,   /* IN   IN              OFF     ON      ON      Sample applications (ICP/HSP)       */
+    BTE_MODE_DONGLE,        /* not yet supported    ON      OFF     OFF     Dongle mode                         */
+    BTE_MODE_APPL_PROTOCOL_TRACE, /* this is a fake mode do allow protocol tracing in application without rpc */
+    BTE_MODE_INVALID
 };
-#else
-enum  {
-    BTE_MODE_SERIAL_APP ,
-    BTE_MODE_APPL ,
-    BTE_MODE_RESERVED ,
-    BTE_MODE_SAMPLE_APPS ,
-    BTE_MODE_DONGLE ,
-    BTE_MODE_APPL_PROTOCOL_TRACE ,
-    BTE_MODE_INVALID ,
-} ;
-#endif
 
-extern volatile UINT8    bte_target_mode;    /* indicates the mode that the board is running*/
+extern volatile UINT8    bte_target_mode;    /* indicates the mode that the board is running in */
 
 /* Startup options */
 extern UINT32 bte_startup_options;                      /* Switch and jumper settings at startup */
 void bte_get_startup_options(UINT32 *p_options);        /* Platform specific function for getting startup options */
 
-#ifndef BTE_OPTIONS_TARGET_MODE_MASK
 #define BTE_OPTIONS_TARGET_MODE_MASK    0x00000007      /* bits 2-0 indicate target mode (QuickConnect: jp3 & jp4, BBY: SW3-1 & SW3-2)*/
-#endif
+
 
 /****************************************************************************
  * Definitions to define which type of application gets built
  ****************************************************************************/
-#ifndef BUILD_HCITOOL
 #define BUILD_HCITOOL         FALSE
-#endif
-#ifndef BUILD_L2PING
 #define BUILD_L2PING          FALSE
-#endif
 
-#ifndef LINUX_FM_DRIVER_INCLUDED
+
 #define LINUX_FM_DRIVER_INCLUDED		FALSE
-#endif
+
 
 /* hcisu userial operations. should probably go into bt_types to avoid collisions! */
-#ifndef BT_EVT_TO_HCISU_USERIAL_OP
 #define BT_EVT_TO_HCISU_USERIAL_OP (0x0080 | BT_EVT_HCISU)
-#endif
 /* operation for above hcisu event */
-#ifndef BT_HCISU_USERIAL_OPEN
 #define BT_HCISU_USERIAL_OPEN (0)   /* open serial port calling USERIAL_Open() */
-#endif
-#ifndef BT_HCISU_USERIAL_CLOSE
 #define BT_HCISU_USERIAL_CLOSE (1)  /* close userial port */
-#endif
 /* options associated with close op */
-#ifndef BT_HCISU_USERIAL_CL_NO_DIS_BT
 #define BT_HCISU_USERIAL_CL_NO_DIS_BT   0 /* do not touch bt_wake and power gpio */
-#endif
-#ifndef BT_HCISU_USERIAL_CL_DIS_BT
 #define BT_HCISU_USERIAL_CL_DIS_BT      1 /* put power and bt_wake into defined off state to preserve
                                              power */
-#endif
 /* status codes for callback */
-#ifndef BTE_HCISU_USERIAL_FAIL
 #define BTE_HCISU_USERIAL_FAIL      0
-#endif
-#ifndef BTE_HCISU_USERIAL_OK
 #define BTE_HCISU_USERIAL_OK        1
-#endif
 typedef void (tUSERIAL_MSG_CBACK) (int status);
 typedef struct tHCISU_USERIAL_MSG_tag {
     BT_HDR      hdr;
@@ -134,6 +104,7 @@ extern void bte_hcisu_userial_oper( tUSERIAL_MSG_CBACK *p_cback, UINT8 port, UIN
 
 /* Pointer to function for sending HCI commands and data to the HCI tranport */
 extern int (*p_bte_hci_send)(UINT16 port, BT_HDR *p_msg);
+
 
 /* Protocol trace mask */
 extern UINT32 bte_proto_trace_mask;
@@ -150,7 +121,7 @@ typedef struct tBAUD_REG_tag {
     UINT8 ExplicitBaudRate3;
 } tBAUD_REG;
 
-#include "gki.h"
+#include <revolution/BTE/gki/common/gki.h>
 
 extern const tBAUD_REG baud_rate_regs[];
 

@@ -55,9 +55,6 @@ typedef struct {
     u32 packedSize;
 } SCItem;
 
-typedef UINT8 BD_ADDR[6];
-typedef UINT8 LINK_KEY[16];
-
 typedef struct {
     BD_ADDR bd_addr;
     u8 bd_name[64];

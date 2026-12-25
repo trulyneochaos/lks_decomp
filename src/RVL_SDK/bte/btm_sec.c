@@ -1,3574 +1,7606 @@
-#ifndef DECL_ADDRESS
-#ifdef __MWERKS__
-#define DECL_ADDRESS(addr) : (addr)
-#else
-#define DECL_ADDRESS(addr)
+/******************************************************************************
+ *
+ *  NOTICE OF CHANGES
+ *  2026/12/23:
+ *      - Add the old security manager, derived from this file and from the code of the game
+ * 
+ *  Compile with REVOLUTION defined to include these changes.
+ * 
+ ******************************************************************************/
+
+
+
+/******************************************************************************
+ *
+ *  Copyright (C) 1999-2012 Broadcom Corporation
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at:
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ ******************************************************************************/
+
+/******************************************************************************
+ *
+ *  This file contains functions for the Bluetooth Security Manager
+ *
+ ******************************************************************************/
+
+#include <string.h>
+#include "bt_types.h"
+#include "hcimsgs.h"
+#include "btu.h"
+#include "btm_int.h"
+#include "l2c_int.h"
+
+#if (BT_USE_TRACES == TRUE && BT_TRACE_VERBOSE == FALSE)
+/* needed for sprintf() */
+#include <stdio.h>
 #endif
+
+#if BLE_INCLUDED == TRUE
+    #include "gatt_int.h"
 #endif
-extern unsigned char _speakerVolume;
 
-// WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
-// each keeps its own pragmas between #pragma push and #pragma pop.
+#define BTM_SEC_MAX_COLLISION_DELAY     (GKI_SECS_TO_TICKS(5))
 
-// --- auto/text_803D0CAC.c
-#pragma push
-typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
-typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern unsigned char hd_cb[];
-extern const char lbl_804CB708[];
-extern const char lbl_804CB720[];
-extern const char lbl_804CB738[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char rfc_cb[];
-extern void rfcomm_l2cap_if_init(void);
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-extern int _initialized;
-extern unsigned char _sensorBarPos;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-extern void rfc_check_send_cmd(unsigned char *, int);
-struct s805572A0 { unsigned short a; unsigned short b; };
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void *);
-extern unsigned char __vt__Q36nw4hbm3lyt19ArcResourceAccessor[];
-void ControllerCallback__Q210homebutton10ControllerFll(int, int);
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char *, int);
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *, int, int);
-int WPADGetInfoAsync(int, int, void (*)(int, int));
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void PORT_DlcEstablishCnf(unsigned char *, unsigned int, int, int);
-extern const char *__HBMVersion[];
-#define __HBMVersion (__HBMVersion[0])
-extern unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-extern void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(void *, void *);
-extern int getSelectBtnNum__Q210homebutton10HomeButtonFv(void *);
-extern void __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, int);
-extern void OSRegisterShutdownFunction(void *);
-extern int WUDInit(void);
-extern void __dl__FPv(void *);
-extern void WPADiExcludeButton(void *);
-extern void WPADiCopyOut(void *);
-extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void WUD_DEBUGPrint(const char *, ...);
-extern const char lbl_804D09C4[];
-extern void WPADiInitSub(void);
-extern unsigned char _regShutdown;
-extern int _startup, _initialized, _recFlag, _recCnt;
-extern unsigned char ShutdownFunctionInfo[];
-extern void init__Q210homebutton10HomeButtonFv(void);
-extern const char lbl_804CD2E8[];
-extern const char lbl_804CD48C[];
-extern void port_rfc_closed(void *, int);
-extern const char lbl_804CD4A0[];
-extern void rfc_release_multiplexer_channel(void *);
-extern void RFCOMM_StartRsp(void *, unsigned short);
-extern const float lbl_804959D4[];
-extern unsigned char lbl_804CA4BC[];
-typedef struct {
-    unsigned char flags[8];
-    unsigned char firstAlarm[4][0x30];
-    unsigned char secondAlarm[4][0x30];
-    unsigned char *entries[4];
-} StateAlarmTable;
-extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
-extern unsigned char* _wpdcb[];
-extern unsigned char _dev_handle_index[];
-extern const char lbl_804CEF28[];
-extern const char lbl_804CEF40[];
-extern int WPADiHIDParser();
-extern const char lbl_804D0A30[];
-extern const char lbl_804D1074[];
-extern const char lbl_804D0A58[];
-extern unsigned int __THPLCWork512[];
-extern unsigned int __THPLCWork672[];
-extern const char* __THPVersion;
-extern int __THPInitFlag;
-extern void __mtspr(int, unsigned int);
-unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btu_cb[];
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-extern void btm_cback_803FD850(int, int);
-extern unsigned char lbl_804C9738[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_80557438[];
-extern int memcmp(void*, void*, int);
-extern char lbl_804CA8A8[];
-extern int btsnd_hcic_reset(void);
-extern int btsnd_hcic_read_local_features(void);
-extern void btsnd_hcic_change_name(void*, void*);
-extern unsigned char lbl_804C90A0[];
-extern void bta_dm_search_timer_cback(void);
-extern void bta_dm_discover_next_device(void);
-extern unsigned char bta_sys_cb[];
-extern void bta_hh_co_data(int, void*, int, int, int, int);
-extern char bta_hh_reg;
-extern void btm_sec_init(int);
-extern void btm_sco_init(void);
-extern unsigned int btm_esco_defaults[];
-typedef struct { unsigned int a, b, c, d; } Q4;
-typedef struct { unsigned int x, y; } Q2;
-typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
-typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* lbl_80557410;
-extern unsigned char appl_trace_level;
-extern unsigned char bta_dm_cb[];
-extern unsigned char bta_hh_cb[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_804C9354[];
-extern unsigned char HID_HostDeregister(void);
-extern unsigned char HID_HostCloseDev(unsigned int);
-extern void bta_hh_sm_execute(void* a, int b, void* c);
-extern void bta_hh_start_sdp(void* a, void* b);
-typedef struct S805448F4 {
-    unsigned char pad[0x72];
-    unsigned char b72;
-    unsigned char pad73;
-    unsigned char t74[8];
-    void (*cb)(void);
-} S805448F4;
-extern unsigned char lbl_8055F748;
-typedef struct {
-    unsigned char pad0[0x31];
-    unsigned char conn;
-    unsigned char pad32[2];
-    unsigned short unk34;
-    unsigned char pad36[4];
-    unsigned short unk3a;
-    unsigned char pad3c[0x18];
-    unsigned short unk54;
-    unsigned char pad56[2];
-    int unk58;
-    unsigned char pad5c[0xc0];
-} Slot80544C58;
-typedef struct {
-    Slot80544C58 slots[5];
-    unsigned char pad58c[0x38];
-    void (*cb)(void*);
-} Global80544C58;
-typedef struct {
-    unsigned char b0;
-    unsigned char pad[7];
-    unsigned short w8;
-} Msg80544C58;
-typedef struct {
-    unsigned char pad[0x10];
-    unsigned int unk10;
-} P80544C58;
-#define G80544C58 ((Global80544C58*)btm_cb)
-void btm_inq_db_reset(void);
-void btm_discovery_db_reset(void);
-void btm_acl_device_down(void);
-void btm_db_reset(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-extern unsigned char lbl_804C9080[];
-extern unsigned char lbl_804C9708[];
-void L2CA_SetIdleTimeoutByBdAddr(int, int);
-void bta_sys_disable(void);
-void* GKI_getpoolbuf(int);
-void btsnd_hcic_write_scan_enable(void*, int);
-void BTM_SendHciReset(void (*)(void));
-int L2CA_SetIdleTimeout(int, int, int);
-extern unsigned char lbl_804CC228[];
-extern unsigned char lbl_80552988[];
-extern unsigned char gap_cb[];
-extern unsigned char lbl_804CB040[];
-void gap_connect_ind(void);
-void gap_connect_cfm(void);
-void gap_config_ind(void);
-void gap_config_cfm(void);
-void gap_disconnect_ind(void);
-void gap_data_ind(void);
-void gap_congestion_ind(void);
-void btu_hcif_send_cmd(void);
-void bta_dm_reset_complete(void);
-void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
-void btsnd_hcic_write_inqscan_type(void*, int);
-void BTM_SetDiscoverability(int, int, int);
-void BTM_SetConnectability(int, int, int);
-void bta_dm_disable_pm(void);
-unsigned short BTM_GetNumAclLinks(void);
-void bta_dm_disable_conn_down_timer_cback(void);
-int btm_remove_acl(void*);
-void bta_dm_disable_timer_cback(void);
-void ptim_init(void*, int, unsigned char);
-extern void (*bta_dm_action[])(unsigned short*);
-extern unsigned char bta_dm_st_table[];
-extern unsigned char bta_dm_conn_srvcs[];
-extern unsigned char* lbl_805573F0;
-extern void btsnd_hcic_write_dev_class(void*, void*);
-extern void bta_dm_pm_cback(void);
-extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
-extern int BTM_PmRegister(int, void*, void*);
-extern void bta_dm_pm_set_mode(void*, int);
-extern unsigned char l2cb[];
-extern void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, int);
-extern void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
-extern void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
-extern void __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, int);
-extern int ARCFastOpen(unsigned int *, int, unsigned int *);
-extern int ARCGetStartAddrInMem(unsigned int *);
-extern unsigned int ARCGetLength(const unsigned int *);
-extern int ARCClose(void);
-extern const char *scBtnName__Q210homebutton10HomeButton[];
-extern const char *scFuncTouchPaneName__Q210homebutton10HomeButton[];
-extern const char lbl_804CB8B4[];
-extern int L2CA_DisconnectReq(void *);
-extern const char lbl_804CBD00[], lbl_804CBD34[];
-extern unsigned char *l2cu_find_rcb_by_psm(int);
-extern const char lbl_804CBFB0[], lbl_804CBFD0[];
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void PORT_LineStatusInd(unsigned char *, unsigned int, unsigned int);
-extern void rfc_send_rls(unsigned char *, unsigned int, int, unsigned int);
-extern void rfc_port_timer_stop(unsigned char *);
-extern void rfc_send_fcon(unsigned char *, int);
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void rfc_send_fcoff(unsigned char *, int);
-extern void rfc_send_buf_uih(unsigned char *, int, unsigned char *);
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-extern unsigned char lbl_804CA218[];
-extern unsigned char lbl_804CA258[];
-extern void btsnd_hcic_write_page_tout(void*, int);
-extern void btsnd_hcic_write_pagescan_type(void*, int);
-extern void btsnd_hcic_write_inquiry_mode(void*, int);
-extern unsigned char btsnd_hcic_rmt_name_req_cancel(void*);
-extern unsigned char lbl_804CA49C[];
-void ptim_timer_update(void*);
-void GKI_remove_from_timer_list(void*, int);
-void ptim_stop_timer(void*, int);
-void WUDiInitSub(void);
-void WUDGetAllocatedMemSize(void);
-typedef struct S80540EC0 {
-    int w0;
-    int pad[3];
-    unsigned char b10, b11, b12, b13;
-    int pad2[3];
-    void (*cb)(int, int);
-    int pad3;
-    unsigned char b28, b29;
-    unsigned char pad4[2];
-    unsigned short w34;
-    unsigned char pad5[2];
-    unsigned char b38;
-} S80540EC0;
-extern S80540EC0 usb;
-extern unsigned char uusb_g_usb_devid_found;
-extern unsigned char uusb_g_trace_state_initialized;
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void hcisu_h2_usb_cback(int, signed char);
-void bta_usb_close_evt(int);
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-typedef struct S80544C58Entry {
-    unsigned short id;
-    unsigned char pad0[0x108];
-    unsigned short w10a;
-    unsigned short w10c;
-    unsigned char pad2[0xa];
-    unsigned char b118;
-    unsigned char enabled;
-    unsigned char pad3[2];
-} S80544C58Entry;
-extern unsigned char btm_cb[];
-extern void OSCreateAlarm(void *);
-extern long long OSGetTime(void);
-extern unsigned int OS_BUS_CLOCK_SPEED;
-extern unsigned int OS_BUS_CLOCK;
-extern void OSSetPeriodicAlarm(void *, long long, long long, void *);
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2c_csm_execute(void *, int, void *);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-extern int l2c_link_hci_disc_comp(unsigned short, int);
-extern void rfc_port_timer_start(unsigned char *, int);
-extern void* memcpy(void*, const void*, unsigned long);
-extern void* memset(void*, int, unsigned long);
-extern void TRK_memcpy(void *, const void *, unsigned long);
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb(unsigned char*);
-extern void bta_dm_inq_cmpl_cb(unsigned char*);
-extern void BTM_DeviceAuthorized(void*, int, void*);
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
+#ifdef APPL_AUTH_WRITE_EXCEPTION
+BOOLEAN (APPL_AUTH_WRITE_EXCEPTION)(BD_ADDR bd_addr);
+#endif
 
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-typedef struct {
-    void (*f0)(int, int, int);
-    void (*f1)(void*);
-    void (*f2)(void);
-} CbTable;
-extern CbTable* p_hcisu_if;
-extern void* p_hcisu_cfg;
-extern int WUDStopSyncSimple(void);
-extern void GKI_send_msg(int, int, int);
-extern void ptim_start_timer(void*, int, int, int);
-extern int __ntd_get_allocated_mem_size(void);
-typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
-extern void OSClearContext(OSContext *context);
-extern void OSSetCurrentContext(OSContext *context);
-extern int OSDisableInterrupts(void);
-extern int OSRestoreInterrupts(int level);
-typedef struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list_struct;
-typedef __va_list_struct va_list[1];
-extern void __builtin_va_info(void *);
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-extern char lbl_80542F20[];
-extern char lbl_80557418[];
-extern void vsprintf(char *, const char *, va_list);
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned char gki_cb[];
-extern unsigned char bta_sys_cb[];
-extern void WUDRegisterAllocator();
-extern unsigned char btu_count;
-extern int execute_btu;
-extern int _btu_g_count;
-extern int _btu_last_timer_tick;
-extern void btu_init_core(void);
-extern void BTE_InitStack(void);
-extern void bta_sys_init(void);
-extern void GKI_add_to_timer_list(void*, void*);
-typedef struct LNode LNode;
-struct LNode {
-    LNode* next;
-    int pad[2];
-    int count;
-};
-typedef struct LHead {
-    LNode* first;
-    int unk_4;
-    int total;
-} LHead;
-extern void* memset(void*, int, unsigned long);
-extern void gki_buffer_init(void);
-extern void gki_timers_init(void);
-extern int OSEnableInterrupts(void);
-extern char Control_80510200[];
-extern int SCReplaceIntegerItem(void *, unsigned int, unsigned int);
-void CloseCallbackFromReloadError(void);
-extern void IUSB_CloseDeviceAsync(int, void (*)(void), int);
-extern void WUDStartFastSyncSimple(void);
-extern void uusb_CloseDeviceCB(char);
-extern int BTM_CancelRemoteDeviceName(void);
-extern void* bta_sys_sendmsg(void* p);
-extern void BTM_ClearInqDb(int);
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-int GKI_get_taskid(void);
-extern void GKI_disable(void);
-extern void GKI_enable(void);
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-extern void *memmove(void *dst, const void *src, unsigned long n);
-extern unsigned short _dev_handle_queue_size[];
-void fn_803E3988(int result, void* block);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern void IPCSetBufferLo(int);
-extern int iosCreateHeap(void *base, unsigned int size);
-extern int hid_8055727C;
-extern int __ios_Ipc2(void *request, int (*callback)(int, void *));
-extern unsigned char bUseSerialIO[];
-extern unsigned char gRecvCB[];
-extern int DBQueryData(void);
-extern int DBRead(unsigned char *buf, int len);
-extern void CircleBufferWriteBytes(void *table, unsigned char *buf, int len);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
+#ifdef REVOLUTION
+/* The old security manager. It has no simple pairing, no queue of requests and no
+   record of the outgoing service. */
 
-typedef void (*EXICallback)(int chan, OSContext *context);
+/********************************************************************************/
+/*              L O C A L    F U N C T I O N     P R O T O T Y P E S            */
+/********************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_first_serv (UINT16 psm);
+static tBTM_SEC_SERV_REC *btm_sec_find_next_serv (tBTM_SEC_SERV_REC *p_cur);
+static tBTM_SEC_SERV_REC *btm_sec_find_mx_serv (UINT8 is_originator, UINT16 psm,
+                                                UINT32 mx_proto_id,
+                                                UINT32 mx_chan_id);
 
-typedef struct EXIControl {
-    EXICallback exiCallback;
-    EXICallback tcCallback;
-    EXICallback extCallback;
-    unsigned int state;
-    int immLen;
-    unsigned char *immBuf;
-    unsigned int dev;
-    unsigned int id;
-    int idTime;
-    int items;
-    struct {
-        unsigned int dev;
-        EXICallback callback;
-    } queue[3];
-} EXIControl;
+tBTM_STATUS     btm_sec_execute_procedure (tBTM_SEC_DEV_REC *p_dev_rec);
+static BOOLEAN  btm_sec_start_get_name (tBTM_SEC_DEV_REC *p_dev_rec);
+static BOOLEAN  btm_sec_start_authentication (tBTM_SEC_DEV_REC *p_dev_rec);
+static BOOLEAN  btm_sec_start_encryption (tBTM_SEC_DEV_REC *p_dev_rec);
+UINT8           btm_sec_start_authorization (tBTM_SEC_DEV_REC *p_dev_rec);
+BOOLEAN         btm_sec_are_all_trusted (UINT32 p_mask[]);
+void            btm_sec_collision_timeout (void);
+void            btm_sec_pin_code_request_timeout (void);
+static void     btm_restore_mode (void);
 
-extern int __ieee754_rem_pio2(double, double *);
-extern double __kernel_cos(double, double);
-extern double __kernel_sin(double, double, int);
-extern double __kernel_tan(double, double, int);
-extern unsigned char __WPADiManageHandlerStack[];
-extern void WPADiManageHandler(void);
-extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char lbl_80558380;
-extern void LogMsg(const char*, ...);
-typedef struct TRKEvent {
-    int type;
-    unsigned int id;
-    int bufferId;
-} TRKEvent;
+#define BTM_SEC_RMT_NAME_TIMEOUT    30      /* seconds (guessed name) */
+#define BTM_SEC_PIN_TIMEOUT         60      /* seconds (guessed name) */
 
-typedef struct TRKEventQueue {
-    int mutex;
-    int count;
-    int head;
-    TRKEvent events[2];
-    unsigned int nextId;
-} TRKEventQueue;
+#define BTM_NO_AVAIL_SEC_SERVICES   ((UINT16) 0xffff)
 
-extern TRKEventQueue gTRKEventQueue;
-extern void Connect__Q210homebutton9RemoteSpkFl(void *self, int index);
-extern void TRKReleaseBuffer(int bufferId);
-extern int TRKReleaseMutex(int *mutex);
-extern int TRKAcquireMutex(int *mutex);
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern void *spAllocator;
-extern int MEMAllocFromAllocator(void *object, int value);
-extern void TRK_board_display(const char *message);
-extern void TRK_memset(void *dst, int value, unsigned long size);
-extern unsigned int g_CurrentSequence[];
-static inline unsigned int trk_next_id(unsigned int *p)
-{
-    unsigned int id = *p;
-    *p = id + 1;
-    return id;
+/* TRUE if the device is a keyboard */
+#define BTM_SEC_IS_KEYBOARD(dc) ((((dc)[1] & BTM_COD_MAJOR_CLASS_MASK) == BTM_COD_MAJOR_PERIPHERAL) \
+                                 && ((dc)[2] & BTM_COD_MINOR_KEYBOARD))
+
+/* The channel of an outgoing RFCOMM connection is valid for one request only (guessed name) */
+#define BTM_SEC_FORGET_RFCOMM_CHAN(p)                                       \
+{                                                                           \
+    if ((p)->is_originator && (p)->p_cur_service                            \
+        && ((p)->p_cur_service->mx_proto_id == BTM_SEC_PROTO_RFCOMM))       \
+        (p)->p_cur_service->orig_mx_chan_id = 0;                            \
 }
-typedef struct WUDBuf {
-    unsigned char pad0[4];
-    int inUse;
-    unsigned char rest[0x888];
-} WUDBuf;
 
-extern WUDBuf gTRKMsgBufs[3];
-extern int TRKGetFreeBuffer(int *bufferId, void **buffer);
-extern int TRKAppendBuffer_ui8(void *buffer, const void *data, unsigned long length);
-extern int TRKRequestSend(void *buffer, int *bufferId, int a, int b, int c);
-extern void *TRKGetBuffer(int bufferId);
-extern int TRKWriteUARTN(const void *data, unsigned long length);
-#pragma fp_contract off
-
-typedef struct DBCommTable {
-    void (*unk_0x0)(void *arg0, void *arg1);
-    int (*unk_0x4)(struct DBCommTable *table);
-    void (*unk_0x8)(void);
-    int (*unk_0xC)(struct DBCommTable *table);
-    int (*unk_0x10)(void *arg0, int arg1);
-    int (*unk_0x14)(void);
-    void (*unk_0x18)(struct DBCommTable *table);
-    void (*unk_0x20)(void);
-    void (*unk_0x24)(void);
-} DBCommTable;
-
-extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA;
-
-typedef struct WUDBufRing {
-    unsigned char pad[8];
-    unsigned long head;
-    unsigned long tail;
-    unsigned char buf[0x880];
-} WUDBufRing;
-
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
-
-#pragma dont_inline on
-
-extern unsigned int _current_locale[];
-int strcasecmp(const signed char* left, const signed char* right);
-
-double __kernel_sin(double x, double y, int iy);
-
-double copysign(double x, double y);
-
-double cos(double x);
-
-#pragma dont_inline reset
-#pragma fp_contract on
-
-double frexp(double x, int *exp);
-
-double modf(double x, double *integer);
-
-double sin(double x);
-
-double tan(double x);
-
-void acos(void);
-
-void fn_803D4D34(void);
-
-void fn_803D4D38(void);
-
-void fn_803D4D3C(void);
-
-void log10(void);
-
-void pow(void);
-
-extern double __ieee754_sqrt(double);
-
-void fn_803D4F90(void);
-
-double sqrt(double x);
-
-extern void (*IsTRKConnected[])(void);
-extern unsigned char gTRKCPUState[];
-extern unsigned char gTRKStepStatus[];
-extern EXIControl Ecb_8050D4D0[];
-extern unsigned int __OSMaskInterrupts(unsigned int);
-extern unsigned int __OSUnmaskInterrupts(unsigned int);
-extern int __OSGetInterruptHandler(int);
-#pragma scheduling off
-void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling reset
-extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
-extern int EXISync(int chan);
-int EXIImmEx(int chan, char *bytes, int length, int mode);
-
-#pragma scheduling off
-#pragma opt_propagation off
-int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback);
-#pragma opt_propagation reset
-#pragma scheduling reset
-extern void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling off
-#pragma dont_inline on
-EXICallback EXISetExiCallback(int chan, EXICallback callback);
-#pragma dont_inline reset
-#pragma scheduling reset
-extern unsigned long spHomeButtonObj__Q210homebutton10HomeButton[8];
-#pragma scheduling off
-void EXTIntrruptHandler(short interrupt, OSContext *context);
-#pragma dont_inline on
-int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback);
-int EXIUnlock(int chan);
-#pragma dont_inline reset
-extern int EXIGetID(int, unsigned int, unsigned int *);
-extern void OSRegisterVersion(const char *);
-extern void SISetSamplingRate(void *);
-extern void SIInterruptHandler(int, void *);
-extern void __OSSetInterruptHandler(int, void (*)(int, void *));
-extern unsigned int SIGetType(int);
-extern int OSRestoreInterrupts(int);
-extern const char *__SIVersion;
-extern int Si_804C87B8[];
-extern int Packet_8050D590[][8];
-extern int MEMAllocFromExpHeapEx(void *, int, int);
-void UnlockedHandler(int chan, void *context);
-
-void SIInit(void);
-
-unsigned int SISetXY(unsigned int x, unsigned int y);
-
-extern unsigned char Alarm[];
-extern int __SITransfer(int, int, int, int, int);
-int AlarmHandler(void *p);
-
-#pragma optimize_for_size reset
-#pragma scheduling reset
-extern unsigned long SamplingRate_805582A8;
-void SISetSamplingRate(void* p);
-void SIRefreshSamplingRate(void);
-
-void TRKDestructEvent(TRKEvent *event);
-
-void TRKConstructEvent(TRKEvent *event, int type);
-
-int TRKPostEvent(const TRKEvent *event);
-
-int TRKGetNextEvent(TRKEvent *event);
-
-int TRKInitializeEventQueue(void);
-
-void TRKNubWelcome(void);
-
-int TRKTerminateNub(void* arg);
-
-int TRKMessageSend(unsigned char *self);
-
-int TRKAppendBuffer_ui8(void *ring, const void *src, unsigned long n);
-
-int TRKReadBuffer(WUDBufRing *ring, void *src, unsigned long len);
-
-int TRKAppendBuffer(unsigned char *self, unsigned char *data, unsigned int len);
-
-int TRKSetBufferPosition(unsigned char *self, unsigned int len);
-
-void TRKResetBuffer(unsigned char *self, int flag);
-
-void TRKReleaseBuffer(int bufferId);
-
-void *TRKGetBuffer(int bufferId);
-
-int TRKInitializeMessageBuffers(void);
-
-int TRKTerminateSerialHandler(void);
-
-extern unsigned char gTRKFramingState[];
-extern char lbl_8050F190c[];
-extern void TRKConstructEvent(TRKEvent *event, int type);
-extern int TRKPostEvent(const TRKEvent *event);
-extern int TRKTestForPacket(void);
-int TRKInitializeSerialHandler(void);
-
-void TRKProcessInput(int a);
-
-void TRKGetInput(void);
-
-void usr_put_initialize(void);
-
-int TRKInitializeDispatcher(void);
-
-int TRKDoSupportMask(void);
-
-int TRKDoVersions(void);
-
-int __TRK_copy_vectors(void);
-int TRKDoOverride(void);
-
-void TRKDoDisconnect(void);
-
-#pragma global_optimizer off
-int TRKDoConnect(void);
-#pragma global_optimizer reset
-void SetTRKConnected(void (*callback)(void));
-
-#pragma scheduling off
-extern int nandCreate(void*, void*, void*, int*, int, int);
-extern void nandGenerateAbsPath(char*, const char*);
-extern char s_currentDir_804C8A40[];
-extern void nandConvertPath(char*, const char*, const char*);
-extern int nandIsPrivatePath(const char*);
-extern int nandIsRelativePath(const char*);
-extern int ISFS_Delete(const char*);
-#pragma global_optimizer off
-int GetTRKConnected(void);
-#pragma global_optimizer reset
-#pragma scheduling reset
-int HandleCloseFileSupportRequest(int arg0, int *arg1);
-
-void SetTRKConnected(void (*callback)(void));
-
-int TRKReleaseMutex(int *mutex);
-
-int TRKAcquireMutex(int *mutex);
-
-int TRKInitializeMutex(int *mutex);
-
-int TRKDoNotifyStopped(int arg0);
-
-extern void DCFlushRange(void *, unsigned long);
-extern void ICInvalidateRange(void *, unsigned long);
-void __dcbf(void *addr, int size);
-void __sync(void);
-void __icbi(void *addr, int size);
-void __isync(void);
-void __dcbst(void *addr, int reg);
-void __dcbf(void *addr, int reg);
-void __icbi(void *addr, int reg);
-void TRK_flush_cache(void *addr, unsigned long size);
-
-void TRK_fill_mem(unsigned char *dst, unsigned char value, unsigned int count);
-
-int TRK_strlen(const char *s);
-
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern unsigned int PPCMfmsr(void);
-extern unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __TRK_get_MSR(void);
-void __TRK_set_MSR(unsigned int value);
-extern void PPCMtmsr(unsigned int value);
-extern void __mtmsr(unsigned int value);
-#pragma inline on
-void __TRK_set_MSR(unsigned int value);
-
-unsigned int TRK_ppc_memcpy(unsigned char *dst, const unsigned char *src, unsigned int count, unsigned int msr1, unsigned int msr2);
-
-extern unsigned char gTRKExceptionStatus_804C892C[];
-extern unsigned int PPCMfsrr0(void);
-extern void PPCMtsrr0(unsigned int value);
-extern void TerminalReport(void);
-extern void __restorecr(void);
-extern void __restoregpr(void);
-extern void __restoregpr3(void);
-extern unsigned int __mfsrr0(void);
-extern void __mtsrr0(unsigned int);
-#pragma inline on
-void TRKExceptionHandler(unsigned short exceptionID);
-
-unsigned char gTRKState[];
-extern void TRKPostInterruptEvent(void);
-void TRKInterruptHandlerEnableInterrupts(void);
-
-double __mffs(void);
-#pragma inline on
-void ReadFPSCR(double *p);
-void WriteFPSCR(unsigned int *value);
-
-extern unsigned char gTRKState[];
-void TRKTargetSetInputPendingPtr(void *p);
-
-int TRKTargetStop(void);
-
-int TRKTargetStopped(void);
-
-int TRKTargetGetPC(void);
-
-int TRKTargetStepOutOfRange(int arg0, int arg1, int arg2);
-
-int TRKTargetSingleStep(int arg0, int arg1);
-
-int TRKTargetAddExceptionInfo(int arg0);
-
-int TRKTargetAddStopInfo(int bufferId);
-
-void TRKPostInterruptEvent(void);
-
-int TRKTargetReadInstruction(void);
-extern int TRKTargetAccessMemory(void *, void *, int *, int);
-int TRKTargetReadInstruction(void);
-
-int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
-
-extern unsigned char GetUseSerialIO(void);
-extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
-extern int GetTRKConnected(void);
-int __read_console(int *ctx, int offset, int *out);
-
-void TRKUARTInterruptHandler(void);
-
-int TRKReadUARTN(void *arg0, int arg1);
-
-extern unsigned long strnlen(const char *, unsigned long);
-extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
-extern int IOS_Seek(int);
-extern int IOS_SeekAsync(int, void *, int, int (*)(int, void *), void *);
-#pragma push
-#pragma optimize_for_size off
-#pragma global_optimizer off
-void TRKPollUART(void);
-#pragma pop
-#pragma push
-#pragma optimize_for_size off
-void EnableEXI2Interrupts(void);
-#pragma pop
-#pragma optimize_for_size reset
-extern unsigned char bta_dm_search_cb[];
-extern void OSEnableScheduler(void);
-extern void TRKLoadContext(OSContext* context, int id);
-extern void TRKTargetSetStopped(int stopped);
-extern void UnreserveEXI2Port(void);
-extern void TRKSwapAndGo(void);
-extern void ReserveEXI2Port(void);
-extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma push
-#pragma optimization_level 1
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable);
-#pragma pop
-void TRKEXICallBack(int chan, OSContext* context);
-
-int TRKTargetContinue(void);
-
-#pragma opt_propagation off
-unsigned char GetUseSerialIO(void);
-#pragma opt_propagation reset
-void SetUseSerialIO(unsigned char value);
-
-int udp_cc_post_stop(void);
-
-int udp_cc_pre_continue(void);
-
-int udp_cc_peek(void);
-
-int udp_cc_write(void);
-
-int udp_cc_read(void);
-
-int udp_cc_close(void);
-
-int udp_cc_open(void);
-
-int udp_cc_shutdown(void);
-
-int udp_cc_initialize(void);
-
-extern void DBInitInterrupts(void*);
-int gdev_cc_initinterrupts(void* arg);
-
-int gdev_cc_peek(void);
-
-extern void DBOpen(void*);
-int gdev_cc_post_stop(void* arg);
-
-extern void DBClose(void*);
-int gdev_cc_pre_continue(void* arg);
-
-extern int gIsInitialized;
-extern int DBWrite(void *, unsigned long);
-int gdev_cc_write(void* buf, int len);
-
-extern void *CBGetBytesAvailableForRead(void *p);
-extern void CircleBufferReadBytes(void *, void *, unsigned long);
-#pragma push
-#pragma use_lmw_stmw on
-#pragma optimization_level 1
-int gdev_cc_read(void* buf, int len);
-#pragma pop
-int gdev_cc_close(void);
-
-int gdev_cc_shutdown(void);
-
-int gdev_cc_initialize(void);
-
-#pragma push
-#pragma optimization_level 2
-void OutputData(void *p, int n);
-#pragma pop
-extern void DCInvalidateRange(void *addr, unsigned long len);
-extern void __IntrBlkMsgInt(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
-#pragma push
-#pragma peephole off
-void CircleBufferInitialize(void *p, void *buf, int size);
-#pragma pop
-void* CBGetBytesAvailableForRead(void* p);
-
-void MWExitCriticalSection(int* level);
-
-#pragma push
-#pragma scheduling off
-void MWEnterCriticalSection(int* level);
-#pragma pop
-void MWInitializeCriticalSection(void* p);
-
-typedef void (*IntrCb)(int);
-typedef void (*VoidCb)(void);
-extern IntrCb __DBMtrCallback;
-extern VoidCb __DBDbgCallback;
-extern unsigned char __DBEXIInputFlag;
-extern void __DBEXIInit(void);
-void __DBMtrHandler(void);
-
-volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
-void __DBIntrHandler(int chan, void* ctx);
-
-#pragma push
-#pragma optimize_for_size on
-void DBInitComm(unsigned char** p, IntrCb cb);
-#pragma pop
-void DBInitInterrupts(void* arg);
-
-extern unsigned int __DBRecvMail;
-extern int __DBRecvDataSize;
-extern void __DBEXIReadReg(unsigned int, void*, int);
-int DBQueryData(void);
-
-extern void __DBEXIReadRam(unsigned int, void*, unsigned int);
-int DBRead(unsigned char* buf, int len);
-
-extern int hId_80558304;
-extern void *__iosAlloc(int, unsigned, unsigned);
-extern int IpcNumPendingReqs_80558330;
-extern int IpcNumUnIssuedReqs_80558334;
-extern void *IpcReqPtrArray_8050FE40[32];
-extern int IpcFdArray_8050FDC0[32];
-extern void* iosAllocAligned(int, unsigned, unsigned);
-extern void _isfsFuncCb(int, void*);
-extern int IOS_ReadAsync(int, void*, int, void (*)(int, void*), void*);
-extern unsigned __OSMaskInterrupts(unsigned);
-extern int __EXI2Imm(void*, int, int);
-void DBOpen(void* arg);
-
-void DBClose(void* arg);
-
-void __DBEXIInit(void);
-
-void __DBEXIReadRam(unsigned int arg0, void *arg1, unsigned int arg2);
-
-int __DBEXIWriteRam(int arg0, unsigned *arg1, int arg2);
-
-int AllocFromHead_(void *heap, unsigned int start, int end);
-
-int AllocUsedBlockFromFreeBlock_(void *, void *, int, int, int);
-int AllocFromTail_(char *self, unsigned int start, int end);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyExpHeap(void* p);
-
-void MEMFreeToExpHeap();
-
-int MEMGetSizeForMBlockExpHeap(int p);
-
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-extern void MEMiInitHeapHead(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned int MEMCreateFrmHeapEx(unsigned int base, unsigned int size, unsigned int flags);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyFrmHeap(void* p);
-
-void MEMFreeToFrmHeap(unsigned int *heap, unsigned int mode);
-
-#pragma push
-#pragma optimize_for_size on
-unsigned int MEMGetAllocatableSizeForFrmHeapEx(unsigned int *heap, int alignment);
-#pragma pop
-// --- MEMGetAllocatableSizeForExpHeapEx
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-void* MEMDestroyUnitHeap(void* p);
-
-extern void *memset(void *, int, unsigned long);
-void *MEMAllocFromUnitHeap(unsigned int *pool);
-
-void MEMFreeToUnitHeap(unsigned int *pool, unsigned int *block);
-
-int fn_803DF124(void **args, int alignment);
-
-void MEMFreeToExpHeap();
-void fn_803DF134(void* self);
-
-extern int MEMAllocFromFrmHeapEx(void *, int, int);
-int fn_803DF13C(void **args, int alignment);
-
-void fn_803DF14C(void);
-
-int MEMAllocFromAllocator(void *object, int value);
-
-void MEMFreeToAllocator(void* self, void* arg);
-
-extern char lbl_8055F6E8[];
-void MEMInitAllocatorForExpHeap(int *p, int a, int b);
-
-void MEMInitList(void *self, unsigned short value);
-
-void MEMAppendListObject(TRKNodeList *list, void *data);
-
-void MEMRemoveListObject(TRKNodeList *list, void *data);
-
-extern unsigned char lc_base[];
-extern char lbl_8049518C[];
-extern void OSReport(const char *, ...);
-extern void PPCHalt(void);
-extern void ICInvalidateRange(void *, unsigned long);
-extern void DCFlushRange(void *, unsigned long);
-extern char EndofProgramInstruction_80495188[];
-#pragma push
-#pragma peephole off
-void TRK_board_display(const char *message);
-
-void UnreserveEXI2Port(void);
-
-void ReserveEXI2Port(void);
-
-int TRKWriteUARTN(const void *data, unsigned long length);
-
-#pragma pop
-
-void InitializeProgramEndTrap(void);
-
-void TRKInitializeTarget(void);
-
-int TRKTargetTranslate(unsigned int addr);
-
-int TRKInitializeNub(void);
-void TRKNubWelcome(void);
-void TRKNubMainLoop(void);
-int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
-int TRK_main(void);
-
-void TRKLoadContext(OSContext *context, int id);
-
-void* MEMGetNextListObject(void* self, void* base);
-
-int InitializeUART(void);
-
-extern unsigned int OSGetConsoleType(void);
-extern unsigned int Enabled;
-extern int __fsFd_80557268;
-extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
-int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg);
-
-extern void* memcpy(void *, const void *, unsigned long);
-extern int IOS_IoctlvAsync(int, int, unsigned int, unsigned int, void *, void (*)(int, void *), void *);
-int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int, void*), void* context);
-
-#pragma push
-#pragma dont_inline on
-#pragma optimize_for_size on
-extern unsigned long strnlen(const char*, unsigned long);
-extern void* iosAllocAligned(int, unsigned int, unsigned int);
-int ISFS_DeleteAsync(char* path, void (*callback)(int, void*), void* context);
-#pragma pop
-
-#pragma global_optimizer off
-int ISFS_Open(const char *path, int mode);
-#pragma global_optimizer reset
-extern void *memcpy(void *, const void *, unsigned long);
-int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg);
-
-#pragma global_optimizer off
-extern int IOS_Ioctl(int, int, void*, int, void*, int);
-extern int iosFree(int, void*);
-int ISFS_GetFileStats(int fd, void *buf);
-#pragma global_optimizer reset
-
-int ISFS_Seek(int fd);
-
-int ISFS_SeekAsync(int fd, void *buf, int size, void (*callback)(int, void *), void *arg);
-
-int ISFS_ReadAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_WriteAsync(int, void*, int, void (*)(int, void*), void*);
-int ISFS_WriteAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_Close(void *);
-extern int IOS_CloseAsync(void *, int (*)(int, void *), void *);
-int ISFS_Close(void *usage);
-
-int ISFS_CloseAsync(void *usage, void (*callback)(int, void *), void *arg);
-
-int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-
-extern unsigned char lbl_80558308;
-extern unsigned long IPCBufferHi, IPCBufferLo, IPCCurrentBufferHi, IPCCurrentBufferLo;
-extern unsigned long fn_803A3954(void);
-extern unsigned long fn_803A395C(void);
-#pragma dont_inline on
-void IPCInit(void);
-#pragma dont_inline reset
-
-void IPCReInit(void);
-
-#pragma peephole off
-unsigned int IPCReadReg(int reg);
-
-#pragma dont_inline on
-void IPCWriteReg(int index, unsigned int value);
-#pragma dont_inline reset
-
-#pragma peephole reset
-extern unsigned long IPCCurrentBufferHi;
-#pragma dont_inline on
-unsigned long IPCGetBufferHi(void);
-
-extern unsigned long IPCCurrentBufferLo;
-unsigned long IPCGetBufferLo(void);
-
-void IPCSetBufferLo(int arg0);
-#pragma dont_inline reset
-
-unsigned long strnlen(const char *str, unsigned long maxlen);
-
-extern void IPCInit(void);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern int iosCreateHeap(void *, unsigned int);
-extern void IPCSetBufferLo(int);
-extern void IPCInterruptHandler(int, void *);
-extern void IPCiProfInit(void);
-extern int hid_8055727C;
-#pragma push
-#pragma inline off
-int IPCCltInit(void);
-
-int IPCCltReInit(void);
-
-#pragma auto_inline off
-int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context);
-
-#pragma auto_inline off
-int IOS_Close(void *fd);
-
-#pragma auto_inline off
-int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *context);
-
-int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context);
-
-extern int __ios_Ioctlv(void *, int, unsigned int, unsigned int, unsigned int *);
-extern void *iosAllocAligned(int, unsigned int, unsigned int);
-int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector);
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma pop
-void *iosAllocAligned(int heap, unsigned size, unsigned alignment);
-
-void IPCiProfInit(void);
-
-void IPCiProfQueueReq(void *request, int fd);
-#pragma align_loops reset
-void IPCiProfAck(void);
-
-void IPCiProfReply(void* req, int fd);
-
-int NANDCreate(void* path, void* out, void* count);
-
-int NANDPrivateCreate(void* path, void* out, void* count);
-
-extern int nandCreate(void* a, void* b, void* c, int* d, int e, int f);
-#pragma push
-#pragma optimize_for_size on
-int NANDCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDDelete(const char* path);
-
-typedef struct { unsigned int w[16]; } NandAbsPath;
-#pragma always_inline on
-static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
+/* Reports the result of a security procedure (guessed name) */
+#define BTM_SEC_REPORT_RESULT(p, bda, result)                               \
+{                                                                           \
+    if ((p)->p_callback)                                                    \
+    {                                                                       \
+        BTM_SEC_FORGET_RFCOMM_CHAN (p);                                     \
+        (*(p)->p_callback) (bda, (p)->p_ref_data, result);                  \
+        (p)->p_callback = NULL;                                             \
+    }                                                                       \
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SecRegister
+**
+** Description      Application manager calls this function to register for
+**                  security services.
+**
+*******************************************************************************/
+BOOLEAN  BTM_SecRegister (tBTM_APPL_INFO *p_cb_info)
 {
-    int result = 0;
-    if (!out) {
-        result = -4;
-    } else {
-        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        *out = packet;
-        if (!packet) {
-            result = -22;
-        } else {
-            packet[8] = 0;
-            (*out)[9] = 0;
-            (*out)[10] = 0;
-            packet[0] = 2;
-            packet[2] = (unsigned int)fd;
+    btm_cb.api = *p_cb_info;
+
+    BTM_TRACE_EVENT0 ("BTM_Sec: application registered");
+    return(TRUE);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SecAddRmtNameNotifyCallback
+**
+** Description      Any profile can register to be notified when name of the
+**                  remote device is resolved.
+**
+*******************************************************************************/
+BOOLEAN  BTM_SecAddRmtNameNotifyCallback (tBTM_RMT_NAME_CALLBACK *p_callback)
+{
+    int i;
+
+    for (i = 0; i < BTM_SEC_MAX_RMT_NAME_CALLBACKS; i++)
+    {
+        if (btm_cb.p_rmt_name_callback[i] == NULL)
+        {
+            btm_cb.p_rmt_name_callback[i] = p_callback;
+            return(TRUE);
         }
     }
-    return result;
+    return(FALSE);
 }
-#pragma always_inline reset
-int NANDPrivateDelete(const char* path);
 
-extern void nandGenerateAbsPath(char *, const char *);
-extern int nandIsPrivatePath(const char *);
-#pragma optimize_for_size on
-int fn_803E3168(const char* path, int callback, int* block);
-extern void nandCallback(int, void *);
-#pragma optimize_for_size off
-int NANDPrivateDeleteAsync(const char *path, int callback, int *block);
-
-extern int nandIsInitialized(void);
-extern int nandConvertErrorCode(int);
-extern int ISFS_Read(int, void *, unsigned long);
-int NANDRead(int* ctx, void* buf, unsigned long len);
-
-extern void nandCallback(int, void*);
-extern int ISFS_ReadAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDReadAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-
-extern int ISFS_Write(int, void *, unsigned long);
-int NANDWrite(int* ctx, void* buf, unsigned long len);
-
-extern int ISFS_WriteAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDWriteAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-extern int ISFS_DeleteAsync(char *, void (*)(int, void *), void *);
-#pragma global_optimizer off
-int NANDSeek(int *ctx, int offset, int whence);
-#pragma global_optimizer reset
-int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
-
-extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
-int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-#pragma inline off
-int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
-#pragma inline reset
-void fn_803E3988(int result, void* block);
-
-void fn_803E3988(int, void*);
-extern int ISFS_GetFileStats(int, void*);
-#pragma optimize_for_size on
-int NANDGetLength(int* file, unsigned int* length);
-#pragma optimize_for_size reset
-void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
-
-void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
-
-#pragma inline_depth 0
-void nandGetStatusCallback(int result, void *block);
-#pragma inline_depth reset
-extern int nandGetStatus(void*, void*, void**, int, int);
-#pragma push
-#pragma optimize_for_size on
-int NANDGetStatus(void* path, void* status);
-
-int NANDPrivateGetStatus(void* path, void* status);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block);
-#pragma pop
-
-void NANDSetUserData(int* arg0, int arg1);
-
-void* NANDGetUserData(void* p);
-
-extern int nandOpen(const char*, unsigned char, void*, int, int);
-#pragma push
-#pragma optimize_for_size off
-int NANDOpen(const char* path, int* info, unsigned char accType);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateOpen(const char* path, int* info, unsigned char accType);
-
-int NANDOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-void nandOpenCallback(int result, void** block);
-
-void nandCloseCallback(int, void*);
-
-int NANDClose(void** info);
-
-#pragma push
-#pragma auto_inline off
-int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block);
-#pragma pop
-void nandCloseCallback(int result, void* block);
-
-extern int strlen(const char *);
-extern char* strcpy(char *, const char *);
-extern void strncpy(void *, const void *, int);
-void nandRemoveTailToken(char *dst, const char *src);
-
-void nandGetHeadToken(char *arg0, char *arg1, char *arg2);
-
-void nandCloseCallback(int, void*);
-extern int strncmp(const void*, const void*, unsigned int);
-extern const char lbl_804C8A90[];
-int nandIsPrivatePath(const char* path);
-
-int nandIsUnderPrivatePath(const char *path);
-
-extern const char lbl_804C8A9C[];
-extern int s_libState_80558338;
-int nandIsInitialized(void);
-
-void nandReportErrorCode(void);
-
-void nandGenerateAbsPath(char *absPath, const char *path);
-
-extern long long OSGetTime(void);
-extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
-void nandShutdownCallback(int result, int *done);
-int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
-#pragma optimize_for_size reset
-void nandShutdownCallback(int result, int *done);
-
-extern int fn_803E4B24(int *, int *, int, int);
-int fn_803E4DB8(int *info);
-
-int fn_803E4DFC(int *info, int callback, int *block);
-
-extern char s_currentDir_804C8A40[];
-void fn_803E4E44(int result, void* block);
-
-int NANDGetCurrentDir(char* path);
-
-extern char s_homeDir_8050FEC0[];
-#pragma push
-#pragma opt_branch off
-int NANDGetHomeDir(char* path);
-#pragma pop
-void nandCallback(int result, void* block);
-
-extern int nandGetType(void*, void*, int*, int, int);
-int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block);
-
-void nandGetTypeCallback(int result, void* block);
-
-extern int ISFS_GetUsage(char*, void*, void*);
-int NANDSecretGetUsage(const char* path, void* a, void* b);
-
-int nandCalcUsage(int* a, int* b, int* list);
-
-extern char* nandGetHomeDir(void);
-int fn_803E56C4(int a, int b, int c, int d, int* blk);
-
-int reserveFileDescriptor(void);
-
-extern unsigned char Initialized_8055835E;
-extern unsigned char BgJobStatus_80558348;
-extern unsigned char IsDevKit_8055835C;
-extern const char *__SCVersion;
-extern void OSInitThreadQueue(void *);
-extern int NANDInit(void);
-extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
-void SCInit(void);
-
-extern void ReadCallbackFromReload(void);
-#pragma push
-int NANDReadAsync(int *, void *, void *, int, int *);
-void OpenCallbackFromReload(int result, void *block);
-#pragma pop
-void CloseCallbackFromReload(int p);
-
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-void CloseCallbackFromReloadError(void);
-
-#pragma pop
-
-#pragma pop
-
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned int ItemIDMaxPlus1, ItemIDOffsetTblOffset_80558358;
-
-int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id);
-
-extern int UnpackItem(void*, void*);
-extern void* memcpy(void*, const void*, unsigned long);
-int SCFindU8Item(void* dst, unsigned int id);
-
-#pragma optimize_for_size on
-int SCFindU32Item(void* dst, unsigned int id);
-#pragma optimize_for_size reset
-#pragma dont_inline on
-int SCReplaceU8Item(int c, int x);
-#pragma dont_inline reset
-
-extern char Control_80510200[];
-void OSWakeupThread(void *p);
-void __SCFlushSyncCallback(void);
-
-unsigned char SCGetAspectRatio(void);
-
-int SCFindS8Item(void* dst, unsigned int id);
-int SCGetDisplayOffsetH(void);
-
-int SCGetIdleMode(void* p);
-
-extern signed char SCGetProductArea(void);
-unsigned char SCGetLanguage(void);
-
-unsigned char SCGetScreenSaverMode(void);
-
-#pragma global_optimizer off
-unsigned char SCGetSoundMode(void);
-#pragma global_optimizer reset
-unsigned int SCGetCounterBias(void);
-
-extern int SCFindByteArrayItem(void *, unsigned int, unsigned int);
-int SCGetBtDeviceInfoArray(void *data);
-
-extern int SCReplaceByteArrayItem(void *, unsigned int, unsigned int);
-int SCSetBtDeviceInfoArray(void *data);
-
-void SCGetBtCmpDevInfoArray(void *a);
-
-int SCSetBtCmpDevInfoArray(void *a);
-
-unsigned int SCGetBtDpdSensibility(void);
-
-unsigned char SCGetWpadMotorMode(void);
-
-void SCSetWpadMotorMode(int p);
-
-unsigned char SCGetWpadSensorBarPosition(void);
-
-unsigned char SCGetWpadSpeakerVolume(void);
-
-int SCSetWpadSpeakerVolume(int a);
-
-signed char SCGetProductArea(void);
-
-signed char SCGetProductGameRegion(void);
-
-void GKI_init_q(int* p);
-
-unsigned short GKI_get_buf_size(int p);
-
-int* GKI_read_mbox(unsigned int n);
-
-void* GKI_dequeue(int* p);
-
-void* GKI_remove_from_queue(int* p, int node);
-
-void* GKI_getfirst(void* p);
-
-int* GKI_getnext(int* p);
-
-unsigned char GKI_queue_is_empty(int p);
-
-void gki_timers_init(void);
-
-unsigned int GKI_get_tick_count(void);
-
-#pragma global_optimizer off
-void GKI_stop_timer(int type);
-#pragma global_optimizer reset
-void GKI_init_timer_list(unsigned int *p);
-
-int GKI_update_timer_list(LHead* h, int n);
-
-void GKI_init(void);
-
-void GKI_shutdown(void);
-
-void GKI_run(void);
-
-#pragma dont_inline on
-void GKI_sched_lock(void);
-
-void GKI_sched_unlock(void);
-#pragma dont_inline reset
-
-int SCFindU32Item(void *dst, unsigned int id);
-void GKI_delay(void);
-
-int GKI_send_event(unsigned int a, unsigned short b);
-
-#pragma dont_inline on
-int GKI_get_taskid(void);
-#pragma dont_inline reset
-
-void GKI_enable(void);
-
-void GKI_disable(void);
-
-extern int SCReplaceU8Item(int, int);
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-void GKI_exception(void);
-
-int GKI_os_malloc(void);
-
-extern void App_MEMfree();
-void GKI_os_free(void);
-
-void hcisu_h2_usb_cback(int a, signed char b);
-
-void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c);
-
-int hcisu_h2_open(unsigned short *p);
-
-void hcisu_h2_close(void);
-
-int hcisu_h2_send(int a);
-
-int hcisu_h2_handle_event(int a);
-
-int __ntd_get_allocated_mem_size(void);
-
-void uusb_CloseDeviceCB(char a);
-
-int UUSB_WriteBuf(void);
-
-void UUSB_Unregister(void);
-
-void bte_hcisu_task(void);
-
-void bte_hcisu_close(void);
-
-void bta_ci_hci_msg_handler(int a);
-
-void LogMsg(const char *a, ...);
-
-void LogMsg_0(int type, const char *fmt);
-
-void LogMsg_1(const char* fmt);
-
-void LogMsg_2(const char* fmt);
-
-void LogMsg_3(const char* fmt);
-
-void LogMsg_4(const char* fmt);
-
-void LogMsg_5(const char* fmt);
-
-void LogMsg_6(const char* fmt);
-
-void BTUInterruptHandler(void);
-
-void BTA_CleanUp(int a);
-
-void btu_task_init(void);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btu_start_timer(void* p, short a, int b);
-#pragma pop
-#pragma dont_inline on
-void btu_stop_timer(int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void bdcpy(unsigned char* dst, const unsigned char* src);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-int bdcmp(unsigned char* a, unsigned char* b);
-#pragma global_optimizer reset
-void bta_sys_rm_register(unsigned int v);
-
-void bta_sys_compress_register(unsigned int v);
-
-void bta_sys_pm_register(unsigned int v);
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void bta_sys_conn_open(int a, int b, int c);
-
-#pragma use_lmw_stmw on
-void bta_sys_conn_close(int a, int b, int c);
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-void bta_sys_sco_close(int a, int b, int c);
-
-void bta_sys_idle(int a, int b, int c);
-
-void bta_sys_busy(int a, int b, int c);
-
-void bta_sys_init(void);
-
-void bta_sys_timer_update(void);
-
-#pragma dont_inline on
-void bta_sys_register(unsigned char idx, int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void* bta_sys_sendmsg(void* a);
-#pragma dont_inline reset
-
-void bta_sys_start_timer(int a, int b, int c);
-
-#pragma dont_inline on
-void bta_sys_stop_timer(int value);
-#pragma dont_inline reset
-
-void bta_sys_disable(void);
-#pragma pop
-extern unsigned char appl_trace_level;
-void bta_sys_set_trace_level(unsigned char a);
-
-#pragma dont_inline on
-void ptim_init(void* p, int a, unsigned char b);
-#pragma dont_inline reset
-#pragma pop
-void* GKI_freebuf(void*);
-extern void* GKI_getbuf(int n);
-extern void strncpy(void*, const void*, int);
-#pragma dont_inline on
-void fn_803EBD30(void** p);
-#pragma dont_inline reset
-
-void bta_dm_disable(void);
-
-void bta_dm_disable_timer_cback(void);
-
-extern int BTM_SetLocalDeviceName(void *self);
-void bta_dm_set_dev_name(void *self);
-
-void bta_dm_set_visibility(unsigned char *p);
-
-void bta_dm_bond(unsigned char* p);
-
-void bta_dm_pin_reply(unsigned char* p);
-
-void bta_dm_auth_reply(unsigned char* p);
-
-void bta_dm_search_start(unsigned char* p);
-
-void bta_dm_search_cancel(void);
-
-void bta_dm_disc_rmt_name(unsigned char* p);
-
-void bta_dm_search_cmpl(void);
-
-void bta_dm_disc_result(unsigned char* self);
-
-void bta_dm_search_result(unsigned char* self);
-
-void bta_dm_search_timer_cback(void);
-
-void bta_dm_free_sdp_db(void);
-
-void bta_dm_queue_search(void* src);
-
-void bta_dm_queue_disc(void* src);
-
-void bta_dm_search_clear_queue(void);
-
-void bta_dm_search_cancel_cmpl(void);
-
-void bta_dm_search_cancel_transac_cmpl(void);
-
-void bta_dm_search_cancel_notify(void);
-
-extern int BTM_InqDbNext(int);
-int BTM_IsAclConnectionUp(unsigned char*);
-int BTM_SecAddRmtNameNotifyCallback(unsigned int);
-void bdcpy(unsigned char*, const unsigned char*);
-void bta_dm_find_services(void*);
-void* GKI_getbuf(int);
-void* bta_sys_sendmsg(void*);
-void bta_dm_service_search_remname_cback(int, int, void*);
-void bta_dm_discover_next_device(void);
-
-void bta_dm_sdp_callback(short a);
-
-void bta_dm_inq_results_cb(unsigned char* self);
-
-void bta_dm_inq_cmpl_cb(unsigned char* self);
-
-void bta_dm_service_search_remname_cback(int a, int b, void* c);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void bta_dm_remname_cback(unsigned char* a);
-extern void strncpy(void*, const void*, int);
-void bta_dm_disc_remname_cback(unsigned char* a);
-#pragma pop
-void bta_dm_cancel_rmt_name(void);
-
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
-extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
-
-void bta_dm_pinname_cback(unsigned short* a);
-
-int bta_dm_link_key_request_cback_803ED534(void);
-
-int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
-
-int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
-
-void bta_dm_local_addr_cback(void* a);
-
-extern void bta_dm_signal_strength_timer_cback(int a);
-void bta_dm_signal_strength(unsigned char* self);
-
-void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
-
-void bta_dm_disable_conn_down_timer_cback(void);
-
-#pragma global_optimizer off
-void bta_dm_rssi_cback(unsigned char* self);
-
-void bta_dm_link_quality_cback(unsigned char* self);
-
-extern unsigned char bta_dm_compress_srvcs[];
-extern char lbl_804C9114[];
-extern int bdcmp(unsigned char*, unsigned char*);
-extern int bta_dm_co_get_compress_memory();
-#pragma dont_inline on
-int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c);
-#pragma dont_inline reset
-void bta_dm_keep_acl(unsigned char* self);
-
-void bta_dm_immediate_disable(void);
-void bta_dm_immediate_disable(void);
-
-#pragma global_optimizer reset
-void bta_dm_reset_complete(void);
-
-void bta_dm_send_hci_reset(void);
-
-int BTA_EnableBluetooth(int a);
-
-void BTA_DisableBluetooth(void);
-
-int BTA_DmIsDeviceUp(void);
-
-void BTA_DmSetDeviceName(void* src);
-
-void BTA_DmSetVisibility(unsigned char a, unsigned char b);
-
-void BTA_DmSearch(void* src, int a, int b);
-
-void BTA_DmSearchCancel(void);
-
-void BTA_DmPinReply(unsigned char* a, int b, unsigned int c, void* d);
-
-#pragma dont_inline on
-unsigned char BTA_DmRemoveDevice(void* a);
-#pragma dont_inline reset
-void BTA_DmSendHciReset(void);
-
-int bta_dm_sm_execute(unsigned short* p);
-
-extern unsigned char *bta_dm_search_st_tbl[];
-extern void (*bta_dm_search_action[])(unsigned short *);
-int bta_dm_search_sm_execute(unsigned short *p);
-
-#pragma dont_inline on
-void bta_dm_init_pm(void);
-#pragma dont_inline reset
-void bta_dm_disable_pm(void);
-
-void bta_dm_pm_btm_cback(unsigned char* a, unsigned char b, unsigned short c, unsigned char d);
-
-void bta_dm_pm_timer(unsigned char* p);
-
-void bta_hh_disc_cmpl(void);
-
-void bta_hh_api_disc_act(unsigned char* self, unsigned short* o);
-
-#pragma global_optimizer off
-void bta_hh_open_act(unsigned char* self, unsigned short* o);
-#pragma global_optimizer reset
-void bta_hh_data_act(unsigned char* a, unsigned char* b);
-
-void bta_hh_get_dscp_act(int a);
-
-void BTA_HhEnable(unsigned char a, int b);
-
-void BTA_HhDisable(void);
-
-#pragma peephole off
-void BTA_HhClose(unsigned short a);
-#pragma peephole reset
-void BTA_HhOpen(unsigned char* src, unsigned char a, unsigned char b);
-#pragma global_optimizer reset
-void BTA_HhSendData(unsigned short a, int b);
-
-#pragma peephole off
-void BTA_HhAddDev(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e);
-#pragma peephole reset
-void BTA_HhRemoveDev(unsigned short a);
-
-extern void* GKI_getbuf(int);
-extern void* bta_sys_sendmsg(void*);
-extern unsigned char lbl_804C9738[];
-extern void fn_803EBD30(void**);
-void bta_hh_clean_up_kdev(unsigned char* p);
-
-void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
-
-int bta_hh_tod_spt(unsigned char* obj, unsigned int id);
-
-extern char lbl_804C9A18[];
-void bta_hh_trace_dev_db(void);
-
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btm_acl_init(void);
-#pragma dont_inline reset
-
-unsigned int btm_handle_to_acl_index(unsigned int id);
-
-void btm_acl_removed(void* key);
-
-#pragma dont_inline on
-void btm_acl_device_down(void);
-#pragma dont_inline reset
-
-void BTM_SetDefaultLinkPolicy(unsigned short v);
-
-#pragma optimize_for_size on
-void btm_read_remote_version_complete(unsigned char *p);
-#pragma optimize_for_size reset
-extern unsigned char btsnd_hcic_disconnect(unsigned short, int);
-extern void BTM_DeleteStoredLinkKey(void*, int);
-void BTM_SetDefaultLinkSuperTout(unsigned short v);
-
-extern unsigned char lbl_804C9EB8[];
-int BTM_IsAclConnectionUp(unsigned char* p);
-
-unsigned short BTM_GetNumAclLinks(void);
-
-unsigned char btm_get_acl_disc_reason_code(void);
-
-unsigned short BTM_GetHCIConnHandle(void* key);
-
-void btm_process_clk_off_comp_evt(unsigned int id, unsigned short v);
-
-void btm_acl_timeout(P80544C58* p);
-
-int BTM_AclRegisterForChanges(int v);
-
-extern void btu_stop_timer(int);
-extern unsigned char lbl_804C9F5C[];
-void btm_qos_setup_complete(unsigned char a, unsigned short b, unsigned char *p);
-
-int btm_remove_acl(void* key);
-
-int BTM_SecDeleteDevice(void* key);
-
-int BTM_SecReadDevName(void *key);
-
-#pragma dont_inline on
-unsigned char* btm_find_dev_by_handle(unsigned int id);
-
-unsigned char* btm_find_dev(void* key);
-
-void btm_dev_init(void);
-
-void btm_db_reset(void);
-
-void BTM_DeviceReset(unsigned int a);
-
-void BTM_SendHciReset(void (*a)(void));
-
-#pragma dont_inline on
-int BTM_IsDeviceUp(void);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-void btm_read_local_version_complete(unsigned char* p);
-#pragma global_optimizer reset
-int BTM_SetLocalDeviceName(void* p);
-
-#pragma dont_inline reset
-void btm_read_local_name_complete(unsigned char* self);
-#pragma global_optimizer reset
-#pragma dont_inline reset
-int BTM_ReadLocalDeviceAddr(void (*cb)(void*));
-
-void btm_read_local_addr_complete(unsigned char* p);
-
-int BTM_ReadLocalVersion(unsigned short* p);
-
-int BTM_SetDeviceClass(void* p);
-
-void *BTM_ReadDeviceClass(void);
-
-unsigned char* BTM_ReadLocalFeatures(void);
-
-int BTM_RegisterForDeviceStatusNotif(int v);
-
-void btm_vsc_complete(void* src, short a, unsigned long n);
-
-int BTM_RegisterForVSEvents(int v);
-
-void btm_vendor_specific_evt(void* a, void* b);
-
-int BTM_WritePageTimeout(int n);
-
-extern unsigned char lbl_804CA2C8[];
-extern unsigned char lbl_804CA2F4[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
-int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*));
-
-extern char lbl_804CA320[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void LogMsg_1(const char *);
-extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
-void BTM_DeleteStoredLinkKey(void *pv, int flag);
-
-void btm_read_stored_link_key_complete(unsigned char* p);
-
-void btm_write_stored_link_key_complete(unsigned char* p);
-
-void btm_delete_stored_link_key_complete(unsigned char* p);
-
-void btm_report_device_status(void* a);
-
-void btm_discovery_db_init(void);
-
-void btm_discovery_db_reset(void);
-
-void btm_discovery_timeout(void);
-
-int BTM_SetInquiryScanType(int a);
-
-int BTM_SetPageScanType(int n);
-
-int BTM_SetInquiryMode(int n);
-
-#pragma dont_inline on
-int BTM_IsInquiryActive(void);
-
-int BTM_CancelRemoteDeviceName(void);
-
-int BTM_IsAclConnectionUp(unsigned char* p);
-unsigned char* BTM_InqDbRead(unsigned char* p);
-
-#pragma opt_propagation off
-unsigned char* BTM_InqDbFirst(void);
-#pragma opt_propagation reset
-
-#pragma dont_inline on
-void btm_inq_db_init(void);
-
-int btm_inq_find_bdaddr(unsigned char *key);
-
-#pragma dont_inline reset
-
-void btm_inq_rmt_name_failed(void);
-
-void btm_init(void);
-
-int BTM_PmRegister(int flags, void *idxp, void *cbp);
-
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
+/*******************************************************************************
+**
+** Function         BTM_SecDeleteRmtNameNotifyCallback
+**
+** Description      Any profile can deregister notification when a new Link
+**                  Key is generated per connection.
+**
+*******************************************************************************/
+BOOLEAN  BTM_SecDeleteRmtNameNotifyCallback (tBTM_RMT_NAME_CALLBACK *p_callback)
+{
     int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
+
+    for (i = 0; i < BTM_SEC_MAX_RMT_NAME_CALLBACKS; i++)
+    {
+        if (btm_cb.p_rmt_name_callback[i] == p_callback)
+        {
+            btm_cb.p_rmt_name_callback[i] = NULL;
+            return(TRUE);
+        }
+    }
+    return(FALSE);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetSecurityMode
+**
+** Description      Set security mode for the device. The game does not use
+**                  this function, only its messages are known.
+**
+*******************************************************************************/
+void BTM_SetSecurityMode (UINT8 security_mode)
+{
+    UINT8   old_mode = btm_cb.security_mode;
+
+    BTM_TRACE_API1 ("BTM_SetSecurityMode: mode:%d", security_mode);
+
+    btm_cb.security_mode = security_mode;
+
+    /* If previously security mode was Link Level and now lesser notify */
+    /* controller not to perform authentication, encryption on startup  */
+    if ((old_mode == BTM_SEC_MODE_LINK)
+        && (       security_mode != BTM_SEC_MODE_LINK))
+    {
+        BTM_TRACE_DEBUG0("BTM_SetSecurityMode: Authen Enable -> FALSE");
+        btsnd_hcic_write_auth_enable (FALSE);
+        btsnd_hcic_write_encr_mode (HCI_ENCRYPT_MODE_DISABLED);
+    }
+
+    /* If previously security is increased to Link Level notify */
+    /* controller to perform authentication, encryption on startup  */
+    if ((old_mode != BTM_SEC_MODE_LINK)
+        && (       security_mode == BTM_SEC_MODE_LINK))
+    {
+        BTM_TRACE_DEBUG0("BTM_SetSecurityMode: Authen Enable -> TRUE");
+        btsnd_hcic_write_auth_enable (TRUE);
+        btsnd_hcic_write_encr_mode (HCI_ENCRYPT_MODE_POINT_TO_POINT);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetPinType
+**
+** Description      Set PIN type for the device.
+**
+*******************************************************************************/
+void BTM_SetPinType (UINT8 pin_type, PIN_CODE pin_code, UINT8 pin_code_len)
+{
+    BTM_TRACE_API3 ("BTM_SetPinType: pin type %d [variable-0, fixed-1], code %s, length %d",
+                    pin_type, pin_code, pin_code_len);
+
+    /* If device is not up security mode will be set as a part of startup */
+    if (btm_cb.devcb.state > BTM_DEV_STATE_WAIT_AFTER_RESET)
+    {
+        btsnd_hcic_write_pin_type (pin_type);
+    }
+
+    btm_cb.cfg.pin_type     = pin_type;
+    btm_cb.cfg.pin_code_len = pin_code_len;
+    memcpy (btm_cb.cfg.pin_code, pin_code, pin_code_len);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetSecurityLevel
+**
+** Description      Register service security level with Security Manager
+**
+*******************************************************************************/
+BOOLEAN BTM_SetSecurityLevel (BOOLEAN is_originator, char *p_name, UINT8 service_id,
+                              UINT16 sec_level, UINT16 psm, UINT32 mx_proto_id,
+                              UINT32 mx_chan_id)
+{
+    tBTM_SEC_SERV_REC   *p_srec;
+    UINT16               index;
+    UINT16               first_unused_record = BTM_NO_AVAIL_SEC_SERVICES;
+    BOOLEAN              record_allocated = FALSE;
+
+    /* See if the record can be reused (same service name, psm, mx_proto_id,
+       service_id, and mx_chan_id), or obtain the next unused record */
+
+    p_srec = &btm_cb.sec_serv_rec[0];
+
+    for (index = 0; index < BTM_SEC_MAX_SERVICE_RECORDS; index++, p_srec++)
+    {
+        /* Check if there is already a record for this service */
+        if (p_srec->security_flags & BTM_SEC_IN_USE)
+        {
+            if (p_srec->psm == psm &&
+                p_srec->mx_proto_id == mx_proto_id &&
+                service_id == p_srec->service_id &&
+                (!strncmp (p_name, (char *) p_srec->orig_service_name, BTM_SEC_SERVICE_NAME_LEN) ||
+                 !strncmp (p_name, (char *) p_srec->term_service_name, BTM_SEC_SERVICE_NAME_LEN)))
+            {
+                record_allocated = TRUE;
+                break;
+            }
+        }
+        /* Mark the first available service record */
+        else if (!record_allocated)
+        {
+            record_allocated = TRUE;
+            first_unused_record = index;
+        }
+    }
+
+    if (record_allocated)
+    {
+        if (index >= BTM_SEC_MAX_SERVICE_RECORDS)
+        {
+            index = first_unused_record;
+            p_srec = &btm_cb.sec_serv_rec[index];
+        }
+
+        p_srec->psm         = psm;
+        p_srec->service_id  = service_id;
+        p_srec->mx_proto_id = mx_proto_id;
+
+        if (is_originator)
+        {
+            p_srec->orig_mx_chan_id = mx_chan_id;
+            /* clear out the old setting, just in case it exists */
+            p_srec->security_flags &= ~(BTM_SEC_OUT_AUTHORIZE | BTM_SEC_OUT_ENCRYPT | BTM_SEC_OUT_AUTHENTICATE);
+            strncpy ((char *)p_srec->orig_service_name, p_name, BTM_SEC_SERVICE_NAME_LEN);
+        }
+        else
+        {
+            p_srec->term_mx_chan_id = mx_chan_id;
+            /* clear out the old setting, just in case it exists */
+            p_srec->security_flags &= ~(BTM_SEC_IN_AUTHORIZE | BTM_SEC_IN_ENCRYPT | BTM_SEC_IN_AUTHENTICATE);
+            strncpy ((char *)p_srec->term_service_name, p_name, BTM_SEC_SERVICE_NAME_LEN);
+        }
+
+        p_srec->security_flags |= (sec_level | BTM_SEC_IN_USE);
+
+        BTM_TRACE_API6 ("BTM_SEC_REG[%d]: id %d, is_orig %d, psm 0x%04x, proto_id %d, chan_id %d",
+                         index, service_id, is_originator, psm, mx_proto_id, mx_chan_id);
+
+        BTM_TRACE_API3 ("               : sec: 0x%x, service name [%s] (up to %d chars saved)",
+                         p_srec->security_flags, p_name, BTM_SEC_SERVICE_NAME_LEN);
+    }
+    else
+    {
+        BTM_TRACE_WARNING1 ("BTM_SEC_REG: Out of Service Records (%d)", BTM_SEC_MAX_SERVICE_RECORDS);
+    }
+
+    return(record_allocated);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_PINCodeReply
+**
+** Description      This function is called after Security Manager submitted
+**                  PIN code request to the UI.
+**
+*******************************************************************************/
+void BTM_PINCodeReply (BD_ADDR bd_addr, UINT8 res, UINT8 pin_len, UINT8 *p_pin, UINT32 trusted_mask[])
+{
+    tBTM_CB          *p_cb = &btm_cb;
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    /* If timeout already expired or has been canceled, ignore the reply */
+    if (p_cb->pairing_tle.param == 0)
+        return;
+
+    btu_stop_timer (&p_cb->pairing_tle);
+    p_cb->pairing_tle.param = 0;
+    memset (p_cb->pairing_bda, 0xff, BD_ADDR_LEN);
+
+    if (res != BTM_SUCCESS)
+    {
+        /* use BTM_PAIR_STATE_WAIT_AUTH_COMPLETE to report authentication failed event */
+        p_cb->acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+        btsnd_hcic_pin_code_neg_reply (bd_addr);
         return;
     }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
+
+    p_cb->acl_disc_reason = HCI_SUCCESS;
+    btsnd_hcic_pin_code_req_reply (bd_addr, pin_len, p_pin);
+
+    if ((p_dev_rec = btm_find_dev (bd_addr)) != NULL)
+    {
+        BTM_SEC_COPY_TRUSTED_DEVICE (trusted_mask, p_dev_rec->trusted_mask);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         BTM_DeviceAuthorized
+**
+** Description      This function is called after Security Manager submitted
+**                  authorization request to the UI.
+**
+*******************************************************************************/
+void BTM_DeviceAuthorized (BD_ADDR bd_addr, UINT8 res, UINT32 trusted_mask[])
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    UINT8             status;
+
+    if ((p_dev_rec = btm_find_dev (bd_addr)) == NULL)
+    {
+        BTM_TRACE_WARNING6 ("Security Manager: Attempting Authorization of Unknown Device Address [%02x%02x%02x%02x%02x%02x]",
+                            bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+        return;
+    }
+
+    BTM_TRACE_EVENT2 ("Security Manager: authorized status:%d State:%d", res, (p_dev_rec) ? p_dev_rec->sec_state : 0);
+
+    if (res == BTM_SUCCESS)
+    {
+        p_dev_rec->sec_flags |= BTM_SEC_AUTHORIZED;
+        BTM_SEC_COPY_TRUSTED_DEVICE (trusted_mask, p_dev_rec->trusted_mask);
+    }
+
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_AUTHORIZING)
+        return;
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    if (res != BTM_SUCCESS)
+    {
+        BTM_SEC_REPORT_RESULT (p_dev_rec, bd_addr, res);
+        return;
+    }
+
+    if ((status = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        BTM_SEC_REPORT_RESULT (p_dev_rec, bd_addr, status);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SecBond
+**
+** Description      This function is called to perform bonding with peer
+**                  device.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SecBond (BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 trusted_mask[])
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    tBTM_INQ_INFO    *p_inq_info;
+    BOOLEAN           allow_switch;
+    BOOLEAN           cmd_ok;
+
+    BTM_TRACE_API6 ("BTM_SecBond BDA: %02x:%02x:%02x:%02x:%02x:%02x",
+                    bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+
+    if (pin_len > PIN_CODE_LEN)
+    {
+        BTM_TRACE_ERROR1 ("BTM_SecBond: Illegal Pin len:%d", pin_len);
+        return(BTM_ILLEGAL_VALUE);
+    }
+
+    if ((p_dev_rec = btm_find_dev (bd_addr)) == NULL)
+    {
+        if ((p_dev_rec = btm_sec_alloc_dev (bd_addr)) == NULL)
+        {
+            BTM_TRACE_ERROR0 ("BTM_SecBond: no device block");
+            return(BTM_NO_RESOURCES);
+        }
+    }
+
+    /* Finished if connection is active and already paired */
+    if ((p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE)
+        && (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))
+    {
+        BTM_TRACE_WARNING0("BTM_SecBond -> Already Paired");
+        return(BTM_SUCCESS);
+    }
+
+    /* Tell controller to get rid of the link key if it has one stored */
+    if ((BTM_DeleteStoredLinkKey (bd_addr, NULL)) != BTM_SUCCESS)
+        return(BTM_NO_RESOURCES);
+
+    p_dev_rec->security_required = (BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_BOND);
+    p_dev_rec->is_originator = TRUE;
+
+    BTM_SEC_COPY_TRUSTED_DEVICE (trusted_mask, p_dev_rec->trusted_mask);
+
+    /* Save the PIN code if we got a valid one */
+    btm_cb.pin_code_len = pin_len;
+    if (pin_len)
+        memcpy (btm_cb.pin_code, p_pin, pin_len);
+
+    p_dev_rec->sec_flags &= ~(BTM_SEC_LINK_KEY_KNOWN | BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED);
+
+    /* If this is a keyboard, set PIN type of the local controller to fixed if necessary */
+    if (BTM_SEC_IS_KEYBOARD (p_dev_rec->dev_class)
+        && (btm_cb.cfg.pin_type != HCI_PIN_TYPE_FIXED))
+    {
+        btm_cb.pin_type_changed = TRUE;
+        btsnd_hcic_write_pin_type (HCI_PIN_TYPE_FIXED);
+    }
+
+    btm_cb.disc_reason = HCI_SUCCESS;
+
+    /* If connection already exists... */
+    if (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE)
+    {
+        p_dev_rec->sec_flags &= ~BTM_SEC_LINK_KEY_KNOWN;
+
+        if (!btm_sec_start_authentication (p_dev_rec))
+            return(BTM_NO_RESOURCES);
+
+        /* Mark lcb as bonding */
+        btm_cb.link_opened_for_bond = FALSE;
+        return(BTM_CMD_STARTED);
+    }
+
+    /* The link level security makes the controller authenticate the new link */
+    if (btm_cb.security_mode != BTM_SEC_MODE_LINK)
+    {
+        BTM_TRACE_DEBUG0("BTM_SecBond: Authen Enable -> TRUE");
+        if (!btsnd_hcic_write_auth_enable (TRUE))
+        {
+            BTM_TRACE_ERROR0("BTM_SecBond: no buffer");
+            return(BTM_NO_RESOURCES);
+        }
+        btm_cb.security_mode_changed = TRUE;
+    }
+
+    btm_cb.link_opened_for_bond = TRUE;
+
+    allow_switch = HCI_SWITCH_SUPPORTED(BTM_ReadLocalFeatures ()) ? TRUE : FALSE;
+
+    p_dev_rec->link_key_changed = FALSE;
+
+    if ((p_inq_info = BTM_InqDbRead (bd_addr)) != NULL)
+    {
+        cmd_ok = btsnd_hcic_create_conn (bd_addr, (HCI_PKT_TYPES_MASK_DM1 | HCI_PKT_TYPES_MASK_DH1),
+                                         p_inq_info->results.page_scan_rep_mode,
+                                         p_inq_info->results.page_scan_mode,
+                                         (UINT16)(p_inq_info->results.clock_offset | BTM_CLOCK_OFFSET_VALID),
+                                         allow_switch);
+    }
+    else
+    {
+        cmd_ok = btsnd_hcic_create_conn (bd_addr, (HCI_PKT_TYPES_MASK_DM1 | HCI_PKT_TYPES_MASK_DH1),
+                                         HCI_PAGE_SCAN_REP_MODE_R1, HCI_MANDATARY_PAGE_SCAN_MODE,
+                                         p_dev_rec->clock_offset, allow_switch);
+    }
+
+    if (cmd_ok)
+        return(BTM_CMD_STARTED);
+
+    BTM_TRACE_ERROR0("BTM_SecBond: no buffer");
+    btm_restore_mode ();
+    return(BTM_NO_RESOURCES);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetEncryption
+**
+** Description      This function is called to ensure that connection is
+**                  encrypted. The game does not use it, only its messages are
+**                  known.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SetEncryption (BD_ADDR bd_addr, tBTM_SEC_CBACK *p_callback,
+                               void *p_ref_data)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_STATUS       rc;
+
+    p_dev_rec = btm_find_dev (bd_addr);
+    if (!p_dev_rec || (p_dev_rec->hci_handle == BTM_SEC_INVALID_HANDLE))
+    {
+        /* Connection should be up and runnning */
+        BTM_TRACE_WARNING0 ("Security Manager: BTM_SetEncryption not connected");
+
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_WRONG_MODE);
+
+        return(BTM_WRONG_MODE);
+    }
+
+    if ((p_dev_rec->sec_flags & (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED))
+        == (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED))
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: BTM_SetEncryption already encrypted");
+
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_SUCCESS);
+
+        return(BTM_SUCCESS);
+    }
+
+    if (p_dev_rec->p_callback)
+    {
+        BTM_TRACE_WARNING0 ("Security Manager: BTM_SetEncryption busy");
+
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_BUSY);
+
+        return(BTM_BUSY);
+    }
+
+    p_dev_rec->p_callback        = p_callback;
+    p_dev_rec->p_ref_data        = p_ref_data;
+    p_dev_rec->security_required |= (BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_ENCRYPT);
+    p_dev_rec->is_originator     = FALSE;
+
+    BTM_TRACE_API4 ("Security Manager: BTM_SetEncryption Handle:%d State:%d Flags:0x%x Required:0x%x",
+                    p_dev_rec->hci_handle, p_dev_rec->sec_state, p_dev_rec->sec_flags,
+                    p_dev_rec->security_required);
+
+    rc = btm_sec_execute_procedure (p_dev_rec);
+
+    if (rc != BTM_CMD_STARTED)
+    {
+        if (p_callback)
+        {
+            p_dev_rec->p_callback = NULL;
+            (*p_callback) (bd_addr, p_dev_rec->p_ref_data, rc);
+        }
+    }
+
+    return(rc);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_l2cap_access_req
+**
+** Description      This function is called by the L2CAP to grant permission
+**                  to establish L2CAP connection to or from the peer device.
+**
+*******************************************************************************/
+tBTM_STATUS btm_sec_l2cap_access_req (BD_ADDR bd_addr, UINT16 psm, UINT16 handle,
+                                      CONNECTION_TYPE is_originator,
+                                      tBTM_SEC_CALLBACK *p_callback)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_SEC_SERV_REC *p_serv_rec;
+    UINT8              security_required;
+    tBTM_STATUS        rc;
+
+    /* Find or get oldest record */
+    if (((p_dev_rec = btm_find_dev (bd_addr)) == NULL)
+        && ((p_dev_rec = btm_sec_alloc_dev (bd_addr)) == NULL))
+    {
+        BTM_TRACE_WARNING1 ("Security Manager: l2cap_access_req PSM:%d no resources", psm);
+
+        if (p_callback)
+            (*p_callback) (bd_addr, NULL, BTM_NO_RESOURCES);
+
+        return(BTM_NO_RESOURCES);
+    }
+
+    p_dev_rec->hci_handle = handle;
+
+    /* Find the service record for the PSM */
+    p_serv_rec = btm_sec_find_first_serv (psm);
+
+    /* If there is no application registered with this PSM do not allow connection */
+    if (!p_serv_rec)
+    {
+        BTM_TRACE_WARNING1 ("Security Manager: l2cap_access_req PSM:%d no application registerd", psm);
+
+        if (p_callback)
+            (*p_callback) (bd_addr, NULL, BTM_MODE_UNSUPPORTED);
+
+        return(BTM_MODE_UNSUPPORTED);
+    }
+
+    if (!is_originator || (is_originator && !p_dev_rec->p_cur_service))
+        p_dev_rec->p_cur_service = p_serv_rec;
+
+    security_required = p_serv_rec->security_flags;
+
+    /* If there are multiple service records used through the same PSM */
+    /* leave security decision for the multiplexor on the top */
+    if ((btm_sec_find_next_serv (p_serv_rec)) != NULL)
+    {
+        BTM_TRACE_EVENT1 ("Security Manager: l2cap_access_req PSM:%d postponed for multiplexer", psm);
+
+        if (p_callback)
+            (*p_callback) (bd_addr, NULL, BTM_SUCCESS);
+
+        return(BTM_SUCCESS);
+    }
+
+    p_dev_rec->p_callback        = p_callback;
+    p_dev_rec->p_ref_data        = NULL;
+    p_dev_rec->security_required = security_required;
+    p_dev_rec->is_originator     = is_originator;
+
+    BTM_TRACE_EVENT5 ("Security Manager: l2cap_access_req PSM:%d Handle:%d State:%d Flags:0x%x Required:0x%x",
+                      psm, handle, p_dev_rec->sec_state, p_dev_rec->sec_flags, security_required);
+
+    /* If incoming connection requires authorization, it must be given again for each connection */
+    if (!is_originator && (security_required & BTM_SEC_IN_AUTHORIZE))
+    {
+        p_dev_rec->sec_flags &= ~BTM_SEC_AUTHORIZED;
+
+        BTM_TRACE_EVENT3 ("Security Manager: trusted:0x%04x%04x Flags:0x%x",
+                          p_dev_rec->trusted_mask[1], p_dev_rec->trusted_mask[0], p_dev_rec->sec_flags);
+    }
+
+    if ((rc = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        if (p_callback)
+        {
+            (*p_callback) (bd_addr, p_dev_rec->p_ref_data, (UINT8)rc);
+            p_dev_rec->p_callback = NULL;
+        }
+    }
+
+    return(rc);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_mx_access_request
+**
+** Description      This function is called by all Multiplexer Protocols
+**                  during establishing connection to or from peer device to
+**                  grant permission to establish application connection.
+**
+*******************************************************************************/
+void btm_sec_mx_access_request (BD_ADDR bd_addr, UINT16 psm, BOOLEAN is_originator,
+                                UINT32 mx_proto_id, UINT32 mx_chan_id,
+                                tBTM_SEC_CALLBACK *p_callback, void *p_ref_data)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_SEC_SERV_REC *p_serv_rec;
+    tBTM_STATUS        rc;
+
+    /* Find or get oldest record */
+    if (((p_dev_rec = btm_find_dev (bd_addr)) == NULL)
+        && ((p_dev_rec = btm_sec_alloc_dev (bd_addr)) == NULL))
+    {
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_NO_RESOURCES);
+        return;
+    }
+
+    /* Find the service record for the PSM */
+    p_serv_rec = btm_sec_find_mx_serv (is_originator, psm, mx_proto_id, mx_chan_id);
+
+    /* If there is no application registered with this PSM do not allow connection */
+    if (!p_serv_rec)
+    {
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_MODE_UNSUPPORTED);
+
+        BTM_TRACE_ERROR3 ("Security Manager: MX service not found PSM:%d Proto:%d SCN:%d",
+                          psm, mx_proto_id, mx_chan_id);
+        return;
+    }
+
+    p_dev_rec->p_cur_service     = p_serv_rec;
+    p_dev_rec->security_required = p_serv_rec->security_flags;
+    p_dev_rec->is_originator     = is_originator;
+    p_dev_rec->p_callback        = p_callback;
+    p_dev_rec->p_ref_data        = p_ref_data;
+
+    /* Although authentication and encryption are per connection */
+    /* authorization is per access request.  For example when serial connection */
+    /* is up and authorized and client requests to read file (access to other */
+    /* scn, we need to request user's permission again. */
+    p_dev_rec->sec_flags &= ~BTM_SEC_AUTHORIZED;
+
+    if ((rc = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        if (p_callback)
+        {
+            BTM_SEC_FORGET_RFCOMM_CHAN (p_dev_rec);
+            (*p_callback) (bd_addr, p_ref_data, (UINT8)rc);
+            p_dev_rec->p_callback = NULL;
+        }
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_conn_req
+**
+** Description      This function is when the peer device is requesting
+**                  connection
+**
+*******************************************************************************/
+void btm_sec_conn_req (UINT8 *bda, UINT8 *dc)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    void              *p_buf;
+
+    /* Security guys wants us not to allow connection from not paired devices */
+    if (btm_cb.connect_only_paired)
+    {
+        if (((p_dev_rec = btm_find_dev (bda)) == NULL)
+            || !(p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN))
+        {
+            BTM_TRACE_EVENT0 ("Security Manager: connect request from not paired device");
+
+            if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+                btsnd_hcic_reject_conn (p_buf, bda, HCI_ERR_HOST_REJECT_DEVICE);
             return;
         }
     }
+
+    /* Host can be registered to verify comming BDA or DC */
+    if (btm_cb.p_conn_filter_cb)
+    {
+        if (!(* btm_cb.p_conn_filter_cb) (bda, dc))
+        {
+            if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+                btsnd_hcic_reject_conn (p_buf, bda, HCI_ERR_HOST_REJECT_DEVICE);
+            return;
+        }
+    }
+
+    /* Save the bda and dc of the device that is connecting */
+    memcpy (btm_cb.connecting_bda, bda, BD_ADDR_LEN);
+    memcpy (btm_cb.connecting_dc,  dc,  DEV_CLASS_LEN);
+
+    l2c_link_hci_conn_req (bda);
 }
 
-int BTM_ReadPowerMode(void *key, unsigned char *out);
-
-void btm_pm_reset(void);
-
-void btm_pm_sm_alloc(int i);
-
-void btm_pm_proc_cmd_status(int a);
-
-void btm_sco_init(void);
-
-extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
-extern unsigned short BTM_GetNumScoLinks(void);
-void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out);
-
-#pragma global_optimizer reset
-int BTM_RemoveSco(unsigned int i);
-
-void btm_remove_sco_links(void *k);
-
-extern void btm_chg_all_acl_pkt_types(int);
-void btm_sco_removed(unsigned short hci_handle, unsigned char reason);
-
-void btm_sco_acl_removed(void *key);
-
-void* btm_route_sco_data(void* p);
-
-extern char lbl_804CA86C[];
-void btm_esco_proc_conn_chg(unsigned char status, unsigned short handle, unsigned char interval, unsigned char window, unsigned short rx, unsigned short tx);
-
-int btm_is_sco_active(unsigned int a);
-
-#pragma global_optimizer off
-int btm_num_sco_links_active(void);
-#pragma global_optimizer reset
-int btm_is_sco_active_by_bdaddr(void* mac);
-
-#pragma optimize_for_size on
-int BTM_SecRegister(unsigned int* s)
+/*******************************************************************************
+**
+** Function         btm_sec_init
+**
+** Description      This function is on the SEC startup
+**
+*******************************************************************************/
+void btm_sec_init (UINT8 sec_mode)
 {
-    unsigned int* d = (unsigned int*)(btm_cb + 0x190c);
-    d[0] = s[1];
-    d[1] = s[0];
-    d[2] = s[2];
-    d[3] = s[3];
-    d[4] = s[4];
-    d[5] = s[5];
-    if (btm_cb[0x27c0] >= 4)
-        ((void (*)(int, void*))LogMsg_0)(0xd0003, lbl_804CA8A8);
-    return 1;
+    btm_cb.security_mode = sec_mode;
+    memset (btm_cb.pairing_bda, 0xff, BD_ADDR_LEN);
 }
-#pragma optimize_for_size reset
 
-#pragma optimize_for_size on
-int BTM_SecAddRmtNameNotifyCallback(unsigned int v) {
-    unsigned char *p = btm_cb;
+/*******************************************************************************
+**
+** Function         btm_sec_dev_reset
+**
+** Description      This function should be called after device reset
+**
+*******************************************************************************/
+void btm_sec_dev_reset (void)
+{
+    if (btm_cb.security_mode == BTM_SEC_MODE_LINK)
+    {
+        btsnd_hcic_write_auth_enable (TRUE);
+        btsnd_hcic_write_encr_mode (HCI_ENCRYPT_MODE_POINT_TO_POINT);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_abort_access_req
+**
+** Description      This function is called by the L2CAP or RFCOMM to abort
+**                  the pending operation.
+**
+*******************************************************************************/
+void btm_sec_abort_access_req (BD_ADDR bd_addr)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev (bd_addr);
+
+    if (!p_dev_rec)
+        return;
+
+    if (btm_cb.api.p_abort_callback)
+        (*btm_cb.api.p_abort_callback) (bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name);
+
+    if ((p_dev_rec->sec_state != BTM_SEC_STATE_AUTHORIZING)
+        && (p_dev_rec->sec_state != BTM_SEC_STATE_AUTHENTICATING))
+        return;
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    BTM_SEC_FORGET_RFCOMM_CHAN (p_dev_rec);
+    p_dev_rec->p_callback = NULL;
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_rmt_name_request_complete
+**
+** Description      This function is called when remote name was obtained from
+**                  the peer device
+**
+*******************************************************************************/
+void btm_sec_rmt_name_request_complete (UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8 status)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    int               i;
+
+    /* If remote name request failed, p_bd_addr is null and we need to search */
+    /* based on state assuming that we are doing 1 at a time */
+    if (p_bd_addr)
+        p_dev_rec = btm_find_dev (p_bd_addr);
+    else
+    {
+        p_dev_rec = &btm_cb.sec_dev_rec[0];
+
+        for (i = 0; i < BTM_SEC_MAX_DEVICE_RECORDS; i++, p_dev_rec++)
+        {
+            if ((p_dev_rec->sec_flags & BTM_SEC_IN_USE)
+                && (p_dev_rec->sec_state == BTM_SEC_STATE_GETTING_NAME))
+                break;
+        }
+
+        if (i == BTM_SEC_MAX_DEVICE_RECORDS)
+            p_dev_rec = NULL;
+    }
+
+    BTM_TRACE_EVENT2 ("Security Manager: rmt_name_complete status:%d State:%d",
+                      status, (p_dev_rec) ? p_dev_rec->sec_state : 0);
+
+    if (!p_dev_rec)
+        return;
+
+    if (status == HCI_SUCCESS)
+    {
+        memcpy (p_dev_rec->sec_bd_name, p_bd_name, BTM_MAX_REM_BD_NAME_LEN);
+        p_dev_rec->sec_flags |= BTM_SEC_NAME_KNOWN;
+
+        /* Notify all clients waiting for name to be resolved */
+        for (i = 0; i < BTM_SEC_MAX_RMT_NAME_CALLBACKS; i++)
+        {
+            if (btm_cb.p_rmt_name_callback[i])
+                (*btm_cb.p_rmt_name_callback[i]) (p_bd_addr, p_dev_rec->dev_class,
+                                                  p_dev_rec->sec_bd_name);
+        }
+    }
+
+    /* If we were delaying asking UI for a PIN because name was not resolved, ask now */
+    if (p_dev_rec->link_key_not_sent)
+    {
+        /* If bonding is in progress wait for the connection complete */
+        if ((p_dev_rec->security_required & BTM_SEC_BOND) && !p_dev_rec->link_key_changed)
+            return;
+
+        p_dev_rec->link_key_not_sent = FALSE;
+        if (btm_cb.api.p_link_key_callback)
+            (*btm_cb.api.p_link_key_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                               p_dev_rec->sec_bd_name, p_dev_rec->link_key,
+                                               p_dev_rec->link_key_type);
+
+        for (i = 0; i < BTM_SEC_MAX_LINK_KEY_CALLBACKS; i++)
+        {
+            if (btm_cb.p_link_key_notif_callback[i])
+                (*btm_cb.p_link_key_notif_callback[i]) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                        p_dev_rec->sec_bd_name, p_dev_rec->link_key,
+                                                        p_dev_rec->link_key_type);
+        }
+    }
+
+    /* If this is a bonding procedure can disconnect the link now */
+    if ((p_dev_rec->security_required & BTM_SEC_BOND)
+        && (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))
+    {
+        p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_BOND);
+        btsnd_hcic_disconnect (p_dev_rec->hci_handle, HCI_ERR_PEER_USER);
+        return;
+    }
+
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_GETTING_NAME)
+        return;
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    /* If get name failed, notify the waiting layer */
+    if (status != HCI_SUCCESS)
+    {
+        if (p_dev_rec->p_callback)
+        {
+            (*p_dev_rec->p_callback) (p_dev_rec->bd_addr, p_dev_rec->p_ref_data, BTM_ERR_PROCESSING);
+            p_dev_rec->p_callback = NULL;
+        }
+        return;
+    }
+
+    /* Remote Name succeeded, execute the next security procedure, if any */
+    status = btm_sec_execute_procedure (p_dev_rec);
+
+    /* If result is pending reply from the user or from the device is pending */
+    if (status == BTM_CMD_STARTED)
+        return;
+
+    /* There is no next procedure or start of procedure failed, notify the waiting layer */
+    if (p_dev_rec->p_callback)
+    {
+        (*p_dev_rec->p_callback) (p_dev_rec->bd_addr, p_dev_rec->p_ref_data, status);
+        p_dev_rec->p_callback = NULL;
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_auth_complete
+**
+** Description      This function is when authentication of the connection is
+**                  completed by the LM
+**
+*******************************************************************************/
+void btm_sec_auth_complete (UINT16 handle, UINT8 status)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev_by_handle (handle);
+    UINT8             rc;
+
+    BTM_TRACE_EVENT2 ("Security Manager: auth_complete status:%d State:%d",
+                      status, (p_dev_rec) ? p_dev_rec->sec_state : 0);
+
+    /* For transaction collision we need to wait and repeat.  There is no need */
+    /* for random timeout because only slave should receive the result */
+    btm_restore_mode ();
+
+    if (btm_cb.pin_type_changed)
+    {
+        btm_cb.pin_type_changed = FALSE;
+        btsnd_hcic_write_pin_type (btm_cb.cfg.pin_type);
+    }
+
+    /* If the link was there before the bonding, the bonding ends here. A disconnection
+       that was requested meanwhile is made now. */
+    if (p_dev_rec && (p_dev_rec->security_required & BTM_SEC_BOND))
+    {
+        if (!btm_cb.link_opened_for_bond)
+        {
+            p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_BOND);
+
+            if (btm_cb.disc_reason)
+                btm_sec_disconnect (handle, btm_cb.disc_reason);
+        }
+    }
+
+    if (!p_dev_rec)
+        return;
+
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_AUTHENTICATING)
+    {
+        if (btm_cb.api.p_auth_complete_callback && (status != HCI_SUCCESS))
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, status);
+        return;
+    }
+
+    /* There can be a race condition, when we are starting authentication and
+    ** the peer device is doing encryption.
+    ** If first we receive encryption change up, then initiated authentication
+    ** can not be performed.  According to the spec we can not do authentication
+    ** on the encrypted link, so device is correct.
+    */
+    if ((status == HCI_ERR_COMMAND_DISALLOWED)
+        && ((p_dev_rec->sec_flags & (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED)) ==
+            (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED)))
+    {
+        status = HCI_SUCCESS;
+    }
+
+    if (btm_cb.api.p_auth_complete_callback)
+        (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                p_dev_rec->sec_bd_name, status);
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    /* If this is a bonding procedure can disconnect the link now */
+    if (p_dev_rec->security_required & BTM_SEC_BOND)
+    {
+        p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_BOND);
+        btsnd_hcic_disconnect (p_dev_rec->hci_handle, HCI_ERR_PEER_USER);
+        return;
+    }
+
+    /* If authentication failed, notify the waiting layer */
+    if (status != HCI_SUCCESS)
+    {
+        BTM_SEC_REPORT_RESULT (p_dev_rec, p_dev_rec->bd_addr, BTM_ERR_PROCESSING);
+
+        btsnd_hcic_disconnect (p_dev_rec->hci_handle, HCI_ERR_AUTH_FAILURE);
+        return;
+    }
+
+    p_dev_rec->sec_flags |= BTM_SEC_AUTHENTICATED;
+
+    /* Authentication succeeded, execute the next security procedure, if any */
+    if ((rc = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        BTM_SEC_REPORT_RESULT (p_dev_rec, p_dev_rec->bd_addr, rc);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_mkey_comp_event
+**
+** Description      This function is when mkey comp event happens.
+**
+*******************************************************************************/
+void btm_sec_mkey_comp_event (UINT16 handle, UINT8 status, UINT8 key_flg)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev_by_handle (handle);
+    UINT8             bd_addr[BD_ADDR_LEN] = {0xff,0xff,0xff,0xff,0xff,0xff};
+
+    BTM_TRACE_EVENT2 ("Security Manager: mkey comp status:%d State:%d",
+                      status, (p_dev_rec) ? p_dev_rec->sec_state : 0);
+
+    /* If encryption setup failed, notify the waiting layer */
+    if (btm_cb.mkey_cback)
+    {
+        if (!p_dev_rec)
+            (btm_cb.mkey_cback)(bd_addr, status, key_flg);
+        else
+            (btm_cb.mkey_cback)(p_dev_rec->bd_addr, status, key_flg);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_encrypt_change
+**
+** Description      This function is when encryption of the connection is
+**                  completed by the LM
+**
+*******************************************************************************/
+void btm_sec_encrypt_change (UINT16 handle, UINT8 status, UINT8 encr_enable)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev_by_handle (handle);
+
+    BTM_TRACE_EVENT2 ("Security Manager: encrypt_change status:%d State:%d",
+                      status, (p_dev_rec) ? p_dev_rec->sec_state : 0);
+
+    if (!p_dev_rec)
+        return;
+
+    /* For transaction collision we need to wait and repeat.  There is no need */
+    /* for random timeout because only slave should receive the result */
+    if (status == HCI_ERR_LMP_ERR_TRANS_COLLISION)
+    {
+        btm_cb.p_collided_dev_rec = p_dev_rec;
+        btm_cb.sec_collision_tle.param = (TIMER_PARAM_TYPE) btm_sec_collision_timeout;
+        btu_start_timer (&btm_cb.sec_collision_tle, BTU_TTYPE_USER_FUNC, 1);
+        return;
+    }
+
+    /* If encryption setup failed, notify the waiting layer */
+    if (status != HCI_SUCCESS)
+    {
+        if (p_dev_rec->p_callback)
+        {
+            (*p_dev_rec->p_callback) (p_dev_rec->bd_addr, p_dev_rec->p_ref_data, BTM_ERR_PROCESSING);
+            p_dev_rec->p_callback = NULL;
+        }
+        return;
+    }
+
+    p_dev_rec->sec_flags |= (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED);
+
+    /* If this encryption was started by peer do not need to do anything */
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_ENCRYPTING)
+        return;
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    /* Encryption setup succeeded, execute the next security procedure, if any */
+    status = btm_sec_execute_procedure (p_dev_rec);
+
+    /* If result is pending reply from the user or from the device is pending */
+    if (status == BTM_CMD_STARTED)
+        return;
+
+    /* There is no next procedure or start of procedure failed, notify the waiting layer */
+    if (p_dev_rec->p_callback)
+    {
+        (*p_dev_rec->p_callback) (p_dev_rec->bd_addr, p_dev_rec->p_ref_data, status);
+        p_dev_rec->p_callback = NULL;
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_is_bonding
+**
+** Description      Tells if a bonding uses the link. The name comes from the
+**                  symbol map.
+**
+*******************************************************************************/
+BOOLEAN btm_sec_is_bonding (UINT16 handle)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev_by_handle (handle);
+
+    if (p_dev_rec && (p_dev_rec->security_required & BTM_SEC_BOND))
+        return(TRUE);
+
+    return(FALSE);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_connected
+**
+** Description      This function is when a connection to the peer device is
+**                  establsihed
+**
+*******************************************************************************/
+void btm_sec_connected (UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev (bda);
+    UINT8             rc;
+    int               i;
+
+    BTM_TRACE_EVENT3 ("Security Manager: btm_sec_connected handle:%d status:%d enc_mode:%d",
+                      handle, status, enc_mode);
+
+    if (!p_dev_rec)
+    {
+        /* There is no device record for new connection.  Allocate one */
+        if (status == HCI_SUCCESS)
+        {
+            if ((p_dev_rec = btm_sec_alloc_dev (bda)) == NULL)
+                return;
+        }
+        else
+            return;
+    }
+    else    /* Update the timestamp for this device */
+    {
+        p_dev_rec->timestamp = btm_cb.dev_rec_count++;
+        p_dev_rec->link_key_changed = TRUE;
+    }
+
+    if (p_dev_rec->security_required & BTM_SEC_BOND)
+    {
+        btm_restore_mode ();
+
+        if (btm_cb.pin_type_changed)
+        {
+            btm_cb.pin_type_changed = FALSE;
+            btsnd_hcic_write_pin_type (btm_cb.cfg.pin_type);
+        }
+    }
+
+    /* If connection was made to do bonding restore link security if changed */
+    if (status != HCI_SUCCESS)
+    {
+        /* If connection failed because of during pairing, need to tell user */
+        if ((status == HCI_ERR_AUTH_FAILURE)
+            || (status == HCI_ERR_KEY_MISSING)
+            || (status == HCI_ERR_HOST_REJECT_SECURITY)
+            || (status == HCI_ERR_PAIRING_NOT_ALLOWED)
+            || (status == HCI_ERR_UNIT_KEY_USED)
+            || (status == HCI_ERR_PAIRING_WITH_UNIT_KEY_NOT_SUPPORTED)
+            || (status == HCI_ERR_ENCRY_MODE_NOT_ACCEPTABLE)
+            || (status == HCI_ERR_REPEATED_ATTEMPTS)
+            || (status == HCI_ERR_LMP_RESPONSE_TIMEOUT)
+            || (p_dev_rec->security_required & BTM_SEC_BOND))
+        {
+            p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_BOND);
+            p_dev_rec->sec_flags &= ~BTM_SEC_LINK_KEY_KNOWN;
+
+            /* The user did not answer the request for the PIN code */
+            if (btm_cb.pairing_tle.param)
+            {
+                btu_stop_timer (&btm_cb.pairing_tle);
+                btm_cb.pairing_tle.param = 0;
+                status = HCI_ERR_HOST_REJECT_SECURITY;
+            }
+
+            /* The user rejected it */
+            if (btm_cb.acl_disc_reason == HCI_ERR_HOST_REJECT_SECURITY)
+                status = HCI_ERR_HOST_REJECT_SECURITY;
+
+            /* We need to notify host that the key is not known any more */
+            if (btm_cb.api.p_auth_complete_callback)
+                (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                        p_dev_rec->sec_bd_name, status);
+        }
+        else if (p_dev_rec->p_callback)
+        {
+            BTM_SEC_FORGET_RFCOMM_CHAN (p_dev_rec);
+
+            if (status == HCI_ERR_CONNECTION_TOUT || status == HCI_ERR_UNSPECIFIED ||
+                status == HCI_ERR_PAGE_TIMEOUT)
+                (*p_dev_rec->p_callback) (p_dev_rec->bd_addr, p_dev_rec->p_ref_data, BTM_DEVICE_TIMEOUT);
+            else
+                (*p_dev_rec->p_callback) (p_dev_rec->bd_addr, p_dev_rec->p_ref_data, BTM_ERR_PROCESSING);
+        }
+        return;
+    }
+
+    /* If initiated dedicated bonding, return the link key now, and initiate disconnect */
+    /* If dedicated bonding, and we now have a link key, we are all done */
+    if ((p_dev_rec->security_required & BTM_SEC_BOND) && p_dev_rec->link_key_not_sent)
+    {
+        p_dev_rec->link_key_not_sent = FALSE;
+        if (btm_cb.api.p_link_key_callback)
+            (*btm_cb.api.p_link_key_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                               p_dev_rec->sec_bd_name, p_dev_rec->link_key,
+                                               p_dev_rec->link_key_type);
+
+        for (i = 0; i < BTM_SEC_MAX_LINK_KEY_CALLBACKS; i++)
+        {
+            if (btm_cb.p_link_key_notif_callback[i])
+                (*btm_cb.p_link_key_notif_callback[i]) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                        p_dev_rec->sec_bd_name, p_dev_rec->link_key,
+                                                        p_dev_rec->link_key_type);
+        }
+
+        /* remember flag before it is initialized */
+        if (btm_cb.api.p_auth_complete_callback)
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, HCI_SUCCESS);
+
+        p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_BOND);
+        btsnd_hcic_disconnect (handle, HCI_ERR_PEER_USER);
+        return;
+    }
+
+    p_dev_rec->hci_handle = handle;
+
+    /* role may not be correct here, it will be updated by l2cap, but we need to */
+    /* notify btm_acl that link is up, so starting of rmt name request will not */
+    /* set paging flag up */
+    p_dev_rec->sec_flags &= ~(BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED | BTM_SEC_AUTHORIZED);
+
+    if (enc_mode != HCI_ENCRYPT_MODE_DISABLED)
+        p_dev_rec->sec_flags |= (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED);
+
+    if (btm_cb.security_mode == BTM_SEC_MODE_LINK)
+        p_dev_rec->sec_flags |= BTM_SEC_AUTHENTICATED;
+
+    p_dev_rec->role_master = FALSE;
+
+    if (!(p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN) || p_dev_rec->is_originator)
+    {
+        if ((rc = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+        {
+            BTM_SEC_REPORT_RESULT (p_dev_rec, p_dev_rec->bd_addr, rc);
+        }
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_disconnect
+**
+** Description      This function is called to disconnect HCI link
+**
+*******************************************************************************/
+tBTM_STATUS btm_sec_disconnect (UINT16 handle, UINT8 reason)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev_by_handle (handle);
+    UINT8             old_state;
+
+    /* In some weird race condition we may not have a record */
+    if (!p_dev_rec)
+        return(BTM_ILLEGAL_VALUE);
+
+    /* If we are in the process of bonding we need to tell client that auth failed */
+    if (p_dev_rec->security_required & BTM_SEC_BOND)
+    {
+        btm_cb.disc_reason = reason;
+        return(BTM_SUCCESS);
+    }
+
+    old_state = p_dev_rec->sec_state;
+
+    /* already sent disconnect */
+    if (old_state == BTM_SEC_STATE_DISCONNECTING)
+        return(BTM_CMD_STARTED);
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_DISCONNECTING;
+
+    /* Tear down the HCI link */
+    if (btsnd_hcic_disconnect (handle, reason))
+        return(BTM_CMD_STARTED);
+
+    /* could not send disconnect. restore old state */
+    p_dev_rec->sec_state = old_state;
+    return(BTM_NO_RESOURCES);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_disconnected
+**
+** Description      This function is when a connection to the peer device is
+**                  dropped
+**
+*******************************************************************************/
+void btm_sec_disconnected (UINT16 handle, UINT8 reason)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev_by_handle (handle);
+
+    if (!p_dev_rec)
+        return;
+
+    /* If we are in the process of bonding we need to tell client that auth failed */
+    if ((p_dev_rec->security_required & BTM_SEC_BOND) && btm_cb.api.p_auth_complete_callback)
+    {
+        if (reason == HCI_ERR_REPEATED_ATTEMPTS)
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, HCI_ERR_REPEATED_ATTEMPTS);
+        else
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, HCI_ERR_AUTH_FAILURE);
+    }
+
+    /* The user did not answer the request for the PIN code */
+    if (btm_cb.pairing_tle.param
+        && !memcmp (btm_cb.pairing_bda, p_dev_rec->bd_addr, BD_ADDR_LEN))
+    {
+        btu_stop_timer (&btm_cb.pairing_tle);
+        btm_cb.pairing_tle.param = 0;
+        memset (btm_cb.pairing_bda, 0xff, BD_ADDR_LEN);
+
+        if (btm_cb.api.p_auth_complete_callback)
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, HCI_ERR_HOST_REJECT_SECURITY);
+    }
+
+    p_dev_rec->hci_handle = BTM_SEC_INVALID_HANDLE;
+    p_dev_rec->sec_state  = BTM_SEC_STATE_IDLE;
+    p_dev_rec->sec_flags &= ~(BTM_SEC_AUTHORIZED | BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED);
+    p_dev_rec->security_required &= BTM_SEC_IN_USE;
+    p_dev_rec->p_callback = NULL;
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_link_key_notification
+**
+** Description      This function is called when a new connection link key is
+**                  generated
+**
+*******************************************************************************/
+void btm_sec_link_key_notification (UINT8 *p_bda, UINT8 *p_link_key, UINT8 key_type)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    int               i;
+
+    if (((p_dev_rec = btm_find_dev (p_bda)) == NULL)
+        && ((p_dev_rec = btm_sec_alloc_dev (p_bda)) == NULL))
+        return;
+
+    BTM_TRACE_EVENT6 ("btm_sec_link_key_notification()  BDA: %02x:%02x:%02x:%02x:%02x:%02x",
+                      p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
+    BTM_TRACE_EVENT1 ("                                TYPE: %d", key_type);
+
+    /* The type of the key is not valid before version 1.1 */
+    if (btm_cb.devcb.local_version.hci_version < 1)
+        p_dev_rec->link_key_type = BTM_LKEY_TYPE_IGNORE;
+    else
+        p_dev_rec->link_key_type = key_type;
+
+    p_dev_rec->sec_flags |= BTM_SEC_LINK_KEY_KNOWN;
+    memcpy (p_dev_rec->link_key, p_link_key, LINK_KEY_LEN);
+
+    /* It is possible that connection was made without the name, or that it is not ready yet. */
+    /* The application is told when the name is known and the link is up. */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+        || ((p_dev_rec->security_required & BTM_SEC_BOND) && !p_dev_rec->link_key_changed))
+    {
+        p_dev_rec->link_key_not_sent = TRUE;
+        return;
+    }
+
+    if (btm_cb.api.p_link_key_callback)
+        (*btm_cb.api.p_link_key_callback) (p_bda, p_dev_rec->dev_class,
+                                           p_dev_rec->sec_bd_name, p_link_key,
+                                           p_dev_rec->link_key_type);
+
+    for (i = 0; i < BTM_SEC_MAX_LINK_KEY_CALLBACKS; i++)
+    {
+        if (btm_cb.p_link_key_notif_callback[i])
+            (*btm_cb.p_link_key_notif_callback[i]) (p_bda, p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, p_link_key,
+                                                    p_dev_rec->link_key_type);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_link_key_request
+**
+** Description      This function is called when controller requests link key
+**
+*******************************************************************************/
+void btm_sec_link_key_request (UINT8 *p_bda)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev (p_bda);
+    LINK_KEY          link_key;
+
+    BTM_TRACE_EVENT6 ("btm_sec_link_key_request()  BDA: %02x:%02x:%02x:%02x:%02x:%02x",
+                      p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
+
+    if (p_dev_rec && (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN))
+    {
+        btsnd_hcic_link_key_req_reply (p_bda, p_dev_rec->link_key);
+        return;
+    }
+
+    if (!p_dev_rec)
+        p_dev_rec = btm_sec_alloc_dev (p_bda);
+
+    /* Notify L2CAP to increase timeout */
+    if (!(p_dev_rec->security_required & BTM_SEC_BOND) && btm_cb.api.p_link_key_req_callback)
+    {
+        if (p_dev_rec)
+        {
+            if ((*btm_cb.api.p_link_key_req_callback) (p_bda, p_dev_rec->link_key) == BTM_SUCCESS)
+            {
+                btsnd_hcic_link_key_req_reply (p_bda, p_dev_rec->link_key);
+                return;
+            }
+        }
+        else
+        {
+            if ((*btm_cb.api.p_link_key_req_callback) (p_bda, link_key) == BTM_SUCCESS)
+            {
+                btsnd_hcic_link_key_req_reply (p_bda, link_key);
+                return;
+            }
+        }
+    }
+
+    /* The link key is not in the database and it is not known to the manager */
+    btsnd_hcic_link_key_neg_reply (p_bda);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_pin_code_request_timeout
+**
+** Description      This function is called when the user did not answer the
+**                  request for the PIN code in time. The name comes from the
+**                  symbol map.
+**
+*******************************************************************************/
+void btm_sec_pin_code_request_timeout (void)
+{
+    tBTM_CB *p_cb = &btm_cb;
+
+    BTM_TRACE_EVENT0 ("btm_sec_pin_code_request_timeout()");
+
+    p_cb->pairing_tle.param = 0;
+    memset (btm_cb.pairing_bda, 0xff, BD_ADDR_LEN);
+
+    btsnd_hcic_pin_code_neg_reply (p_cb->connecting_bda);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_pin_code_request
+**
+** Description      This function is called when controller requests PIN code
+**
+*******************************************************************************/
+void btm_sec_pin_code_request (UINT8 *p_bda)
+{
+    tBTM_CB          *p_cb = &btm_cb;
+    BOOLEAN           reject = FALSE;
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    int               i = 0;
+
+    BTM_TRACE_EVENT6 ("btm_sec_pin_code_request()  BDA: %02x:%02x:%02x:%02x:%02x:%02x",
+                      p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
+
+    if (!p_cb->pairing_disabled && (p_cb->cfg.pin_type == HCI_PIN_TYPE_FIXED))
+    {
+        /* There must be a record for the device, or space for one */
+        if ((p_dev_rec = btm_find_dev (p_bda)) == NULL)
+        {
+            p_dev_rec = &btm_cb.sec_dev_rec[0];
+
+            for ( ; i < BTM_SEC_MAX_DEVICE_RECORDS; i++, p_dev_rec++)
+            {
+                if (!(p_dev_rec->sec_flags & BTM_SEC_IN_USE))
+                    break;
+            }
+        }
+
+        if (i >= BTM_SEC_MAX_DEVICE_RECORDS)
+            btsnd_hcic_pin_code_neg_reply (p_bda);
+        else
+            btsnd_hcic_pin_code_req_reply (p_bda, p_cb->cfg.pin_code_len, p_cb->cfg.pin_code);
+        return;
+    }
+
+    if ((p_dev_rec = btm_find_dev (p_bda)) == NULL)
+        p_dev_rec = btm_sec_alloc_dev (p_bda);
+
+    memcpy (btm_cb.pairing_bda, p_bda, BD_ADDR_LEN);
+
+    if (p_dev_rec)
+    {
+        /* Use the device class of the connection request */
+        if (memcmp (p_bda, p_cb->connecting_bda, BD_ADDR_LEN) == 0)
+            memcpy (p_dev_rec->dev_class, p_cb->connecting_dc, DEV_CLASS_LEN);
+
+        /* If we are bonding, the PIN code is already known */
+        if (p_dev_rec->security_required & BTM_SEC_BOND)
+        {
+            BTM_TRACE_EVENT0 ("btm_sec_pin_code_request bonding sending reply");
+            btsnd_hcic_pin_code_req_reply (p_bda, p_cb->pin_code_len, p_cb->pin_code);
+
+            if (btm_cb.security_mode_changed)
+            {
+                btm_cb.security_mode_changed = FALSE;
+                BTM_TRACE_DEBUG1("btm_sec_pin_code_request: Authen Enable -> %d", (btm_cb.security_mode == BTM_SEC_MODE_LINK));
+                btsnd_hcic_write_auth_enable ((UINT8)(btm_cb.security_mode == BTM_SEC_MODE_LINK));
+            }
+        }
+        /* If pairing disabled OR (no PIN callback and not bonding) */
+        /* OR (Microsoft keyboard can for some reason try to establish connection */
+        /*  the only thing we can do here is to shut it up.  Normally we will be originator */
+        /*  for keyboard bonding */
+        else if (p_cb->pairing_disabled
+                 || (p_cb->api.p_pin_callback == NULL)
+                 || (!p_dev_rec->is_originator && BTM_SEC_IS_KEYBOARD (p_dev_rec->dev_class)))
+        {
+            reject = TRUE;
+        }
+        /* Notify upper layer of PIN request and start expiration timer */
+        else
+        {
+            memcpy (p_cb->connecting_bda, p_bda, BD_ADDR_LEN);
+            memcpy (p_cb->connecting_dc, p_dev_rec->dev_class, DEV_CLASS_LEN);
+
+            p_cb->pairing_tle.param = (TIMER_PARAM_TYPE) btm_sec_pin_code_request_timeout;
+            btu_start_timer (&p_cb->pairing_tle, BTU_TTYPE_USER_FUNC, BTM_SEC_PIN_TIMEOUT);
+
+            (*p_cb->api.p_pin_callback) (p_bda, p_dev_rec->dev_class, p_dev_rec->sec_bd_name);
+        }
+    }
+    else
+        reject = TRUE;
+
+    if (reject)
+    {
+        BTM_TRACE_WARNING3 ("btm_sec_pin_code_request(): Pairing disabled:%d; PIN callback:%x, Dev Rec:%x!",
+                            p_cb->pairing_disabled, p_cb->api.p_pin_callback, p_dev_rec);
+
+        btsnd_hcic_pin_code_neg_reply (p_bda);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_update_clock_offset
+**
+** Description      This function is called to update clock offset
+**
+*******************************************************************************/
+void btm_sec_update_clock_offset (UINT16 handle, UINT16 clock_offset)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_INQ_INFO     *p_inq_info;
+
+    if ((p_dev_rec = btm_find_dev_by_handle (handle)) == NULL)
+        return;
+
+    p_dev_rec->clock_offset = clock_offset | BTM_CLOCK_OFFSET_VALID;
+
+    if ((p_inq_info = BTM_InqDbRead (p_dev_rec->bd_addr)) == NULL)
+        return;
+
+    p_inq_info->results.clock_offset = clock_offset | BTM_CLOCK_OFFSET_VALID;
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_execute_procedure
+**
+** Description      This function is called to start required security
+**                  procedure. There is a case when multiplexing protocol
+**                  calls this function on the originating side, connection to
+**                  the peer will not be established. This function in this
+**                  case performs only authorization.
+**
+*******************************************************************************/
+tBTM_STATUS btm_sec_execute_procedure (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    tL2C_LCB *p_lcb;
+
+    BTM_TRACE_EVENT3 ("btm_sec_execute_procedure: Required:0x%x Flags:0x%x State:%d",
+                      p_dev_rec->security_required, p_dev_rec->sec_flags, p_dev_rec->sec_state);
+
+    /* There is a chance that we are getting name.  Wait until done. */
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_IDLE)
+        return(BTM_CMD_STARTED);
+
+    /* If there is no link yet, make one */
+    if (p_dev_rec->hci_handle == BTM_SEC_INVALID_HANDLE)
+    {
+        if ((p_lcb = l2cu_allocate_lcb (p_dev_rec->bd_addr)) == NULL)
+        {
+            L2CAP_TRACE_WARNING0 ("L2CAP - no LCB for L2CA_conn_req");
+            return(BTM_NO_RESOURCES);
+        }
+
+        if (!l2cu_create_conn (p_lcb))
+            return(BTM_NO_RESOURCES);
+
+        p_dev_rec->is_originator = TRUE;
+        return(BTM_CMD_STARTED);
+    }
+
+    /* If any security is required, get the name first */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+        && (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE))
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: Start get name");
+        if (btm_sec_start_get_name (p_dev_rec))
+            return(BTM_CMD_STARTED);
+
+        /* Do not ask for the name again */
+        p_dev_rec->sec_flags |= BTM_SEC_NAME_KNOWN;
+    }
+
+    /* If connection is not authenticated and authentication is required */
+    /* start authentication and return PENDING to the caller */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED)
+        && (( p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_OUT_AUTHENTICATE))
+            || (!p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_IN_AUTHENTICATE)))
+        && (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE))
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: Start authentication");
+
+        if (!btm_sec_start_authentication (p_dev_rec))
+            return(BTM_NO_RESOURCES);
+        return(BTM_CMD_STARTED);
+    }
+
+    /* If connection is not encrypted and encryption is required */
+    /* start encryption and return PENDING to the caller */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED)
+        && (( p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_OUT_ENCRYPT))
+            || (!p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_IN_ENCRYPT)))
+        && (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE))
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: Start encryption");
+
+        if (!btm_sec_start_encryption (p_dev_rec))
+            return(BTM_NO_RESOURCES);
+        return(BTM_CMD_STARTED);
+    }
+
+    /* If connection is not authorized and authorization is required */
+    /* start authorization and return PENDING to the caller */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_AUTHORIZED)
+        && (( p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_OUT_AUTHORIZE))
+            || (!p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_IN_AUTHORIZE))))
+    {
+        if ((btm_sec_are_all_trusted (p_dev_rec->trusted_mask) == FALSE)
+            && (p_dev_rec->p_cur_service->service_id < BTM_SEC_MAX_SERVICES)
+            && (BTM_SEC_IS_SERVICE_TRUSTED (p_dev_rec->trusted_mask,
+                                            p_dev_rec->p_cur_service->service_id) == FALSE))
+        {
+            BTM_TRACE_EVENT0 ("Security Manager: Start authorization");
+            return(btm_sec_start_authorization (p_dev_rec));
+        }
+    }
+
+    /* All required  security procedures already established */
+    p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHORIZE | BTM_SEC_IN_AUTHORIZE |
+                                      BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_IN_AUTHENTICATE |
+                                      BTM_SEC_OUT_ENCRYPT | BTM_SEC_IN_ENCRYPT);
+
+    BTM_TRACE_EVENT2 ("Security Manager: trusted:0x%04x%04x", p_dev_rec->trusted_mask[1], p_dev_rec->trusted_mask[0]);
+    BTM_TRACE_EVENT0 ("Security Manager: access granted");
+
+    return(BTM_SUCCESS);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_start_get_name
+**
+** Description      This function is called to start get name procedure
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_start_get_name (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    UINT8 tempstate = p_dev_rec->sec_state;
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_GETTING_NAME;
+
+    /* Device should be connected, no need to provide correct page params */
+    if ((btm_initiate_rem_name (p_dev_rec->bd_addr, NULL, BTM_RMT_NAME_SEC,
+                                BTM_SEC_RMT_NAME_TIMEOUT, NULL)) != BTM_CMD_STARTED)
+    {
+        p_dev_rec->sec_state = tempstate;
+        return(FALSE);
+    }
+
+    return(TRUE);
+}
+/*******************************************************************************
+**
+** Function         btm_sec_start_authentication
+**
+** Description      This function is called to start authentication procedure
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_start_authentication (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    p_dev_rec->sec_state = BTM_SEC_STATE_AUTHENTICATING;
+
+    return(btsnd_hcic_auth_request (p_dev_rec->hci_handle));
+}
+/*******************************************************************************
+**
+** Function         btm_sec_start_encryption
+**
+** Description      This function is called to start encryption procedure
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_start_encryption (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    if (!btsnd_hcic_set_conn_encrypt (p_dev_rec->hci_handle, TRUE))
+        return(FALSE);
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_ENCRYPTING;
+    return(TRUE);
+}
+/*******************************************************************************
+**
+** Function         btm_sec_start_authorization
+**
+** Description      This function is called to start authorization procedure
+**
+*******************************************************************************/
+UINT8 btm_sec_start_authorization (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    UINT8    result;
+    UINT8   *p_service_name = NULL;
+    UINT8    service_id;
+
+    if ((p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+        || (p_dev_rec->hci_handle == BTM_SEC_INVALID_HANDLE))
+    {
+        if (!btm_cb.api.p_authorize_callback)
+            return(BTM_MODE_UNSUPPORTED);
+
+        if (p_dev_rec->p_cur_service)
+        {
+#if BTM_SEC_SERVICE_NAME_LEN > 0
+            if (p_dev_rec->is_originator)
+                p_service_name = p_dev_rec->p_cur_service->orig_service_name;
+            else
+                p_service_name = p_dev_rec->p_cur_service->term_service_name;
+#endif
+            service_id = p_dev_rec->p_cur_service->service_id;
+        }
+        else
+            service_id = 0;
+
+        p_dev_rec->sec_state = BTM_SEC_STATE_AUTHORIZING;
+        result = (*btm_cb.api.p_authorize_callback) (p_dev_rec->bd_addr,
+                                                     p_dev_rec->dev_class,
+                                                     p_dev_rec->sec_bd_name,
+                                                     p_service_name,
+                                                     service_id,
+                                                     p_dev_rec->is_originator);
+        if (result == BTM_SUCCESS)
+        {
+            p_dev_rec->sec_flags |= BTM_SEC_AUTHORIZED;
+            p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+        }
+        return(result);
+    }
+    btm_sec_start_get_name (p_dev_rec);
+    return(BTM_CMD_STARTED);
+}
+/*******************************************************************************
+**
+** Function         btm_sec_are_all_trusted
+**
+** Description      This function is called check if all services are trusted
+**
+*******************************************************************************/
+BOOLEAN btm_sec_are_all_trusted(UINT32 p_mask[])
+{
+    int trusted_inx;
+    for (trusted_inx = 0; trusted_inx < BTM_SEC_SERVICE_ARRAY_SIZE; trusted_inx++)
+    {
+        if (p_mask[trusted_inx] != BTM_SEC_TRUST_ALL)
+            return(FALSE);
+    }
+
+    return(TRUE);
+}
+/*******************************************************************************
+**
+** Function         btm_sec_find_first_serv
+**
+** Description      Look for the first record in the service database with
+**                  specified PSM
+**
+*******************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_first_serv (UINT16 psm)
+{
+    tBTM_SEC_SERV_REC *p_serv_rec = &btm_cb.sec_serv_rec[0];
     int i;
-    for (i = 0; i < 2; p += 4, i++) {
-        if (*(int *)(p + 0x192c) == 0) {
-            *(unsigned int *)(btm_cb + i * 4 + 0x192c) = v;
-            return 1;
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_serv_rec++)
+    {
+        if ( (p_serv_rec->security_flags & BTM_SEC_IN_USE) && (p_serv_rec->psm == psm) )
+            return(p_serv_rec);
+    }
+    return(NULL);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_find_next_serv
+**
+** Description      Look for the next record in the service database with
+**                  specified PSM
+**
+*******************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_next_serv (tBTM_SEC_SERV_REC *p_cur)
+{
+    tBTM_SEC_SERV_REC *p_serv_rec = &btm_cb.sec_serv_rec[0];
+    BOOLEAN            found = FALSE;
+    int                i;
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_serv_rec++)
+    {
+        if ((p_serv_rec->security_flags & BTM_SEC_IN_USE)
+            && (p_serv_rec->psm == p_cur->psm))
+        {
+            if (!found)
+            {
+                if (p_cur == p_serv_rec)
+                    found = TRUE;
+            }
+            else
+                return(p_serv_rec);
         }
     }
-    return 0;
+    return(NULL);
 }
-#pragma optimize_for_size reset
-extern unsigned char lbl_804CA940[];
-extern int btsnd_hcic_write_pin_type(int);
-extern int btsnd_hcic_write_auth_enable(unsigned char);
-extern int btsnd_hcic_write_encr_mode(int);
-#pragma optimize_for_size on
-int BTM_SecDeleteRmtNameNotifyCallback(unsigned int id) {
-    unsigned char *p = btm_cb;
+
+/*******************************************************************************
+**
+** Function         btm_sec_find_mx_serv
+**
+** Description      Look for the record in the service database with specified
+**                  PSM and multiplexor channel information
+**
+*******************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_mx_serv (UINT8 is_originator, UINT16 psm,
+                                                UINT32 mx_proto_id, UINT32 mx_chan_id)
+{
+    tBTM_SEC_SERV_REC *p_serv_rec = &btm_cb.sec_serv_rec[0];
     int i;
-    for (i = 0; i < 2; p += 4, i++) {
-        if (*(unsigned int *)(p + 0x192c) == id) {
-            *(unsigned int *)(btm_cb + i * 4 + 0x192c) = 0;
-            return 1;
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_serv_rec++)
+    {
+        if ((p_serv_rec->security_flags & BTM_SEC_IN_USE)
+            && (p_serv_rec->psm == psm)
+            && (p_serv_rec->mx_proto_id == mx_proto_id)
+            && (( is_originator && (p_serv_rec->orig_mx_chan_id  == mx_chan_id))
+                || (!is_originator && (p_serv_rec->term_mx_chan_id  == mx_chan_id))))
+        {
+            return(p_serv_rec);
         }
     }
-    return 0;
-}
-#pragma optimize_for_size reset
-void BTM_SetPinType(int a, void *b, int c) {
-    if (btm_cb[0x27c0] >= 3) {
-        ((void (*)(int, void *, int, void *, int))LogMsg_3)(0xd0002, lbl_804CA940, a, b, c);
-    }
-    if (btm_cb[0x64e] > 1) {
-        btsnd_hcic_write_pin_type(a);
-    }
-    btm_cb[0x20] = a;
-    btm_cb[0x21] = c;
-    memcpy(btm_cb + 0x22, b, c);
+    return(NULL);
 }
 
-void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e)
+/*******************************************************************************
+**
+** Function         btm_sec_collision_timeout
+**
+** Description      Encryption could not start because of the collision try to
+**                  do it again
+**
+*******************************************************************************/
+void btm_sec_collision_timeout (void)
 {
-    unsigned char* g = btm_cb;
-    unsigned char* p;
-    if (*(int*)(g + 0x194c) != 0) {
-        btu_stop_timer((int)(g + 0x193c));
-        *(int*)(g + 0x194c) = 0;
-        memset(g + 0x1954, 0xff, 6);
-        if (b != 0) {
-            g[0x27bf] = 0xe;
-            btsnd_hcic_pin_code_neg_reply(self);
-        } else {
-            g[0x27bf] = 0;
-            btsnd_hcic_pin_code_req_reply(self, c, d);
-            p = btm_find_dev(self);
-            if (p) {
-                *(int*)(p + 0x10) = *(int*)e;
-                *(int*)(p + 0x14) = ((int*)e)[1];
+    tBTM_STATUS status;
+
+    BTM_TRACE_EVENT0 ("btm_sec_collision_timeout()");
+
+    btm_cb.sec_collision_tle.param = 0;
+
+    status = btm_sec_execute_procedure (btm_cb.p_collided_dev_rec);
+
+    /* If result is pending reply from the user or from the device is pending */
+    if (status != BTM_CMD_STARTED)
+    {
+        /* There is no next procedure or start of procedure failed, notify the waiting layer */
+        BTM_SEC_REPORT_RESULT (btm_cb.p_collided_dev_rec, btm_cb.p_collided_dev_rec->bd_addr, status);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_read_trusted_mask
+**
+** Description      Get trusted mask for the peer device. The name comes from
+**                  the symbol map.
+**
+*******************************************************************************/
+UINT32 *btm_read_trusted_mask (BD_ADDR bd_addr)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev (bd_addr);
+
+    if (p_dev_rec != NULL)
+        return(p_dev_rec->trusted_mask);
+    return(NULL);
+}
+
+/*******************************************************************************
+**
+** Function         btm_restore_mode
+**
+** Description      This function returns the security mode to previous
+**                  setting if it was changed during bonding.
+**
+*******************************************************************************/
+static void btm_restore_mode (void)
+{
+    if (btm_cb.security_mode_changed)
+    {
+        btm_cb.security_mode_changed = FALSE;
+        BTM_TRACE_DEBUG1("btm_restore_mode: Authen Enable -> %d", (btm_cb.security_mode == BTM_SEC_MODE_LINK));
+        btsnd_hcic_write_auth_enable ((UINT8)(btm_cb.security_mode == BTM_SEC_MODE_LINK));
+    }
+}
+
+#else /* REVOLUTION */
+
+/********************************************************************************/
+/*              L O C A L    F U N C T I O N     P R O T O T Y P E S            */
+/********************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_first_serv (BOOLEAN is_originator, UINT16 psm);
+static tBTM_SEC_SERV_REC *btm_sec_find_next_serv (tBTM_SEC_SERV_REC *p_cur);
+static tBTM_SEC_SERV_REC *btm_sec_find_mx_serv (UINT8 is_originator, UINT16 psm,
+                                                UINT32 mx_proto_id,
+                                                UINT32 mx_chan_id);
+
+static tBTM_STATUS btm_sec_execute_procedure (tBTM_SEC_DEV_REC *p_dev_rec);
+static BOOLEAN  btm_sec_start_get_name (tBTM_SEC_DEV_REC *p_dev_rec);
+static BOOLEAN  btm_sec_start_authentication (tBTM_SEC_DEV_REC *p_dev_rec);
+static BOOLEAN  btm_sec_start_encryption (tBTM_SEC_DEV_REC *p_dev_rec);
+static void     btm_sec_collision_timeout (TIMER_LIST_ENT *p_tle);
+static void     btm_restore_mode(void);
+static void     btm_sec_pairing_timeout (TIMER_LIST_ENT *p_tle);
+static tBTM_STATUS btm_sec_dd_create_conn (tBTM_SEC_DEV_REC *p_dev_rec);
+static void     btm_sec_change_pairing_state (tBTM_PAIRING_STATE new_state);
+
+#if (BT_USE_TRACES == TRUE)
+static char     *btm_pair_state_descr (tBTM_PAIRING_STATE state);
+#endif
+
+static void     btm_sec_check_pending_reqs(void);
+static BOOLEAN  btm_sec_queue_mx_request (BD_ADDR bd_addr,  UINT16 psm,  BOOLEAN is_orig,
+                                          UINT32 mx_proto_id, UINT32 mx_chan_id,
+                                          tBTM_SEC_CALLBACK *p_callback, void *p_ref_data);
+static void     btm_sec_bond_cancel_complete (void);
+static void     btm_send_link_key_notif (tBTM_SEC_DEV_REC *p_dev_rec);
+static BOOLEAN  btm_sec_check_prefetch_pin (tBTM_SEC_DEV_REC  *p_dev_rec);
+
+static UINT8    btm_sec_start_authorization (tBTM_SEC_DEV_REC *p_dev_rec);
+BOOLEAN         btm_sec_are_all_trusted(UINT32 p_mask[]);
+
+static tBTM_STATUS btm_sec_send_hci_disconnect (tBTM_SEC_DEV_REC *p_dev_rec, UINT8 reason);
+tBTM_SEC_DEV_REC *btm_sec_find_dev_by_sec_state (UINT8 state);
+
+static BOOLEAN  btm_sec_set_security_level ( CONNECTION_TYPE conn_type, char *p_name, UINT8 service_id,
+                                            UINT16 sec_level, UINT16 psm, UINT32 mx_proto_id,
+                                            UINT32 mx_chan_id);
+
+/* TRUE - authenticated link key is possible */
+static const BOOLEAN btm_sec_io_map [BTM_IO_CAP_MAX][BTM_IO_CAP_MAX] =
+{
+    /*   OUT,    IO,     IN,     NONE */
+/* OUT  */ {FALSE,  FALSE,  TRUE,   FALSE},
+/* IO   */ {FALSE,  TRUE,   TRUE,   FALSE},
+/* IN   */ {TRUE,   TRUE,   TRUE,   FALSE},
+/* NONE */ {FALSE,  FALSE,  FALSE,  FALSE}
+};
+/*  BTM_IO_CAP_OUT      0   DisplayOnly */
+/*  BTM_IO_CAP_IO       1   DisplayYesNo */
+/*  BTM_IO_CAP_IN       2   KeyboardOnly */
+/*  BTM_IO_CAP_NONE     3   NoInputNoOutput */
+
+/*******************************************************************************
+**
+** Function         BTM_SecRegister
+**
+** Description      Application manager calls this function to register for
+**                  security services.  There can be one and only one application
+**                  saving link keys.  BTM allows only first registration.
+**
+** Returns          TRUE if registered OK, else FALSE
+**
+*******************************************************************************/
+BOOLEAN  BTM_SecRegister (tBTM_APPL_INFO *p_cb_info)
+{
+#if BLE_INCLUDED == TRUE
+    BT_OCTET16      temp_value = {0};
+#endif
+
+    BTM_TRACE_EVENT0 ("BTM_Sec: application registered");
+
+#if BLE_INCLUDED == TRUE && SMP_INCLUDED == TRUE
+    BTM_TRACE_ERROR1 ("BTM_SecRegister:p_cb_info->p_le_callback == 0x%x ", p_cb_info->p_le_callback);
+
+    if (p_cb_info->p_le_callback)
+    {
+#if SMP_INCLUDED == TRUE
+        BTM_TRACE_EVENT0 ("BTM_Sec: SMP_Register( btm_proc_smp_cback )");
+        SMP_Register(btm_proc_smp_cback);
+#endif
+        /* if no IR is loaded, need to regenerate all the keys */
+        if (memcmp(btm_cb.devcb.id_keys.ir, &temp_value, sizeof(BT_OCTET16)) == 0)
+        {
+            btm_ble_reset_id();
+        }
+    }
+    else
+    {
+        BTM_TRACE_ERROR0 ("BTM_SecRegister:p_cb_info->p_le_callback == NULL ");
+    }
+#endif
+
+
+
+    btm_cb.api = *p_cb_info;
+#if BLE_INCLUDED == TRUE && SMP_INCLUDED == TRUE
+     BTM_TRACE_ERROR1 ("BTM_SecRegister: btm_cb.api.p_le_callback = 0x%x ", btm_cb.api.p_le_callback);
+#endif
+    BTM_TRACE_EVENT0 ("BTM_Sec: application registered");
+    return(TRUE);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_SecRegisterLinkKeyNotificationCallback
+**
+** Description      Application manager calls this function to register for
+**                  link key notification.  When there is nobody registered
+**                  we should avoid changing link key
+**
+** Returns          TRUE if registered OK, else FALSE
+**
+*******************************************************************************/
+BOOLEAN BTM_SecRegisterLinkKeyNotificationCallback (tBTM_LINK_KEY_CALLBACK *p_callback)
+{
+    btm_cb.api.p_link_key_callback = p_callback;
+    return(TRUE);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_SecAddRmtNameNotifyCallback
+**
+** Description      Any profile can register to be notified when name of the
+**                  remote device is resolved.
+**
+** Returns          TRUE if registered OK, else FALSE
+**
+*******************************************************************************/
+BOOLEAN  BTM_SecAddRmtNameNotifyCallback (tBTM_RMT_NAME_CALLBACK *p_callback)
+{
+    int i;
+
+    for (i = 0; i < BTM_SEC_MAX_RMT_NAME_CALLBACKS; i++)
+    {
+        if (btm_cb.p_rmt_name_callback[i] == NULL)
+        {
+            btm_cb.p_rmt_name_callback[i] = p_callback;
+            return(TRUE);
+        }
+    }
+
+    return(FALSE);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_SecDeleteRmtNameNotifyCallback
+**
+** Description      Any profile can deregister notification when a new Link Key
+**                  is generated per connection.
+**
+** Returns          TRUE if OK, else FALSE
+**
+*******************************************************************************/
+BOOLEAN  BTM_SecDeleteRmtNameNotifyCallback (tBTM_RMT_NAME_CALLBACK *p_callback)
+{
+    int i;
+
+    for (i = 0; i < BTM_SEC_MAX_RMT_NAME_CALLBACKS; i++)
+    {
+        if (btm_cb.p_rmt_name_callback[i] == p_callback)
+        {
+            btm_cb.p_rmt_name_callback[i] = NULL;
+            return(TRUE);
+        }
+    }
+
+    return(FALSE);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_SecSetConnectFilterCallback
+**
+** Description      Host can register to be asked whenever a HCI connection
+**                  request is received.  In the registered function host
+**                  suppose to check connectibility filters.  Yes/No result
+**                  should be returned syncronously
+**
+** Returns          void
+**
+*******************************************************************************/
+void BTM_SecSetConnectFilterCallback (tBTM_FILTER_CB *p_callback)
+{
+    btm_cb.p_conn_filter_cb = p_callback;
+}
+
+/*******************************************************************************
+**
+** Function         BTM_GetSecurityMode
+**
+** Description      Get security mode for the device
+**
+** Returns          void
+**
+*******************************************************************************/
+UINT8 BTM_GetSecurityMode (void)
+{
+    return(btm_cb.security_mode);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_GetSecurityFlags
+**
+** Description      Get security flags for the device
+**
+** Returns          BOOLEAN TRUE or FALSE is device found
+**
+*******************************************************************************/
+BOOLEAN BTM_GetSecurityFlags (BD_ADDR bd_addr, UINT8 * p_sec_flags)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    if ((p_dev_rec = btm_find_dev (bd_addr)) != NULL)
+    {
+        *p_sec_flags = p_dev_rec->sec_flags;
+        return(TRUE);
+    }
+    BTM_TRACE_ERROR0 ("BTM_GetSecurityFlags false");
+    return(FALSE);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetSecurityMode
+**
+** Description      Set security mode for the device
+**
+** Returns          void
+**
+*******************************************************************************/
+void BTM_SetSecurityMode (UINT8 security_mode)
+{
+    UINT8   old_mode = btm_cb.security_mode;
+
+    UINT8   sp_mode = HCI_SPD_MODE_ENABLED;
+    UINT8   sp_debug_mode = HCI_SPD_MODE_DISABLED;
+
+    switch (security_mode)
+    {
+#if (BTM_PRE_LISBON_INCLUDED == TRUE)
+        case BTM_SEC_MODE_NONE:
+        case BTM_SEC_MODE_SERVICE:
+        case BTM_SEC_MODE_LINK:
+            break;
+#endif
+
+        case BTM_SEC_MODE_SP_DEBUG:
+            sp_debug_mode = HCI_SPD_MODE_ENABLED;
+            break;
+        case BTM_SEC_MODE_SP:
+            /* the default is enabled */
+            break;
+        default:
+            BTM_TRACE_ERROR1 ("BTM_SetSecurityMode: unknown mode:%d", security_mode);
+            return;
+    }
+    btm_cb.security_mode = security_mode;
+
+    if (HCI_SIMPLE_PAIRING_SUPPORTED(btm_cb.devcb.local_features))
+    {
+        /* Lisbon devices and only use BTM_SEC_MODE_SP */
+        btm_cb.security_mode = BTM_SEC_MODE_SP;
+        BTM_TRACE_DEBUG2("BTM_SetSecurityMode: SP:%d, debug:%d", sp_mode, sp_debug_mode);
+        btsnd_hcic_write_simple_pairing_mode(sp_mode);
+        btsnd_hcic_write_simp_pair_debug_mode(sp_debug_mode);
+        return;
+    }
+
+    /* must be a pre-Lisbon device */
+#if (BTM_PRE_LISBON_INCLUDED == TRUE)
+    /* If previously security mode was Link Level and now lesser notify */
+    /* controller not to perform authentication, encryption on startup  */
+    if ((old_mode == BTM_SEC_MODE_LINK)
+        && (       security_mode != BTM_SEC_MODE_LINK))
+    {
+        BTM_TRACE_DEBUG0("BTM_SetSecurityMode: Authen Enable -> FALSE");
+        btsnd_hcic_write_auth_enable (FALSE);
+        btsnd_hcic_write_encr_mode (HCI_ENCRYPT_MODE_DISABLED);
+    }
+
+    /* If previously security is increased to Link Level notify */
+    /* controller to perform authentication, encryption on startup  */
+    if ((old_mode != BTM_SEC_MODE_LINK)
+        && (       security_mode == BTM_SEC_MODE_LINK))
+    {
+        BTM_TRACE_DEBUG0("BTM_SetSecurityMode: Authen Enable -> TRUE");
+        btsnd_hcic_write_auth_enable (TRUE);
+        btsnd_hcic_write_encr_mode (HCI_ENCRYPT_MODE_POINT_TO_POINT);
+    }
+#endif  /* BTM_PRE_LISBON_INCLUDED == TRUE */
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetPinType
+**
+** Description      Set PIN type for the device.
+**
+** Returns          void
+**
+*******************************************************************************/
+void BTM_SetPinType (UINT8 pin_type, PIN_CODE pin_code, UINT8 pin_code_len)
+{
+    BTM_TRACE_API3 ("BTM_SetPinType: pin type %d [variable-0, fixed-1], code %s, length %d",
+                    pin_type, (char *) pin_code, pin_code_len);
+
+    /* If device is not up security mode will be set as a part of startup */
+    if ( (btm_cb.cfg.pin_type != pin_type)
+         && (btm_cb.devcb.state > BTM_DEV_STATE_WAIT_AFTER_RESET) )
+    {
+        btsnd_hcic_write_pin_type (pin_type);
+    }
+
+    btm_cb.cfg.pin_type     = pin_type;
+    btm_cb.cfg.pin_code_len = pin_code_len;
+    memcpy (btm_cb.cfg.pin_code, pin_code, pin_code_len);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetPairableMode
+**
+** Description      Enable or disable pairing
+**
+** Parameters       allow_pairing - (TRUE or FALSE) whether or not the device
+**                      allows pairing.
+**                  connect_only_paired - (TRUE or FALSE) whether or not to
+**                      only allow paired devices to connect.
+**
+** Returns          void
+**
+*******************************************************************************/
+void BTM_SetPairableMode (BOOLEAN allow_pairing, BOOLEAN connect_only_paired)
+{
+    BTM_TRACE_API2 ("BTM_SetPairableMode()  allow_pairing: %u   connect_only_paired: %u", allow_pairing, connect_only_paired);
+
+    btm_cb.pairing_disabled    = !allow_pairing;
+    btm_cb.connect_only_paired = connect_only_paired;
+}
+
+
+#define BTM_NO_AVAIL_SEC_SERVICES   ((UINT16) 0xffff)
+
+/*******************************************************************************
+**
+** Function         BTM_SetUCDSecurityLevel
+**
+** Description      Register UCD service security level with Security Manager
+**
+** Parameters:      is_originator - TRUE if originating the connection, FALSE if not
+**                  p_name      - Name of the service relevant only if
+**                                authorization will show this name to user. ignored
+**                                if BTM_SEC_SERVICE_NAME_LEN is 0.
+**                  service_id  - service ID for the service passed to authorization callback
+**                  sec_level   - bit mask of the security features
+**                  psm         - L2CAP PSM
+**                  mx_proto_id - protocol ID of multiplexing proto below
+**                  mx_chan_id  - channel ID of multiplexing proto below
+**
+** Returns          TRUE if registered OK, else FALSE
+**
+*******************************************************************************/
+BOOLEAN BTM_SetUCDSecurityLevel (BOOLEAN is_originator, char *p_name, UINT8 service_id,
+                                 UINT16 sec_level, UINT16 psm, UINT32 mx_proto_id,
+                                 UINT32 mx_chan_id)
+{
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    CONNECTION_TYPE conn_type;
+
+    if (is_originator)
+        conn_type = CONNLESS_ORIG;
+    else
+        conn_type = CONNLESS_TERM;
+
+    return(btm_sec_set_security_level (conn_type, p_name, service_id,
+                                       sec_level, psm, mx_proto_id, mx_chan_id));
+#else
+    return FALSE;
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetSecurityLevel
+**
+** Description      Register service security level with Security Manager
+**
+** Parameters:      is_originator - TRUE if originating the connection, FALSE if not
+**                  p_name      - Name of the service relevant only if
+**                                authorization will show this name to user. ignored
+**                                if BTM_SEC_SERVICE_NAME_LEN is 0.
+**                  service_id  - service ID for the service passed to authorization callback
+**                  sec_level   - bit mask of the security features
+**                  psm         - L2CAP PSM
+**                  mx_proto_id - protocol ID of multiplexing proto below
+**                  mx_chan_id  - channel ID of multiplexing proto below
+**
+** Returns          TRUE if registered OK, else FALSE
+**
+*******************************************************************************/
+BOOLEAN BTM_SetSecurityLevel (BOOLEAN is_originator, char *p_name, UINT8 service_id,
+                              UINT16 sec_level, UINT16 psm, UINT32 mx_proto_id,
+                              UINT32 mx_chan_id)
+{
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    CONNECTION_TYPE conn_type;
+
+    if (is_originator)
+        conn_type = CONN_ORIENT_ORIG;
+    else
+        conn_type = CONN_ORIENT_TERM;
+
+    return(btm_sec_set_security_level (conn_type, p_name, service_id,
+                                       sec_level, psm, mx_proto_id, mx_chan_id));
+#else
+    return(btm_sec_set_security_level (is_originator, p_name, service_id,
+                                       sec_level, psm, mx_proto_id, mx_chan_id));
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_set_security_level
+**
+** Description      Register service security level with Security Manager
+**
+** Parameters:      conn_type   - TRUE if originating the connection, FALSE if not
+**                  p_name      - Name of the service relevant only if
+**                                authorization will show this name to user. ignored
+**                                if BTM_SEC_SERVICE_NAME_LEN is 0.
+**                  service_id  - service ID for the service passed to authorization callback
+**                  sec_level   - bit mask of the security features
+**                  psm         - L2CAP PSM
+**                  mx_proto_id - protocol ID of multiplexing proto below
+**                  mx_chan_id  - channel ID of multiplexing proto below
+**
+** Returns          TRUE if registered OK, else FALSE
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_set_security_level (CONNECTION_TYPE conn_type, char *p_name, UINT8 service_id,
+                                           UINT16 sec_level, UINT16 psm, UINT32 mx_proto_id,
+                                           UINT32 mx_chan_id)
+{
+    tBTM_SEC_SERV_REC   *p_srec;
+    UINT16               index;
+    UINT16               first_unused_record = BTM_NO_AVAIL_SEC_SERVICES;
+    BOOLEAN              record_allocated = FALSE;
+    BOOLEAN              is_originator;
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    BOOLEAN              is_ucd;
+
+    if (conn_type & CONNECTION_TYPE_ORIG_MASK)
+        is_originator = TRUE;
+    else
+        is_originator = FALSE;
+
+    if (conn_type & CONNECTION_TYPE_CONNLESS_MASK )
+    {
+        is_ucd = TRUE;
+    }
+    else
+    {
+        is_ucd = FALSE;
+    }
+#else
+    is_originator = conn_type;
+#endif
+
+    /* See if the record can be reused (same service name, psm, mx_proto_id,
+       service_id, and mx_chan_id), or obtain the next unused record */
+
+    p_srec = &btm_cb.sec_serv_rec[0];
+
+
+    for (index = 0; index < BTM_SEC_MAX_SERVICE_RECORDS; index++, p_srec++)
+    {
+        /* Check if there is already a record for this service */
+        if (p_srec->security_flags & BTM_SEC_IN_USE)
+        {
+#if BTM_SEC_SERVICE_NAME_LEN > 0
+            if (p_srec->psm == psm                  &&
+                p_srec->mx_proto_id == mx_proto_id  &&
+                service_id == p_srec->service_id    &&
+                (!strncmp (p_name, (char *) p_srec->orig_service_name,
+                           BTM_SEC_SERVICE_NAME_LEN) ||
+                 !strncmp (p_name, (char *) p_srec->term_service_name,
+                           BTM_SEC_SERVICE_NAME_LEN)))
+#else
+            if (p_srec->psm == psm                  &&
+                p_srec->mx_proto_id == mx_proto_id  &&
+                service_id == p_srec->service_id)
+#endif
+            {
+                record_allocated = TRUE;
+                break;
+            }
+        }
+        /* Mark the first available service record */
+        else if (!record_allocated)
+        {
+            memset (p_srec, 0, sizeof(tBTM_SEC_SERV_REC));
+            record_allocated = TRUE;
+            first_unused_record = index;
+        }
+    }
+
+    if (!record_allocated)
+    {
+        BTM_TRACE_WARNING1("BTM_SEC_REG: Out of Service Records (%d)",  BTM_SEC_MAX_SERVICE_RECORDS);
+        return(record_allocated);
+    }
+
+    /* Process the request if service record is valid */
+    /* If a duplicate service wasn't found, use the first available */
+    if (index >= BTM_SEC_MAX_SERVICE_RECORDS)
+    {
+        index = first_unused_record;
+        p_srec = &btm_cb.sec_serv_rec[index];
+    }
+
+    p_srec->psm         = psm;
+    p_srec->service_id  = service_id;
+    p_srec->mx_proto_id = mx_proto_id;
+
+    if (is_originator)
+    {
+        p_srec->orig_mx_chan_id = mx_chan_id;
+#if BTM_SEC_SERVICE_NAME_LEN > 0
+        BCM_STRNCPY_S ((char *)p_srec->orig_service_name, sizeof(p_srec->orig_service_name), p_name, BTM_SEC_SERVICE_NAME_LEN);
+#endif
+        /* clear out the old setting, just in case it exists */
+#if (L2CAP_UCD_INCLUDED == TRUE)
+        if ( is_ucd )
+        {
+            p_srec->ucd_security_flags &=
+            ~(BTM_SEC_OUT_AUTHORIZE | BTM_SEC_OUT_ENCRYPT    | BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_MITM |
+              BTM_SEC_FORCE_MASTER | BTM_SEC_ATTEMPT_MASTER | BTM_SEC_FORCE_SLAVE | BTM_SEC_ATTEMPT_SLAVE);
+        }
+        else
+#endif
+        {
+            p_srec->security_flags &=
+            ~(BTM_SEC_OUT_AUTHORIZE | BTM_SEC_OUT_ENCRYPT    | BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_MITM |
+              BTM_SEC_FORCE_MASTER | BTM_SEC_ATTEMPT_MASTER | BTM_SEC_FORCE_SLAVE | BTM_SEC_ATTEMPT_SLAVE);
+        }
+
+        /* Parameter validation.  Originator should not set requirements for incoming connections */
+        sec_level &= ~(BTM_SEC_IN_AUTHORIZE | BTM_SEC_IN_ENCRYPT | BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_MITM);
+
+        if (btm_cb.security_mode == BTM_SEC_MODE_SP)
+        {
+            if (sec_level & BTM_SEC_OUT_AUTHENTICATE)
+                sec_level |= BTM_SEC_OUT_MITM;
+        }
+
+        /* Make sure the authenticate bit is set, when encrypt bit is set */
+        if (sec_level & BTM_SEC_OUT_ENCRYPT)
+            sec_level |= BTM_SEC_OUT_AUTHENTICATE;
+
+        /* outgoing connections usually set the security level right before
+         * the connection is initiated.
+         * set it to be the outgoing service */
+#if (L2CAP_UCD_INCLUDED == TRUE)
+        if ( is_ucd == FALSE )
+#endif
+        {
+            btm_cb.p_out_serv = p_srec;
+        }
+    }
+    else
+    {
+        p_srec->term_mx_chan_id = mx_chan_id;
+#if BTM_SEC_SERVICE_NAME_LEN > 0
+        BCM_STRNCPY_S ((char *)p_srec->term_service_name, sizeof(p_srec->term_service_name), p_name, BTM_SEC_SERVICE_NAME_LEN);
+#endif
+        /* clear out the old setting, just in case it exists */
+#if (L2CAP_UCD_INCLUDED == TRUE)
+        if ( is_ucd )
+        {
+            p_srec->ucd_security_flags &=
+            ~(BTM_SEC_IN_AUTHORIZE | BTM_SEC_IN_ENCRYPT     | BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_MITM |
+              BTM_SEC_FORCE_MASTER | BTM_SEC_ATTEMPT_MASTER | BTM_SEC_FORCE_SLAVE | BTM_SEC_ATTEMPT_SLAVE);
+        }
+        else
+#endif
+        {
+            p_srec->security_flags &=
+            ~(BTM_SEC_IN_AUTHORIZE | BTM_SEC_IN_ENCRYPT     | BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_MITM |
+              BTM_SEC_FORCE_MASTER | BTM_SEC_ATTEMPT_MASTER | BTM_SEC_FORCE_SLAVE | BTM_SEC_ATTEMPT_SLAVE);
+        }
+
+        /* Parameter validation.  Acceptor should not set requirements for outgoing connections */
+        sec_level &= ~(BTM_SEC_OUT_AUTHORIZE | BTM_SEC_OUT_ENCRYPT | BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_MITM);
+
+        if (btm_cb.security_mode == BTM_SEC_MODE_SP)
+        {
+            if (sec_level & BTM_SEC_IN_AUTHENTICATE)
+                sec_level |= BTM_SEC_IN_MITM;
+        }
+
+        /* Make sure the authenticate bit is set, when encrypt bit is set */
+        if (sec_level & BTM_SEC_IN_ENCRYPT)
+            sec_level |= BTM_SEC_IN_AUTHENTICATE;
+    }
+
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    if ( is_ucd )
+    {
+        p_srec->security_flags     |= (UINT16)(BTM_SEC_IN_USE);
+        p_srec->ucd_security_flags |= (UINT16)(sec_level | BTM_SEC_IN_USE);
+    }
+    else
+    {
+        p_srec->security_flags |= (UINT16)(sec_level | BTM_SEC_IN_USE);
+    }
+
+    BTM_TRACE_API6("BTM_SEC_REG[%d]: id %d, conn_type 0x%x, psm 0x%04x, proto_id %d, chan_id %d",
+                   index, service_id, conn_type, psm, mx_proto_id, mx_chan_id);
+
+    BTM_TRACE_API2("               : security_flags: 0x%04x, ucd_security_flags: 0x%04x",
+                   p_srec->security_flags, p_srec->ucd_security_flags);
+
+#if BTM_SEC_SERVICE_NAME_LEN > 0
+    BTM_TRACE_API2("               : service name [%s] (up to %d chars saved)",
+                   p_name, BTM_SEC_SERVICE_NAME_LEN);
+#endif
+#else
+    p_srec->security_flags |= (UINT16)(sec_level | BTM_SEC_IN_USE);
+
+    BTM_TRACE_API6("BTM_SEC_REG[%d]: id %d, is_orig %d, psm 0x%04x, proto_id %d, chan_id %d",
+                   index, service_id, is_originator, psm, mx_proto_id, mx_chan_id);
+
+#if BTM_SEC_SERVICE_NAME_LEN > 0
+    BTM_TRACE_API3("               : sec: 0x%x, service name [%s] (up to %d chars saved)",
+                   p_srec->security_flags, p_name, BTM_SEC_SERVICE_NAME_LEN);
+#endif
+#endif
+
+
+    return(record_allocated);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SecClrService
+**
+** Description      Removes specified service record(s) from the security database.
+**                  All service records with the specified name are removed.
+**                  Typically used only by devices with limited RAM so that it can
+**                  reuse an old security service record.
+**
+**                  Note: Unpredictable results may occur if a service is cleared
+**                      that is still in use by an application/profile.
+**
+** Parameters       Service ID - Id of the service to remove. ('0' removes all service
+**                          records (except SDP).
+**
+** Returns          Number of records that were freed.
+**
+*******************************************************************************/
+UINT8 BTM_SecClrService (UINT8 service_id)
+{
+    tBTM_SEC_SERV_REC   *p_srec = &btm_cb.sec_serv_rec[0];
+    UINT8   num_freed = 0;
+    int     i;
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_srec++)
+    {
+        /* Delete services with specified name (if in use and not SDP) */
+        if ((p_srec->security_flags & BTM_SEC_IN_USE) && (p_srec->psm != BT_PSM_SDP) &&
+            (!service_id || (service_id == p_srec->service_id)))
+        {
+            BTM_TRACE_API2("BTM_SEC_CLR[%d]: id %d", i, service_id);
+            p_srec->security_flags = 0;
+#if (L2CAP_UCD_INCLUDED == TRUE)
+            p_srec->ucd_security_flags = 0;
+#endif
+            num_freed++;
+        }
+    }
+
+    return(num_freed);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_clr_service_by_psm
+**
+** Description      Removes specified service record from the security database.
+**                  All service records with the specified psm are removed.
+**                  Typically used by L2CAP to free up the service record used
+**                  by dynamic PSM clients when the channel is closed.
+**                  The given psm must be a virtual psm.
+**
+** Parameters       Service ID - Id of the service to remove. ('0' removes all service
+**                          records (except SDP).
+**
+** Returns          Number of records that were freed.
+**
+*******************************************************************************/
+UINT8 btm_sec_clr_service_by_psm (UINT16 psm)
+{
+    tBTM_SEC_SERV_REC   *p_srec = &btm_cb.sec_serv_rec[0];
+    UINT8   num_freed = 0;
+    int     i;
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_srec++)
+    {
+        /* Delete services with specified name (if in use and not SDP) */
+        if ((p_srec->security_flags & BTM_SEC_IN_USE) && (p_srec->psm == psm) )
+        {
+            BTM_TRACE_API2("BTM_SEC_CLR[%d]: id %d ", i, p_srec->service_id);
+            p_srec->security_flags = 0;
+            num_freed++;
+        }
+    }
+    BTM_TRACE_API2("btm_sec_clr_service_by_psm psm:0x%x num_freed:%d", psm, num_freed);
+
+    return(num_freed);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SecClrUCDService
+**
+** Description
+**
+** Parameters       Service ID - Id of the service to remove.
+**                               ('0' removes all service records )
+**
+** Returns          Number of records that were cleared.
+**
+*******************************************************************************/
+UINT8 BTM_SecClrUCDService (UINT8 service_id)
+{
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    tBTM_SEC_SERV_REC   *p_srec = &btm_cb.sec_serv_rec[0];
+    UINT8   num_cleared = 0;
+    int     i;
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_srec++)
+    {
+        /* Delete services with specified name (if in use and not SDP) */
+        if ((p_srec->security_flags & BTM_SEC_IN_USE) &&
+            (!service_id || (service_id == (UINT32)p_srec->service_id)))
+        {
+            BTM_TRACE_API2("BTM_UCD_SEC_CLR[%d]: id %d", i, service_id);
+            p_srec->ucd_security_flags = 0;
+            num_cleared++;
+        }
+    }
+
+    return(num_cleared);
+#else
+    return(0);
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_PINCodeReply
+**
+** Description      This function is called after Security Manager submitted
+**                  PIN code request to the UI.
+**
+** Parameters:      bd_addr      - Address of the device for which PIN was requested
+**                  res          - result of the operation BTM_SUCCESS if success
+**                  pin_len      - length in bytes of the PIN Code
+**                  p_pin        - pointer to array with the PIN Code
+**                  trusted_mask - bitwise OR of trusted services (array of UINT32)
+**
+*******************************************************************************/
+void BTM_PINCodeReply (BD_ADDR bd_addr, UINT8 res, UINT8 pin_len, UINT8 *p_pin, UINT32 trusted_mask[])
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    BTM_TRACE_API4 ("BTM_PINCodeReply(): PairState: %s   PairFlags: 0x%02x  PinLen:%d  Result:%d",
+                    btm_pair_state_descr(btm_cb.pairing_state), btm_cb.pairing_flags, pin_len, res);
+
+    /* If timeout already expired or has been canceled, ignore the reply */
+    if (btm_cb.pairing_state != BTM_PAIR_STATE_WAIT_LOCAL_PIN)
+    {
+        BTM_TRACE_WARNING1 ("BTM_PINCodeReply() - Wrong State: %d", btm_cb.pairing_state);
+        return;
+    }
+
+    if (memcmp (bd_addr, btm_cb.pairing_bda, BD_ADDR_LEN) != 0)
+    {
+        BTM_TRACE_ERROR0 ("BTM_PINCodeReply() - Wrong BD Addr");
+        return;
+    }
+
+    if ((p_dev_rec = btm_find_dev (bd_addr)) == NULL)
+    {
+        BTM_TRACE_ERROR0 ("BTM_PINCodeReply() - no dev CB");
+        return;
+    }
+
+    if ( (pin_len > PIN_CODE_LEN) || (pin_len == 0) || (p_pin == NULL) )
+        res = BTM_ILLEGAL_VALUE;
+
+    if (res != BTM_SUCCESS)
+    {
+        /* if peer started dd OR we started dd and pre-fetch pin was not used send negative reply */
+        if ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_PEER_STARTED_DD) ||
+            ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD) &&
+            (btm_cb.pairing_flags & BTM_PAIR_FLAGS_DISC_WHEN_DONE)) )
+        {
+            /* use BTM_PAIR_STATE_WAIT_AUTH_COMPLETE to report authentication failed event */
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+            btm_cb.acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+
+            btsnd_hcic_pin_code_neg_reply (bd_addr);
+        }
+        else
+        {
+            p_dev_rec->security_required = BTM_SEC_NONE;
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+        }
+        return;
+    }
+    if (trusted_mask)
+        BTM_SEC_COPY_TRUSTED_DEVICE(trusted_mask, p_dev_rec->trusted_mask);
+    p_dev_rec->sec_flags   |= BTM_SEC_LINK_KEY_AUTHED;
+
+    if ( (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+         &&  (p_dev_rec->hci_handle == BTM_SEC_INVALID_HANDLE)
+         &&  (btm_cb.security_mode_changed == FALSE) )
+    {
+        /* This is start of the dedicated bonding if local device is 2.0 */
+        btm_cb.pin_code_len = pin_len;
+        memcpy (btm_cb.pin_code, p_pin, pin_len);
+
+        btm_cb.security_mode_changed = TRUE;
+#ifdef APPL_AUTH_WRITE_EXCEPTION
+        if(!(APPL_AUTH_WRITE_EXCEPTION)(p_dev_rec->bd_addr))
+#endif
+        btsnd_hcic_write_auth_enable (TRUE);
+
+        btm_cb.acl_disc_reason = 0xff ;
+
+        /* if we rejected incoming connection request, we have to wait HCI_Connection_Complete event */
+        /*  before originating  */
+        if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_REJECTED_CONNECT)
+        {
+            BTM_TRACE_WARNING0 ("BTM_PINCodeReply(): waiting HCI_Connection_Complete after rejected incoming connection");
+            /* we change state little bit early so btm_sec_connected() will originate connection */
+            /*   when existing ACL link is down completely */
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_PIN_REQ);
+        }
+        /* if we already accepted incoming connection from pairing device */
+        else if (p_dev_rec->sm4 & BTM_SM4_CONN_PEND)
+        {
+            BTM_TRACE_WARNING0 ("BTM_PINCodeReply(): link is connecting so wait pin code request from peer");
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_PIN_REQ);
+        }
+        else if (btm_sec_dd_create_conn(p_dev_rec) != BTM_CMD_STARTED)
+        {
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            p_dev_rec->sec_flags &= ~BTM_SEC_LINK_KEY_AUTHED;
+
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,  p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, HCI_ERR_AUTH_FAILURE);
+        }
+        return;
+    }
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+    btm_cb.acl_disc_reason = HCI_SUCCESS;
+
+#ifdef PORCHE_PAIRING_CONFLICT
+    BTM_TRACE_EVENT2("BTM_PINCodeReply(): Saving pin_len: %d btm_cb.pin_code_len: %d", pin_len, btm_cb.pin_code_len);
+    /* if this was not pre-fetched, save the PIN */
+    if (btm_cb.pin_code_len == 0)
+        memcpy (btm_cb.pin_code, p_pin, pin_len);
+    btm_cb.pin_code_len_saved = pin_len;
+#endif
+    btsnd_hcic_pin_code_req_reply (bd_addr, pin_len, p_pin);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_DeviceAuthorized
+**
+** Description      This function is called after Security Manager submitted
+**                  authorization request to the UI.
+**
+** Parameters:      bd_addr     - Address of the device for which PIN was requested
+**                  res         - result of the operation BTM_SUCCESS if success
+**
+*******************************************************************************/
+void BTM_DeviceAuthorized (BD_ADDR bd_addr, UINT8 res, UINT32 trusted_mask[])
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    if ((p_dev_rec = btm_find_dev (bd_addr)) == NULL)
+    {
+        BTM_TRACE_WARNING6 ("Security Manager: Attempting Authorization of Unknown Device Address [%02x%02x%02x%02x%02x%02x]",
+                            bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+        return;
+    }
+
+    BTM_TRACE_EVENT4 ("Security Manager: authorized status:%d State:%d Trusted:%08x %08x",
+                      res, (p_dev_rec) ? p_dev_rec->sec_state : 0, trusted_mask[0], trusted_mask[1]);
+
+    if (res == BTM_SUCCESS)
+    {
+        p_dev_rec->sec_flags   |= BTM_SEC_AUTHORIZED;
+        if (trusted_mask)
+            BTM_SEC_COPY_TRUSTED_DEVICE(trusted_mask, p_dev_rec->trusted_mask);
+    }
+
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_AUTHORIZING)
+        return;
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    if (res != BTM_SUCCESS)
+    {
+        btm_sec_dev_rec_cback_event (p_dev_rec, res);
+        return;
+    }
+
+    if ((res = (UINT8)btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        btm_sec_dev_rec_cback_event (p_dev_rec, res);
+    }
+}
+
+
+
+/*******************************************************************************
+**
+** Function         BTM_SecBond
+**
+** Description      This function is called to perform bonding with peer device.
+**                  If the connection is already up, but not secure, pairing
+**                  is attempted.  If already paired BTM_SUCCESS is returned.
+**
+** Parameters:      bd_addr      - Address of the device to bond
+**                  pin_len      - length in bytes of the PIN Code
+**                  p_pin        - pointer to array with the PIN Code
+**                  trusted_mask - bitwise OR of trusted services (array of UINT32)
+**
+**  Note: After 2.1 parameters are not used and preserved here not to change API
+*******************************************************************************/
+tBTM_STATUS BTM_SecBond (BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 trusted_mask[])
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    tBTM_STATUS      status;
+#if SMP_INCLUDED == TRUE
+    tACL_CONN   *p=NULL;
+    BOOLEAN     is_le_slave_role=FALSE;
+#endif
+    BTM_TRACE_API6 ("BTM_SecBond BDA: %02x:%02x:%02x:%02x:%02x:%02x",
+                    bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+
+    /* Other security process is in progress */
+    if (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+    {
+        BTM_TRACE_ERROR1 ("BTM_SecBond: already busy in state: %s", btm_pair_state_descr(btm_cb.pairing_state));
+        return(BTM_WRONG_MODE);
+    }
+
+
+    p_dev_rec = btm_find_or_alloc_dev (bd_addr);
+    BTM_TRACE_DEBUG1 ("before update sec_flags=0x%x", p_dev_rec->sec_flags);
+
+
+#if SMP_INCLUDED == TRUE
+    p = btm_bda_to_acl(bd_addr);
+    if (p && p->is_le_link )
+    {
+        if (p_dev_rec->sec_state == BTM_SEC_STATE_AUTHENTICATING)
+        {
+            BTM_TRACE_ERROR1 ("BTM_SecBond: LE already busy in state: %x", p_dev_rec->sec_state );
+            return(BTM_WRONG_MODE);
+        }
+
+        if (p->link_role == BTM_ROLE_SLAVE)
+        {
+            is_le_slave_role = TRUE;
+            BTM_TRACE_DEBUG0 ("LE Link Slave" );
+        }
+        else
+        {
+            BTM_TRACE_DEBUG0 ("LE Link Maste" );
+        }
+    }
+    else
+    {
+        BTM_TRACE_DEBUG0 ("No LE Link" );
+    }
+
+    if (!is_le_slave_role)
+    {
+        /* Finished if connection is active and already paired */
+        if ( (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE)
+             &&  (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED) )
+        {
+            BTM_TRACE_WARNING0("BTM_SecBond -> Already Paired");
+            return(BTM_SUCCESS);
+        }
+    }
+#else
+    /* Finished if connection is active and already paired */
+    if ( (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE)
+         &&  (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED) )
+    {
+        BTM_TRACE_WARNING0("BTM_SecBond -> Already Paired");
+        return(BTM_SUCCESS);
+    }
+#endif
+
+    /* Tell controller to get rid of the link key if it has one stored */
+    if ((BTM_DeleteStoredLinkKey (bd_addr, NULL)) != BTM_SUCCESS)
+        return(BTM_NO_RESOURCES);
+
+    /* Save the PIN code if we got a valid one */
+    if (p_pin && (pin_len <= PIN_CODE_LEN) && (pin_len != 0))
+    {
+        btm_cb.pin_code_len = pin_len;
+        memcpy (btm_cb.pin_code, p_pin, PIN_CODE_LEN);
+    }
+
+    memcpy (btm_cb.pairing_bda, bd_addr, BD_ADDR_LEN);
+
+    btm_cb.pairing_flags = BTM_PAIR_FLAGS_WE_STARTED_DD;
+
+    p_dev_rec->security_required = BTM_SEC_OUT_AUTHENTICATE;
+    p_dev_rec->is_originator     = TRUE;
+    if (trusted_mask)
+        BTM_SEC_COPY_TRUSTED_DEVICE(trusted_mask, p_dev_rec->trusted_mask);
+
+
+
+#if SMP_INCLUDED == TRUE
+
+    if (!is_le_slave_role)
+    {
+        p_dev_rec->sec_flags &= ~(BTM_SEC_LINK_KEY_KNOWN | BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED
+                                  | BTM_SEC_ROLE_SWITCHED  | BTM_SEC_LINK_KEY_AUTHED);
+
+    }
+
+    /* LE device, do SMP pairing */
+    if (p_dev_rec->device_type == BT_DEVICE_TYPE_BLE)
+    {
+        if (SMP_Pair(p_dev_rec->bd_addr) == SMP_STARTED)
+        {
+            p_dev_rec->sec_state = BTM_SEC_STATE_AUTHENTICATING;
+            return BTM_CMD_STARTED;
+        }
+        else
+            return(BTM_NO_RESOURCES);
+    }
+#else
+    p_dev_rec->sec_flags &= ~(BTM_SEC_LINK_KEY_KNOWN | BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED
+                              | BTM_SEC_ROLE_SWITCHED  | BTM_SEC_LINK_KEY_AUTHED);
+#endif
+
+    BTM_TRACE_DEBUG1 ("after update sec_flags=0x%x", p_dev_rec->sec_flags);
+    if (!HCI_SIMPLE_PAIRING_SUPPORTED(btm_cb.devcb.local_features))
+    {
+        /* The special case when we authenticate keyboard.  Set pin type to fixed */
+        /* It would be probably better to do it from the application, but it is */
+        /* complicated */
+        if (((p_dev_rec->dev_class[1] & BTM_COD_MAJOR_CLASS_MASK) == BTM_COD_MAJOR_PERIPHERAL)
+            && (p_dev_rec->dev_class[2] & BTM_COD_MINOR_KEYBOARD)
+            && (btm_cb.cfg.pin_type != HCI_PIN_TYPE_FIXED))
+        {
+            btm_cb.pin_type_changed = TRUE;
+            btsnd_hcic_write_pin_type (HCI_PIN_TYPE_FIXED);
+        }
+    }
+
+    BTM_TRACE_EVENT1("BTM_SecBond: Local device supports SSP=%d", HCI_SIMPLE_PAIRING_SUPPORTED(btm_cb.devcb.local_features));
+
+    BTM_TRACE_EVENT4("  remote_features=%02x-%02x-%02x-%02x",
+                     p_dev_rec->features[0], p_dev_rec->features[1], p_dev_rec->features[2], p_dev_rec->features[3]);
+    BTM_TRACE_EVENT4("                  %02x-%02x-%02x-%02x",
+                     p_dev_rec->features[4], p_dev_rec->features[5], p_dev_rec->features[6], p_dev_rec->features[7]);
+
+    BTM_TRACE_EVENT2 ("BTM_SecBond: Remote sm4: 0x%x  HCI Handle: 0x%04x", p_dev_rec->sm4, p_dev_rec->hci_handle);
+
+#if BTM_SEC_FORCE_RNR_FOR_DBOND == TRUE
+    p_dev_rec->sec_flags &= ~BTM_SEC_NAME_KNOWN;
+#endif
+
+    /* If connection already exists... */
+    if (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE)
+    {
+        if (!btm_sec_start_authentication (p_dev_rec))
+            return(BTM_NO_RESOURCES);
+
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_PIN_REQ);
+
+        /* Mark lcb as bonding */
+        l2cu_update_lcb_4_bonding (bd_addr, TRUE);
+        return(BTM_CMD_STARTED);
+    }
+
+    BTM_TRACE_DEBUG2 ("sec mode: %d sm4:x%x", btm_cb.security_mode, p_dev_rec->sm4);
+    if (!HCI_SIMPLE_PAIRING_SUPPORTED(btm_cb.devcb.local_features)
+        || (p_dev_rec->sm4 == BTM_SM4_KNOWN))
+    {
+        if ( btm_sec_check_prefetch_pin (p_dev_rec) )
+	        return(BTM_CMD_STARTED);
+    }
+    if (BTM_SEC_MODE_SP == btm_cb.security_mode && BTM_SEC_IS_SM4_UNKNOWN(p_dev_rec->sm4))
+    {
+        /* local is 2.1 and peer is unknown */
+        if ((p_dev_rec->sm4 & BTM_SM4_CONN_PEND) == 0)
+        {
+            /* we are not accepting connection request from peer
+             * -> RNR (to learn if peer is 2.1)
+             * RNR when no ACL causes HCI_RMT_HOST_SUP_FEAT_NOTIFY_EVT */
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_GET_REM_NAME);
+            BTM_ReadRemoteDeviceName(bd_addr, NULL);
+        }
+        else
+        {
+            /* We are accepting connection request from peer */
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_PIN_REQ);
+        }
+        BTM_TRACE_DEBUG3 ("State:%s sm4: 0x%x sec_state:%d", btm_pair_state_descr (btm_cb.pairing_state), p_dev_rec->sm4, p_dev_rec->sec_state);
+        return BTM_CMD_STARTED;
+    }
+
+    /* both local and peer are 2.1  */
+    status = btm_sec_dd_create_conn(p_dev_rec);
+
+    if (status != BTM_CMD_STARTED)
+    {
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+    }
+
+    return status;
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_SecBondCancel
+**
+** Description      This function is called to cancel ongoing bonding process
+**                  with peer device.
+**
+** Parameters:      bd_addr      - Address of the peer device
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SecBondCancel (BD_ADDR bd_addr)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+#if SMP_INCLUDED == TRUE
+    tACL_CONN   *p=NULL;
+#endif
+
+    BTM_TRACE_API2 ("BTM_SecBondCancel()  State: %s flags:0x%x",
+                    btm_pair_state_descr (btm_cb.pairing_state), btm_cb.pairing_flags);
+
+    if (((p_dev_rec = btm_find_dev (bd_addr)) == NULL)
+        ||  (memcmp (btm_cb.pairing_bda, bd_addr, BD_ADDR_LEN) != 0) )
+        return BTM_UNKNOWN_ADDR;
+
+#if SMP_INCLUDED == TRUE
+    p = btm_bda_to_acl(bd_addr);
+    if (p && p->is_le_link &&
+        (p_dev_rec->sec_state == BTM_SEC_STATE_AUTHENTICATING))
+    {
+        BTM_TRACE_DEBUG0 ("Cancel LE pairing");
+        if (SMP_PairCancel(bd_addr))
+        {
+            return BTM_CMD_STARTED;
+        }
+        else
+        {
+            return BTM_WRONG_MODE;
+        }
+    }
+
+#endif
+    BTM_TRACE_DEBUG2 ("hci_handle:0x%x sec_state:%d", p_dev_rec->hci_handle, p_dev_rec->sec_state );
+    if (BTM_PAIR_STATE_WAIT_LOCAL_PIN == btm_cb.pairing_state &&
+        BTM_PAIR_FLAGS_WE_STARTED_DD & btm_cb.pairing_flags)
+    {
+        /* pre-fetching pin for dedicated bonding */
+        btm_sec_bond_cancel_complete();
+        return BTM_SUCCESS;
+    }
+
+    /* If this BDA is in a bonding procedure */
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+         &&  (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD))
+    {
+        /* If the HCI link is up */
+        if (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE)
+        {
+            /* If some other thread disconnecting, we do not send second command */
+            if (p_dev_rec->sec_state == BTM_SEC_STATE_DISCONNECTING)
+                return(BTM_CMD_STARTED);
+
+            /* If the HCI link was set up by Bonding process */
+            if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_DISC_WHEN_DONE)
+                return btm_sec_send_hci_disconnect(p_dev_rec, HCI_ERR_PEER_USER);
+            else
+                l2cu_update_lcb_4_bonding(bd_addr, FALSE);
+
+            return BTM_NOT_AUTHORIZED;
+        }
+        else /*HCI link is not up */
+        {
+            /* If the HCI link creation was started by Bonding process */
+            if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_DISC_WHEN_DONE)
+            {
+                if (btsnd_hcic_create_conn_cancel(bd_addr))
+                    return BTM_CMD_STARTED;
+
+                return BTM_NO_RESOURCES;
+            }
+
+            return BTM_NOT_AUTHORIZED;
+        }
+    }
+
+    return BTM_WRONG_MODE;
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SecUseMasterLinkKey
+**
+** Description      This function is called to tell master of the piconet to
+**                  switch to master link key
+**
+** Parameters:      use_master_key - If true Master Link Key shoul be used
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SecUseMasterLinkKey (BOOLEAN use_master_key)
+{
+    return(btsnd_hcic_master_link_key (use_master_key) ?  BTM_SUCCESS :
+           BTM_NO_RESOURCES);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SetMasterKeyCompCback
+**
+** Description      This function is called to register for the master key complete
+**                  status event.
+**
+** Parameters:      mkey_cback - callback registered with the security manager
+**
+*******************************************************************************/
+void BTM_SetMasterKeyCompCback( tBTM_MKEY_CALLBACK *mkey_cback )
+{
+    btm_cb.mkey_cback = mkey_cback;
+}
+
+/*******************************************************************************
+**
+** Function         BTM_SecGetDeviceLinkKey
+**
+** Description      This function is called to obtain link key for the device
+**                  it returns BTM_SUCCESS if link key is available, or
+**                  BTM_UNKNOWN_ADDR if Security Manager does not know about
+**                  the device or device record does not contain link key info
+**
+** Parameters:      bd_addr      - Address of the device
+**                  link_key     - Link Key is copied into this array
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SecGetDeviceLinkKey (BD_ADDR bd_addr, LINK_KEY link_key)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    if (((p_dev_rec = btm_find_dev (bd_addr)) != NULL)
+        && (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN))
+    {
+        memcpy (link_key, p_dev_rec->link_key, LINK_KEY_LEN);
+        return(BTM_SUCCESS);
+    }
+    return(BTM_UNKNOWN_ADDR);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_SetEncryption
+**
+** Description      This function is called to ensure that connection is
+**                  encrypted.  Should be called only on an open connection.
+**                  Typically only needed for connections that first want to
+**                  bring up unencrypted links, then later encrypt them.
+**
+** Parameters:      bd_addr       - Address of the peer device
+**                  p_callback    - Pointer to callback function called if
+**                                  this function returns PENDING after required
+**                                  procedures are completed.  Can be set to NULL
+**                                  if status is not desired.
+**                  p_ref_data    - pointer to any data the caller wishes to receive
+**                                  in the callback function upon completion.
+*                                   can be set to NULL if not used.
+**
+** Returns          BTM_SUCCESS   - already encrypted
+**                  BTM_PENDING   - command will be returned in the callback
+**                  BTM_WRONG_MODE- connection not up.
+**                  BTM_BUSY      - security procedures are currently active
+**                  BTM_MODE_UNSUPPORTED - if security manager not linked in.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SetEncryption (BD_ADDR bd_addr, tBTM_SEC_CBACK *p_callback,
+                               void *p_ref_data)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_STATUS       rc;
+
+#if BLE_INCLUDED == TRUE
+    tACL_CONN         *p;
+    p = btm_bda_to_acl(bd_addr);
+#endif
+
+    p_dev_rec = btm_find_dev (bd_addr);
+    if (!p_dev_rec || (p_dev_rec->hci_handle == BTM_SEC_INVALID_HANDLE))
+    {
+        /* Connection should be up and runnning */
+        BTM_TRACE_WARNING0 ("Security Manager: BTM_SetEncryption not connected");
+
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_WRONG_MODE);
+
+        return(BTM_WRONG_MODE);
+    }
+
+
+    if (
+#if BLE_INCLUDED == TRUE
+       !p->is_le_link &&
+#endif
+       (p_dev_rec->sec_flags & (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED))
+       == (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED))
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: BTM_SetEncryption already encrypted");
+
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_SUCCESS);
+
+        return(BTM_SUCCESS);
+    }
+
+    if (p_dev_rec->p_callback)
+    {
+        /* Connection should be up and runnning */
+        BTM_TRACE_WARNING0 ("Security Manager: BTM_SetEncryption busy");
+
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_BUSY);
+
+        return(BTM_BUSY);
+    }
+
+    p_dev_rec->p_callback        = p_callback;
+    p_dev_rec->p_ref_data        = p_ref_data;
+    p_dev_rec->security_required |= (BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_ENCRYPT);
+    p_dev_rec->is_originator     = FALSE;
+
+    BTM_TRACE_API4 ("Security Manager: BTM_SetEncryption Handle:%d State:%d Flags:0x%x Required:0x%x",
+                    p_dev_rec->hci_handle, p_dev_rec->sec_state, p_dev_rec->sec_flags,
+                    p_dev_rec->security_required);
+#if BLE_INCLUDED == TRUE && SMP_INCLUDED == TRUE
+    if (p->is_le_link)
+    {
+        rc = btm_ble_set_encryption(bd_addr, p_ref_data, p->link_role);
+    }
+    else
+#endif
+
+        rc = btm_sec_execute_procedure (p_dev_rec);
+
+    if ( rc != BTM_CMD_STARTED)
+    {
+        if (p_callback)
+        {
+            p_dev_rec->p_callback = NULL;
+            (*p_callback) (bd_addr, p_dev_rec->p_ref_data, rc);
+        }
+    }
+    return(rc);
+}
+
+/*******************************************************************************
+ * disconnect the ACL link, if it's not done yet.
+*******************************************************************************/
+static tBTM_STATUS btm_sec_send_hci_disconnect (tBTM_SEC_DEV_REC *p_dev_rec, UINT8 reason)
+{
+    UINT8 old_state = p_dev_rec->sec_state;
+
+    BTM_TRACE_EVENT2 ("btm_sec_send_hci_disconnect:  handle:0x%x, reason=0x%x",
+                      p_dev_rec->hci_handle, reason);
+
+    /* if some other thread disconnecting, we do not send second command */
+    if (BTM_SEC_STATE_DISCONNECTING != old_state)
+    {
+        p_dev_rec->sec_state = BTM_SEC_STATE_DISCONNECTING;
+
+#if BTM_DISC_DURING_RS == TRUE
+        /* If a Role Switch is in progress, delay the HCI Disconnect to avoid controller problem (4329B1) */
+        if (p_dev_rec->rs_disc_pending == BTM_SEC_RS_PENDING)
+        {
+                 BTM_TRACE_ERROR0("RS in progress - Set DISC Pending flag in btm_sec_send_hci_disconnect to delay disconnect");
+                 p_dev_rec->rs_disc_pending = BTM_SEC_DISC_PENDING;
+                 return BTM_SUCCESS;
+        }
+#endif
+        /* Tear down the HCI link */
+        if (!btsnd_hcic_disconnect (p_dev_rec->hci_handle, reason))
+        {
+            /* could not send disconnect. restore old state */
+            p_dev_rec->sec_state = old_state;
+            return(BTM_NO_RESOURCES);
+        }
+    }
+    return(BTM_CMD_STARTED);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_ConfirmReqReply
+**
+** Description      This function is called to confirm the numeric value for
+**                  Simple Pairing in response to BTM_SP_CFM_REQ_EVT
+**
+** Parameters:      res           - result of the operation BTM_SUCCESS if success
+**                  bd_addr       - Address of the peer device
+**
+*******************************************************************************/
+void BTM_ConfirmReqReply(tBTM_STATUS res, BD_ADDR bd_addr)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    BTM_TRACE_EVENT2 ("BTM_ConfirmReqReply() State: %s  Res: %u",
+                      btm_pair_state_descr(btm_cb.pairing_state), res);
+
+    /* If timeout already expired or has been canceled, ignore the reply */
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_WAIT_NUMERIC_CONFIRM)
+         ||  (memcmp (btm_cb.pairing_bda, bd_addr, BD_ADDR_LEN) != 0) )
+        return;
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+
+    if ( (res == BTM_SUCCESS) || (res == BTM_SUCCESS_NO_SECURITY) )
+    {
+        btm_cb.acl_disc_reason = HCI_SUCCESS;
+
+        if (res == BTM_SUCCESS)
+        {
+            if ((p_dev_rec = btm_find_dev (bd_addr)) != NULL)
+                p_dev_rec->sec_flags |= BTM_SEC_LINK_KEY_AUTHED;
+        }
+
+        btsnd_hcic_user_conf_reply (bd_addr, TRUE);
+    }
+    else
+    {
+        /* Report authentication failed event from state BTM_PAIR_STATE_WAIT_AUTH_COMPLETE */
+        btm_cb.acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+        btsnd_hcic_user_conf_reply (bd_addr, FALSE);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         BTM_PasskeyReqReply
+**
+** Description      This function is called to provide the passkey for
+**                  Simple Pairing in response to BTM_SP_KEY_REQ_EVT
+**
+** Parameters:      res     - result of the operation BTM_SUCCESS if success
+**                  bd_addr - Address of the peer device
+**                  passkey - numeric value in the range of
+**                  BTM_MIN_PASSKEY_VAL(0) - BTM_MAX_PASSKEY_VAL(999999(0xF423F)).
+**
+*******************************************************************************/
+#if (BTM_LOCAL_IO_CAPS != BTM_IO_CAP_NONE)
+void BTM_PasskeyReqReply(tBTM_STATUS res, BD_ADDR bd_addr, UINT32 passkey)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    BTM_TRACE_API2 ("BTM_PasskeyReqReply: State: %s  res:%d",
+                    btm_pair_state_descr(btm_cb.pairing_state), res);
+
+    if ( (btm_cb.pairing_state == BTM_PAIR_STATE_IDLE)
+         ||  (memcmp (btm_cb.pairing_bda, bd_addr, BD_ADDR_LEN) != 0) )
+    {
+        return;
+    }
+
+    /* If timeout already expired or has been canceled, ignore the reply */
+    if ( (btm_cb.pairing_state == BTM_PAIR_STATE_WAIT_AUTH_COMPLETE) && (res != BTM_SUCCESS) )
+    {
+        if ((p_dev_rec = btm_find_dev (bd_addr)) != NULL)
+        {
+            btm_cb.acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+
+            if (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE)
+                btm_sec_send_hci_disconnect (p_dev_rec, HCI_ERR_AUTH_FAILURE);
+            else
+                BTM_SecBondCancel(bd_addr);
+
+            p_dev_rec->sec_flags &= ~(BTM_SEC_LINK_KEY_AUTHED | BTM_SEC_LINK_KEY_KNOWN);
+
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            return;
+        }
+    }
+    else if (btm_cb.pairing_state != BTM_PAIR_STATE_KEY_ENTRY)
+        return;
+
+    if (passkey > BTM_MAX_PASSKEY_VAL)
+        res = BTM_ILLEGAL_VALUE;
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+
+    if (res != BTM_SUCCESS)
+    {
+        /* use BTM_PAIR_STATE_WAIT_AUTH_COMPLETE to report authentication failed event */
+        btm_cb.acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+        btsnd_hcic_user_passkey_neg_reply (bd_addr);
+    }
+    else
+    {
+        btm_cb.acl_disc_reason = HCI_SUCCESS;
+        btsnd_hcic_user_passkey_reply (bd_addr, passkey);
+    }
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         BTM_SendKeypressNotif
+**
+** Description      This function is used during the passkey entry model
+**                  by a device with KeyboardOnly IO capabilities
+**                  (very likely to be a HID Device).
+**                  It is called by a HID Device to inform the remote device when
+**                  a key has been entered or erased.
+**
+** Parameters:      bd_addr - Address of the peer device
+**                  type - notification type
+**
+*******************************************************************************/
+#if (BTM_LOCAL_IO_CAPS != BTM_IO_CAP_NONE)
+void BTM_SendKeypressNotif(BD_ADDR bd_addr, tBTM_SP_KEY_TYPE type)
+{
+    /* This API only make sense between PASSKEY_REQ and SP complete */
+    if (btm_cb.pairing_state == BTM_PAIR_STATE_KEY_ENTRY)
+        btsnd_hcic_send_keypress_notif (bd_addr, type);
+}
+#endif
+
+#if BTM_OOB_INCLUDED == TRUE
+/*******************************************************************************
+**
+** Function         BTM_IoCapRsp
+**
+** Description      This function is called in response to BTM_SP_IO_REQ_EVT
+**                  When the event data io_req.oob_data is set to BTM_OOB_UNKNOWN
+**                  by the tBTM_SP_CALLBACK implementation, this function is
+**                  called to provide the actual response
+**
+** Parameters:      bd_addr - Address of the peer device
+**                  io_cap  - The IO capability of local device.
+**                  oob     - BTM_OOB_NONE or BTM_OOB_PRESENT.
+**                  auth_req- MITM protection required or not.
+**
+*******************************************************************************/
+void BTM_IoCapRsp(BD_ADDR bd_addr, tBTM_IO_CAP io_cap, tBTM_OOB_DATA oob, tBTM_AUTH_REQ auth_req)
+{
+    BTM_TRACE_EVENT3 ("BTM_IoCapRsp: state: %s  oob: %d io_cap: %d",
+                      btm_pair_state_descr(btm_cb.pairing_state), oob, io_cap);
+
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_WAIT_LOCAL_IOCAPS)
+         ||  (memcmp (btm_cb.pairing_bda, bd_addr, BD_ADDR_LEN) != 0) )
+        return;
+
+    if (oob < BTM_OOB_UNKNOWN && io_cap < BTM_IO_CAP_MAX)
+    {
+        btm_cb.devcb.loc_auth_req   = auth_req;
+        btm_cb.devcb.loc_io_caps    = io_cap;
+
+        if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+            auth_req = (BTM_AUTH_DD_BOND | (auth_req&BTM_AUTH_YN_BIT));
+
+        btsnd_hcic_io_cap_req_reply (bd_addr, io_cap, oob, auth_req);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         BTM_ReadLocalOobData
+**
+** Description      This function is called to read the local OOB data from
+**                  LM
+**
+*******************************************************************************/
+tBTM_STATUS BTM_ReadLocalOobData(void)
+{
+    tBTM_STATUS status = BTM_SUCCESS;
+
+    if (btsnd_hcic_read_local_oob_data() == FALSE)
+        status = BTM_NO_RESOURCES;
+
+    return status;
+}
+
+/*******************************************************************************
+**
+** Function         BTM_RemoteOobDataReply
+**
+** Description      This function is called to provide the remote OOB data for
+**                  Simple Pairing in response to BTM_SP_RMT_OOB_EVT
+**
+** Parameters:      bd_addr     - Address of the peer device
+**                  c           - simple pairing Hash C.
+**                  r           - simple pairing Randomizer  C.
+**
+*******************************************************************************/
+void BTM_RemoteOobDataReply(tBTM_STATUS res, BD_ADDR bd_addr, BT_OCTET16 c, BT_OCTET16 r)
+{
+    BTM_TRACE_EVENT2 ("BTM_RemoteOobDataReply():  State: %s  res:%d",
+                      btm_pair_state_descr(btm_cb.pairing_state), res);
+
+    /* If timeout already expired or has been canceled, ignore the reply */
+    if (btm_cb.pairing_state != BTM_PAIR_STATE_WAIT_LOCAL_OOB_RSP)
+        return;
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+
+    if (res != BTM_SUCCESS)
+    {
+        /* use BTM_PAIR_STATE_WAIT_AUTH_COMPLETE to report authentication failed event */
+        btm_cb.acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+        btsnd_hcic_rem_oob_neg_reply (bd_addr);
+    }
+    else
+    {
+        btm_cb.acl_disc_reason = HCI_SUCCESS;
+        btsnd_hcic_rem_oob_reply (bd_addr, c, r);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         BTM_BuildOobData
+**
+** Description      This function is called to build the OOB data payload to
+**                  be sent over OOB (non-Bluetooth) link
+**
+** Parameters:      p_data  - the location for OOB data
+**                  max_len - p_data size.
+**                  c       - simple pairing Hash C.
+**                  r       - simple pairing Randomizer  C.
+**                  name_len- 0, local device name would not be included.
+**                            otherwise, the local device name is included for
+**                            up to this specified length
+**
+** Returns          Number of bytes in p_data.
+**
+*******************************************************************************/
+UINT16 BTM_BuildOobData(UINT8 *p_data, UINT16 max_len, BT_OCTET16 c,
+                        BT_OCTET16 r, UINT8 name_len)
+{
+    UINT8   *p = p_data;
+    UINT16  len = 0;
+    UINT16  delta;
+#if BTM_MAX_LOC_BD_NAME_LEN > 0
+    UINT16  name_size;
+    UINT8   name_type = BTM_EIR_SHORTENED_LOCAL_NAME_TYPE;
+#endif
+
+    if (p_data && max_len >= BTM_OOB_MANDATORY_SIZE)
+    {
+        /* add mandatory part */
+        UINT16_TO_STREAM(p, len);
+        BDADDR_TO_STREAM(p, btm_cb.devcb.local_addr);
+
+        len = BTM_OOB_MANDATORY_SIZE;
+        max_len -= len;
+
+        /* now optional part */
+
+        /* add Hash C */
+        delta = BTM_OOB_HASH_C_SIZE + 2;
+        if (max_len >= delta)
+        {
+            *p++ = BTM_OOB_HASH_C_SIZE + 1;
+            *p++ = BTM_EIR_OOB_SSP_HASH_C_TYPE;
+            ARRAY_TO_STREAM(p, c, BTM_OOB_HASH_C_SIZE);
+            len     += delta;
+            max_len -= delta;
+        }
+
+        /* add Rand R */
+        delta = BTM_OOB_RAND_R_SIZE + 2;
+        if (max_len >= delta)
+        {
+            *p++ = BTM_OOB_RAND_R_SIZE + 1;
+            *p++ = BTM_EIR_OOB_SSP_RAND_R_TYPE;
+            ARRAY_TO_STREAM(p, r, BTM_OOB_RAND_R_SIZE);
+            len     += delta;
+            max_len -= delta;
+        }
+
+        /* add class of device */
+        delta = BTM_OOB_COD_SIZE + 2;
+        if (max_len >= delta)
+        {
+            *p++ = BTM_OOB_COD_SIZE + 1;
+            *p++ = BTM_EIR_OOB_COD_TYPE;
+            DEVCLASS_TO_STREAM(p, btm_cb.devcb.dev_class);
+            len     += delta;
+            max_len -= delta;
+        }
+#if BTM_MAX_LOC_BD_NAME_LEN > 0
+        name_size = name_len;
+        if (name_size > strlen(btm_cb.cfg.bd_name))
+        {
+            name_type = BTM_EIR_COMPLETE_LOCAL_NAME_TYPE;
+            name_size = (UINT16)strlen(btm_cb.cfg.bd_name);
+        }
+        delta = name_size + 2;
+        if (max_len >= delta)
+        {
+            *p++ = name_size + 1;
+            *p++ = name_type;
+            ARRAY_TO_STREAM (p, btm_cb.cfg.bd_name, name_size);
+            len     += delta;
+            max_len -= delta;
+        }
+#endif
+        /* update len */
+        p = p_data;
+        UINT16_TO_STREAM(p, len);
+    }
+    return len;
+}
+
+/*******************************************************************************
+**
+** Function         BTM_ReadOobData
+**
+** Description      This function is called to parse the OOB data payload
+**                  received over OOB (non-Bluetooth) link
+**
+** Parameters:      p_data  - the location for OOB data
+**                  eir_tag - The associated EIR tag to read the data.
+**                  *p_len(output) - the length of the data with the given tag.
+**
+** Returns          the beginning of the data with the given tag.
+**                  NULL, if the tag is not found.
+**
+*******************************************************************************/
+UINT8 * BTM_ReadOobData(UINT8 *p_data, UINT8 eir_tag, UINT8 *p_len)
+{
+    UINT8   *p = p_data;
+    UINT16  max_len;
+    UINT8   len, type;
+    UINT8   *p_ret = NULL;
+    UINT8   ret_len = 0;
+
+    if (p_data)
+    {
+        STREAM_TO_UINT16(max_len, p);
+        if (max_len >= BTM_OOB_MANDATORY_SIZE)
+        {
+            if (BTM_EIR_OOB_BD_ADDR_TYPE == eir_tag)
+            {
+                p_ret = p; /* the location for bd_addr */
+                ret_len = BTM_OOB_BD_ADDR_SIZE;
+            }
+            else
+            {
+                p += BD_ADDR_LEN;
+                max_len -= BTM_OOB_MANDATORY_SIZE;
+                /* now the optional data in EIR format */
+                while (max_len > 0)
+                {
+                    len     = *p++; /* tag data len + 1 */
+                    type    = *p++;
+                    if (eir_tag == type)
+                    {
+                        p_ret = p;
+                        ret_len = len - 1;
+                        break;
+                    }
+                    /* the data size of this tag is len + 1 (tag data len + 2) */
+                    if (max_len > len)
+                    {
+                        max_len -= len;
+                        max_len--;
+                        len--;
+                        p += len;
+                    }
+                    else
+                        max_len = 0;
+                }
+            }
+        }
+    }
+
+    if (p_len)
+        *p_len = ret_len;
+
+    return p_ret;
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         BTM_SetOutService
+**
+** Description      This function is called to set the service for
+**                  outgoing connections.
+**
+**                  If the profile/application calls BTM_SetSecurityLevel
+**                  before initiating a connection, this function does not
+**                  need to be called.
+**
+** Returns          void
+**
+*******************************************************************************/
+void BTM_SetOutService(BD_ADDR bd_addr, UINT8 service_id, UINT32 mx_chan_id)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    tBTM_SEC_SERV_REC *p_serv_rec = &btm_cb.sec_serv_rec[0];
+    int i;
+
+    btm_cb.p_out_serv = p_serv_rec;
+    p_dev_rec = btm_find_dev (bd_addr);
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_serv_rec++)
+    {
+        if ((p_serv_rec->security_flags & BTM_SEC_IN_USE)
+            && (p_serv_rec->service_id == service_id)
+            && (p_serv_rec->orig_mx_chan_id == mx_chan_id))
+        {
+            BTM_TRACE_API4("BTM_SetOutService p_out_serv id %d, psm 0x%04x, proto_id %d, chan_id %d",
+                           p_serv_rec->service_id, p_serv_rec->psm, p_serv_rec->mx_proto_id, p_serv_rec->orig_mx_chan_id);
+            btm_cb.p_out_serv = p_serv_rec;
+            if (p_dev_rec)
+                p_dev_rec->p_cur_service = p_serv_rec;
+            break;
+        }
+    }
+}
+
+/************************************************************************
+**              I N T E R N A L     F U N C T I O N S
+*************************************************************************/
+/*******************************************************************************
+**
+** Function         btm_sec_check_upgrade
+**
+** Description      This function is called to check if the existing link key
+**                  needs to be upgraded.
+**
+** Returns          void
+**
+*******************************************************************************/
+static void btm_sec_check_upgrade(tBTM_SEC_DEV_REC  *p_dev_rec, BOOLEAN is_originator)
+{
+    tBTM_SP_UPGRADE     evt_data;
+    UINT16              mtm_check = is_originator ? BTM_SEC_OUT_MITM : BTM_SEC_IN_MITM;
+
+    if (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN)
+    {
+
+        BTM_TRACE_DEBUG5 ("btm_sec_check_upgrade id:%d, link_key_typet:%d, rmt_io_caps:%d, chk flags:x%x, flags:x%x",
+                          p_dev_rec->p_cur_service->service_id, p_dev_rec->link_key_type, p_dev_rec->rmt_io_caps,
+                          mtm_check, p_dev_rec->p_cur_service->security_flags);
+        /* Already have a link key to the connected peer. Is the link key secure enough?
+        ** Is a link key upgrade even possible?
+        */
+        if ((p_dev_rec->security_required & mtm_check)                          /* needs MITM */
+            && (p_dev_rec->link_key_type == BTM_LKEY_TYPE_UNAUTH_COMB) /* has unauthenticated link key */
+            && (p_dev_rec->rmt_io_caps < BTM_IO_CAP_MAX)                           /* a valid peer IO cap */
+            && (btm_sec_io_map[p_dev_rec->rmt_io_caps][btm_cb.devcb.loc_io_caps])) /* authenticated link key is possible */
+        {
+            BTM_TRACE_DEBUG1 ("need upgrade!! sec_flags:0x%x", p_dev_rec->sec_flags);
+            /* upgrade is possible: check if the application wants the upgrade.
+             * If the application is configured to use a global MITM flag,
+             * it probably would not want to upgrade the link key based on the security level database */
+            memcpy (evt_data.bd_addr, p_dev_rec->bd_addr, BD_ADDR_LEN);
+            evt_data.upgrade = TRUE;
+            if (btm_cb.api.p_sp_callback)
+                (*btm_cb.api.p_sp_callback) (BTM_SP_UPGRADE_EVT, (tBTM_SP_EVT_DATA *)&evt_data);
+
+            BTM_TRACE_DEBUG1 ("evt_data.upgrade:0x%x", evt_data.upgrade);
+            if (evt_data.upgrade)
+            {
+                /* if the application confirms the upgrade, set the upgrade bit */
+                p_dev_rec->sm4 |= BTM_SM4_UPGRADE;
+
+                /* Clear the link key known to go through authentication/pairing again */
+                p_dev_rec->sec_flags &= ~(BTM_SEC_LINK_KEY_KNOWN | BTM_SEC_LINK_KEY_AUTHED);
+                p_dev_rec->sec_flags &= ~BTM_SEC_AUTHENTICATED;
+                BTM_TRACE_DEBUG1 ("sec_flags:0x%x", p_dev_rec->sec_flags);
             }
         }
     }
 }
 
-void btm_sec_init(int v)
-{
-    btm_cb[0x1978] = v;
-    memset(btm_cb + 0x1954, 0xff, 6);
-}
+/*******************************************************************************
+**
+** Function         btm_sec_l2cap_access_req
+**
+** Description      This function is called by the L2CAP to grant permission to
+**                  establish L2CAP connection to or from the peer device.
+**
+** Parameters:      bd_addr       - Address of the peer device
+**                  psm           - L2CAP PSM
+**                  is_originator - TRUE if protocol above L2CAP originates
+**                                  connection
+**                  p_callback    - Pointer to callback function called if
+**                                  this function returns PENDING after required
+**                                  procedures are complete. MUST NOT BE NULL.
+**
+** Returns          tBTM_STATUS
+**
+*******************************************************************************/
+#define BTM_SEC_OUT_FLAGS   (BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_ENCRYPT | BTM_SEC_OUT_AUTHORIZE)
+#define BTM_SEC_IN_FLAGS    (BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_ENCRYPT | BTM_SEC_IN_AUTHORIZE)
 
-void btm_sec_dev_reset(void) {
-    if (btm_cb[0x1978] == 3) {
-        btsnd_hcic_write_auth_enable(1);
-        btsnd_hcic_write_encr_mode(1);
+tBTM_STATUS btm_sec_l2cap_access_req (BD_ADDR bd_addr, UINT16 psm, UINT16 handle,
+                                      CONNECTION_TYPE conn_type,
+                                      tBTM_SEC_CALLBACK *p_callback,
+                                      void *p_ref_data)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_SEC_SERV_REC *p_serv_rec;
+    UINT16         security_required;
+    UINT16         old_security_required;
+    BOOLEAN       old_is_originator;
+    tBTM_STATUS   rc = BTM_SUCCESS;
+    BOOLEAN       chk_acp_auth_done = FALSE;
+    BOOLEAN is_originator;
+
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    if (conn_type & CONNECTION_TYPE_ORIG_MASK)
+        is_originator = TRUE;
+    else
+        is_originator = FALSE;
+
+    BTM_TRACE_DEBUG2 ("btm_sec_l2cap_access_req conn_type:0x%x, 0x%x", conn_type, p_ref_data);
+#else
+    is_originator = conn_type;
+
+    BTM_TRACE_DEBUG2 ("btm_sec_l2cap_access_req is_originator:%d, 0x%x", is_originator, p_ref_data);
+#endif
+
+    /* Find or get oldest record */
+    p_dev_rec = btm_find_or_alloc_dev (bd_addr);
+
+    p_dev_rec->hci_handle = handle;
+
+    /* Find the service record for the PSM */
+    p_serv_rec = btm_sec_find_first_serv (conn_type, psm);
+
+    /* If there is no application registered with this PSM do not allow connection */
+    if (!p_serv_rec)
+    {
+        BTM_TRACE_WARNING1 ("btm_sec_l2cap_access_req()  PSM:%d no application registerd", psm);
+
+        (*p_callback) (bd_addr, p_ref_data, BTM_MODE_UNSUPPORTED);
+
+        return(BTM_MODE_UNSUPPORTED);
     }
-}
 
-void btm_sec_abort_access_req(unsigned int id)
-{
-    unsigned char* p = btm_find_dev((void*)id);
-    if (p != 0) {
-        void (*cb)(unsigned int, unsigned char*, unsigned char*) = *(void (**)(unsigned int, unsigned char*, unsigned char*))(btm_cb + 0x1920);
-        if (cb != 0)
-            cb(id, p + 0x22, p + 0x35);
-        if (p[0x7f] == 4 || p[0x7f] == 1) {
-            unsigned char* q;
-            p[0x7f] = 0;
-            if (p[0x80] != 0) {
-                q = *(unsigned char**)p;
-                if (q != 0 && *(unsigned int*)q == 3)
-                    *(int*)(q + 4) = 0;
+    /* SDP connection we will always let through */
+    if (BT_PSM_SDP == psm)
+    {
+        (*p_callback) (bd_addr, p_ref_data, BTM_SUCCESS_NO_SECURITY);
+
+        return(BTM_SUCCESS);
+    }
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    if ( conn_type & CONNECTION_TYPE_CONNLESS_MASK )
+    {
+        security_required = p_serv_rec->ucd_security_flags;
+
+        rc = BTM_CMD_STARTED;
+        if (is_originator)
+        {
+            if (((security_required & BTM_SEC_OUT_FLAGS) == 0) ||
+                ((((security_required & BTM_SEC_OUT_FLAGS) == BTM_SEC_OUT_AUTHENTICATE) && (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))) ||
+                ((((security_required & BTM_SEC_OUT_FLAGS) == (BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_ENCRYPT)) && (p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED))) ||
+                ((((security_required & BTM_SEC_OUT_FLAGS) == BTM_SEC_OUT_FLAGS) && (p_dev_rec->sec_flags & BTM_SEC_AUTHORIZED))) )
+            {
+                rc = BTM_SUCCESS;
             }
-            *(int*)(p + 4) = 0;
         }
-    }
-}
-
-extern char lbl_804CAEE8[];
-extern unsigned char lbl_8055F740;
-extern unsigned char lbl_8055F741;
-extern unsigned char lbl_8055F742;
-extern unsigned char lbl_8055F743;
-extern unsigned char lbl_8055F744;
-extern unsigned char lbl_8055F745;
-void btm_sec_mkey_comp_event(unsigned short handle, unsigned char status, unsigned char flag)
-{
-    unsigned char *dev = btm_find_dev_by_handle(handle);
-    unsigned char addr[6];
-    void (*cb)(unsigned char *, unsigned char, unsigned char);
-    addr[0] = lbl_8055F740;
-    addr[1] = lbl_8055F741;
-    addr[2] = lbl_8055F742;
-    addr[3] = lbl_8055F743;
-    addr[4] = lbl_8055F744;
-    addr[5] = lbl_8055F745;
-    if (btm_cb[0x27c0] >= 4)
-        ((void (*)(int, char *, int, int))LogMsg_2)(0xd0003, lbl_804CAEE8, status, (dev ? dev[0x7f] : 0));
-    cb = *(void (**)(unsigned char *, unsigned char, unsigned char))(btm_cb + 0x27b0);
-    if (cb) {
-        if (!dev) cb(addr, status, flag);
-        else cb(dev + 0x1c, status, flag);
-    }
-}
-
-int btm_sec_is_bonding(unsigned int id)
-{
-    unsigned char* p = btm_find_dev_by_handle(id);
-    if (p != 0 && (p[0x81] & 0x40))
-        return 1;
-    return 0;
-}
-
-int btm_sec_disconnect(unsigned short id, int arg)
-{
-    unsigned char* p = btm_find_dev_by_handle(id);
-    unsigned char old;
-    if (p == 0)
-        return 5;
-    if (p[0x81] & 0x40) {
-        btm_cb[0x197e] = arg;
-        return 0;
-    }
-    old = p[0x7f];
-    if (old == 5)
-        return 1;
-    p[0x7f] = 5;
-    if (btsnd_hcic_disconnect(id, arg))
-        return 1;
-    p[0x7f] = old;
-    return 3;
-}
-
-void btm_sec_pin_code_request_timeout(void) {
-    unsigned char* b = btm_cb;
-    int z = 0;
-    if (b[0x27c0] >= 4) {
-        ((void (*)(int, void*))LogMsg_0)(0xd0003, lbl_804CB040);
-    }
-    *(int*)(b + 0x194c) = z;
-    memset(btm_cb + 0x1954, 0xff, 6);
-    btsnd_hcic_pin_code_neg_reply(b + 0x27b4);
-}
-
-void btm_sec_update_clock_offset(unsigned int id, unsigned short v) {
-    unsigned char* p = ((unsigned char* (*)(unsigned int))btm_find_dev_by_handle)(id);
-    if (p != 0) {
-        unsigned short* q;
-        *(unsigned short*)(p + 0x1a) = v | 0x8000;
-        q = (unsigned short*)BTM_InqDbRead(p + 0x1c);
-        if (q != 0) {
-            *q = v | 0x8000;
-        }
-    }
-}
-
-extern unsigned char btm_sec_execute_procedure(unsigned char *);
-extern unsigned char lbl_804CB29C[];
-extern void LogMsg_0(int, const char *);
-unsigned char btm_sec_collision_timeout(void)
-{
-    unsigned char r;
-    unsigned char *p;
-    int zero = 0;
-    if (btm_cb[0x27c0] >= 4) {
-        ((void (*)(int, void *))LogMsg_0)(0xd0003, lbl_804CB29C);
-    }
-    *(int *)(btm_cb + 0x196c) = zero;
-    r = btm_sec_execute_procedure(*(unsigned char **)(btm_cb + 0x1938));
-    if (r != 1) {
-        p = *(unsigned char **)(btm_cb + 0x1938);
-        if (*(void **)(p + 4) != 0) {
-            if (p[0x80] != 0) {
-                unsigned char *q = *(unsigned char **)p;
-                if (q != 0 && *(unsigned int *)q == 3)
-                    *(int *)(q + 4) = zero;
+        else
+        {
+            if (((security_required & BTM_SEC_IN_FLAGS) == 0) ||
+                ((((security_required & BTM_SEC_IN_FLAGS) == BTM_SEC_IN_AUTHENTICATE) && (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))) ||
+                ((((security_required & BTM_SEC_IN_FLAGS) == (BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_ENCRYPT)) && (p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED))) ||
+                ((((security_required & BTM_SEC_IN_FLAGS) == BTM_SEC_IN_FLAGS) && (p_dev_rec->sec_flags & BTM_SEC_AUTHORIZED))) )
+            {
+                rc = BTM_SUCCESS;
             }
-            goto call;
+        }
+
+        if (rc == BTM_SUCCESS)
+        {
+            if (p_callback)
+                (*p_callback) (bd_addr, (void *)p_ref_data, BTM_SUCCESS);
+
+            return(BTM_SUCCESS);
         }
     }
-    goto done;
-call:
-    p = *(unsigned char **)(btm_cb + 0x1938);
-    ((void (*)(unsigned char *, unsigned char *, int))*(void **)(p + 4))(p + 0x1c, *(unsigned char **)(p + 8), r);
-done:
-    *(int *)(*(unsigned char **)(btm_cb + 0x1938) + 4) = zero;
-    return 0;
+    else
+#endif
+    {
+        security_required = p_serv_rec->security_flags;
+    }
+
+    /* there are some devices (moto KRZR) which connects to several services at the same time */
+    /* we will process one after another */
+    if ( (p_dev_rec->p_callback) || (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE) )
+    {
+        BTM_TRACE_EVENT2 ("btm_sec_l2cap_access_req() - busy - PSM:%d delayed  state: %s",
+                          psm, btm_pair_state_descr(btm_cb.pairing_state));
+        rc = BTM_CMD_STARTED;
+        if ((BTM_SEC_MODE_SP != btm_cb.security_mode)
+            || ((BTM_SEC_MODE_SP == btm_cb.security_mode) && (BTM_SM4_KNOWN == p_dev_rec->sm4))
+           )
+        {
+            BTM_TRACE_EVENT2 ("security_flags:x%x, sec_flags:x%x", security_required, p_dev_rec->sec_flags);
+            /* legacy mode - local is legacy or local is lisbon/peer is legacy */
+            if (is_originator)
+            {
+                if (((security_required & BTM_SEC_OUT_FLAGS) == 0) ||
+                    ((((security_required & BTM_SEC_OUT_FLAGS) == BTM_SEC_OUT_AUTHENTICATE) && (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))) ||
+                    ((((security_required & BTM_SEC_OUT_FLAGS) == (BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_ENCRYPT)) && (p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED))) ||
+                    ((((security_required & BTM_SEC_OUT_FLAGS) == BTM_SEC_OUT_FLAGS) && (p_dev_rec->sec_flags & BTM_SEC_AUTHORIZED))) )
+                {
+                    rc = BTM_SUCCESS;
+                }
+            }
+            else
+            {
+                if (((security_required & BTM_SEC_IN_FLAGS) == 0) ||
+                    ((((security_required & BTM_SEC_IN_FLAGS) == BTM_SEC_IN_AUTHENTICATE) && (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))) ||
+                    ((((security_required & BTM_SEC_IN_FLAGS) == (BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_ENCRYPT)) && (p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED))) ||
+                    ((((security_required & BTM_SEC_IN_FLAGS) == BTM_SEC_IN_FLAGS) && (p_dev_rec->sec_flags & BTM_SEC_AUTHORIZED))) )
+                {
+                    rc = BTM_SUCCESS;
+                }
+            }
+
+            if (rc == BTM_SUCCESS)
+            {
+                if (p_callback)
+                    (*p_callback) (bd_addr, (void *)p_ref_data, BTM_SUCCESS);
+
+                return(BTM_SUCCESS);
+            }
+        }
+
+        btm_cb.sec_req_pending = TRUE;
+        return(BTM_CMD_STARTED);
+    }
+
+    /* Save pointer to service record */
+    p_dev_rec->p_cur_service = p_serv_rec;
+
+
+    /* mess /w security_required in btm_sec_l2cap_access_req for Lisbon */
+    if (btm_cb.security_mode == BTM_SEC_MODE_SP)
+    {
+        if (is_originator)
+        {
+            if (BTM_SEC_IS_SM4(p_dev_rec->sm4))
+            {
+                /* SM4 to SM4 -> always authenticate & encrypt */
+                security_required |= (BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_OUT_ENCRYPT);
+            }
+            else
+            {
+                if ( !(BTM_SM4_KNOWN & p_dev_rec->sm4))
+                {
+                    BTM_TRACE_DEBUG1 ("remote features unknown!!sec_flags:0x%x", p_dev_rec->sec_flags);
+                    /* the remote features are not known yet */
+                    p_dev_rec->sm4          |= BTM_SM4_REQ_PEND;
+
+                    return(BTM_CMD_STARTED);
+                }
+            }
+        }
+        else
+        {
+            /* responder */
+            if (BTM_SEC_IS_SM4(p_dev_rec->sm4))
+            {
+                /* SM4 to SM4: the acceptor needs to make sure the authentication is already done */
+                chk_acp_auth_done = TRUE;
+                /* SM4 to SM4 -> always authenticate & encrypt */
+                security_required |= (BTM_SEC_IN_AUTHENTICATE | BTM_SEC_IN_ENCRYPT);
+            }
+            else
+            {
+                if ( !(BTM_SM4_KNOWN & p_dev_rec->sm4))
+                {
+                    BTM_TRACE_DEBUG1 ("(rsp) remote features unknown!!sec_flags:0x%x", p_dev_rec->sec_flags);
+                    /* the remote features are not known yet */
+                    p_dev_rec->sm4          |= BTM_SM4_REQ_PEND;
+
+                    return(BTM_CMD_STARTED);
+                }
+            }
+        }
+    }
+
+    BTM_TRACE_DEBUG4 ("btm_sec_l2cap_access_req()  sm4:0x%x, sec_flags:0x%x, security_required:0x%x chk:%d",
+                      p_dev_rec->sm4, p_dev_rec->sec_flags, security_required, chk_acp_auth_done);
+
+    old_security_required        = p_dev_rec->security_required;
+    old_is_originator            = p_dev_rec->is_originator;
+    p_dev_rec->security_required = security_required;
+    p_dev_rec->p_ref_data        = p_ref_data;
+    p_dev_rec->is_originator     = is_originator;
+
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    if ( conn_type & CONNECTION_TYPE_CONNLESS_MASK )
+        p_dev_rec->is_ucd = TRUE;
+    else
+        p_dev_rec->is_ucd = FALSE;
+#endif
+
+    /* If there are multiple service records used through the same PSM */
+    /* leave security decision for the multiplexor on the top */
+#if (L2CAP_UCD_INCLUDED == TRUE)
+    if (((btm_sec_find_next_serv (p_serv_rec)) != NULL)
+        &&(!( conn_type & CONNECTION_TYPE_CONNLESS_MASK ))) /* if not UCD */
+#else
+    if ((btm_sec_find_next_serv (p_serv_rec)) != NULL)
+#endif
+    {
+        BTM_TRACE_DEBUG2 ("no next_serv sm4:0x%x, chk:%d", p_dev_rec->sm4, chk_acp_auth_done);
+        if (!BTM_SEC_IS_SM4(p_dev_rec->sm4))
+        {
+            BTM_TRACE_EVENT1 ("Security Manager: l2cap_access_req PSM:%d postponed for multiplexer", psm);
+            /* pre-Lisbon: restore the old settings */
+            p_dev_rec->security_required = old_security_required;
+            p_dev_rec->is_originator     = old_is_originator;
+
+            (*p_callback) (bd_addr, p_ref_data, BTM_SUCCESS);
+
+            return(BTM_SUCCESS);
+        }
+    }
+
+    /* if the originator is using dynamic PSM in legacy mode, do not start any security process now.
+     * The layer above L2CAP needs to carry out the security requirement after L2CAP connect response is received*/
+    if (is_originator && (btm_cb.security_mode != BTM_SEC_MODE_SP || !BTM_SEC_IS_SM4(p_dev_rec->sm4)) && (psm >= 0x1001))
+    {
+        BTM_TRACE_EVENT1 ("dynamic PSM:0x%x in legacy mode - postponed for upper layer", psm);
+        /* restore the old settings */
+        p_dev_rec->security_required = old_security_required;
+        p_dev_rec->is_originator     = old_is_originator;
+
+        (*p_callback) (bd_addr, p_ref_data, BTM_SUCCESS);
+
+        return(BTM_SUCCESS);
+    }
+
+    if (chk_acp_auth_done)
+    {
+        BTM_TRACE_DEBUG2 ("(SM4 to SM4) btm_sec_l2cap_access_req rspd. authenticated: x%x, enc: x%x",
+                          (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED), (p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED));
+        /* SM4, but we do not know for sure which level of security we need.
+         * as long as we have a link key, it's OK */
+        if ((0 == (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))
+            ||(0 == (p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED)))
+        {
+            rc = BTM_DELAY_CHECK;
+            /*
+            2046 may report HCI_Encryption_Change and L2C Connection Request out of sequence
+            because of data path issues. Delay this disconnect a little bit
+            */
+            BTM_TRACE_ERROR0 ("peer should have initiated security process by now (SM4 to SM4)");
+            p_dev_rec->p_callback        = p_callback;
+            p_dev_rec->sec_state         = BTM_SEC_STATE_DELAY_FOR_ENC;
+            (*p_callback) (bd_addr, p_ref_data, rc);
+
+            return(BTM_SUCCESS);
+        }
+    }
+
+    p_dev_rec->p_callback        = p_callback;
+
+    /* Although authentication and encryption are per connection */
+    /* authorization is per access request.  For example when serial connection */
+    /* is up and authorized and client requests to read file (access to other */
+    /* scn, we need to request user's permission again. */
+    p_dev_rec->sec_flags &= ~BTM_SEC_AUTHORIZED;
+
+    if (BTM_SEC_IS_SM4(p_dev_rec->sm4))
+    {
+        /* If we already have a link key to the connected peer, is the link key secure enough ? */
+        btm_sec_check_upgrade(p_dev_rec, is_originator);
+    }
+
+    BTM_TRACE_EVENT6 ("Security Manager: l2cap_access_req PSM:%d Handle:%d State:%d Flags:0x%x Required:0x%x Service ID:%d",
+                      psm, handle, p_dev_rec->sec_state, p_dev_rec->sec_flags, p_dev_rec->security_required, p_dev_rec->p_cur_service->service_id);
+
+    if ((rc = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        p_dev_rec->p_callback = NULL;
+        (*p_callback) (bd_addr, p_dev_rec->p_ref_data, (UINT8)rc);
+    }
+
+    return(rc);
 }
 
-void* btm_read_trusted_mask(void* key) {
-    unsigned char* p = btm_find_dev(key);
-    if (p != 0) return p + 0x10;
-    return 0;
+/*******************************************************************************
+**
+** Function         btm_sec_mx_access_request
+**
+** Description      This function is called by all Multiplexing Protocols during
+**                  establishing connection to or from peer device to grant
+**                  permission to establish application connection.
+**
+** Parameters:      bd_addr       - Address of the peer device
+**                  psm           - L2CAP PSM
+**                  is_originator - TRUE if protocol above L2CAP originates
+**                                  connection
+**                  mx_proto_id   - protocol ID of the multiplexer
+**                  mx_chan_id    - multiplexer channel to reach application
+**                  p_callback    - Pointer to callback function called if
+**                                  this function returns PENDING after required
+**                                  procedures are completed
+**                  p_ref_data    - Pointer to any reference data needed by the
+**                                  the callback function.
+**
+** Returns          BTM_CMD_STARTED
+**
+*******************************************************************************/
+tBTM_STATUS btm_sec_mx_access_request (BD_ADDR bd_addr, UINT16 psm, BOOLEAN is_originator,
+                                       UINT32 mx_proto_id, UINT32 mx_chan_id,
+                                       tBTM_SEC_CALLBACK *p_callback, void *p_ref_data)
+
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_SEC_SERV_REC *p_serv_rec;
+    tBTM_STATUS        rc;
+
+    BTM_TRACE_DEBUG1 ("btm_sec_mx_access_request is_originator:%d", is_originator);
+    /* Find or get oldest record */
+    p_dev_rec = btm_find_or_alloc_dev (bd_addr);
+
+    /* Find the service record for the PSM */
+    p_serv_rec = btm_sec_find_mx_serv (is_originator, psm, mx_proto_id, mx_chan_id);
+
+    /* If there is no application registered with this PSM do not allow connection */
+    if (!p_serv_rec)
+    {
+        if (p_callback)
+            (*p_callback) (bd_addr, p_ref_data, BTM_MODE_UNSUPPORTED);
+
+        BTM_TRACE_ERROR3 ("Security Manager: MX service not found PSM:%d Proto:%d SCN:%d",
+                          psm, mx_proto_id, mx_chan_id);
+        return BTM_NO_RESOURCES;
+    }
+
+    /* there are some devices (moto phone) which connects to several services at the same time */
+    /* we will process one after another */
+    if ( (p_dev_rec->p_callback) || (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE) )
+    {
+        BTM_TRACE_EVENT4 ("btm_sec_mx_access_request service PSM:%d Proto:%d SCN:%d delayed  state: %s",
+                          psm, mx_proto_id, mx_chan_id, btm_pair_state_descr(btm_cb.pairing_state));
+
+        btm_sec_queue_mx_request (bd_addr, psm,  is_originator, mx_proto_id, mx_chan_id, p_callback, p_ref_data);
+        return BTM_CMD_STARTED;
+    }
+
+    p_dev_rec->p_cur_service     = p_serv_rec;
+    p_dev_rec->security_required = p_serv_rec->security_flags;
+
+    if (BTM_SEC_MODE_SP == btm_cb.security_mode)
+    {
+        if (BTM_SEC_IS_SM4(p_dev_rec->sm4))
+        {
+            /* If we already have a link key, check if that link key is good enough */
+            btm_sec_check_upgrade(p_dev_rec, is_originator);
+        }
+    }
+
+    p_dev_rec->is_originator     = is_originator;
+    p_dev_rec->p_callback        = p_callback;
+    p_dev_rec->p_ref_data        = p_ref_data;
+
+    /* Although authentication and encryption are per connection */
+    /* authorization is per access request.  For example when serial connection */
+    /* is up and authorized and client requests to read file (access to other */
+    /* scn, we need to request user's permission again. */
+    p_dev_rec->sec_flags &= ~(BTM_SEC_AUTHORIZED);
+
+    BTM_TRACE_EVENT6 ("Security Manager: mx_access_req proto_id:%d chan_id:%d State:%d Flags:0x%x Required:0x%x Service ID:%d",
+                      mx_proto_id, mx_chan_id, p_dev_rec->sec_state, p_dev_rec->sec_flags, p_dev_rec->security_required, p_dev_rec->p_cur_service->service_id);
+
+    if ((rc = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        if (p_callback)
+        {
+            p_dev_rec->p_callback = NULL;
+
+            (*p_callback) (bd_addr, p_ref_data, (UINT8)rc);
+        }
+    }
+
+    return rc;
 }
 
-void btu_hcif_connection_comp_evt(unsigned char *p);
-
-#pragma global_optimizer off
-void btu_hcif_connection_request_evt(unsigned char* p);
-
-void btu_hcif_qos_setup_comp_evt(unsigned char *p);
-
-void btu_hcif_esco_connection_comp_evt(unsigned char *p);
-
-extern void GKI_enqueue_head(int *, void *);
-extern void btu_hcif_hdl_command_complete(unsigned short, unsigned char *, unsigned short);
-void btu_hcif_command_complete_evt(unsigned char *p, unsigned short evt_len);
-
-void btu_hcif_link_key_notification_evt(unsigned char *p);
-
-#pragma global_optimizer reset
-void BTE_Init(void);
-
-extern unsigned short SDP_GetLocalDiRecord(unsigned short *, int *);
-extern unsigned short SDP_SetLocalDiRecord(unsigned char *, int *);
-extern void SDP_AddUuidSequence(unsigned int, unsigned short, int, unsigned short *);
-extern int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-int WBT_ExtCreateRecord(void);
-
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-void GAP_Init(void);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-#pragma optimize_for_size on
-void GAP_Init(void);
-#pragma optimize_for_size reset
-
-#pragma push
-#pragma optimization_level 2
-void gap_conn_init(void);
-#pragma pop
-
-extern void btm_cback_803FD850(int, int);
-void gap_btm_cback0(int a);
-
-int gap_convert_btm_status(unsigned int param_1);
-
-int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3);
-
-int btsnd_hcic_inq_cancel(void);
-
-#pragma optimize_for_size on
-int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e);
-
-unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e);
-
-unsigned char btsnd_hcic_disconnect(unsigned short a, int b);
-#pragma optimize_for_size reset
-int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
-#pragma scheduling reset
-void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-int btsnd_hcic_link_key_neg_reply(unsigned char *k);
-
-int btsnd_hcic_pin_code_neg_reply(unsigned char *s);
-
-int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b);
-
-int btsnd_hcic_auth_request(unsigned short a);
-#pragma optimize_for_size on
-int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b);
-
-int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c);
-
-#pragma optimize_for_size on
-unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr);
-#pragma optimize_for_size reset
-int btsnd_hcic_rmt_features_req(unsigned short a);
-#pragma global_optimizer reset
-int btsnd_hcic_rmt_ver_req(unsigned short v);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_rmt_clk_offset(unsigned short v);
-
-void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_hold_mode(unsigned char *p, int a, int b, unsigned short c);
-
-#pragma schedule on
-int btsnd_hcic_sniff_mode(unsigned char *p, int a, int b, int c, int d, unsigned short e);
-
-#pragma global_optimizer reset
-int btsnd_hcic_exit_sniff_mode(unsigned char *p, unsigned int value);
-
-int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value);
-
-int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value);
-#pragma global_optimizer off
-int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode);
-#pragma global_optimizer reset
-int btsnd_hcic_write_policy_set(int first, unsigned short second);
-
-#pragma global_optimizer off
-int btsnd_hcic_reset(void);
-
-int btsnd_hcic_write_pin_type(int a);
-
-#pragma global_optimizer reset
-void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c);
-#pragma global_optimizer reset
-void btsnd_hcic_write_page_tout(void *buffer, int value);
-
-void btsnd_hcic_write_scan_enable(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
-
-void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_write_auth_enable(unsigned char c);
-
-#pragma optimize_for_size on
-int btsnd_hcic_write_encr_mode(int value);
-#pragma optimize_for_size reset
-void btsnd_hcic_write_dev_class(void *packet, void *data);
-
-void btsnd_hcic_write_auto_flush_tout(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_set_host_buf_size(int a, int b, int c, unsigned int e);
-
-int btsnd_hcic_write_link_super_tout(int a, unsigned int b);
-
-#pragma optimize_for_size on
-void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_ver(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_features(void);
-#pragma schedule reset
-
-#pragma schedule reset
-void btsnd_hcic_read_buffer_size(unsigned char *p);
-
-#pragma optimize_for_size on
-int btsnd_hcic_read_bd_addr(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_get_link_quality(unsigned short a);
-int btsnd_hcic_read_rssi(unsigned short a);
-
-void btsnd_hcic_write_inqscan_type(void *buffer, int value);
-
-void btsnd_hcic_write_inquiry_mode(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_type(void *buffer, int value);
-
-extern void rfc_mx_sm_execute(void *, int, unsigned short *);
-extern unsigned char hd_cb[];
-extern unsigned char hh_cb[];
-extern void SDP_InitDiscoveryDb(void *, int, int, void *, int, int);
-extern int SDP_ServiceSearchRequest(int, int, int (*)(int, int));
-extern void hidd_proc_repage_timeout(void);
-void HID_DevInit(void);
-
-int hidd_conn_initiate(void);
-
-void hidd_proc_repage_timeout(void);
-
-void hidd_pm_inact_timeout(void);
-
-extern const char lbl_804CB708[], lbl_804CB720[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char hh_cb[];
-void HID_HostInit(void);
-
-extern unsigned int hidh_conn_reg(void);
-unsigned int HID_HostRegister(int callback);
-
-extern void btu_stop_timer(int value);
-extern unsigned char hidh_conn_disconnect(unsigned int index);
-#pragma optimize_for_size on
-unsigned char HID_HostRemoveDev(unsigned int id);
-#pragma optimize_for_size reset
-extern int hidh_conn_initiate(unsigned int);
-int HID_HostOpenDev(unsigned int id);
-
-extern unsigned char hidh_conn_disconnect(unsigned int);
-#pragma optimize_for_size on
-unsigned char HID_HostCloseDev(unsigned int id);
-
-unsigned char hidh_conn_disconnect(unsigned int index);
-
-extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
-
-#pragma optimize_for_size reset
-
-extern void L2CA_Deregister(int);
-void hidh_conn_dereg(void);
-
-extern void l2cu_release_rcb(unsigned char *);
-void L2CA_Deregister(int handle);
-
-#pragma global_optimizer off
-int L2CA_ConfigReq(void *handle, unsigned char *data);
-
-extern char lbl_804CBFFC[];
-extern char lbl_804CC028[];
-int L2CA_ConfigRsp(void *arg, unsigned short *data);
-
-#pragma global_optimizer reset
-extern unsigned char lbl_804CC054[], lbl_804CC078[];
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-int L2CA_DisconnectReq(void *arg);
-
-extern unsigned char lbl_804CC0A4[], lbl_804CC0C8[];
-int L2CA_DisconnectRsp(void *arg);
-
-int L2CA_SetIdleTimeout(int arg, int value, int flag);
-
-unsigned char L2CA_SetTraceLevel(unsigned int v);
-
-int App_MEMalloc();
-void L2CA_RegisterCompression(void);
-
-extern void l2c_csm_closed_804044CC(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
-extern void l2c_csm_config_80404E54(void *, int, void *);
-extern void l2c_csm_open_8040521C(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
-void l2c_csm_execute(void *entry, int event, void *data);
-
-#pragma opt_loop_invariants off
-void l2c_link_sec_comp(void *address, int unused, unsigned int enabled);
-int l2c_link_hci_disc_comp(unsigned short id, int reason);
-
-int l2c_link_hci_qos_violation(unsigned short id);
-
-void l2c_link_processs_num_bufs(unsigned short v);
-
-#pragma global_optimizer off
-int l2cap_link_chk_pkt_end(void);
-#pragma global_optimizer reset
-void l2c_link_role_changed(void *id, unsigned char value);
-
-void l2c_link_role_change_failed(void);
-
-void l2c_pin_code_request(void *key);
-
-extern void l2c_link_timeout(void *);
-extern void l2c_process_held_packets(int);
-#pragma global_optimizer off
-void l2c_process_timeout(void *message);
-
-extern void l2c_link_adjust_allocation(int, void *);
-void *l2cu_allocate_lcb(void *id);
-
-char *l2cu_find_lcb_by_bd_addr(void *key);
-
-char *l2cu_find_lcb_by_handle(unsigned short id);
-
-#pragma global_optimizer reset
-
-unsigned char l2cu_get_conn_role(void);
-
-unsigned char *l2cu_build_header(unsigned short a, int b, int c, int d);
-
-void l2cu_send_peer_connect_req(int param_1);
-
-void l2cu_send_peer_connect_rsp(unsigned char *p, unsigned short a, unsigned short b);
-
-void l2cu_reject_connection(unsigned char *p, int a, int b, unsigned short c);
-
-void WPADControlMotor(int, int);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void GKI_enqueue(void *, void *);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void l2cu_send_peer_disc_rsp(unsigned char *p, int a, int b, unsigned short c);
-
-void l2cu_send_peer_info_rsp(void *self, int flags, unsigned short value);
-
-void *l2cu_find_ccb_by_cid(int owner, void *arg);
-
-#pragma optimize_for_size on
-unsigned char *l2cu_allocate_rcb(unsigned short value);
-#pragma optimize_for_size reset
-
-void l2cu_release_rcb(unsigned char* p);
-
-extern char lbl_804CDEE8[];
-extern char lbl_804CDEF8[];
-#pragma global_optimizer off
-#pragma optimize_for_size on
-unsigned char *l2cu_find_rcb_by_psm(int handle);
-#pragma optimize_for_size reset
-#pragma global_optimizer reset
-void l2cu_process_peer_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_process_our_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_device_reset(void);
-
-extern unsigned char* BTM_ReadLocalFeatures(void);
-extern unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btsnd_hcic_create_conn(unsigned char*, int, int, int, int, int);
-extern void LogMsg_0(int, const char*);
-extern void btu_start_timer(void*, short, int);
-extern void l2cu_release_lcb(void*);
-extern char lbl_804CD250[];
-void l2cu_create_conn_after_switch(void *self);
-
-int l2cu_find_lcb_by_state(int id);
-
-void RFCOMM_Init(void);
-
-void PORT_StartInd(void *self);
-
-#pragma global_optimizer off
-void PORT_ControlCnf(unsigned char *self);
-
-void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3);
-
-#pragma global_optimizer reset
-void PORT_DlcReleaseInd(unsigned char *self, unsigned int index);
-
-void PORT_CloseInd(unsigned int id);
-
-void Port_TimeOutCloseMux(unsigned int id);
-
-extern const char lbl_804CD6A8[];
-extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
-#pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id);
-#pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry);
-
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
-
-extern void L2CA_Register(int);
-extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
-extern void RFCOMM_ConnectCnf(void);
-extern void RFCOMM_ConfigInd(void);
-extern void RFCOMM_ConfigCnf(void);
-extern void RFCOMM_DisconnectInd(void);
-extern void RFCOMM_QoSViolationInd(void);
-extern void RFCOMM_BufDataInd(void);
-extern void RFCOMM_CongestionStatusInd(void);
-#pragma global_optimizer off
-void rfcomm_l2cap_if_init(void);
-
-void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d);
-
-#pragma global_optimizer reset
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-void RFCOMM_QoSViolationInd(void);
-
-extern unsigned char rfc_cb[];
-extern char lbl_804CA8A8[];
-void rfc_save_lcid_mcb(unsigned int v, int i);
-
-void rfc_mx_sm_execute(void* self, int event, unsigned short* data);
-
-extern int _initialized;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-void rfc_port_sm_execute(int self, int event, int data);
-#pragma global_optimizer reset
-void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
-#pragma global_optimizer reset
-void rfc_process_nsc(void);
-
-void rfc_process_test_rsp(int a, void* b);
-
-void rfc_process_fcon(unsigned char *p, int status);
-
-void rfc_process_fcoff(unsigned char *p, int status);
-
-void rfc_process_l2cap_congestion(unsigned char *p, int mode);
-
-void rfc_set_port_state(unsigned char *out, unsigned char *in);
-
-void RFCOMM_StartRsp(void *self, unsigned short value);
-
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
-
-extern void rfc_send_pn(char *, int, int, int, int, int);
-void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e);
-
-void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode);
-
-void RFCOMM_PortNegRsp(char *self, int a, int b, int c);
-
-void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode);
-
-#pragma global_optimizer off
-void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled);
-#pragma global_optimizer reset
-void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg);
-
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event);
-
-#pragma optimize_for_size on
-void rfc_send_sabme(unsigned char *entry, unsigned char channel);
-
-#pragma global_optimizer off
-void rfc_send_ua(unsigned char *self, unsigned char channel);
-
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
-
-#pragma global_optimizer reset
-void rfc_send_disc(unsigned char *self, unsigned char channel);
-
-void rfc_send_pn(char *self, int a, int flag, int b, int c, int d);
-
-#pragma optimize_for_size reset
-void rfc_send_fcon(unsigned char *self, int flag);
-
-void rfc_send_fcoff(unsigned char *p, int flag);
-
-void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config);
-
-void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
-
-extern const unsigned char rfc_crctable[];
-unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p);
-
-unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value);
-
-void rfc_release_multiplexer_channel(void *self);
-
-void rfc_timer_start(void *self, int arg);
-
-void rfc_timer_stop(int self);
-
-void rfc_port_timer_start(unsigned char *entry, int ticks);
-
-extern const char lbl_804CDF18[];
-extern const char lbl_804CDF3C[];
-void rfc_port_timer_stop(unsigned char *entry);
-
-void rfc_check_mcb_active(unsigned char *self);
-
-void rfcomm_process_timeout(unsigned char *timer);
-
-#pragma global_optimizer off
-void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v);
-#pragma global_optimizer reset
-void rfc_inc_credit(unsigned char* self, unsigned short v);
-#pragma global_optimizer reset
-void rfc_dec_credit(unsigned char* self);
-
-void rfc_check_send_cmd(unsigned char *self, int packet);
-
-int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int));
-
-int SDP_ServiceSearchAttributeRequest(int a, int b, int c);
-
-char *SDP_FindAttributeInRec(char *p, unsigned int id);
-
-#pragma optimize_for_size on
-void *SDP_FindServiceInDb(void *self, unsigned id, void *after);
-#pragma optimize_for_size reset
-extern unsigned char sdp_cb[];
-unsigned char SDP_SetTraceLevel(unsigned int v);
-
-unsigned int* sdp_db_find_record(unsigned int key);
-
-unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsigned int hi);
-
-int SDP_CreateRecord(void);
-
-extern const char lbl_804CE004[];
-int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src);
-
-#pragma global_optimizer off
-void sdp_disc_connected(unsigned char *p);
-
-void* add_record(unsigned char* self, void* data);
-
-extern char *sdpu_allocate_ccb();
-extern int L2CA_ConfigReq(void *, unsigned char *);
-extern char lbl_804CE238[];
-void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4);
-
-void sdp_data_ind(int id, int arg);
-
-extern char lbl_804CE37C[];
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern char lbl_804CE498[];
-extern char lbl_804CE4C8[];
-extern char lbl_804CE4F0[];
-extern void sdpu_release_ccb(unsigned char *);
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-void sdp_disconnect(unsigned char *self, unsigned short status);
-
-void sdp_disconnect_cfm(int id);
-
-void sdp_conn_timeout(unsigned char *self);
-
-char *sdpu_find_ccb_by_cid(unsigned int id);
-
-#pragma optimize_for_size on
-#pragma opt_lifetimes off
-char *sdpu_allocate_ccb(void);
-#pragma opt_lifetimes reset
-#pragma optimize_for_size reset
-void sdpu_release_ccb(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char find_uuid_in_seq(unsigned char *p, int size, int a, int b, int depth);
-unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen);
-
-const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned flags, unsigned *out);
-
-extern const unsigned char sdp_base_uuid[];
-int sdpu_is_base_uuid(const unsigned char *arg0);
-
-#pragma global_optimizer reset
-
-unsigned char sdpu_compare_uuid_with_attr(unsigned char *key, unsigned char *entry);
-
-void sdpu_sort_attr_list(unsigned int count, unsigned char *data);
-
-#pragma push
-#pragma optimize_for_size on
-void USB_LOG(const char *fmt, ...);
-#pragma pop
-void USB_ERR(const char *fmt, ...);
-
-#pragma global_optimizer reset
-int IUSB_CloseLib(void);
-
-void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-#pragma push
-#pragma optimize_for_size on
-void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-extern void DCFlushRange(void *addr, unsigned long len);
-void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i);
-
-#pragma pop
-
-extern void DEBUGPrint(const char *fmt, ...);
-extern const char lbl_804CED34[];
-int noAlloc(void);
-
-extern const char lbl_804CED50[];
-int noFree(void);
-
-int WPADiManageHandler0(void *arg0, void *arg1);
-
-void WPADInit(void);
-
-void WPADStartFastSimpleSync(void);
-
-void WPADStopSimpleSync(void);
-
-extern int WUDSetSyncSimpleCallback(int);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-void WPADSetSimpleSyncCallback(int value);
-
-void WPADRegisterAllocator(void);
-
-void WPADGetWorkMemorySize(void);
-
-int WUDGetStatus(void);
-int WPADGetStatus(void);
-
-unsigned char WPADGetRadioSensitivity(int index);
-
-unsigned char WPADGetSensorBarPosition(void);
-
-extern unsigned int _WUDGetDevAddr(unsigned int index);
-void setupCallback(int index, int channel);
-
-void WPADiRecvCallback(int index);
-
-void WPADGetAccGravityUnit(int index, int type, unsigned short *out);
-
-extern unsigned char *_wpdcb[];
-void DisconnectCallback(int index, int channel);
-
-extern unsigned char _scArray[];
-extern unsigned char _scFlush;
-extern void WPADControlLed(int, int, void (*)(int, int));
-void DisconnectCallback(int, int);
-void WPADDisconnect(int index);
-
-int WPADProbe(int index, int* out);
-
-extern char lbl_804CEF6C[];
-extern char lbl_804CEF88[];
-extern char lbl_804CEFA4[];
-int WPADSetSamplingCallback(int idx, int value);
-
-int WPADSetConnectCallback(int idx, int value);
-
-int WPADSetExtensionCallback(int idx, int value);
-
-int WPADGetDataFormat(int index);
-
-int fn_8041D6B8(void *, unsigned int, unsigned char, int);
-int fn_80419C34(int index, unsigned int value);
-
-void __infoCallback(int index, int status);
-
-void WPADControlMotor(int index, int enabled);
-
-void WPADEnableMotor(int enable);
-
-extern unsigned int _rumble;
-unsigned int WPADIsMotorEnabled(void);
-
-#pragma global_optimizer off
-int WPADSaveConfig(void (*callback)(int));
-#pragma global_optimizer reset
-unsigned int WPADGetLatestIndexInBuf(int index);
-
-void WPADiExcludeButton(void *a);
-
-int WPADIsSpeakerEnabled(int index);
-
-unsigned char WPADGetSpeakerVolume(void);
-
-#pragma global_optimizer off
-extern unsigned char _speakerVolume;
-void WPADSetSpeakerVolume(unsigned int value);
-
-int IsBusyStream(int index);
-int WPADCanSendStreamData(int index);
-
-#pragma global_optimizer reset
-
-extern unsigned char _dpdSensitivity;
-unsigned char WPADGetDpdSensitivity(void);
-
-int WPADIsDpdEnabled(int index);
-
-char *l2cu_find_lcb_by_bd_addr(void *);
-void l2cu_create_conn_after_switch(void *);
-void __dpdCb(int index);
-
-void WPADiClearQueue(unsigned char *p);
-
-#pragma global_optimizer off
-int WPADiHIDParser(void *p, unsigned char *event);
-#pragma global_optimizer reset
-void __a1_3d_data_type(void);
-
-void __a1_unused_report(void);
-
-void DEBUGPrint(const char *fmt, ...);
-
-int App_MEMalloc(void *p);
-
-void App_MEMfree(int a);
-
-void SyncFlushCallback(int a);
-
-void DeleteFlushCallback(int a);
-
-void ShutFlushCallback(int a);
-
-void InitFlushCallback(int a);
-
-extern unsigned char __WUDHandlerStack[];
-extern void SyncHandler(void);
-int SyncHandler0(void *arg0, void *arg1);
-
-int WUDiTerminateDevice(void);
-
-extern void WUDiRemoveDevice(void *);
-int WUDiDeleteDevice(void);
-
-extern void DeleteAllHandler_80425478(void);
-int DeleteAllHandler0(void *arg0, void *arg1);
-
-extern void EnableStackHandler(void);
-int EnableStackHandler0(void *arg0, void *arg1);
-
-extern void InitHandler(void);
-int InitHandler0(void *arg0, void *arg1);
-
-extern unsigned int _readNand;
-extern int SCSetBtCmpDevInfoArray(void *);
-void ShutdownHandler(void);
-
-extern void ShutdownHandler(void);
-int ShutdownHandler0(void *arg0, void *arg1);
-
-void WUDRegisterAllocator(int a, int b);
-
-#pragma dont_inline on
-void WUDGetAllocatedMemSize(void);
-
-extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
-int WUDGetStatus(void);
-
-unsigned char WUDGetBufferStatus(void);
-
-#pragma global_optimizer off
-void WUDSetSniffMode(int channel, int size);
-#pragma global_optimizer reset
-int WUDSetSyncSimpleCallback(int value);
-
-extern char lbl_804D0D3C[];
-extern char lbl_804D09D4[];
-extern char lbl_804D09E4[];
-extern char lbl_804D0A08[];
-extern void StartSyncDevice(int, int, int, int);
-void WUDStartFastSyncSimple(void);
-
-extern const char lbl_804D0D70[];
-extern int _abortSync;
-extern void BTA_DmSearchCancel(void);
-#pragma global_optimizer off
-int WUDCancelSyncDevice(void);
-
-#pragma global_optimizer off
-int WUDStopSyncSimple(void);
-#pragma global_optimizer reset
-void *WUDSetHidRecvCallback(void *callback);
-
-void *WUDSetHidConnCallback(void *callback);
-
-void WUDSetVisibility(unsigned char a, unsigned char b);
-
-#pragma global_optimizer reset
-void reset_again_cb(void);
-
-extern void BTM_DeviceReset(unsigned int);
-extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
-extern void reset_again_cb(void);
-extern unsigned char patch_install[];
-extern unsigned char install_num;
-extern unsigned char patch_num;
-void install_patch_cb(int a);
-
-void* WUDiGetDevInfo(void* key);
-
-extern int __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(void*, void*);
-extern const char lbl_804D1074[];
-void* WUDiGetNewDevInfo(void);
-
-int WUDIsBusy(void);
-
-void CleanupCallback(int a);
-
-extern char lbl_804D14A8[];
-extern char lbl_804D14C4[];
-extern unsigned int _dev_handle_to_bda[];
-void WUDDeviceStatusCallback(unsigned int status);
-
-unsigned int _WUDGetDevAddr(unsigned int index);
-
-#pragma global_optimizer off
-int _WUDGetQueuedSize(signed char chan);
-
-extern unsigned short _dev_handle_notack_num[];
-int _WUDGetNotAckedSize(signed char chan);
-
-#pragma global_optimizer reset
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-unsigned char _WUDGetLinkNumber(void);
-
-#pragma global_optimizer off
-void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
-
-void bta_hh_co_open(void);
-
-void bta_hh_co_close(void);
-
-#pragma global_optimizer reset
-int bta_dm_co_get_compress_memory(void);
-
-void WUD_DEBUGPrint(const char *fmt, ...);
-
-extern unsigned char lbl_805526E8[];
-extern void fn_804293FC(int, void*, int);
-void fn_804293EC(int a);
-
-#pragma fp_contract off
-void fn_8042957C(int index, float x, float y);
-#pragma fp_contract reset
-void fn_8042960C(int i, float a, float b);
-
-extern unsigned char lbl_80552988[];
-void fn_80429628(int i, float a, float b);
-
-void fn_80429644(int i, float a, float b);
-
-void fn_80429660(int idx, float a, float b);
-
-#pragma fp_contract off
-void fn_804299E4(unsigned char *self, float *value, float target);
-#pragma fp_contract reset
-extern float lbl_805574C0;
-extern float kp_err_dist_min;
-extern float kp_dist_vv1;
-void fn_8042C2F8(void);
-
-#pragma fp_contract reset
-
-void fn_8042C398(int param_1);
-
-void fn_8042C3B4(int i);
-
-void fn_8042C6A8(int index, int result);
-
-int TPLGet(unsigned char* p, unsigned int idx);
-
-extern float lbl_805574C0, kp_err_dist_min, kp_dist_vv1;
-extern const float lbl_8055F7CC;
-extern const char lbl_80557520[];
-extern const char lbl_804D1B08[];
-extern const char lbl_80557520[8];
-int ARCInitHandle(unsigned int *data, unsigned int *archive);
-
-int ARCFastOpen(unsigned int *archive, int index, unsigned int *entry);
-
-int ARCGetStartAddrInMem(unsigned int* p);
-
-unsigned int ARCGetLength(const unsigned int *words);
-
-int ARCClose(void);
-
-int ARCChangeDir(unsigned char* p);
-
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-
-int ARCReadDir(int* p, int* out);
-
-int ARCCloseDir(void);
-
-int THPInit(void);
-
-void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, float a, float b, float c);
-
-void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
-
-extern char __vt__Q210homebutton18GroupAnmController[];
-void __ct__Q210homebutton18GroupAnmControllerFv(void **o);
-
-void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f);
-
-void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
-
-int isVisible__Q310homebutton3gui9ComponentFv(void);
-
-extern unsigned char* lbl_80557408;
-extern unsigned char lbl_804C9A9C[];
-unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n);
-
-void onMove__Q310homebutton3gui9ComponentFff(void);
-
-#pragma global_optimizer off
-void onEvent__Q310homebutton3gui7ManagerFUlUlPv(void *self);
-void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void);
-
-int getID__Q310homebutton3gui9ComponentFv(char* p);
-
-void setPointed__Q310homebutton3gui9ComponentFib(int param_1, int param_2, unsigned char param_3);
-
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb();
-extern void bta_dm_inq_cmpl_cb();
-void onPoint__Q310homebutton3gui9ComponentFv(void);
-
-void offPoint__Q310homebutton3gui9ComponentFv(void);
-
-void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag);
-
-#pragma optimize_for_size on
-void init__Q310homebutton3gui7ManagerFv(unsigned char *p);
-#pragma optimize_for_size reset
-void init__Q310homebutton3gui9ComponentFv(unsigned char *p);
-
-extern void *__nw__FUl(int);
-extern void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, char *obj);
-
-void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v);
-
-void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(unsigned char *p, void *obj);
-
-unsigned int getComponent__Q310homebutton3gui7ManagerFUl(unsigned char *p, int index);
-
-unsigned char isTriggerTarger__Q310homebutton3gui9ComponentFv(unsigned char* p);
-
-void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask, float *position);
-
-void calc__Q310homebutton3gui7ManagerFv(unsigned char* self);
-#pragma frame_pointer reset
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-void calc__Q310homebutton3gui9InterfaceFv(void);
-
-void draw__Q310homebutton3gui7ManagerFv(unsigned char *p);
-
-extern void bta_dm_discover_next_device(void);
-extern unsigned char lbl_804C90A0[];
-void draw__Q310homebutton3gui9InterfaceFv(void);
-
-void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg);
-#pragma global_optimizer reset
-#pragma optimize_for_size reset
-void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned char v);
-
-void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f);
-
-void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f);
-
-extern unsigned int suIDCounter__Q310homebutton3gui11PaneManager;
-void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void *self, unsigned char *arg);
-
-void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void **o, unsigned char *a);
-
-void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(int a, int b);
-
-extern char typeInfo__Q36nw4hbm3lyt4Pane[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void);
-
-extern unsigned int btm_esco_defaults[];
-void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(int **o, unsigned char *a);
-
-#pragma frame_pointer off
-unsigned int getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(unsigned char *self, unsigned int key);
-
-#pragma global_optimizer off
-void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg);
-#pragma global_optimizer reset
-
-int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p);
-
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void *);
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int *);
-int fn_804325FC(void *arg0);
-
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void* p);
-
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int* p);
-
-int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1);
-
-void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void);
-
-void create__Q310homebutton3gui9InterfaceFv(void);
-
-int update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void);
-
-void setDraggingButton__Q310homebutton3gui9ComponentFUl(void* self, int value);
-
-void onDrag__Q310homebutton3gui9ComponentFff(void);
-
-int getPane__Q310homebutton3gui13PaneComponentFv(char *p);
-
-#pragma global_optimizer off
-void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj);
-#pragma global_optimizer reset
-void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(int* p, int v);
-
-int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void);
-
-void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(void *self, void *arg);
-
-void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void);
-
-#pragma global_optimizer off
-unsigned char *__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk(unsigned char *self, int index, int value);
-#pragma global_optimizer reset
-void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p);
-
-void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p);
-
-void connect__Q210homebutton10ControllerFv(void *self);
-
-
-void disconnect__Q210homebutton10ControllerFv(void);
-
-void setSpeakerVol__Q210homebutton10ControllerFf(void* p, float f);
-
-void InitAxSound__10homebuttonFPCvPvUl(void *, int, int);
-void wpadConnectCallback__Q210homebutton10ControllerFll(void);
-void wpadExtensionCallback__Q210homebutton10ControllerFll(void);
-extern const float lbl_804959D8;
-void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
-long long OSGetTime(void);
-void playSound__Q210homebutton10ControllerFi(unsigned char *self, int value);
-
-extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
-extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-int isPlayingSoundId__Q210homebutton10ControllerCFi(int *self, int arg);
-
-void initSound__Q210homebutton10ControllerFv(unsigned char* p);
-
-extern int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-void isPlayReady__Q210homebutton10ControllerCFv(void *self);
-
-void getController__Q210homebutton10ControllerFv(void);
-
-void startMotor__Q210homebutton10ControllerFv(char *p);
-
-#pragma global_optimizer off
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *p);
-
-int getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(int *self, int arg);
-#pragma optimize_for_size reset
-
-#pragma global_optimizer reset
-void ControllerCallback__Q210homebutton10ControllerFll(int i, int status);
-
-int getBatteryFlag__Q210homebutton10ControllerCFv(int* p);
-
-void clrBatteryFlag__Q210homebutton10ControllerFv(int* p);
-
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-void ClearPcm__Q210homebutton9RemoteSpkFv(int *p);
-
-extern void UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-extern unsigned int OS_BUS_CLOCK;
-void Start__Q210homebutton9RemoteSpkFv(unsigned char *p, int arg);
-
-void Stop__Q210homebutton9RemoteSpkFv(unsigned char *p);
-
-extern void OSGetAlarmUserData(void);
-extern void SpeakerOnCallback__Q210homebutton9RemoteSpkFll(int, int);
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern void WPADControlSpeaker(void *, int, void (*)(void));
-void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i);
-
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *self, int index, int value);
-
-int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-
-extern char *lbl_80554198;
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern char __vt__Q210homebutton9RemoteSpk[];
-extern void OSSendMessage(void *, int, int);
-extern int ARCInitHandle(unsigned int *, unsigned int *);
-void fn_80433DB8(void);
-
-extern int BTM_IsDeviceUp(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-void AxSoundMain__10homebuttonFv(void);
-
-extern void HBMMIXSetSoundMode(void (*callback)(void));
-void SetSoundMode__10homebuttonFUl(void (*cb)(void));
-
-int MEMAllocFromAllocator(void *, int);
-int MEMAllocFromAllocator(void *p, int value);
-int HBMAllocMem__FUl(int value);
-
-void HBMInit(void);
-
-void HBMCalc(void *p);
-
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-void draw__Q210homebutton10HomeButtonFv(void);
-void HBMDraw(void);
-int getSelectBtnNum__Q210homebutton10HomeButtonFv();
-void HBMGetSelectBtnNum(void);
-
-extern void* setAdjustFlag__Q210homebutton10HomeButtonFi(void* self, void* id);
-void HBMSetAdjustFlag(void* arg0);
-
-void startBlackOut__Q210homebutton10HomeButtonFv(void);
-void HBMStartBlackOut(void);
-
-unsigned char HBMIsReassignedControllers(void);
-
-void HBMSetBlackOutColor(unsigned char a, unsigned char b, unsigned char c);
-
-void HBMCreateSound(void *self, int a, int b);
-
-void update_sound__Q210homebutton10HomeButtonFv();
-void HBMUpdateSound(void);
-
-void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag);
-
-void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(void* a);
-
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-
-void set_text__Q210homebutton10HomeButtonFv(unsigned char *p);
-
-void OSGetAlarmUserData(void);
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *);
-void fn_804382BC(void);
-
-extern void OSSetAlarmUserData(void *, int);
-extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
-extern void WPADStartFastSimpleSync(void);
-extern void WPADStopSimpleSync(void);
-#pragma opt_common_subs off
-void fn_804382E0(void *alarm, void *context);
-#pragma opt_common_subs reset
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void fn_804383AC(int a);
-
-int getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(unsigned char *p, const char *record);
-
-int getSelectBtnNum__Q210homebutton10HomeButtonFv(void* self);
-
-void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(void *, int, unsigned int *);
-void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(void **self, int unused, int event, unsigned int *flags);
-
-void setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(unsigned char* p, unsigned char a, unsigned char b, unsigned char c);
-
-void update_sound__Q210homebutton10HomeButtonFv(unsigned char* p);
-
-unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self);
-
-extern float lbl_80495D90[];
-extern unsigned char __vt__Q36nw4hbm3lyt18AnimTransformBasic[];
-#pragma global_optimizer off
-void __ct__Q36nw4hbm3lyt18AnimTransformBasicFv(unsigned char* p);
-
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-int *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(int *self, int flag);
-
-void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material(char *self, char *arg);
-
-#pragma global_optimizer reset
-void *fn_8043D68C(unsigned char *p, unsigned int key);
-
-int strcasecmp(const signed char *left, const signed char *right);
-int ARCChangeDir(unsigned char *p);
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-int ARCReadDir(int *p, int *out);
-int ARCCloseDir(void);
-extern unsigned char lbl_804D2FD0[];
-extern unsigned char lbl_804D2FD4[];
-int fn_8043D6C0(unsigned char *self, int id);
-
-void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(int *self);
-
-#pragma global_optimizer off
-int Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(char *self, unsigned int *handle, const char *name);
-#pragma global_optimizer reset
-extern void fn_8043D79C(void*, void*, int, int, int);
-void GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl(unsigned char* self, int a, int b, int c);
-
-extern int strcmp(const char *, const char *);
-int GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc(char *self, char *name);
-
-extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
-extern char __vt__Q36nw4hbm3lyt8Bounding[];
-void* __ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet(void** p);
-
-extern void __dt__Q36nw4hbm3lyt4PaneFv(void *p, int flag);
-extern void __dl__FPv(void *p);
-void *__dt__Q36nw4hbm3lyt8BoundingFv(void *p, int flag);
-
-extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
-extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
-void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(void ***self, char *other);
-
-void *__dt__Q36nw4hbm2ut5ColorFv(void *self, int deleting);
-
-extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv(void);
-
-char* nandGetHomeDir(void);
-
-extern void wcsncpy(unsigned short *, const unsigned short *, int);
-extern int wcscmp(const unsigned short *, const unsigned short *);
-extern unsigned short lbl_805572A4[];
-extern unsigned char lbl_805572A0[];
-void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
-
-#pragma pop
-// --- auto/text_8042C858.c
-typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
-typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
-    unsigned int unk4;
-    unsigned int unk8;
-    unsigned int unkC;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    float unk1C;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-} WUEntry_8042C858;
-extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
-extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+/*******************************************************************************
+**
+** Function         btm_sec_conn_req
+**
+** Description      This function is when the peer device is requesting
+**                  connection
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_conn_req (UINT8 *bda, UINT8 *dc)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev (bda);
+
+    /* Some device may request a connection before we are done with the HCI_Reset sequence */
+    if (btm_cb.devcb.state != BTM_DEV_STATE_READY)
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: connect request when device not ready");
+        btsnd_hcic_reject_conn (bda, HCI_ERR_HOST_REJECT_DEVICE);
+        return;
+    }
+
+    /* Security guys wants us not to allow connection from not paired devices */
+
+    /* Check if connection is allowed for only paired devices */
+    if (btm_cb.connect_only_paired)
+    {
+        if (!p_dev_rec || !(p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_AUTHED))
+        {
+            BTM_TRACE_EVENT0 ("Security Manager: connect request from non-paired device");
+            btsnd_hcic_reject_conn (bda, HCI_ERR_HOST_REJECT_DEVICE);
+            return;
+        }
+    }
+
+#if BTM_ALLOW_CONN_IF_NONDISCOVER == FALSE
+    /* If non-discoverable, only allow known devices to connect */
+    if (btm_cb.btm_inq_vars.discoverable_mode == BTM_NON_DISCOVERABLE)
+    {
+        if (!p_dev_rec)
+        {
+            BTM_TRACE_EVENT0 ("Security Manager: connect request from not paired device");
+            btsnd_hcic_reject_conn (bda, HCI_ERR_HOST_REJECT_DEVICE);
+            return;
+        }
+    }
+#endif
+
+    /* Host can be registered to verify comming BDA or DC */
+    if (btm_cb.p_conn_filter_cb)
+    {
+        if (!(* btm_cb.p_conn_filter_cb) (bda, dc))
+        {
+            BTM_TRACE_EVENT0 ("Security Manager: connect request did not pass filter");
+
+            /* incomming call did not pass connection filters.  Reject */
+            btsnd_hcic_reject_conn (bda, HCI_ERR_HOST_REJECT_DEVICE);
+            return;
+        }
+    }
+
+    if ((btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+        &&(btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+        &&(!memcmp (btm_cb.pairing_bda, bda, BD_ADDR_LEN)))
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: reject connect request from bonding device");
+
+        /* incoming connection from bonding device is rejected */
+        btm_cb.pairing_flags |= BTM_PAIR_FLAGS_REJECTED_CONNECT;
+        btsnd_hcic_reject_conn (bda, HCI_ERR_HOST_REJECT_DEVICE);
+        return;
+    }
+
+    /* Host is not interested or approved connection.  Save BDA and DC and */
+    /* pass request to L2CAP */
+    memcpy (btm_cb.connecting_bda, bda, BD_ADDR_LEN);
+    memcpy (btm_cb.connecting_dc,  dc,  DEV_CLASS_LEN);
+
+    if (l2c_link_hci_conn_req (bda))
+    {
+        if (!p_dev_rec)
+        {
+            /* accept the connection -> allocate a device record */
+            p_dev_rec = btm_sec_alloc_dev (bda);
+        }
+        if (p_dev_rec)
+        {
+            p_dev_rec->sm4 |= BTM_SM4_CONN_PEND;
+        }
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_bond_cancel_complete
+**
+** Description      This function is called to report bond cancel complete
+**                  event.
+**
+** Returns          void
+**
+*******************************************************************************/
+static void btm_sec_bond_cancel_complete (void)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    if ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_DISC_WHEN_DONE) ||
+        (BTM_PAIR_STATE_WAIT_LOCAL_PIN == btm_cb.pairing_state &&
+         BTM_PAIR_FLAGS_WE_STARTED_DD & btm_cb.pairing_flags))
+    {
+        /* for dedicated bonding in legacy mode, authentication happens at "link level"
+         * btm_sec_connected is called with failed status.
+         * In theory, the code that handles is_pairing_device/TRUE should clean out security related code.
+         * However, this function may clean out the security related flags and btm_sec_connected would not know
+         * this function also needs to do proper clean up.
+         */
+        if ((p_dev_rec = btm_find_dev (btm_cb.pairing_bda)) != NULL)
+            p_dev_rec->security_required = BTM_SEC_NONE;
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+
+        /* Notify application that the cancel succeeded */
+        if (btm_cb.api.p_bond_cancel_cmpl_callback)
+            btm_cb.api.p_bond_cancel_cmpl_callback(BTM_SUCCESS);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_create_conn_cancel_complete
+**
+** Description      This function is called when the command complete message
+**                  is received from the HCI for the create connection cancel
+**                  command.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_create_conn_cancel_complete (UINT8 *p)
+{
+    UINT8       status;
+
+    STREAM_TO_UINT8 (status, p);
+    BTM_TRACE_EVENT2 ("btm_create_conn_cancel_complete(): in State: %s  status:%d",
+                      btm_pair_state_descr(btm_cb.pairing_state), status);
+
+    /* if the create conn cancel cmd was issued by the bond cancel,
+    ** the application needs to be notified that bond cancel succeeded
+    */
+    switch (status)
+    {
+        case HCI_SUCCESS:
+            btm_sec_bond_cancel_complete();
+            break;
+        case HCI_ERR_CONNECTION_EXISTS:
+        case HCI_ERR_NO_CONNECTION:
+        default:
+            /* Notify application of the error */
+            if (btm_cb.api.p_bond_cancel_cmpl_callback)
+                btm_cb.api.p_bond_cancel_cmpl_callback(BTM_ERR_PROCESSING);
+            break;
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_check_pending_reqs
+**
+** Description      This function is called at the end of the security procedure
+**                  to let L2CAP and RFCOMM know to re-submit any pending requests
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_check_pending_reqs (void)
+{
+    tBTM_SEC_QUEUE_ENTRY    *p_e;
+    BUFFER_Q                bq;
+
+    if (btm_cb.pairing_state == BTM_PAIR_STATE_IDLE)
+    {
+        /* First, resubmit L2CAP requests */
+        if (btm_cb.sec_req_pending)
+        {
+            btm_cb.sec_req_pending = FALSE;
+            l2cu_resubmit_pending_sec_req (NULL);
+        }
+
+        /* Now, re-submit anything in the mux queue */
+        bq = btm_cb.sec_pending_q;
+
+        GKI_init_q (&btm_cb.sec_pending_q);
+
+        while ((p_e = (tBTM_SEC_QUEUE_ENTRY *)GKI_dequeue (&bq)) != NULL)
+        {
+            /* Check that the ACL is still up before starting security procedures */
+            if (btm_bda_to_acl(p_e->bd_addr) != NULL)
+            {
+                BTM_TRACE_EVENT4 ("btm_sec_check_pending_reqs() submitting  PSM: 0x%04x  Is_Orig: %u  mx_proto_id: %u  mx_chan_id: %u",
+                                  p_e->psm, p_e->is_orig, p_e->mx_proto_id, p_e->mx_chan_id);
+
+                btm_sec_mx_access_request (p_e->bd_addr, p_e->psm, p_e->is_orig,
+                                           p_e->mx_proto_id, p_e->mx_chan_id,
+                                           p_e->p_callback, p_e->p_ref_data);
+            }
+
+            GKI_freebuf (p_e);
+        }
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_init
+**
+** Description      This function is on the SEC startup
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_init (UINT8 sec_mode)
+{
+#if 0  /* cleared in btm_init; put back in if calling from anywhere else! */
+    int i;
+
+    memset (btm_cb.sec_serv_rec, 0, sizeof (btm_cb.sec_serv_rec));
+    memset (btm_cb.sec_dev_rec, 0, sizeof (btm_cb.sec_dev_rec));
+    memset (&btm_cb.pairing_tle, 0, sizeof(TIMER_LIST_ENT));
+
+#endif
+    btm_cb.security_mode = sec_mode;
+    memset (btm_cb.pairing_bda, 0xff, BD_ADDR_LEN);
+    btm_cb.max_collision_delay = BTM_SEC_MAX_COLLISION_DELAY;
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_device_down
+**
+** Description      This function should be called when device is disabled or
+**                  turned off
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_device_down (void)
+{
+    BTM_TRACE_EVENT1 ("btm_sec_device_down()  State: %s", btm_pair_state_descr(btm_cb.pairing_state));
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_dev_reset
+**
+** Description      This function should be called after device reset
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_dev_reset (void)
+{
+#if (BTM_PRE_LISBON_INCLUDED == TRUE)
+    if (btm_cb.security_mode == BTM_SEC_MODE_LINK)
+    {
+        btsnd_hcic_write_auth_enable (TRUE);
+        btsnd_hcic_write_encr_mode (HCI_ENCRYPT_MODE_POINT_TO_POINT);
+    }
+#endif
+#if (BTM_PRE_LISBON_INCLUDED == TRUE)
+    else
+#endif
+        /* this function is only called from btm_read_local_features_complete()
+         * right now. */
+        if (HCI_SIMPLE_PAIRING_SUPPORTED(btm_cb.devcb.local_features))
+    {
+        btsnd_hcic_write_simple_pairing_mode(HCI_SP_MODE_ENABLED);
+#if BLE_INCLUDED == TRUE
+        btsnd_hcic_set_event_mask(LOCAL_BR_EDR_CONTROLLER_ID,
+                                  (UINT8 *)HCI_DUMO_EVENT_MASK_EXT);
+#else
+        btsnd_hcic_set_event_mask(LOCAL_BR_EDR_CONTROLLER_ID,
+                                  (UINT8 *)HCI_LISBON_EVENT_MASK_EXT);
+#endif
+        /* set the default IO capabilities */
+        btm_cb.devcb.loc_io_caps = BTM_LOCAL_IO_CAPS;
+        /* add mx service to use no security */
+#if (RFCOMM_INCLUDED == TRUE)
+        BTM_SetSecurityLevel(FALSE, "RFC_MUX", BTM_SEC_SERVICE_RFC_MUX,
+                             BTM_SEC_NONE, BT_PSM_RFCOMM, BTM_SEC_PROTO_RFCOMM, 0);
+#endif
+    }
+    else
+    {
+        btm_cb.security_mode = BTM_SEC_MODE_SERVICE;
+    }
+
+    BTM_TRACE_DEBUG1 ("btm_sec_dev_reset sec mode: %d", btm_cb.security_mode);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_abort_access_req
+**
+** Description      This function is called by the L2CAP or RFCOMM to abort
+**                  the pending operation.
+**
+** Parameters:      bd_addr       - Address of the peer device
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_abort_access_req (BD_ADDR bd_addr)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev (bd_addr);
+
+    if (!p_dev_rec)
+        return;
+
+    if (btm_cb.api.p_abort_callback)
+        (*btm_cb.api.p_abort_callback)(bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name);
+
+    if ((p_dev_rec->sec_state != BTM_SEC_STATE_AUTHORIZING)
+        && (p_dev_rec->sec_state != BTM_SEC_STATE_AUTHENTICATING))
+        return;
+
+    p_dev_rec->sec_state  = BTM_SEC_STATE_IDLE;
+    p_dev_rec->p_callback = NULL;
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_dd_create_conn
+**
+** Description      This function is called to create the ACL connection for
+**                  the dedicated boding process
+**
+** Returns          void
+**
+*******************************************************************************/
+static tBTM_STATUS btm_sec_dd_create_conn (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    tL2C_LCB         *p_lcb;
+
+    /* Make sure an L2cap link control block is available */
+    if ((p_lcb = l2cu_allocate_lcb (p_dev_rec->bd_addr, TRUE)) == NULL)
+    {
+        BTM_TRACE_WARNING6 ("Security Manager: failed allocate LCB [%02x%02x%02x%02x%02x%02x]",
+                            p_dev_rec->bd_addr[0], p_dev_rec->bd_addr[1], p_dev_rec->bd_addr[2],
+                            p_dev_rec->bd_addr[3], p_dev_rec->bd_addr[4], p_dev_rec->bd_addr[5]);
+
+        return(BTM_NO_RESOURCES);
+    }
+
+    /* set up the control block to indicated dedicated bonding */
+    btm_cb.pairing_flags |= BTM_PAIR_FLAGS_DISC_WHEN_DONE;
+
+    if (l2cu_create_conn(p_lcb) == FALSE)
+    {
+        BTM_TRACE_WARNING6 ("Security Manager: failed create  [%02x%02x%02x%02x%02x%02x]",
+                            p_dev_rec->bd_addr[0], p_dev_rec->bd_addr[1], p_dev_rec->bd_addr[2],
+                            p_dev_rec->bd_addr[3], p_dev_rec->bd_addr[4], p_dev_rec->bd_addr[5]);
+
+        l2cu_release_lcb(p_lcb);
+        return(BTM_NO_RESOURCES);
+    }
+
+#if (defined(BTM_BUSY_LEVEL_CHANGE_INCLUDED) && BTM_BUSY_LEVEL_CHANGE_INCLUDED == TRUE)
+    btm_acl_update_busy_level (BTM_BLI_PAGE_EVT);
+#endif
+
+    BTM_TRACE_DEBUG6 ("Security Manager: btm_sec_dd_create_conn [%02x%02x%02x%02x%02x%02x]",
+                      p_dev_rec->bd_addr[0], p_dev_rec->bd_addr[1], p_dev_rec->bd_addr[2],
+                      p_dev_rec->bd_addr[3], p_dev_rec->bd_addr[4], p_dev_rec->bd_addr[5]);
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_PIN_REQ);
+
+    return(BTM_CMD_STARTED);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_rmt_name_request_complete
+**
+** Description      This function is called when remote name was obtained from
+**                  the peer device
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_rmt_name_request_complete (UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8 status)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    int              i;
+    DEV_CLASS        dev_class;
+    UINT8            old_sec_state;
+
+    BTM_TRACE_EVENT0 ("btm_sec_rmt_name_request_complete");
+    if (((p_bd_addr == NULL) && !BTM_ACL_IS_CONNECTED(btm_cb.connecting_bda))
+        || ((p_bd_addr != NULL) && !BTM_ACL_IS_CONNECTED(p_bd_addr)))
+    {
+        btm_acl_resubmit_page();
+    }
+
+    /* If remote name request failed, p_bd_addr is null and we need to search */
+    /* based on state assuming that we are doing 1 at a time */
+    if (p_bd_addr)
+        p_dev_rec = btm_find_dev (p_bd_addr);
+    else
+    {
+        p_dev_rec = &btm_cb.sec_dev_rec[0];
+
+        for (i = 0; i < BTM_SEC_MAX_DEVICE_RECORDS; i++, p_dev_rec++)
+        {
+            if ((p_dev_rec->sec_flags & BTM_SEC_IN_USE)
+                && (p_dev_rec->sec_state == BTM_SEC_STATE_GETTING_NAME))
+            {
+                p_bd_addr = p_dev_rec->bd_addr;
+                break;
+            }
+        }
+
+        if (i == BTM_SEC_MAX_DEVICE_RECORDS)
+            p_dev_rec = NULL;
+    }
+
+
+    /* Commenting out trace due to obf/compilation problems.
+    */
+#if (BT_USE_TRACES == TRUE)
+    if (!p_bd_name)
+        p_bd_name = (UINT8 *)"";
+
+    if (p_dev_rec)
+    {
+        BTM_TRACE_EVENT5 ("Security Manager: rmt_name_complete PairState: %s  RemName: %s  status: %d State:%d  p_dev_rec: 0x%08x ",
+                          btm_pair_state_descr (btm_cb.pairing_state), p_bd_name,
+                          status, p_dev_rec->sec_state, p_dev_rec);
+    }
+    else
+    {
+        BTM_TRACE_EVENT3 ("Security Manager: rmt_name_complete PairState: %s  RemName: %s  status: %d",
+                          btm_pair_state_descr (btm_cb.pairing_state), p_bd_name,
+                          status);
+    }
+#endif
+
+    if (p_dev_rec)
+    {
+        old_sec_state = p_dev_rec->sec_state;
+        if (status == HCI_SUCCESS)
+        {
+            BCM_STRNCPY_S ((char *)p_dev_rec->sec_bd_name, sizeof (p_dev_rec->sec_bd_name), (char *)p_bd_name, BTM_MAX_REM_BD_NAME_LEN);
+            p_dev_rec->sec_flags |= BTM_SEC_NAME_KNOWN;
+            BTM_TRACE_EVENT1 ("setting BTM_SEC_NAME_KNOWN sec_flags:0x%x", p_dev_rec->sec_flags);
+        }
+        else
+        {
+            /* Notify all clients waiting for name to be resolved even if it failed so clients can continue */
+            p_dev_rec->sec_bd_name[0] = 0;
+        }
+
+        if (p_dev_rec->sec_state == BTM_SEC_STATE_GETTING_NAME)
+            p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+        /* Notify all clients waiting for name to be resolved */
+        for (i = 0;i < BTM_SEC_MAX_RMT_NAME_CALLBACKS; i++)
+        {
+            if (btm_cb.p_rmt_name_callback[i])
+                (*btm_cb.p_rmt_name_callback[i])(p_bd_addr, p_dev_rec->dev_class,
+                                                 p_dev_rec->sec_bd_name);
+        }
+    }
+    else
+    {
+        dev_class[0] = 0;
+        dev_class[1] = 0;
+        dev_class[2] = 0;
+
+        /* Notify all clients waiting for name to be resolved even if not found so clients can continue */
+        for (i = 0;i < BTM_SEC_MAX_RMT_NAME_CALLBACKS; i++)
+        {
+            if (btm_cb.p_rmt_name_callback[i])
+                (*btm_cb.p_rmt_name_callback[i])(p_bd_addr, dev_class, (UINT8 *)"");
+        }
+
+        return;
+    }
+
+    /* If we were delaying asking UI for a PIN because name was not resolved, ask now */
+    if ( (btm_cb.pairing_state == BTM_PAIR_STATE_WAIT_LOCAL_PIN) && p_bd_addr
+         &&  (memcmp (btm_cb.pairing_bda, p_bd_addr, BD_ADDR_LEN) == 0) )
+    {
+        BTM_TRACE_EVENT2 ("btm_sec_rmt_name_request_complete() delayed pin now being requested flags:0x%x, (p_pin_callback=0x%p)", btm_cb.pairing_flags, btm_cb.api.p_pin_callback);
+
+        if (((btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD) == 0) &&
+            ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_PIN_REQD) == 0) &&
+            btm_cb.api.p_pin_callback)
+        {
+            BTM_TRACE_EVENT0 ("btm_sec_rmt_name_request_complete() calling pin_callback");
+            btm_cb.pairing_flags |= BTM_PAIR_FLAGS_PIN_REQD;
+            (*btm_cb.api.p_pin_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class, p_bd_name);
+        }
+
+        /* Set the same state again to force the timer to be restarted */
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_LOCAL_PIN);
+        return;
+    }
+
+    /* Check if we were delaying bonding because name was not resolved */
+    if ( btm_cb.pairing_state == BTM_PAIR_STATE_GET_REM_NAME)
+    {
+        if (p_bd_addr && memcmp (btm_cb.pairing_bda, p_bd_addr, BD_ADDR_LEN) == 0)
+        {
+            BTM_TRACE_EVENT2 ("btm_sec_rmt_name_request_complete() continue bonding sm4: 0x%04x, status:0x%x", p_dev_rec->sm4, status);
+            if (status != HCI_SUCCESS)
+            {
+                btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+
+                (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,  p_dev_rec->dev_class,
+                                                        p_dev_rec->sec_bd_name, status);
+                return;
+            }
+
+            /* if peer is very old legacy devices, HCI_RMT_HOST_SUP_FEAT_NOTIFY_EVT is not reported */
+            if (BTM_SEC_IS_SM4_UNKNOWN(p_dev_rec->sm4))
+            {
+                /* set the KNOWN flag only if BTM_PAIR_FLAGS_REJECTED_CONNECT is not set.
+                 * If it is set, there may be a race condition */
+				BTM_TRACE_EVENT1 ("btm_sec_rmt_name_request_complete  IS_SM4_UNKNOWN Flags:0x%04x", btm_cb.pairing_flags);
+                if ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_REJECTED_CONNECT) == 0)
+                {
+                    p_dev_rec->sm4 |= BTM_SM4_KNOWN;
+                }
+            }
+
+            /* BT 2.1 or carkit, bring up the connection to force the peer to request PIN.
+            ** Else prefetch (btm_sec_check_prefetch_pin will do the prefetching if needed)
+            */
+            if ((p_dev_rec->sm4 != BTM_SM4_KNOWN) || !btm_sec_check_prefetch_pin(p_dev_rec))
+            {
+                /* if we rejected incoming connection request, we have to wait HCI_Connection_Complete event */
+                /*  before originating  */
+                if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_REJECTED_CONNECT)
+                {
+                    BTM_TRACE_WARNING0 ("btm_sec_rmt_name_request_complete: waiting HCI_Connection_Complete after rejecting connection");
+                }
+                /* Both we and the peer are 2.1 - continue to create connection */
+                else if (btm_sec_dd_create_conn(p_dev_rec) != BTM_CMD_STARTED)
+                {
+                    BTM_TRACE_WARNING0 ("btm_sec_rmt_name_request_complete: failed to start connection");
+
+                    btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+
+                    (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,  p_dev_rec->dev_class,
+                                                            p_dev_rec->sec_bd_name, HCI_ERR_MEMORY_FULL);
+                }
+            }
+            return;
+        }
+        else
+        {
+            BTM_TRACE_WARNING0 ("btm_sec_rmt_name_request_complete: wrong BDA, retry with pairing BDA");
+
+            BTM_ReadRemoteDeviceName (btm_cb.pairing_bda, NULL);
+            return;
+        }
+    }
+
+    /* check if we were delaying link_key_callback because name was not resolved */
+    if (p_dev_rec->link_key_not_sent)
+    {
+        /* If HCI connection complete has not arrived, wait for it */
+        if (p_dev_rec->hci_handle == BTM_SEC_INVALID_HANDLE)
+            return;
+
+        p_dev_rec->link_key_not_sent = FALSE;
+        btm_send_link_key_notif(p_dev_rec);
+
+        /* If its not us who perform authentication, we should tell stackserver */
+        /* that some authentication has been completed                          */
+        /* This is required when different entities receive link notification and auth complete */
+        if (!(p_dev_rec->security_required & BTM_SEC_OUT_AUTHENTICATE))
+        {
+            if (btm_cb.api.p_auth_complete_callback)
+                (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                        p_dev_rec->dev_class,
+                                                        p_dev_rec->sec_bd_name, HCI_SUCCESS);
+
+        }
+    }
+
+    /* If this is a bonding procedure can disconnect the link now */
+    if ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+        && (p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))
+    {
+        BTM_TRACE_WARNING0 ("btm_sec_rmt_name_request_complete (none/ce)");
+        p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHENTICATE);
+        l2cu_start_post_bond_timer(p_dev_rec->hci_handle);
+        return;
+    }
+
+    if (old_sec_state != BTM_SEC_STATE_GETTING_NAME)
+        return;
+
+    /* If get name failed, notify the waiting layer */
+    if (status != HCI_SUCCESS)
+    {
+        btm_sec_dev_rec_cback_event  (p_dev_rec, BTM_ERR_PROCESSING);
+        return;
+    }
+
+    if (p_dev_rec->sm4 & BTM_SM4_REQ_PEND)
+    {
+        BTM_TRACE_EVENT0 ("waiting for remote features!!");
+        return;
+    }
+
+    /* Remote Name succeeded, execute the next security procedure, if any */
+    status = (UINT8)btm_sec_execute_procedure (p_dev_rec);
+
+    /* If result is pending reply from the user or from the device is pending */
+    if (status == BTM_CMD_STARTED)
+        return;
+
+    /* There is no next procedure or start of procedure failed, notify the waiting layer */
+    btm_sec_dev_rec_cback_event  (p_dev_rec, status);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_rmt_host_support_feat_evt
+**
+** Description      This function is called when the
+**                  HCI_RMT_HOST_SUP_FEAT_NOTIFY_EVT is received
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_rmt_host_support_feat_evt (UINT8 *p)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    BD_ADDR         bd_addr;        /* peer address */
+    BD_FEATURES     features;
+
+    STREAM_TO_BDADDR (bd_addr, p);
+    p_dev_rec = btm_find_or_alloc_dev (bd_addr);
+
+    BTM_TRACE_EVENT2 ("btm_sec_rmt_host_support_feat_evt  sm4: 0x%x  p[0]: 0x%x", p_dev_rec->sm4, p[0]);
+
+    if (BTM_SEC_IS_SM4_UNKNOWN(p_dev_rec->sm4))
+    {
+        p_dev_rec->sm4 = BTM_SM4_KNOWN;
+        STREAM_TO_ARRAY(features, p, BD_FEATURES_LEN);
+        if (HCI_SSP_HOST_SUPPORTED(features))
+        {
+            p_dev_rec->sm4 = BTM_SM4_TRUE;
+        }
+        BTM_TRACE_EVENT2 ("btm_sec_rmt_host_support_feat_evt sm4: 0x%x features[0]: 0x%x", p_dev_rec->sm4, features[0]);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_io_capabilities_req
+**
+** Description      This function is called when LM request for the IO
+**                  capability of the local device and
+**                  if the OOB data is present for the device in the event
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_io_capabilities_req (UINT8 *p)
+{
+    tBTM_SP_IO_REQ  evt_data;
+    UINT8           err_code = 0;
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    BOOLEAN         is_orig = TRUE;
+    UINT8           callback_rc = BTM_SUCCESS;
+
+    STREAM_TO_BDADDR (evt_data.bd_addr, p);
+
+    /* setup the default response according to compile options */
+    /* assume that the local IO capability does not change
+     * loc_io_caps is initialized with the default value */
+    evt_data.io_cap = btm_cb.devcb.loc_io_caps;
+    evt_data.oob_data = BTM_OOB_NONE;
+    evt_data.auth_req = BTM_DEFAULT_AUTH_REQ;
+
+    BTM_TRACE_EVENT1 ("btm_io_capabilities_req() State: %s", btm_pair_state_descr(btm_cb.pairing_state));
+
+    p_dev_rec = btm_find_or_alloc_dev (evt_data.bd_addr);
+    p_dev_rec->sm4 |= BTM_SM4_TRUE;
+
+    BTM_TRACE_EVENT3 ("btm_io_capabilities_req() State: %s  Flags: 0x%04x  p_cur_service: 0x%08x",
+                      btm_pair_state_descr(btm_cb.pairing_state), btm_cb.pairing_flags, p_dev_rec->p_cur_service);
+
+    if (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+    {
+        if (btm_cb.pairing_state == BTM_PAIR_STATE_INCOMING_SSP)
+        {
+            /* received IO capability response already-> not the originator of SSP */
+            is_orig = FALSE;
+
+            if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_PEER_STARTED_DD)
+                evt_data.auth_req = BTM_DEFAULT_DD_AUTH_REQ;
+        }
+        /* security is already in progress */
+        else if (btm_cb.pairing_state == BTM_PAIR_STATE_WAIT_PIN_REQ)
+        {
+/* coverity[uninit_use_in_call]
+Event uninit_use_in_call: Using uninitialized element of array "evt_data.bd_addr" in call to function "memcmp"
+False-positive: evt_data.bd_addr is set at the beginning with:     STREAM_TO_BDADDR (evt_data.bd_addr, p);
+*/
+            if (memcmp (evt_data.bd_addr, btm_cb.pairing_bda, BD_ADDR_LEN))
+            {
+                /* and it's not the device in bonding -> reject it */
+                err_code = HCI_ERR_HOST_BUSY_PAIRING;
+            }
+            else
+            {
+                /* local device initiated dedicated bonding */
+                evt_data.auth_req = BTM_DEFAULT_DD_AUTH_REQ;
+            }
+        }
+        else
+        {
+            err_code = HCI_ERR_HOST_BUSY_PAIRING;
+        }
+    }
+
+    /* paring is not allowed */
+    if (btm_cb.pairing_disabled)
+        err_code = HCI_ERR_PAIRING_NOT_ALLOWED;
+
+    if (err_code != 0)
+    {
+/* coverity[uninit_use_in_call]
+Event uninit_use_in_call: Using uninitialized element of array "evt_data.bd_addr" in call to function "memcmp"
+False-positive: evt_data.bd_addr is set at the beginning with:     STREAM_TO_BDADDR (evt_data.bd_addr, p);
+*/
+        btsnd_hcic_io_cap_req_neg_reply(evt_data.bd_addr, err_code);
+        return;
+    }
+
+    evt_data.is_orig = is_orig;
+
+    if (is_orig)
+    {
+        /* local device initiated the pairing non-bonding -> use p_cur_service */
+        if (!(btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD) &&
+            p_dev_rec->p_cur_service &&
+            (p_dev_rec->p_cur_service->security_flags & BTM_SEC_OUT_AUTHENTICATE))
+        {
+            evt_data.auth_req = (p_dev_rec->p_cur_service->security_flags & BTM_SEC_OUT_MITM) ? BTM_AUTH_SP_YES : BTM_AUTH_SP_NO;
+        }
+    }
+
+    /* Notify L2CAP to increase timeout */
+    l2c_pin_code_request (evt_data.bd_addr);
+
+    memcpy (btm_cb.pairing_bda, evt_data.bd_addr, BD_ADDR_LEN);
+
+/* coverity[uninit_use_in_call]
+Event uninit_use_in_call: Using uninitialized element of array "evt_data.bd_addr" in call to function "memcmp"
+False-positive: False-positive: evt_data.bd_addr is set at the beginning with:     STREAM_TO_BDADDR (evt_data.bd_addr, p);
+*/
+    if (!memcmp (evt_data.bd_addr, btm_cb.connecting_bda, BD_ADDR_LEN))
+        memcpy (p_dev_rec->dev_class, btm_cb.connecting_dc, DEV_CLASS_LEN);
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_LOCAL_IOCAPS);
+
+    callback_rc = BTM_SUCCESS;
+    if (p_dev_rec->sm4 & BTM_SM4_UPGRADE)
+    {
+        p_dev_rec->sm4 &= ~BTM_SM4_UPGRADE;
+
+        /* link key upgrade: always use SPGB_YES - assuming we want to save the link key */
+        evt_data.auth_req = BTM_AUTH_SPGB_YES;
+    }
+    else if (btm_cb.api.p_sp_callback)
+    {
+        /* the callback function implementation may change the IO capability... */
+        callback_rc = (*btm_cb.api.p_sp_callback) (BTM_SP_IO_REQ_EVT, (tBTM_SP_EVT_DATA *)&evt_data);
+    }
+
+#if BTM_OOB_INCLUDED == TRUE
+    if ((callback_rc == BTM_SUCCESS) || (BTM_OOB_UNKNOWN != evt_data.oob_data))
+#else
+    if (callback_rc == BTM_SUCCESS)
+#endif
+    {
+        if ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD))
+        {
+            evt_data.auth_req = (BTM_AUTH_DD_BOND | (evt_data.auth_req & BTM_AUTH_YN_BIT));
+        }
+
+        /* if the user does not indicate "reply later" by setting the oob_data to unknown
+         * send the response right now. Save the current IO capability in the control block */
+        btm_cb.devcb.loc_auth_req   = evt_data.auth_req;
+        btm_cb.devcb.loc_io_caps    = evt_data.io_cap;
+
+        BTM_TRACE_EVENT4 ("btm_io_capabilities_req: State: %s  IO_CAP:%d oob_data:%d auth_req:%d",
+                          btm_pair_state_descr(btm_cb.pairing_state), evt_data.io_cap,
+                          evt_data.oob_data, evt_data.auth_req);
+
+        btsnd_hcic_io_cap_req_reply(evt_data.bd_addr, evt_data.io_cap,
+                                    evt_data.oob_data, evt_data.auth_req);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_io_capabilities_rsp
+**
+** Description      This function is called when the IO capability of the
+**                  specified device is received
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_io_capabilities_rsp (UINT8 *p)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    tBTM_SP_IO_RSP evt_data;
+
+    STREAM_TO_BDADDR (evt_data.bd_addr, p);
+    STREAM_TO_UINT8 (evt_data.io_cap, p);
+    STREAM_TO_UINT8 (evt_data.oob_data, p);
+    STREAM_TO_UINT8 (evt_data.auth_req, p);
+
+    /* Allocate a new device record or reuse the oldest one */
+    p_dev_rec = btm_find_or_alloc_dev (evt_data.bd_addr);
+
+    /* If no security is in progress, this indicates incoming security */
+    if (btm_cb.pairing_state == BTM_PAIR_STATE_IDLE)
+    {
+        memcpy (btm_cb.pairing_bda, evt_data.bd_addr, BD_ADDR_LEN);
+
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_INCOMING_SSP);
+
+        /* Make sure we reset the trusted mask to help against attacks */
+        BTM_SEC_CLR_TRUSTED_DEVICE(p_dev_rec->trusted_mask);
+
+        /* work around for FW bug */
+        btm_inq_stop_on_ssp();
+    }
+
+    /* Notify L2CAP to increase timeout */
+    l2c_pin_code_request (evt_data.bd_addr);
+
+    /* We must have a device record here.
+     * Use the connecting device's CoD for the connection */
+/* coverity[uninit_use_in_call]
+Event uninit_use_in_call: Using uninitialized element of array "evt_data.bd_addr" in call to function "memcmp"
+FALSE-POSITIVE error from Coverity test-tool. evt_data.bd_addr is set at the beginning with:     STREAM_TO_BDADDR (evt_data.bd_addr, p);
+*/
+    if (!memcmp (evt_data.bd_addr, btm_cb.connecting_bda, BD_ADDR_LEN))
+        memcpy (p_dev_rec->dev_class, btm_cb.connecting_dc, DEV_CLASS_LEN);
+
+    /* peer sets dedicated bonding bit and we did not initiate dedicated bonding */
+    if (btm_cb.pairing_state == BTM_PAIR_STATE_INCOMING_SSP /* peer initiated bonding */
+        && (evt_data.auth_req & BTM_AUTH_DD_BOND) )            /* and dedicated bonding bit is set */
+    {
+        btm_cb.pairing_flags |= BTM_PAIR_FLAGS_PEER_STARTED_DD;
+    }
+
+    /* save the IO capability in the device record */
+    p_dev_rec->rmt_io_caps  = evt_data.io_cap;
+    p_dev_rec->rmt_auth_req = evt_data.auth_req;
+
+    if (btm_cb.api.p_sp_callback)
+        (*btm_cb.api.p_sp_callback) (BTM_SP_IO_RSP_EVT, (tBTM_SP_EVT_DATA *)&evt_data);
+}
+
+/*******************************************************************************
+**
+** Function         btm_proc_sp_req_evt
+**
+** Description      This function is called to process/report
+**                  HCI_USER_CONFIRMATION_REQUEST_EVT
+**                  or HCI_USER_PASSKEY_REQUEST_EVT
+**                  or HCI_USER_PASSKEY_NOTIFY_EVT
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_proc_sp_req_evt (tBTM_SP_EVT event, UINT8 *p)
+{
+    tBTM_STATUS status = BTM_ERR_PROCESSING;
+    tBTM_SP_EVT_DATA evt_data;
+    UINT8               *p_bda = evt_data.cfm_req.bd_addr;
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    /* All events start with bd_addr */
+    STREAM_TO_BDADDR (p_bda, p);
+
+    BTM_TRACE_EVENT4 ("btm_proc_sp_req_evt() BDA: %08x%04x event: 0x%x, State: %s",
+                      (p_bda[0]<<24) + (p_bda[1]<<16) + (p_bda[2]<<8) + p_bda[3], (p_bda[4] << 8) + p_bda[5],
+                      event, btm_pair_state_descr(btm_cb.pairing_state));
+
+    if ( ((p_dev_rec = btm_find_dev (p_bda)) != NULL)
+         &&  (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+         &&  (memcmp (btm_cb.pairing_bda, p_bda, BD_ADDR_LEN) == 0) )
+    {
+        memcpy (evt_data.cfm_req.bd_addr, p_dev_rec->bd_addr, BD_ADDR_LEN);
+        memcpy (evt_data.cfm_req.dev_class, p_dev_rec->dev_class, DEV_CLASS_LEN);
+
+        BCM_STRNCPY_S ((char *)evt_data.cfm_req.bd_name, sizeof(evt_data.cfm_req.bd_name), (char *)p_dev_rec->sec_bd_name, BTM_MAX_REM_BD_NAME_LEN);
+
+        switch (event)
+        {
+            case BTM_SP_CFM_REQ_EVT:
+                /* Numeric confirmation. Need user to conf the passkey */
+                btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_NUMERIC_CONFIRM);
+
+                /* The device record must be allocated in the "IO cap exchange" step */
+                STREAM_TO_UINT32 (evt_data.cfm_req.num_val, p);
+
+                evt_data.cfm_req.just_works = TRUE;
+
+                /* process user confirm req in association with the auth_req param */
+#if (BTM_LOCAL_IO_CAPS == BTM_IO_CAP_IO)
+                if ( (p_dev_rec->rmt_io_caps == BTM_IO_CAP_IO)
+                     &&  (btm_cb.devcb.loc_io_caps == BTM_IO_CAP_IO)
+                     &&  ((p_dev_rec->rmt_auth_req & BTM_AUTH_SP_YES) || (btm_cb.devcb.loc_auth_req & BTM_AUTH_SP_YES)) )
+                {
+                    /* Both devices are DisplayYesNo and one or both devices want to authenticate
+                       -> use authenticated link key */
+                    evt_data.cfm_req.just_works = FALSE;
+                }
+#endif
+                BTM_TRACE_DEBUG5 ("btm_proc_sp_req_evt()  just_works:%d, io loc:%d, rmt:%d, auth loc:%d, rmt:%d",
+                                  evt_data.cfm_req.just_works, btm_cb.devcb.loc_io_caps, p_dev_rec->rmt_io_caps,
+                                  btm_cb.devcb.loc_auth_req, p_dev_rec->rmt_auth_req);
+
+                evt_data.cfm_req.loc_auth_req   = btm_cb.devcb.loc_auth_req;
+                evt_data.cfm_req.rmt_auth_req   = p_dev_rec->rmt_auth_req;
+                evt_data.cfm_req.loc_io_caps    = btm_cb.devcb.loc_io_caps;
+                evt_data.cfm_req.rmt_io_caps    = p_dev_rec->rmt_io_caps;
+                break;
+
+            case BTM_SP_KEY_NOTIF_EVT:
+                /* Passkey notification (other side is a keyboard) */
+                STREAM_TO_UINT32 (evt_data.key_notif.passkey, p);
+
+                BTM_TRACE_DEBUG1 ("BTM_SP_KEY_NOTIF_EVT:  passkey: %u", evt_data.key_notif.passkey);
+
+                btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+                break;
+
+#if (BTM_LOCAL_IO_CAPS != BTM_IO_CAP_NONE)
+            case BTM_SP_KEY_REQ_EVT:
+                /* HCI_USER_PASSKEY_REQUEST_EVT */
+                btm_sec_change_pairing_state (BTM_PAIR_STATE_KEY_ENTRY);
+                break;
+#endif
+        }
+
+        if (btm_cb.api.p_sp_callback)
+        {
+            status = (*btm_cb.api.p_sp_callback) (event, (tBTM_SP_EVT_DATA *)&evt_data);
+            if (status != BTM_NOT_AUTHORIZED)
+            {
+                return;
+            }
+            /* else BTM_NOT_AUTHORIZED means when the app wants to reject the req right now */
+        }
+        else if ( (event == BTM_SP_CFM_REQ_EVT) && (evt_data.cfm_req.just_works == TRUE) )
+        {
+            /* automatically reply with just works if no sp_cback */
+            status = BTM_SUCCESS;
+        }
+
+        if (event == BTM_SP_CFM_REQ_EVT)
+        {
+            BTM_TRACE_DEBUG1 ("calling BTM_ConfirmReqReply with status: %d", status);
+            BTM_ConfirmReqReply (status, p_bda);
+        }
+#if (BTM_LOCAL_IO_CAPS != BTM_IO_CAP_NONE)
+        else if (event == BTM_SP_KEY_REQ_EVT)
+        {
+            BTM_PasskeyReqReply(status, p_bda, 0);
+        }
+#endif
+        return;
+    }
+
+    /* Something bad. we can only fail this connection */
+    btm_cb.acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+
+    if (BTM_SP_CFM_REQ_EVT == event)
+    {
+        btsnd_hcic_user_conf_reply (p_bda, FALSE);
+    }
+    else if (BTM_SP_KEY_NOTIF_EVT == event)
+    {
+        /* do nothing -> it very unlikely to happen.
+        This event is most likely to be received by a HID host when it first connects to a HID device.
+        Usually the Host initiated the connection in this case.
+        On Mobile platforms, if there's a security process happening,
+        the host probably can not initiate another connection.
+        BTW (PC) is another story.  */
+        if (NULL != (p_dev_rec = btm_find_dev (p_bda)) )
+        {
+            btm_sec_disconnect (p_dev_rec->hci_handle, HCI_ERR_AUTH_FAILURE);
+        }
+    }
+#if (BTM_LOCAL_IO_CAPS != BTM_IO_CAP_NONE)
+    else
+    {
+        btsnd_hcic_user_passkey_neg_reply(p_bda);
+    }
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         btm_keypress_notif_evt
+**
+** Description      This function is called when a key press notification is
+**                  received
+**
+** Returns          void
+**
+*******************************************************************************/
+void  btm_keypress_notif_evt (UINT8 *p)
+{
+    tBTM_SP_KEYPRESS    evt_data;
+    UINT8 *p_bda;
+
+    /* parse & report BTM_SP_KEYPRESS_EVT */
+    if (btm_cb.api.p_sp_callback)
+    {
+        p_bda = evt_data.bd_addr;
+
+        STREAM_TO_BDADDR (p_bda, p);
+        evt_data.notif_type = *p;
+
+        (*btm_cb.api.p_sp_callback) (BTM_SP_KEYPRESS_EVT, (tBTM_SP_EVT_DATA *)&evt_data);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_simple_pair_complete
+**
+** Description      This function is called when simple pairing process is
+**                  complete
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_simple_pair_complete (UINT8 *p)
+{
+    tBTM_SP_COMPLT  evt_data;
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    UINT8           status;
+    BOOLEAN         disc = FALSE;
+
+    status = *p++;
+    STREAM_TO_BDADDR (evt_data.bd_addr, p);
+
+    if ((p_dev_rec = btm_find_dev (evt_data.bd_addr)) == NULL)
+    {
+        BTM_TRACE_ERROR2 ("btm_simple_pair_complete() with unknown BDA: %08x%04x",
+                          (evt_data.bd_addr[0]<<24) + (evt_data.bd_addr[1]<<16) + (evt_data.bd_addr[2]<<8) + evt_data.bd_addr[3],
+                          (evt_data.bd_addr[4] << 8) + evt_data.bd_addr[5]);
+        return;
+    }
+
+    BTM_TRACE_EVENT3 ("btm_simple_pair_complete()  Pair State: %s  Status:%d  sec_state: %u",
+                      btm_pair_state_descr(btm_cb.pairing_state),  status, p_dev_rec->sec_state);
+
+    evt_data.status = BTM_ERR_PROCESSING;
+    if (status == HCI_SUCCESS)
+    {
+        evt_data.status = BTM_SUCCESS;
+        p_dev_rec->sec_flags |= BTM_SEC_AUTHENTICATED;
+    }
+    else
+    {
+        if (status == HCI_ERR_PAIRING_NOT_ALLOWED)
+        {
+            /* The test spec wants the peer device to get this failure code. */
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_DISCONNECT);
+
+            /* Change the timer to 1 second */
+            btu_start_timer (&btm_cb.pairing_tle, BTU_TTYPE_USER_FUNC, BT_1SEC_TIMEOUT);
+        }
+        else if (memcmp (btm_cb.pairing_bda, evt_data.bd_addr, BD_ADDR_LEN) == 0)
+        {
+            /* stop the timer */
+            btu_stop_timer (&btm_cb.pairing_tle);
+
+            if (p_dev_rec->sec_state != BTM_SEC_STATE_AUTHENTICATING)
+            {
+                /* the initiating side: will receive auth complete event. disconnect ACL at that time */
+                disc = TRUE;
+            }
+        }
+        else
+            disc = TRUE;
+    }
+
+    /* Let the pairing state stay active, p_auth_complete_callback will report the failure */
+    memcpy (evt_data.bd_addr, p_dev_rec->bd_addr, BD_ADDR_LEN);
+    memcpy (evt_data.dev_class, p_dev_rec->dev_class, DEV_CLASS_LEN);
+
+    if (btm_cb.api.p_sp_callback)
+        (*btm_cb.api.p_sp_callback) (BTM_SP_COMPLT_EVT, (tBTM_SP_EVT_DATA *)&evt_data);
+
+    if (disc)
+    {
+        /* simple pairing failed */
+        btm_sec_send_hci_disconnect (p_dev_rec, HCI_ERR_AUTH_FAILURE);
+    }
+}
+
+#if BTM_OOB_INCLUDED == TRUE
+/*******************************************************************************
+**
+** Function         btm_rem_oob_req
+**
+** Description      This function is called to process/report
+**                  HCI_REMOTE_OOB_DATA_REQUEST_EVT
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_rem_oob_req (UINT8 *p)
+{
+    UINT8 *p_bda;
+    tBTM_SP_RMT_OOB  evt_data;
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    BT_OCTET16      c;
+    BT_OCTET16      r;
+
+    p_bda = evt_data.bd_addr;
+
+    STREAM_TO_BDADDR (p_bda, p);
+
+    BTM_TRACE_EVENT6 ("btm_rem_oob_req() BDA: %02x:%02x:%02x:%02x:%02x:%02x",
+                      p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
+
+    if ( (NULL != (p_dev_rec = btm_find_dev (p_bda))) &&
+         btm_cb.api.p_sp_callback)
+    {
+        memcpy (evt_data.bd_addr, p_dev_rec->bd_addr, BD_ADDR_LEN);
+        memcpy (evt_data.dev_class, p_dev_rec->dev_class, DEV_CLASS_LEN);
+        BCM_STRNCPY_S((char *)evt_data.bd_name, sizeof(evt_data.bd_name), (char *)p_dev_rec->sec_bd_name, BTM_MAX_REM_BD_NAME_LEN+1);
+
+        btm_sec_change_pairing_state(BTM_PAIR_STATE_WAIT_LOCAL_OOB_RSP);
+        if ((*btm_cb.api.p_sp_callback) (BTM_SP_RMT_OOB_EVT, (tBTM_SP_EVT_DATA *)&evt_data) == BTM_NOT_AUTHORIZED)
+        {
+            BTM_RemoteOobDataReply(TRUE, p_bda, c, r);
+        }
+        return;
+    }
+
+    /* something bad. we can only fail this connection */
+    btm_cb.acl_disc_reason = HCI_ERR_HOST_REJECT_SECURITY;
+    btsnd_hcic_rem_oob_neg_reply (p_bda);
+}
+
+/*******************************************************************************
+**
+** Function         btm_read_local_oob_complete
+**
+** Description      This function is called when read local oob data is
+**                  completed by the LM
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_read_local_oob_complete (UINT8 *p)
+{
+    tBTM_SP_LOC_OOB evt_data;
+    UINT8           status = *p++;
+
+    BTM_TRACE_EVENT1 ("btm_read_local_oob_complete:%d", status);
+    if (status == HCI_SUCCESS)
+    {
+        evt_data.status = BTM_SUCCESS;
+        STREAM_TO_ARRAY16(evt_data.c, p);
+        STREAM_TO_ARRAY16(evt_data.r, p);
+    }
+    else
+        evt_data.status = BTM_ERR_PROCESSING;
+
+    if (btm_cb.api.p_sp_callback)
+        (*btm_cb.api.p_sp_callback) (BTM_SP_LOC_OOB_EVT, (tBTM_SP_EVT_DATA *)&evt_data);
+}
+#endif /* BTM_OOB_INCLUDED */
+
+/*******************************************************************************
+**
+** Function         btm_sec_auth_collision
+**
+** Description      This function is called when authentication or encryption
+**                  needs to be retried at a later time.
+**
+** Returns          void
+**
+*******************************************************************************/
+static void btm_sec_auth_collision (UINT16 handle)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    if (!btm_cb.collision_start_time)
+        btm_cb.collision_start_time = GKI_get_tick_count ();
+
+    if ((GKI_get_tick_count () - btm_cb.collision_start_time) < btm_cb.max_collision_delay)
+    {
+        if (handle == BTM_SEC_INVALID_HANDLE)
+        {
+            if ((p_dev_rec = btm_sec_find_dev_by_sec_state (BTM_SEC_STATE_AUTHENTICATING)) == NULL)
+                p_dev_rec = btm_sec_find_dev_by_sec_state (BTM_SEC_STATE_ENCRYPTING);
+        }
+        else
+            p_dev_rec = btm_find_dev_by_handle (handle);
+
+        if (p_dev_rec != NULL)
+        {
+            BTM_TRACE_DEBUG1 ("btm_sec_auth_collision: state %d (retrying in a moment...)", p_dev_rec->sec_state);
+            /* We will restart authentication after timeout */
+            if (p_dev_rec->sec_state == BTM_SEC_STATE_AUTHENTICATING || p_dev_rec->sec_state == BTM_SEC_STATE_ENCRYPTING)
+                p_dev_rec->sec_state = 0;
+
+            btm_cb.p_collided_dev_rec = p_dev_rec;
+            btm_cb.sec_collision_tle.param = (UINT32) btm_sec_collision_timeout;
+            btu_start_timer (&btm_cb.sec_collision_tle, BTU_TTYPE_USER_FUNC, BT_1SEC_TIMEOUT);
+        }
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_auth_complete
+**
+** Description      This function is when authentication of the connection is
+**                  completed by the LM
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_auth_complete (UINT16 handle, UINT8 status)
+{
+    UINT8            old_sm4;
+    tBTM_PAIRING_STATE  old_state   = btm_cb.pairing_state;
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev_by_handle (handle);
+    BOOLEAN             are_bonding = FALSE;
+
+    /* Commenting out trace due to obf/compilation problems.
+    */
+#if (BT_USE_TRACES == TRUE)
+    if (p_dev_rec)
+    {
+        BTM_TRACE_EVENT6 ("Security Manager: auth_complete PairState: %s  handle:%u  status:%d  dev->sec_state: %u  Bda:%08x, RName:%s",
+                          btm_pair_state_descr (btm_cb.pairing_state),
+                          handle, status,
+                          p_dev_rec->sec_state,
+                          (p_dev_rec->bd_addr[2]<<24)+(p_dev_rec->bd_addr[3]<<16)+(p_dev_rec->bd_addr[4]<<8)+p_dev_rec->bd_addr[5],
+                          p_dev_rec->sec_bd_name);
+    }
+    else
+    {
+        BTM_TRACE_EVENT3 ("Security Manager: auth_complete PairState: %s  handle:%u  status:%d",
+                          btm_pair_state_descr (btm_cb.pairing_state),
+                          handle, status);
+    }
+#endif
+
+    /* For transaction collision we need to wait and repeat.  There is no need */
+    /* for random timeout because only slave should receive the result */
+    if ((status == HCI_ERR_LMP_ERR_TRANS_COLLISION) || (status == HCI_ERR_DIFF_TRANSACTION_COLLISION))
+    {
+        btm_sec_auth_collision(handle);
+        return;
+    }
+    btm_cb.collision_start_time = 0;
+
+    btm_restore_mode();
+
+    /* Check if connection was made just to do bonding.  If we authenticate
+       the connection that is up, this is the last event received.
+    */
+    if (p_dev_rec
+        && (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+        && !(btm_cb.pairing_flags & BTM_PAIR_FLAGS_DISC_WHEN_DONE))
+    {
+        p_dev_rec->security_required &= ~BTM_SEC_OUT_AUTHENTICATE;
+
+        l2cu_start_post_bond_timer (p_dev_rec->hci_handle);
+    }
+
+    if (!p_dev_rec)
+        return;
+
+    /* keep the old sm4 flag and clear the retry bit in control block */
+    old_sm4 = p_dev_rec->sm4;
+    p_dev_rec->sm4 &= ~BTM_SM4_RETRY;
+
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+         &&  (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+         &&  (memcmp (p_dev_rec->bd_addr, btm_cb.pairing_bda, BD_ADDR_LEN) == 0) )
+        are_bonding = TRUE;
+
+    btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_AUTHENTICATING)
+    {
+        if ( (btm_cb.api.p_auth_complete_callback && status != HCI_SUCCESS)
+             &&  (old_state != BTM_PAIR_STATE_IDLE) )
+        {
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                    p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, status);
+        }
+        return;
+    }
+
+    /* There can be a race condition, when we are starting authentication and
+    ** the peer device is doing encryption.
+    ** If first we receive encryption change up, then initiated authentication
+    ** can not be performed.  According to the spec we can not do authentication
+    ** on the encrypted link, so device is correct.
+    */
+    if ((status == HCI_ERR_COMMAND_DISALLOWED)
+        && ((p_dev_rec->sec_flags & (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED)) ==
+            (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED)))
+    {
+        status = HCI_SUCCESS;
+    }
+    /* Currently we do not notify user if it is a keyboard which connects */
+    /* User probably Disabled the keyboard while it was asleap.  Let her try */
+    if (btm_cb.api.p_auth_complete_callback)
+    {
+        /* report the suthentication status */
+        if (old_state != BTM_PAIR_STATE_IDLE)
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                    p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, status);
+    }
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    /* If this is a bonding procedure can disconnect the link now */
+    if (are_bonding)
+    {
+        p_dev_rec->security_required &= ~BTM_SEC_OUT_AUTHENTICATE;
+
+        if (status != HCI_SUCCESS)
+            btm_sec_send_hci_disconnect (p_dev_rec, HCI_ERR_PEER_USER);
+        else
+            l2cu_start_post_bond_timer (p_dev_rec->hci_handle);
+
+        return;
+    }
+
+    /* If authentication failed, notify the waiting layer */
+    if (status != HCI_SUCCESS)
+    {
+        if ((old_sm4 & BTM_SM4_RETRY) == 0)
+        {
+            /* allow retry only once */
+            if (status == HCI_ERR_LMP_ERR_TRANS_COLLISION)
+            {
+                /* not retried yet. set the retry bit */
+                p_dev_rec->sm4 |= BTM_SM4_RETRY;
+                BTM_TRACE_DEBUG2 ("Collision retry sm4:x%x sec_flags:0x%x", p_dev_rec->sm4, p_dev_rec->sec_flags);
+            }
+            /* this retry for missing key is for Lisbon or later only.
+             * Legacy device do not need this. the controller will drive the retry automatically */
+            else if (HCI_ERR_KEY_MISSING == status && BTM_SEC_IS_SM4(p_dev_rec->sm4))
+            {
+                /* not retried yet. set the retry bit */
+                p_dev_rec->sm4 |= BTM_SM4_RETRY;
+                p_dev_rec->sec_flags &= ~BTM_SEC_LINK_KEY_KNOWN;
+                BTM_TRACE_DEBUG2 ("Retry for missing key sm4:x%x sec_flags:0x%x", p_dev_rec->sm4, p_dev_rec->sec_flags);
+
+                /* With BRCM controller, we do not need to delete the stored link key in controller.
+                If the stack may sit on top of other controller, we may need this
+                BTM_DeleteStoredLinkKey (bd_addr, NULL); */
+            }
+
+            if (p_dev_rec->sm4 & BTM_SM4_RETRY)
+            {
+                btm_sec_execute_procedure (p_dev_rec);
+                return;
+            }
+        }
+
+        btm_sec_dev_rec_cback_event (p_dev_rec, BTM_ERR_PROCESSING);
+
+        if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_DISC_WHEN_DONE)
+        {
+            btm_sec_send_hci_disconnect (p_dev_rec, HCI_ERR_AUTH_FAILURE);
+        }
+        return;
+    }
+
+    p_dev_rec->sec_flags |= BTM_SEC_AUTHENTICATED;
+
+    /* Authentication succeeded, execute the next security procedure, if any */
+    status = btm_sec_execute_procedure (p_dev_rec);
+
+    /* If there is no next procedure, or procedure failed to start, notify the caller */
+    if (status != BTM_CMD_STARTED)
+        btm_sec_dev_rec_cback_event (p_dev_rec, status);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_mkey_comp_event
+**
+** Description      This function is when encryption of the connection is
+**                  completed by the LM
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_mkey_comp_event (UINT16 handle, UINT8 status, UINT8 key_flg)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev_by_handle (handle);
+    UINT8 bd_addr[BD_ADDR_LEN] = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff} ;
+
+    BTM_TRACE_EVENT2 ("Security Manager: mkey comp status:%d State:%d",
+                      status, (p_dev_rec) ? p_dev_rec->sec_state : 0);
+
+    /* If encryption setup failed, notify the waiting layer */
+    /* There is no next procedure or start of procedure failed, notify the waiting layer */
+    if (btm_cb.mkey_cback)
+    {
+        if (!p_dev_rec)
+            (btm_cb.mkey_cback)(bd_addr, status, key_flg );
+        else
+            (btm_cb.mkey_cback)(p_dev_rec->bd_addr, status, key_flg );
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_encrypt_change
+**
+** Description      This function is when encryption of the connection is
+**                  completed by the LM
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_encrypt_change (UINT16 handle, UINT8 status, UINT8 encr_enable)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev_by_handle (handle);
+
+    BTM_TRACE_EVENT3 ("Security Manager: encrypt_change status:%d State:%d, encr_enable = %d",
+                      status, (p_dev_rec) ? p_dev_rec->sec_state : 0, encr_enable);
+    BTM_TRACE_DEBUG1 ("before update p_dev_rec->sec_flags=0x%x", p_dev_rec->sec_flags );
+
+    /* For transaction collision we need to wait and repeat.  There is no need */
+    /* for random timeout because only slave should receive the result */
+    if ((status == HCI_ERR_LMP_ERR_TRANS_COLLISION) || (status == HCI_ERR_DIFF_TRANSACTION_COLLISION))
+    {
+        btm_sec_auth_collision(handle);
+        return;
+    }
+    btm_cb.collision_start_time = 0;
+
+    if (!p_dev_rec)
+        return;
+
+    if ((status == HCI_SUCCESS) && encr_enable)
+        p_dev_rec->sec_flags |= (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED);
+
+    /* It is possible that we decrypted the link to perform role switch */
+    /* mark link not to be encrypted, so that when we execute security next time it will kick in again */
+    if ((status == HCI_SUCCESS) && !encr_enable)
+        p_dev_rec->sec_flags &= ~BTM_SEC_ENCRYPTED;
+
+    BTM_TRACE_DEBUG1 ("after update p_dev_rec->sec_flags=0x%x", p_dev_rec->sec_flags );
+#if BLE_INCLUDED == TRUE && SMP_INCLUDED == TRUE
+    if (p_dev_rec->device_type  == BT_DEVICE_TYPE_BLE)
+    {
+        btm_ble_link_encrypted(p_dev_rec->bd_addr, encr_enable);
+        return;
+    }
+    else
+        /* BR/EDR connection, update the encryption key size to be 16 as always */
+        p_dev_rec->enc_key_size = 16;
+#endif
+
+    /* If this encryption was started by peer do not need to do anything */
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_ENCRYPTING)
+    {
+        if (BTM_SEC_STATE_DELAY_FOR_ENC == p_dev_rec->sec_state)
+        {
+            p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+            p_dev_rec->p_callback = NULL;
+            l2cu_resubmit_pending_sec_req (p_dev_rec->bd_addr);
+        }
+        return;
+    }
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    /* If encryption setup failed, notify the waiting layer */
+    if (status != HCI_SUCCESS)
+    {
+        btm_sec_dev_rec_cback_event (p_dev_rec, BTM_ERR_PROCESSING);
+        return;
+    }
+
+    /* Encryption setup succeeded, execute the next security procedure, if any */
+    status = (UINT8)btm_sec_execute_procedure (p_dev_rec);
+
+    /* If there is no next procedure, or procedure failed to start, notify the caller */
+    if (status != BTM_CMD_STARTED)
+        btm_sec_dev_rec_cback_event (p_dev_rec, status);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_create_conn
+**
+** Description      This function records current role and forwards request to
+**                  HCI
+**
+** Returns          void
+**
+*******************************************************************************/
+BOOLEAN btm_sec_create_conn (BD_ADDR bda, UINT16 packet_types,
+                             UINT8 page_scan_rep_mode, UINT8 page_scan_mode,
+                             UINT16 clock_offset, UINT8 allow_switch)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_or_alloc_dev (bda);
+
+    memcpy (btm_cb.connecting_bda, p_dev_rec->bd_addr,   BD_ADDR_LEN);
+    memcpy (btm_cb.connecting_dc,  p_dev_rec->dev_class, DEV_CLASS_LEN);
+
+    btm_cb.acl_disc_reason = 0xff ;
+
+    p_dev_rec->sec_state   = BTM_SEC_STATE_IDLE;
+    p_dev_rec->role_master = TRUE;
+
+    /* If any SCO link up, do not allow a switch */
+    if (BTM_GetNumScoLinks() != 0)
+        allow_switch = HCI_CR_CONN_NOT_ALLOW_SWITCH;
+
+    return(btsnd_hcic_create_conn (bda, packet_types, page_scan_rep_mode,
+                                   page_scan_mode, clock_offset, allow_switch));
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_connect_after_reject_timeout
+**
+** Description      Connection for bonding could not start because of the collision
+**                  Initiate outgoing connection
+**
+** Returns          Pointer to the TLE struct
+**
+*******************************************************************************/
+static void btm_sec_connect_after_reject_timeout (TIMER_LIST_ENT *p_tle)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_cb.p_collided_dev_rec;
+
+    BTM_TRACE_EVENT0 ("btm_sec_connect_after_reject_timeout()");
+    btm_cb.sec_collision_tle.param = 0;
+    btm_cb.p_collided_dev_rec = 0;
+
+    if (btm_sec_dd_create_conn(p_dev_rec) != BTM_CMD_STARTED)
+    {
+        BTM_TRACE_WARNING0 ("Security Manager: btm_sec_connect_after_reject_timeout: failed to start connection");
+
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+
+        (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,  p_dev_rec->dev_class,
+                                                p_dev_rec->sec_bd_name, HCI_ERR_MEMORY_FULL);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_connected
+**
+** Description      This function is when a connection to the peer device is
+**                  establsihed
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_connected (UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_dev (bda);
+    UINT8            res;
+    BOOLEAN          is_pairing_device = FALSE;
+    tACL_CONN        *p_acl_cb;
+
+    btm_acl_resubmit_page();
+
+    /* Commenting out trace due to obf/compilation problems.
+    */
+#if (BT_USE_TRACES == TRUE)
+    if (p_dev_rec)
+    {
+        BTM_TRACE_EVENT6 ("Security Manager: btm_sec_connected in state: %s  handle:%d status:%d enc_mode:%d  bda:%x RName:%s",
+                          btm_pair_state_descr(btm_cb.pairing_state), handle, status, enc_mode,
+                          (bda[2]<<24)+(bda[3]<<16)+(bda[4]<<8)+bda[5],
+                          p_dev_rec->sec_bd_name);
+    }
+    else
+    {
+        BTM_TRACE_EVENT5 ("Security Manager: btm_sec_connected in state: %s  handle:%d status:%d enc_mode:%d  bda:%x ",
+                          btm_pair_state_descr(btm_cb.pairing_state), handle, status, enc_mode,
+                          (bda[2]<<24)+(bda[3]<<16)+(bda[4]<<8)+bda[5]);
+    }
+#endif
+
+    if (!p_dev_rec)
+    {
+        /* There is no device record for new connection.  Allocate one */
+        if (status == HCI_SUCCESS)
+        {
+            p_dev_rec = btm_sec_alloc_dev (bda);
+        }
+        else
+        {
+            /* can not find the device record and the status is error,
+             * just ignore it */
+            return;
+        }
+    }
+    else    /* Update the timestamp for this device */
+    {
+        p_dev_rec->timestamp = btm_cb.dev_rec_count++;
+        if (p_dev_rec->sm4 & BTM_SM4_CONN_PEND)
+        {
+            /* tell L2CAP it's a bonding connection. */
+            if ( (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+                 &&  (memcmp (btm_cb.pairing_bda, p_dev_rec->bd_addr, BD_ADDR_LEN) == 0)
+                 &&  (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD) )
+            {
+                /* if incoming connection failed while pairing, then try to connect and continue */
+                /* Motorola S9 disconnects without asking pin code */
+                if ((status != HCI_SUCCESS)&&(btm_cb.pairing_state == BTM_PAIR_STATE_WAIT_PIN_REQ))
+                {
+                    BTM_TRACE_WARNING0 ("Security Manager: btm_sec_connected: incoming connection failed without asking PIN");
+
+                    p_dev_rec->sm4 &= ~BTM_SM4_CONN_PEND;
+                    if (p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+                    {
+                        /* Start timer with 0 to initiate connection with new LCB */
+                        /* because L2CAP will delete current LCB with this event  */
+                        btm_cb.p_collided_dev_rec = p_dev_rec;
+                        btm_cb.sec_collision_tle.param = (UINT32) btm_sec_connect_after_reject_timeout;
+                        btu_start_timer (&btm_cb.sec_collision_tle, BTU_TTYPE_USER_FUNC, 0);
+                    }
+                    else
+                    {
+                        btm_sec_change_pairing_state (BTM_PAIR_STATE_GET_REM_NAME);
+                        BTM_ReadRemoteDeviceName(p_dev_rec->bd_addr, NULL);
+                    }
+#if BTM_DISC_DURING_RS == TRUE
+                    p_dev_rec->rs_disc_pending   = BTM_SEC_RS_NOT_PENDING;     /* reset flag */
+#endif
+                    return;
+                }
+                else
+                {
+                    l2cu_update_lcb_4_bonding(p_dev_rec->bd_addr, TRUE);
+                }
+            }
+            /* always clear the pending flag */
+            p_dev_rec->sm4 &= ~BTM_SM4_CONN_PEND;
+        }
+    }
+
+#if BTM_DISC_DURING_RS == TRUE
+    p_dev_rec->rs_disc_pending   = BTM_SEC_RS_NOT_PENDING;     /* reset flag */
+#endif
+
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+         && (memcmp (btm_cb.pairing_bda, bda, BD_ADDR_LEN) == 0) )
+    {
+        /* if we rejected incoming connection from bonding device */
+        if ((status == HCI_ERR_HOST_REJECT_DEVICE)
+            &&(btm_cb.pairing_flags & BTM_PAIR_FLAGS_REJECTED_CONNECT))
+        {
+            BTM_TRACE_WARNING2 ("Security Manager: btm_sec_connected: HCI_Conn_Comp Flags:0x%04x, sm4: 0x%x",
+                btm_cb.pairing_flags, p_dev_rec->sm4);
+
+            btm_cb.pairing_flags &= ~BTM_PAIR_FLAGS_REJECTED_CONNECT;
+            if (BTM_SEC_IS_SM4_UNKNOWN(p_dev_rec->sm4))
+            {
+                /* Try again: RNR when no ACL causes HCI_RMT_HOST_SUP_FEAT_NOTIFY_EVT */
+                btm_sec_change_pairing_state (BTM_PAIR_STATE_GET_REM_NAME);
+                BTM_ReadRemoteDeviceName(bda, NULL);
+                return;
+            }
+
+            /* if we already have pin code */
+            if (btm_cb.pairing_state != BTM_PAIR_STATE_WAIT_LOCAL_PIN)
+            {
+                /* Start timer with 0 to initiate connection with new LCB */
+                /* because L2CAP will delete current LCB with this event  */
+                btm_cb.p_collided_dev_rec = p_dev_rec;
+                btm_cb.sec_collision_tle.param = (UINT32) btm_sec_connect_after_reject_timeout;
+                btu_start_timer (&btm_cb.sec_collision_tle, BTU_TTYPE_USER_FUNC, 0);
+            }
+
+            return;
+        }
+        /* wait for incoming connection without resetting pairing state */
+        else if (status == HCI_ERR_CONNECTION_EXISTS)
+        {
+            BTM_TRACE_WARNING0 ("Security Manager: btm_sec_connected: Wait for incoming connection");
+            return;
+        }
+
+        is_pairing_device = TRUE;
+    }
+
+    /* If connection was made to do bonding restore link security if changed */
+    btm_restore_mode();
+
+    /* if connection fails during pin request, notify application */
+    if (status != HCI_SUCCESS)
+    {
+        /* If connection failed because of during pairing, need to tell user */
+        if (is_pairing_device)
+        {
+            p_dev_rec->security_required &= ~BTM_SEC_OUT_AUTHENTICATE;
+            p_dev_rec->sec_flags &= ~(BTM_SEC_LINK_KEY_KNOWN | BTM_SEC_LINK_KEY_AUTHED);
+            BTM_TRACE_DEBUG1 ("security_required:%x ", p_dev_rec->security_required );
+
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+
+            /* We need to notify host that the key is not known any more */
+            if (btm_cb.api.p_auth_complete_callback)
+            {
+                (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                        p_dev_rec->dev_class,
+                                                        p_dev_rec->sec_bd_name, status);
+            }
+        }
+        else if ((status == HCI_ERR_AUTH_FAILURE)                   ||
+                 (status == HCI_ERR_KEY_MISSING)                         ||
+                 (status == HCI_ERR_HOST_REJECT_SECURITY)                ||
+                 (status == HCI_ERR_PAIRING_NOT_ALLOWED)                 ||
+                 (status == HCI_ERR_UNIT_KEY_USED)                       ||
+                 (status == HCI_ERR_PAIRING_WITH_UNIT_KEY_NOT_SUPPORTED) ||
+                 (status == HCI_ERR_ENCRY_MODE_NOT_ACCEPTABLE)           ||
+                 (status == HCI_ERR_REPEATED_ATTEMPTS))
+        {
+            p_dev_rec->security_required &= ~BTM_SEC_OUT_AUTHENTICATE;
+            p_dev_rec->sec_flags &= ~BTM_SEC_LINK_KEY_KNOWN;
+
+            /* We need to notify host that the key is not known any more */
+            if (btm_cb.api.p_auth_complete_callback)
+            {
+                (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                        p_dev_rec->dev_class,
+                                                        p_dev_rec->sec_bd_name, status);
+            }
+        }
+
+        if (status == HCI_ERR_CONNECTION_TOUT || status == HCI_ERR_LMP_RESPONSE_TIMEOUT  ||
+            status == HCI_ERR_UNSPECIFIED     || status == HCI_ERR_PAGE_TIMEOUT)
+            btm_sec_dev_rec_cback_event (p_dev_rec, BTM_DEVICE_TIMEOUT);
+        else
+            btm_sec_dev_rec_cback_event (p_dev_rec, BTM_ERR_PROCESSING);
+
+        return;
+    }
+
+    /* If initiated dedicated bonding, return the link key now, and initiate disconnect */
+    /* If dedicated bonding, and we now have a link key, we are all done */
+    if ( is_pairing_device
+         && (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN) )
+    {
+        if (p_dev_rec->link_key_not_sent)
+        {
+            p_dev_rec->link_key_not_sent = FALSE;
+            btm_send_link_key_notif(p_dev_rec);
+        }
+
+        p_dev_rec->security_required &= ~BTM_SEC_OUT_AUTHENTICATE;
+
+        /* remember flag before it is initialized */
+        if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+            res = TRUE;
+        else
+            res = FALSE;
+
+        if (btm_cb.api.p_auth_complete_callback)
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                    p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, HCI_SUCCESS);
+
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+
+        if ( res )
+        {
+            /* Let l2cap start bond timer */
+            l2cu_update_lcb_4_bonding (p_dev_rec->bd_addr, TRUE);
+        }
+
+        return;
+    }
+
+    p_dev_rec->hci_handle = handle;
+
+    /* role may not be correct here, it will be updated by l2cap, but we need to */
+    /* notify btm_acl that link is up, so starting of rmt name request will not */
+    /* set paging flag up */
+    p_acl_cb = btm_bda_to_acl(bda);
+    if (p_acl_cb)
+    {
+        /* whatever is in btm_establish_continue() without reporting the BTM_BL_CONN_EVT event */
+#if (!defined(BTM_BYPASS_EXTRA_ACL_SETUP) || BTM_BYPASS_EXTRA_ACL_SETUP == FALSE)
+        /* For now there are a some devices that do not like sending */
+        /* commands events and data at the same time. */
+        /* Set the packet types to the default allowed by the device */
+        btm_set_packet_types (p_acl_cb, btm_cb.btm_acl_pkt_types_supported);
+
+        if (btm_cb.btm_def_link_policy)
+            BTM_SetLinkPolicy (p_acl_cb->remote_addr, &btm_cb.btm_def_link_policy);
+#endif
+
+        BTM_SetLinkSuperTout (p_acl_cb->remote_addr, btm_cb.btm_def_link_super_tout);
+    }
+    btm_acl_created (bda, p_dev_rec->dev_class, p_dev_rec->sec_bd_name, handle, HCI_ROLE_SLAVE, FALSE);
+
+    /* Initialize security flags.  We need to do that because some            */
+    /* authorization complete could have come after the connection is dropped */
+    /* and that would set wrong flag that link has been authorized already    */
+    p_dev_rec->sec_flags &= ~(BTM_SEC_AUTHORIZED | BTM_SEC_AUTHENTICATED |
+                              BTM_SEC_ENCRYPTED | BTM_SEC_ROLE_SWITCHED);
+
+    if (enc_mode != HCI_ENCRYPT_MODE_DISABLED)
+        p_dev_rec->sec_flags |= (BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED);
+
+    if (btm_cb.security_mode == BTM_SEC_MODE_LINK)
+        p_dev_rec->sec_flags |= BTM_SEC_AUTHENTICATED;
+
+    p_dev_rec->link_key_changed = FALSE;
+
+    /* After connection is established we perform security if we do not know */
+    /* the name, or if we are originator because some procedure can have */
+    /* been scheduled while connection was down */
+    BTM_TRACE_DEBUG1 ("is_originator:%d ", p_dev_rec->is_originator);
+    if (!(p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN) || p_dev_rec->is_originator)
+    {
+        if ((res = btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+            btm_sec_dev_rec_cback_event (p_dev_rec, res);
+    }
+    return;
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_role_changed
+**
+** Description      This function is colled when controller reports role
+**                  changed, or failed command status for Role Change request
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_role_changed (void *p_ref_data)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = (tBTM_SEC_DEV_REC *)p_ref_data;
+    UINT8 res;
+
+    BTM_TRACE_EVENT0 ("Security Manager: role changed");
+
+    /* If this role switch was started by peer do not need to do anything */
+    if (p_dev_rec->sec_state != BTM_SEC_STATE_SWITCHING_ROLE)
+        return;
+
+    /* If serurity required was to FORCE switch and it failed, notify the waiting layer */
+    if (((p_dev_rec->security_required & BTM_SEC_FORCE_MASTER) && !p_dev_rec->role_master)
+        || ((p_dev_rec->security_required & BTM_SEC_FORCE_SLAVE)  &&  p_dev_rec->role_master))
+    {
+        btm_sec_dev_rec_cback_event (p_dev_rec, BTM_ERR_PROCESSING);
+        return;
+    }
+
+    p_dev_rec->sec_flags |= BTM_SEC_ROLE_SWITCHED;
+
+    p_dev_rec->security_required &= ~(BTM_SEC_FORCE_MASTER | BTM_SEC_ATTEMPT_MASTER |
+                                      BTM_SEC_FORCE_SLAVE  | BTM_SEC_ATTEMPT_SLAVE);
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+
+    if ((res = (UINT8)btm_sec_execute_procedure (p_dev_rec)) != BTM_CMD_STARTED)
+    {
+        btm_sec_dev_rec_cback_event (p_dev_rec, res);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_disconnect
+**
+** Description      This function is called to disconnect HCI link
+**
+** Returns          btm status
+**
+*******************************************************************************/
+tBTM_STATUS btm_sec_disconnect (UINT16 handle, UINT8 reason)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev_by_handle (handle);
+
+    /* In some weird race condition we may not have a record */
+    if (!p_dev_rec)
+    {
+        btsnd_hcic_disconnect (handle, reason);
+        return(BTM_SUCCESS);
+    }
+
+    /* If we are in the process of bonding we need to tell client that auth failed */
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+         &&  (memcmp (btm_cb.pairing_bda, p_dev_rec->bd_addr, BD_ADDR_LEN) == 0)
+         &&  (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD) )
+    {
+        /* we are currently doing bonding.  Link will be disconnected when done */
+        btm_cb.pairing_flags |= BTM_PAIR_FLAGS_DISC_WHEN_DONE;
+        return(BTM_BUSY);
+    }
+
+    return(btm_sec_send_hci_disconnect(p_dev_rec, reason));
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_disconnected
+**
+** Description      This function is when a connection to the peer device is
+**                  dropped
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_disconnected (UINT16 handle, UINT8 reason)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev_by_handle (handle);
+    UINT8             old_pairing_flags = btm_cb.pairing_flags;
+    int               result = HCI_ERR_AUTH_FAILURE;
+
+    /* If page was delayed for disc complete, can do it now */
+    btm_cb.discing = FALSE;
+
+    btm_acl_resubmit_page();
+
+    if (!p_dev_rec)
+        return;
+
+#if BTM_DISC_DURING_RS == TRUE
+    BTM_TRACE_ERROR0("btm_sec_disconnected - Clearing Pending flag");
+    p_dev_rec->rs_disc_pending = BTM_SEC_RS_NOT_PENDING;     /* reset flag */
+#endif
+
+    /* clear unused flags */
+    p_dev_rec->sm4 &= BTM_SM4_TRUE;
+
+    BTM_TRACE_EVENT6("btm_sec_disconnected() sec_req:x%x  State: %s   reason:%d bda:%04x%08x RName:%s",
+                     p_dev_rec->security_required, btm_pair_state_descr(btm_cb.pairing_state), reason,  (p_dev_rec->bd_addr[0]<<8)+p_dev_rec->bd_addr[1],
+                     (p_dev_rec->bd_addr[2]<<24)+(p_dev_rec->bd_addr[3]<<16)+(p_dev_rec->bd_addr[4]<<8)+p_dev_rec->bd_addr[5], p_dev_rec->sec_bd_name);
+
+    BTM_TRACE_EVENT1("before Update sec_flags=0x%x", p_dev_rec->sec_flags);
+
+    /* If we are in the process of bonding we need to tell client that auth failed */
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+         && (memcmp (btm_cb.pairing_bda, p_dev_rec->bd_addr, BD_ADDR_LEN) == 0))
+    {
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+        p_dev_rec->sec_flags &= ~BTM_SEC_LINK_KEY_KNOWN;
+        if (btm_cb.api.p_auth_complete_callback)
+        {
+            /* If the disconnection reason is REPEATED_ATTEMPTS,
+               send this error message to complete callback function
+               to display the error message of Repeated attempts.
+               All others, send HCI_ERR_AUTH_FAILURE. */
+            if (reason == HCI_ERR_REPEATED_ATTEMPTS)
+            {
+                result = HCI_ERR_REPEATED_ATTEMPTS;
+            }
+            else if (old_pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+            {
+                result = HCI_ERR_HOST_REJECT_SECURITY;
+            }
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,     p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, result);
+        }
+    }
+
+    p_dev_rec->hci_handle = BTM_SEC_INVALID_HANDLE;
+    p_dev_rec->sec_state  = BTM_SEC_STATE_IDLE;
+
+#if BLE_INCLUDED == TRUE && SMP_INCLUDED == TRUE
+    p_dev_rec->enc_key_size = 0;
+    btm_ble_resume_bg_conn(NULL, TRUE);
+    /* see sec_flags processing in btm_acl_removed */
+#endif
+    p_dev_rec->sec_flags &= ~(BTM_SEC_AUTHORIZED | BTM_SEC_AUTHENTICATED | BTM_SEC_ENCRYPTED | BTM_SEC_ROLE_SWITCHED);
+
+    p_dev_rec->security_required = BTM_SEC_NONE;
+    p_dev_rec->p_callback = NULL; /* when the peer device time out the authentication before we do, this call back must be reset here */
+    BTM_TRACE_EVENT1("after Update sec_flags=0x%x", p_dev_rec->sec_flags);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_link_key_notification
+**
+** Description      This function is called when a new connection link key is
+**                  generated
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+void btm_sec_link_key_notification (UINT8 *p_bda, UINT8 *p_link_key, UINT8 key_type)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_or_alloc_dev (p_bda);
+    BOOLEAN          we_are_bonding = FALSE;
+
+    BTM_TRACE_EVENT3 ("btm_sec_link_key_notification()  BDA:%04x%08x, TYPE: %d",
+                      (p_bda[0]<<8)+p_bda[1], (p_bda[2]<<24)+(p_bda[3]<<16)+(p_bda[4]<<8)+p_bda[5],
+                      key_type);
+
+    /* If connection was made to do bonding restore link security if changed */
+    btm_restore_mode();
+
+    /* Override the key type if version is pre-1.1 */
+    if (btm_cb.devcb.local_version.hci_version < HCI_VERSION_1_1)
+        p_dev_rec->link_key_type = BTM_LKEY_TYPE_IGNORE;
+    if (key_type != BTM_LKEY_TYPE_CHANGED_COMB)
+        p_dev_rec->link_key_type = key_type;
+
+    p_dev_rec->sec_flags |= BTM_SEC_LINK_KEY_KNOWN;
+
+    memcpy (p_dev_rec->link_key, p_link_key, LINK_KEY_LEN);
+
+    if ( (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+         && (memcmp (btm_cb.pairing_bda, p_bda, BD_ADDR_LEN) == 0) )
+    {
+        if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+            we_are_bonding = TRUE;
+        else
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+    }
+
+    /* If name is not known at this point delay calling callback until the name is   */
+    /* resolved. Unless it is a HID Device and we really need to send all link keys. */
+    if ((!(p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+        &&  ((p_dev_rec->dev_class[1] & BTM_COD_MAJOR_CLASS_MASK) != BTM_COD_MAJOR_PERIPHERAL)) )
+    {
+        BTM_TRACE_EVENT3 ("btm_sec_link_key_notification()  Delayed BDA: %08x%04x Type:%d",
+                          (p_bda[0]<<24) + (p_bda[1]<<16) + (p_bda[2]<<8) + p_bda[3], (p_bda[4] << 8) + p_bda[5], key_type);
+
+        p_dev_rec->link_key_not_sent = TRUE;
+
+        /* If it is for bonding nothing else will follow, so we need to start name resolution */
+        if (we_are_bonding)
+        {
+            if (!(btsnd_hcic_rmt_name_req (p_bda, HCI_PAGE_SCAN_REP_MODE_R1, HCI_MANDATARY_PAGE_SCAN_MODE, 0)))
+                btm_inq_rmt_name_failed();
+        }
+
+        BTM_TRACE_EVENT3 ("rmt_io_caps:%d, sec_flags:x%x, dev_class[1]:x%02x", p_dev_rec->rmt_io_caps, p_dev_rec->sec_flags, p_dev_rec->dev_class[1])
+        return;
+    }
+
+    /* If its not us who perform authentication, we should tell stackserver */
+    /* that some authentication has been completed                          */
+    /* This is required when different entities receive link notification and auth complete */
+    if (!(p_dev_rec->security_required & BTM_SEC_OUT_AUTHENTICATE))
+    {
+        if (btm_cb.api.p_auth_complete_callback)
+            (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                                    p_dev_rec->sec_bd_name, HCI_SUCCESS);
+    }
+
+    /* We will save link key only if the user authorized it - BTE report link key in all cases */
+#ifdef BRCM_NONE_BTE
+    if (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_AUTHED)
+#endif
+    {
+        if (btm_cb.api.p_link_key_callback)
+        {
+            (*btm_cb.api.p_link_key_callback) (p_bda, p_dev_rec->dev_class,  p_dev_rec->sec_bd_name,
+                                               p_link_key, p_dev_rec->link_key_type);
+        }
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_link_key_request
+**
+** Description      This function is called when controller requests link key
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+void btm_sec_link_key_request (UINT8 *p_bda)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = btm_find_or_alloc_dev (p_bda);
+
+    BTM_TRACE_EVENT6 ("btm_sec_link_key_request()  BDA: %02x:%02x:%02x:%02x:%02x:%02x",
+                      p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
+
+    if (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN)
+    {
+        btsnd_hcic_link_key_req_reply (p_bda, p_dev_rec->link_key);
+        return;
+    }
+
+    /* Notify L2CAP to increase timeout */
+    l2c_pin_code_request (p_bda);
+
+    /* Only ask the host for a key if this guy is not already bonding */
+    if ( (btm_cb.pairing_state == BTM_PAIR_STATE_IDLE)
+         || (memcmp (p_bda, btm_cb.pairing_bda, BD_ADDR_LEN) != 0) )
+    {
+        if (btm_cb.api.p_link_key_req_callback)
+        {
+            if ((*btm_cb.api.p_link_key_req_callback)(p_bda, p_dev_rec->link_key) == BTM_SUCCESS)
+            {
+                btsnd_hcic_link_key_req_reply (p_bda, p_dev_rec->link_key);
+                return;
+            }
+        }
+    }
+
+    /* The link key is not in the database and it is not known to the manager */
+    btsnd_hcic_link_key_neg_reply (p_bda);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_pairing_timeout
+**
+** Description      This function is called when host does not provide PIN
+**                  within requested time
+**
+** Returns          Pointer to the TLE struct
+**
+*******************************************************************************/
+static void btm_sec_pairing_timeout (TIMER_LIST_ENT *p_tle)
+{
+    tBTM_CB *p_cb = &btm_cb;
+    tBTM_SEC_DEV_REC *p_dev_rec;
+#if BTM_OOB_INCLUDED == TRUE
+#if (BTM_LOCAL_IO_CAPS == BTM_IO_CAP_NONE)
+    tBTM_AUTH_REQ   auth_req = BTM_AUTH_AP_NO;
+#else
+    tBTM_AUTH_REQ   auth_req = BTM_AUTH_AP_YES;
+#endif
+#endif
+    UINT8   name[2];
+
+    p_cb->pairing_tle.param = 0;
+/* Coverity: FALSE-POSITIVE error from Coverity tool. Please do NOT remove following comment. */
+/* coverity[UNUSED_VALUE] pointer p_dev_rec is actually used several times... This is a Coverity false-positive, i.e. a fake issue.
+*/
+    p_dev_rec = btm_find_dev (p_cb->pairing_bda);
+
+    BTM_TRACE_EVENT2 ("btm_sec_pairing_timeout()  State: %s   Flags: %u",
+                      btm_pair_state_descr(p_cb->pairing_state), p_cb->pairing_flags);
+
+    switch (p_cb->pairing_state)
+    {
+        case BTM_PAIR_STATE_WAIT_PIN_REQ:
+            btm_sec_bond_cancel_complete();
+            break;
+
+        case BTM_PAIR_STATE_WAIT_LOCAL_PIN:
+            if ( (btm_cb.pairing_flags & BTM_PAIR_FLAGS_PRE_FETCH_PIN) == 0)
+                btsnd_hcic_pin_code_neg_reply (p_cb->pairing_bda);
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            /* We need to notify the UI that no longer need the PIN */
+            if (btm_cb.api.p_auth_complete_callback)
+            {
+                if (p_dev_rec == NULL)
+                {
+                    name[0] = 0;
+                    (*btm_cb.api.p_auth_complete_callback) (p_cb->pairing_bda,
+                                                            NULL,
+                                                            name, HCI_ERR_CONNECTION_TOUT);
+                }
+                else
+                    (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                            p_dev_rec->dev_class,
+                                                            p_dev_rec->sec_bd_name, HCI_ERR_CONNECTION_TOUT);
+            }
+            break;
+
+        case BTM_PAIR_STATE_WAIT_NUMERIC_CONFIRM:
+            btsnd_hcic_user_conf_reply (p_cb->pairing_bda, FALSE);
+            /* btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE); */
+            break;
+
+#if (BTM_LOCAL_IO_CAPS != BTM_IO_CAP_NONE)
+        case BTM_PAIR_STATE_KEY_ENTRY:
+            btsnd_hcic_user_passkey_neg_reply(p_cb->pairing_bda);
+            /* btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE); */
+            break;
+#endif /* !BTM_IO_CAP_NONE */
+
+#if BTM_OOB_INCLUDED == TRUE
+        case BTM_PAIR_STATE_WAIT_LOCAL_IOCAPS:
+            if (btm_cb.pairing_flags & BTM_PAIR_FLAGS_WE_STARTED_DD)
+                auth_req |= BTM_AUTH_DD_BOND;
+
+            btsnd_hcic_io_cap_req_reply (p_cb->pairing_bda, btm_cb.devcb.loc_io_caps,
+                                         BTM_OOB_NONE, auth_req);
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            break;
+
+        case BTM_PAIR_STATE_WAIT_LOCAL_OOB_RSP:
+            btsnd_hcic_rem_oob_neg_reply (p_cb->pairing_bda);
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            break;
+#endif /* BTM_OOB_INCLUDED */
+
+        case BTM_PAIR_STATE_WAIT_DISCONNECT:
+            /* simple pairing failed. Started a 1-sec timer at simple pairing complete.
+             * now it's time to tear down the ACL link*/
+            if (p_dev_rec == NULL)
+            {
+                BTM_TRACE_ERROR2 ("btm_sec_pairing_timeout() BTM_PAIR_STATE_WAIT_DISCONNECT unknown BDA: %08x%04x",
+                                  (p_cb->pairing_bda[0]<<24) + (p_cb->pairing_bda[1]<<16) + (p_cb->pairing_bda[2]<<8) + p_cb->pairing_bda[3],
+                                  (p_cb->pairing_bda[4] << 8) + p_cb->pairing_bda[5]);
+                break;
+            }
+            btm_sec_send_hci_disconnect (p_dev_rec, HCI_ERR_AUTH_FAILURE);
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            break;
+
+        case BTM_PAIR_STATE_WAIT_AUTH_COMPLETE:
+            /* We need to notify the UI that timeout has happened while waiting for authentication*/
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            if (btm_cb.api.p_auth_complete_callback)
+            {
+                if (p_dev_rec == NULL)
+                {
+                    name[0] = 0;
+                    (*btm_cb.api.p_auth_complete_callback) (p_cb->pairing_bda,
+                                                            NULL,
+                                                            name, HCI_ERR_CONNECTION_TOUT);
+                }
+                else
+                    (*btm_cb.api.p_auth_complete_callback) (p_dev_rec->bd_addr,
+                                                            p_dev_rec->dev_class,
+                                                            p_dev_rec->sec_bd_name, HCI_ERR_CONNECTION_TOUT);
+            }
+            break;
+
+        default:
+            BTM_TRACE_WARNING1 ("btm_sec_pairing_timeout() not processed state: %s", btm_pair_state_descr(btm_cb.pairing_state));
+            btm_sec_change_pairing_state (BTM_PAIR_STATE_IDLE);
+            break;
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_pin_code_request
+**
+** Description      This function is called when controller requests PIN code
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+void btm_sec_pin_code_request (UINT8 *p_bda)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    tBTM_CB          *p_cb = &btm_cb;
+
+    BTM_TRACE_EVENT3 ("btm_sec_pin_code_request()  State: %s, BDA:%04x%08x",
+                      btm_pair_state_descr(btm_cb.pairing_state),
+                      (p_bda[0]<<8)+p_bda[1], (p_bda[2]<<24)+(p_bda[3]<<16)+(p_bda[4]<<8)+p_bda[5] );
+
+    if (btm_cb.pairing_state != BTM_PAIR_STATE_IDLE)
+    {
+        if ( (memcmp (p_bda, btm_cb.pairing_bda, BD_ADDR_LEN) == 0)  &&
+             (btm_cb.pairing_state == BTM_PAIR_STATE_WAIT_AUTH_COMPLETE) )
+        {
+             /* fake this out - porshe carkit issue - */
+//            btm_cb.pairing_state = BTM_PAIR_STATE_IDLE;
+             if(! btm_cb.pin_code_len_saved)
+             {
+                 btsnd_hcic_pin_code_neg_reply (p_bda);
+                 return;
+             }
+             else
+             {
+                 btsnd_hcic_pin_code_req_reply (p_bda, btm_cb.pin_code_len_saved, p_cb->pin_code);
+      	         return;
+             }
+        }
+        else if ((btm_cb.pairing_state != BTM_PAIR_STATE_WAIT_PIN_REQ)
+                 || memcmp (p_bda, btm_cb.pairing_bda, BD_ADDR_LEN) != 0)
+        {
+            BTM_TRACE_WARNING1 ("btm_sec_pin_code_request() rejected - state: %s",
+                                btm_pair_state_descr(btm_cb.pairing_state));
+
+#ifdef PORCHE_PAIRING_CONFLICT
+            /* reply pin code again due to counter in_rand when local initiates pairing */
+            BTM_TRACE_EVENT0 ("btm_sec_pin_code_request from remote dev. for local initiated pairing");
+            if(! btm_cb.pin_code_len_saved)
+            {
+                btsnd_hcic_pin_code_neg_reply (p_bda);
+            }
+            else
+            {
+                btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+                btsnd_hcic_pin_code_req_reply (p_bda, btm_cb.pin_code_len_saved, p_cb->pin_code);
+            }
+#else
+            btsnd_hcic_pin_code_neg_reply (p_bda);
+#endif
+            return;
+        }
+    }
+
+    p_dev_rec = btm_find_or_alloc_dev (p_bda);
+    /* received PIN code request. must be non-sm4 */
+    p_dev_rec->sm4 = BTM_SM4_KNOWN;
+
+    if (btm_cb.pairing_state == BTM_PAIR_STATE_IDLE)
+    {
+        memcpy (btm_cb.pairing_bda, p_bda, BD_ADDR_LEN);
+
+        btm_cb.pairing_flags = BTM_PAIR_FLAGS_PEER_STARTED_DD;
+        /* Make sure we reset the trusted mask to help against attacks */
+        BTM_SEC_CLR_TRUSTED_DEVICE(p_dev_rec->trusted_mask);
+    }
+
+    if (!p_cb->pairing_disabled && (p_cb->cfg.pin_type == HCI_PIN_TYPE_FIXED))
+    {
+        BTM_TRACE_EVENT0 ("btm_sec_pin_code_request fixed pin replying");
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+        btsnd_hcic_pin_code_req_reply (p_bda, p_cb->cfg.pin_code_len, p_cb->cfg.pin_code);
+        return;
+    }
+
+    /* Use the connecting device's CoD for the connection */
+    if ( (!memcmp (p_bda, p_cb->connecting_bda, BD_ADDR_LEN))
+         &&  (p_cb->connecting_dc[0] || p_cb->connecting_dc[1] || p_cb->connecting_dc[2]) )
+        memcpy (p_dev_rec->dev_class, p_cb->connecting_dc, DEV_CLASS_LEN);
+
+    /* We could have started connection after asking user for the PIN code */
+    if (btm_cb.pin_code_len != 0)
+    {
+        BTM_TRACE_EVENT0 ("btm_sec_pin_code_request bonding sending reply");
+        btsnd_hcic_pin_code_req_reply (p_bda, btm_cb.pin_code_len, p_cb->pin_code);
+
+#ifdef PORCHE_PAIRING_CONFLICT
+        btm_cb.pin_code_len_saved = btm_cb.pin_code_len;
+#endif
+
+        /* Mark that we forwarded received from the user PIN code */
+        btm_cb.pin_code_len = 0;
+
+        /* We can change mode back right away, that other connection being established */
+        /* is not forced to be secure - found a FW issue, so we can not do this
+        btm_restore_mode(); */
+
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_AUTH_COMPLETE);
+    }
+
+    /* If pairing disabled OR (no PIN callback and not bonding) */
+    /* OR we could not allocate entry in the database reject pairing request */
+    else if (p_cb->pairing_disabled
+             || (p_cb->api.p_pin_callback == NULL)
+
+             /* OR Microsoft keyboard can for some reason try to establish connection */
+             /*  the only thing we can do here is to shut it up.  Normally we will be originator */
+             /*  for keyboard bonding */
+             || (!p_dev_rec->is_originator
+                 && ((p_dev_rec->dev_class[1] & BTM_COD_MAJOR_CLASS_MASK) == BTM_COD_MAJOR_PERIPHERAL)
+                 &&  (p_dev_rec->dev_class[2] & BTM_COD_MINOR_KEYBOARD)) )
+    {
+        BTM_TRACE_WARNING3("btm_sec_pin_code_request(): Pairing disabled:%d; PIN callback:%x, Dev Rec:%x!",
+                           p_cb->pairing_disabled, p_cb->api.p_pin_callback, p_dev_rec);
+
+        btsnd_hcic_pin_code_neg_reply (p_bda);
+    }
+    /* Notify upper layer of PIN request and start expiration timer */
+    else
+    {
+        btm_cb.pin_code_len_saved = 0;
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_LOCAL_PIN);
+        /* Pin code request can not come at the same time as connection request */
+        memcpy (p_cb->connecting_bda, p_bda, BD_ADDR_LEN);
+        memcpy (p_cb->connecting_dc,  p_dev_rec->dev_class, DEV_CLASS_LEN);
+
+        /* Check if the name is known */
+        /* Even if name is not known we might not be able to get one */
+        /* this is the case when we are already getting something from the */
+        /* device, so HCI level is flow controlled */
+        /* Also cannot send remote name request while paging, i.e. connection is not completed */
+        if (p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+        {
+            BTM_TRACE_EVENT0 ("btm_sec_pin_code_request going for callback");
+
+            btm_cb.pairing_flags |= BTM_PAIR_FLAGS_PIN_REQD;
+            if (p_cb->api.p_pin_callback)
+                (*p_cb->api.p_pin_callback) (p_bda, p_dev_rec->dev_class, p_dev_rec->sec_bd_name);
+        }
+        else
+        {
+            BTM_TRACE_EVENT0 ("btm_sec_pin_code_request going for remote name");
+
+            /* We received PIN code request for the device with unknown name */
+            /* it is not user friendly just to ask for the PIN without name */
+            /* try to get name at first */
+            if (!btsnd_hcic_rmt_name_req (p_dev_rec->bd_addr,
+                                          HCI_PAGE_SCAN_REP_MODE_R1,
+                                          HCI_MANDATARY_PAGE_SCAN_MODE, 0))
+            {
+                p_dev_rec->sec_flags |= BTM_SEC_NAME_KNOWN;
+                p_dev_rec->sec_bd_name[0] = 'f';
+                p_dev_rec->sec_bd_name[1] = '0';
+                BTM_TRACE_ERROR0 ("can not send rmt_name_req?? fake a name and call callback");
+
+                btm_cb.pairing_flags |= BTM_PAIR_FLAGS_PIN_REQD;
+                if (p_cb->api.p_pin_callback)
+                    (*p_cb->api.p_pin_callback) (p_bda, p_dev_rec->dev_class, p_dev_rec->sec_bd_name);
+            }
+        }
+    }
+
+    return;
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_update_clock_offset
+**
+** Description      This function is called to update clock offset
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_update_clock_offset (UINT16 handle, UINT16 clock_offset)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec;
+    tBTM_INQ_INFO     *p_inq_info;
+
+    if ((p_dev_rec = btm_find_dev_by_handle (handle)) == NULL)
+        return;
+
+    p_dev_rec->clock_offset = clock_offset | BTM_CLOCK_OFFSET_VALID;
+
+    if ((p_inq_info = BTM_InqDbRead(p_dev_rec->bd_addr)) == NULL)
+        return;
+
+    p_inq_info->results.clock_offset = clock_offset | BTM_CLOCK_OFFSET_VALID;
+}
+
+
+/******************************************************************
+** S T A T I C     F U N C T I O N S
+*******************************************************************/
+
+/*******************************************************************************
+**
+** Function         btm_sec_execute_procedure
+**
+** Description      This function is called to start required security
+**                  procedure.  There is a case when multiplexing protocol
+**                  calls this function on the originating side, connection to
+**                  the peer will not be established.  This function in this
+**                  case performs only authorization.
+**
+** Returns          BTM_SUCCESS     - permission is granted
+**                  BTM_CMD_STARTED - in process
+**                  BTM_NO_RESOURCES  - permission declined
+**
+*******************************************************************************/
+static tBTM_STATUS btm_sec_execute_procedure (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    BTM_TRACE_EVENT3 ("btm_sec_execute_procedure: Required:0x%x Flags:0x%x State:%d",
+                      p_dev_rec->security_required, p_dev_rec->sec_flags, p_dev_rec->sec_state);
+
+    /* There is a chance that we are getting name.  Wait until done. */
+    if (p_dev_rec->sec_state != 0)
+        return(BTM_CMD_STARTED);
+
+    /* If any security is required, get the name first */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+        && (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE))
+    {
+        BTM_TRACE_EVENT0 ("Security Manager: Start get name");
+        if (!btm_sec_start_get_name (p_dev_rec))
+        {
+            return(BTM_NO_RESOURCES);
+        }
+        return(BTM_CMD_STARTED);
+    }
+
+    /* If connection is not authenticated and authentication is required */
+    /* start authentication and return PENDING to the caller */
+    if ((!(p_dev_rec->sec_flags & BTM_SEC_AUTHENTICATED))
+        && (( p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_OUT_AUTHENTICATE))
+            || (!p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_IN_AUTHENTICATE)))
+        && (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE))
+    {
+#if (L2CAP_UCD_INCLUDED == TRUE)
+        /* if incoming UCD packet, discard it */
+        if ( !p_dev_rec->is_originator && (p_dev_rec->is_ucd == TRUE ))
+            return(BTM_FAILED_ON_SECURITY);
+#endif
+
+        BTM_TRACE_EVENT0 ("Security Manager: Start authentication");
+
+        if (!btm_sec_start_authentication (p_dev_rec))
+        {
+            return(BTM_NO_RESOURCES);
+        }
+        return(BTM_CMD_STARTED);
+    }
+
+    /* If connection is not encrypted and encryption is required */
+    /* start encryption and return PENDING to the caller */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_ENCRYPTED)
+        && (( p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_OUT_ENCRYPT))
+            || (!p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_IN_ENCRYPT)))
+        && (p_dev_rec->hci_handle != BTM_SEC_INVALID_HANDLE))
+    {
+#if (L2CAP_UCD_INCLUDED == TRUE)
+        /* if incoming UCD packet, discard it */
+        if ( !p_dev_rec->is_originator && (p_dev_rec->is_ucd == TRUE ))
+            return(BTM_FAILED_ON_SECURITY);
+#endif
+
+        BTM_TRACE_EVENT0 ("Security Manager: Start encryption");
+
+        if (!btm_sec_start_encryption (p_dev_rec))
+        {
+            return(BTM_NO_RESOURCES);
+        }
+        return(BTM_CMD_STARTED);
+    }
+
+    /* If connection is not authorized and authorization is required */
+    /* start authorization and return PENDING to the caller */
+    if (!(p_dev_rec->sec_flags & BTM_SEC_AUTHORIZED)
+        && (( p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_OUT_AUTHORIZE))
+            || (!p_dev_rec->is_originator && (p_dev_rec->security_required & BTM_SEC_IN_AUTHORIZE))))
+    {
+        BTM_TRACE_EVENT2 ("service id:%d, is trusted:%d",
+                          p_dev_rec->p_cur_service->service_id,
+                          (BTM_SEC_IS_SERVICE_TRUSTED(p_dev_rec->trusted_mask,
+                                                      p_dev_rec->p_cur_service->service_id)));
+        if ((btm_sec_are_all_trusted(p_dev_rec->trusted_mask) == FALSE) &&
+            (p_dev_rec->p_cur_service->service_id < BTM_SEC_MAX_SERVICES) &&
+            (BTM_SEC_IS_SERVICE_TRUSTED(p_dev_rec->trusted_mask,
+                                        p_dev_rec->p_cur_service->service_id) == FALSE))
+        {
+            BTM_TRACE_EVENT0 ("Security Manager: Start authorization");
+            return(btm_sec_start_authorization (p_dev_rec));
+        }
+    }
+
+    /* All required  security procedures already established */
+    p_dev_rec->security_required &= ~(BTM_SEC_OUT_AUTHORIZE | BTM_SEC_IN_AUTHORIZE |
+                                      BTM_SEC_OUT_AUTHENTICATE | BTM_SEC_IN_AUTHENTICATE |
+                                      BTM_SEC_OUT_ENCRYPT | BTM_SEC_IN_ENCRYPT |
+                                      BTM_SEC_FORCE_MASTER | BTM_SEC_ATTEMPT_MASTER |
+                                      BTM_SEC_FORCE_SLAVE | BTM_SEC_ATTEMPT_SLAVE);
+
+    BTM_TRACE_EVENT2 ("Security Manager: trusted:0x%04x%04x", p_dev_rec->trusted_mask[1], p_dev_rec->trusted_mask[0]);
+    BTM_TRACE_EVENT0 ("Security Manager: access granted");
+
+    return(BTM_SUCCESS);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_start_get_name
+**
+** Description      This function is called to start get name procedure
+**
+** Returns          TRUE if started
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_start_get_name (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    UINT8 tempstate = p_dev_rec->sec_state;
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_GETTING_NAME;
+
+    /* Device should be connected, no need to provide correct page params */
+    /* 0 and NULL are as timeout and callback params because they are not used in security get name case */
+    if ((btm_initiate_rem_name (p_dev_rec->bd_addr, NULL, BTM_RMT_NAME_SEC,
+                                0, NULL)) != BTM_CMD_STARTED)
+    {
+        p_dev_rec->sec_state = tempstate;
+        return(FALSE);
+    }
+
+    return(TRUE);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_start_authentication
+**
+** Description      This function is called to start authentication
+**
+** Returns          TRUE if started
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_start_authentication (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    p_dev_rec->sec_state = BTM_SEC_STATE_AUTHENTICATING;
+
+    return(btsnd_hcic_auth_request (p_dev_rec->hci_handle));
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_start_encryption
+**
+** Description      This function is called to start encryption
+**
+** Returns          TRUE if started
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_start_encryption (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    if (!btsnd_hcic_set_conn_encrypt (p_dev_rec->hci_handle, TRUE))
+        return(FALSE);
+
+    p_dev_rec->sec_state = BTM_SEC_STATE_ENCRYPTING;
+    return(TRUE);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_start_authorization
+**
+** Description      This function is called to start authorization
+**
+** Returns          TRUE if started
+**
+*******************************************************************************/
+static UINT8 btm_sec_start_authorization (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    UINT8    result;
+    UINT8   *p_service_name = NULL;
+    UINT8    service_id;
+
+    if ((p_dev_rec->sec_flags & BTM_SEC_NAME_KNOWN)
+        || (p_dev_rec->hci_handle == BTM_SEC_INVALID_HANDLE))
+    {
+        if (!btm_cb.api.p_authorize_callback)
+            return(BTM_MODE_UNSUPPORTED);
+
+        if (p_dev_rec->p_cur_service)
+        {
+#if BTM_SEC_SERVICE_NAME_LEN > 0
+            if (p_dev_rec->is_originator)
+                p_service_name = p_dev_rec->p_cur_service->orig_service_name;
+            else
+                p_service_name = p_dev_rec->p_cur_service->term_service_name;
+#endif
+            service_id = p_dev_rec->p_cur_service->service_id;
+        }
+        else
+            service_id = 0;
+
+        p_dev_rec->sec_state = BTM_SEC_STATE_AUTHORIZING;
+        result = (*btm_cb.api.p_authorize_callback) (p_dev_rec->bd_addr,
+                                                     p_dev_rec->dev_class,
+                                                     p_dev_rec->sec_bd_name,
+                                                     p_service_name,
+                                                     service_id,
+                                                     p_dev_rec->is_originator);
+        if (result == BTM_SUCCESS)
+        {
+            p_dev_rec->sec_flags |= BTM_SEC_AUTHORIZED;
+            p_dev_rec->sec_state = BTM_SEC_STATE_IDLE;
+        }
+        return(result);
+    }
+    btm_sec_start_get_name (p_dev_rec);
+    return(BTM_CMD_STARTED);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_are_all_trusted
+**
+** Description      This function is called check if all services are trusted
+**
+** Returns          TRUE if all are trusted, otherwise FALSE
+**
+*******************************************************************************/
+BOOLEAN btm_sec_are_all_trusted(UINT32 p_mask[])
+{
+    int trusted_inx;
+    for (trusted_inx = 0; trusted_inx < BTM_SEC_SERVICE_ARRAY_SIZE; trusted_inx++)
+    {
+        if (p_mask[trusted_inx] != BTM_SEC_TRUST_ALL)
+            return(FALSE);
+    }
+
+    return(TRUE);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_find_first_serv
+**
+** Description      Look for the first record in the service database
+**                  with specified PSM
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_first_serv (CONNECTION_TYPE conn_type, UINT16 psm)
+{
+    tBTM_SEC_SERV_REC *p_serv_rec = &btm_cb.sec_serv_rec[0];
+    int i;
+    BOOLEAN is_originator;
+
+#if (L2CAP_UCD_INCLUDED == TRUE)
+
+    if ( conn_type & CONNECTION_TYPE_ORIG_MASK )
+        is_originator = TRUE;
+    else
+        is_originator = FALSE;
+#else
+    is_originator = conn_type;
+#endif
+
+    if (is_originator && btm_cb.p_out_serv && btm_cb.p_out_serv->psm == psm)
+    {
+        /* If this is outgoing connection and the PSM matches p_out_serv,
+         * use it as the current service */
+        return btm_cb.p_out_serv;
+    }
+
+    /* otherwise, just find the first record with the specified PSM */
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_serv_rec++)
+    {
+        if ( (p_serv_rec->security_flags & BTM_SEC_IN_USE) && (p_serv_rec->psm == psm) )
+            return(p_serv_rec);
+    }
+    return(NULL);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_find_next_serv
+**
+** Description      Look for the next record in the service database
+**                  with specified PSM
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_next_serv (tBTM_SEC_SERV_REC *p_cur)
+{
+    tBTM_SEC_SERV_REC *p_serv_rec   = &btm_cb.sec_serv_rec[0];
+    int               i;
+
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_serv_rec++)
+    {
+        if ((p_serv_rec->security_flags & BTM_SEC_IN_USE)
+            && (p_serv_rec->psm == p_cur->psm) )
+        {
+            if (p_cur != p_serv_rec)
+            {
+                return(p_serv_rec);
+            }
+        }
+    }
+    return(NULL);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_find_mx_serv
+**
+** Description      Look for the record in the service database with specified
+**                  PSM and multiplexor channel information
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+static tBTM_SEC_SERV_REC *btm_sec_find_mx_serv (UINT8 is_originator, UINT16 psm,
+                                                UINT32 mx_proto_id, UINT32 mx_chan_id)
+{
+    tBTM_SEC_SERV_REC *p_out_serv = btm_cb.p_out_serv;
+    tBTM_SEC_SERV_REC *p_serv_rec = &btm_cb.sec_serv_rec[0];
+    int i;
+
+    BTM_TRACE_DEBUG0 ("btm_sec_find_mx_serv");
+    if (is_originator && p_out_serv && p_out_serv->psm == psm
+        && p_out_serv->mx_proto_id == mx_proto_id
+        && p_out_serv->orig_mx_chan_id == mx_chan_id)
+    {
+        /* If this is outgoing connection and the parameters match p_out_serv,
+         * use it as the current service */
+        return btm_cb.p_out_serv;
+    }
+
+    /* otherwise, the old way */
+    for (i = 0; i < BTM_SEC_MAX_SERVICE_RECORDS; i++, p_serv_rec++)
+    {
+        if ((p_serv_rec->security_flags & BTM_SEC_IN_USE)
+            && (p_serv_rec->psm == psm)
+            && (p_serv_rec->mx_proto_id == mx_proto_id)
+            && (( is_originator && (p_serv_rec->orig_mx_chan_id  == mx_chan_id))
+                || (!is_originator && (p_serv_rec->term_mx_chan_id  == mx_chan_id))))
+        {
+            return(p_serv_rec);
+        }
+    }
+    return(NULL);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_collision_timeout
+**
+** Description      Encryption could not start because of the collision
+**                  try to do it again
+**
+** Returns          Pointer to the TLE struct
+**
+*******************************************************************************/
+static void btm_sec_collision_timeout (TIMER_LIST_ENT *p_tle)
+{
+    tBTM_STATUS status;
+
+    BTM_TRACE_EVENT0 ("btm_sec_collision_timeout()");
+    btm_cb.sec_collision_tle.param = 0;
+
+    status = btm_sec_execute_procedure (btm_cb.p_collided_dev_rec);
+
+    /* If result is pending reply from the user or from the device is pending */
+    if (status != BTM_CMD_STARTED)
+    {
+        /* There is no next procedure or start of procedure failed, notify the waiting layer */
+        btm_sec_dev_rec_cback_event (btm_cb.p_collided_dev_rec, status);
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_link_key_request
+**
+** Description      This function is called when controller requests link key
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+static void btm_send_link_key_notif (tBTM_SEC_DEV_REC *p_dev_rec)
+{
+    if (btm_cb.api.p_link_key_callback)
+        (*btm_cb.api.p_link_key_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class,
+                                           p_dev_rec->sec_bd_name, p_dev_rec->link_key,
+                                           p_dev_rec->link_key_type);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_ReadTrustedMask
+**
+** Description      Get trusted mask for the peer device
+**
+** Parameters:      bd_addr   - Address of the device
+**
+** Returns          NULL, if the device record is not found.
+**                  otherwise, the trusted mask
+**
+*******************************************************************************/
+UINT32 * BTM_ReadTrustedMask (BD_ADDR bd_addr)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec;
+
+    if ((p_dev_rec = btm_find_dev (bd_addr)) != NULL)
+    {
+        return(p_dev_rec->trusted_mask);
+    }
+    else
+    {
+        return NULL;
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_restore_mode
+**
+** Description      This function returns the security mode to previous setting
+**                  if it was changed during bonding.
+**
+**
+** Parameters:      void
+**
+*******************************************************************************/
+static void btm_restore_mode(void)
+{
+    if (btm_cb.security_mode_changed)
+    {
+        btm_cb.security_mode_changed = FALSE;
+        BTM_TRACE_DEBUG1("btm_restore_mode: Authen Enable -> %d", (btm_cb.security_mode == BTM_SEC_MODE_LINK));
+        btsnd_hcic_write_auth_enable ((UINT8)(btm_cb.security_mode == BTM_SEC_MODE_LINK));
+    }
+
+    if (btm_cb.pin_type_changed)
+    {
+        btm_cb.pin_type_changed = FALSE;
+        btsnd_hcic_write_pin_type (btm_cb.cfg.pin_type);
+    }
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_find_dev_by_sec_state
+**
+** Description      Look for the record in the device database for the device
+**                  which is being authenticated or encrypted
+**
+** Returns          Pointer to the record or NULL
+**
+*******************************************************************************/
+tBTM_SEC_DEV_REC *btm_sec_find_dev_by_sec_state (UINT8 state)
+{
+    tBTM_SEC_DEV_REC *p_dev_rec = &btm_cb.sec_dev_rec[0];
+    int i;
+
+    for (i = 0; i < BTM_SEC_MAX_DEVICE_RECORDS; i++, p_dev_rec++)
+    {
+        if ((p_dev_rec->sec_flags & BTM_SEC_IN_USE)
+            && (p_dev_rec->sec_state == state))
+            return(p_dev_rec);
+    }
+    return(NULL);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_snd_conn_encrypt
+**
+** Description      This function is called to start/stop encryption
+**                  Used by JSR-82
+**
+** Returns          TRUE if request started
+**
+*******************************************************************************/
+BOOLEAN BTM_snd_conn_encrypt (UINT16  handle, BOOLEAN enable)
+{
+    tBTM_SEC_DEV_REC  *p_dev_rec = btm_find_dev_by_handle (handle);
+
+    BTM_TRACE_EVENT2 ("BTM_snd_conn_encrypt Security Manager: encrypt_change p_dev_rec : 0x%x, enable = %s", p_dev_rec, (enable == TRUE) ? "TRUE" : "FALSE");
+
+    if (!p_dev_rec)
+    {
+        BTM_TRACE_EVENT1 ("BTM_snd_conn_encrypt Error no  p_dev_rec : 0x%x\n", p_dev_rec);
+        return(FALSE);
+    }
+
+    if ( p_dev_rec->sec_state == BTM_SEC_STATE_IDLE)
+    {
+        if (!btsnd_hcic_set_conn_encrypt (handle, enable))
+            return(FALSE);
+
+        p_dev_rec->sec_state = BTM_SEC_STATE_ENCRYPTING;
+
+        return(TRUE);
+    }
+    else
+        return(FALSE);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_change_pairing_state
+**
+** Description      This function is called to change pairing state
+**
+*******************************************************************************/
+static void btm_sec_change_pairing_state (tBTM_PAIRING_STATE new_state)
+{
+    tBTM_PAIRING_STATE  old_state = btm_cb.pairing_state;
+
+    BTM_TRACE_EVENT1 ("btm_sec_change_pairing_state  Old: %s",  btm_pair_state_descr(btm_cb.pairing_state));
+    BTM_TRACE_EVENT2 ("btm_sec_change_pairing_state  New: %s pairing_flags:0x%x",btm_pair_state_descr(new_state), btm_cb.pairing_flags);
+
+    btm_cb.pairing_state = new_state;
+
+    if (new_state == BTM_PAIR_STATE_IDLE)
+    {
+        btu_stop_timer (&btm_cb.pairing_tle);
+
+        btm_cb.pairing_flags = 0;
+        btm_cb.pin_code_len  = 0;
+
+        /* Make sure the the lcb shows we are not bonding */
+        l2cu_update_lcb_4_bonding (btm_cb.pairing_bda, FALSE);
+
+        btm_restore_mode();
+        btm_sec_check_pending_reqs();
+        btm_inq_clear_ssp();
+
+        memset (btm_cb.pairing_bda, 0xFF, BD_ADDR_LEN);
+    }
+    else
+    {
+        /* If transitionng out of idle, mark the lcb as bonding */
+        if (old_state == BTM_PAIR_STATE_IDLE)
+            l2cu_update_lcb_4_bonding (btm_cb.pairing_bda, TRUE);
+
+        btm_cb.pairing_tle.param = (TIMER_PARAM_TYPE)btm_sec_pairing_timeout;
+
+        btu_start_timer (&btm_cb.pairing_tle, BTU_TTYPE_USER_FUNC, BTM_SEC_TIMEOUT_VALUE);
+    }
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_pair_state_descr
+**
+** Description      Return state description for tracing
+**
+*******************************************************************************/
+#if (BT_USE_TRACES == TRUE)
+static char *btm_pair_state_descr (tBTM_PAIRING_STATE state)
+{
+#if (BT_TRACE_VERBOSE == TRUE)
+    switch (state)
+    {
+        case BTM_PAIR_STATE_IDLE:                   return("IDLE");
+        case BTM_PAIR_STATE_GET_REM_NAME:           return("GET_REM_NAME");
+        case BTM_PAIR_STATE_WAIT_PIN_REQ:           return("WAIT_PIN_REQ");
+        case BTM_PAIR_STATE_WAIT_LOCAL_PIN:         return("WAIT_LOCAL_PIN");
+        case BTM_PAIR_STATE_WAIT_NUMERIC_CONFIRM:   return("WAIT_NUM_CONFIRM");
+        case BTM_PAIR_STATE_KEY_ENTRY:              return("KEY_ENTRY");
+        case BTM_PAIR_STATE_WAIT_LOCAL_OOB_RSP:     return("WAIT_LOCAL_OOB_RSP");
+        case BTM_PAIR_STATE_WAIT_LOCAL_IOCAPS:      return("WAIT_LOCAL_IOCAPS");
+        case BTM_PAIR_STATE_INCOMING_SSP:           return("INCOMING_SSP");
+        case BTM_PAIR_STATE_WAIT_AUTH_COMPLETE:     return("WAIT_AUTH_COMPLETE");
+        case BTM_PAIR_STATE_WAIT_DISCONNECT:        return("WAIT_DISCONNECT");
+    }
+
+    return("???");
+#else
+    sprintf(btm_cb.state_temp_buffer,"%hu",state);
+
+    return(btm_cb.state_temp_buffer);
+#endif
+}
+#endif
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_dev_rec_cback_event
+**
+** Description      This function calls the callback function with the given
+**                  result and clear the callback function.
+**
+** Parameters:      void
+**
+*******************************************************************************/
+void btm_sec_dev_rec_cback_event (tBTM_SEC_DEV_REC *p_dev_rec, UINT8 res)
+{
+    tBTM_SEC_CALLBACK   *p_callback = p_dev_rec->p_callback;
+
+    if (p_dev_rec->p_callback)
+    {
+        p_dev_rec->p_callback = NULL;
+
+        (*p_callback) (p_dev_rec->bd_addr, p_dev_rec->p_ref_data, res);
+
+    }
+    btm_sec_check_pending_reqs();
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_queue_mx_request
+**
+** Description      Return state description for tracing
+**
+*******************************************************************************/
+static BOOLEAN btm_sec_queue_mx_request (BD_ADDR bd_addr,  UINT16 psm,  BOOLEAN is_orig,
+                                         UINT32 mx_proto_id, UINT32 mx_chan_id,
+                                         tBTM_SEC_CALLBACK *p_callback, void *p_ref_data)
+{
+    tBTM_SEC_QUEUE_ENTRY    *p_e;
+
+    p_e = (tBTM_SEC_QUEUE_ENTRY *)GKI_getbuf (sizeof(tBTM_SEC_QUEUE_ENTRY));
+
+    if (p_e)
+    {
+        p_e->psm            = psm;
+        p_e->is_orig        = is_orig;
+        p_e->p_callback     = p_callback;
+        p_e->p_ref_data     = p_ref_data;
+        p_e->mx_proto_id    = mx_proto_id;
+        p_e->mx_chan_id     = mx_chan_id;
+
+        memcpy (p_e->bd_addr, bd_addr, BD_ADDR_LEN);
+
+        BTM_TRACE_EVENT4 ("btm_sec_queue_mx_request() PSM: 0x%04x  Is_Orig: %u  mx_proto_id: %u  mx_chan_id: %u",
+                          psm, is_orig, mx_proto_id, mx_chan_id);
+
+        GKI_enqueue (&btm_cb.sec_pending_q, p_e);
+
+        return(TRUE);
+    }
+
+    return(FALSE);
+}
+
+static BOOLEAN btm_sec_check_prefetch_pin (tBTM_SEC_DEV_REC  *p_dev_rec)
+{
+    UINT8 major = (UINT8)(p_dev_rec->dev_class[1] & BTM_COD_MAJOR_CLASS_MASK);
+    UINT8 minor = (UINT8)(p_dev_rec->dev_class[2] & BTM_COD_MINOR_CLASS_MASK);
+    BOOLEAN rv = FALSE;
+
+    if ((major == BTM_COD_MAJOR_AUDIO)
+        &&  ((minor == BTM_COD_MINOR_CONFM_HANDSFREE) || (minor == BTM_COD_MINOR_CAR_AUDIO)) )
+    {
+        BTM_TRACE_EVENT2 ("btm_sec_check_prefetch_pin: Skipping pre-fetch PIN for carkit COD Major: 0x%02x Minor: 0x%02x", major, minor);
+
+        if (btm_cb.security_mode_changed == FALSE)
+        {
+            btm_cb.security_mode_changed = TRUE;
+#ifdef APPL_AUTH_WRITE_EXCEPTION
+            if(!(APPL_AUTH_WRITE_EXCEPTION)(p_dev_rec->bd_addr))
+#endif
+                btsnd_hcic_write_auth_enable (TRUE);
+        }
+    }
+    else
+    {
+        btm_sec_change_pairing_state (BTM_PAIR_STATE_WAIT_LOCAL_PIN);
+
+        /* If we got a PIN, use that, else try to get one */
+        if (btm_cb.pin_code_len)
+        {
+            BTM_PINCodeReply (p_dev_rec->bd_addr, BTM_SUCCESS, btm_cb.pin_code_len, btm_cb.pin_code, p_dev_rec->trusted_mask);
+        }
+        else
+        {
+            /* pin was not supplied - pre-fetch pin code now */
+            if (btm_cb.api.p_pin_callback && ((btm_cb.pairing_flags & BTM_PAIR_FLAGS_PIN_REQD) == 0))
+            {
+                BTM_TRACE_DEBUG0("btm_sec_check_prefetch_pin: PIN code callback called");
+                if (btm_bda_to_acl(p_dev_rec->bd_addr) == NULL)
+                btm_cb.pairing_flags |= BTM_PAIR_FLAGS_PIN_REQD;
+                (btm_cb.api.p_pin_callback) (p_dev_rec->bd_addr, p_dev_rec->dev_class, p_dev_rec->sec_bd_name);
+            }
+        }
+
+        rv = TRUE;
+    }
+
+    return rv;
+}
+
+#if (BLE_INCLUDED == TRUE)
+/*******************************************************************************
+**
+** Function         btm_sec_clear_ble_keys
+**
+** Description      This function is called to clear out the BLE keys.
+**                  Typically when devices are removed in BTM_SecDeleteDevice,
+**                  or when a new BT Link key is generated.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_sec_clear_ble_keys (tBTM_SEC_DEV_REC  *p_dev_rec)
+{
+
+    BTM_TRACE_DEBUG0 ("btm_sec_clear_ble_keys: Clearing BLE Keys");
+#if (SMP_INCLUDED== TRUE)
+    p_dev_rec->ble.key_type = 0;
+    memset (&p_dev_rec->ble.keys, 0, sizeof(tBTM_SEC_BLE_KEYS));
+#endif
+    gatt_delete_dev_from_srv_chg_clt_list(p_dev_rec->bd_addr);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_sec_is_a_bonded_dev
+**
+** Description       Is the specified device is a bonded device
+**
+** Returns          TRUE - dev is bonded
+**
+*******************************************************************************/
+BOOLEAN btm_sec_is_a_bonded_dev (BD_ADDR bda)
+{
+
+    tBTM_SEC_DEV_REC *p_dev_rec= btm_find_dev (bda);
+    BOOLEAN is_bonded= FALSE;
+
+#if (SMP_INCLUDED== TRUE)
+    if (p_dev_rec && (p_dev_rec->ble.key_type || (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN)))
+    {
+        is_bonded = TRUE;
+    }
+#endif
+    BTM_TRACE_DEBUG1 ("btm_sec_is_a_bonded_dev is_bonded=%d", is_bonded);
+    return(is_bonded);
+}
+
+/*******************************************************************************
+**
+** Function         btm_sec_find_bonded_dev
+**
+** Description      Find a bonded device starting from the specified index
+**
+** Returns          TRUE - found a bonded device
+**
+*******************************************************************************/
+BOOLEAN btm_sec_find_bonded_dev (UINT8 start_idx, UINT8 *p_found_idx, tBTM_SEC_DEV_REC *p_rec)
+{
+    BOOLEAN found= FALSE;
+
+#if (SMP_INCLUDED== TRUE)
+    tBTM_SEC_DEV_REC *p_dev_rec;
+    int i;
+    if (start_idx >= BTM_SEC_MAX_DEVICE_RECORDS)
+    {
+        BTM_TRACE_DEBUG0 ("LE bonded device not found");
+        return found;
+    }
+
+    p_dev_rec = &btm_cb.sec_dev_rec[start_idx];
+    for (i = start_idx; i < BTM_SEC_MAX_DEVICE_RECORDS; i++, p_dev_rec++)
+    {
+        if (p_dev_rec->ble.key_type || (p_dev_rec->sec_flags & BTM_SEC_LINK_KEY_KNOWN))
+        {
+            *p_found_idx = i;
+            p_rec = p_dev_rec;
+            break;
+        }
+    }
+    BTM_TRACE_DEBUG1 ("btm_sec_find_bonded_dev=%d", found);
+#endif
+    return(found);
+}
+#endif /* BLE_INCLUDED */
+
+#endif /* REVOLUTION */

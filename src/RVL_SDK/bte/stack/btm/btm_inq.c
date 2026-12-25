@@ -1,3667 +1,3893 @@
-#ifndef DECL_ADDRESS
-#ifdef __MWERKS__
-#define DECL_ADDRESS(addr) : (addr)
-#else
-#define DECL_ADDRESS(addr)
+/******************************************************************************
+ *
+ *  NOTICE OF CHANGES
+ *  2026/12/23:
+ *      - Restore the old inquiry: commands with buffers taken in advance, one bit per origin of a remote name request, no extended results
+ *      - Add the old functions of the discovery database
+ * 
+ *  Compile with REVOLUTION defined to include these changes.
+ * 
+ ******************************************************************************/
+
+
+
+/******************************************************************************
+ *
+ *  Copyright (C) 1999-2012 Broadcom Corporation
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at:
+ *
+ *  http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ ******************************************************************************/
+
+/******************************************************************************
+ *
+ *  This file contains functions that handle inquiries. These include
+ *  setting discoverable mode, controlling the mode of the Baseband, and
+ *  maintaining a small database of inquiry responses, with API for people
+ *  to browse it.
+ *
+ ******************************************************************************/
+
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <stddef.h>
+
+#include "bt_types.h"
+#include "gki.h"
+#include "hcimsgs.h"
+#include "btu.h"
+#include "btm_api.h"
+#include "btm_int.h"
+#include "hcidefs.h"
+
+#define BTM_INQ_REPLY_TIMEOUT   3       /* 3 second timeout waiting for responses */
+
+/* TRUE to enable DEBUG traces for btm_inq */
+#ifndef BTM_INQ_DEBUG
+#define BTM_INQ_DEBUG   FALSE
 #endif
-#endif
-extern unsigned char _speakerVolume;
+/********************************************************************************/
+/*                 L O C A L    D A T A    D E F I N I T I O N S                */
+/********************************************************************************/
+static const LAP general_inq_lap = {0x9e,0x8b,0x33};
+static const LAP limited_inq_lap = {0x9e,0x8b,0x00};
 
-// WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
-// each keeps its own pragmas between #pragma push and #pragma pop.
-
-// --- auto/text_803D0CAC.c
-#pragma push
-typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
-typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern unsigned char hd_cb[];
-extern const char lbl_804CB708[];
-extern const char lbl_804CB720[];
-extern const char lbl_804CB738[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char rfc_cb[];
-extern void rfcomm_l2cap_if_init(void);
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-extern int _initialized;
-extern unsigned char _sensorBarPos;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-extern void rfc_check_send_cmd(unsigned char *, int);
-struct s805572A0 { unsigned short a; unsigned short b; };
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void *);
-extern unsigned char __vt__Q36nw4hbm3lyt19ArcResourceAccessor[];
-void ControllerCallback__Q210homebutton10ControllerFll(int, int);
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char *, int);
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *, int, int);
-int WPADGetInfoAsync(int, int, void (*)(int, int));
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void PORT_DlcEstablishCnf(unsigned char *, unsigned int, int, int);
-extern const char *__HBMVersion[];
-#define __HBMVersion (__HBMVersion[0])
-extern unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-extern void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(void *, void *);
-extern int getSelectBtnNum__Q210homebutton10HomeButtonFv(void *);
-extern void __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, int);
-extern void OSRegisterShutdownFunction(void *);
-extern int WUDInit(void);
-extern void __dl__FPv(void *);
-extern void WPADiExcludeButton(void *);
-extern void WPADiCopyOut(void *);
-extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void WUD_DEBUGPrint(const char *, ...);
-extern const char lbl_804D09C4[];
-extern void WPADiInitSub(void);
-extern unsigned char _regShutdown;
-extern int _startup, _initialized, _recFlag, _recCnt;
-extern unsigned char ShutdownFunctionInfo[];
-extern void init__Q210homebutton10HomeButtonFv(void);
-extern const char lbl_804CD2E8[];
-extern const char lbl_804CD48C[];
-extern void port_rfc_closed(void *, int);
-extern const char lbl_804CD4A0[];
-extern void rfc_release_multiplexer_channel(void *);
-extern void RFCOMM_StartRsp(void *, unsigned short);
-extern const float lbl_804959D4[];
-extern unsigned char lbl_804CA4BC[];
-typedef struct {
-    unsigned char flags[8];
-    unsigned char firstAlarm[4][0x30];
-    unsigned char secondAlarm[4][0x30];
-    unsigned char *entries[4];
-} StateAlarmTable;
-extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
-extern unsigned char* _wpdcb[];
-extern unsigned char _dev_handle_index[];
-extern char lbl_804CA45C[];
-extern const char lbl_804CEF28[];
-extern const char lbl_804CEF40[];
-extern int WPADiHIDParser();
-extern const char lbl_804D0A30[];
-extern const char lbl_804D1074[];
-extern const char lbl_804D0A58[];
-extern unsigned int __THPLCWork512[];
-extern unsigned int __THPLCWork672[];
-extern const char* __THPVersion;
-extern int __THPInitFlag;
-extern void __mtspr(int, unsigned int);
-unsigned char* BTM_InqDbRead(unsigned char*);
-unsigned char* BTM_InqDbFirst(void);
-extern unsigned char btu_cb[];
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-extern void btm_cback_803FD850(int, int);
-extern unsigned char lbl_804C9738[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_80557438[];
-extern int memcmp(void*, void*, int);
-extern unsigned char lbl_804CA2C8[];
-extern char lbl_804CA8A8[];
-extern int btsnd_hcic_reset(void);
-extern int btsnd_hcic_read_local_features(void);
-extern void btsnd_hcic_change_name(void*, void*);
-extern unsigned char lbl_804C90A0[];
-extern void bta_dm_search_timer_cback(void);
-extern void bta_dm_discover_next_device(void);
-extern unsigned char bta_sys_cb[];
-extern void bta_hh_co_data(int, void*, int, int, int, int);
-extern char bta_hh_reg;
-extern void btm_sec_init(int);
-extern void btm_sco_init(void);
-extern unsigned int btm_esco_defaults[];
-typedef struct { unsigned int a, b, c, d; } Q4;
-typedef struct { unsigned int x, y; } Q2;
-typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
-typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* lbl_80557410;
-extern unsigned char appl_trace_level;
-extern unsigned char bta_dm_cb[];
-extern unsigned char bta_hh_cb[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_804C9354[];
-extern unsigned char HID_HostDeregister(void);
-extern unsigned char HID_HostCloseDev(unsigned int);
-extern void bta_hh_sm_execute(void* a, int b, void* c);
-extern void bta_hh_start_sdp(void* a, void* b);
-typedef struct S805448F4 {
-    unsigned char pad[0x72];
-    unsigned char b72;
-    unsigned char pad73;
-    unsigned char t74[8];
-    void (*cb)(void);
-} S805448F4;
-extern unsigned char lbl_8055F748;
-typedef struct {
-    unsigned char pad0[0x31];
-    unsigned char conn;
-    unsigned char pad32[2];
-    unsigned short unk34;
-    unsigned char pad36[4];
-    unsigned short unk3a;
-    unsigned char pad3c[0x18];
-    unsigned short unk54;
-    unsigned char pad56[2];
-    int unk58;
-    unsigned char pad5c[0xc0];
-} Slot80544C58;
-typedef struct {
-    Slot80544C58 slots[5];
-    unsigned char pad58c[0x38];
-    void (*cb)(void*);
-} Global80544C58;
-typedef struct {
-    unsigned char b0;
-    unsigned char pad[7];
-    unsigned short w8;
-} Msg80544C58;
-typedef struct {
-    unsigned char pad[0x10];
-    unsigned int unk10;
-} P80544C58;
-#define G80544C58 ((Global80544C58*)btm_cb)
-void btm_inq_db_reset(void);
-void btm_discovery_db_reset(void);
-void btm_acl_device_down(void);
-void btm_db_reset(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-extern unsigned char lbl_804C9080[];
-extern unsigned char lbl_804C9708[];
-void L2CA_SetIdleTimeoutByBdAddr(int, int);
-void bta_sys_disable(void);
-void* GKI_getpoolbuf(int);
-void btsnd_hcic_write_scan_enable(void*, int);
-void BTM_SendHciReset(void (*)(void));
-int L2CA_SetIdleTimeout(int, int, int);
-extern unsigned char lbl_804CC228[];
-extern unsigned char lbl_80552988[];
-extern unsigned char gap_cb[];
-extern unsigned char lbl_804CB040[];
-void gap_connect_ind(void);
-void gap_connect_cfm(void);
-void gap_config_ind(void);
-void gap_config_cfm(void);
-void gap_disconnect_ind(void);
-void gap_data_ind(void);
-void gap_congestion_ind(void);
-void btu_hcif_send_cmd(void);
-void bta_dm_reset_complete(void);
-void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
-void btsnd_hcic_write_inqscan_type(void*, int);
-void BTM_SetDiscoverability(int, int, int);
-void BTM_SetConnectability(int, int, int);
-void bta_dm_disable_pm(void);
-unsigned short BTM_GetNumAclLinks(void);
-void bta_dm_disable_conn_down_timer_cback(void);
-int btm_remove_acl(void*);
-void bta_dm_disable_timer_cback(void);
-void ptim_init(void*, int, unsigned char);
-extern void (*bta_dm_action[])(unsigned short*);
-extern unsigned char bta_dm_st_table[];
-extern unsigned char bta_dm_conn_srvcs[];
-extern unsigned char* lbl_805573F0;
-extern void btsnd_hcic_write_dev_class(void*, void*);
-extern void bta_dm_pm_cback(void);
-extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
-extern int BTM_PmRegister(int, void*, void*);
-extern void bta_dm_pm_set_mode(void*, int);
-extern unsigned char l2cb[];
-extern void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, int);
-extern void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
-extern void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
-extern void __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, int);
-extern int ARCFastOpen(unsigned int *, int, unsigned int *);
-extern int ARCGetStartAddrInMem(unsigned int *);
-extern unsigned int ARCGetLength(const unsigned int *);
-extern int ARCClose(void);
-extern const char *scBtnName__Q210homebutton10HomeButton[];
-extern const char *scFuncTouchPaneName__Q210homebutton10HomeButton[];
-extern const char lbl_804CB8B4[];
-extern int L2CA_DisconnectReq(void *);
-extern const char lbl_804CBD00[], lbl_804CBD34[];
-extern unsigned char *l2cu_find_rcb_by_psm(int);
-extern const char lbl_804CBFB0[], lbl_804CBFD0[];
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void PORT_LineStatusInd(unsigned char *, unsigned int, unsigned int);
-extern void rfc_send_rls(unsigned char *, unsigned int, int, unsigned int);
-extern void rfc_port_timer_stop(unsigned char *);
-extern void rfc_send_fcon(unsigned char *, int);
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void rfc_send_fcoff(unsigned char *, int);
-extern void rfc_send_buf_uih(unsigned char *, int, unsigned char *);
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-extern unsigned char lbl_804CA218[];
-extern unsigned char lbl_804CA258[];
-extern void btsnd_hcic_write_page_tout(void*, int);
-extern void btsnd_hcic_write_pagescan_type(void*, int);
-extern void btsnd_hcic_write_inquiry_mode(void*, int);
-extern unsigned char btsnd_hcic_rmt_name_req_cancel(void*);
-extern unsigned char lbl_804CA49C[];
-void ptim_timer_update(void*);
-void GKI_remove_from_timer_list(void*, int);
-void ptim_stop_timer(void*, int);
-void WUDiInitSub(void);
-void WUDGetAllocatedMemSize(void);
-typedef struct S80540EC0 {
-    int w0;
-    int pad[3];
-    unsigned char b10, b11, b12, b13;
-    int pad2[3];
-    void (*cb)(int, int);
-    int pad3;
-    unsigned char b28, b29;
-    unsigned char pad4[2];
-    unsigned short w34;
-    unsigned char pad5[2];
-    unsigned char b38;
-} S80540EC0;
-extern S80540EC0 usb;
-extern unsigned char uusb_g_usb_devid_found;
-extern unsigned char uusb_g_trace_state_initialized;
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void hcisu_h2_usb_cback(int, signed char);
-void bta_usb_close_evt(int);
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-typedef struct S80544C58Entry {
-    unsigned short id;
-    unsigned char pad0[0x108];
-    unsigned short w10a;
-    unsigned short w10c;
-    unsigned char pad2[0xa];
-    unsigned char b118;
-    unsigned char enabled;
-    unsigned char pad3[2];
-} S80544C58Entry;
-extern unsigned char btm_cb[];
-extern void OSCreateAlarm(void *);
-extern long long OSGetTime(void);
-extern unsigned int OS_BUS_CLOCK_SPEED;
-extern unsigned int OS_BUS_CLOCK;
-extern void OSSetPeriodicAlarm(void *, long long, long long, void *);
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2c_csm_execute(void *, int, void *);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-extern int l2c_link_hci_disc_comp(unsigned short, int);
-extern void rfc_port_timer_start(unsigned char *, int);
-extern void* memcpy(void*, const void*, unsigned long);
-extern void* memset(void*, int, unsigned long);
-extern void TRK_memcpy(void *, const void *, unsigned long);
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb(unsigned char*);
-extern void bta_dm_inq_cmpl_cb(unsigned char*);
-extern void BTM_DeviceAuthorized(void*, int, void*);
-
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-typedef struct {
-    void (*f0)(int, int, int);
-    void (*f1)(void*);
-    void (*f2)(void);
-} CbTable;
-extern CbTable* p_hcisu_if;
-extern void* p_hcisu_cfg;
-extern int WUDStopSyncSimple(void);
-extern void GKI_send_msg(int, int, int);
-extern void ptim_start_timer(void*, int, int, int);
-extern int __ntd_get_allocated_mem_size(void);
-typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
-extern void OSClearContext(OSContext *context);
-extern void OSSetCurrentContext(OSContext *context);
-extern int OSDisableInterrupts(void);
-extern int OSRestoreInterrupts(int level);
-typedef struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list_struct;
-typedef __va_list_struct va_list[1];
-extern void __builtin_va_info(void *);
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-extern char lbl_80542F20[];
-extern char lbl_80557418[];
-extern void vsprintf(char *, const char *, va_list);
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned char gki_cb[];
-extern unsigned char bta_sys_cb[];
-extern void WUDRegisterAllocator();
-extern unsigned char btu_count;
-extern int execute_btu;
-extern int _btu_g_count;
-extern int _btu_last_timer_tick;
-extern void btu_init_core(void);
-extern void BTE_InitStack(void);
-extern void bta_sys_init(void);
-extern void GKI_add_to_timer_list(void*, void*);
-typedef struct LNode LNode;
-struct LNode {
-    LNode* next;
-    int pad[2];
-    int count;
+#if (( BTM_EIR_CLIENT_INCLUDED == TRUE )||( BTM_EIR_SERVER_INCLUDED == TRUE ))
+#ifndef BTM_EIR_UUID_LKUP_TBL
+const UINT16 BTM_EIR_UUID_LKUP_TBL[BTM_EIR_MAX_SERVICES] =
+{
+    UUID_SERVCLASS_SERVICE_DISCOVERY_SERVER,
+/*    UUID_SERVCLASS_BROWSE_GROUP_DESCRIPTOR,   */
+/*    UUID_SERVCLASS_PUBLIC_BROWSE_GROUP,       */
+    UUID_SERVCLASS_SERIAL_PORT,
+    UUID_SERVCLASS_LAN_ACCESS_USING_PPP,
+    UUID_SERVCLASS_DIALUP_NETWORKING,
+    UUID_SERVCLASS_IRMC_SYNC,
+    UUID_SERVCLASS_OBEX_OBJECT_PUSH,
+    UUID_SERVCLASS_OBEX_FILE_TRANSFER,
+    UUID_SERVCLASS_IRMC_SYNC_COMMAND,
+    UUID_SERVCLASS_HEADSET,
+    UUID_SERVCLASS_CORDLESS_TELEPHONY,
+    UUID_SERVCLASS_AUDIO_SOURCE,
+    UUID_SERVCLASS_AUDIO_SINK,
+    UUID_SERVCLASS_AV_REM_CTRL_TARGET,
+/*    UUID_SERVCLASS_ADV_AUDIO_DISTRIBUTION,    */
+    UUID_SERVCLASS_AV_REMOTE_CONTROL,
+/*    UUID_SERVCLASS_VIDEO_CONFERENCING,        */
+    UUID_SERVCLASS_INTERCOM,
+    UUID_SERVCLASS_FAX,
+    UUID_SERVCLASS_HEADSET_AUDIO_GATEWAY,
+/*    UUID_SERVCLASS_WAP,                       */
+/*    UUID_SERVCLASS_WAP_CLIENT,                */
+    UUID_SERVCLASS_PANU,
+    UUID_SERVCLASS_NAP,
+    UUID_SERVCLASS_GN,
+    UUID_SERVCLASS_DIRECT_PRINTING,
+/*    UUID_SERVCLASS_REFERENCE_PRINTING,        */
+    UUID_SERVCLASS_IMAGING,
+    UUID_SERVCLASS_IMAGING_RESPONDER,
+    UUID_SERVCLASS_IMAGING_AUTO_ARCHIVE,
+    UUID_SERVCLASS_IMAGING_REF_OBJECTS,
+    UUID_SERVCLASS_HF_HANDSFREE,
+    UUID_SERVCLASS_AG_HANDSFREE,
+    UUID_SERVCLASS_DIR_PRT_REF_OBJ_SERVICE,
+/*    UUID_SERVCLASS_REFLECTED_UI,              */
+    UUID_SERVCLASS_BASIC_PRINTING,
+    UUID_SERVCLASS_PRINTING_STATUS,
+    UUID_SERVCLASS_HUMAN_INTERFACE,
+    UUID_SERVCLASS_CABLE_REPLACEMENT,
+    UUID_SERVCLASS_HCRP_PRINT,
+    UUID_SERVCLASS_HCRP_SCAN,
+/*    UUID_SERVCLASS_COMMON_ISDN_ACCESS,        */
+/*    UUID_SERVCLASS_VIDEO_CONFERENCING_GW,     */
+/*    UUID_SERVCLASS_UDI_MT,                    */
+/*    UUID_SERVCLASS_UDI_TA,                    */
+/*    UUID_SERVCLASS_VCP,                       */
+    UUID_SERVCLASS_SAP,
+    UUID_SERVCLASS_PBAP_PCE,
+    UUID_SERVCLASS_PBAP_PSE,
+    UUID_SERVCLASS_PHONE_ACCESS,
+    UUID_SERVCLASS_HEADSET_HS,
+    UUID_SERVCLASS_PNP_INFORMATION,
+/*    UUID_SERVCLASS_GENERIC_NETWORKING,        */
+/*    UUID_SERVCLASS_GENERIC_FILETRANSFER,      */
+/*    UUID_SERVCLASS_GENERIC_AUDIO,             */
+/*    UUID_SERVCLASS_GENERIC_TELEPHONY,         */
+/*    UUID_SERVCLASS_UPNP_SERVICE,              */
+/*    UUID_SERVCLASS_UPNP_IP_SERVICE,           */
+/*    UUID_SERVCLASS_ESDP_UPNP_IP_PAN,          */
+/*    UUID_SERVCLASS_ESDP_UPNP_IP_LAP,          */
+/*    UUID_SERVCLASS_ESDP_UPNP_IP_L2CAP,        */
+    UUID_SERVCLASS_VIDEO_SOURCE,
+    UUID_SERVCLASS_VIDEO_SINK,
+/*    UUID_SERVCLASS_VIDEO_DISTRIBUTION         */
+    UUID_SERVCLASS_MESSAGE_ACCESS,
+    UUID_SERVCLASS_MESSAGE_NOTIFICATION,
+    UUID_SERVCLASS_HDP_SOURCE,
+    UUID_SERVCLASS_HDP_SINK
 };
-typedef struct LHead {
-    LNode* first;
-    int unk_4;
-    int total;
-} LHead;
-extern void* memset(void*, int, unsigned long);
-extern void gki_buffer_init(void);
-extern void gki_timers_init(void);
-extern int OSEnableInterrupts(void);
-extern char Control_80510200[];
-extern int SCReplaceIntegerItem(void *, unsigned int, unsigned int);
-void CloseCallbackFromReloadError(void);
-extern void IUSB_CloseDeviceAsync(int, void (*)(void), int);
-extern void WUDStartFastSyncSimple(void);
-extern void uusb_CloseDeviceCB(char);
-extern int BTM_CancelRemoteDeviceName(void);
-extern void* bta_sys_sendmsg(void* p);
-extern void BTM_ClearInqDb(int);
-extern int BTM_IsInquiryActive(void);
-extern int BTM_CancelInquiry(void);
-int GKI_get_taskid(void);
-extern void GKI_disable(void);
-extern void GKI_enable(void);
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-extern void *memmove(void *dst, const void *src, unsigned long n);
-extern unsigned short _dev_handle_queue_size[];
-void fn_803E3988(int result, void* block);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern void IPCSetBufferLo(int);
-extern int iosCreateHeap(void *base, unsigned int size);
-extern int hid_8055727C;
-extern int __ios_Ipc2(void *request, int (*callback)(int, void *));
-extern unsigned char bUseSerialIO[];
-extern unsigned char gRecvCB[];
-extern int DBQueryData(void);
-extern int DBRead(unsigned char *buf, int len);
-extern void CircleBufferWriteBytes(void *table, unsigned char *buf, int len);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
+#else
+/*
+If customized UUID look-up table needs to be used,
+the followings should be defined in bdroid_buildcfg.h.
+BTM_EIR_UUID_LKUP_TBL = <customized UUID list>
+BTM_EIR_MAX_SERVICES = <number of UUID in list>
+*/
+#if (BTM_EIR_MAX_SERVICES == 0)
+const UINT16 BTM_EIR_UUID_LKUP_TBL[];
+#else
+extern UINT16 BTM_EIR_UUID_LKUP_TBL[BTM_EIR_MAX_SERVICES];
+#endif
+#endif
+#endif /* BTM_EIR_UUID_LKUP_TBL*/
 
-typedef void (*EXICallback)(int chan, OSContext *context);
+/********************************************************************************/
+/*              L O C A L    F U N C T I O N     P R O T O T Y P E S            */
+/********************************************************************************/
+static void         btm_initiate_inquiry (tBTM_INQUIRY_VAR_ST *p_inq);
+static tBTM_STATUS  btm_set_inq_event_filter (UINT8 filter_cond_type, tBTM_INQ_FILT_COND *p_filt_cond);
+static void         btm_clr_inq_result_flt (void);
 
-typedef struct EXIControl {
-    EXICallback exiCallback;
-    EXICallback tcCallback;
-    EXICallback extCallback;
-    unsigned int state;
-    int immLen;
-    unsigned char *immBuf;
-    unsigned int dev;
-    unsigned int id;
-    int idTime;
-    int items;
-    struct {
-        unsigned int dev;
-        EXICallback callback;
-    } queue[3];
-} EXIControl;
+#if ((BTM_EIR_SERVER_INCLUDED == TRUE)||(BTM_EIR_CLIENT_INCLUDED == TRUE))
+static UINT8        btm_convert_uuid_to_eir_service( UINT16 uuid16 );
+#endif
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+static void         btm_set_eir_uuid( UINT8 *p_eir, tBTM_INQ_RESULTS *p_results );
+static UINT8       *btm_eir_get_uuid_list( UINT8 *p_eir, UINT8 uuid_size,
+                                           UINT8 *p_num_uuid, UINT8 *p_uuid_list_type );
+static UINT16       btm_convert_uuid_to_uuid16( UINT8 *p_uuid, UINT8 uuid_size );
+#endif
 
-extern int __ieee754_rem_pio2(double, double *);
-extern double __kernel_cos(double, double);
-extern double __kernel_sin(double, double, int);
-extern double __kernel_tan(double, double, int);
-extern unsigned char __WPADiManageHandlerStack[];
-extern void WPADiManageHandler(void);
-extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char lbl_80558380;
-extern void LogMsg(const char*, ...);
-typedef struct TRKEvent {
-    int type;
-    unsigned int id;
-    int bufferId;
-} TRKEvent;
+#ifdef REVOLUTION
+/* The old functions do not report that they were called */
+#undef BTM_TRACE_API0
+#define BTM_TRACE_API0(m)
 
-typedef struct TRKEventQueue {
-    int mutex;
-    int count;
-    int head;
-    TRKEvent events[2];
-    unsigned int nextId;
-} TRKEventQueue;
+/* The two messages that are really there */
+#define BTM_INQ_TRACE_API0(m) {if (btm_cb.trace_level >= BT_TRACE_LEVEL_API) \
+                               BT_TRACE_0(TRACE_LAYER_BTM, TRACE_TYPE_API, m);}
 
-extern TRKEventQueue gTRKEventQueue;
-extern void Connect__Q210homebutton9RemoteSpkFl(void *self, int index);
-extern void TRKReleaseBuffer(int bufferId);
-extern int TRKReleaseMutex(int *mutex);
-extern int TRKAcquireMutex(int *mutex);
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern void *spAllocator;
-extern int MEMAllocFromAllocator(void *object, int value);
-extern void TRK_board_display(const char *message);
-extern void TRK_memset(void *dst, int value, unsigned long size);
-extern unsigned int g_CurrentSequence[];
-static inline unsigned int trk_next_id(unsigned int *p)
+/*******************************************************************************
+**
+** Function         btm_discovery_db_init
+**
+** Description      Prepares the database of the service discovery. This function
+**                  and the next two have no source to compare with, they are
+**                  derived from the code of the game. Their names come from the
+**                  symbol map.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_discovery_db_init (void)
 {
-    unsigned int id = *p;
-    *p = id + 1;
-    return id;
+    btm_cb.p_disc_db = (tSDP_DISCOVERY_DB *) btm_cb.disc_cb.db_buf;
+
+    memset (&btm_cb.disc_cb, 0, sizeof (tBTM_DISCOVERY_CB));
+
+    btm_cb.disc_cb.num_uuids = 1;
+    btm_cb.disc_cb.uuid_list[0].len = LEN_UUID_16;
+    btm_cb.disc_cb.uuid_list[0].uu.uuid16 = UUID_SERVCLASS_PUBLIC_BROWSE_GROUP;
+
+    SDP_InitDiscoveryDb (btm_cb.p_disc_db, BTM_DISCOVERY_DB_SIZE, 1,
+                         btm_cb.disc_cb.uuid_list, 0, NULL);
 }
-typedef struct WUDBuf {
-    unsigned char pad0[4];
-    int inUse;
-    unsigned char rest[0x888];
-} WUDBuf;
 
-extern WUDBuf gTRKMsgBufs[3];
-extern int TRKGetFreeBuffer(int *bufferId, void **buffer);
-extern int TRKAppendBuffer_ui8(void *buffer, const void *data, unsigned long length);
-extern int TRKRequestSend(void *buffer, int *bufferId, int a, int b, int c);
-extern void *TRKGetBuffer(int bufferId);
-extern int TRKWriteUARTN(const void *data, unsigned long length);
-#pragma fp_contract off
-
-typedef struct DBCommTable {
-    void (*unk_0x0)(void *arg0, void *arg1);
-    int (*unk_0x4)(struct DBCommTable *table);
-    void (*unk_0x8)(void);
-    int (*unk_0xC)(struct DBCommTable *table);
-    int (*unk_0x10)(void *arg0, int arg1);
-    int (*unk_0x14)(void);
-    void (*unk_0x18)(struct DBCommTable *table);
-    void (*unk_0x20)(void);
-    void (*unk_0x24)(void);
-} DBCommTable;
-
-extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA;
-
-typedef struct WUDBufRing {
-    unsigned char pad[8];
-    unsigned long head;
-    unsigned long tail;
-    unsigned char buf[0x880];
-} WUDBufRing;
-
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
-
-#pragma dont_inline on
-
-extern unsigned int _current_locale[];
-int strcasecmp(const signed char* left, const signed char* right);
-
-double __kernel_sin(double x, double y, int iy);
-
-double copysign(double x, double y);
-
-double cos(double x);
-
-#pragma dont_inline reset
-#pragma fp_contract on
-
-double frexp(double x, int *exp);
-
-double modf(double x, double *integer);
-
-double sin(double x);
-
-double tan(double x);
-
-void acos(void);
-
-void fn_803D4D34(void);
-
-void fn_803D4D38(void);
-
-void fn_803D4D3C(void);
-
-void log10(void);
-
-void pow(void);
-
-extern double __ieee754_sqrt(double);
-
-void fn_803D4F90(void);
-
-double sqrt(double x);
-
-extern void (*IsTRKConnected[])(void);
-extern unsigned char gTRKCPUState[];
-extern unsigned char gTRKStepStatus[];
-extern EXIControl Ecb_8050D4D0[];
-extern unsigned int __OSMaskInterrupts(unsigned int);
-extern unsigned int __OSUnmaskInterrupts(unsigned int);
-extern int __OSGetInterruptHandler(int);
-#pragma scheduling off
-void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling reset
-extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
-extern int EXISync(int chan);
-int EXIImmEx(int chan, char *bytes, int length, int mode);
-
-#pragma scheduling off
-#pragma opt_propagation off
-int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback);
-#pragma opt_propagation reset
-#pragma scheduling reset
-extern void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling off
-#pragma dont_inline on
-EXICallback EXISetExiCallback(int chan, EXICallback callback);
-#pragma dont_inline reset
-#pragma scheduling reset
-extern unsigned long spHomeButtonObj__Q210homebutton10HomeButton[8];
-#pragma scheduling off
-void EXTIntrruptHandler(short interrupt, OSContext *context);
-#pragma dont_inline on
-int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback);
-int EXIUnlock(int chan);
-#pragma dont_inline reset
-extern int EXIGetID(int, unsigned int, unsigned int *);
-extern void OSRegisterVersion(const char *);
-extern void SISetSamplingRate(void *);
-extern void SIInterruptHandler(int, void *);
-extern void __OSSetInterruptHandler(int, void (*)(int, void *));
-extern unsigned int SIGetType(int);
-extern int OSRestoreInterrupts(int);
-extern const char *__SIVersion;
-extern int Si_804C87B8[];
-extern int Packet_8050D590[][8];
-extern int MEMAllocFromExpHeapEx(void *, int, int);
-void UnlockedHandler(int chan, void *context);
-
-void SIInit(void);
-
-unsigned int SISetXY(unsigned int x, unsigned int y);
-
-extern unsigned char Alarm[];
-extern int __SITransfer(int, int, int, int, int);
-int AlarmHandler(void *p);
-
-#pragma optimize_for_size reset
-#pragma scheduling reset
-extern unsigned long SamplingRate_805582A8;
-void SISetSamplingRate(void* p);
-void SIRefreshSamplingRate(void);
-
-void TRKDestructEvent(TRKEvent *event);
-
-void TRKConstructEvent(TRKEvent *event, int type);
-
-int TRKPostEvent(const TRKEvent *event);
-
-int TRKGetNextEvent(TRKEvent *event);
-
-int TRKInitializeEventQueue(void);
-
-void TRKNubWelcome(void);
-
-int TRKTerminateNub(void* arg);
-
-int TRKMessageSend(unsigned char *self);
-
-int TRKAppendBuffer_ui8(void *ring, const void *src, unsigned long n);
-
-int TRKReadBuffer(WUDBufRing *ring, void *src, unsigned long len);
-
-int TRKAppendBuffer(unsigned char *self, unsigned char *data, unsigned int len);
-
-int TRKSetBufferPosition(unsigned char *self, unsigned int len);
-
-void TRKResetBuffer(unsigned char *self, int flag);
-
-void TRKReleaseBuffer(int bufferId);
-
-void *TRKGetBuffer(int bufferId);
-
-int TRKInitializeMessageBuffers(void);
-
-int TRKTerminateSerialHandler(void);
-
-extern unsigned char gTRKFramingState[];
-extern char lbl_8050F190c[];
-extern void TRKConstructEvent(TRKEvent *event, int type);
-extern int TRKPostEvent(const TRKEvent *event);
-extern int TRKTestForPacket(void);
-int TRKInitializeSerialHandler(void);
-
-void TRKProcessInput(int a);
-
-void TRKGetInput(void);
-
-void usr_put_initialize(void);
-
-int TRKInitializeDispatcher(void);
-
-int TRKDoSupportMask(void);
-
-int TRKDoVersions(void);
-
-int __TRK_copy_vectors(void);
-int TRKDoOverride(void);
-
-void TRKDoDisconnect(void);
-
-#pragma global_optimizer off
-int TRKDoConnect(void);
-#pragma global_optimizer reset
-void SetTRKConnected(void (*callback)(void));
-
-#pragma scheduling off
-extern int nandCreate(void*, void*, void*, int*, int, int);
-extern void nandGenerateAbsPath(char*, const char*);
-extern char s_currentDir_804C8A40[];
-extern void nandConvertPath(char*, const char*, const char*);
-extern int nandIsPrivatePath(const char*);
-extern int nandIsRelativePath(const char*);
-extern int ISFS_Delete(const char*);
-#pragma global_optimizer off
-int GetTRKConnected(void);
-#pragma global_optimizer reset
-#pragma scheduling reset
-int HandleCloseFileSupportRequest(int arg0, int *arg1);
-
-void SetTRKConnected(void (*callback)(void));
-
-int TRKReleaseMutex(int *mutex);
-
-int TRKAcquireMutex(int *mutex);
-
-int TRKInitializeMutex(int *mutex);
-
-int TRKDoNotifyStopped(int arg0);
-
-extern void DCFlushRange(void *, unsigned long);
-extern void ICInvalidateRange(void *, unsigned long);
-void __dcbf(void *addr, int size);
-void __sync(void);
-void __icbi(void *addr, int size);
-void __isync(void);
-void __dcbst(void *addr, int reg);
-void __dcbf(void *addr, int reg);
-void __icbi(void *addr, int reg);
-void TRK_flush_cache(void *addr, unsigned long size);
-
-void TRK_fill_mem(unsigned char *dst, unsigned char value, unsigned int count);
-
-int TRK_strlen(const char *s);
-
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern unsigned int PPCMfmsr(void);
-extern unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __TRK_get_MSR(void);
-void __TRK_set_MSR(unsigned int value);
-extern void PPCMtmsr(unsigned int value);
-extern void __mtmsr(unsigned int value);
-#pragma inline on
-void __TRK_set_MSR(unsigned int value);
-
-unsigned int TRK_ppc_memcpy(unsigned char *dst, const unsigned char *src, unsigned int count, unsigned int msr1, unsigned int msr2);
-
-extern unsigned char gTRKExceptionStatus_804C892C[];
-extern unsigned int PPCMfsrr0(void);
-extern void PPCMtsrr0(unsigned int value);
-extern void TerminalReport(void);
-extern void __restorecr(void);
-extern void __restoregpr(void);
-extern void __restoregpr3(void);
-extern unsigned int __mfsrr0(void);
-extern void __mtsrr0(unsigned int);
-#pragma inline on
-void TRKExceptionHandler(unsigned short exceptionID);
-
-unsigned char gTRKState[];
-extern void TRKPostInterruptEvent(void);
-void TRKInterruptHandlerEnableInterrupts(void);
-
-double __mffs(void);
-#pragma inline on
-void ReadFPSCR(double *p);
-void WriteFPSCR(unsigned int *value);
-
-extern unsigned char gTRKState[];
-void TRKTargetSetInputPendingPtr(void *p);
-
-int TRKTargetStop(void);
-
-int TRKTargetStopped(void);
-
-int TRKTargetGetPC(void);
-
-int TRKTargetStepOutOfRange(int arg0, int arg1, int arg2);
-
-int TRKTargetSingleStep(int arg0, int arg1);
-
-int TRKTargetAddExceptionInfo(int arg0);
-
-int TRKTargetAddStopInfo(int bufferId);
-
-void TRKPostInterruptEvent(void);
-
-int TRKTargetReadInstruction(void);
-extern int TRKTargetAccessMemory(void *, void *, int *, int);
-int TRKTargetReadInstruction(void);
-
-int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
-
-extern unsigned char GetUseSerialIO(void);
-extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
-extern int GetTRKConnected(void);
-int __read_console(int *ctx, int offset, int *out);
-
-void TRKUARTInterruptHandler(void);
-
-int TRKReadUARTN(void *arg0, int arg1);
-
-extern unsigned long strnlen(const char *, unsigned long);
-extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
-extern int IOS_Seek(int);
-extern int IOS_SeekAsync(int, void *, int, int (*)(int, void *), void *);
-#pragma push
-#pragma optimize_for_size off
-#pragma global_optimizer off
-void TRKPollUART(void);
-#pragma pop
-#pragma push
-#pragma optimize_for_size off
-void EnableEXI2Interrupts(void);
-#pragma pop
-#pragma optimize_for_size reset
-extern unsigned char bta_dm_search_cb[];
-extern void OSEnableScheduler(void);
-extern void TRKLoadContext(OSContext* context, int id);
-extern void TRKTargetSetStopped(int stopped);
-extern void UnreserveEXI2Port(void);
-extern void TRKSwapAndGo(void);
-extern void ReserveEXI2Port(void);
-extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma push
-#pragma optimization_level 1
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable);
-#pragma pop
-void TRKEXICallBack(int chan, OSContext* context);
-
-int TRKTargetContinue(void);
-
-#pragma opt_propagation off
-unsigned char GetUseSerialIO(void);
-#pragma opt_propagation reset
-void SetUseSerialIO(unsigned char value);
-
-int udp_cc_post_stop(void);
-
-int udp_cc_pre_continue(void);
-
-int udp_cc_peek(void);
-
-int udp_cc_write(void);
-
-int udp_cc_read(void);
-
-int udp_cc_close(void);
-
-int udp_cc_open(void);
-
-int udp_cc_shutdown(void);
-
-int udp_cc_initialize(void);
-
-extern void DBInitInterrupts(void*);
-int gdev_cc_initinterrupts(void* arg);
-
-int gdev_cc_peek(void);
-
-extern void DBOpen(void*);
-int gdev_cc_post_stop(void* arg);
-
-extern void DBClose(void*);
-int gdev_cc_pre_continue(void* arg);
-
-extern int gIsInitialized;
-extern int DBWrite(void *, unsigned long);
-int gdev_cc_write(void* buf, int len);
-
-extern void *CBGetBytesAvailableForRead(void *p);
-extern void CircleBufferReadBytes(void *, void *, unsigned long);
-#pragma push
-#pragma use_lmw_stmw on
-#pragma optimization_level 1
-int gdev_cc_read(void* buf, int len);
-#pragma pop
-int gdev_cc_close(void);
-
-int gdev_cc_shutdown(void);
-
-int gdev_cc_initialize(void);
-
-#pragma push
-#pragma optimization_level 2
-void OutputData(void *p, int n);
-#pragma pop
-extern void DCInvalidateRange(void *addr, unsigned long len);
-extern void __IntrBlkMsgInt(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
-#pragma push
-#pragma peephole off
-void CircleBufferInitialize(void *p, void *buf, int size);
-#pragma pop
-void* CBGetBytesAvailableForRead(void* p);
-
-void MWExitCriticalSection(int* level);
-
-#pragma push
-#pragma scheduling off
-void MWEnterCriticalSection(int* level);
-#pragma pop
-void MWInitializeCriticalSection(void* p);
-
-typedef void (*IntrCb)(int);
-typedef void (*VoidCb)(void);
-extern IntrCb __DBMtrCallback;
-extern VoidCb __DBDbgCallback;
-extern unsigned char __DBEXIInputFlag;
-extern void __DBEXIInit(void);
-void __DBMtrHandler(void);
-
-volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
-void __DBIntrHandler(int chan, void* ctx);
-
-#pragma push
-#pragma optimize_for_size on
-void DBInitComm(unsigned char** p, IntrCb cb);
-#pragma pop
-void DBInitInterrupts(void* arg);
-
-extern unsigned int __DBRecvMail;
-extern int __DBRecvDataSize;
-extern void __DBEXIReadReg(unsigned int, void*, int);
-int DBQueryData(void);
-
-extern void __DBEXIReadRam(unsigned int, void*, unsigned int);
-int DBRead(unsigned char* buf, int len);
-
-extern int hId_80558304;
-extern void *__iosAlloc(int, unsigned, unsigned);
-extern int IpcNumPendingReqs_80558330;
-extern int IpcNumUnIssuedReqs_80558334;
-extern void *IpcReqPtrArray_8050FE40[32];
-extern int IpcFdArray_8050FDC0[32];
-extern void* iosAllocAligned(int, unsigned, unsigned);
-extern void _isfsFuncCb(int, void*);
-extern int IOS_ReadAsync(int, void*, int, void (*)(int, void*), void*);
-extern unsigned __OSMaskInterrupts(unsigned);
-extern int __EXI2Imm(void*, int, int);
-void DBOpen(void* arg);
-
-void DBClose(void* arg);
-
-void __DBEXIInit(void);
-
-void __DBEXIReadRam(unsigned int arg0, void *arg1, unsigned int arg2);
-
-int __DBEXIWriteRam(int arg0, unsigned *arg1, int arg2);
-
-int AllocFromHead_(void *heap, unsigned int start, int end);
-
-int AllocUsedBlockFromFreeBlock_(void *, void *, int, int, int);
-int AllocFromTail_(char *self, unsigned int start, int end);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyExpHeap(void* p);
-
-void MEMFreeToExpHeap();
-
-int MEMGetSizeForMBlockExpHeap(int p);
-
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-extern void MEMiInitHeapHead(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned int MEMCreateFrmHeapEx(unsigned int base, unsigned int size, unsigned int flags);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyFrmHeap(void* p);
-
-void MEMFreeToFrmHeap(unsigned int *heap, unsigned int mode);
-
-#pragma push
-#pragma optimize_for_size on
-unsigned int MEMGetAllocatableSizeForFrmHeapEx(unsigned int *heap, int alignment);
-#pragma pop
-// --- MEMGetAllocatableSizeForExpHeapEx
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-void* MEMDestroyUnitHeap(void* p);
-
-extern void *memset(void *, int, unsigned long);
-void *MEMAllocFromUnitHeap(unsigned int *pool);
-
-void MEMFreeToUnitHeap(unsigned int *pool, unsigned int *block);
-
-int fn_803DF124(void **args, int alignment);
-
-void MEMFreeToExpHeap();
-void fn_803DF134(void* self);
-
-extern int MEMAllocFromFrmHeapEx(void *, int, int);
-int fn_803DF13C(void **args, int alignment);
-
-void fn_803DF14C(void);
-
-int MEMAllocFromAllocator(void *object, int value);
-
-void MEMFreeToAllocator(void* self, void* arg);
-
-extern char lbl_8055F6E8[];
-void MEMInitAllocatorForExpHeap(int *p, int a, int b);
-
-void MEMInitList(void *self, unsigned short value);
-
-void MEMAppendListObject(TRKNodeList *list, void *data);
-
-void MEMRemoveListObject(TRKNodeList *list, void *data);
-
-extern unsigned char lc_base[];
-extern char lbl_8049518C[];
-extern void OSReport(const char *, ...);
-extern void PPCHalt(void);
-extern void ICInvalidateRange(void *, unsigned long);
-extern void DCFlushRange(void *, unsigned long);
-extern char EndofProgramInstruction_80495188[];
-#pragma push
-#pragma peephole off
-void TRK_board_display(const char *message);
-
-void UnreserveEXI2Port(void);
-
-void ReserveEXI2Port(void);
-
-int TRKWriteUARTN(const void *data, unsigned long length);
-
-#pragma pop
-
-void InitializeProgramEndTrap(void);
-
-void TRKInitializeTarget(void);
-
-int TRKTargetTranslate(unsigned int addr);
-
-int TRKInitializeNub(void);
-void TRKNubWelcome(void);
-void TRKNubMainLoop(void);
-int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
-int TRK_main(void);
-
-void TRKLoadContext(OSContext *context, int id);
-
-void* MEMGetNextListObject(void* self, void* base);
-
-int InitializeUART(void);
-
-extern unsigned int OSGetConsoleType(void);
-extern unsigned int Enabled;
-extern int __fsFd_80557268;
-extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
-int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg);
-
-extern void* memcpy(void *, const void *, unsigned long);
-extern int IOS_IoctlvAsync(int, int, unsigned int, unsigned int, void *, void (*)(int, void *), void *);
-int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int, void*), void* context);
-
-#pragma push
-#pragma dont_inline on
-#pragma optimize_for_size on
-extern unsigned long strnlen(const char*, unsigned long);
-extern void* iosAllocAligned(int, unsigned int, unsigned int);
-int ISFS_DeleteAsync(char* path, void (*callback)(int, void*), void* context);
-#pragma pop
-
-#pragma global_optimizer off
-int ISFS_Open(const char *path, int mode);
-#pragma global_optimizer reset
-extern void *memcpy(void *, const void *, unsigned long);
-int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg);
-
-#pragma global_optimizer off
-extern int IOS_Ioctl(int, int, void*, int, void*, int);
-extern int iosFree(int, void*);
-int ISFS_GetFileStats(int fd, void *buf);
-#pragma global_optimizer reset
-
-int ISFS_Seek(int fd);
-
-int ISFS_SeekAsync(int fd, void *buf, int size, void (*callback)(int, void *), void *arg);
-
-int ISFS_ReadAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_WriteAsync(int, void*, int, void (*)(int, void*), void*);
-int ISFS_WriteAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_Close(void *);
-extern int IOS_CloseAsync(void *, int (*)(int, void *), void *);
-int ISFS_Close(void *usage);
-
-int ISFS_CloseAsync(void *usage, void (*callback)(int, void *), void *arg);
-
-int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-
-extern unsigned char lbl_80558308;
-extern unsigned long IPCBufferHi, IPCBufferLo, IPCCurrentBufferHi, IPCCurrentBufferLo;
-extern unsigned long fn_803A3954(void);
-extern unsigned long fn_803A395C(void);
-#pragma dont_inline on
-void IPCInit(void);
-#pragma dont_inline reset
-
-void IPCReInit(void);
-
-#pragma peephole off
-unsigned int IPCReadReg(int reg);
-
-#pragma dont_inline on
-void IPCWriteReg(int index, unsigned int value);
-#pragma dont_inline reset
-
-#pragma peephole reset
-extern unsigned long IPCCurrentBufferHi;
-#pragma dont_inline on
-unsigned long IPCGetBufferHi(void);
-
-extern unsigned long IPCCurrentBufferLo;
-unsigned long IPCGetBufferLo(void);
-
-void IPCSetBufferLo(int arg0);
-#pragma dont_inline reset
-
-unsigned long strnlen(const char *str, unsigned long maxlen);
-
-extern void IPCInit(void);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern int iosCreateHeap(void *, unsigned int);
-extern void IPCSetBufferLo(int);
-extern void IPCInterruptHandler(int, void *);
-extern void IPCiProfInit(void);
-extern int hid_8055727C;
-#pragma push
-#pragma inline off
-int IPCCltInit(void);
-
-int IPCCltReInit(void);
-
-#pragma auto_inline off
-int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context);
-
-#pragma auto_inline off
-int IOS_Close(void *fd);
-
-#pragma auto_inline off
-int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *context);
-
-int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context);
-
-extern int __ios_Ioctlv(void *, int, unsigned int, unsigned int, unsigned int *);
-extern void *iosAllocAligned(int, unsigned int, unsigned int);
-int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector);
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma pop
-void *iosAllocAligned(int heap, unsigned size, unsigned alignment);
-
-void IPCiProfInit(void);
-
-void IPCiProfQueueReq(void *request, int fd);
-#pragma align_loops reset
-void IPCiProfAck(void);
-
-void IPCiProfReply(void* req, int fd);
-
-int NANDCreate(void* path, void* out, void* count);
-
-int NANDPrivateCreate(void* path, void* out, void* count);
-
-extern int nandCreate(void* a, void* b, void* c, int* d, int e, int f);
-#pragma push
-#pragma optimize_for_size on
-int NANDCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDDelete(const char* path);
-
-typedef struct { unsigned int w[16]; } NandAbsPath;
-#pragma always_inline on
-static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
+/*******************************************************************************
+**
+** Function         btm_discovery_db_reset
+**
+** Description      Stops a running service discovery and prepares the database
+**                  again.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_discovery_db_reset (void)
 {
-    int result = 0;
-    if (!out) {
-        result = -4;
-    } else {
-        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        *out = packet;
-        if (!packet) {
-            result = -22;
-        } else {
-            packet[8] = 0;
-            (*out)[9] = 0;
-            (*out)[10] = 0;
-            packet[0] = 2;
-            packet[2] = (unsigned int)fd;
+    tBTM_CMPL_CB *p_cb;
+
+    btu_stop_timer (&btm_cb.disc_cb.timer_entry);
+
+    if (btm_cb.disc_cb.in_use)
+    {
+        p_cb = btm_cb.disc_cb.p_cmpl_cb;
+
+        btm_cb.disc_cb.in_use = FALSE;
+        btm_cb.disc_cb.p_cmpl_cb = NULL;
+
+        if (p_cb)
+            (*p_cb) (NULL);
+    }
+
+    btm_discovery_db_init ();
+}
+
+/*******************************************************************************
+**
+** Function         btm_discovery_timeout
+**
+** Description      Called when the timer of the service discovery expires. It is
+**                  empty in the game.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_discovery_timeout (void)
+{
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         BTM_SetDiscoverability
+**
+** Description      This function is called to set the device into or out of
+**                  discoverable mode. Discoverable mode means inquiry
+**                  scans are enabled.  If a value of '0' is entered for window or
+**                  interval, the default values are used.
+**
+** Returns          BTM_SUCCESS if successful
+**                  BTM_BUSY if a setting of the filter is already in progress
+**                  BTM_NO_RESOURCES if couldn't get a memory pool buffer
+**                  BTM_ILLEGAL_VALUE if a bad parameter was detected
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SetDiscoverability (UINT16 inq_mode, UINT16 window, UINT16 interval)
+{
+    UINT8        scan_mode = 0;
+    UINT16       service_class;
+    UINT8       *p_cod;
+    UINT8        major, minor;
+    DEV_CLASS    cod;
+    LAP          temp_lap[2];
+    BOOLEAN      is_limited;
+    BOOLEAN      cod_limited;
+#ifdef REVOLUTION
+    void        *p_buf;
+#endif
+
+    BTM_TRACE_API0 ("BTM_SetDiscoverability");
+#if (BLE_INCLUDED == TRUE && BLE_INCLUDED == TRUE)
+    if (btm_ble_set_discoverability((UINT16)(inq_mode))
+                        == BTM_SUCCESS)
+    {
+        btm_cb.btm_inq_vars.discoverable_mode &= (~BTM_BLE_DISCOVERABLE_MASK);
+        btm_cb.btm_inq_vars.discoverable_mode |= (inq_mode & BTM_BLE_CONNECTABLE_MASK);
+    }
+    inq_mode &= ~BTM_BLE_DISCOVERABLE_MASK;
+#endif
+
+    /*** Check mode parameter ***/
+#ifdef REVOLUTION
+    if (inq_mode != BTM_NON_DISCOVERABLE &&
+        inq_mode != BTM_LIMITED_DISCOVERABLE &&
+        inq_mode != BTM_GENERAL_DISCOVERABLE)
+#else
+    if (inq_mode > BTM_MAX_DISCOVERABLE)
+#endif
+        return (BTM_ILLEGAL_VALUE);
+
+    /* Make sure the controller is active */
+#ifdef REVOLUTION
+    if (btm_cb.devcb.state < BTM_DEV_STATE_READ_VERSION)
+#else
+    if (btm_cb.devcb.state < BTM_DEV_STATE_READY)
+#endif
+        return (BTM_DEV_RESET);
+
+    /* If the window and/or interval is '0', set to default values */
+    if (!window)
+        window = BTM_DEFAULT_DISC_WINDOW;
+
+    if (!interval)
+        interval = BTM_DEFAULT_DISC_INTERVAL;
+
+    BTM_TRACE_API3 ("BTM_SetDiscoverability: mode %d [NonDisc-0, Lim-1, Gen-2], window 0x%04x, interval 0x%04x",
+                        inq_mode, window, interval);
+
+    /*** Check for valid window and interval parameters ***/
+    /*** Only check window and duration if mode is connectable ***/
+    if (inq_mode != BTM_NON_DISCOVERABLE)
+    {
+        /* window must be less than or equal to interval */
+        if (window < HCI_MIN_INQUIRYSCAN_WINDOW     ||
+            window > HCI_MAX_INQUIRYSCAN_WINDOW     ||
+            interval < HCI_MIN_INQUIRYSCAN_INTERVAL ||
+            interval > HCI_MAX_INQUIRYSCAN_INTERVAL ||
+            window > interval)
+        {
+            return (BTM_ILLEGAL_VALUE);
         }
     }
-    return result;
-}
-#pragma always_inline reset
-int NANDPrivateDelete(const char* path);
 
-extern void nandGenerateAbsPath(char *, const char *);
-extern int nandIsPrivatePath(const char *);
-#pragma optimize_for_size on
-int fn_803E3168(const char* path, int callback, int* block);
-extern void nandCallback(int, void *);
-#pragma optimize_for_size off
-int NANDPrivateDeleteAsync(const char *path, int callback, int *block);
-
-extern int nandIsInitialized(void);
-extern int nandConvertErrorCode(int);
-extern int ISFS_Read(int, void *, unsigned long);
-int NANDRead(int* ctx, void* buf, unsigned long len);
-
-extern void nandCallback(int, void*);
-extern int ISFS_ReadAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDReadAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-
-extern int ISFS_Write(int, void *, unsigned long);
-int NANDWrite(int* ctx, void* buf, unsigned long len);
-
-extern int ISFS_WriteAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDWriteAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-extern int ISFS_DeleteAsync(char *, void (*)(int, void *), void *);
-#pragma global_optimizer off
-int NANDSeek(int *ctx, int offset, int whence);
-#pragma global_optimizer reset
-int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
-
-extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
-int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-#pragma inline off
-int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
-#pragma inline reset
-void fn_803E3988(int result, void* block);
-
-void fn_803E3988(int, void*);
-extern int ISFS_GetFileStats(int, void*);
-#pragma optimize_for_size on
-int NANDGetLength(int* file, unsigned int* length);
-#pragma optimize_for_size reset
-void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
-
-void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
-
-#pragma inline_depth 0
-void nandGetStatusCallback(int result, void *block);
-#pragma inline_depth reset
-extern int nandGetStatus(void*, void*, void**, int, int);
-#pragma push
-#pragma optimize_for_size on
-int NANDGetStatus(void* path, void* status);
-
-int NANDPrivateGetStatus(void* path, void* status);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block);
-#pragma pop
-
-void NANDSetUserData(int* arg0, int arg1);
-
-void* NANDGetUserData(void* p);
-
-extern int nandOpen(const char*, unsigned char, void*, int, int);
-#pragma push
-#pragma optimize_for_size off
-int NANDOpen(const char* path, int* info, unsigned char accType);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateOpen(const char* path, int* info, unsigned char accType);
-
-int NANDOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-void nandOpenCallback(int result, void** block);
-
-void nandCloseCallback(int, void*);
-
-int NANDClose(void** info);
-
-#pragma push
-#pragma auto_inline off
-int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block);
-#pragma pop
-void nandCloseCallback(int result, void* block);
-
-extern int strlen(const char *);
-extern char* strcpy(char *, const char *);
-extern void strncpy(void *, const void *, int);
-void nandRemoveTailToken(char *dst, const char *src);
-
-void nandGetHeadToken(char *arg0, char *arg1, char *arg2);
-
-void nandCloseCallback(int, void*);
-extern int strncmp(const void*, const void*, unsigned int);
-extern const char lbl_804C8A90[];
-int nandIsPrivatePath(const char* path);
-
-int nandIsUnderPrivatePath(const char *path);
-
-extern const char lbl_804C8A9C[];
-extern int s_libState_80558338;
-int nandIsInitialized(void);
-
-void nandReportErrorCode(void);
-
-void nandGenerateAbsPath(char *absPath, const char *path);
-
-extern long long OSGetTime(void);
-extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
-void nandShutdownCallback(int result, int *done);
-int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
-#pragma optimize_for_size reset
-void nandShutdownCallback(int result, int *done);
-
-extern int fn_803E4B24(int *, int *, int, int);
-int fn_803E4DB8(int *info);
-
-int fn_803E4DFC(int *info, int callback, int *block);
-
-extern char s_currentDir_804C8A40[];
-void fn_803E4E44(int result, void* block);
-
-int NANDGetCurrentDir(char* path);
-
-extern char s_homeDir_8050FEC0[];
-#pragma push
-#pragma opt_branch off
-int NANDGetHomeDir(char* path);
-#pragma pop
-void nandCallback(int result, void* block);
-
-extern int nandGetType(void*, void*, int*, int, int);
-int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block);
-
-void nandGetTypeCallback(int result, void* block);
-
-extern int ISFS_GetUsage(char*, void*, void*);
-int NANDSecretGetUsage(const char* path, void* a, void* b);
-
-int nandCalcUsage(int* a, int* b, int* list);
-
-extern char* nandGetHomeDir(void);
-int fn_803E56C4(int a, int b, int c, int d, int* blk);
-
-int reserveFileDescriptor(void);
-
-extern unsigned char Initialized_8055835E;
-extern unsigned char BgJobStatus_80558348;
-extern unsigned char IsDevKit_8055835C;
-extern const char *__SCVersion;
-extern void OSInitThreadQueue(void *);
-extern int NANDInit(void);
-extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
-void SCInit(void);
-
-extern void ReadCallbackFromReload(void);
-#pragma push
-int NANDReadAsync(int *, void *, void *, int, int *);
-void OpenCallbackFromReload(int result, void *block);
-#pragma pop
-void CloseCallbackFromReload(int p);
-
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-void CloseCallbackFromReloadError(void);
-
-#pragma pop
-
-#pragma pop
-
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned int ItemIDMaxPlus1, ItemIDOffsetTblOffset_80558358;
-
-int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id);
-
-extern int UnpackItem(void*, void*);
-extern void* memcpy(void*, const void*, unsigned long);
-int SCFindU8Item(void* dst, unsigned int id);
-
-#pragma optimize_for_size on
-int SCFindU32Item(void* dst, unsigned int id);
-#pragma optimize_for_size reset
-#pragma dont_inline on
-int SCReplaceU8Item(int c, int x);
-#pragma dont_inline reset
-
-extern char Control_80510200[];
-void OSWakeupThread(void *p);
-void __SCFlushSyncCallback(void);
-
-unsigned char SCGetAspectRatio(void);
-
-int SCFindS8Item(void* dst, unsigned int id);
-int SCGetDisplayOffsetH(void);
-
-int SCGetIdleMode(void* p);
-
-extern signed char SCGetProductArea(void);
-unsigned char SCGetLanguage(void);
-
-unsigned char SCGetScreenSaverMode(void);
-
-#pragma global_optimizer off
-unsigned char SCGetSoundMode(void);
-#pragma global_optimizer reset
-unsigned int SCGetCounterBias(void);
-
-extern int SCFindByteArrayItem(void *, unsigned int, unsigned int);
-int SCGetBtDeviceInfoArray(void *data);
-
-extern int SCReplaceByteArrayItem(void *, unsigned int, unsigned int);
-int SCSetBtDeviceInfoArray(void *data);
-
-void SCGetBtCmpDevInfoArray(void *a);
-
-int SCSetBtCmpDevInfoArray(void *a);
-
-unsigned int SCGetBtDpdSensibility(void);
-
-unsigned char SCGetWpadMotorMode(void);
-
-void SCSetWpadMotorMode(int p);
-
-unsigned char SCGetWpadSensorBarPosition(void);
-
-unsigned char SCGetWpadSpeakerVolume(void);
-
-int SCSetWpadSpeakerVolume(int a);
-
-signed char SCGetProductArea(void);
-
-signed char SCGetProductGameRegion(void);
-
-void GKI_init_q(int* p);
-
-unsigned short GKI_get_buf_size(int p);
-
-int* GKI_read_mbox(unsigned int n);
-
-void* GKI_dequeue(int* p);
-
-void* GKI_remove_from_queue(int* p, int node);
-
-void* GKI_getfirst(void* p);
-
-int* GKI_getnext(int* p);
-
-unsigned char GKI_queue_is_empty(int p);
-
-void gki_timers_init(void);
-
-unsigned int GKI_get_tick_count(void);
-
-#pragma global_optimizer off
-void GKI_stop_timer(int type);
-#pragma global_optimizer reset
-void GKI_init_timer_list(unsigned int *p);
-
-int GKI_update_timer_list(LHead* h, int n);
-
-void GKI_init(void);
-
-void GKI_shutdown(void);
-
-void GKI_run(void);
-
-#pragma dont_inline on
-void GKI_sched_lock(void);
-
-void GKI_sched_unlock(void);
-#pragma dont_inline reset
-
-int SCFindU32Item(void *dst, unsigned int id);
-void GKI_delay(void);
-
-int GKI_send_event(unsigned int a, unsigned short b);
-
-#pragma dont_inline on
-int GKI_get_taskid(void);
-#pragma dont_inline reset
-
-void GKI_enable(void);
-
-void GKI_disable(void);
-
-extern int SCReplaceU8Item(int, int);
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-void GKI_exception(void);
-
-int GKI_os_malloc(void);
-
-extern void App_MEMfree();
-void GKI_os_free(void);
-
-void hcisu_h2_usb_cback(int a, signed char b);
-
-void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c);
-
-int hcisu_h2_open(unsigned short *p);
-
-void hcisu_h2_close(void);
-
-int hcisu_h2_send(int a);
-
-int hcisu_h2_handle_event(int a);
-
-int __ntd_get_allocated_mem_size(void);
-
-void uusb_CloseDeviceCB(char a);
-
-int UUSB_WriteBuf(void);
-
-void UUSB_Unregister(void);
-
-void bte_hcisu_task(void);
-
-void bte_hcisu_close(void);
-
-void bta_ci_hci_msg_handler(int a);
-
-void LogMsg(const char *a, ...);
-
-void LogMsg_0(int type, const char *fmt);
-
-void LogMsg_1(const char* fmt);
-
-void LogMsg_2(const char* fmt);
-
-void LogMsg_3(const char* fmt);
-
-void LogMsg_4(const char* fmt, ...);
-extern const char lbl_804CA0F8[];
-int btsnd_hcic_set_afh_channels(unsigned char a, unsigned char b);
-
-void LogMsg_5(const char* fmt);
-
-void LogMsg_6(const char* fmt);
-
-void BTUInterruptHandler(void);
-
-void BTA_CleanUp(int a);
-
-void btu_task_init(void);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btu_start_timer(void* p, short a, int b);
-#pragma pop
-#pragma dont_inline on
-void btu_stop_timer(int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void bdcpy(unsigned char* dst, const unsigned char* src);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-int bdcmp(unsigned char* a, unsigned char* b);
-#pragma global_optimizer reset
-void bta_sys_rm_register(unsigned int v);
-
-void bta_sys_compress_register(unsigned int v);
-
-void bta_sys_pm_register(unsigned int v);
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void bta_sys_conn_open(int a, int b, int c);
-
-#pragma use_lmw_stmw on
-void bta_sys_conn_close(int a, int b, int c);
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-void bta_sys_sco_close(int a, int b, int c);
-
-void bta_sys_idle(int a, int b, int c);
-
-void bta_sys_busy(int a, int b, int c);
-
-void bta_sys_init(void);
-
-void bta_sys_timer_update(void);
-
-#pragma dont_inline on
-void bta_sys_register(unsigned char idx, int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void* bta_sys_sendmsg(void* a);
-#pragma dont_inline reset
-
-void bta_sys_start_timer(int a, int b, int c);
-
-#pragma dont_inline on
-void bta_sys_stop_timer(int value);
-#pragma dont_inline reset
-
-void bta_sys_disable(void);
-#pragma pop
-extern unsigned char appl_trace_level;
-void bta_sys_set_trace_level(unsigned char a);
-
-#pragma dont_inline on
-void ptim_init(void* p, int a, unsigned char b);
-#pragma dont_inline reset
-#pragma pop
-void* GKI_freebuf(void*);
-extern void* GKI_getbuf(int n);
-extern void strncpy(void*, const void*, int);
-#pragma dont_inline on
-void fn_803EBD30(void** p);
-#pragma dont_inline reset
-
-void bta_dm_disable(void);
-
-void bta_dm_disable_timer_cback(void);
-
-extern int BTM_SetLocalDeviceName(void *self);
-void bta_dm_set_dev_name(void *self);
-
-void bta_dm_set_visibility(unsigned char *p);
-
-void bta_dm_bond(unsigned char* p);
-
-void bta_dm_pin_reply(unsigned char* p);
-
-void bta_dm_auth_reply(unsigned char* p);
-
-void bta_dm_search_start(unsigned char* p);
-
-void bta_dm_search_cancel(void);
-
-void bta_dm_disc_rmt_name(unsigned char* p);
-
-void bta_dm_search_cmpl(void);
-
-void bta_dm_disc_result(unsigned char* self);
-
-void bta_dm_search_result(unsigned char* self);
-
-void bta_dm_search_timer_cback(void);
-
-void bta_dm_free_sdp_db(void);
-
-void bta_dm_queue_search(void* src);
-
-void bta_dm_queue_disc(void* src);
-
-void bta_dm_search_clear_queue(void);
-
-void bta_dm_search_cancel_cmpl(void);
-
-void bta_dm_search_cancel_transac_cmpl(void);
-
-void bta_dm_search_cancel_notify(void);
-
-unsigned char* BTM_InqDbNext(unsigned char*);
-int BTM_IsAclConnectionUp(unsigned char*);
-int BTM_SecAddRmtNameNotifyCallback(unsigned int);
-void bdcpy(unsigned char*, const unsigned char*);
-void bta_dm_find_services(void*);
-void* GKI_getbuf(int);
-void* bta_sys_sendmsg(void*);
-void bta_dm_service_search_remname_cback(int, int, void*);
-void bta_dm_discover_next_device(void);
-
-void bta_dm_sdp_callback(short a);
-
-void bta_dm_inq_results_cb(unsigned char* self);
-
-void bta_dm_inq_cmpl_cb(unsigned char* self);
-
-void bta_dm_service_search_remname_cback(int a, int b, void* c);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void bta_dm_remname_cback(unsigned char* a);
-extern void strncpy(void*, const void*, int);
-void bta_dm_disc_remname_cback(unsigned char* a);
-#pragma pop
-void bta_dm_cancel_rmt_name(void);
-
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
-extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
-
-void bta_dm_pinname_cback(unsigned short* a);
-
-int bta_dm_link_key_request_cback_803ED534(void);
-
-int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
-
-int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
-
-void bta_dm_local_addr_cback(void* a);
-
-extern void bta_dm_signal_strength_timer_cback(int a);
-void bta_dm_signal_strength(unsigned char* self);
-
-void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
-
-void bta_dm_disable_conn_down_timer_cback(void);
-
-#pragma global_optimizer off
-void bta_dm_rssi_cback(unsigned char* self);
-
-void bta_dm_link_quality_cback(unsigned char* self);
-
-extern unsigned char bta_dm_compress_srvcs[];
-extern char lbl_804C9114[];
-extern int bdcmp(unsigned char*, unsigned char*);
-extern int bta_dm_co_get_compress_memory();
-#pragma dont_inline on
-int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c);
-#pragma dont_inline reset
-void bta_dm_keep_acl(unsigned char* self);
-
-void bta_dm_immediate_disable(void);
-void bta_dm_immediate_disable(void);
-
-#pragma global_optimizer reset
-void bta_dm_reset_complete(void);
-
-void bta_dm_send_hci_reset(void);
-
-int BTA_EnableBluetooth(int a);
-
-void BTA_DisableBluetooth(void);
-
-int BTA_DmIsDeviceUp(void);
-
-void BTA_DmSetDeviceName(void* src);
-
-void BTA_DmSetVisibility(unsigned char a, unsigned char b);
-
-void BTA_DmSearch(void* src, int a, int b);
-
-void BTA_DmSearchCancel(void);
-
-void BTA_DmPinReply(unsigned char* a, int b, unsigned int c, void* d);
-
-#pragma dont_inline on
-unsigned char BTA_DmRemoveDevice(void* a);
-#pragma dont_inline reset
-void BTA_DmSendHciReset(void);
-
-int bta_dm_sm_execute(unsigned short* p);
-
-extern unsigned char *bta_dm_search_st_tbl[];
-extern void (*bta_dm_search_action[])(unsigned short *);
-int bta_dm_search_sm_execute(unsigned short *p);
-
-#pragma dont_inline on
-void bta_dm_init_pm(void);
-#pragma dont_inline reset
-void bta_dm_disable_pm(void);
-
-void bta_dm_pm_btm_cback(unsigned char* a, unsigned char b, unsigned short c, unsigned char d);
-
-void bta_dm_pm_timer(unsigned char* p);
-
-void bta_hh_disc_cmpl(void);
-
-void bta_hh_api_disc_act(unsigned char* self, unsigned short* o);
-
-#pragma global_optimizer off
-void bta_hh_open_act(unsigned char* self, unsigned short* o);
-#pragma global_optimizer reset
-void bta_hh_data_act(unsigned char* a, unsigned char* b);
-
-void bta_hh_get_dscp_act(int a);
-
-void BTA_HhEnable(unsigned char a, int b);
-
-void BTA_HhDisable(void);
-
-#pragma peephole off
-void BTA_HhClose(unsigned short a);
-#pragma peephole reset
-void BTA_HhOpen(unsigned char* src, unsigned char a, unsigned char b);
-#pragma global_optimizer reset
-void BTA_HhSendData(unsigned short a, int b);
-
-#pragma peephole off
-void BTA_HhAddDev(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e);
-#pragma peephole reset
-void BTA_HhRemoveDev(unsigned short a);
-
-extern void* GKI_getbuf(int);
-extern void* bta_sys_sendmsg(void*);
-extern unsigned char lbl_804C9738[];
-extern void fn_803EBD30(void**);
-void bta_hh_clean_up_kdev(unsigned char* p);
-
-void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
-
-int bta_hh_tod_spt(unsigned char* obj, unsigned int id);
-
-extern char lbl_804C9A18[];
-void bta_hh_trace_dev_db(void);
-
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btm_acl_init(void);
-#pragma dont_inline reset
-
-unsigned int btm_handle_to_acl_index(unsigned int id);
-
-void btm_acl_removed(void* key);
-
-#pragma dont_inline on
-void btm_acl_device_down(void);
-#pragma dont_inline reset
-
-void BTM_SetDefaultLinkPolicy(unsigned short v);
-
-#pragma optimize_for_size on
-void btm_read_remote_version_complete(unsigned char *p);
-#pragma optimize_for_size reset
-extern unsigned char btsnd_hcic_disconnect(unsigned short, int);
-extern void BTM_DeleteStoredLinkKey(void*, int);
-void BTM_SetDefaultLinkSuperTout(unsigned short v);
-
-extern unsigned char lbl_804C9EB8[];
-int BTM_IsAclConnectionUp(unsigned char* p);
-
-unsigned short BTM_GetNumAclLinks(void);
-
-unsigned char btm_get_acl_disc_reason_code(void);
-
-unsigned short BTM_GetHCIConnHandle(void* key);
-
-void btm_process_clk_off_comp_evt(unsigned int id, unsigned short v);
-
-void btm_acl_timeout(P80544C58* p);
-
-int BTM_AclRegisterForChanges(int v);
-
-extern void btu_stop_timer(int);
-extern unsigned char lbl_804C9F5C[];
-void btm_qos_setup_complete(signed char a, short b, unsigned char *p);
-
-int btm_remove_acl(void* key);
-
-int BTM_SecDeleteDevice(void* key);
-
-int BTM_SecReadDevName(void *key);
-
-#pragma dont_inline on
-unsigned char* btm_find_dev_by_handle(unsigned int id);
-
-unsigned char* btm_find_dev(void* key);
-
-void btm_dev_init(void);
-
-void btm_db_reset(void);
-
-void BTM_DeviceReset(unsigned int a);
-
-void BTM_SendHciReset(void (*a)(void));
-
-#pragma dont_inline on
-int BTM_IsDeviceUp(void);
-
-int BTM_SetAfhChannels(unsigned char chan, unsigned char chmask);
-
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-void btm_read_local_version_complete(unsigned char* p);
-#pragma global_optimizer reset
-int BTM_SetLocalDeviceName(void* p);
-
-#pragma dont_inline reset
-void btm_read_local_name_complete(unsigned char* self);
-#pragma global_optimizer reset
-#pragma dont_inline reset
-int BTM_ReadLocalDeviceAddr(void (*cb)(void*));
-
-void btm_read_local_addr_complete(unsigned char* p);
-
-int BTM_ReadLocalVersion(unsigned short* p);
-
-int BTM_SetDeviceClass(void* p);
-
-void *BTM_ReadDeviceClass(void);
-
-unsigned char* BTM_ReadLocalFeatures(void);
-
-int BTM_RegisterForDeviceStatusNotif(int v);
-
-void *GKI_getbuf(int);
-void btsnd_hcic_vendor_spec_cmd(void*, int, int, int);
-extern char lbl_804CA194[];
-extern char lbl_804CA1D4[];
-int BTM_VendorSpecificCommand(unsigned short opcode, unsigned char param_len, unsigned char *p_param_buf, void (*p_cb)(int));
-
-void btm_vsc_complete(void* src, short a, unsigned long n);
-
-int BTM_RegisterForVSEvents(int v);
-
-void btm_vendor_specific_evt(void* a, void* b);
-
-int BTM_WritePageTimeout(int n);
-
-extern unsigned char lbl_804CA2C8[];
-extern unsigned char lbl_804CA2C8[];
-extern unsigned char lbl_804CA2F4[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
-int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*));
-
-extern char lbl_804CA320[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void LogMsg_1(const char *);
-extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
-void BTM_DeleteStoredLinkKey(void *pv, int flag);
-
-void btm_read_stored_link_key_complete(unsigned char* p);
-
-void btm_write_stored_link_key_complete(unsigned char* p);
-
-void btm_delete_stored_link_key_complete(unsigned char* p);
-
-void btm_report_device_status(void* a);
-
-void btm_discovery_db_init(void)
-{
-    unsigned char* g = btm_cb;
-    *(unsigned char**)(g + 0x1678) = g + 0x6d4;
-    memset(g + 0x658, 0, 0x1020);
-    *(short*)(g + 0x670) = 1;
-    *(short*)(g + 0x674) = 2;
-    *(short*)(g + 0x678) = 0x1002;
-    SDP_InitDiscoveryDb(*(void**)(g + 0x1678), 4000, 1, g + 0x674, 0, 0);
-}
-
-void btm_discovery_db_reset(void)
-{
-    void (*cb)(int);
-    unsigned char* g = btm_cb;
-    btu_stop_timer((int)(g + 0x658));
-    if (g[0x1674] != 0) {
-        cb = *(void (**)(int))(g + 0x6d0);
-        g[0x1674] = 0;
-        *(void**)(g + 0x6d0) = 0;
-        if (cb != 0) {
-            cb(0);
-        }
-    }
-    btm_discovery_db_init();
-}
-
-void btm_discovery_timeout(void)
-{
-}
-
-int BTM_SetInquiryScanType(int a)
-{
-    void* r;
-    if (a == 0) goto handle;
-    if ((unsigned int)a == 1) goto handle;
-    return 5;
-handle:
-    if ((btm_cb[0x643] & 0x10) == 0) return 4;
-    if ((unsigned int)a != *(unsigned short*)(btm_cb + 0x16a4)) {
-        if ((unsigned char)BTM_IsDeviceUp() != 0) {
-            r = GKI_getpoolbuf(2);
-            if (r != 0) {
-                btsnd_hcic_write_inqscan_type(r, a & 0xff);
-                *(unsigned short*)(btm_cb + 0x16a4) = a;
-            } else {
-                return 3;
+    /* Set the IAC if needed */
+    if (inq_mode != BTM_NON_DISCOVERABLE)
+    {
+#ifdef REVOLUTION
+        if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+        {
+            if (inq_mode & BTM_LIMITED_DISCOVERABLE)
+            {
+                /* Use the GIAC and LIAC codes for limited discoverable mode */
+                memcpy (temp_lap[0], limited_inq_lap, LAP_LEN);
+                memcpy (temp_lap[1], general_inq_lap, LAP_LEN);
+
+                btsnd_hcic_write_cur_iac_lap (p_buf, 2, (LAP * const) temp_lap);
             }
-        } else {
-            return 6;
+            else
+                btsnd_hcic_write_cur_iac_lap (p_buf, 1, (LAP * const) &general_inq_lap);
+
+            scan_mode |= HCI_INQUIRY_SCAN_ENABLED;
         }
+        else
+            return (BTM_NO_RESOURCES);  /* Cannot continue */
     }
-    return 0;
+
+    /* Send down the inquiry scan window and period if changed */
+    if ((window != btm_cb.btm_inq_vars.inq_scan_window) ||
+        (interval != btm_cb.btm_inq_vars.inq_scan_period))
+    {
+        if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+        {
+            btm_cb.btm_inq_vars.inq_scan_window = window;
+            btm_cb.btm_inq_vars.inq_scan_period = interval;
+            btsnd_hcic_write_inqscan_cfg (p_buf, interval, window);
+        }
+        else
+            return (BTM_NO_RESOURCES);
+    }
+
+    if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+    {
+        if (btm_cb.btm_inq_vars.connectable_mode)
+            scan_mode |= HCI_PAGE_SCAN_ENABLED;
+
+        btm_cb.btm_inq_vars.discoverable_mode = inq_mode;
+        btsnd_hcic_write_scan_enable (p_buf, scan_mode);
+    }
+    else
+        return (BTM_NO_RESOURCES);
+#else
+        if (inq_mode & BTM_LIMITED_DISCOVERABLE)
+        {
+            /* Use the GIAC and LIAC codes for limited discoverable mode */
+            memcpy (temp_lap[0], limited_inq_lap, LAP_LEN);
+            memcpy (temp_lap[1], general_inq_lap, LAP_LEN);
+
+            if (!btsnd_hcic_write_cur_iac_lap (2, (LAP * const) temp_lap))
+                return (BTM_NO_RESOURCES);  /* Cannot continue */
+        }
+        else
+        {
+            if (!btsnd_hcic_write_cur_iac_lap (1, (LAP * const) &general_inq_lap))
+                return (BTM_NO_RESOURCES);  /* Cannot continue */
+        }
+
+        scan_mode |= HCI_INQUIRY_SCAN_ENABLED;
+    }
+
+    /* Send down the inquiry scan window and period if changed */
+    if ((window != btm_cb.btm_inq_vars.inq_scan_window) ||
+        (interval != btm_cb.btm_inq_vars.inq_scan_period))
+    {
+        if (btsnd_hcic_write_inqscan_cfg (interval, window))
+        {
+            btm_cb.btm_inq_vars.inq_scan_window = window;
+            btm_cb.btm_inq_vars.inq_scan_period = interval;
+        }
+        else
+            return (BTM_NO_RESOURCES);
+    }
+
+    if (btm_cb.btm_inq_vars.connectable_mode & BTM_CONNECTABLE_MASK)
+        scan_mode |= HCI_PAGE_SCAN_ENABLED;
+
+    if (btsnd_hcic_write_scan_enable (scan_mode))
+    {
+        btm_cb.btm_inq_vars.discoverable_mode &= (~BTM_DISCOVERABLE_MASK);
+        btm_cb.btm_inq_vars.discoverable_mode |= inq_mode;
+    }
+    else
+        return (BTM_NO_RESOURCES);
+#endif
+
+    /* Change the service class bit if mode has changed */
+    p_cod = BTM_ReadDeviceClass();
+    BTM_COD_SERVICE_CLASS(service_class, p_cod);
+    is_limited = (inq_mode & BTM_LIMITED_DISCOVERABLE) ? TRUE : FALSE;
+    cod_limited = (service_class & BTM_COD_SERVICE_LMTD_DISCOVER) ? TRUE : FALSE;
+    if (is_limited ^ cod_limited)
+    {
+        BTM_COD_MINOR_CLASS(minor, p_cod );
+        BTM_COD_MAJOR_CLASS(major, p_cod );
+        if (is_limited)
+            service_class |= BTM_COD_SERVICE_LMTD_DISCOVER;
+        else
+            service_class &= ~BTM_COD_SERVICE_LMTD_DISCOVER;
+
+        FIELDS_TO_COD(cod, minor, major, service_class);
+        (void) BTM_SetDeviceClass (cod);
+    }
+
+    return (BTM_SUCCESS);
 }
 
-int BTM_SetPageScanType(int n)
+/*******************************************************************************
+**
+** Function         BTM_SetInquiryScanType
+**
+** Description      This function is called to set the iquiry scan-type to
+**                  standard or interlaced.
+**
+** Returns          BTM_SUCCESS if successful
+**                  BTM_MODE_UNSUPPORTED if not a 1.2 device
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SetInquiryScanType (UINT16 scan_type)
 {
-    void* r;
-    if (n == 0) goto handle;
-    if ((unsigned int)n == 1) goto handle;
-    return 5;
-handle:
-    if ((btm_cb[0x643] & 0x20) == 0) return 4;
-    if ((unsigned int)n != *(unsigned short*)(btm_cb + 0x16a6)) {
-        if ((unsigned char)BTM_IsDeviceUp() != 0) {
-            r = GKI_getpoolbuf(2);
-            if (r != 0) {
-                btsnd_hcic_write_pagescan_type(r, n & 0xff);
-                *(unsigned short*)(btm_cb + 0x16a6) = n;
-            } else {
-                return 3;
+#ifdef REVOLUTION
+    void *p_buf;
+
+#endif
+
+    BTM_TRACE_API0 ("BTM_SetInquiryScanType");
+    if (scan_type != BTM_SCAN_TYPE_STANDARD && scan_type != BTM_SCAN_TYPE_INTERLACED)
+        return (BTM_ILLEGAL_VALUE);
+
+    /* whatever app wants if device is not 1.2 scan type should be STANDARD */
+    if (!HCI_LMP_INTERLACED_INQ_SCAN_SUPPORTED(btm_cb.devcb.local_features))
+     return (BTM_MODE_UNSUPPORTED);
+
+    /* Check for scan type if configuration has been changed */
+    if (scan_type != btm_cb.btm_inq_vars.inq_scan_type)
+    {
+        if (BTM_IsDeviceUp())
+        {
+#ifdef REVOLUTION
+            if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+            {
+                btsnd_hcic_write_inqscan_type (p_buf, (UINT8)scan_type);
+                btm_cb.btm_inq_vars.inq_scan_type = scan_type;
             }
-        } else {
-            return 6;
+#else
+            if (btsnd_hcic_write_inqscan_type ((UINT8)scan_type))
+                btm_cb.btm_inq_vars.inq_scan_type = scan_type;
+#endif
+            else
+                return (BTM_NO_RESOURCES);
         }
+        else return (BTM_WRONG_MODE);
     }
-    return 0;
+    return (BTM_SUCCESS);
 }
 
-int BTM_SetInquiryMode(int n)
+/*******************************************************************************
+**
+** Function         BTM_SetPageScanType
+**
+** Description      This function is called to set the page scan-type to
+**                  standard or interlaced.
+**
+** Returns          BTM_SUCCESS if successful
+**                  BTM_MODE_UNSUPPORTED if not a 1.2 device
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SetPageScanType (UINT16 scan_type)
 {
-    void* r;
-    if (n != 0 && n != 1u) return 5;
-    if ((btm_cb[0x643] & 0x40) == 0) return 4;
-    if ((unsigned char)BTM_IsDeviceUp() == 0) return 6;
-    r = GKI_getpoolbuf(2);
-    if (r != 0) {
-        btsnd_hcic_write_inquiry_mode(r, n);
-    } else {
-        return 3;
+#ifdef REVOLUTION
+    void *p_buf;
+
+#endif
+    BTM_TRACE_API0 ("BTM_SetPageScanType");
+    if (scan_type != BTM_SCAN_TYPE_STANDARD && scan_type != BTM_SCAN_TYPE_INTERLACED)
+        return (BTM_ILLEGAL_VALUE);
+
+    /* whatever app wants if device is not 1.2 scan type should be STANDARD */
+    if (!HCI_LMP_INTERLACED_PAGE_SCAN_SUPPORTED(btm_cb.devcb.local_features))
+     return (BTM_MODE_UNSUPPORTED);
+
+    /* Check for scan type if configuration has been changed */
+    if (scan_type != btm_cb.btm_inq_vars.page_scan_type)
+    {
+        if (BTM_IsDeviceUp())
+        {
+#ifdef REVOLUTION
+            if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+            {
+                btsnd_hcic_write_pagescan_type (p_buf, (UINT8)scan_type);
+                btm_cb.btm_inq_vars.page_scan_type = scan_type;
+            }
+#else
+            if (btsnd_hcic_write_pagescan_type ((UINT8)scan_type))
+                btm_cb.btm_inq_vars.page_scan_type  = scan_type;
+#endif
+            else
+                return (BTM_NO_RESOURCES);
+        }
+        else return (BTM_WRONG_MODE);
     }
-    return 0;
+    return (BTM_SUCCESS);
 }
 
-#pragma dont_inline on
-int BTM_IsInquiryActive(void)
+
+/*******************************************************************************
+**
+** Function         BTM_SetInquiryMode
+**
+** Description      This function is called to set standard or with RSSI
+**                  mode of the inquiry for local device.
+**
+** Output Params:   mode - standard, with RSSI, extended
+**
+** Returns          BTM_SUCCESS if successful
+**                  BTM_NO_RESOURCES if couldn't get a memory pool buffer
+**                  BTM_ILLEGAL_VALUE if a bad parameter was detected
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+#ifdef REVOLUTION
+tBTM_STATUS BTM_SetInquiryMode (UINT8 mode)
 {
-    return btm_cb[0x1848];
+    void *p_buf;
+
+    if (mode != BTM_INQ_RESULT_STANDARD && mode != BTM_INQ_RESULT_WITH_RSSI)
+        return (BTM_ILLEGAL_VALUE);
+
+    if (!HCI_LMP_INQ_RSSI_SUPPORTED(btm_cb.devcb.local_features))
+        return (BTM_MODE_UNSUPPORTED);
+
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+    if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+        btsnd_hcic_write_inquiry_mode (p_buf, mode);
+    else
+        return (BTM_NO_RESOURCES);
+
+    return (BTM_SUCCESS);
+}
+#else
+tBTM_STATUS BTM_SetInquiryMode (UINT8 mode)
+{
+    BTM_TRACE_API0 ("BTM_SetInquiryMode");
+    if (mode == BTM_INQ_RESULT_STANDARD)
+    {
+        /* mandatory mode */
+    }
+    else if (mode == BTM_INQ_RESULT_WITH_RSSI)
+    {
+    if (!HCI_LMP_INQ_RSSI_SUPPORTED(btm_cb.devcb.local_features))
+        return (BTM_MODE_UNSUPPORTED);
+    }
+#if (( BTM_EIR_CLIENT_INCLUDED == TRUE )||( BTM_EIR_SERVER_INCLUDED == TRUE ))
+    else if (mode == BTM_INQ_RESULT_EXTENDED)
+    {
+        if (!HCI_EXT_INQ_RSP_SUPPORTED(btm_cb.devcb.local_features))
+            return (BTM_MODE_UNSUPPORTED);
+    }
+#endif
+    else
+        return (BTM_ILLEGAL_VALUE);
+
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+    if (!btsnd_hcic_write_inquiry_mode (mode))
+        return (BTM_NO_RESOURCES);
+
+    return (BTM_SUCCESS);
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         BTM_ReadDiscoverability
+**
+** Description      This function is called to read the current discoverability
+**                  mode of the device.
+**
+** Output Params:   p_window - current inquiry scan duration
+**                  p_interval - current inquiry scan interval
+**
+** Returns          BTM_NON_DISCOVERABLE, BTM_LIMITED_DISCOVERABLE, or
+**                  BTM_GENERAL_DISCOVERABLE
+**
+*******************************************************************************/
+UINT16 BTM_ReadDiscoverability (UINT16 *p_window, UINT16 *p_interval)
+{
+    BTM_TRACE_API0 ("BTM_ReadDiscoverability");
+    if (p_window)
+        *p_window = btm_cb.btm_inq_vars.inq_scan_window;
+
+    if (p_interval)
+        *p_interval = btm_cb.btm_inq_vars.inq_scan_period;
+
+    return (btm_cb.btm_inq_vars.discoverable_mode);
 }
 
-extern const char lbl_804CA408[];
-int BTM_CancelInquiry(void)
+
+/*******************************************************************************
+**
+** Function         BTM_SetPeriodicInquiryMode
+**
+** Description      This function is called to set the device periodic inquiry mode.
+**                  If the duration is zero, the periodic inquiry mode is cancelled.
+**
+**                  Note: We currently do not allow concurrent inquiry and periodic inquiry.
+**
+** Parameters:      p_inqparms - pointer to the inquiry information
+**                      mode - GENERAL or LIMITED inquiry
+**                      duration - length in 1.28 sec intervals (If '0', the inquiry is CANCELLED)
+**                      max_resps - maximum amount of devices to search for before ending the inquiry
+**                      filter_cond_type - BTM_CLR_INQUIRY_FILTER, BTM_FILTER_COND_DEVICE_CLASS, or
+**                                         BTM_FILTER_COND_BD_ADDR
+**                      filter_cond - value for the filter (based on filter_cond_type)
+**
+**                  max_delay - maximum amount of time between successive inquiries
+**                  min_delay - minimum amount of time between successive inquiries
+**                  p_results_cb - callback returning pointer to results (tBTM_INQ_RESULTS)
+**
+** Returns          BTM_CMD_STARTED if successfully started
+**                  BTM_ILLEGAL_VALUE if a bad parameter is detected
+**                  BTM_NO_RESOURCES if could not allocate a message buffer
+**                  BTM_SUCCESS - if cancelling the periodic inquiry
+**                  BTM_BUSY - if an inquiry is already active
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+tBTM_STATUS BTM_SetPeriodicInquiryMode (tBTM_INQ_PARMS *p_inqparms, UINT16 max_delay,
+                                        UINT16 min_delay, tBTM_INQ_RESULTS_CB *p_results_cb)
 {
-    unsigned char* g;
-    unsigned char* b = btm_cb;
-    int status = 0;
-    if (btm_cb[0x27c0] >= 3)
-        LogMsg_0(0xd0002, lbl_804CA408);
-    if ((unsigned char)BTM_IsDeviceUp() == 0) return 6;
-    if (b[0x1848] != 0 && (b[0x1848] & 4) == 0) {
-        b[0x1848] = 0;
-        b[0x1847] = 0;
-        *(int*)(b + 0x16b4) = 0;
-        *(int*)(b + 0x16b0) = 0;
-        if (b[0x1844] != 0) {
-            b[0x1844] = 0;
-            b[0x1845] = b[0x1845] + 1;
-        } else if ((unsigned char)btsnd_hcic_inq_cancel() == 0) {
-            status = 3;
-        }
-        g = btm_cb;
-        *(int*)(b + 0x16c0) = *(int*)(b + 0x16c0) + 1;
-        if (*(void**)(g + 0x16dc) != 0) {
-            GKI_freebuf(*(void**)(g + 0x16dc));
-            *(void**)(g + 0x16dc) = 0;
-        }
-        *(unsigned short*)(g + 0x16e0) = 0;
-        *(unsigned short*)(g + 0x16e2) = 0;
+    tBTM_STATUS  status;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+
+    BTM_TRACE_API6 ("BTM_SetPeriodicInquiryMode: mode: %d, dur: %d, rsps: %d, flt: %d, min: %d, max: %d",
+        p_inqparms->mode, p_inqparms->duration, p_inqparms->max_resps,
+        p_inqparms->filter_cond_type, min_delay, max_delay);
+
+    /*** Make sure the device is ready ***/
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+    /* Only one active inquiry is allowed in this implementation.
+       Also do not allow an inquiry if the inquiry filter is being updated */
+    if (p_inq->inq_active || p_inq->inqfilt_active)
+        return (BTM_BUSY);
+
+    /* If illegal parameters return FALSE */
+    if (p_inqparms->mode != BTM_GENERAL_INQUIRY &&
+        p_inqparms->mode != BTM_LIMITED_INQUIRY)
+        return (BTM_ILLEGAL_VALUE);
+
+    /* Verify the parameters for this command */
+    if (p_inqparms->duration < BTM_MIN_INQUIRY_LEN     ||
+        p_inqparms->duration > BTM_MAX_INQUIRY_LENGTH  ||
+        min_delay <= p_inqparms->duration              ||
+        min_delay < BTM_PER_INQ_MIN_MIN_PERIOD         ||
+        min_delay > BTM_PER_INQ_MAX_MIN_PERIOD         ||
+        max_delay <= min_delay                         ||
+        max_delay < BTM_PER_INQ_MIN_MAX_PERIOD         ||
+        max_delay > BTM_PER_INQ_MAX_MAX_PERIOD)
+    {
+        return (BTM_ILLEGAL_VALUE);
     }
+
+    /* Save the inquiry parameters to be used upon the completion of setting/clearing the inquiry filter */
+    p_inq->inqparms = *p_inqparms;
+    p_inq->per_min_delay = min_delay;
+    p_inq->per_max_delay = max_delay;
+    p_inq->inq_cmpl_info.num_resp = 0;         /* Clear the results counter */
+    p_inq->p_inq_results_cb = p_results_cb;
+
+    p_inq->inq_active = (UINT8)((p_inqparms->mode == BTM_LIMITED_INQUIRY) ?
+                            (BTM_LIMITED_INQUIRY_ACTIVE | BTM_PERIODIC_INQUIRY_ACTIVE) :
+                            (BTM_GENERAL_INQUIRY_ACTIVE | BTM_PERIODIC_INQUIRY_ACTIVE));
+
+#if (defined(BTM_BYPASS_EVENT_FILTERING) && BTM_BYPASS_EVENT_FILTERING == TRUE)
+    BTM_TRACE_WARNING0("BTM: Bypassing event filtering...");
+
+    p_inq->state = BTM_INQ_ACTIVE_STATE;
+    p_inq->inqfilt_active = FALSE;
+    btm_initiate_inquiry (p_inq);
+    status = BTM_CMD_STARTED;
+#else
+    /* If a filter is specified, then save it for later and clear the current filter.
+       The setting of the filter is done upon completion of clearing of the previous
+       filter.
+    */
+    if (p_inqparms->filter_cond_type != BTM_CLR_INQUIRY_FILTER)
+    {
+        p_inq->state = BTM_INQ_CLR_FILT_STATE;
+        p_inqparms->filter_cond_type = BTM_CLR_INQUIRY_FILTER;
+    }
+    else    /* The filter is not being used so simply clear it; the inquiry can start after this operation */
+        p_inq->state = BTM_INQ_SET_FILT_STATE;
+
+    /* Before beginning the inquiry the current filter must be cleared, so initiate the command */
+    if ((status = btm_set_inq_event_filter (p_inqparms->filter_cond_type, &p_inqparms->filter_cond)) != BTM_CMD_STARTED)
+    {
+        /* If set filter command is not succesful reset the state */
+        p_inq->p_inq_results_cb = NULL;
+        p_inq->state = BTM_INQ_INACTIVE_STATE;
+
+    }
+
+#endif
+    return (status);
+}
+#endif
+
+
+/*******************************************************************************
+**
+** Function         BTM_CancelPeriodicInquiry
+**
+** Description      This function cancels a periodic inquiry
+**
+** Returns
+**                  BTM_NO_RESOURCES if could not allocate a message buffer
+**                  BTM_SUCCESS - if cancelling the periodic inquiry
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+tBTM_STATUS BTM_CancelPeriodicInquiry(void)
+{
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+    tBTM_STATUS          status = BTM_SUCCESS;
+    BTM_TRACE_API0 ("BTM_CancelPeriodicInquiry called");
+
+    /*** Make sure the device is ready ***/
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+    /* Only cancel if one is active */
+    if (btm_cb.btm_inq_vars.inq_active & BTM_PERIODIC_INQUIRY_ACTIVE)
+    {
+        btm_cb.btm_inq_vars.inq_active = BTM_INQUIRY_INACTIVE;
+        btm_cb.btm_inq_vars.p_inq_results_cb = (tBTM_INQ_RESULTS_CB *) NULL;
+
+        if (!btsnd_hcic_exit_per_inq ())
+            status = BTM_NO_RESOURCES;
+
+        /* If the event filter is in progress, mark it so that the processing of the return
+           event will be ignored */
+        if(p_inq->inqfilt_active)
+            p_inq->pending_filt_complete_event++;
+
+        p_inq->inqfilt_active = FALSE;
+        p_inq->inq_counter++;
+    }
+
+    return (status);
+}
+#endif
+
+
+/*******************************************************************************
+**
+** Function         BTM_SetConnectability
+**
+** Description      This function is called to set the device into or out of
+**                  connectable mode. Discoverable mode means page scans enabled.
+**
+** Returns          BTM_SUCCESS if successful
+**                  BTM_ILLEGAL_VALUE if a bad parameter is detected
+**                  BTM_NO_RESOURCES if could not allocate a message buffer
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_SetConnectability (UINT16 page_mode, UINT16 window, UINT16 interval)
+{
+    UINT8    scan_mode = 0;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+#ifdef REVOLUTION
+    void    *p_buf;
+#endif
+
+    BTM_TRACE_API0 ("BTM_SetConnectability");
+
+#if (BLE_INCLUDED == TRUE && BLE_INCLUDED == TRUE)
+    if (btm_ble_set_connectability(page_mode) == BTM_SUCCESS)
+    {
+        p_inq->connectable_mode &= (~BTM_BLE_CONNECTABLE_MASK);
+        p_inq->connectable_mode |= (page_mode & BTM_BLE_CONNECTABLE_MASK);
+    }
+    page_mode &= ~BTM_BLE_CONNECTABLE_MASK;
+
+#endif
+
+    /*** Check mode parameter ***/
+    if (page_mode != BTM_NON_CONNECTABLE && page_mode != BTM_CONNECTABLE)
+        return (BTM_ILLEGAL_VALUE);
+
+    /* Make sure the controller is active */
+#ifdef REVOLUTION
+    if (btm_cb.devcb.state < BTM_DEV_STATE_READ_VERSION)
+#else
+    if (btm_cb.devcb.state < BTM_DEV_STATE_READY)
+#endif
+        return (BTM_DEV_RESET);
+
+    /* If the window and/or interval is '0', set to default values */
+    if (!window)
+        window = BTM_DEFAULT_CONN_WINDOW;
+
+    if (!interval)
+        interval = BTM_DEFAULT_CONN_INTERVAL;
+
+    BTM_TRACE_API3 ("BTM_SetConnectability: mode %d [NonConn-0, Conn-1], window 0x%04x, interval 0x%04x",
+                        page_mode, window, interval);
+
+    /*** Check for valid window and interval parameters ***/
+    /*** Only check window and duration if mode is connectable ***/
+    if (page_mode == BTM_CONNECTABLE)
+    {
+        /* window must be less than or equal to interval */
+        if (window < HCI_MIN_PAGESCAN_WINDOW     ||
+            window > HCI_MAX_PAGESCAN_WINDOW     ||
+            interval < HCI_MIN_PAGESCAN_INTERVAL ||
+            interval > HCI_MAX_PAGESCAN_INTERVAL ||
+            window > interval)
+        {
+            return (BTM_ILLEGAL_VALUE);
+        }
+
+        scan_mode |= HCI_PAGE_SCAN_ENABLED;
+    }
+
+    if ((window != p_inq->page_scan_window) ||
+        (interval != p_inq->page_scan_period))
+    {
+#ifdef REVOLUTION
+        if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+        {
+            p_inq->page_scan_window = window;
+            p_inq->page_scan_period = interval;
+            btsnd_hcic_write_pagescan_cfg (p_buf, interval, window);
+        }
+        else
+            return (BTM_NO_RESOURCES);
+    }
+
+    if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+    {
+        /* Keep the inquiry scan as previouosly set */
+        if (p_inq->discoverable_mode)
+            scan_mode |= HCI_INQUIRY_SCAN_ENABLED;
+
+        p_inq->connectable_mode = page_mode;
+        btsnd_hcic_write_scan_enable (p_buf, scan_mode);
+    }
+    else
+        return (BTM_NO_RESOURCES);
+
+    return (BTM_SUCCESS);
+#else
+        p_inq->page_scan_window = window;
+        p_inq->page_scan_period = interval;
+        if (!btsnd_hcic_write_pagescan_cfg (interval, window))
+            return (BTM_NO_RESOURCES);
+    }
+
+    /* Keep the inquiry scan as previouosly set */
+    if (p_inq->discoverable_mode & BTM_DISCOVERABLE_MASK)
+        scan_mode |= HCI_INQUIRY_SCAN_ENABLED;
+
+    if (btsnd_hcic_write_scan_enable (scan_mode))
+    {
+        p_inq->connectable_mode &= (~BTM_CONNECTABLE_MASK);
+        p_inq->connectable_mode |= page_mode;
+
+        return (BTM_SUCCESS);
+    }
+
+    return (BTM_NO_RESOURCES);
+#endif
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_ReadConnectability
+**
+** Description      This function is called to read the current discoverability
+**                  mode of the device.
+** Output Params    p_window - current page scan duration
+**                  p_interval - current time between page scans
+**
+** Returns          BTM_NON_CONNECTABLE or BTM_CONNECTABLE
+**
+*******************************************************************************/
+UINT16 BTM_ReadConnectability (UINT16 *p_window, UINT16 *p_interval)
+{
+    BTM_TRACE_API0 ("BTM_ReadConnectability");
+    if (p_window)
+        *p_window = btm_cb.btm_inq_vars.page_scan_window;
+
+    if (p_interval)
+        *p_interval = btm_cb.btm_inq_vars.page_scan_period;
+
+    return (btm_cb.btm_inq_vars.connectable_mode);
+}
+
+
+
+/*******************************************************************************
+**
+** Function         BTM_IsInquiryActive
+**
+** Description      This function returns a bit mask of the current inquiry state
+**
+** Returns          BTM_INQUIRY_INACTIVE if inactive (0)
+**                  BTM_LIMITED_INQUIRY_ACTIVE if a limted inquiry is active
+**                  BTM_GENERAL_INQUIRY_ACTIVE if a general inquiry is active
+**                  BTM_PERIODIC_INQUIRY_ACTIVE if a periodic inquiry is active
+**
+*******************************************************************************/
+UINT16 BTM_IsInquiryActive (void)
+{
+    BTM_TRACE_API0 ("BTM_IsInquiryActive");
+
+    return(btm_cb.btm_inq_vars.inq_active);
+}
+
+
+
+/*******************************************************************************
+**
+** Function         BTM_CancelInquiry
+**
+** Description      This function cancels an inquiry if active
+**
+** Returns          BTM_SUCCESS if successful
+**                  BTM_NO_RESOURCES if could not allocate a message buffer
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_CancelInquiry(void)
+{
+    tBTM_STATUS           status = BTM_SUCCESS;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+
+#ifdef REVOLUTION
+    BTM_INQ_TRACE_API0 ("BTM_CancelInquiry called");
+#else
+    BTM_TRACE_API0 ("BTM_CancelInquiry called");
+#endif
+
+    /*** Make sure the device is ready ***/
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+    /* Only cancel if not in periodic mode, otherwise the caller should call BTM_CancelPeriodicMode */
+    if (p_inq->inq_active &&
+        (!(p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE)))
+    {
+        p_inq->inq_active = BTM_INQUIRY_INACTIVE;
+        p_inq->state = BTM_INQ_INACTIVE_STATE;
+        p_inq->p_inq_results_cb = (tBTM_INQ_RESULTS_CB *) NULL; /* Do not notify caller anymore */
+        p_inq->p_inq_cmpl_cb = (tBTM_CMPL_CB *) NULL;    /* Do not notify caller anymore */
+
+        /* If the event filter is in progress, mark it so that the processing of the return
+            event will be ignored */
+        if (p_inq->inqfilt_active)
+        {
+            p_inq->inqfilt_active = FALSE;
+            p_inq->pending_filt_complete_event++;
+        }
+         /* Initiate the cancel inquiry */
+        else
+        {
+            if (!btsnd_hcic_inq_cancel())
+                status = BTM_NO_RESOURCES;
+#if BLE_INCLUDED == TRUE
+            if ((p_inq->inqparms.mode & BTM_BLE_INQUIRY_MASK) != 0)
+                btm_ble_stop_scan();
+#endif
+        }
+
+#if (defined(BTM_BUSY_LEVEL_CHANGE_INCLUDED) && BTM_BUSY_LEVEL_CHANGE_INCLUDED == TRUE)
+        /* Do not send the BUSY_LEVEL event yet. Wait for the cancel_complete event
+         * and then send the BUSY_LEVEL event
+         * btm_acl_update_busy_level (BTM_BLI_INQ_DONE_EVT);
+         */
+#endif
+
+        p_inq->inq_counter++;
+        btm_clr_inq_result_flt();
+    }
+
+    return (status);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_StartInquiry
+**
+** Description      This function is called to start an inquiry.
+**
+** Parameters:      p_inqparms - pointer to the inquiry information
+**                      mode - GENERAL or LIMITED inquiry
+**                      duration - length in 1.28 sec intervals (If '0', the inquiry is CANCELLED)
+**                      max_resps - maximum amount of devices to search for before ending the inquiry
+**                      filter_cond_type - BTM_CLR_INQUIRY_FILTER, BTM_FILTER_COND_DEVICE_CLASS, or
+**                                         BTM_FILTER_COND_BD_ADDR
+**                      filter_cond - value for the filter (based on filter_cond_type)
+**
+**                  p_results_cb   - Pointer to the callback routine which gets called
+**                                upon receipt of an inquiry result. If this field is
+**                                NULL, the application is not notified.
+**
+**                  p_cmpl_cb   - Pointer to the callback routine which gets called
+**                                upon completion.  If this field is NULL, the
+**                                application is not notified when completed.
+** Returns          tBTM_STATUS
+**                  BTM_CMD_STARTED if successfully initiated
+**                  BTM_BUSY if already in progress
+**                  BTM_ILLEGAL_VALUE if parameter(s) are out of range
+**                  BTM_NO_RESOURCES if could not allocate resources to start the command
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+tBTM_STATUS BTM_StartInquiry (tBTM_INQ_PARMS *p_inqparms, tBTM_INQ_RESULTS_CB *p_results_cb,
+                              tBTM_CMPL_CB *p_cmpl_cb)
+{
+    tBTM_STATUS  status;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+
+    BTM_TRACE_API4 ("BTM_StartInquiry: mode: %d, dur: %d, rsps: %d, flt: %d",
+                        p_inqparms->mode, p_inqparms->duration, p_inqparms->max_resps,
+                        p_inqparms->filter_cond_type);
+
+    /* Only one active inquiry is allowed in this implementation.
+       Also do not allow an inquiry if the inquiry filter is being updated */
+    if (p_inq->inq_active || p_inq->inqfilt_active)
+        return (BTM_BUSY);
+
+#ifdef REVOLUTION
+    if (p_inqparms->mode != BTM_GENERAL_INQUIRY &&
+        p_inqparms->mode != BTM_LIMITED_INQUIRY)
+        return (BTM_ILLEGAL_VALUE);
+
+    /*** Make sure the device is ready ***/
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+#else
+        /*** Make sure the device is ready ***/
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+    if ((p_inqparms->mode & BTM_BR_INQUIRY_MASK)!= BTM_GENERAL_INQUIRY &&
+        (p_inqparms->mode & BTM_BR_INQUIRY_MASK)!= BTM_LIMITED_INQUIRY)
+        return (BTM_ILLEGAL_VALUE);
+#endif
+
+    /* Save the inquiry parameters to be used upon the completion of setting/clearing the inquiry filter */
+    p_inq->inqparms = *p_inqparms;
+#if (BLE_INCLUDED == TRUE)
+    p_inq->inqparms.mode = (UINT8)(p_inq->inqparms.mode & BTM_BLE_INQUIRY_MASK) | (UINT8)(1 << (p_inqparms->mode & BTM_BR_INQUIRY_MASK));
+#else
+#ifndef REVOLUTION
+    p_inq->inqparms.mode = (UINT8)(1 << (p_inqparms->mode & BTM_BR_INQUIRY_MASK));
+#endif
+#endif
+
+    /* Initialize the inquiry variables */
+    p_inq->state = BTM_INQ_ACTIVE_STATE;
+    p_inq->p_inq_cmpl_cb = p_cmpl_cb;
+    p_inq->p_inq_results_cb = p_results_cb;
+    p_inq->inq_cmpl_info.num_resp = 0;         /* Clear the results counter */
+#ifdef REVOLUTION
+    p_inq->inq_active = (UINT8)((p_inqparms->mode == BTM_LIMITED_INQUIRY) ?
+                                BTM_LIMITED_INQUIRY_ACTIVE : BTM_GENERAL_INQUIRY_ACTIVE);
+#else
+    p_inq->inq_active = (UINT8)(1 << (p_inqparms->mode & BTM_BR_INQUIRY_MASK));
+#endif
+
+#ifndef REVOLUTION
+    BTM_TRACE_DEBUG1("BTM_StartInquiry: p_inq->inq_active = 0x%02x", p_inq->inq_active);
+#endif
+
+/* start LE inquiry here if requested */
+#if BLE_INCLUDED == TRUE
+    if (p_inqparms->mode & BTM_BLE_INQUIRY_MASK)
+    {
+        /* BLE for now does not support filter condition for inquiry */
+        if (btm_ble_start_inquiry((UINT8)(p_inqparms->mode & BTM_BLE_INQUIRY_MASK),
+                        p_inq->inqparms.duration) != BTM_SUCCESS)
+        {
+            BTM_TRACE_ERROR0("Err Starting LE Inquiry.");
+            p_inq->inqparms.mode &= ~ BTM_BLE_INQUIRY_MASK;
+        }
+
+        p_inqparms->mode &= ~BTM_BLE_INQUIRY_MASK;
+
+        BTM_TRACE_DEBUG1("BTM_StartInquiry: mode = %02x", p_inqparms->mode);
+    }
+#endif /* end of BLE_INCLUDED */
+
+#if (defined(BTM_BYPASS_EVENT_FILTERING) && BTM_BYPASS_EVENT_FILTERING == TRUE)
+    BTM_TRACE_WARNING0("BTM: Bypassing event filtering...");
+    p_inq->inqfilt_active = FALSE;
+    btm_initiate_inquiry (p_inq);
+    status = BTM_CMD_STARTED;
+#else
+    /* If a filter is specified, then save it for later and clear the current filter.
+       The setting of the filter is done upon completion of clearing of the previous
+       filter.
+    */
+    switch (p_inqparms->filter_cond_type)
+    {
+    case BTM_CLR_INQUIRY_FILTER:
+        p_inq->state = BTM_INQ_SET_FILT_STATE;
+        break;
+
+    case BTM_FILTER_COND_DEVICE_CLASS:
+    case BTM_FILTER_COND_BD_ADDR:
+        /* The filter is not being used so simply clear it;
+            the inquiry can start after this operation */
+        p_inq->state = BTM_INQ_CLR_FILT_STATE;
+        p_inqparms->filter_cond_type = BTM_CLR_INQUIRY_FILTER;
+        /* =============>>>> adding LE filtering here ????? */
+        break;
+
+    default:
+        return (BTM_ILLEGAL_VALUE);
+    }
+
+    /* Before beginning the inquiry the current filter must be cleared, so initiate the command */
+    if ((status = btm_set_inq_event_filter (p_inqparms->filter_cond_type, &p_inqparms->filter_cond)) != BTM_CMD_STARTED)
+        p_inq->state = BTM_INQ_INACTIVE_STATE;
+#endif
+    return (status);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_ReadRemoteDeviceName
+**
+** Description      This function initiates a remote device HCI command to the
+**                  controller and calls the callback when the process has completed.
+**
+** Input Params:    remote_bda      - device address of name to retrieve
+**                  p_cb            - callback function called when BTM_CMD_STARTED
+**                                    is returned.
+**                                    A pointer to tBTM_REMOTE_DEV_NAME is passed to the
+**                                    callback.
+**
+** Returns
+**                  BTM_CMD_STARTED is returned if the request was successfully sent
+**                                  to HCI.
+**                  BTM_BUSY if already in progress
+**                  BTM_UNKNOWN_ADDR if device address is bad
+**                  BTM_NO_RESOURCES if could not allocate resources to start the command
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+tBTM_STATUS  BTM_ReadRemoteDeviceName (BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb)
+{
+    tBTM_INQ_INFO   *p_cur = NULL;
+    tINQ_DB_ENT     *p_i;
+
+#if BLE_INCLUDED == TRUE
+    tBT_DEVICE_TYPE dev_type;
+    tBLE_ADDR_TYPE  addr_type;
+#endif
+
+    BTM_TRACE_API6 ("BTM_ReadRemoteDeviceName: bd addr [%02x%02x%02x%02x%02x%02x]",
+               remote_bda[0], remote_bda[1], remote_bda[2],
+               remote_bda[3], remote_bda[4], remote_bda[5]);
+
+    /* Use the remote device's clock offset if it is in the local inquiry database */
+    if ((p_i = btm_inq_db_find (remote_bda)) != NULL)
+    {
+        p_cur = &p_i->inq_info;
+
+#if (BTM_INQ_GET_REMOTE_NAME == TRUE)
+        p_cur->remote_name_state = BTM_INQ_RMT_NAME_EMPTY;
+#endif
+    }
+    BTM_TRACE_API0 ("no device found in inquiry db");
+
+#if (BLE_INCLUDED == TRUE)
+    BTM_ReadDevInfo(remote_bda, &dev_type, &addr_type);
+    if (dev_type == BT_DEVICE_TYPE_BLE)
+    {
+        return btm_ble_read_remote_name(remote_bda, p_cur, p_cb);
+    }
+    else
+#endif
+
+    return (btm_initiate_rem_name (remote_bda, p_cur, BTM_RMT_NAME_EXT,
+                                   BTM_EXT_RMT_NAME_TIMEOUT, p_cb));
+}
+
+/*******************************************************************************
+**
+** Function         BTM_CancelRemoteDeviceName
+**
+** Description      This function initiates the cancel request for the specified
+**                  remote device.
+**
+** Input Params:    None
+**
+** Returns
+**                  BTM_CMD_STARTED is returned if the request was successfully sent
+**                                  to HCI.
+**                  BTM_NO_RESOURCES if could not allocate resources to start the command
+**                  BTM_WRONG_MODE if there is not an active remote name request.
+**
+*******************************************************************************/
+tBTM_STATUS  BTM_CancelRemoteDeviceName (void)
+{
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+
+#if BLE_INCLUDED == TRUE
+    tBT_DEVICE_TYPE dev_type;
+    tBLE_ADDR_TYPE  addr_type;
+#endif
+
+#ifdef REVOLUTION
+    BTM_INQ_TRACE_API0 ("BTM_CancelRemoteDeviceName()");
+#else
+    BTM_TRACE_API0 ("BTM_CancelRemoteDeviceName()");
+#endif
+
+    /* Make sure there is not already one in progress */
+#ifdef REVOLUTION
+    if (p_inq->remname_active & BTM_RMT_NAME_EXT)
+#else
+    if (p_inq->remname_active)
+#endif
+    {
+#if BLE_INCLUDED == TRUE
+        BTM_ReadDevInfo(p_inq->remname_bda, &dev_type, &addr_type);
+        if (dev_type == BT_DEVICE_TYPE_BLE)
+        {
+            if (btm_ble_cancel_remote_name(p_inq->remname_bda))
+                return (BTM_CMD_STARTED);
+            else
+                return (BTM_UNKNOWN_ADDR);
+        }
+        else
+#endif
+        if (btsnd_hcic_rmt_name_req_cancel (p_inq->remname_bda))
+            return (BTM_CMD_STARTED);
+        else
+            return (BTM_NO_RESOURCES);
+    }
+    else
+        return (BTM_WRONG_MODE);
+}
+
+/*******************************************************************************
+**
+** Function         BTM_InqFirstResult
+**
+** Description      This function looks through the inquiry database for the first
+**                  used entrysince the LAST inquiry. This is used in conjunction
+**                  with BTM_InqNext by applications as a way to walk through the
+**                  inquiry results database.
+**
+** Returns          pointer to first in-use entry, or NULL if DB is empty
+**
+*******************************************************************************/
+tBTM_INQ_INFO *BTM_InqFirstResult (void)
+{
+    UINT16       xx;
+    tINQ_DB_ENT  *p_ent = btm_cb.btm_inq_vars.inq_db;
+    UINT32       cur_inq_count = btm_cb.btm_inq_vars.inq_counter - 1;
+
+    for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+    {
+        if (p_ent->in_use && p_ent->inq_count == cur_inq_count)
+            return (&p_ent->inq_info);
+    }
+
+    /* If here, no used entry found */
+    return ((tBTM_INQ_INFO *)NULL);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_InqNextResult
+**
+** Description      This function looks through the inquiry database for the next
+**                  used entrysince the LAST inquiry. If the input parameter is NULL,
+**                  the first entry is returned.
+**
+** Returns          pointer to next in-use entry, or NULL if no more found.
+**
+*******************************************************************************/
+tBTM_INQ_INFO *BTM_InqNextResult (tBTM_INQ_INFO *p_cur)
+{
+    tINQ_DB_ENT  *p_ent;
+    UINT16        inx;
+    UINT32        cur_inq_count = btm_cb.btm_inq_vars.inq_counter - 1;
+
+    if (p_cur)
+    {
+        p_ent = (tINQ_DB_ENT *) ((UINT8 *)p_cur - offsetof (tINQ_DB_ENT, inq_info));
+        inx = (UINT16)((p_ent - btm_cb.btm_inq_vars.inq_db) + 1);
+
+        for (p_ent = &btm_cb.btm_inq_vars.inq_db[inx]; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
+        {
+            if (p_ent->in_use && p_ent->inq_count == cur_inq_count)
+                return (&p_ent->inq_info);
+        }
+
+        /* If here, more entries found */
+        return ((tBTM_INQ_INFO *)NULL);
+    }
+    else
+        return (BTM_InqDbFirst());
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_InqDbRead
+**
+** Description      This function looks through the inquiry database for a match
+**                  based on Bluetooth Device Address. This is the application's
+**                  interface to get the inquiry details of a specific BD address.
+**
+** Returns          pointer to entry, or NULL if not found
+**
+*******************************************************************************/
+tBTM_INQ_INFO *BTM_InqDbRead (BD_ADDR p_bda)
+{
+    UINT16       xx;
+    tINQ_DB_ENT  *p_ent = btm_cb.btm_inq_vars.inq_db;
+
+    BTM_TRACE_API6 ("BTM_InqDbRead: bd addr [%02x%02x%02x%02x%02x%02x]",
+               p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
+
+    for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+    {
+        if ((p_ent->in_use) && (!memcmp (p_ent->inq_info.results.remote_bd_addr, p_bda, BD_ADDR_LEN)))
+            return (&p_ent->inq_info);
+    }
+
+    /* If here, not found */
+    return ((tBTM_INQ_INFO *)NULL);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_InqDbFirst
+**
+** Description      This function looks through the inquiry database for the first
+**                  used entry, and returns that. This is used in conjunction with
+**                  BTM_InqDbNext by applications as a way to walk through the
+**                  inquiry database.
+**
+** Returns          pointer to first in-use entry, or NULL if DB is empty
+**
+*******************************************************************************/
+tBTM_INQ_INFO *BTM_InqDbFirst (void)
+{
+    UINT16       xx;
+    tINQ_DB_ENT  *p_ent = btm_cb.btm_inq_vars.inq_db;
+
+    for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+    {
+        if (p_ent->in_use)
+            return (&p_ent->inq_info);
+    }
+
+    /* If here, no used entry found */
+    return ((tBTM_INQ_INFO *)NULL);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_InqDbNext
+**
+** Description      This function looks through the inquiry database for the next
+**                  used entry, and returns that.  If the input parameter is NULL,
+**                  the first entry is returned.
+**
+** Returns          pointer to next in-use entry, or NULL if no more found.
+**
+*******************************************************************************/
+tBTM_INQ_INFO *BTM_InqDbNext (tBTM_INQ_INFO *p_cur)
+{
+    tINQ_DB_ENT  *p_ent;
+    UINT16        inx;
+
+    if (p_cur)
+    {
+        p_ent = (tINQ_DB_ENT *) ((UINT8 *)p_cur - offsetof (tINQ_DB_ENT, inq_info));
+        inx = (UINT16)((p_ent - btm_cb.btm_inq_vars.inq_db) + 1);
+
+        for (p_ent = &btm_cb.btm_inq_vars.inq_db[inx]; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
+        {
+            if (p_ent->in_use)
+                return (&p_ent->inq_info);
+        }
+
+        /* If here, more entries found */
+        return ((tBTM_INQ_INFO *)NULL);
+    }
+    else
+        return (BTM_InqDbFirst());
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_ClearInqDb
+**
+** Description      This function is called to clear out a device or all devices
+**                  from the inquiry database.
+**
+** Parameter        p_bda - (input) BD_ADDR ->  Address of device to clear
+**                                              (NULL clears all entries)
+**
+** Returns          BTM_BUSY if an inquiry, get remote name, or event filter
+**                          is active, otherwise BTM_SUCCESS
+**
+*******************************************************************************/
+tBTM_STATUS BTM_ClearInqDb (BD_ADDR p_bda)
+{
+    tBTM_INQUIRY_VAR_ST     *p_inq = &btm_cb.btm_inq_vars;
+
+    /* If an inquiry or remote name is in progress return busy */
+    if (p_inq->inq_active != BTM_INQUIRY_INACTIVE ||
+#ifdef REVOLUTION
+        p_inq->remname_active ||
+#endif
+        p_inq->inqfilt_active)
+        return (BTM_BUSY);
+
+    btm_clr_inq_db(p_bda);
+
+    return (BTM_SUCCESS);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_ReadNumInqDbEntries
+**
+** Returns          This function returns the number of entries in the inquiry database.
+**
+*******************************************************************************/
+UINT8 BTM_ReadNumInqDbEntries (void)
+{
+    UINT8         num_entries;
+    UINT8         num_results;
+    tINQ_DB_ENT  *p_ent = btm_cb.btm_inq_vars.inq_db;
+
+    for (num_entries = 0, num_results = 0; num_entries < BTM_INQ_DB_SIZE; num_entries++, p_ent++)
+    {
+        if (p_ent->in_use)
+            num_results++;
+    }
+
+    return (num_results);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_InquiryRegisterForChanges
+**
+** Returns          This function is called to register a callback for when the
+**                  inquiry database changes, i.e. new entry or entry deleted.
+**
+*******************************************************************************/
+tBTM_STATUS  BTM_InquiryRegisterForChanges (tBTM_INQ_DB_CHANGE_CB *p_cb)
+{
+    if (!p_cb)
+        btm_cb.btm_inq_vars.p_inq_change_cb = NULL;
+    else if (btm_cb.btm_inq_vars.p_inq_change_cb)
+        return (BTM_BUSY);
+    else
+        btm_cb.btm_inq_vars.p_inq_change_cb = p_cb;
+
+    return (BTM_SUCCESS);
+}
+
+
+/*******************************************************************************
+**
+** Function         BTM_SetInquiryFilterCallback
+**
+** Description      Host can register to be asked whenever an inquiry result
+**                  is received.  If host does not like the device no name
+**                  request is issued for the device
+**
+** Returns          void
+**
+*******************************************************************************/
+void BTM_SetInquiryFilterCallback (tBTM_FILTER_CB *p_callback)
+{
+    btm_cb.p_inq_filter_cb = p_callback;
+}
+
+/*******************************************************************************
+**
+** Function         BTM_ReadInquiryRspTxPower
+**
+** Description      This command will read the inquiry Transmit Power level used
+**                  to transmit the FHS and EIR data packets.
+**                  This can be used directly in the Tx Power Level EIR data type.
+**
+** Returns          BTM_SUCCESS if successful
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+tBTM_STATUS BTM_ReadInquiryRspTxPower (tBTM_CMPL_CB *p_cb)
+{
+    if (btm_cb.devcb.p_txpwer_cmpl_cb)
+        return (BTM_BUSY);
+
+     btu_start_timer (&btm_cb.devcb.txpwer_timer, BTU_TTYPE_BTM_ACL, BTM_INQ_REPLY_TIMEOUT );
+
+
+    btm_cb.devcb.p_txpwer_cmpl_cb = p_cb;
+
+    if (!btsnd_hcic_read_inq_tx_power ())
+    {
+        btm_cb.devcb.p_txpwer_cmpl_cb = NULL;
+        btu_stop_timer (&btm_cb.devcb.txpwer_timer);
+        return (BTM_NO_RESOURCES);
+    }
+    else
+        return (BTM_CMD_STARTED);
+}
+#endif
+/*******************************************************************************
+**
+** Function         BTM_WriteInquiryTxPower
+**
+** Description      This command is used to write the inquiry transmit power level
+**                  used to transmit the inquiry (ID) data packets. The Controller
+**                  should use the supported TX power level closest to the Tx_Power
+**                  parameter.
+**
+** Returns          BTM_SUCCESS if successful
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+tBTM_STATUS  BTM_WriteInquiryTxPower (INT8 tx_power)
+{
+    tBTM_STATUS status = BTM_SUCCESS;
+
+    if (tx_power < BTM_MIN_INQ_TX_POWER || tx_power > BTM_MAX_INQ_TX_POWER)
+    {
+        status = BTM_ILLEGAL_VALUE;
+    }
+    else if (!btsnd_hcic_write_inq_tx_power(tx_power))
+        status = BTM_NO_RESOURCES;
+
     return status;
 }
-
-#pragma use_lmw_stmw on
-int BTM_ReadRemoteDeviceName(unsigned char* p, void* cb)
+#endif
+/*********************************************************************************
+**********************************************************************************
+**                                                                              **
+**                      BTM Internal Inquiry Functions                          **
+**                                                                              **
+**********************************************************************************
+*********************************************************************************/
+/*******************************************************************************
+**
+** Function         btm_inq_db_reset
+**
+** Description      This function is called at at reset to clear the inquiry
+**                  database & pending callback.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_inq_db_reset (void)
 {
-    int status;
-    int i;
-    unsigned char* e;
-    if (btm_cb[0x27c0] >= 3) {
-        ((void (*)(int, void*, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804CA45C,
-            p[0], p[1], p[2], p[3], p[4], p[5]);
-    }
-    e = btm_cb + 0x16e4;
-    for (i = 0; i < 12; i++, e += 0x1c) {
-        if (e[0x1a] != 0 && memcmp(e + 0xa, p, 6) == 0) {
-            status = btm_initiate_rem_name(p, (void*)(e + 8), 1, 0x28, cb, 0);
-            return status;
-        }
-    }
-    return 6;
-}
-#pragma use_lmw_stmw reset
-int BTM_CancelRemoteDeviceName(void)
-{
-    unsigned char* g = btm_cb;
-    if (g[0x27c0] >= 3) {
-        ((void (*)(int, void*))LogMsg_0)(0xd0002, lbl_804CA49C);
-    }
-    if ((g[0x16ae] & 1) != 0) {
-        return (unsigned char)btsnd_hcic_rmt_name_req_cancel(g + 0x16a8) != 0 ? 1 : 3;
-    }
-    return 6;
-}
+    tBTM_REMOTE_DEV_NAME     rem_name;
+    tBTM_INQUIRY_VAR_ST     *p_inq = &btm_cb.btm_inq_vars;
+    UINT8                    num_responses;
+    UINT8                    temp_inq_active;
+    tBTM_STATUS              status;
 
-int BTM_IsAclConnectionUp(unsigned char* p);
-unsigned char* BTM_InqDbRead(unsigned char* p)
-{
-    unsigned int i;
-    unsigned char* e = btm_cb + 0x16e4;
-    if (btm_cb[0x27c0] >= 3) {
-        ((void (*)(int, void*, int, int, int, int, int, int))LogMsg_6)(0xd0002, lbl_804CA4BC,
-            p[0], p[1], p[2], p[3], p[4], p[5]);
-    }
-    for (i = 0; i < 12; i++) {
-        if (e[0x1a] != 0 && memcmp(e + 0xa, p, 6) == 0) {
-            return e + 8;
-        }
-        e += 0x1c;
-    }
-    return 0;
-}
+    btu_stop_timer (&p_inq->inq_timer_ent);
 
-#pragma opt_propagation off
-unsigned char* BTM_InqDbFirst(void) {
-    unsigned char* e = btm_cb + 0x16e4;
-    unsigned char i;
-    for (i = 0; i < 12; i++) {
-        if (e[0x1a] != 0) return e + 8;
-        e += 0x1c;
-    }
-    return 0;
-}
-#pragma opt_propagation reset
+    /* If an inquiry or periodic inquiry is active, reset the mode to inactive */
+    if (p_inq->inq_active != BTM_INQUIRY_INACTIVE)
+    {
+        temp_inq_active = p_inq->inq_active;    /* Save so state can change BEFORE
+                                                       callback is called */
+        p_inq->inq_active = BTM_INQUIRY_INACTIVE;
 
-#pragma dont_inline on
-void btm_inq_db_init(void) {
-}
-
-int btm_inq_find_bdaddr(unsigned char *key)
-{
-    unsigned char *b = btm_cb;
-    void *base = *(void **)(b + 0x16dc);
-    unsigned short n;
-    unsigned char *p;
-    unsigned short i;
-
-    if ((b[0x1848] & 4) || base == 0)
-        return 0;
-    n = *(unsigned short *)(b + 0x16e0);
-    p = base;
-    for (i = 0; i < n; i++, p += 0xc) {
-        if (memcmp(p + 4, key, 6) == 0 && *(unsigned int *)p == *(unsigned int *)(b + 0x16c0))
-            return 1;
-    }
-    if (i < *(unsigned short *)(b + 0x16e2)) {
-        *(unsigned int *)p = *(unsigned int *)(b + 0x16c0);
-        memcpy(p + 4, key, 6);
-        (*(unsigned short *)(b + 0x16e0))++;
-    }
-    return 0;
-}
-
-unsigned char *btm_inq_db_new(unsigned char *addr)
-{
-    unsigned char *p = btm_cb + 0x16e4;
-    unsigned char *oldest = p;
-    unsigned char i;
-    unsigned int time = 0xffffffff;
-    void (*cb)(void *, int);
-
-    for (i = 0; i < 12; i++, p += 0x1c) {
-        if (!p[0x1a]) {
-            memset(p, 0, 0x1c);
-            memcpy(p + 10, addr, 6);
-            p[0x1a] = 1;
-            return p;
-        }
-        if (*(unsigned int *)p < time) {
-            oldest = p;
-            time = *(unsigned int *)p;
-        }
-    }
-    cb = *(void (**)(void *, int))(btm_cb + 0x16bc);
-    if (cb)
-        cb(oldest + 8, 0);
-    memset(oldest, 0, 0x1c);
-    memcpy(oldest + 10, addr, 6);
-    oldest[0x1a] = 1;
-    return oldest;
-}
-
-int btm_set_inq_event_filter(int filter_cond_type, unsigned char* p_filt_cond)
-{
-    void* buf;
-    unsigned char cond[6];
-    unsigned char* condp;
-    unsigned char cond_len;
-
-    condp = cond;
-    cond_len = 6;
-
-    if ((buf = GKI_getpoolbuf(2)) != 0) {
-        switch (filter_cond_type) {
-        case 0:
-            memcpy(cond, p_filt_cond, 3);
-            memcpy(cond + 3, p_filt_cond + 3, 3);
-            break;
-        case 1:
-            condp = p_filt_cond;
-            break;
-        case 2:
-            cond_len = 0;
-            break;
-        default:
-            return 5;
-        }
-
-        btm_cb[0x1844] = 1;
-        btsnd_hcic_set_event_filter(buf, 1, filter_cond_type, condp, cond_len);
-        return 1;
-    }
-    return 3;
-}
-
-extern char lbl_804CA52C[];
-void btm_process_inq_complete(unsigned char status) {
-    unsigned char *p = btm_cb;
-    void (*cb)(void*) = *(void (**)(void*))(p + 0x16b0);
-    if (p[0x1848]) {
-        unsigned char code = 10;
-        ++*(unsigned int *)(p + 0x16c0);
-        if (!status) code = 0;
-        p[0x183e] = code;
-        if (!(p[0x1848] & 4)) {
-            *(int *)(p + 0x16b4) = 0;
-            p[0x1848] = 0;
-            p[0x1847] = 0;
-            *(int *)(p + 0x16b0) = 0;
+        /* If not a periodic inquiry, the complete callback must be called to notify caller */
+        if (temp_inq_active == BTM_LIMITED_INQUIRY_ACTIVE ||
+            temp_inq_active == BTM_GENERAL_INQUIRY_ACTIVE)
+        {
+            if (p_inq->p_inq_cmpl_cb)
             {
-            unsigned char *q = btm_cb + 0x16dc;
-            if (*(void **)(q)) {
-                GKI_freebuf(*(void **)(q));
-                *(void **)(q) = 0;
+                num_responses = 0;
+                (*p_inq->p_inq_cmpl_cb)(&num_responses);
             }
-            *(unsigned short *)(q + 4) = 0;
-            *(unsigned short *)(q + 6) = 0;
-            }
-            if (btm_cb[0x27c0] >= 5)
-                ((void (*)(int, char *, int, int))LogMsg_2)(0xd0004, lbl_804CA52C, p[0x183e], p[0x183f]);
-            if (cb) cb(p + 0x183e);
         }
     }
+
+    /* Cancel a remote name request if active, and notify the caller (if waiting) */
+#ifdef REVOLUTION
+    if (p_inq->remname_active & BTM_RMT_NAME_EXT)
+#else
+    if (p_inq->remname_active )
+#endif
+    {
+        btu_stop_timer (&p_inq->rmt_name_timer_ent);
+        p_inq->remname_active = FALSE;
+        memset(p_inq->remname_bda, 0, BD_ADDR_LEN);
+
+        if (p_inq->p_remname_cmpl_cb)
+        {
+            rem_name.status = BTM_DEV_RESET;
+
+            (*p_inq->p_remname_cmpl_cb)(&rem_name);
+            p_inq->p_remname_cmpl_cb = NULL;
+        }
+    }
+
+    /* Cancel an inquiry filter request if active, and notify the caller (if waiting) */
+    if (p_inq->inqfilt_active)
+    {
+        p_inq->inqfilt_active = FALSE;
+
+        if (p_inq->p_inqfilter_cmpl_cb)
+        {
+            status = BTM_DEV_RESET;
+            (*p_inq->p_inqfilter_cmpl_cb)(&status);
+        }
+    }
+
+    p_inq->state = BTM_INQ_INACTIVE_STATE;
+    p_inq->pending_filt_complete_event = 0;
+    p_inq->p_inq_results_cb = NULL;
+    btm_clr_inq_db(NULL);   /* Clear out all the entries in the database */
+    btm_clr_inq_result_flt();
+
+    p_inq->discoverable_mode = BTM_NON_DISCOVERABLE;
+    p_inq->connectable_mode  = BTM_NON_CONNECTABLE;
+    p_inq->page_scan_type    = BTM_SCAN_TYPE_STANDARD;
+    p_inq->inq_scan_type     = BTM_SCAN_TYPE_STANDARD;
+
+#if BLE_INCLUDED == TRUE
+    p_inq->discoverable_mode |= BTM_BLE_NON_DISCOVERABLE;
+    p_inq->connectable_mode  |= BTM_BLE_NON_CONNECTABLE;
+#endif
+    return;
 }
 
-#pragma dont_inline reset
 
-void btm_inq_rmt_name_failed(void) {
-    btm_process_remote_name(0, 0, 0, 0x1f);
-    btm_sec_rmt_name_request_complete(0, 0, 0x1f);
+/*********************************************************************************
+**
+** Function         btm_inq_db_init
+**
+** Description      This function is called at startup to initialize the inquiry
+**                  database.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_inq_db_init (void)
+{
+#if 0  /* cleared in btm_init; put back in if called from anywhere else! */
+    memset (&btm_cb.btm_inq_vars, 0, sizeof (tBTM_INQUIRY_VAR_ST));
+#endif
+#ifndef REVOLUTION
+    btm_cb.btm_inq_vars.no_inc_ssp = BTM_NO_SSP_ON_INQUIRY;
+#endif
 }
 
-void btm_init(void);
+/*********************************************************************************
+**
+** Function         btm_inq_stop_on_ssp
+**
+** Description      This function is called on incoming SSP
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+void btm_inq_stop_on_ssp(void)
+{
+    UINT8 normal_active = (BTM_GENERAL_INQUIRY_ACTIVE|BTM_LIMITED_INQUIRY_ACTIVE);
 
-int BTM_PmRegister(int flags, void *idxp, void *cbp);
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG4 ("btm_inq_stop_on_ssp: no_inc_ssp=%d inq_active:0x%x state:%d inqfilt_active:%d",
+        btm_cb.btm_inq_vars.no_inc_ssp, btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state, btm_cb.btm_inq_vars.inqfilt_active);
+#endif
+    if (btm_cb.btm_inq_vars.no_inc_ssp)
+    {
+        if (btm_cb.btm_inq_vars.state == BTM_INQ_ACTIVE_STATE)
+        {
+            if (btm_cb.btm_inq_vars.inq_active & BTM_PERIODIC_INQUIRY_ACTIVE)
+            {
+                BTM_CancelPeriodicInquiry();
+            }
+            else if (btm_cb.btm_inq_vars.inq_active & normal_active)
+            {
+                /* can not call BTM_CancelInquiry() here. We need to report inquiry complete evt */
+                btsnd_hcic_inq_cancel();
+            }
+        }
+        /* do not allow inquiry to start */
+        btm_cb.btm_inq_vars.inq_active |= BTM_SSP_INQUIRY_ACTIVE;
+    }
+}
+#endif
 
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
-    int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
+/*********************************************************************************
+**
+** Function         btm_inq_clear_ssp
+**
+** Description      This function is called when pairing_state becomes idle
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+void btm_inq_clear_ssp(void)
+{
+    btm_cb.btm_inq_vars.inq_active &= ~BTM_SSP_INQUIRY_ACTIVE;
+}
+#endif
+
+/*********************************************************************************
+**
+** Function         btm_clr_inq_db
+**
+** Description      This function is called to clear out a device or all devices
+**                  from the inquiry database.
+**
+** Parameter        p_bda - (input) BD_ADDR ->  Address of device to clear
+**                                              (NULL clears all entries)
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_clr_inq_db (BD_ADDR p_bda)
+{
+    tBTM_INQUIRY_VAR_ST     *p_inq = &btm_cb.btm_inq_vars;
+    tINQ_DB_ENT             *p_ent = p_inq->inq_db;
+    UINT16                   xx;
+
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG2 ("btm_clr_inq_db: inq_active:0x%x state:%d",
+        btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state);
+#endif
+    for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+    {
+        if (p_ent->in_use)
+        {
+            /* If this is the specified BD_ADDR or clearing all devices */
+            if (p_bda == NULL ||
+                (!memcmp (p_ent->inq_info.results.remote_bd_addr, p_bda, BD_ADDR_LEN)))
+            {
+                p_ent->in_use = FALSE;
+#if (BTM_INQ_GET_REMOTE_NAME == TRUE)
+                p_ent->inq_info.remote_name_state = BTM_INQ_RMT_NAME_EMPTY;
+#endif
+
+                if (btm_cb.btm_inq_vars.p_inq_change_cb)
+                    (*btm_cb.btm_inq_vars.p_inq_change_cb) (&p_ent->inq_info, FALSE);
+            }
+        }
+    }
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG2 ("inq_active:0x%x state:%d",
+        btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state);
+#endif
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_clr_inq_result_flt
+**
+** Description      This function looks through the bdaddr database for a match
+**                  based on Bluetooth Device Address
+**
+** Returns          TRUE if found, else FALSE (new entry)
+**
+*******************************************************************************/
+static void btm_clr_inq_result_flt (void)
+{
+#if BTM_USE_INQ_RESULTS_FILTER == TRUE
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+
+    if (p_inq->p_bd_db)
+    {
+        GKI_freebuf(p_inq->p_bd_db);
+        p_inq->p_bd_db = NULL;
+    }
+    p_inq->num_bd_entries = 0;
+    p_inq->max_bd_entries = 0;
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         btm_inq_find_bdaddr
+**
+** Description      This function looks through the bdaddr database for a match
+**                  based on Bluetooth Device Address
+**
+** Returns          TRUE if found, else FALSE (new entry)
+**
+*******************************************************************************/
+BOOLEAN btm_inq_find_bdaddr (BD_ADDR p_bda)
+{
+#if BTM_USE_INQ_RESULTS_FILTER == TRUE
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+    tINQ_BDADDR         *p_db = &p_inq->p_bd_db[0];
+    UINT16       xx;
+
+    /* Don't bother searching, database doesn't exist or periodic mode */
+    if ((p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE) || !p_db)
+        return (FALSE);
+
+    for (xx = 0; xx < p_inq->num_bd_entries; xx++, p_db++)
+    {
+        if (!memcmp(p_db->bd_addr, p_bda, BD_ADDR_LEN)
+            && p_db->inq_count == p_inq->inq_counter)
+            return (TRUE);
+    }
+
+    if (xx < p_inq->max_bd_entries)
+    {
+        p_db->inq_count = p_inq->inq_counter;
+        memcpy(p_db->bd_addr, p_bda, BD_ADDR_LEN);
+        p_inq->num_bd_entries++;
+    }
+
+#endif
+    /* If here, New Entry */
+    return (FALSE);
+}
+
+/*******************************************************************************
+**
+** Function         btm_inq_db_find
+**
+** Description      This function looks through the inquiry database for a match
+**                  based on Bluetooth Device Address
+**
+** Returns          pointer to entry, or NULL if not found
+**
+*******************************************************************************/
+tINQ_DB_ENT *btm_inq_db_find (BD_ADDR p_bda)
+{
+    UINT16       xx;
+    tINQ_DB_ENT  *p_ent = btm_cb.btm_inq_vars.inq_db;
+
+    for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+    {
+        if ((p_ent->in_use) && (!memcmp (p_ent->inq_info.results.remote_bd_addr, p_bda, BD_ADDR_LEN)))
+            return (p_ent);
+    }
+
+    /* If here, not found */
+    return (NULL);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_inq_db_new
+**
+** Description      This function looks through the inquiry database for an unused
+**                  entry. If no entry is free, it allocates the oldest entry.
+**
+** Returns          pointer to entry
+**
+*******************************************************************************/
+tINQ_DB_ENT *btm_inq_db_new (BD_ADDR p_bda)
+{
+    UINT16       xx;
+    tINQ_DB_ENT  *p_ent = btm_cb.btm_inq_vars.inq_db;
+    tINQ_DB_ENT  *p_old = btm_cb.btm_inq_vars.inq_db;
+    UINT32       ot = 0xFFFFFFFF;
+
+    for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+    {
+        if (!p_ent->in_use)
+        {
+            memset (p_ent, 0, sizeof (tINQ_DB_ENT));
+            memcpy (p_ent->inq_info.results.remote_bd_addr, p_bda, BD_ADDR_LEN);
+            p_ent->in_use = TRUE;
+
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+            p_ent->inq_info.remote_name_state = BTM_INQ_RMT_NAME_EMPTY;
+#endif
+
+            return (p_ent);
+        }
+
+        if (p_ent->time_of_resp < ot)
+        {
+            p_old = p_ent;
+            ot    = p_ent->time_of_resp;
+        }
+    }
+
+    /* If here, no free entry found. Return the oldest. */
+
+    /* Before deleting the oldest, if anyone is registered for change */
+    /* notifications, then tell him we are deleting an entry.         */
+    if (btm_cb.btm_inq_vars.p_inq_change_cb)
+        (*btm_cb.btm_inq_vars.p_inq_change_cb) (&p_old->inq_info, FALSE);
+
+    memset (p_old, 0, sizeof (tINQ_DB_ENT));
+    memcpy (p_old->inq_info.results.remote_bd_addr, p_bda, BD_ADDR_LEN);
+    p_old->in_use = TRUE;
+
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+    p_old->inq_info.remote_name_state = BTM_INQ_RMT_NAME_EMPTY;
+#endif
+
+    return (p_old);
+}
+
+
+/*******************************************************************************
+**
+** Function         btm_set_inq_event_filter
+**
+** Description      This function is called to set the inquiry event filter.
+**                  It is called by either internally, or by the external API function
+**                  (BTM_SetInqEventFilter).  It is used internally as part of the
+**                  inquiry processing.
+**
+** Input Params:
+**                  filter_cond_type - this is the type of inquiry filter to apply:
+**                          BTM_FILTER_COND_DEVICE_CLASS,
+**                          BTM_FILTER_COND_BD_ADDR, or
+**                          BTM_CLR_INQUIRY_FILTER
+**
+**                  p_filt_cond - this is either a BD_ADDR or DEV_CLASS depending on the
+**                          filter_cond_type  (See section 4.7.3 of Core Spec 1.0b).
+**
+** Returns          BTM_CMD_STARTED if successfully initiated
+**                  BTM_NO_RESOURCES if couldn't get a memory pool buffer
+**                  BTM_ILLEGAL_VALUE if a bad parameter was detected
+**
+*******************************************************************************/
+#ifdef REVOLUTION
+static tBTM_STATUS btm_set_inq_event_filter (UINT8 filter_cond_type,
+                                             tBTM_INQ_FILT_COND *p_filt_cond)
+{
+    void    *p_buf;
+    UINT8    condition_length = DEV_CLASS_LEN * 2;
+    UINT8    condition_buf[DEV_CLASS_LEN * 2];
+    UINT8   *p_cond = condition_buf;                    /* points to the condition to pass to HCI */
+
+    if ((p_buf = GKI_getpoolbuf (HCI_CMD_POOL_ID)) != NULL)
+    {
+        /* Load the correct filter condition to pass to the lower layer */
+        switch (filter_cond_type)
+        {
+        case BTM_FILTER_COND_DEVICE_CLASS:
+            /* copy the device class and device class fields into contiguous memory to send to HCI */
+            memcpy (condition_buf, p_filt_cond->cod_cond.dev_class, DEV_CLASS_LEN);
+            memcpy (&condition_buf[DEV_CLASS_LEN],
+                    p_filt_cond->cod_cond.dev_class_mask, DEV_CLASS_LEN);
+
+            /* condition length should already be set as the default */
+            break;
+
+        case BTM_FILTER_COND_BD_ADDR:
+            p_cond = p_filt_cond->bdaddr_cond;
+
+            /* condition length should already be set as the default */
+            break;
+
+        case BTM_CLR_INQUIRY_FILTER:
+            condition_length = 0;
+            break;
+
+        default:
+            return (BTM_ILLEGAL_VALUE);     /* Bad parameter was passed in */
+        }
+
+        btm_cb.btm_inq_vars.inqfilt_active = TRUE;
+
+        /* Filter the inquiry results for the specified condition type and value */
+        btsnd_hcic_set_event_filter (p_buf, HCI_FILTER_INQUIRY_RESULT, filter_cond_type,
+                                     p_cond, condition_length);
+        return (BTM_CMD_STARTED);
+    }
+    else
+        return (BTM_NO_RESOURCES);
+}
+#else
+static tBTM_STATUS btm_set_inq_event_filter (UINT8 filter_cond_type,
+                                             tBTM_INQ_FILT_COND *p_filt_cond)
+{
+    UINT8    condition_length = DEV_CLASS_LEN * 2;
+    UINT8    condition_buf[DEV_CLASS_LEN * 2];
+    UINT8   *p_cond = condition_buf;                    /* points to the condition to pass to HCI */
+
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG1 ("btm_set_inq_event_filter: filter type %d [Clear-0, COD-1, BDADDR-2]",
+        filter_cond_type);
+    BTM_TRACE_DEBUG6 ("                       condition [%02x%02x%02x %02x%02x%02x]",
+               p_filt_cond->bdaddr_cond[0], p_filt_cond->bdaddr_cond[1], p_filt_cond->bdaddr_cond[2],
+               p_filt_cond->bdaddr_cond[3], p_filt_cond->bdaddr_cond[4], p_filt_cond->bdaddr_cond[5]);
+#endif
+
+    /* Load the correct filter condition to pass to the lower layer */
+    switch (filter_cond_type)
+    {
+    case BTM_FILTER_COND_DEVICE_CLASS:
+        /* copy the device class and device class fields into contiguous memory to send to HCI */
+        memcpy (condition_buf, p_filt_cond->cod_cond.dev_class, DEV_CLASS_LEN);
+        memcpy (&condition_buf[DEV_CLASS_LEN],
+                p_filt_cond->cod_cond.dev_class_mask, DEV_CLASS_LEN);
+
+        /* condition length should already be set as the default */
+        break;
+
+    case BTM_FILTER_COND_BD_ADDR:
+        p_cond = p_filt_cond->bdaddr_cond;
+
+        /* condition length should already be set as the default */
+        break;
+
+    case BTM_CLR_INQUIRY_FILTER:
+        condition_length = 0;
+        break;
+
+    default:
+        return (BTM_ILLEGAL_VALUE);     /* Bad parameter was passed in */
+    }
+
+    btm_cb.btm_inq_vars.inqfilt_active = TRUE;
+
+    /* Filter the inquiry results for the specified condition type and value */
+    if (btsnd_hcic_set_event_filter(HCI_FILTER_INQUIRY_RESULT, filter_cond_type,
+                                    p_cond, condition_length))
+
+        return (BTM_CMD_STARTED);
+    else
+        return (BTM_NO_RESOURCES);
+}
+#endif
+
+
+/*******************************************************************************
+**
+** Function         btm_event_filter_complete
+**
+** Description      This function is called when a set event filter has completed.
+**                  Note: This routine currently only handles inquiry filters.
+**                      Connection filters are ignored for now.
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_event_filter_complete (UINT8 *p)
+{
+    UINT8            hci_status;
+    tBTM_STATUS      status;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+    tBTM_CMPL_CB   *p_cb = p_inq->p_inqfilter_cmpl_cb;
+
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG3 ("btm_event_filter_complete: inq_active:0x%x state:%d inqfilt_active:%d",
+        btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state, btm_cb.btm_inq_vars.inqfilt_active);
+#endif
+    /* If the filter complete event is from an old or cancelled request, ignore it */
+    if(p_inq->pending_filt_complete_event)
+    {
+        p_inq->pending_filt_complete_event--;
         return;
     }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
+
+    /* Only process the inquiry filter; Ignore the connection filter until it
+       is used by the upper layers */
+    if (p_inq->inqfilt_active == TRUE )
+    {
+        /* Extract the returned status from the buffer */
+        STREAM_TO_UINT8 (hci_status, p);
+        if (hci_status != HCI_SUCCESS)
+        {
+            /* If standalone operation, return the error status; if embedded in the inquiry, continue the inquiry */
+            BTM_TRACE_WARNING1 ("BTM Warning: Set Event Filter Failed (HCI returned 0x%x)", hci_status);
+            status = BTM_ERR_PROCESSING;
+        }
+        else
+            status = BTM_SUCCESS;
+
+        /* If the set filter was initiated externally (via BTM_SetInqEventFilter), call the
+           callback function to notify the initiator that it has completed */
+        if (p_inq->state == BTM_INQ_INACTIVE_STATE)
+        {
+            p_inq->inqfilt_active = FALSE;
+            if (p_cb)
+                (*p_cb) (&status);
+        }
+        else    /* An inquiry is active (the set filter command was internally generated),
+                   process the next state of the process (Set a new filter or start the inquiry). */
+        {
+            if(status != BTM_SUCCESS)
+            {
+                /* Process the inquiry complete (Error Status) */
+#ifdef REVOLUTION
+                btm_process_inq_complete (BTM_ERR_PROCESSING);
+#else
+                btm_process_inq_complete (BTM_ERR_PROCESSING, (UINT8)(p_inq->inqparms.mode & BTM_BR_INQUIRY_MASK));
+#endif
+
+                /* btm_process_inq_complete() does not restore the following settings on periodic inquiry */
+                p_inq->inqfilt_active = FALSE;
+                p_inq->inq_active = BTM_INQUIRY_INACTIVE;
+                p_inq->state = BTM_INQ_INACTIVE_STATE;
+
+                return;
             }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
+
+            /* Check to see if a new filter needs to be set up */
+            if (p_inq->state == BTM_INQ_CLR_FILT_STATE)
+            {
+                if ((status = btm_set_inq_event_filter (p_inq->inqparms.filter_cond_type, &p_inq->inqparms.filter_cond)) == BTM_CMD_STARTED)
+                {
+                    p_inq->state = BTM_INQ_SET_FILT_STATE;
+                }
+                else    /* Error setting the filter: Call the initiator's callback function to indicate a failure */
+                {
+                    p_inq->inqfilt_active = FALSE;
+
+                    /* Process the inquiry complete (Error Status) */
+#ifdef REVOLUTION
+                    btm_process_inq_complete (BTM_ERR_PROCESSING);
+#else
+                    btm_process_inq_complete (BTM_ERR_PROCESSING, (UINT8)(p_inq->inqparms.mode & BTM_BR_INQUIRY_MASK));
+#endif
+                }
+            }
+            else    /* Initiate the Inquiry or Periodic Inquiry */
+            {
+                p_inq->state = BTM_INQ_ACTIVE_STATE;
+                p_inq->inqfilt_active = FALSE;
+                btm_initiate_inquiry (p_inq);
+            }
         }
     }
 }
 
-int BTM_ReadPowerMode(void *key, unsigned char *out);
 
-void btm_pm_reset(void);
+/*******************************************************************************
+**
+** Function         btm_initiate_inquiry
+**
+** Description      This function is called to start an inquiry or periodic inquiry
+**                  upon completion of the setting and/or clearing of the inquiry filter.
+**
+** Inputs:          p_inq (btm_cb.btm_inq_vars) - pointer to saved inquiry information
+**                      mode - GENERAL or LIMITED inquiry
+**                      duration - length in 1.28 sec intervals (If '0', the inquiry is CANCELLED)
+**                      max_resps - maximum amount of devices to search for before ending the inquiry
+**                      filter_cond_type - BTM_CLR_INQUIRY_FILTER, BTM_FILTER_COND_DEVICE_CLASS, or
+**                                         BTM_FILTER_COND_BD_ADDR
+**                      filter_cond - value for the filter (based on filter_cond_type)
+**
+** Returns          If an error occurs the initiator's callback is called with the error status.
+**
+*******************************************************************************/
+static void btm_initiate_inquiry (tBTM_INQUIRY_VAR_ST *p_inq)
+{
+    const LAP       *lap;
+    tBTM_INQ_PARMS  *p_inqparms = &p_inq->inqparms;
+
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG3 ("btm_initiate_inquiry: inq_active:0x%x state:%d inqfilt_active:%d",
+        btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state, btm_cb.btm_inq_vars.inqfilt_active);
+#endif
+#if (defined(BTM_BUSY_LEVEL_CHANGE_INCLUDED) && BTM_BUSY_LEVEL_CHANGE_INCLUDED == TRUE)
+    btm_acl_update_busy_level (BTM_BLI_INQ_EVT);
+#endif
+
+#ifndef REVOLUTION
+    if (p_inq->inq_active & BTM_SSP_INQUIRY_ACTIVE)
+    {
+#ifdef REVOLUTION
+        btm_process_inq_complete (BTM_NO_RESOURCES);
+#else
+        btm_process_inq_complete (BTM_NO_RESOURCES, (UINT8)(p_inqparms->mode & BTM_BR_INQUIRY_MASK));
+#endif
+        return;
+    }
+#endif
+    /* Make sure the number of responses doesn't overflow the database configuration */
+    p_inqparms->max_resps = (UINT8)((p_inqparms->max_resps <= BTM_INQ_DB_SIZE) ? p_inqparms->max_resps : BTM_INQ_DB_SIZE);
+
+    lap = (p_inq->inq_active & BTM_LIMITED_INQUIRY_ACTIVE) ? &limited_inq_lap : &general_inq_lap;
+
+    if (p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE)
+    {
+        if (!btsnd_hcic_per_inq_mode (p_inq->per_max_delay,
+                                      p_inq->per_min_delay,
+                                      *lap, p_inqparms->duration,
+                                      p_inqparms->max_resps))
+#ifdef REVOLUTION
+            btm_process_inq_complete (BTM_NO_RESOURCES);
+#else
+            btm_process_inq_complete (BTM_NO_RESOURCES, (UINT8)(p_inqparms->mode & BTM_BR_INQUIRY_MASK));
+#endif
+    }
+    else
+    {
+#if BTM_USE_INQ_RESULTS_FILTER == TRUE
+        btm_clr_inq_result_flt();
+
+        /* Allocate memory to hold bd_addrs responding */
+        if ((p_inq->p_bd_db = (tINQ_BDADDR *)GKI_getbuf(GKI_MAX_BUF_SIZE)) != NULL)
+        {
+            p_inq->max_bd_entries = (UINT16)(GKI_MAX_BUF_SIZE / sizeof(tINQ_BDADDR));
+            memset(p_inq->p_bd_db, 0, GKI_MAX_BUF_SIZE);
+/*            BTM_TRACE_DEBUG1("btm_initiate_inquiry: memory allocated for %d bdaddrs",
+                              p_inq->max_bd_entries); */
+        }
+
+        if (!btsnd_hcic_inquiry(*lap, p_inqparms->duration, 0))
+#else
+        if (!btsnd_hcic_inquiry(*lap, p_inqparms->duration, p_inqparms->max_resps))
+#endif /* BTM_USE_INQ_RESULTS_FILTER */
+#ifdef REVOLUTION
+            btm_process_inq_complete (BTM_NO_RESOURCES);
+#else
+            btm_process_inq_complete (BTM_NO_RESOURCES, (UINT8)(p_inqparms->mode & BTM_BR_INQUIRY_MASK));
+#endif
+    }
+}
+
+/*******************************************************************************
+**
+** Function         btm_process_inq_results
+**
+** Description      This function is called when inquiry results are received from
+**                  the device. It updates the inquiry database. If the inquiry
+**                  database is full, the oldest entry is discarded.
+**
+** Parameters       inq_res_mode - BTM_INQ_RESULT_STANDARD
+**                                 BTM_INQ_RESULT_WITH_RSSI
+**                                 BTM_INQ_RESULT_EXTENDED
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifdef REVOLUTION
+void btm_process_inq_results (UINT8 *p, UINT8 inq_res_mode)
+{
+    UINT8            num_resp, xx;
+    BD_ADDR          bda;
+    tINQ_DB_ENT     *p_i;
+    tBTM_INQ_RESULTS *p_cur;
+    BOOLEAN          is_new = TRUE;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+    tBTM_INQ_RESULTS_CB *p_inq_results_cb = p_inq->p_inq_results_cb;
+    UINT8            page_scan_rep_mode;
+    UINT8            page_scan_per_mode;
+    UINT8            page_scan_mode = 0;
+    UINT8            rssi = 0;
+    DEV_CLASS        dc;
+    UINT16           clock_offset;
+
+    /* Only process the results if the inquiry is still active */
+    if (!p_inq->inq_active)
+        return;
+
+    STREAM_TO_UINT8 (num_resp, p);
+
+    for (xx = 0; xx < num_resp; xx++)
+    {
+        /* Extract inquiry results */
+        STREAM_TO_BDADDR   (bda, p);
+        STREAM_TO_UINT8    (page_scan_rep_mode, p);
+        STREAM_TO_UINT8    (page_scan_per_mode, p);
+
+        if (inq_res_mode == BTM_INQ_RESULT_STANDARD)
+        {
+            STREAM_TO_UINT8(page_scan_mode, p);
+        }
+
+        STREAM_TO_DEVCLASS (dc, p);
+        STREAM_TO_UINT16   (clock_offset, p);
+        if (inq_res_mode != BTM_INQ_RESULT_STANDARD)
+        {
+            STREAM_TO_UINT8(rssi, p);
+        }
+
+        /* Check if this address has already been processed for this inquiry */
+        if (btm_inq_find_bdaddr(bda))
+            continue;
+
+        /* Host can be registered to verify comming BDA or DC */
+        if (btm_cb.p_inq_filter_cb)
+        {
+            if (!(* btm_cb.p_inq_filter_cb) (bda, dc))
+                continue;
+        }
+
+        /* If existing entry, use that, else get a new one (possibly reusing the oldest) */
+        if ((p_i = btm_inq_db_find (bda)) == NULL)
+        {
+            p_i = btm_inq_db_new (bda);
+            is_new = TRUE;
+        }
+
+        /* If an entry for the device already exists, overwrite it ONLY if it is from
+           a previous inquiry. (Ignore it if it is a duplicate response from the same
+           inquiry.
+        */
+        else if (p_i->inq_count == p_inq->inq_counter)
+            is_new = FALSE;
+
+        if (is_new == TRUE)
+        {
+            /* Save the info */
+            p_cur = &p_i->inq_info.results;
+            p_cur->page_scan_rep_mode = page_scan_rep_mode;
+            p_cur->page_scan_per_mode = page_scan_per_mode;
+            p_cur->page_scan_mode     = page_scan_mode;
+            p_cur->dev_class[0]       = dc[0];
+            p_cur->dev_class[1]       = dc[1];
+            p_cur->dev_class[2]       = dc[2];
+            p_cur->clock_offset       = clock_offset  | BTM_CLOCK_OFFSET_VALID;
+
+            if (inq_res_mode != BTM_INQ_RESULT_STANDARD)
+                p_cur->rssi = (INT8)rssi;
+            else
+                p_cur->rssi = BTM_INQ_RES_IGNORE_RSSI;
+
+            p_i->time_of_resp = GKI_get_tick_count ();
+            p_i->inq_count = p_inq->inq_counter;   /* Mark entry for current inquiry */
+
+            p_inq->inq_cmpl_info.num_resp++;       /* A new response was found */
+
+            /* If the number of responses found and not unlimited, issue a cancel inquiry */
+            if (!(p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE) &&
+                p_inq->inqparms.max_resps &&
+                p_inq->inq_cmpl_info.num_resp == p_inq->inqparms.max_resps)
+            {
+                btsnd_hcic_inq_cancel();
+            }
+
+            /* Initialize flag to FALSE. This flag is set/used by application */
+            p_i->inq_info.appl_knows_rem_name = FALSE;
+
+            /* If a callback is registered, call it with the results */
+            if (p_inq_results_cb)
+                (p_inq_results_cb)((tBTM_INQ_RESULTS *) p_cur);
+
+            /* If anyone is registered for change notifications, then tell him we added an entry.  */
+            if (p_inq->p_inq_change_cb)
+                (*p_inq->p_inq_change_cb) (&p_i->inq_info, TRUE);
+        }
+    }
+}
+#else
+void btm_process_inq_results (UINT8 *p, UINT8 inq_res_mode)
+{
+    UINT8            num_resp, xx;
+    BD_ADDR          bda;
+    tINQ_DB_ENT     *p_i;
+    tBTM_INQ_RESULTS *p_cur;
+    BOOLEAN          is_new = TRUE;
+    BOOLEAN          update = FALSE;
+    INT8             i_rssi;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+    tBTM_INQ_RESULTS_CB *p_inq_results_cb = p_inq->p_inq_results_cb;
+    UINT8            page_scan_rep_mode = 0;
+    UINT8            page_scan_per_mode = 0;
+    UINT8            page_scan_mode = 0;
+    UINT8            rssi = 0;
+    DEV_CLASS        dc;
+    UINT16           clock_offset;
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+    UINT8            *p_eir_data = NULL;
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+    UINT8            remote_name_len;
+#endif
+#endif
+
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG3 ("btm_process_inq_results inq_active:0x%x state:%d inqfilt_active:%d",
+        btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state, btm_cb.btm_inq_vars.inqfilt_active);
+#endif
+    /* Only process the results if the inquiry is still active */
+    if (!p_inq->inq_active)
+        return;
+
+    STREAM_TO_UINT8 (num_resp, p);
+
+    for (xx = 0; xx < num_resp; xx++)
+    {
+        update = FALSE;
+        /* Extract inquiry results */
+        STREAM_TO_BDADDR   (bda, p);
+        STREAM_TO_UINT8    (page_scan_rep_mode, p);
+        STREAM_TO_UINT8    (page_scan_per_mode, p);
+
+        if (inq_res_mode == BTM_INQ_RESULT_STANDARD)
+        {
+            STREAM_TO_UINT8(page_scan_mode, p);
+        }
+
+        STREAM_TO_DEVCLASS (dc, p);
+        STREAM_TO_UINT16   (clock_offset, p);
+        if (inq_res_mode != BTM_INQ_RESULT_STANDARD)
+        {
+            STREAM_TO_UINT8(rssi, p);
+        }
+
+        p_i = btm_inq_db_find (bda);
+
+#if BTM_USE_INQ_RESULTS_FILTER == TRUE
+        /* Only process the num_resp is smaller than max_resps.
+           If results are queued to BTU task while canceling inquiry,
+           or when more than one result is in this response, > max_resp
+           responses could be processed which can confuse some apps
+        */
+        if (p_inq->inqparms.max_resps &&
+            p_inq->inq_cmpl_info.num_resp >= p_inq->inqparms.max_resps
+#if BLE_INCLUDED == TRUE
+            /* new device response */
+            && ( p_i == NULL ||
+                /* exisiting device with BR/EDR info */
+                (p_i && (p_i->inq_info.results.device_type & BT_DEVICE_TYPE_BREDR) != 0)
+               )
+#endif
+
+            )
+        {
+/*            BTM_TRACE_WARNING0("INQ RES: Extra Response Received...ignoring"); */
+            return;
+        }
+#endif
+
+        /* Check if this address has already been processed for this inquiry */
+        if (btm_inq_find_bdaddr(bda))
+        {
+/*             BTM_TRACE_DEBUG6("BDA seen before [%02x%02x %02x%02x %02x%02x]",
+                             bda[0], bda[1], bda[2], bda[3], bda[4], bda[5]);*/
+             /* By default suppose no update needed */
+            i_rssi = (INT8)rssi;
+
+            /* If this new RSSI is higher than the last one */
+            if(p_inq->inqparms.report_dup && (rssi != 0) &&
+               p_i && (i_rssi > p_i->inq_info.results.rssi || p_i->inq_info.results.rssi == 0
+#if BLE_INCLUDED == TRUE
+               /* BR/EDR inquiry information update */
+                       || (p_i->inq_info.results.device_type & BT_DEVICE_TYPE_BREDR) != 0
+#endif
+                       ))
+            {
+                p_cur = &p_i->inq_info.results;
+                BTM_TRACE_DEBUG2("update RSSI new:%d, old:%d", i_rssi, p_cur->rssi);
+                p_cur->rssi = i_rssi;
+                update = TRUE;
+            }
+            /* If we received a second Extended Inq Event for an already */
+            /* discovered device, this is because for the first one EIR was not received */
+            else if ((inq_res_mode == BTM_INQ_RESULT_EXTENDED) && (p_i))
+            {
+                p_cur = &p_i->inq_info.results;
+                update = TRUE;
+            }
+            /* If no update needed continue with next response (if any) */
+            else
+                continue;
+        }
+
+        /* Host can be registered to verify comming BDA or DC */
+        if (btm_cb.p_inq_filter_cb)
+        {
+            if (!(* btm_cb.p_inq_filter_cb) (bda, dc))
+            {
+                continue;
+            }
+        }
+
+        /* If existing entry, use that, else get a new one (possibly reusing the oldest) */
+        if (p_i == NULL)
+        {
+            p_i = btm_inq_db_new (bda);
+            is_new = TRUE;
+        }
+
+        /* If an entry for the device already exists, overwrite it ONLY if it is from
+           a previous inquiry. (Ignore it if it is a duplicate response from the same
+           inquiry.
+        */
+        else if (p_i->inq_count == p_inq->inq_counter
+#if (BLE_INCLUDED == TRUE )
+            && (p_i->inq_info.results.device_type & BT_DEVICE_TYPE_BREDR)
+#endif
+            )
+            is_new = FALSE;
+
+        /* keep updating RSSI to have latest value */
+        if( inq_res_mode != BTM_INQ_RESULT_STANDARD )
+            p_i->inq_info.results.rssi = (INT8)rssi;
+        else
+            p_i->inq_info.results.rssi = BTM_INQ_RES_IGNORE_RSSI;
+
+        if (is_new == TRUE)
+        {
+            /* Save the info */
+            p_cur = &p_i->inq_info.results;
+            p_cur->page_scan_rep_mode = page_scan_rep_mode;
+            p_cur->page_scan_per_mode = page_scan_per_mode;
+            p_cur->page_scan_mode     = page_scan_mode;
+            p_cur->dev_class[0]       = dc[0];
+            p_cur->dev_class[1]       = dc[1];
+            p_cur->dev_class[2]       = dc[2];
+            p_cur->clock_offset       = clock_offset  | BTM_CLOCK_OFFSET_VALID;
+
+            p_i->time_of_resp = GKI_get_tick_count ();
+
+            if (p_i->inq_count != p_inq->inq_counter)
+                p_inq->inq_cmpl_info.num_resp++;       /* A new response was found */
+
+#if (defined BLE_INCLUDED && BLE_INCLUDED == TRUE)
+            p_cur->inq_result_type    = BTM_INQ_RESULT_BR;
+            if (p_i->inq_count != p_inq->inq_counter)
+            {
+                p_cur->device_type  = BT_DEVICE_TYPE_BREDR;
+                p_i->scan_rsp       = FALSE;
+            }
+            else
+                p_cur->device_type    |= BT_DEVICE_TYPE_BREDR;
+#endif
+                p_i->inq_count = p_inq->inq_counter;   /* Mark entry for current inquiry */
+
+#if BTM_USE_INQ_RESULTS_FILTER == TRUE
+            /* If the number of responses found and not unlimited, issue a cancel inquiry */
+            if (!(p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE) &&
+                p_inq->inqparms.max_resps &&
+                p_inq->inq_cmpl_info.num_resp == p_inq->inqparms.max_resps
+#if BLE_INCLUDED == TRUE
+                /* BLE scanning is active and received adv */
+                && ((((p_inq->inqparms.mode & BTM_BLE_INQUIRY_MASK) != 0) &&
+                     p_cur->device_type == BT_DEVICE_TYPE_DUMO && p_i->scan_rsp) ||
+                    (p_inq->inqparms.mode & BTM_BLE_INQUIRY_MASK) == 0)
+#endif
+                )
+            {
+/*                BTM_TRACE_DEBUG0("BTMINQ: Found devices, cancelling inquiry..."); */
+                btsnd_hcic_inq_cancel();
+
+#if BLE_INCLUDED == TRUE
+                if ((p_inq->inqparms.mode & BTM_BLE_INQUIRY_MASK) != 0)
+                    btm_ble_stop_scan();
+#endif
+
+
+#if (defined(BTM_BUSY_LEVEL_CHANGE_INCLUDED) && BTM_BUSY_LEVEL_CHANGE_INCLUDED == TRUE)
+                btm_acl_update_busy_level (BTM_BLI_INQ_DONE_EVT);
+#endif
+            }
+#endif
+            /* Initialize flag to FALSE. This flag is set/used by application */
+            p_i->inq_info.appl_knows_rem_name = FALSE;
+        }
+
+        if (is_new || update)
+        {
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+            if( inq_res_mode == BTM_INQ_RESULT_EXTENDED )
+            {
+                if((p_eir_data = BTM_CheckEirData( p, BTM_EIR_COMPLETE_LOCAL_NAME_TYPE,
+                                                   &remote_name_len )) == NULL)
+                {
+                    p_eir_data = BTM_CheckEirData( p, BTM_EIR_SHORTENED_LOCAL_NAME_TYPE,
+                                                   &remote_name_len );
+                }
+
+                if( p_eir_data )
+                {
+                    if( remote_name_len > BTM_MAX_REM_BD_NAME_LEN )
+                        remote_name_len = BTM_MAX_REM_BD_NAME_LEN;
+
+                    p_i->inq_info.remote_name_len = remote_name_len;
+                    memcpy( p_i->inq_info.remote_name, p_eir_data, p_i->inq_info.remote_name_len );
+                    p_i->inq_info.remote_name[p_i->inq_info.remote_name_len] = 0;
+                    p_i->inq_info.remote_name_state = BTM_INQ_RMT_NAME_DONE;
+                }
+                else
+                    p_i->inq_info.remote_name_state = BTM_INQ_RMT_NAME_EMPTY;
+            }
+            else
+#endif
+            {
+            /* Clear out the device name so that it can be re-read */
+            p_i->inq_info.remote_name_state = BTM_INQ_RMT_NAME_EMPTY;
+            }
+#endif /*(BTM_INQ_GET_REMOTE_NAME==TRUE)*/
+
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+            if( inq_res_mode == BTM_INQ_RESULT_EXTENDED )
+            {
+                memset( p_cur->eir_uuid, 0,
+                        BTM_EIR_SERVICE_ARRAY_SIZE * (BTM_EIR_ARRAY_BITS/8));
+                /* set bit map of UUID list from received EIR */
+                btm_set_eir_uuid( p, p_cur );
+                p_eir_data = p;
+            }
+            else
+                p_eir_data = NULL;
+#endif
+
+            /* If a callback is registered, call it with the results */
+            if (p_inq_results_cb)
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+                (p_inq_results_cb)((tBTM_INQ_RESULTS *) p_cur, p_eir_data);
+#else
+                (p_inq_results_cb)((tBTM_INQ_RESULTS *) p_cur, NULL);
+#endif
+
+            /* If anyone is registered for change notifications, then tell him we added an entry.  */
+            if (p_inq->p_inq_change_cb)
+                (*p_inq->p_inq_change_cb) (&p_i->inq_info, TRUE);
+        }
+    }
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         btm_sort_inq_result
+**
+** Description      This function is called when inquiry complete is received
+**                  from the device to sort inquiry results based on rssi.
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+void btm_sort_inq_result(void)
+{
+    UINT8               xx, yy, num_resp;
+    tINQ_DB_ENT         *p_tmp  = NULL;
+    tINQ_DB_ENT         *p_ent  = btm_cb.btm_inq_vars.inq_db;
+    tINQ_DB_ENT         *p_next = btm_cb.btm_inq_vars.inq_db+1;
+    int                 size;
+
+    num_resp = (btm_cb.btm_inq_vars.inq_cmpl_info.num_resp<BTM_INQ_DB_SIZE)?
+                btm_cb.btm_inq_vars.inq_cmpl_info.num_resp: BTM_INQ_DB_SIZE;
+
+    if((p_tmp = (tINQ_DB_ENT *)GKI_getbuf(sizeof(tINQ_DB_ENT))) != NULL)
+    {
+        size = sizeof(tINQ_DB_ENT);
+        for(xx = 0; xx < num_resp-1; xx++, p_ent++)
+        {
+            for(yy = xx+1, p_next = p_ent+1; yy < num_resp; yy++, p_next++)
+            {
+                if(p_ent->inq_info.results.rssi < p_next->inq_info.results.rssi)
+                {
+                    memcpy (p_tmp,  p_next, size);
+                    memcpy (p_next, p_ent,  size);
+                    memcpy (p_ent,  p_tmp,  size);
+                }
+            }
+        }
+
+        GKI_freebuf(p_tmp);
+    }
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         btm_process_inq_complete
+**
+** Description      This function is called when inquiry complete is received
+**                  from the device.  Call the callback if not in periodic inquiry
+**                  mode AND it is not NULL (The caller wants the event).
+**
+**                  The callback pass back the status and the number of responses
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifdef REVOLUTION
+void btm_process_inq_complete (UINT8 status)
+{
+    tBTM_CMPL_CB        *p_inq_cb = btm_cb.btm_inq_vars.p_inq_cmpl_cb;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+
+    /* Ignore any stray or late complete messages if the inquiry is not active */
+    if (p_inq->inq_active)
+    {
+        /* Increment so the start of a next inquiry has a new count */
+        p_inq->inq_counter++;
+
+        p_inq->inq_cmpl_info.status = (tBTM_STATUS)((status == HCI_SUCCESS) ? BTM_SUCCESS : BTM_ERR_PROCESSING);
+
+        /* Notify caller that the inquiry has completed; (periodic inquiries do not send completion events */
+        if (!(p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE))
+        {
+            /* Clear the results callback if set */
+            p_inq->p_inq_results_cb = (tBTM_INQ_RESULTS_CB *) NULL;
+            p_inq->inq_active = BTM_INQUIRY_INACTIVE;
+            p_inq->state = BTM_INQ_INACTIVE_STATE;
+            p_inq->p_inq_cmpl_cb = (tBTM_CMPL_CB *) NULL;
+
+            btm_clr_inq_result_flt();
+
+            /* If we have a callback registered for inquiry complete, call it */
+            BTM_TRACE_DEBUG2 ("BTM Inq Compl Callback: status 0x%02x, num results %d",
+                        p_inq->inq_cmpl_info.status, p_inq->inq_cmpl_info.num_resp);
+
+            if (p_inq_cb)
+                (p_inq_cb)((tBTM_INQUIRY_CMPL *) &p_inq->inq_cmpl_info);
+        }
+    }
+}
+#else
+void btm_process_inq_complete (UINT8 status, UINT8 mode)
+{
+    tBTM_CMPL_CB        *p_inq_cb = btm_cb.btm_inq_vars.p_inq_cmpl_cb;
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+    tBTM_INQ_INFO  *p_cur;
+    UINT8           tempstate;
+#endif
+
+    p_inq->inqparms.mode &= ~(mode);
+
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG3 ("btm_process_inq_complete inq_active:0x%x state:%d inqfilt_active:%d",
+        btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state, btm_cb.btm_inq_vars.inqfilt_active);
+#endif
+#if (defined(BTM_BUSY_LEVEL_CHANGE_INCLUDED) && BTM_BUSY_LEVEL_CHANGE_INCLUDED == TRUE)
+    btm_acl_update_busy_level (BTM_BLI_INQ_DONE_EVT);
+#endif
+    /* Ignore any stray or late complete messages if the inquiry is not active */
+    if (p_inq->inq_active)
+    {
+        p_inq->inq_cmpl_info.status = (tBTM_STATUS)((status == HCI_SUCCESS) ? BTM_SUCCESS : BTM_ERR_PROCESSING);
+
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+        if (p_inq->inq_cmpl_info.status == BTM_SUCCESS)
+        {
+            for (p_cur = BTM_InqDbFirst(); p_cur; p_cur = BTM_InqDbNext (p_cur))
+            {
+                if (p_cur->remote_name_state == BTM_INQ_RMT_NAME_EMPTY)
+                {
+                    tempstate = p_cur->remote_name_state;
+                    p_cur->remote_name_state = BTM_INQ_RMT_NAME_PENDING;
+
+                    if (btm_initiate_rem_name (p_cur->results.remote_bd_addr,
+                                               p_cur, BTM_RMT_NAME_INQ,
+                                               BTM_INQ_RMT_NAME_TIMEOUT, NULL) != BTM_CMD_STARTED)
+                        p_cur->remote_name_state = tempstate;
+                    else
+                        return;
+                }
+            }
+        }
+#endif
+
+        /* Notify caller that the inquiry has completed; (periodic inquiries do not send completion events */
+        if (!(p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE) && p_inq->inqparms.mode == 0)
+        {
+            p_inq->state = BTM_INQ_INACTIVE_STATE;
+
+            /* Increment so the start of a next inquiry has a new count */
+            p_inq->inq_counter++;
+
+            btm_clr_inq_result_flt();
+
+            if((p_inq->inq_cmpl_info.status == BTM_SUCCESS) && HCI_LMP_INQ_RSSI_SUPPORTED(btm_cb.devcb.local_features))
+            {
+                btm_sort_inq_result();
+            }
+
+            /* Clear the results callback if set */
+            p_inq->p_inq_results_cb = (tBTM_INQ_RESULTS_CB *) NULL;
+            p_inq->inq_active = BTM_INQUIRY_INACTIVE;
+            p_inq->p_inq_cmpl_cb = (tBTM_CMPL_CB *) NULL;
+
+            /* If we have a callback registered for inquiry complete, call it */
+            BTM_TRACE_DEBUG2 ("BTM Inq Compl Callback: status 0x%02x, num results %d",
+                        p_inq->inq_cmpl_info.status, p_inq->inq_cmpl_info.num_resp);
+
+            if (p_inq_cb)
+                (p_inq_cb)((tBTM_INQUIRY_CMPL *) &p_inq->inq_cmpl_info);
+        }
+
+    }
+#if (BTM_INQ_DEBUG == TRUE)
+    BTM_TRACE_DEBUG3 ("inq_active:0x%x state:%d inqfilt_active:%d",
+        btm_cb.btm_inq_vars.inq_active, btm_cb.btm_inq_vars.state, btm_cb.btm_inq_vars.inqfilt_active);
+#endif
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         btm_process_cancel_complete
+**
+** Description      This function is called when inquiry cancel complete is received
+**                  from the device.This function will also call the btm_process_inq_complete
+**                  This function is needed to differentiate a cancel_cmpl_evt from the
+**                  inq_cmpl_evt
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+void btm_process_cancel_complete(UINT8 status, UINT8 mode)
+{
+#if (defined(BTM_BUSY_LEVEL_CHANGE_INCLUDED) && BTM_BUSY_LEVEL_CHANGE_INCLUDED == TRUE)
+     btm_acl_update_busy_level (BTM_BLI_INQ_CANCEL_EVT);
+#endif
+     btm_process_inq_complete(status, mode);
+}
+#endif
+/*******************************************************************************
+**
+** Function         btm_initiate_rem_name
+**
+** Description      This function looks initiates a remote name request.  It is called
+**                  either by GAP or by the API call BTM_ReadRemoteDeviceName.
+**
+** Input Params:    p_cur         - pointer to an inquiry result structure (NULL if nonexistent)
+**                  p_cb            - callback function called when BTM_CMD_STARTED
+**                                    is returned.
+**                                    A pointer to tBTM_REMOTE_DEV_NAME is passed to the
+**                                    callback.
+**
+** Returns
+**                  BTM_CMD_STARTED is returned if the request was sent to HCI.
+**                  BTM_BUSY if already in progress
+**                  BTM_NO_RESOURCES if could not allocate resources to start the command
+**                  BTM_WRONG_MODE if the device is not up.
+**
+*******************************************************************************/
+#ifdef REVOLUTION
+tBTM_STATUS  btm_initiate_rem_name (BD_ADDR remote_bda, tBTM_INQ_INFO *p_cur,
+                                    UINT8 origin, UINT32 timeout, tBTM_CMPL_CB *p_cb)
+{
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+    BOOLEAN              send_cmd = TRUE;
+    BOOLEAN              cmd_ok = TRUE;
+    tBTM_STATUS          status = BTM_CMD_STARTED;
+
+    /*** Make sure the device is ready ***/
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+    /* Make sure there are no two remote name requests from the same origin in progress */
+    if (!(p_inq->remname_active & origin))
+    {
+        if (origin == BTM_RMT_NAME_EXT)
+        {
+            /* A request of the security manager for the same device can be shared */
+            if (p_inq->remname_active)
+            {
+                if (!memcmp (remote_bda, p_inq->remname_bda, BD_ADDR_LEN))
+                    send_cmd = FALSE;
+                else
+                    return (BTM_BUSY);
+            }
+
+            p_inq->p_remname_cmpl_cb = p_cb;
+        }
+        else if (p_inq->remname_active)
+            return (BTM_BUSY);
+
+        if (send_cmd)
+        {
+            memcpy (p_inq->remname_bda, remote_bda, BD_ADDR_LEN);
+
+            btu_start_timer (&p_inq->rmt_name_timer_ent,
+                             BTU_TTYPE_BTM_RMT_NAME,
+                             timeout);
+
+            /* If the database entry exists for the device, use its clock offset */
+            if (p_cur)
+            {
+                cmd_ok = btsnd_hcic_rmt_name_req (remote_bda,
+                                         p_cur->results.page_scan_rep_mode,
+                                         p_cur->results.page_scan_mode,
+                                         (UINT16)(p_cur->results.clock_offset |
+                                                  BTM_CLOCK_OFFSET_VALID));
+            }
+            else /* Otherwise use defaults and mark the clock offset as invalid */
+            {
+                cmd_ok = btsnd_hcic_rmt_name_req (remote_bda, HCI_PAGE_SCAN_REP_MODE_R1,
+                                         HCI_MANDATARY_PAGE_SCAN_MODE, 0);
+            }
+        }
+
+        if (cmd_ok)
+            p_inq->remname_active |= origin;
+        else
+            status = BTM_NO_RESOURCES;
+    }
+    else
+        status = BTM_BUSY;
+
+    return (status);
+}
+#else
+tBTM_STATUS  btm_initiate_rem_name (BD_ADDR remote_bda, tBTM_INQ_INFO *p_cur,
+                                    UINT8 origin, UINT32 timeout, tBTM_CMPL_CB *p_cb)
+{
+    tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
+    BOOLEAN              cmd_ok;
+
+
+    /*** Make sure the device is ready ***/
+    if (!BTM_IsDeviceUp())
+        return (BTM_WRONG_MODE);
+
+
+    if (origin == BTM_RMT_NAME_SEC)
+    {
+        cmd_ok = btsnd_hcic_rmt_name_req (remote_bda, HCI_PAGE_SCAN_REP_MODE_R1,
+                                         HCI_MANDATARY_PAGE_SCAN_MODE, 0);
+        if (cmd_ok)
+            return BTM_CMD_STARTED;
+        else
+            return BTM_NO_RESOURCES;
+    }
+    /* Make sure there are no two remote name requests from external API in progress */
+    else if (origin == BTM_RMT_NAME_EXT)
+    {
+        if (p_inq->remname_active)
+        {
+            return (BTM_BUSY);
+        }
+        else
+        {
+            /* If there is no remote name request running,call the callback function and start timer */
+            p_inq->p_remname_cmpl_cb = p_cb;
+            memcpy(p_inq->remname_bda, remote_bda, BD_ADDR_LEN);
+            btu_start_timer (&p_inq->rmt_name_timer_ent,
+                             BTU_TTYPE_BTM_RMT_NAME,
+                             timeout);
+
+            /* If the database entry exists for the device, use its clock offset */
+            if (p_cur)
+            {
+                cmd_ok = btsnd_hcic_rmt_name_req (remote_bda,
+                                         p_cur->results.page_scan_rep_mode,
+                                         p_cur->results.page_scan_mode,
+                                         (UINT16)(p_cur->results.clock_offset |
+                                                  BTM_CLOCK_OFFSET_VALID));
+            }
+            else /* Otherwise use defaults and mark the clock offset as invalid */
+            {
+                cmd_ok = btsnd_hcic_rmt_name_req (remote_bda, HCI_PAGE_SCAN_REP_MODE_R1,
+                                         HCI_MANDATARY_PAGE_SCAN_MODE, 0);
+            }
+            if (cmd_ok)
+            {
+                p_inq->remname_active = TRUE;
+                return BTM_CMD_STARTED;
+            }
+            else
+                return BTM_NO_RESOURCES;
+        }
+    }
+    /* If the inquire feature is on */
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+
+    else if (origin == BTM_RMT_NAME_INQ)
+    {
+        /* If the database entry exists for the device, use its clock offset */
+        if (p_cur)
+        {
+            cmd_ok = btsnd_hcic_rmt_name_req (remote_bda,
+                                     p_cur->results.page_scan_rep_mode,
+                                     p_cur->results.page_scan_mode,
+                                     (UINT16)(p_cur->results.clock_offset |
+                                              BTM_CLOCK_OFFSET_VALID));
+        }
+        else
+        {
+            cmd_ok = FALSE
+        }
+
+        if (cmd_ok)
+            return BTM_CMD_STARTED;
+        else
+            return BTM_NO_RESOURCES;
+    }
+#endif
+    else
+    {
+
+        return BTM_ILLEGAL_VALUE;
+
+
+    }
+
+
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         btm_process_remote_name
+**
+** Description      This function is called when a remote name is received from
+**                  the device. If remote names are cached, it updates the inquiry
+**                  database.
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifdef REVOLUTION
+void btm_process_remote_name (BD_ADDR bda, BD_NAME bdn, UINT16 evt_len, UINT8 hci_status)
+{
+    tBTM_REMOTE_DEV_NAME    rem_name;
+    tBTM_INQUIRY_VAR_ST    *p_inq = &btm_cb.btm_inq_vars;
+    tBTM_CMPL_CB           *p_cb = p_inq->p_remname_cmpl_cb;
+    UINT8                   origin = p_inq->remname_active;
+    UINT8                  *p_n1;
+    UINT16                  temp_evt_len;
+
+    btu_stop_timer (&p_inq->rmt_name_timer_ent);
+    p_inq->remname_active = BTM_RMT_NAME_INACTIVE;
+
+    /* Clean up and return the status if the command was not successful */
+    if (hci_status == HCI_SUCCESS)
+    {
+        /* Copy the name from the data stream into the return structure */
+        p_n1 = (UINT8 *)rem_name.remote_bd_name;
+        rem_name.length = (evt_len < BD_NAME_LEN) ? evt_len : BD_NAME_LEN;
+        rem_name.status = BTM_SUCCESS;
+        temp_evt_len = rem_name.length;
+
+        while (temp_evt_len > 0)
+        {
+            *p_n1++ = *bdn++;
+            temp_evt_len--;
+        }
+    }
+    /* If processing a stand alone remote name then report the error in the callback */
+    else
+    {
+        rem_name.status = BTM_BAD_VALUE_RET;
+        rem_name.length = 0;
+        rem_name.remote_bd_name[0] = 0;
+    }
+
+    /* Reset the remote BAD to zero and call callback if possible */
+    memset(p_inq->remname_bda, 0, BD_ADDR_LEN);
+
+    if (origin & BTM_RMT_NAME_EXT)
+    {
+        p_inq->p_remname_cmpl_cb = NULL;
+        if (p_cb)
+            (p_cb)((tBTM_REMOTE_DEV_NAME *)&rem_name);
+    }
+}
+#else
+void btm_process_remote_name (BD_ADDR bda, BD_NAME bdn, UINT16 evt_len, UINT8 hci_status)
+{
+    tBTM_REMOTE_DEV_NAME    rem_name = {0};
+    tBTM_INQUIRY_VAR_ST    *p_inq = &btm_cb.btm_inq_vars;
+    tBTM_CMPL_CB           *p_cb = p_inq->p_remname_cmpl_cb;
+    UINT8                  *p_n1;
+
+    UINT16                 temp_evt_len;
+
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+    /*** These are only used if part of the Inquiry Process ***/
+    tBTM_CMPL_CB           *p_inq_cb;
+    tINQ_DB_ENT            *p_i = NULL;
+    UINT8                  *p_n;
+    tBTM_INQ_INFO          *p_cur;
+#endif
+#if BLE_INCLUDED == TRUE
+    tBT_DEVICE_TYPE     dev_type;
+    tBLE_ADDR_TYPE      addr_type;
+#endif
+
+
+    if (bda != NULL)
+    {
+        BTM_TRACE_EVENT6("BDA %02x:%02x:%02x:%02x:%02x:%02x",bda[0], bda[1],
+                 bda[2], bda[3],
+                 bda[4], bda[5]);
+    }
+
+	BTM_TRACE_EVENT6("Inquire BDA %02x:%02x:%02x:%02x:%02x:%02x",p_inq->remname_bda[0], p_inq->remname_bda[1],
+             p_inq->remname_bda[2], p_inq->remname_bda[3],
+             p_inq->remname_bda[4], p_inq->remname_bda[5]);
+
+
+
+    /* If the inquire BDA and remote DBA are the same, then stop the timer and set the active to false */
+    if ((p_inq->remname_active ==TRUE)&&
+        (((bda != NULL) &&
+        (memcmp(bda, p_inq->remname_bda,BD_ADDR_LEN)==0)) || bda == NULL))
+
+	{
+#if BLE_INCLUDED == TRUE
+        BTM_ReadDevInfo(p_inq->remname_bda, &dev_type, &addr_type);
+        if (dev_type == BT_DEVICE_TYPE_BLE)
+        {
+            if (hci_status == HCI_ERR_UNSPECIFIED)
+                btm_ble_cancel_remote_name(p_inq->remname_bda);
+        }
+#endif
+        btu_stop_timer (&p_inq->rmt_name_timer_ent);
+        p_inq->remname_active = FALSE;
+         /* Clean up and return the status if the command was not successful */
+         /* Note: If part of the inquiry, the name is not stored, and the    */
+         /*       inquiry complete callback is called.                       */
+
+        if ((hci_status == HCI_SUCCESS))
+        {
+            /* Copy the name from the data stream into the return structure */
+            /* Note that even if it is not being returned, it is used as a  */
+            /*      temporary buffer.                                       */
+            p_n1 = (UINT8 *)rem_name.remote_bd_name;
+            rem_name.length = (evt_len < BD_NAME_LEN) ? evt_len : BD_NAME_LEN;
+            rem_name.status = BTM_SUCCESS;
+            temp_evt_len = rem_name.length;
+
+            while (temp_evt_len > 0)
+            {
+                *p_n1++ = *bdn++;
+                temp_evt_len--;
+            }
+        }
+
+
+        /* If processing a stand alone remote name then report the error in the callback */
+        else
+        {
+            rem_name.status = BTM_BAD_VALUE_RET;
+            rem_name.length = 0;
+            rem_name.remote_bd_name[0] = 0;
+        }
+        /* Reset the remote BAD to zero and call callback if possible */
+        memset(p_inq->remname_bda, 0, BD_ADDR_LEN);
+
+        p_inq->p_remname_cmpl_cb = NULL;
+        if (p_cb)
+            (p_cb)((tBTM_REMOTE_DEV_NAME *)&rem_name);
+    }
+
+
+#if (BTM_INQ_GET_REMOTE_NAME==TRUE)
+    /* If existing entry, update the name */
+    if ((bda != NULL) && ((p_i = btm_inq_db_find (bda)) != NULL)
+     && (hci_status == HCI_SUCCESS))
+    {
+        p_i->inq_info.remote_name_state = BTM_INQ_RMT_NAME_DONE;
+        p_n = p_i->inq_info.remote_name;
+        memset(p_n, 0, BTM_MAX_REM_BD_NAME_LEN + 1);
+        p_i->inq_info.remote_name_len = (rem_name.length < BTM_MAX_REM_BD_NAME_LEN) ?
+                                         rem_name.length : BTM_MAX_REM_BD_NAME_LEN;
+        evt_len = p_i->inq_info.remote_name_len;
+        p_n1 = (UINT8 *)rem_name.remote_bd_name;
+        while (evt_len > 0)
+        {
+            *p_n++ = *p_n1++;
+            evt_len--;
+        }
+
+        if (btm_cb.btm_inq_vars.p_inq_change_cb)
+            (*btm_cb.btm_inq_vars.p_inq_change_cb) (&p_i->inq_info, TRUE);
+    }
+    else
+    {
+        if (p_i)
+            p_i->inq_info.remote_name_state = BTM_INQ_RMT_NAME_FAILED;
+        else
+        {
+            /* Find the entry which is currently doing name request */
+            for (p_cur = BTM_InqDbFirst(); p_cur; p_cur = BTM_InqDbNext (p_cur))
+            {
+                if (p_cur->remote_name_state == BTM_INQ_RMT_NAME_PENDING)
+                {
+                    /* Should be only one */
+                    p_cur->remote_name_state = BTM_INQ_RMT_NAME_FAILED;
+                    break;
+                }
+            }
+        }
+    }
+
+    /* If an inquiry is in progress then update other entries */
+    if (p_inq->inq_active)
+    {
+        /* Check if there are any more entries inquired but not named */
+        for (p_cur = BTM_InqDbFirst(); p_cur; p_cur = BTM_InqDbNext (p_cur))
+        {
+            if (p_cur->remote_name_state == BTM_INQ_RMT_NAME_EMPTY)
+            {
+                p_cur->remote_name_state = BTM_INQ_RMT_NAME_PENDING;
+#if (BLE_INCLUDED == TRUE)
+                BTM_ReadDevInfo(remote_bda, &dev_type, &addr_type);
+                if (dev_type == BT_DEVICE_TYPE_BLE)
+                {
+                    if (btm_ble_read_remote_name(remote_bda, p_cur, p_cb) != BTM_CMD_STARTED)
+                        p_cur->remote_name_state = BTM_INQ_RMT_NAME_FAILED;
+                    else
+                        return;
+                }
+                else
+#endif
+                {
+                    if (btm_initiate_rem_name (p_cur->results.remote_bd_addr,
+                                               p_cur, BTM_RMT_NAME_INQ,
+                                               BTM_INQ_RMT_NAME_TIMEOUT, NULL) != BTM_CMD_STARTED)
+                        p_cur->remote_name_state = BTM_INQ_RMT_NAME_FAILED;
+                    else
+                        return;
+                }
+            }
+        }
+
+        /* The inquiry has finished so call the callback for the inquiry */
+        p_inq_cb = p_inq->p_inq_cmpl_cb;
+        p_inq->state = BTM_INQ_INACTIVE_STATE;
+        p_inq->inq_active = BTM_INQUIRY_INACTIVE;
+        p_inq->p_inq_cmpl_cb = NULL;
+
+        /* If we have a callback registered for inquiry complete, call it */
+        if (p_inq_cb)
+            (p_inq_cb)((tBTM_INQUIRY_CMPL *) &p_inq->inq_cmpl_info);
+
+        /* In some cases we can not get name of the device once but will be */
+        /* able to do it next time.  Until we have better solution we will  */
+        /* try to get name every time */
+        for (p_cur = BTM_InqDbFirst(); p_cur; p_cur = BTM_InqDbNext (p_cur))
+        {
+            if (p_cur->remote_name_state == BTM_INQ_RMT_NAME_FAILED)
+                p_cur->remote_name_state = BTM_INQ_RMT_NAME_EMPTY;
+        }
+    }
+#endif  /* BTM_INQ_GET_REMOTE_NAME == TRUE */
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         btm_inq_rmt_name_failed
+**
+** Description      This function is if timeout expires while getting remote
+**                  name.  This is done for devices that incorrectly do not
+**                  report operation failure
+**
+** Returns          void
+**
+*******************************************************************************/
+void btm_inq_rmt_name_failed (void)
+{
+#ifdef REVOLUTION
+    btm_process_remote_name (NULL, NULL, 0, HCI_ERR_UNSPECIFIED);
+#else
+    BTM_TRACE_ERROR1 ("btm_inq_rmt_name_failed()  remname_active=%d", btm_cb.btm_inq_vars.remname_active);
+
+    if (btm_cb.btm_inq_vars.remname_active)
+        btm_process_remote_name (btm_cb.btm_inq_vars.remname_bda, NULL, 0, HCI_ERR_UNSPECIFIED);
+    else
+        btm_process_remote_name (NULL, NULL, 0, HCI_ERR_UNSPECIFIED);
+#endif
+
+    btm_sec_rmt_name_request_complete (NULL, NULL, HCI_ERR_UNSPECIFIED);
+}
+/*******************************************************************************
+**
+** Function         btm_read_linq_tx_power_complete
+**
+** Description      read inquiry tx power level complete callback function.
+**
+** Returns          void
+**
+*******************************************************************************/
+#ifndef REVOLUTION
+void btm_read_linq_tx_power_complete(UINT8 *p)
+{
+    tBTM_CMPL_CB                *p_cb = btm_cb.devcb.p_txpwer_cmpl_cb;
+    tBTM_INQ_TXPWR_RESULTS        results;
+
+    btu_stop_timer (&btm_cb.devcb.txpwer_timer);
+    /* If there was a callback registered for read inq tx power, call it */
+    btm_cb.devcb.p_txpwer_cmpl_cb = NULL;
+
+    if (p_cb)
+    {
+        STREAM_TO_UINT8  (results.hci_status, p);
+
+        if (results.hci_status == HCI_SUCCESS)
+        {
+            results.status = BTM_SUCCESS;
+
+            STREAM_TO_UINT8 (results.tx_power, p);
+            BTM_TRACE_EVENT2 ("BTM INQ TX POWER Complete: tx_power %d, hci status 0x%02x",
+                              results.tx_power, results.hci_status);
+        }
+        else
+            results.status = BTM_ERR_PROCESSING;
+
+        (*p_cb)(&results);
+    }
+
+}
+#endif
+/*******************************************************************************
+**
+** Function         BTM_WriteEIR
+**
+** Description      This function is called to write EIR data to controller.
+**
+** Parameters       p_buff - allocated HCI command buffer including extended
+**                           inquriry response
+**
+** Returns          BTM_SUCCESS  - if successful
+**                  BTM_MODE_UNSUPPORTED - if local device cannot support it
+**
+*******************************************************************************/
+tBTM_STATUS BTM_WriteEIR( BT_HDR *p_buff )
+{
+#if (BTM_EIR_SERVER_INCLUDED == TRUE)
+    if (HCI_EXT_INQ_RSP_SUPPORTED(btm_cb.devcb.local_features))
+    {
+        BTM_TRACE_API0("Write Extended Inquiry Response to controller");
+        btsnd_hcic_write_ext_inquiry_response (p_buff, BTM_EIR_DEFAULT_FEC_REQUIRED);
+        return BTM_SUCCESS;
+    }
+    else
+    {
+        GKI_freebuf(p_buff);
+        return BTM_MODE_UNSUPPORTED;
+    }
+#else
+    GKI_freebuf(p_buff);
+    return BTM_SUCCESS;
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_CheckEirData
+**
+** Description      This function is called to get EIR data from significant part.
+**
+** Parameters       p_eir - pointer of EIR significant part
+**                  type   - finding EIR data type
+**                  p_length - return the length of EIR data not including type
+**
+** Returns          pointer of EIR data
+**
+*******************************************************************************/
+UINT8 *BTM_CheckEirData( UINT8 *p_eir, UINT8 type, UINT8 *p_length )
+{
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+    UINT8 *p = p_eir;
+    UINT8 length;
+    UINT8 eir_type;
+    BTM_TRACE_API1("BTM_CheckEirData type=0x%02X", type);
+
+    STREAM_TO_UINT8(length, p);
+    while( length && (p - p_eir <= HCI_EXT_INQ_RESPONSE_LEN))
+    {
+        STREAM_TO_UINT8(eir_type, p);
+        if( eir_type == type )
+        {
+            /* length doesn't include itself */
+            *p_length = length - 1; /* minus the length of type */
+            return p;
+        }
+        p += length - 1; /* skip the length of data */
+        STREAM_TO_UINT8(length, p);
+    }
+
+    *p_length = 0;
+    return NULL;
+#else
+    return NULL;
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         btm_convert_uuid_to_eir_service
+**
+** Description      This function is called to get the bit position of UUID.
+**
+** Parameters       uuid16 - UUID 16-bit
+**
+** Returns          BTM EIR service ID if found
+**                  BTM_EIR_MAX_SERVICES - if not found
+**
+*******************************************************************************/
+#if (( BTM_EIR_CLIENT_INCLUDED == TRUE )||( BTM_EIR_SERVER_INCLUDED == TRUE ))
+static UINT8 btm_convert_uuid_to_eir_service( UINT16 uuid16 )
+{
+    UINT8 xx;
+
+    for( xx = 0; xx < BTM_EIR_MAX_SERVICES; xx++ )
+    {
+        if( uuid16 == BTM_EIR_UUID_LKUP_TBL[xx])
+        {
+            return xx;
+        }
+    }
+    return BTM_EIR_MAX_SERVICES;
+}
+#endif
+
+/*******************************************************************************
+**
+** Function         BTM_HasEirService
+**
+** Description      This function is called to know if UUID in bit map of UUID.
+**
+** Parameters       p_eir_uuid - bit map of UUID list
+**                  uuid16 - UUID 16-bit
+**
+** Returns          TRUE - if found
+**                  FALSE - if not found
+**
+*******************************************************************************/
+BOOLEAN BTM_HasEirService( UINT32 *p_eir_uuid, UINT16 uuid16 )
+{
+#if ((BTM_EIR_SERVER_INCLUDED == TRUE)||(BTM_EIR_CLIENT_INCLUDED == TRUE))
+    UINT8 service_id;
+
+    service_id = btm_convert_uuid_to_eir_service(uuid16);
+    if( service_id < BTM_EIR_MAX_SERVICES )
+        return( BTM_EIR_HAS_SERVICE( p_eir_uuid, service_id ));
+    else
+        return( FALSE );
+#else
+    return( FALSE );
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_HasInquiryEirService
+**
+** Description      This function is called to know if UUID in bit map of UUID list.
+**
+** Parameters       p_results - inquiry results
+**                  uuid16 - UUID 16-bit
+**
+** Returns          BTM_EIR_FOUND - if found
+**                  BTM_EIR_NOT_FOUND - if not found and it is complete list
+**                  BTM_EIR_UNKNOWN - if not found and it is not complete list
+**
+*******************************************************************************/
+tBTM_EIR_SEARCH_RESULT BTM_HasInquiryEirService( tBTM_INQ_RESULTS *p_results, UINT16 uuid16 )
+{
+#if ((BTM_EIR_SERVER_INCLUDED == TRUE)||(BTM_EIR_CLIENT_INCLUDED == TRUE))
+    if( BTM_HasEirService( p_results->eir_uuid, uuid16 ))
+    {
+        return BTM_EIR_FOUND;
+    }
+    else if( p_results->eir_complete_list )
+    {
+        return BTM_EIR_NOT_FOUND;
+    }
+    else
+        return BTM_EIR_UNKNOWN;
+#else
+    return BTM_EIR_UNKNOWN;
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_AddEirService
+**
+** Description      This function is called to add a service in bit map of UUID list.
+**
+** Parameters       p_eir_uuid - bit mask of UUID list for EIR
+**                  uuid16 - UUID 16-bit
+**
+** Returns          None
+**
+*******************************************************************************/
+void BTM_AddEirService( UINT32 *p_eir_uuid, UINT16 uuid16 )
+{
+#if ((BTM_EIR_SERVER_INCLUDED == TRUE)||(BTM_EIR_CLIENT_INCLUDED == TRUE))
+    UINT8 service_id;
+
+    service_id = btm_convert_uuid_to_eir_service(uuid16);
+    if( service_id < BTM_EIR_MAX_SERVICES )
+        BTM_EIR_SET_SERVICE( p_eir_uuid, service_id );
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_RemoveEirService
+**
+** Description      This function is called to remove a service in bit map of UUID list.
+**
+** Parameters       p_eir_uuid - bit mask of UUID list for EIR
+**                  uuid16 - UUID 16-bit
+**
+** Returns          None
+**
+*******************************************************************************/
+void BTM_RemoveEirService( UINT32 *p_eir_uuid, UINT16 uuid16 )
+{
+#if (BTM_EIR_SERVER_INCLUDED == TRUE)
+    UINT8 service_id;
+
+    service_id = btm_convert_uuid_to_eir_service(uuid16);
+    if( service_id < BTM_EIR_MAX_SERVICES )
+        BTM_EIR_CLR_SERVICE( p_eir_uuid, service_id );
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_GetEirSupportedServices
+**
+** Description      This function is called to get UUID list from bit map of UUID list.
+**
+** Parameters       p_eir_uuid - bit mask of UUID list for EIR
+**                  p - reference of current pointer of EIR
+**                  max_num_uuid16 - max number of UUID can be written in EIR
+**                  num_uuid16 - number of UUID have been written in EIR
+**
+** Returns          BTM_EIR_MORE_16BITS_UUID_TYPE, if it has more than max
+**                  BTM_EIR_COMPLETE_16BITS_UUID_TYPE, otherwise
+**
+*******************************************************************************/
+UINT8 BTM_GetEirSupportedServices( UINT32 *p_eir_uuid,    UINT8 **p,
+                                   UINT8  max_num_uuid16, UINT8 *p_num_uuid16)
+{
+#if (BTM_EIR_SERVER_INCLUDED == TRUE)
+    UINT8 service_index;
+
+    *p_num_uuid16 = 0;
+
+    for(service_index = 0; service_index < BTM_EIR_MAX_SERVICES; service_index++)
+    {
+        if( BTM_EIR_HAS_SERVICE( p_eir_uuid, service_index ))
+        {
+            if( *p_num_uuid16 < max_num_uuid16 )
+            {
+                UINT16_TO_STREAM(*p, BTM_EIR_UUID_LKUP_TBL[service_index]);
+                (*p_num_uuid16)++;
+            }
+            /* if max number of UUIDs are stored and found one more */
+            else
+            {
+                return BTM_EIR_MORE_16BITS_UUID_TYPE;
+            }
+        }
+    }
+    return BTM_EIR_COMPLETE_16BITS_UUID_TYPE;
+#else
+    return BTM_EIR_COMPLETE_16BITS_UUID_TYPE;
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         BTM_GetEirUuidList
+**
+** Description      This function parses EIR and returns UUID list.
+**
+** Parameters       p_eir - EIR
+**                  uuid_size - LEN_UUID_16, LEN_UUID_32, LEN_UUID_128
+**                  p_num_uuid - return number of UUID in found list
+**                  p_uuid_list - return UUID list
+**                  max_num_uuid - maximum number of UUID to be returned
+**
+** Returns          0 - if not found
+**                  BTM_EIR_COMPLETE_16BITS_UUID_TYPE
+**                  BTM_EIR_MORE_16BITS_UUID_TYPE
+**                  BTM_EIR_COMPLETE_32BITS_UUID_TYPE
+**                  BTM_EIR_MORE_32BITS_UUID_TYPE
+**                  BTM_EIR_COMPLETE_128BITS_UUID_TYPE
+**                  BTM_EIR_MORE_128BITS_UUID_TYPE
+**
+*******************************************************************************/
+UINT8 BTM_GetEirUuidList( UINT8 *p_eir, UINT8 uuid_size, UINT8 *p_num_uuid,
+                            UINT8 *p_uuid_list, UINT8 max_num_uuid)
+{
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+    UINT8   *p_uuid_data;
+    UINT8   type;
+    UINT8   yy, xx;
+    UINT16  *p_uuid16 = (UINT16 *)p_uuid_list;
+    UINT32  *p_uuid32 = (UINT32 *)p_uuid_list;
+    char    buff[LEN_UUID_128 * 2 + 1];
+
+    p_uuid_data = btm_eir_get_uuid_list( p_eir, uuid_size, p_num_uuid, &type );
+    if( p_uuid_data == NULL )
+    {
+        return 0x00;
+    }
+
+    if( *p_num_uuid > max_num_uuid )
+    {
+        BTM_TRACE_WARNING2("BTM_GetEirUuidList number of uuid in EIR = %d, size of uuid list = %d",
+                           *p_num_uuid, max_num_uuid );
+        *p_num_uuid = max_num_uuid;
+    }
+
+    BTM_TRACE_DEBUG2("BTM_GetEirUuidList type = %02X, number of uuid = %d", type, *p_num_uuid );
+
+    if( uuid_size == LEN_UUID_16 )
+    {
+        for( yy = 0; yy < *p_num_uuid; yy++ )
+        {
+            STREAM_TO_UINT16(*(p_uuid16 + yy), p_uuid_data);
+            BTM_TRACE_DEBUG1("                     0x%04X", *(p_uuid16 + yy));
+        }
+    }
+    else if( uuid_size == LEN_UUID_32 )
+    {
+        for( yy = 0; yy < *p_num_uuid; yy++ )
+        {
+            STREAM_TO_UINT32(*(p_uuid32 + yy), p_uuid_data);
+            BTM_TRACE_DEBUG1("                     0x%08X", *(p_uuid32 + yy));
+        }
+    }
+    else if( uuid_size == LEN_UUID_128 )
+    {
+        for( yy = 0; yy < *p_num_uuid; yy++ )
+        {
+            STREAM_TO_ARRAY16(p_uuid_list + yy * LEN_UUID_128, p_uuid_data);
+            for( xx = 0; xx < LEN_UUID_128; xx++ )
+                sprintf(buff + xx*2, "%02X", *(p_uuid_list + yy * LEN_UUID_128 + xx));
+            BTM_TRACE_DEBUG1("                     0x%s", buff);
+        }
+    }
+
+    return type;
+#else
+    *p_num_uuid = 0;
+    return 0x00;
+#endif
+}
+
+
+#if (BTM_EIR_CLIENT_INCLUDED == TRUE)
+/*******************************************************************************
+**
+** Function         btm_eir_get_uuid_list
+**
+** Description      This function searches UUID list in EIR.
+**
+** Parameters       p_eir - address of EIR
+**                  uuid_size - size of UUID to find
+**                  p_num_uuid - number of UUIDs found
+**                  p_uuid_list_type - EIR data type
+**
+** Returns          NULL - if UUID list with uuid_size is not found
+**                  beginning of UUID list in EIR - otherwise
+**
+*******************************************************************************/
+static UINT8 *btm_eir_get_uuid_list( UINT8 *p_eir, UINT8 uuid_size,
+                                     UINT8 *p_num_uuid, UINT8 *p_uuid_list_type )
+{
+    UINT8   *p_uuid_data;
+    UINT8   complete_type, more_type;
+    UINT8   uuid_len;
+
+    switch( uuid_size )
+    {
+    case LEN_UUID_16:
+        complete_type = BTM_EIR_COMPLETE_16BITS_UUID_TYPE;
+        more_type     = BTM_EIR_MORE_16BITS_UUID_TYPE;
+        break;
+    case LEN_UUID_32:
+        complete_type = BTM_EIR_COMPLETE_32BITS_UUID_TYPE;
+        more_type     = BTM_EIR_MORE_32BITS_UUID_TYPE;
+        break;
+    case LEN_UUID_128:
+        complete_type = BTM_EIR_COMPLETE_128BITS_UUID_TYPE;
+        more_type     = BTM_EIR_MORE_128BITS_UUID_TYPE;
+        break;
+    default:
+        *p_num_uuid = 0;
+        return NULL;
+        break;
+    }
+
+    p_uuid_data = BTM_CheckEirData( p_eir, complete_type, &uuid_len );
+    if(p_uuid_data == NULL)
+    {
+        p_uuid_data = BTM_CheckEirData( p_eir, more_type, &uuid_len );
+        *p_uuid_list_type = more_type;
+    }
+    else
+    {
+        *p_uuid_list_type = complete_type;
+    }
+
+    *p_num_uuid = uuid_len / uuid_size;
+    return p_uuid_data;
+}
+
+/*******************************************************************************
+**
+** Function         btm_convert_uuid_to_uuid16
+**
+** Description      This function converts UUID to UUID 16-bit.
+**
+** Parameters       p_uuid - address of UUID
+**                  uuid_size - size of UUID
+**
+** Returns          0 - if UUID cannot be converted to UUID 16-bit
+**                  UUID 16-bit - otherwise
+**
+*******************************************************************************/
+static UINT16 btm_convert_uuid_to_uuid16( UINT8 *p_uuid, UINT8 uuid_size )
+{
+    static const UINT8  base_uuid[LEN_UUID_128] = {0xFB, 0x34, 0x9B, 0x5F, 0x80, 0x00, 0x00, 0x80,
+                                                   0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+    UINT16 uuid16 = 0;
+    UINT32 uuid32;
+    BOOLEAN is_base_uuid;
+    UINT8  xx;
+
+    switch (uuid_size)
+    {
+    case LEN_UUID_16:
+        STREAM_TO_UINT16 (uuid16, p_uuid);
+        break;
+    case LEN_UUID_32:
+        STREAM_TO_UINT32 (uuid32, p_uuid);
+        if (uuid32 < 0x10000)
+            uuid16 = (UINT16) uuid32;
+        break;
+    case LEN_UUID_128:
+        /* See if we can compress his UUID down to 16 or 32bit UUIDs */
+        is_base_uuid = TRUE;
+        for (xx = 0; xx < LEN_UUID_128 - 4; xx++)
+        {
+            if (p_uuid[xx] != base_uuid[xx])
+            {
+                is_base_uuid = FALSE;
+                break;
+            }
+        }
+        if (is_base_uuid)
+        {
+            if ((p_uuid[LEN_UUID_128 - 1] == 0) && (p_uuid[LEN_UUID_128 - 2] == 0))
+            {
+                p_uuid += (LEN_UUID_128 - 4);
+                STREAM_TO_UINT16(uuid16, p_uuid);
+            }
+        }
+        break;
+    default:
+        BTM_TRACE_WARNING0("btm_convert_uuid_to_uuid16 invalid uuid size");
+        break;
+    }
+
+    return( uuid16);
+}
+
+/*******************************************************************************
+**
+** Function         btm_set_eir_uuid
+**
+** Description      This function is called to store received UUID into inquiry result.
+**
+** Parameters       p_eir - pointer of EIR significant part
+**                  p_results - pointer of inquiry result
+**
+** Returns          None
+**
+*******************************************************************************/
+void btm_set_eir_uuid( UINT8 *p_eir, tBTM_INQ_RESULTS *p_results )
+{
+    UINT8   *p_uuid_data;
+    UINT8   num_uuid;
+    UINT16  uuid16;
+    UINT8   yy;
+    UINT8   type = BTM_EIR_MORE_16BITS_UUID_TYPE;
+
+    p_uuid_data = btm_eir_get_uuid_list( p_eir, LEN_UUID_16, &num_uuid, &type );
+
+    if(type == BTM_EIR_COMPLETE_16BITS_UUID_TYPE)
+    {
+        p_results->eir_complete_list = TRUE;
+    }
+    else
+    {
+        p_results->eir_complete_list = FALSE;
+    }
+
+    BTM_TRACE_API1("btm_set_eir_uuid eir_complete_list=0x%02X", p_results->eir_complete_list);
+
+    if( p_uuid_data )
+    {
+        for( yy = 0; yy < num_uuid; yy++ )
+        {
+            STREAM_TO_UINT16(uuid16, p_uuid_data);
+            BTM_AddEirService( p_results->eir_uuid, uuid16 );
+        }
+    }
+
+    p_uuid_data = btm_eir_get_uuid_list( p_eir, LEN_UUID_32, &num_uuid, &type );
+    if( p_uuid_data )
+    {
+        for( yy = 0; yy < num_uuid; yy++ )
+        {
+            uuid16 = btm_convert_uuid_to_uuid16( p_uuid_data, LEN_UUID_32 );
+            p_uuid_data += LEN_UUID_32;
+            if( uuid16 )
+                BTM_AddEirService( p_results->eir_uuid, uuid16 );
+        }
+    }
+
+    p_uuid_data = btm_eir_get_uuid_list( p_eir, LEN_UUID_128, &num_uuid, &type );
+    if( p_uuid_data )
+    {
+        for( yy = 0; yy < num_uuid; yy++ )
+        {
+            uuid16 = btm_convert_uuid_to_uuid16( p_uuid_data, LEN_UUID_128 );
+            p_uuid_data += LEN_UUID_128;
+            if( uuid16 )
+                BTM_AddEirService( p_results->eir_uuid, uuid16 );
+        }
+    }
+
+    BTM_TRACE_DEBUG2("btm_set_eir_uuid eir_uuid=0x%08X %08X",
+                     p_results->eir_uuid[1], p_results->eir_uuid[0] );
+}
+#endif
 
-void btm_pm_sm_alloc(int i);
-
-void btm_pm_proc_cmd_status(int a);
-
-void btm_sco_init(void);
-
-extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
-void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out);
-
-#pragma global_optimizer reset
-int BTM_RemoveSco(unsigned int i);
-
-void btm_remove_sco_links(void *k);
-
-void btm_sco_acl_removed(void *key);
-
-void* btm_route_sco_data(void* p);
-
-int btm_is_sco_active(unsigned int a);
-
-#pragma global_optimizer off
-int btm_num_sco_links_active(void);
-#pragma global_optimizer reset
-int btm_is_sco_active_by_bdaddr(void* mac);
-
-#pragma optimize_for_size on
-int BTM_SecRegister(unsigned int* s);
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size on
-int BTM_SecAddRmtNameNotifyCallback(unsigned int v);
-#pragma optimize_for_size reset
-extern unsigned char lbl_804CA940[];
-extern int btsnd_hcic_write_pin_type(int);
-extern int btsnd_hcic_write_auth_enable(unsigned char);
-extern int btsnd_hcic_write_encr_mode(int);
-#pragma optimize_for_size on
-int BTM_SecDeleteRmtNameNotifyCallback(unsigned int id);
-#pragma optimize_for_size reset
-void BTM_SetPinType(int a, void *b, int c);
-
-void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e);
-
-void btm_sec_init(int v);
-
-void btm_sec_dev_reset(void);
-
-void btm_sec_abort_access_req(unsigned int id);
-
-int btm_sec_is_bonding(unsigned int id);
-
-int btm_sec_disconnect(unsigned int id, int arg);
-
-void btm_sec_pin_code_request_timeout(void);
-
-void btm_sec_update_clock_offset(unsigned int id, unsigned short v);
-
-extern unsigned char btm_sec_execute_procedure(unsigned char *);
-extern unsigned char lbl_804CB29C[];
-extern void LogMsg_0(int, const char *);
-unsigned char btm_sec_collision_timeout(void);
-
-void* btm_read_trusted_mask(void* key);
-
-void btu_hcif_connection_comp_evt(unsigned char *p);
-
-#pragma global_optimizer off
-void btu_hcif_connection_request_evt(unsigned char* p);
-
-void btu_hcif_link_key_notification_evt(unsigned char *p);
-
-#pragma global_optimizer reset
-void BTE_Init(void);
-
-extern unsigned short SDP_GetLocalDiRecord(unsigned short *, int *);
-extern unsigned short SDP_SetLocalDiRecord(unsigned char *, int *);
-extern void SDP_AddUuidSequence(unsigned int, unsigned short, int, unsigned short *);
-extern int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-int WBT_ExtCreateRecord(void);
-
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-void GAP_Init(void);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-#pragma optimize_for_size on
-void GAP_Init(void);
-#pragma optimize_for_size reset
-
-#pragma push
-#pragma optimization_level 2
-void gap_conn_init(void);
-#pragma pop
-
-extern void btm_cback_803FD850(int, int);
-void gap_btm_cback0(int a);
-
-int gap_convert_btm_status(unsigned int param_1);
-
-int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3);
-
-int btsnd_hcic_inq_cancel(void);
-
-#pragma optimize_for_size on
-int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e);
-
-unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e);
-
-unsigned char btsnd_hcic_disconnect(unsigned short a, int b);
-#pragma optimize_for_size reset
-int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
-#pragma scheduling reset
-void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-int btsnd_hcic_link_key_neg_reply(unsigned char *k);
-
-int btsnd_hcic_pin_code_neg_reply(unsigned char *s);
-
-int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b);
-
-int btsnd_hcic_auth_request(unsigned short a);
-#pragma optimize_for_size on
-int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b);
-
-int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c);
-
-#pragma optimize_for_size on
-unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr);
-#pragma optimize_for_size reset
-int btsnd_hcic_rmt_features_req(unsigned short a);
-#pragma global_optimizer reset
-int btsnd_hcic_rmt_ver_req(unsigned short v);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_rmt_clk_offset(unsigned short v);
-
-void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_hold_mode(unsigned char *p, int a, int b, unsigned short c);
-
-#pragma schedule on
-int btsnd_hcic_sniff_mode(unsigned char *p, int a, int b, int c, int d, unsigned short e);
-
-#pragma global_optimizer reset
-int btsnd_hcic_exit_sniff_mode(unsigned char *p, unsigned int value);
-
-int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value);
-
-int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value);
-#pragma global_optimizer off
-int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode);
-#pragma global_optimizer reset
-int btsnd_hcic_write_policy_set(int first, unsigned short second);
-
-#pragma global_optimizer off
-int btsnd_hcic_reset(void);
-
-int btsnd_hcic_write_pin_type(int a);
-
-#pragma global_optimizer reset
-void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c);
-#pragma global_optimizer reset
-void btsnd_hcic_write_page_tout(void *buffer, int value);
-
-void btsnd_hcic_write_scan_enable(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
-
-void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_write_auth_enable(unsigned char c);
-
-#pragma optimize_for_size on
-int btsnd_hcic_write_encr_mode(int value);
-#pragma optimize_for_size reset
-void btsnd_hcic_write_dev_class(void *packet, void *data);
-
-void btsnd_hcic_write_auto_flush_tout(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_set_host_buf_size(int a, int b, int c, unsigned int e);
-
-int btsnd_hcic_write_link_super_tout(int a, unsigned int b);
-
-#pragma optimize_for_size on
-void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_ver(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_features(void);
-#pragma schedule reset
-
-#pragma schedule reset
-void btsnd_hcic_read_buffer_size(unsigned char *p);
-
-#pragma optimize_for_size on
-int btsnd_hcic_read_bd_addr(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_get_link_quality(unsigned short a);
-int btsnd_hcic_read_rssi(unsigned short a);
-
-void btsnd_hcic_write_inqscan_type(void *buffer, int value);
-
-void btsnd_hcic_write_inquiry_mode(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_type(void *buffer, int value);
-
-extern void rfc_mx_sm_execute(void *, int, unsigned short *);
-extern unsigned char hd_cb[];
-extern unsigned char hh_cb[];
-extern void SDP_InitDiscoveryDb(void *, int, int, void *, int, int);
-extern int SDP_ServiceSearchRequest(int, int, int (*)(int, int));
-extern void hidd_proc_repage_timeout(void);
-void HID_DevInit(void);
-
-int hidd_conn_initiate(void);
-
-void hidd_proc_repage_timeout(void);
-
-void hidd_pm_inact_timeout(void);
-
-extern const char lbl_804CB708[], lbl_804CB720[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char hh_cb[];
-void HID_HostInit(void);
-
-extern unsigned int hidh_conn_reg(void);
-unsigned int HID_HostRegister(int callback);
-
-extern void btu_stop_timer(int value);
-extern unsigned char hidh_conn_disconnect(unsigned int index);
-#pragma optimize_for_size on
-unsigned char HID_HostRemoveDev(unsigned int id);
-#pragma optimize_for_size reset
-extern int hidh_conn_initiate(unsigned int);
-int HID_HostOpenDev(unsigned int id);
-
-extern unsigned char hidh_conn_disconnect(unsigned int);
-#pragma optimize_for_size on
-unsigned char HID_HostCloseDev(unsigned int id);
-
-unsigned char hidh_conn_disconnect(unsigned int index);
-
-extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
-
-#pragma optimize_for_size reset
-
-extern void L2CA_Deregister(int);
-void hidh_conn_dereg(void);
-
-extern void l2cu_release_rcb(unsigned char *);
-void L2CA_Deregister(int handle);
-
-#pragma global_optimizer off
-int L2CA_ConfigReq(void *handle, unsigned char *data);
-
-extern char lbl_804CBFFC[];
-extern char lbl_804CC028[];
-int L2CA_ConfigRsp(void *arg, unsigned short *data);
-
-#pragma global_optimizer reset
-extern unsigned char lbl_804CC054[], lbl_804CC078[];
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-int L2CA_DisconnectReq(void *arg);
-
-extern unsigned char lbl_804CC0A4[], lbl_804CC0C8[];
-int L2CA_DisconnectRsp(void *arg);
-
-int L2CA_SetIdleTimeout(int arg, int value, int flag);
-
-unsigned char L2CA_SetTraceLevel(unsigned int v);
-
-int App_MEMalloc();
-void L2CA_RegisterCompression(void);
-
-extern void l2c_csm_closed_804044CC(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
-extern void l2c_csm_config_80404E54(void *, int, void *);
-extern void l2c_csm_open_8040521C(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
-void l2c_csm_execute(void *entry, int event, void *data);
-
-#pragma opt_loop_invariants off
-void l2c_link_sec_comp(void *address, int unused, unsigned int enabled);
-int l2c_link_hci_disc_comp(unsigned short id, int reason);
-
-int l2c_link_hci_qos_violation(unsigned short id);
-
-void l2c_link_processs_num_bufs(unsigned short v);
-
-#pragma global_optimizer off
-int l2cap_link_chk_pkt_end(void);
-#pragma global_optimizer reset
-void l2c_link_role_changed(void *id, unsigned char value);
-
-void l2c_link_role_change_failed(void);
-
-void l2c_pin_code_request(void *key);
-
-extern void l2c_link_timeout(void *);
-extern void l2c_process_held_packets(int);
-#pragma global_optimizer off
-void l2c_process_timeout(void *message);
-
-extern void l2c_link_adjust_allocation(int, void *);
-void *l2cu_allocate_lcb(void *id);
-
-char *l2cu_find_lcb_by_bd_addr(void *key);
-
-char *l2cu_find_lcb_by_handle(unsigned short id);
-
-#pragma global_optimizer reset
-
-unsigned char l2cu_get_conn_role(void);
-
-unsigned char *l2cu_build_header(unsigned short a, int b, int c, int d);
-
-void l2cu_send_peer_connect_req(int param_1);
-
-void l2cu_send_peer_connect_rsp(unsigned char *p, unsigned short a, unsigned short b);
-
-void l2cu_reject_connection(unsigned char *p, int a, int b, unsigned short c);
-
-void WPADControlMotor(int, int);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void GKI_enqueue(void *, void *);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void l2cu_send_peer_disc_rsp(unsigned char *p, int a, int b, unsigned short c);
-
-void l2cu_send_peer_info_rsp(void *self, int flags, unsigned short value);
-
-void *l2cu_find_ccb_by_cid(int owner, void *arg);
-
-#pragma optimize_for_size on
-unsigned char *l2cu_allocate_rcb(unsigned short value);
-#pragma optimize_for_size reset
-
-void l2cu_release_rcb(unsigned char* p);
-
-extern char lbl_804CDEE8[];
-extern char lbl_804CDEF8[];
-#pragma global_optimizer off
-#pragma optimize_for_size on
-unsigned char *l2cu_find_rcb_by_psm(int handle);
-#pragma optimize_for_size reset
-#pragma global_optimizer reset
-void l2cu_process_peer_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_process_our_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_device_reset(void);
-
-extern unsigned char* BTM_ReadLocalFeatures(void);
-extern unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btsnd_hcic_create_conn(unsigned char*, int, int, int, int, int);
-extern void LogMsg_0(int, const char*);
-extern void btu_start_timer(void*, short, int);
-extern void l2cu_release_lcb(void*);
-extern char lbl_804CD250[];
-void l2cu_create_conn_after_switch(void *self);
-
-int l2cu_find_lcb_by_state(int id);
-
-void RFCOMM_Init(void);
-
-void PORT_StartInd(void *self);
-
-#pragma global_optimizer off
-void PORT_ControlCnf(unsigned char *self);
-
-void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3);
-
-#pragma global_optimizer reset
-void PORT_DlcReleaseInd(unsigned char *self, unsigned int index);
-
-void PORT_CloseInd(unsigned int id);
-
-void Port_TimeOutCloseMux(unsigned int id);
-
-extern const char lbl_804CD6A8[];
-extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
-#pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id);
-#pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry);
-
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
-
-extern void L2CA_Register(int);
-extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
-extern void RFCOMM_ConnectCnf(void);
-extern void RFCOMM_ConfigInd(void);
-extern void RFCOMM_ConfigCnf(void);
-extern void RFCOMM_DisconnectInd(void);
-extern void RFCOMM_QoSViolationInd(void);
-extern void RFCOMM_BufDataInd(void);
-extern void RFCOMM_CongestionStatusInd(void);
-#pragma global_optimizer off
-void rfcomm_l2cap_if_init(void);
-
-void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d);
-
-#pragma global_optimizer reset
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-void RFCOMM_QoSViolationInd(void);
-
-extern unsigned char rfc_cb[];
-extern char lbl_804CA8A8[];
-void rfc_save_lcid_mcb(unsigned int v, int i);
-
-void rfc_mx_sm_execute(void* self, int event, unsigned short* data);
-
-extern int _initialized;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-void rfc_port_sm_execute(int self, int event, int data);
-#pragma global_optimizer reset
-void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
-#pragma global_optimizer reset
-void rfc_process_nsc(void);
-
-void rfc_process_test_rsp(int a, void* b);
-
-void rfc_process_fcon(unsigned char *p, int status);
-
-void rfc_process_fcoff(unsigned char *p, int status);
-
-void rfc_process_l2cap_congestion(unsigned char *p, int mode);
-
-void rfc_set_port_state(unsigned char *out, unsigned char *in);
-
-void RFCOMM_StartRsp(void *self, unsigned short value);
-
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
-
-extern void rfc_send_pn(char *, int, int, int, int, int);
-void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e);
-
-void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode);
-
-void RFCOMM_PortNegRsp(char *self, int a, int b, int c);
-
-void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode);
-
-#pragma global_optimizer off
-void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled);
-#pragma global_optimizer reset
-void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg);
-
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event);
-
-#pragma optimize_for_size on
-void rfc_send_sabme(unsigned char *entry, unsigned char channel);
-
-#pragma global_optimizer off
-void rfc_send_ua(unsigned char *self, unsigned char channel);
-
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
-
-#pragma global_optimizer reset
-void rfc_send_disc(unsigned char *self, unsigned char channel);
-
-void rfc_send_pn(char *self, int a, int flag, int b, int c, int d);
-
-#pragma optimize_for_size reset
-void rfc_send_fcon(unsigned char *self, int flag);
-
-void rfc_send_fcoff(unsigned char *p, int flag);
-
-void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config);
-
-void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
-
-extern const unsigned char rfc_crctable[];
-unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p);
-
-unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value);
-
-void rfc_release_multiplexer_channel(void *self);
-
-void rfc_timer_start(void *self, int arg);
-
-void rfc_timer_stop(int self);
-
-void rfc_port_timer_start(unsigned char *entry, int ticks);
-
-extern const char lbl_804CDF18[];
-extern const char lbl_804CDF3C[];
-void rfc_port_timer_stop(unsigned char *entry);
-
-void rfc_check_mcb_active(unsigned char *self);
-
-void rfcomm_process_timeout(unsigned char *timer);
-
-#pragma global_optimizer off
-void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v);
-#pragma global_optimizer reset
-void rfc_inc_credit(unsigned char* self, unsigned short v);
-#pragma global_optimizer reset
-void rfc_dec_credit(unsigned char* self);
-
-void rfc_check_send_cmd(unsigned char *self, int packet);
-
-int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int));
-
-int SDP_ServiceSearchAttributeRequest(int a, int b, int c);
-
-char *SDP_FindAttributeInRec(char *p, unsigned int id);
-
-#pragma optimize_for_size on
-void *SDP_FindServiceInDb(void *self, unsigned id, void *after);
-#pragma optimize_for_size reset
-extern unsigned char sdp_cb[];
-unsigned char SDP_SetTraceLevel(unsigned int v);
-
-unsigned int* sdp_db_find_record(unsigned int key);
-
-unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsigned int hi);
-
-int SDP_CreateRecord(void);
-
-extern const char lbl_804CE004[];
-int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src);
-
-#pragma global_optimizer off
-void sdp_disc_connected(unsigned char *p);
-
-void* add_record(unsigned char* self, void* data);
-
-extern char *sdpu_allocate_ccb();
-extern int L2CA_ConfigReq(void *, unsigned char *);
-extern char lbl_804CE238[];
-void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4);
-
-void sdp_data_ind(int id, int arg);
-
-extern char lbl_804CE37C[];
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern char lbl_804CE498[];
-extern char lbl_804CE4C8[];
-extern char lbl_804CE4F0[];
-extern void sdpu_release_ccb(unsigned char *);
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-void sdp_disconnect(unsigned char *self, unsigned short status);
-
-void sdp_disconnect_cfm(int id);
-
-void sdp_conn_timeout(unsigned char *self);
-
-char *sdpu_find_ccb_by_cid(unsigned int id);
-
-#pragma optimize_for_size on
-#pragma opt_lifetimes off
-char *sdpu_allocate_ccb(void);
-#pragma opt_lifetimes reset
-#pragma optimize_for_size reset
-void sdpu_release_ccb(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char find_uuid_in_seq(unsigned char *p, int size, int a, int b, int depth);
-unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen);
-
-const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned flags, unsigned *out);
-
-extern const unsigned char sdp_base_uuid[];
-int sdpu_is_base_uuid(const unsigned char *arg0);
-
-#pragma global_optimizer reset
-
-unsigned char sdpu_compare_uuid_with_attr(unsigned char *key, unsigned char *entry);
-
-void sdpu_sort_attr_list(unsigned int count, unsigned char *data);
-
-#pragma push
-#pragma optimize_for_size on
-void USB_LOG(const char *fmt, ...);
-#pragma pop
-void USB_ERR(const char *fmt, ...);
-
-#pragma global_optimizer reset
-int IUSB_CloseLib(void);
-
-void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-#pragma push
-#pragma optimize_for_size on
-void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-extern void DCFlushRange(void *addr, unsigned long len);
-void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i);
-
-#pragma pop
-
-extern void DEBUGPrint(const char *fmt, ...);
-extern const char lbl_804CED34[];
-int noAlloc(void);
-
-extern const char lbl_804CED50[];
-int noFree(void);
-
-int WPADiManageHandler0(void *arg0, void *arg1);
-
-void WPADInit(void);
-
-void WPADStartFastSimpleSync(void);
-
-void WPADStopSimpleSync(void);
-
-extern int WUDSetSyncSimpleCallback(int);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-void WPADSetSimpleSyncCallback(int value);
-
-void WPADRegisterAllocator(void);
-
-void WPADGetWorkMemorySize(void);
-
-int WUDGetStatus(void);
-int WPADGetStatus(void);
-
-unsigned char WPADGetRadioSensitivity(int index);
-
-unsigned char WPADGetSensorBarPosition(void);
-
-extern unsigned int _WUDGetDevAddr(unsigned int index);
-void setupCallback(int index, int channel);
-
-void WPADiRecvCallback(int index);
-
-void WPADGetAccGravityUnit(int index, int type, unsigned short *out);
-
-extern unsigned char *_wpdcb[];
-void DisconnectCallback(int index, int channel);
-
-extern unsigned char _scArray[];
-extern unsigned char _scFlush;
-extern void WPADControlLed(int, int, void (*)(int, int));
-void DisconnectCallback(int, int);
-void WPADDisconnect(int index);
-
-int WPADProbe(int index, int* out);
-
-extern char lbl_804CEF6C[];
-extern char lbl_804CEF88[];
-extern char lbl_804CEFA4[];
-int WPADSetSamplingCallback(int idx, int value);
-
-int WPADSetConnectCallback(int idx, int value);
-
-int WPADSetExtensionCallback(int idx, int value);
-
-int WPADGetDataFormat(int index);
-
-int fn_8041D6B8(void *, unsigned int, unsigned char, int);
-int fn_80419C34(int index, unsigned int value);
-
-void __infoCallback(int index, int status);
-
-void WPADControlMotor(int index, int enabled);
-
-void WPADEnableMotor(int enable);
-
-extern unsigned int _rumble;
-unsigned int WPADIsMotorEnabled(void);
-
-#pragma global_optimizer off
-int WPADSaveConfig(void (*callback)(int));
-#pragma global_optimizer reset
-unsigned int WPADGetLatestIndexInBuf(int index);
-
-void WPADiExcludeButton(void *a);
-
-int WPADIsSpeakerEnabled(int index);
-
-unsigned char WPADGetSpeakerVolume(void);
-
-#pragma global_optimizer off
-extern unsigned char _speakerVolume;
-void WPADSetSpeakerVolume(unsigned int value);
-
-int IsBusyStream(int index);
-int WPADCanSendStreamData(int index);
-
-#pragma global_optimizer reset
-
-extern unsigned char _dpdSensitivity;
-unsigned char WPADGetDpdSensitivity(void);
-
-int WPADIsDpdEnabled(int index);
-
-char *l2cu_find_lcb_by_bd_addr(void *);
-void l2cu_create_conn_after_switch(void *);
-void __dpdCb(int index);
-
-void WPADiClearQueue(unsigned char *p);
-
-#pragma global_optimizer off
-int WPADiHIDParser(void *p, unsigned char *event);
-#pragma global_optimizer reset
-void __a1_3d_data_type(void);
-
-void __a1_unused_report(void);
-
-void DEBUGPrint(const char *fmt, ...);
-
-int App_MEMalloc(void *p);
-
-void App_MEMfree(int a);
-
-void SyncFlushCallback(int a);
-
-void DeleteFlushCallback(int a);
-
-void ShutFlushCallback(int a);
-
-void InitFlushCallback(int a);
-
-extern unsigned char __WUDHandlerStack[];
-extern void SyncHandler(void);
-int SyncHandler0(void *arg0, void *arg1);
-
-int WUDiTerminateDevice(void);
-
-extern void WUDiRemoveDevice(void *);
-int WUDiDeleteDevice(void);
-
-extern void DeleteAllHandler_80425478(void);
-int DeleteAllHandler0(void *arg0, void *arg1);
-
-extern void EnableStackHandler(void);
-int EnableStackHandler0(void *arg0, void *arg1);
-
-extern void InitHandler(void);
-int InitHandler0(void *arg0, void *arg1);
-
-extern unsigned int _readNand;
-extern int SCSetBtCmpDevInfoArray(void *);
-void ShutdownHandler(void);
-
-extern void ShutdownHandler(void);
-int ShutdownHandler0(void *arg0, void *arg1);
-
-void WUDRegisterAllocator(int a, int b);
-
-#pragma dont_inline on
-void WUDGetAllocatedMemSize(void);
-
-extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
-int WUDGetStatus(void);
-
-unsigned char WUDGetBufferStatus(void);
-
-#pragma global_optimizer off
-void WUDSetSniffMode(int channel, int size);
-#pragma global_optimizer reset
-int WUDSetSyncSimpleCallback(int value);
-
-extern char lbl_804D0D3C[];
-extern char lbl_804D09D4[];
-extern char lbl_804D09E4[];
-extern char lbl_804D0A08[];
-extern void StartSyncDevice(int, int, int, int);
-void WUDStartFastSyncSimple(void);
-
-extern const char lbl_804D0D70[];
-extern int _abortSync;
-extern void BTA_DmSearchCancel(void);
-#pragma global_optimizer off
-int WUDCancelSyncDevice(void);
-
-#pragma global_optimizer off
-int WUDStopSyncSimple(void);
-#pragma global_optimizer reset
-void *WUDSetHidRecvCallback(void *callback);
-
-void *WUDSetHidConnCallback(void *callback);
-
-void WUDSetVisibility(unsigned char a, unsigned char b);
-
-#pragma global_optimizer reset
-void reset_again_cb(void);
-
-extern void BTM_DeviceReset(unsigned int);
-extern int BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
-extern void reset_again_cb(void);
-extern unsigned char patch_install[];
-extern unsigned char install_num;
-extern unsigned char patch_num;
-void install_patch_cb(int a);
-
-void* WUDiGetDevInfo(void* key);
-
-extern int __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(void*, void*);
-extern const char lbl_804D1074[];
-void* WUDiGetNewDevInfo(void);
-
-int WUDIsBusy(void);
-
-void CleanupCallback(int a);
-
-extern char lbl_804D14A8[];
-extern char lbl_804D14C4[];
-extern unsigned int _dev_handle_to_bda[];
-void WUDDeviceStatusCallback(unsigned int status);
-
-unsigned int _WUDGetDevAddr(unsigned int index);
-
-#pragma global_optimizer off
-int _WUDGetQueuedSize(signed char chan);
-
-extern unsigned short _dev_handle_notack_num[];
-int _WUDGetNotAckedSize(signed char chan);
-
-#pragma global_optimizer reset
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-unsigned char _WUDGetLinkNumber(void);
-
-#pragma global_optimizer off
-void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
-
-void bta_hh_co_open(void);
-
-void bta_hh_co_close(void);
-
-#pragma global_optimizer reset
-int bta_dm_co_get_compress_memory(void);
-
-void WUD_DEBUGPrint(const char *fmt, ...);
-
-extern unsigned char lbl_805526E8[];
-extern void fn_804293FC(int, void*, int);
-void fn_804293EC(int a);
-
-#pragma fp_contract off
-void fn_8042957C(int index, float x, float y);
-#pragma fp_contract reset
-void fn_8042960C(int i, float a, float b);
-
-extern unsigned char lbl_80552988[];
-void fn_80429628(int i, float a, float b);
-
-void fn_80429644(int i, float a, float b);
-
-void fn_80429660(int idx, float a, float b);
-
-#pragma fp_contract off
-void fn_804299E4(unsigned char *self, float *value, float target);
-#pragma fp_contract reset
-extern float lbl_805574C0;
-extern float kp_err_dist_min;
-extern float kp_dist_vv1;
-void fn_8042C2F8(void);
-
-#pragma fp_contract reset
-
-void fn_8042C398(int param_1);
-
-void fn_8042C3B4(int i);
-
-void fn_8042C6A8(int index, int result);
-
-int TPLGet(unsigned char* p, unsigned int idx);
-
-extern float lbl_805574C0, kp_err_dist_min, kp_dist_vv1;
-extern const float lbl_8055F7CC;
-extern const char lbl_80557520[];
-extern const char lbl_804D1B08[];
-extern const char lbl_80557520[8];
-int ARCInitHandle(unsigned int *data, unsigned int *archive);
-
-int ARCFastOpen(unsigned int *archive, int index, unsigned int *entry);
-
-int ARCGetStartAddrInMem(unsigned int* p);
-
-unsigned int ARCGetLength(const unsigned int *words);
-
-int ARCClose(void);
-
-int ARCChangeDir(unsigned char* p);
-
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-
-int ARCReadDir(int* p, int* out);
-
-int ARCCloseDir(void);
-
-int THPInit(void);
-
-void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, float a, float b, float c);
-
-void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
-
-extern char __vt__Q210homebutton18GroupAnmController[];
-void __ct__Q210homebutton18GroupAnmControllerFv(void **o);
-
-void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f);
-
-void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
-
-int isVisible__Q310homebutton3gui9ComponentFv(void);
-
-extern unsigned char* lbl_80557408;
-extern unsigned char lbl_804C9A9C[];
-unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n);
-
-void onMove__Q310homebutton3gui9ComponentFff(void);
-
-#pragma global_optimizer off
-void onEvent__Q310homebutton3gui7ManagerFUlUlPv(void *self);
-void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void);
-
-int getID__Q310homebutton3gui9ComponentFv(char* p);
-
-void setPointed__Q310homebutton3gui9ComponentFib(int param_1, int param_2, unsigned char param_3);
-
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb();
-extern void bta_dm_inq_cmpl_cb();
-void onPoint__Q310homebutton3gui9ComponentFv(void);
-
-void offPoint__Q310homebutton3gui9ComponentFv(void);
-
-void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag);
-
-#pragma optimize_for_size on
-void init__Q310homebutton3gui7ManagerFv(unsigned char *p);
-#pragma optimize_for_size reset
-void init__Q310homebutton3gui9ComponentFv(unsigned char *p);
-
-extern void *__nw__FUl(int);
-extern void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, char *obj);
-
-void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v);
-
-void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(unsigned char *p, void *obj);
-
-unsigned int getComponent__Q310homebutton3gui7ManagerFUl(unsigned char *p, int index);
-
-unsigned char isTriggerTarger__Q310homebutton3gui9ComponentFv(unsigned char* p);
-
-void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask, float *position);
-
-void calc__Q310homebutton3gui7ManagerFv(unsigned char* self);
-#pragma frame_pointer reset
-extern int BTM_IsInquiryActive(void);
-void calc__Q310homebutton3gui9InterfaceFv(void);
-
-void draw__Q310homebutton3gui7ManagerFv(unsigned char *p);
-
-extern void bta_dm_discover_next_device(void);
-extern unsigned char lbl_804C90A0[];
-void draw__Q310homebutton3gui9InterfaceFv(void);
-
-void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg);
-#pragma global_optimizer reset
-#pragma optimize_for_size reset
-void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned char v);
-
-void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f);
-
-void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f);
-
-extern unsigned int suIDCounter__Q310homebutton3gui11PaneManager;
-void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void *self, unsigned char *arg);
-
-void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void **o, unsigned char *a);
-
-void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(int a, int b);
-
-extern char typeInfo__Q36nw4hbm3lyt4Pane[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void);
-
-extern unsigned int btm_esco_defaults[];
-void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(int **o, unsigned char *a);
-
-#pragma frame_pointer off
-unsigned int getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(unsigned char *self, unsigned int key);
-
-#pragma global_optimizer off
-void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg);
-#pragma global_optimizer reset
-
-int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p);
-
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void *);
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int *);
-int fn_804325FC(void *arg0);
-
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void* p);
-
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int* p);
-
-int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1);
-
-void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void);
-
-void create__Q310homebutton3gui9InterfaceFv(void);
-
-int update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void);
-
-void setDraggingButton__Q310homebutton3gui9ComponentFUl(void* self, int value);
-
-void onDrag__Q310homebutton3gui9ComponentFff(void);
-
-int getPane__Q310homebutton3gui13PaneComponentFv(char *p);
-
-#pragma global_optimizer off
-void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj);
-#pragma global_optimizer reset
-void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(int* p, int v);
-
-int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void);
-
-void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(void *self, void *arg);
-
-void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void);
-
-#pragma global_optimizer off
-unsigned char *__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk(unsigned char *self, int index, int value);
-#pragma global_optimizer reset
-void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p);
-
-void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p);
-
-void connect__Q210homebutton10ControllerFv(void *self);
-
-
-void disconnect__Q210homebutton10ControllerFv(void);
-
-void setSpeakerVol__Q210homebutton10ControllerFf(void* p, float f);
-
-void InitAxSound__10homebuttonFPCvPvUl(void *, int, int);
-void wpadConnectCallback__Q210homebutton10ControllerFll(void);
-void wpadExtensionCallback__Q210homebutton10ControllerFll(void);
-extern const float lbl_804959D8;
-void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
-long long OSGetTime(void);
-void playSound__Q210homebutton10ControllerFi(unsigned char *self, int value);
-
-extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
-extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-int isPlayingSoundId__Q210homebutton10ControllerCFi(int *self, int arg);
-
-void initSound__Q210homebutton10ControllerFv(unsigned char* p);
-
-extern int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-void isPlayReady__Q210homebutton10ControllerCFv(void *self);
-
-void getController__Q210homebutton10ControllerFv(void);
-
-void startMotor__Q210homebutton10ControllerFv(char *p);
-
-#pragma global_optimizer off
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *p);
-
-int getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(int *self, int arg);
-#pragma optimize_for_size reset
-
-#pragma global_optimizer reset
-void ControllerCallback__Q210homebutton10ControllerFll(int i, int status);
-
-int getBatteryFlag__Q210homebutton10ControllerCFv(int* p);
-
-void clrBatteryFlag__Q210homebutton10ControllerFv(int* p);
-
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-void ClearPcm__Q210homebutton9RemoteSpkFv(int *p);
-
-extern void UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-extern unsigned int OS_BUS_CLOCK;
-void Start__Q210homebutton9RemoteSpkFv(unsigned char *p, int arg);
-
-void Stop__Q210homebutton9RemoteSpkFv(unsigned char *p);
-
-extern void OSGetAlarmUserData(void);
-extern void SpeakerOnCallback__Q210homebutton9RemoteSpkFll(int, int);
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern void WPADControlSpeaker(void *, int, void (*)(void));
-void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i);
-
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *self, int index, int value);
-
-int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-
-extern char *lbl_80554198;
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern char __vt__Q210homebutton9RemoteSpk[];
-extern void OSSendMessage(void *, int, int);
-extern int ARCInitHandle(unsigned int *, unsigned int *);
-void fn_80433DB8(void);
-
-extern int BTM_IsDeviceUp(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-void AxSoundMain__10homebuttonFv(void);
-
-extern void HBMMIXSetSoundMode(void (*callback)(void));
-void SetSoundMode__10homebuttonFUl(void (*cb)(void));
-
-int MEMAllocFromAllocator(void *, int);
-int MEMAllocFromAllocator(void *p, int value);
-int HBMAllocMem__FUl(int value);
-
-void HBMInit(void);
-
-void HBMCalc(void *p);
-
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-void draw__Q210homebutton10HomeButtonFv(void);
-void HBMDraw(void);
-int getSelectBtnNum__Q210homebutton10HomeButtonFv();
-void HBMGetSelectBtnNum(void);
-
-extern void* setAdjustFlag__Q210homebutton10HomeButtonFi(void* self, void* id);
-void HBMSetAdjustFlag(void* arg0);
-
-void startBlackOut__Q210homebutton10HomeButtonFv(void);
-void HBMStartBlackOut(void);
-
-unsigned char HBMIsReassignedControllers(void);
-
-void HBMSetBlackOutColor(unsigned char a, unsigned char b, unsigned char c);
-
-void HBMCreateSound(void *self, int a, int b);
-
-void update_sound__Q210homebutton10HomeButtonFv();
-void HBMUpdateSound(void);
-
-void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag);
-
-void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(void* a);
-
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-
-void set_text__Q210homebutton10HomeButtonFv(unsigned char *p);
-
-void OSGetAlarmUserData(void);
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *);
-void fn_804382BC(void);
-
-extern void OSSetAlarmUserData(void *, int);
-extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
-extern void WPADStartFastSimpleSync(void);
-extern void WPADStopSimpleSync(void);
-#pragma opt_common_subs off
-void fn_804382E0(void *alarm, void *context);
-#pragma opt_common_subs reset
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void fn_804383AC(int a);
-
-int getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(unsigned char *p, const char *record);
-
-int getSelectBtnNum__Q210homebutton10HomeButtonFv(void* self);
-
-void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(void *, int, unsigned int *);
-void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(void **self, int unused, int event, unsigned int *flags);
-
-void setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(unsigned char* p, unsigned char a, unsigned char b, unsigned char c);
-
-void update_sound__Q210homebutton10HomeButtonFv(unsigned char* p);
-
-unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self);
-
-extern float lbl_80495D90[];
-extern unsigned char __vt__Q36nw4hbm3lyt18AnimTransformBasic[];
-#pragma global_optimizer off
-void __ct__Q36nw4hbm3lyt18AnimTransformBasicFv(unsigned char* p);
-
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-int *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(int *self, int flag);
-
-void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material(char *self, char *arg);
-
-#pragma global_optimizer reset
-void *fn_8043D68C(unsigned char *p, unsigned int key);
-
-int strcasecmp(const signed char *left, const signed char *right);
-int ARCChangeDir(unsigned char *p);
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-int ARCReadDir(int *p, int *out);
-int ARCCloseDir(void);
-extern unsigned char lbl_804D2FD0[];
-extern unsigned char lbl_804D2FD4[];
-int fn_8043D6C0(unsigned char *self, int id);
-
-void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(int *self);
-
-#pragma global_optimizer off
-int Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(char *self, unsigned int *handle, const char *name);
-#pragma global_optimizer reset
-extern void fn_8043D79C(void*, void*, int, int, int);
-void GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl(unsigned char* self, int a, int b, int c);
-
-extern int strcmp(const char *, const char *);
-int GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc(char *self, char *name);
-
-extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
-extern char __vt__Q36nw4hbm3lyt8Bounding[];
-void* __ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet(void** p);
-
-extern void __dt__Q36nw4hbm3lyt4PaneFv(void *p, int flag);
-extern void __dl__FPv(void *p);
-void *__dt__Q36nw4hbm3lyt8BoundingFv(void *p, int flag);
-
-extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
-extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
-void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(void ***self, char *other);
-
-void *__dt__Q36nw4hbm2ut5ColorFv(void *self, int deleting);
-
-extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv(void);
-
-char* nandGetHomeDir(void);
-
-extern void wcsncpy(unsigned short *, const unsigned short *, int);
-extern int wcscmp(const unsigned short *, const unsigned short *);
-extern unsigned short lbl_805572A4[];
-extern unsigned char lbl_805572A0[];
-void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
-
-#pragma pop
-// --- auto/text_8042C858.c
-typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
-typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
-    unsigned int unk4;
-    unsigned int unk8;
-    unsigned int unkC;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    float unk1C;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-} WUEntry_8042C858;
-extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
-extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);

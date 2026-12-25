@@ -1,9 +1,15 @@
-#include <btu.h>
+/******************************************************************************
+ *
+ *  NOTICE OF CHANGES
+ *  2026/12/23:
+ *      - Restore the single command queue
+ *      - Start the old discovery database
+ * 
+ *  Compile with REVOLUTION defined to include these changes.
+ * 
+ ******************************************************************************/
 
-/* Original source:
- * bluedroid <android.googlesource.com/platform/external/bluetooth/bluedroid>
- * stack/btu/btu_init.c
- */
+
 
 /******************************************************************************
  *
@@ -23,49 +29,152 @@
  *
  ******************************************************************************/
 
-/* Includes changes by muff1n1634 */
+/******************************************************************************
+ *
+ *  This module contains the routines that load and shutdown the core stack
+ *  components.
+ *
+ ******************************************************************************/
 
-/*******************************************************************************
- * headers
- */
+#include "bt_target.h"
+#include <string.h>
+#include "dyn_mem.h"
 
-#include "revolution/types.h"
-#include <cstring>
+#include "btu.h"
+#include "btm_int.h"
+#include "sdpint.h"
+#include "l2c_int.h"
 
-#include <bt_types.h>
-#include <data_types.h>
+#if (BLE_INCLUDED == TRUE)
+#include "gatt_api.h"
+#include "gatt_int.h"
+#if SMP_INCLUDED == TRUE
+#include "smp_int.h"
+#endif
+#endif
 
-#include <btm_int.h>
-#include <hcidefs.h>
-#include <l2c_int.h>
-#include <sdp_int.h>
+extern void PLATFORM_DisableHciTransport(UINT8 bDisable);
+/*****************************************************************************
+**                          V A R I A B L E S                                *
+******************************************************************************/
+const BD_ADDR   BT_BD_ANY = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 
-/*******************************************************************************
- * variables
- */
-
-// .sdata2
-BD_ADDR const BT_BD_ANY = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-
-/*******************************************************************************
- * functions
- */
-
-void btu_init_core(void) {
+/*****************************************************************************
+**                          F U N C T I O N S                                *
+******************************************************************************/
+/*****************************************************************************
+**
+** Function         btu_init_core
+**
+** Description      Initialize control block memory for each core component.
+**
+**
+** Returns          void
+**
+******************************************************************************/
+void btu_init_core(void)
+{
+    /* Initialize the mandatory core stack components */
     btm_init();
+
     l2c_init();
+
     sdp_init();
 
+#ifdef REVOLUTION
     btm_discovery_db_init();
+#endif
+
+#if BLE_INCLUDED == TRUE
+    gatt_init();
+#if (defined(SMP_INCLUDED) && SMP_INCLUDED == TRUE)
+    SMP_Init();
+#endif
+    btm_ble_init();
+#endif
 }
 
-void BTE_Init(void) {
-    memset(&btu_cb, 0, sizeof btu_cb);
 
+/*****************************************************************************
+**
+** Function         BTE_Init
+**
+** Description      Initializes the BTU control block.
+**
+**                  NOTE: Must be called before creating any tasks
+**                      (RPC, BTU, HCIT, APPL, etc.)
+**
+** Returns          void
+**
+******************************************************************************/
+void BTE_Init(void)
+{
+    int i = 0;
+
+    memset (&btu_cb, 0, sizeof (tBTU_CB));
     btu_cb.hcit_acl_pkt_size = BTU_DEFAULT_DATA_SIZE + HCI_DATA_PREAMBLE_SIZE;
-    btu_cb.controller_cmd_window = 1;
+#if (BLE_INCLUDED == TRUE)
+    btu_cb.hcit_ble_acl_pkt_size = BTU_DEFAULT_BLE_DATA_SIZE + HCI_DATA_PREAMBLE_SIZE;
+#endif
+#ifndef REVOLUTION
+    btu_cb.trace_level = HCI_INITIAL_TRACE_LEVEL;
+#endif
+
+#ifdef REVOLUTION
+    btu_cb.cmd_window = 1;
+#else
+    for ( i = 0; i < BTU_MAX_LOCAL_CTRLS; i++ ) /* include BR/EDR */
+        btu_cb.hci_cmd_cb[i].cmd_window = 1;
+#endif
 }
 
-UINT16 BTU_AclPktSize(void) {
+
+/*****************************************************************************
+**
+** Function         BTU_AclPktSize
+**
+** Description      export the ACL packet size.
+**
+** Returns          UINT16
+**
+******************************************************************************/
+UINT16 BTU_AclPktSize(void)
+{
     return btu_cb.hcit_acl_pkt_size;
 }
+/*****************************************************************************
+**
+** Function         BTU_BleAclPktSize
+**
+** Description      export the BLE ACL packet size.
+**
+** Returns          UINT16
+**
+******************************************************************************/
+UINT16 BTU_BleAclPktSize(void)
+{
+#if BLE_INCLUDED == TRUE
+    return btu_cb.hcit_ble_acl_pkt_size;
+#else
+    return 0;
+#endif
+}
+
+/*******************************************************************************
+**
+** Function         btu_uipc_rx_cback
+**
+** Description
+**
+**
+** Returns          void
+**
+*******************************************************************************/
+void btu_uipc_rx_cback(BT_HDR *p_msg)
+{
+    BT_TRACE_3 (TRACE_LAYER_BTM, TRACE_TYPE_DEBUG, "btu_uipc_rx_cback event 0x%x, len %d, offset %d",
+		p_msg->event, p_msg->len, p_msg->offset);
+    GKI_send_msg(BTU_TASK, BTU_HCI_RCV_MBOX, p_msg);
+
+}
+

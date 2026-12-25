@@ -138,7 +138,7 @@ typedef struct { unsigned int a, b, c, d; } Q4;
 typedef struct { unsigned int x, y; } Q2;
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* lbl_80557410;
+extern unsigned char* p_bta_sys_cfg;
 extern unsigned char appl_trace_level;
 extern unsigned char bta_dm_cb[];
 typedef struct { unsigned char dev_class[3]; unsigned char pad; unsigned short link_policy; unsigned short page_timeout; unsigned short link_timeout; } BtaDmCfg;
@@ -158,7 +158,7 @@ void bta_dm_find_services(void *bd_addr);
 void bta_dm_service_search_remname_cback();
 extern char lbl_804C9180[];
 extern unsigned char bta_dm_compress_srvcs_tbl[];
-extern BtaDmCfg const lbl_80495448;
+extern BtaDmCfg const bta_dm_cfg;
 extern void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
 typedef struct { unsigned char bd[6]; unsigned char st2; unsigned char pad; } BtaDmDevEnt;
 extern void bta_dm_local_addr_cback(void* a);
@@ -189,7 +189,7 @@ typedef struct S805448F4 {
     unsigned char t74[8];
     void (*cb)(void);
 } S805448F4;
-extern unsigned char lbl_8055F748;
+extern unsigned char BT_BD_ANY;
 typedef struct {
     unsigned char pad0[0x31];
     unsigned char conn;
@@ -258,7 +258,7 @@ void ptim_init(void*, int, unsigned char);
 extern void (*bta_dm_action[])(unsigned short*);
 extern unsigned char bta_dm_st_table[];
 extern unsigned char bta_dm_conn_srvcs[];
-extern unsigned char* lbl_805573F0;
+extern unsigned char* p_bta_dm_pm_cfg;
 extern void btsnd_hcic_write_dev_class(void*, void*);
 extern void bta_dm_pm_cback(void);
 extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
@@ -507,7 +507,7 @@ extern double __kernel_tan(double, double, int);
 extern unsigned char __WPADiManageHandlerStack[];
 extern void WPADiManageHandler(void);
 extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char lbl_80558380;
+extern unsigned char bte_target_mode;
 extern void LogMsg(const char*, ...);
 typedef struct TRKEvent {
     int type;
@@ -1599,7 +1599,7 @@ int __ntd_get_allocated_mem_size(void);
 
 void uusb_CloseDeviceCB(char a);
 
-int UUSB_WriteBuf(void);
+int UUSB_Read(void);
 
 void UUSB_Unregister(void);
 
@@ -1700,7 +1700,7 @@ void* GKI_freebuf(void*);
 extern void* GKI_getbuf(int n);
 extern void strncpy(void*, const void*, int);
 #pragma dont_inline on
-void fn_803EBD30(void** p);
+void utl_freebuf(void** p);
 
 void bta_dm_enable(unsigned char* p_data)
 {
@@ -1708,13 +1708,13 @@ void bta_dm_enable(unsigned char* p_data)
 
     memset(bta_dm_search_cb, 0, 0x7c);
     memset(bta_dm_conn_srvcs, 0, 0x2e);
-    memcpy(dc, &lbl_80495448, 3);
+    memcpy(dc, &bta_dm_cfg, 3);
     BTM_SetDeviceClass(dc);
     ((BtaDmCbHdr*)bta_dm_cb)->sec_cback = *(void (**)(int, void*))(p_data + 8);
     BTM_SecRegister((unsigned int*)bta_security);
-    BTM_SetDefaultLinkSuperTout(lbl_80495448.link_timeout);
-    BTM_WritePageTimeout(lbl_80495448.page_timeout);
-    BTM_SetDefaultLinkPolicy(lbl_80495448.link_policy);
+    BTM_SetDefaultLinkSuperTout(bta_dm_cfg.link_timeout);
+    BTM_WritePageTimeout(bta_dm_cfg.page_timeout);
+    BTM_SetDefaultLinkPolicy(bta_dm_cfg.link_policy);
     BTM_AclRegisterForChanges((int)bta_dm_acl_change_cback);
     BTM_ReadLocalDeviceAddr(bta_dm_local_addr_cback);
     bta_sys_rm_register((unsigned int)bta_dm_rm_cback);
@@ -1730,7 +1730,7 @@ void bta_dm_enable(unsigned char* p_data)
 
 void bta_dm_disable(void)
 {
-    L2CA_SetIdleTimeoutByBdAddr((int)&lbl_8055F748, 0);
+    L2CA_SetIdleTimeoutByBdAddr((int)&BT_BD_ANY, 0);
     bta_sys_disable();
     BTM_SetDiscoverability(0, 0, 0);
     BTM_SetConnectability(0, 0, 0);
@@ -2665,10 +2665,10 @@ void bta_dm_keep_acl(unsigned char* self)
     unsigned short s = *(unsigned short*)(self + 6);
     bta_dm_cb[0x101] = s;
     if ((s & 0xff) != 0) {
-        L2CA_SetIdleTimeoutByBdAddr((int)&lbl_8055F748, (unsigned short)0xFFFFu);
+        L2CA_SetIdleTimeoutByBdAddr((int)&BT_BD_ANY, (unsigned short)0xFFFFu);
         L2CA_SetIdleTimeout(0, (unsigned short)0xFFFFu, 1);
     } else {
-        L2CA_SetIdleTimeoutByBdAddr((int)&lbl_8055F748, 2);
+        L2CA_SetIdleTimeoutByBdAddr((int)&BT_BD_ANY, 2);
         L2CA_SetIdleTimeout(0, 2, 1);
     }
 }
@@ -2772,7 +2772,7 @@ void BTA_HhRemoveDev(unsigned short a);
 extern void* GKI_getbuf(int);
 extern void* bta_sys_sendmsg(void*);
 extern unsigned char lbl_804C9738[];
-extern void fn_803EBD30(void**);
+extern void utl_freebuf(void**);
 void bta_hh_clean_up_kdev(unsigned char* p);
 
 void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
@@ -3928,7 +3928,7 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
 
 int isVisible__Q310homebutton3gui9ComponentFv(void);
 
-extern unsigned char* lbl_80557408;
+extern unsigned char* p_bta_hh_cfg;
 extern unsigned char lbl_804C9A9C[];
 unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n);
 

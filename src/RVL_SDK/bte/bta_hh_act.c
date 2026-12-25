@@ -138,7 +138,7 @@ typedef struct { unsigned int a, b, c, d; } Q4;
 typedef struct { unsigned int x, y; } Q2;
 typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
 typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* lbl_80557410;
+extern unsigned char* p_bta_sys_cfg;
 extern unsigned char appl_trace_level;
 extern unsigned char bta_dm_cb[];
 extern unsigned char bta_hh_cb[];
@@ -155,7 +155,7 @@ typedef struct S805448F4 {
     unsigned char t74[8];
     void (*cb)(void);
 } S805448F4;
-extern unsigned char lbl_8055F748;
+extern unsigned char BT_BD_ANY;
 typedef struct {
     unsigned char pad0[0x31];
     unsigned char conn;
@@ -224,7 +224,7 @@ void ptim_init(void*, int, unsigned char);
 extern void (*bta_dm_action[])(unsigned short*);
 extern unsigned char bta_dm_st_table[];
 extern unsigned char bta_dm_conn_srvcs[];
-extern unsigned char* lbl_805573F0;
+extern unsigned char* p_bta_dm_pm_cfg;
 extern void btsnd_hcic_write_dev_class(void*, void*);
 extern void bta_dm_pm_cback(void);
 extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
@@ -473,7 +473,7 @@ extern double __kernel_tan(double, double, int);
 extern unsigned char __WPADiManageHandlerStack[];
 extern void WPADiManageHandler(void);
 extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char lbl_80558380;
+extern unsigned char bte_target_mode;
 extern void LogMsg(const char*, ...);
 typedef struct TRKEvent {
     int type;
@@ -1565,7 +1565,7 @@ int __ntd_get_allocated_mem_size(void);
 
 void uusb_CloseDeviceCB(char a);
 
-int UUSB_WriteBuf(void);
+int UUSB_Read(void);
 
 void UUSB_Unregister(void);
 
@@ -1666,7 +1666,7 @@ void* GKI_freebuf(void*);
 extern void* GKI_getbuf(int n);
 extern void strncpy(void*, const void*, int);
 #pragma dont_inline on
-void fn_803EBD30(void** p);
+void utl_freebuf(void** p);
 #pragma dont_inline reset
 
 void bta_dm_disable(void);
@@ -1832,9 +1832,9 @@ void bta_hh_api_disable(void) {
             buf[0] = 6;
         }
         for (i = 0; i < 0x10; i++) {
-            fn_803EBD30((void**)(bta_hh_cb + i * 0x20 + 0x14));
+            utl_freebuf((void**)(bta_hh_cb + i * 0x20 + 0x14));
         }
-        fn_803EBD30((void**)(bta_hh_cb + 0x228));
+        utl_freebuf((void**)(bta_hh_cb + 0x228));
         (*(void (**)(int, void*))(bta_hh_cb + 0x224))(1, buf);
         memset(bta_hh_cb, 0, 0x230);
     } else {
@@ -1854,9 +1854,9 @@ void bta_hh_disc_cmpl(void) {
         buf[0] = 6;
     }
     for (i = 0; i < 0x10; i++) {
-        fn_803EBD30((void**)(bta_hh_cb + i * 0x20 + 0x14));
+        utl_freebuf((void**)(bta_hh_cb + i * 0x20 + 0x14));
     }
-    fn_803EBD30((void**)(bta_hh_cb + 0x228));
+    utl_freebuf((void**)(bta_hh_cb + 0x228));
     (*(void (**)(int, void*))(bta_hh_cb + 0x224))(1, buf);
     memset(bta_hh_cb, 0, 0x230);
 }
@@ -1901,7 +1901,7 @@ void bta_hh_open_act(unsigned char* self, unsigned short* o) {
 void bta_hh_data_act(unsigned char* a, unsigned char* b) {
     unsigned char* d = *(unsigned char**)(b + 0xc);
     bta_hh_co_data(*(unsigned short*)(b + 6) & 0xff, d + *(unsigned short*)(d + 4) + 8, *(unsigned short*)(d + 2), a[0x1b], a[0x13], a[0x15]);
-    fn_803EBD30((void**)&d);
+    utl_freebuf((void**)&d);
 }
 
 void bta_hh_get_dscp_act(int a) {
@@ -1954,7 +1954,7 @@ unsigned char* bta_hh_evt_code_803F1050(int evt)
 extern void* GKI_getbuf(int);
 extern void* bta_sys_sendmsg(void*);
 extern unsigned char lbl_804C9738[];
-extern void fn_803EBD30(void**);
+extern void utl_freebuf(void**);
 void bta_hh_clean_up_kdev(unsigned char* p);
 
 void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
@@ -3112,7 +3112,7 @@ void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
 
 int isVisible__Q310homebutton3gui9ComponentFv(void);
 
-extern unsigned char* lbl_80557408;
+extern unsigned char* p_bta_hh_cfg;
 extern unsigned char lbl_804C9A9C[];
 unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n);
 
