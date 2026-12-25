@@ -15,7 +15,7 @@
 
 #include "nw4r/ut/ut_LinkList.h"
 
-#include <revolution/AI/ai.h> // AIDMACallback
+#include <revolution/AI.h>
 #include <revolution/AX/AX.h>
 #include <revolution/AX/AXCL.h> // AX_MAX_VOLUME
 #include <revolution/AX/AXAux.h> // AXAuxCallback
@@ -151,7 +151,7 @@ namespace nw4r { namespace snd { namespace detail
 		MoveValue<f32, int>			mMasterVolume;							// size 0x10, offset 0x1c
 		MoveValue<f32, int>			mMainOutVolume;							// size 0x10, offset 0x2c
 		MoveValue<f32, int>			mVolumeForReset;						// size 0x10, offset 0x3c
-		AIDMACallback				mOldAidCallback;						// size 0x04, offset 0x4c
+		AIDCallback					mOldAidCallback;						// size 0x04, offset 0x4c
 		volatile s32				mResetReadyCounter;						// size 0x04, offset 0x50
 		MoveValue<f32, int>			mAuxFadeVolume[AUX_BUS_NUM];			// size 0x30, offset 0x54
 		MoveValue<f32, int>			mAuxUserVolume[AUX_BUS_NUM];			// size 0x30, offset 0x84

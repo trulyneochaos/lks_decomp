@@ -22,9 +22,11 @@ void AIInitDMA(u32, u32);
 BOOL AICheckInit(void);
 void AIStartDMA(void);
 void AIStopDMA(void);
+u32 AIGetDMABytesLeft(void);
 u32 AIGetDMAStartAddr(void);
 u32 AIGetDMALength(void);
 void AISetDSPSampleRate(u32);
+u32 AIGetDSPSampleRate(void);
 void AIInit(u8*);
 
 #ifdef __cplusplus
