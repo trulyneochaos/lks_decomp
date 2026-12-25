@@ -101,7 +101,7 @@ private:
     OSThreadQueue mThreadQueue;               // at 0x318
     OSMessageQueue mMsgQueue;                 // at 0x320
     OSMessage mMsgBuffer[MSG_QUEUE_CAPACITY]; // at 0x340
-    void* mStackEnd;                          // at 0x350
+    u32* mStackEnd;                           // at 0x350
     mutable OSMutex mMutex;                   // at 0x354
 
     AxManager::CallbackListNode mAxCallbackNode;    // at 0x36C

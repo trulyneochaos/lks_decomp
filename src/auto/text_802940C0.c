@@ -31,7 +31,7 @@ extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern char *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
-extern void fn_80292498(char *mgr, void *item);
+extern void RegisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(char *mgr, void *item);
 extern void fn_80297A34(char *self, void *data, int count);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047E4CC[];
@@ -61,7 +61,7 @@ int fn_802940C0(char *self, char *a1, int a2, int a3)
     ((Obj802940C0 *)self)->unk_0x122 = 0;
     ((Obj802940C0 *)self)->unk_0x11d = 1;
     if (p != 0) {
-        fn_80292498(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), self + 0xd0);
+        RegisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), self + 0xd0);
     }
     *(char **)(self + 0x180) = self;
     *(char **)(self + 0x184) = *(char **)(self + 0x824);

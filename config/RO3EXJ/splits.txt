@@ -42370,24 +42370,13 @@ nw4r/snd/text_80291D90.cpp:
 	.ctors      start:0x8045C14C end:0x8045C150
 
 nw4r/snd/snd_SoundThread.cpp:
-	extab       start:0x800237B4 end:0x800238B4
-	extabindex  start:0x80043488 end:0x80043500
-	.text       start:0x80291DD8 end:0x80292498
-
-auto/text_80292498.c:
-	extab       start:0x800238B4 end:0x800238E0
-	extabindex  start:0x80043500 end:0x8004350C
-	.text       start:0x80292498 end:0x8029252C
-
-auto/text_8029252C.c:
-	extab       start:0x800238E0 end:0x8002390C
-	extabindex  start:0x8004350C end:0x80043518
-	.text       start:0x8029252C end:0x802925B4
-
-auto/text_802925B4.c:
-	extab       start:0x8002390C end:0x80023938
-	extabindex  start:0x80043518 end:0x80043524
-	.text       start:0x802925B4 end:0x802927BC
+	extab       start:0x800237B4 end:0x80023938
+	extabindex  start:0x80043488 end:0x80043524
+	.text       start:0x80291DD8 end:0x802927BC
+	.rodata     start:0x8047DF48 end:0x8047E048
+	.data       start:0x804AA4C8 end:0x804AA558
+	.bss        start:0x804E06A8 end:0x804E0A50
+	.sbss       start:0x80557AF8 end:0x80557B00
 
 game/snd_StrmChannel.c:
 	extab       start:0x80023938 end:0x800239D0

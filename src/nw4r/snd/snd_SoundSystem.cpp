@@ -4,7 +4,7 @@ extern "C" {
 extern char sTaskThread__Q34nw4r3snd11SoundSystem[];
 extern unsigned char lbl_80557AF0;
 extern void GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-extern void fn_802921D8(void);
+extern void Shutdown__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void fn_802981F8(void);
 extern void Destroy__Q44nw4r3snd6detail10TaskThreadFv(char *);
@@ -34,7 +34,7 @@ namespace nw4r { namespace snd {
 void SoundSystem::ShutdownSoundSystem() {
     if (lbl_80557AF0 != 0) {
         GetInstance__Q44nw4r3snd6detail11SoundThreadFv();
-        fn_802921D8();
+        Shutdown__Q44nw4r3snd6detail11SoundThreadFv();
         GetInstance__Q44nw4r3snd6detail11TaskManagerFv();
         fn_802981F8();
         Destroy__Q44nw4r3snd6detail10TaskThreadFv(sTaskThread__Q34nw4r3snd11SoundSystem);

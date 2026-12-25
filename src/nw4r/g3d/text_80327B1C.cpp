@@ -20,7 +20,7 @@ public:
 extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
-extern void fn_8029252C(char *, char *);
+extern void UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(char *, char *);
 extern char *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern void UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(char *, char *);
 extern void fn_80286768(void *);
@@ -47,7 +47,7 @@ void fn_80284A18(char *self) {
         if (self != 0) {
             p = self + 0xdc;
         }
-        fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
+        UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
         *(unsigned char *)(self + 0xe9) = 0;
     }
     if (*(unsigned char *)(self + 0xe8) != 0) {

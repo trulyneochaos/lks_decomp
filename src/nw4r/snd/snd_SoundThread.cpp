@@ -1,178 +1,153 @@
-// snd_SoundThread.cpp: native C++ (nw4r::snd::detail::SoundThread, AxManager::CallbackListNode).
+#include <nw4r/snd/snd_SoundThread.h>
 
-namespace nw4r { namespace snd { namespace detail {
+#include <nw4r/db_assert.h>
+#include <nw4r/snd/snd_AxVoiceManager.h>
+#include <nw4r/snd/snd_ChannelManager.h>
+#include <nw4r/snd/snd_Util.h>
+#include <nw4r/snd/snd_VoiceManager.h>
 
-class AxManager {
-public:
-    class CallbackListNode {
-    public:
-        ~CallbackListNode();
-    };
-};
+#define NW4R_SND_SOUNDTHREAD_ASSERTMSG(line, exp, ...)                         \
+    ((exp) ? (void)0                                                           \
+           : nw4r::db::Panic("snd_SoundThread.cpp", line, __VA_ARGS__))
+#define NW4R_SND_SOUNDTHREAD_ASSERT(line, exp)                                 \
+    NW4R_SND_SOUNDTHREAD_ASSERTMSG(line, exp, "NW4R:Failed assertion " #exp)
 
-class SoundThread {
-public:
-    static void* GetInstance();
-    ~SoundThread();
-    static int SoundThreadFunc(void* p);
-};
+namespace nw4r {
+namespace snd {
+namespace detail {
 
-}}} // namespace nw4r::snd::detail
-
-extern "C" {
-extern void __dl__FPv(void *);
-extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void *p, int flag);
-extern signed char lbl_80557AF8;
-extern char lbl_804E06B8[], lbl_804E06A8[];
-extern void __register_global_object(void *, void *, void *);
-extern void *__dt__Q44nw4r3snd6detail11SoundThreadFv(char *, int);
-extern void OSInitMessageQueue(void *, void *, int);
-extern void OSInitThreadQueue(void *);
-extern void OSInitMutex(void *);
-extern char lbl_804AA54C[], lbl_804AA528[];
-extern void OSSendMessage(void *, void *, int);
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void NotifyVoiceUpdate__Q44nw4r3snd6detail12VoiceManagerFv(void *);
-extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
-extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
-extern void fn_802734FC(void* a, void* b, void* c);
-extern void fn_802925B4(void* p);
-extern void fn_80273598(void* a, void* b);
-void fn_80292318(void);
-
-void *dtor_80291DD8(void *self, int deleting)
-{
-    if (self != 0 && deleting > 0) {
-        __dl__FPv(self);
-    }
-    return self;
+SoundThread::SoundThread() : mStackEnd(NULL), mCreateFlag(false) {
+    OSInitMessageQueue(&mMsgQueue, mMsgBuffer, MSG_QUEUE_CAPACITY);
+    OSInitThreadQueue(&mThreadQueue);
+    OSInitMutex(&mMutex);
 }
 
-void *dtor_80291E58(void *p, int flag)
-{
-    if (p != 0) {
-        __dt__Q44nw4r2ut6detail12LinkListImplFv(p, 0);
-        if (flag > 0) {
-            __dl__FPv(p);
+SoundThread& SoundThread::GetInstance() {
+    static SoundThread instance;
+    return instance;
+}
+
+bool SoundThread::Create(s32 priority, void* stack, u32 stackSize) {
+    NW4R_SND_SOUNDTHREAD_ASSERTMSG(78, AxManager::GetInstance().CheckInit(),
+                                   "not initialized nw4r::AxManager.\n");
+    NW4R_SND_SOUNDTHREAD_ASSERTMSG(79, stack != NULL,
+                                   "NW4R:Pointer must not be NULL (stack)");
+    NW4R_SND_SOUNDTHREAD_ASSERTMSG(
+        80, (reinterpret_cast<u32>(stack) & 3) == 0,
+        "NW4R:Alignment Error(0x%x)\nstack must be aligned to 4 bytes boundary.",
+        stack);
+
+    if (mCreateFlag) {
+        return true;
+    }
+
+    mCreateFlag = true;
+    mStackEnd = static_cast<u32*>(stack);
+
+    BOOL result = OSCreateThread(&mThread, SoundThreadFunc, &GetInstance(),
+                                 static_cast<u8*>(stack) + stackSize,
+                                 stackSize, priority, 0);
+
+    if (result) {
+        OSResumeThread(&mThread);
+    }
+
+    return result;
+}
+
+void SoundThread::Shutdown() {
+    if (!mCreateFlag) {
+        return;
+    }
+
+    BOOL result = OSJamMessage(&GetInstance().mMsgQueue,
+                               reinterpret_cast<OSMessage>(MSG_SHUTDOWN),
+                               OS_MESSAGE_BLOCK);
+    NW4R_SND_SOUNDTHREAD_ASSERT(124, result);
+
+    result = OSJoinThread(&mThread, NULL);
+    NW4R_SND_SOUNDTHREAD_ASSERT(128, result);
+
+    mCreateFlag = false;
+}
+
+void SoundThread::AxCallbackFunc() {
+    GetInstance().AxCallbackProc();
+}
+
+void SoundThread::AxCallbackProc() {
+    OSSendMessage(&mMsgQueue, reinterpret_cast<OSMessage>(MSG_AX_CALLBACK),
+                  OS_MESSAGE_NOBLOCK);
+
+    NW4R_UT_LINKLIST_FOREACH_SAFE (it, mPlayerCallbackList,
+                                   { it->OnUpdateVoiceSoundThread(); })
+
+    VoiceManager::GetInstance().NotifyVoiceUpdate();
+}
+
+void* SoundThread::SoundThreadFunc(void* pArg) {
+    SoundThread* p = static_cast<SoundThread*>(pArg);
+
+    AxManager::GetInstance().RegisterCallback(&p->mAxCallbackNode,
+                                              AxCallbackFunc);
+
+    p->SoundThreadProc();
+
+    AxManager::GetInstance().UnregisterCallback(&p->mAxCallbackNode);
+
+    return NULL;
+}
+
+void SoundThread::RegisterPlayerCallback(PlayerCallback* pCallback) {
+    ut::detail::AutoLock<OSMutex> lock(mMutex);
+    mPlayerCallbackList.PushBack(pCallback);
+}
+
+void SoundThread::UnregisterPlayerCallback(PlayerCallback* pCallback) {
+    ut::detail::AutoLock<OSMutex> lock(mMutex);
+    mPlayerCallbackList.Erase(pCallback);
+}
+
+void SoundThread::SoundThreadProc() {
+    OSMessage msg;
+
+    while (true) {
+        OSReceiveMessage(&mMsgQueue, &msg, OS_MESSAGE_BLOCK);
+
+        if (reinterpret_cast<u32>(msg) == MSG_AX_CALLBACK) {
+            ut::detail::AutoLock<OSMutex> lock(mMutex);
+
+            NW4R_UT_LINKLIST_FOREACH_SAFE (it, mSoundFrameCallbackList,
+                                           { it->OnBeginSoundFrame(); })
+
+            OSTick start = OSGetTick();
+
+            AxVoiceManager::GetInstance().FreeAllReservedAxVoice();
+            AxManager::GetInstance().Update();
+
+            NW4R_UT_LINKLIST_FOREACH_SAFE (it, mPlayerCallbackList,
+                                           { it->OnUpdateFrameSoundThread(); })
+
+            ChannelManager::GetInstance().UpdateAllChannel();
+            Util::CalcRandom();
+            VoiceManager::GetInstance().UpdateAllVoices();
+
+            mProcessTick = OSGetTick() - start;
+
+            NW4R_UT_LINKLIST_FOREACH_SAFE (it, mSoundFrameCallbackList,
+                                           { it->OnEndSoundFrame(); })
+        } else if (reinterpret_cast<u32>(msg) == MSG_SHUTDOWN) {
+            break;
         }
+
+        NW4R_SND_SOUNDTHREAD_ASSERT(
+            313, *mStackEnd == OS_THREAD_STACK_MAGIC);
     }
-    return p;
+
+    NW4R_UT_LINKLIST_FOREACH_SAFE (it, mPlayerCallbackList,
+                                   { it->OnShutdownSoundThread(); })
 }
 
-void *dtor_80291EB0(void *p, int flag)
-{
-    if (p != 0) {
-        __dt__Q44nw4r2ut6detail12LinkListImplFv(p, 0);
-        if (flag > 0) {
-            __dl__FPv(p);
-        }
-    }
-    return p;
-}
-
-#pragma use_lmw_stmw on
-void fn_80292318(void)
-{
-    char *p;
-    char *node;
-    char *head;
-    char *next;
-    char *test;
-
-    p = lbl_804E06B8;
-    if (lbl_80557AF8 == 0) {
-        *(int *)(p + 0x37c) = 0;
-        *(int *)(p + 0x380) = 0;
-        *(int *)(p + 0x388) = 0;
-        *(int *)(p + 0x38c) = 0;
-        *(int *)(p + 0x350) = 0;
-        *(int *)(p + 0x36c) = 0;
-        *(int *)(p + 0x370) = 0;
-        *(int *)(p + 0x378) = 0;
-        *(char **)(p + 0x37c) = p + 0x37c;
-        *(char **)(p + 0x380) = p + 0x37c;
-        *(int *)(p + 0x384) = 0;
-        *(char **)(p + 0x388) = p + 0x388;
-        *(char **)(p + 0x38c) = p + 0x388;
-        *(char *)(p + 0x394) = 0;
-        OSInitMessageQueue(p + 0x320, p + 0x340, 4);
-        OSInitThreadQueue(p + 0x318);
-        OSInitMutex(p + 0x354);
-        __register_global_object(p, (void *)__dt__Q44nw4r3snd6detail11SoundThreadFv, lbl_804E06A8);
-        lbl_80557AF8 = 1;
-    }
-    OSSendMessage(p + 0x320, (void *)1, 0);
-    head = p + 0x388;
-    node = *(char **)(p + 0x388);
-    while (node != head) {
-        next = *(char **)node;
-        test = node;
-        if (test == 0) {
-            Panic__Q24nw4r2dbFPCciPCce(lbl_804AA54C, 0x23d, lbl_804AA528);
-        }
-        (*(void (**)(char *))(*(char **)test + 0x10))(test);
-        node = next;
-    }
-    NotifyVoiceUpdate__Q44nw4r3snd6detail12VoiceManagerFv(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv());
-}
-#pragma use_lmw_stmw reset
-
-}
-
-namespace nw4r { namespace snd { namespace detail {
-
-AxManager::CallbackListNode::~CallbackListNode()
-{
-}
-
-void* SoundThread::GetInstance()
-{
-    if (lbl_80557AF8 == 0) {
-        void *head1 = lbl_804E06B8 + 0x388;
-        void *head0 = lbl_804E06B8 + 0x37c;
-
-        *(volatile int *)(lbl_804E06B8 + 0x37c) = 0;
-        *(volatile int *)(lbl_804E06B8 + 0x380) = 0;
-        *(volatile int *)(lbl_804E06B8 + 0x388) = 0;
-        *(volatile int *)(lbl_804E06B8 + 0x38c) = 0;
-        *(volatile int *)(lbl_804E06B8 + 0x350) = 0;
-        *(volatile int *)(lbl_804E06B8 + 0x36c) = 0;
-        *(volatile int *)(lbl_804E06B8 + 0x370) = 0;
-        *(volatile int *)(lbl_804E06B8 + 0x378) = 0;
-        *(void **)(lbl_804E06B8 + 0x37c) = head0;
-        *(void **)(lbl_804E06B8 + 0x380) = head0;
-        *(volatile int *)(lbl_804E06B8 + 0x384) = 0;
-        *(void **)(lbl_804E06B8 + 0x388) = head1;
-        *(void **)(lbl_804E06B8 + 0x38c) = head1;
-        lbl_804E06B8[0x394] = 0;
-        OSInitMessageQueue(lbl_804E06B8 + 0x320, lbl_804E06B8 + 0x340, 4);
-        OSInitThreadQueue(lbl_804E06B8 + 0x318);
-        OSInitMutex(lbl_804E06B8 + 0x354);
-        __register_global_object(lbl_804E06B8, (void *)__dt__Q44nw4r3snd6detail11SoundThreadFv, lbl_804E06A8);
-        lbl_80557AF8 = 1;
-    }
-    return lbl_804E06B8;
-}
-
-SoundThread::~SoundThread()
-{
-    char *self = (char *)this;
-    if (self + 0x384 != 0) {
-        __dt__Q44nw4r2ut6detail12LinkListImplFv(self + 0x384, 0);
-    }
-    if (self + 0x378 != 0) {
-        __dt__Q44nw4r2ut6detail12LinkListImplFv(self + 0x378, 0);
-    }
-}
-
-int SoundThread::SoundThreadFunc(void* p) {
-    char *s = (char *)p;
-    void* q = GetInstance__Q44nw4r3snd6detail9AxManagerFv();
-    fn_802734FC(q, s + 0x36c, (void*)fn_80292318);
-    fn_802925B4(s);
-    q = GetInstance__Q44nw4r3snd6detail9AxManagerFv();
-    fn_80273598(q, s + 0x36c);
-    return 0;
-}
-
-}}} // namespace nw4r::snd::detail
+} // namespace detail
+} // namespace snd
+} // namespace nw4r

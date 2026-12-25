@@ -5,7 +5,7 @@ extern "C" {
 extern char *GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
-extern void fn_8029252C(char *, void *);
+extern void UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(char *, void *);
 extern char *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern void UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(char *, void *);
 extern void fn_8029E638(char *);
@@ -34,7 +34,7 @@ void fn_8029DDAC(char *self)
         p = self != 0 ? self : self;
         if (self != 0)
             p = self + 0xdc;
-        fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
+        UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
         *(unsigned char *)(self + 0xe9) = 0;
     }
     if (*(unsigned char *)(self + 0xe8) != 0) {

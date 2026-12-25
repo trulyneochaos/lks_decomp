@@ -106,7 +106,7 @@ void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027BE34(void *, int);
 extern char lbl_804A8F54[];
 extern char lbl_804A8F30[];
-void fn_8027BCA0(char *self)
+void UpdateAllChannel__Q44nw4r3snd6detail14ChannelManagerFv(char *self)
 {
     char *node;
     char *cur;

@@ -37,12 +37,12 @@ class Obj802849A4 { public: char pad[0xdc]; Base802849A4 base; char pad2[9]; uns
 class Head802849A4 { public: char pad[0xdc]; };
 class Item802849A4 : public Head802849A4, public Base802849A4 { public: char pad2[9]; unsigned char unk_0xE9; };
 
-extern "C" void fn_80292498(char* mgr, Base802849A4* item);
+extern "C" void RegisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(char* mgr, Base802849A4* item);
 
 extern "C" int fn_802849A4(Item802849A4* p)
 {
     Lock802849A4 lock(0);
-    fn_80292498(nw4r::snd::detail::SoundThread::GetInstance(), p);
+    RegisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(nw4r::snd::detail::SoundThread::GetInstance(), p);
     p->unk_0xE9 = 1;
     return 1;
 }

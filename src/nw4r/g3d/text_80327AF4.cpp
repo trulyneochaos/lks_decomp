@@ -65,7 +65,7 @@ static inline int countBits(unsigned int m)
     }
     return c;
 }
-extern "C" void fn_8029252C(char *, char *);
+extern "C" void UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(char *, char *);
 extern "C" char *GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern "C" void UnregisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(char *, char *);
 extern "C" void fn_80286768(void *);
@@ -93,7 +93,7 @@ void fn_802845F4(char *self, SafeObj845F4 *obj, unsigned int mask, int a, void *
             if (self != 0) {
                 p = self + 0xdc;
             }
-            fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
+            UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), p);
             *(unsigned char *)(self + 0xe9) = 0;
         }
         if (*(unsigned char *)(self + 0xe8) != 0) {

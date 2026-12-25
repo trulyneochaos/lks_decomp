@@ -12,7 +12,7 @@ extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" int fn_802805DC(void *);
 extern "C" void Stop__Q44nw4r3snd6detail5VoiceFv(void *);
-extern "C" void fn_8029252C(char *, void *);
+extern "C" void UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(char *, void *);
 extern "C" void fn_802929EC(void *, unsigned int);
 extern "C" void Free__Q44nw4r3snd6detail5VoiceFv(void *);
 extern "C" void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
@@ -53,7 +53,7 @@ extern "C" void fn_802945F8(char *self)
         if (self != 0) {
             q = self + 0xd0;
         }
-        fn_8029252C(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), q);
+        UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), q);
     }
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     fn_80298090(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x170);
