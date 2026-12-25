@@ -50,11 +50,11 @@ extern float lbl_8055D014;
 extern void fn_8027C79C(void *);
 extern int fn_80285998(void *, void *, void *);
 extern void fn_8027C6C0(void *);
-extern void fn_8027E0E4(void *, int);
-extern void fn_8027E1FC(void *, int);
-extern void fn_8027E34C(void *, int);
-extern void fn_8027E3C8(void *, int);
-extern void fn_8027E170(void *, int);
+extern void SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
+extern void SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
+extern void SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
+extern void SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
+extern void SetHold__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
 extern void fn_8027C90C(void *, int, int);
 #pragma global_optimizer off
 void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
@@ -147,19 +147,19 @@ void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
         s->unk_f0 = prec;
         OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
         if ((unsigned char)s->unk_bf <= 0x7f) {
-            fn_8027E0E4(prec, s->unk_bf);
+            SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi(prec, s->unk_bf);
         }
         if ((unsigned char)s->unk_c0 <= 0x7f) {
-            fn_8027E1FC(prec, s->unk_c0);
+            SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi(prec, s->unk_c0);
         }
         if ((unsigned char)s->unk_c1 <= 0x7f) {
-            fn_8027E34C(prec, s->unk_c1);
+            SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi(prec, s->unk_c1);
         }
         if ((unsigned char)s->unk_c2 <= 0x7f) {
-            fn_8027E3C8(prec, s->unk_c2);
+            SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(prec, s->unk_c2);
         }
         if (s->unk_c4 <= 0x7f) {
-            fn_8027E170(prec, s->unk_c4);
+            SetHold__Q44nw4r3snd6detail12EnvGeneratorFi(prec, s->unk_c4);
         }
     }
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);

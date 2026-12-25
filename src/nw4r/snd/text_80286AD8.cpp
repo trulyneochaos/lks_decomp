@@ -18,7 +18,7 @@ extern "C" {
 void OSLockMutex(void*);
 void OSUnlockMutex(void*);
 void fn_80286C54(void*);
-void fn_8027E3C8(void*, unsigned char);
+void SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(void*, unsigned char);
 void fn_8027C6C0(void*);
 extern char lbl_8047C5C4[];
 extern char lbl_8047C630[];
@@ -47,7 +47,7 @@ extern "C" void fn_80286AD8(void* self, int track)
             if (!ok) {
                 nw4r::db::Panic(lbl_8047C5C4, 0x154, lbl_8047C630, track, 0, 0x7f);
             }
-            fn_8027E3C8(node, (unsigned char)track);
+            SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(node, (unsigned char)track);
         }
         fn_8027C6C0(node);
         node = *(Node**)((char*)node + 0xf0);

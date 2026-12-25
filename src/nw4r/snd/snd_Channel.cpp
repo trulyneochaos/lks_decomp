@@ -125,7 +125,7 @@ void UpdateAllChannel__Q44nw4r3snd6detail14ChannelManagerFv(char *self)
 extern float lbl_8055CEF0;
 extern float lbl_8055CEF4;
 extern void Init__Q44nw4r3snd6detail8LfoParamFv(void *);
-extern void fn_8027DE98(void *);
+extern void Init__Q44nw4r3snd6detail12EnvGeneratorFf(void *);
 void fn_8027BD0C(char *self, int a, int b)
 {
     *(int *)(self + 0xf0) = 0;
@@ -176,7 +176,7 @@ void fn_8027BD0C(char *self, int a, int b)
     *(float *)(self + 0xa0) = lbl_8055CEF0;
     *(int *)(self + 0xa8) = 0;
     *(int *)(self + 0xa4) = 0;
-    fn_8027DE98(self);
+    Init__Q44nw4r3snd6detail12EnvGeneratorFf(self);
     Init__Q44nw4r3snd6detail8LfoParamFv(self + 0x1c);
     *(char *)(self + 0x34) = 0;
     *(int *)(self + 0xd0) = 0;
@@ -199,7 +199,7 @@ void fn_8027BD0C(char *self, int a, int b)
 
 // --- auto/text_8027C640.c
 #pragma push
-extern float lbl_8055CF18;
+extern float VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator;
 extern void Reset__Q44nw4r3snd6detail3LfoFv(void *);
 extern void Reset__Q44nw4r3snd6detail12EnvGeneratorFf(void *, float);
 extern void fn_802999D0(void *, int, int);
@@ -208,7 +208,7 @@ void fn_8027C640(char *self, int a, int b, int c)
 {
     *(int *)(self + 0xcc) = b;
     Reset__Q44nw4r3snd6detail3LfoFv(self + 0x1c);
-    Reset__Q44nw4r3snd6detail12EnvGeneratorFf(self, lbl_8055CF18);
+    Reset__Q44nw4r3snd6detail12EnvGeneratorFf(self, VOLUME_INIT__Q44nw4r3snd6detail12EnvGenerator);
     *(int *)(self + 0xa4) = 0;
     fn_802999D0(*(void **)(self + 0xec), a, c);
     fn_80299C6C(*(void **)(self + 0xec));

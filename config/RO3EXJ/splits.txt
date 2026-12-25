@@ -41488,12 +41488,11 @@ nw4r/misc/DvdSoundArchive.cpp:
 	.text       start:0x8027D744 end:0x8027DE54
 
 nw4r/snd/snd_EnvGenerator.cpp:
-	.text       start:0x8027DE54 end:0x8027DF1C
-
-nw4r/snd/text_8027DF1C.cpp:
 	extab       start:0x80021B94 end:0x80021BC4
 	extabindex  start:0x80042858 end:0x800428A0
-	.text       start:0x8027DF1C end:0x8027E518
+	.text       start:0x8027DE54 end:0x8027E518
+	.rodata     start:0x8047A800 end:0x8047AC88
+	.sdata2     start:0x8055CF18 end:0x8055CF48
 
 nw4r/snd/snd_ExternalSoundPlayer.cpp:
 	extab       start:0x80021BC4 end:0x80021C30
