@@ -3,6 +3,7 @@
 
 #include "revolution/VI/vi3in1.h"
 #include "revolution/VI/vi3in1types.h"
+#include "revolution/VI/vihardware.h"
 #include "revolution/VI/vifuncs.h"
 #include "revolution/VI/vitypes.h"
 

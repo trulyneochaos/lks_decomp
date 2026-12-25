@@ -43,7 +43,7 @@ typedef enum  {
 } OSErrorType;
 
 /* Error handler type. */
-typedef void (*OSErrorHandler)(OSError error, OSContext* context, ...);
+typedef void (*OSErrorHandler)(OSError error, OSContext* context, u32 dsisr, u32 dar, ...);
 
 extern OSErrorHandler __OSErrorTable[OS_ERR_MAX];
 extern u32 __OSFpscrEnableBits;

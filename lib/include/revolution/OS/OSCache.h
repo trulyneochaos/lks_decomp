@@ -40,7 +40,7 @@ void LCEnable(void);
 void LCDisable(void);
 void LCLoadBlocks(void* dst, const void* src, u32 blocks);
 void LCStoreBlocks(void* dst, const void* src, u32 blocks);
-u32 LCStoreData(void* destAddr, void* srcAddr, u32 nBytes);
+u32 LCStoreData(void* destAddr, const void* srcAddr, u32 nBytes);
 u32 LCQueueLength(void);
 void LCQueueWait(u32 n);
 
@@ -48,7 +48,7 @@ void L2Enable(void);
 void L2Disable(void);
 void L2GlobalInvalidate(void);
 
-void DMAErrorHandler(OSError error, OSContext* context, ...);
+void DMAErrorHandler(OSError error, OSContext* context, u32 dsisr, u32 dar, ...);
 
 void __OSCacheInit(void);
 

@@ -141,10 +141,6 @@ extern volatile PPCWGPipe gxfifo DECL_ADDRESS(0xCC008000);
 #else
 extern volatile PPCWGPipe gxfifo;
 #endif
-extern volatile void* __piReg;
-extern volatile void* __cpReg;
-extern volatile void* __peReg;
-extern volatile void* __memReg;
 
 #ifndef MEM_PE_REQCOUNTH_IDX
 #define MEM_PE_REQCOUNTH_IDX 0x27

@@ -1,6 +1,6 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 225,
+ "sources": 237,
  "objects": 197,
  "units": [
   {
@@ -1506,6 +1506,22 @@
     "lib/include/revolution/types.h",
     "lib/include/utils/gc/MWCriticalSection_gc.h",
     "src/MetroTRK/gamedev/cust_connection/utils/gc/MWCriticalSection_gc.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/arc/arc.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/ARC/arc.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/arc/arc.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
@@ -3024,6 +3040,38 @@
    "objdiff": "code and data 100%"
   },
   {
+   "unit": "RVL_SDK/euart/euart.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/EUART/euart.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/euart/euart.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/exi/EXIBios.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/EXI/EXIBios.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/exi/EXIBios.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "RVL_SDK/exi/EXICommon.c",
    "repo_url": "https://github.com/SMGCommunity/Petari",
    "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
@@ -3273,6 +3321,22 @@
     "lib/include/types.h",
     "lib/include/va_list.h",
     "src/RVL_SDK/gx/GXDisplayList.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/gx/GXFifo.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/GX/GXFifo.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/gx/GXFifo.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
@@ -3706,6 +3770,22 @@
    ],
    "status": "code-only (NonMatching)",
    "objdiff": "3 functions newly 100%, 13 at 100% in span"
+  },
+  {
+   "unit": "RVL_SDK/gx/GXMisc.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/GX/GXMisc.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/gx/GXMisc.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "RVL_SDK/gx/GXPerf.c",
@@ -4764,6 +4844,22 @@
    "objdiff": "code and data 100%"
   },
   {
+   "unit": "RVL_SDK/os/OSAlloc.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/OS/OSAlloc.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSAlloc.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "RVL_SDK/os/OSAudioSystem.c",
    "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
    "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
@@ -4780,6 +4876,38 @@
    "objdiff": "code and data 100%"
   },
   {
+   "unit": "RVL_SDK/os/OSCache.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/OS/OSCache.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSCache.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSContext.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/OS/OSContext.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSContext.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "RVL_SDK/os/OSError.c",
    "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
    "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
@@ -4791,6 +4919,38 @@
    "retail_banner": null,
    "files": [
     "src/RVL_SDK/os/OSError.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSFont.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/OS/OSFont.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSFont.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSInterrupt.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/OS/OSInterrupt.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSInterrupt.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
@@ -5634,6 +5794,38 @@
     "lib/include/types.h",
     "lib/include/va_list.h",
     "src/RVL_SDK/sc/scapi.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/si/SIBios.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/SI/SIBios.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/si/SIBios.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/si/SISamplingRate.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/SI/SISamplingRate.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/si/SISamplingRate.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
@@ -14908,6 +15100,9 @@
    "radiant-dawn-decomp/lib/ogws/include/revolution/AI.h",
    "tp/libs/revolution/include/revolution/ai.h"
   ],
+  "lib/include/revolution/AI/ai_hardware.h": [
+   "wii-sports-decompilation/include/revolution/AI/ai_hardware.h"
+  ],
   "lib/include/revolution/ARALT.h": [
    "lks_decomp/lib/RVL_SDK/include/revolution/aralt.h"
   ],
@@ -15568,6 +15763,7 @@
    "marioparty8-decomp/include/revolution/GX/GXHardwareBP.h",
    "mlab-decomp/libs/RVL_SDK/include/revolution/gx/GXHardwareBP.h",
    "radiant-dawn-decomp/lib/ogws/include/revolution/GX/GXHardwareBP.h",
+   "wii-sports-decompilation/include/revolution/GX/GXHardwareBP.h",
    "wiiplay/include/revolution/GX/GXHardwareBP.h"
   ],
   "lib/include/revolution/GX/GXHardwareCP.h": [
@@ -15578,7 +15774,11 @@
    "marioparty8-decomp/include/revolution/GX/GXHardwareCP.h",
    "mlab-decomp/libs/RVL_SDK/include/revolution/gx/GXHardwareCP.h",
    "radiant-dawn-decomp/lib/ogws/include/revolution/GX/GXHardwareCP.h",
+   "wii-sports-decompilation/include/revolution/GX/GXHardwareCP.h",
    "wiiplay/include/revolution/GX/GXHardwareCP.h"
+  ],
+  "lib/include/revolution/GX/GXHardwarePE.h": [
+   "wii-sports-decompilation/include/revolution/GX/GXHardwarePE.h"
   ],
   "lib/include/revolution/GX/GXHardwareXF.h": [
    "Rhae/include/revolution/GX/GXHardwareXF.h",
@@ -16741,6 +16941,9 @@
    "lks_decomp/lib/RVL_SDK/include/revolution/si.h",
    "tp/libs/revolution/include/revolution/si.h"
   ],
+  "lib/include/revolution/SI/SIHardware.h": [
+   "wii-sports-decompilation/include/revolution/SI/SIHardware.h"
+  ],
   "lib/include/revolution/THP.h": [
    "Petari/libs/RVL_SDK/include/revolution/thp.h",
    "battalion-wars-2/include/revolution/THP.h"
@@ -16914,6 +17117,9 @@
   "lib/include/revolution/VI/vifuncs.h": [
    "Petari/libs/RVL_SDK/include/revolution/vi/vifuncs.h",
    "tp/libs/revolution/include/revolution/vi/vifuncs.h"
+  ],
+  "lib/include/revolution/VI/vihardware.h": [
+   "wii-sports-decompilation/include/revolution/VI/vihardware.h"
   ],
   "lib/include/revolution/VI/vitypes.h": [
    "Petari/libs/RVL_SDK/include/revolution/vi/vitypes.h",

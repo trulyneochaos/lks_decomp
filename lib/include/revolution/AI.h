@@ -2,6 +2,7 @@
 #define AI_H
 
 #include "revolution/types.h"
+#include "revolution/AI/ai_hardware.h"
 
 #ifdef __cplusplus
 extern "C" {

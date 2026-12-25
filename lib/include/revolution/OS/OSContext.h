@@ -396,12 +396,12 @@ void OSSetCurrentContext(OSContext* ctx);
 OSContext* OSGetCurrentContext(void);
 BOOL OSSaveContext(OSContext* ctx);
 void OSLoadContext(OSContext* ctx);
-u32 OSGetStackPointer(void);
+void* OSGetStackPointer(void);
 void OSSwitchFiber(void* func, void* stack);
 void OSSwitchFiberEx(u32 r3, u32 r4, u32 r5, u32 r6, void* func, void* stack);
 void OSClearContext(OSContext* ctx);
 void OSInitContext(OSContext* ctx, void* _srr0, void* stack);
-void OSDumpContext(OSContext* ctx);
+void OSDumpContext(const OSContext* ctx);
 void __OSContextInit(void);
 void OSFillFPUContext(OSContext* ctx);
 

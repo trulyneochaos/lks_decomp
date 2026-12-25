@@ -18,10 +18,6 @@ extern "C" {
 
 extern GXData* const __GXData;
 
-extern void* __memReg;
-extern void* __peReg;
-extern void* __cpReg;
-extern void* __piReg;
 
 // Private structs
 

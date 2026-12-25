@@ -22,7 +22,7 @@ typedef enum {
 
 
 UARTError InitializeUART(UARTBaudRate);
-UARTError WriteUARTN(const void *, unsigned long);
+UARTError WriteUARTN(const char* msg, u32 n);
 
 #ifdef __cplusplus
 }

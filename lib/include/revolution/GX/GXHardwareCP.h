@@ -21,7 +21,8 @@ extern "C" {
 /**
  * CP registers
  */
-typedef enum  {
+typedef enum {
+    GX_CP_REG_PERFSEL = 0x20,
     GX_CP_REG_MATRIXINDEXA = 0x30,
     GX_CP_REG_MATRIXINDEXB = 0x40,
     GX_CP_REG_VCD_LO = 0x50,
@@ -32,6 +33,79 @@ typedef enum  {
     GX_CP_REG_ARRAYBASE = 0xA0,
     GX_CP_REG_ARRAYSTRIDE = 0xB0,
 } GX_CP_REG;
+
+/**
+ * Memory-mapped CP registers (halfword index from __cpReg)
+ */
+typedef enum {
+    GX_CP_MMIO_STATUS = 0,
+    GX_CP_MMIO_CONTROL = 1,
+    GX_CP_MMIO_CLEAR = 2,
+    GX_CP_MMIO_PERFSEL = 3,
+    // 32-bit values, low half first
+    GX_CP_MMIO_FIFO_BASE = 16,
+    GX_CP_MMIO_FIFO_END = 18,
+    GX_CP_MMIO_FIFO_HI_WATERMARK = 20,
+    GX_CP_MMIO_FIFO_LO_WATERMARK = 22,
+    GX_CP_MMIO_FIFO_COUNT = 24,
+    GX_CP_MMIO_FIFO_WRITE_PTR = 26,
+    GX_CP_MMIO_FIFO_READ_PTR = 28,
+    GX_CP_MMIO_FIFO_BREAK_PTR = 30,
+} GX_CP_MMIO;
+
+// STATUS bits
+#define GX_CP_GET_STATUS_OVERFLOW(reg) GX_BITGET((reg), 31, 1)
+#define GX_CP_GET_STATUS_UNDERFLOW(reg) GX_BITGET((reg), 30, 1)
+#define GX_CP_GET_STATUS_READ_IDLE(reg) GX_BITGET((reg), 29, 1)
+#define GX_CP_GET_STATUS_CMD_IDLE(reg) GX_BITGET((reg), 28, 1)
+#define GX_CP_GET_STATUS_BREAKPOINT(reg) GX_BITGET((reg), 27, 1)
+
+// CONTROL bits
+#define GX_CP_GET_CONTROL_READ_ENABLE(reg) GX_BITGET((reg), 31, 1)
+#define GX_CP_SET_CONTROL_READ_ENABLE(reg, x) ((reg) = GX_BITSET((reg), 31, 1, x))
+#define GX_CP_GET_CONTROL_BREAKPOINT_ENABLE(reg) GX_BITGET((reg), 30, 1)
+#define GX_CP_SET_CONTROL_BREAKPOINT_ENABLE(reg, x) ((reg) = GX_BITSET((reg), 30, 1, x))
+#define GX_CP_GET_CONTROL_OVERFLOW_INT(reg) GX_BITGET((reg), 29, 1)
+#define GX_CP_SET_CONTROL_OVERFLOW_INT(reg, x) ((reg) = GX_BITSET((reg), 29, 1, x))
+#define GX_CP_GET_CONTROL_UNDERFLOW_INT(reg) GX_BITGET((reg), 28, 1)
+#define GX_CP_SET_CONTROL_UNDERFLOW_INT(reg, x) ((reg) = GX_BITSET((reg), 28, 1, x))
+#define GX_CP_GET_CONTROL_LINK_ENABLE(reg) GX_BITGET((reg), 27, 1)
+#define GX_CP_SET_CONTROL_LINK_ENABLE(reg, x) ((reg) = GX_BITSET((reg), 27, 1, x))
+#define GX_CP_GET_CONTROL_BREAKPOINT_INT(reg) GX_BITGET((reg), 26, 1)
+#define GX_CP_SET_CONTROL_BREAKPOINT_INT(reg, x) ((reg) = GX_BITSET((reg), 26, 1, x))
+
+// CLEAR bits
+#define GX_CP_SET_CLEAR_OVERFLOW(reg, x) ((reg) = GX_BITSET((reg), 31, 1, x))
+#define GX_CP_SET_CLEAR_UNDERFLOW(reg, x) ((reg) = GX_BITSET((reg), 30, 1, x))
+
+/**
+ * Memory-mapped processor interface registers (word index from __piReg)
+ */
+typedef enum {
+    GX_PI_MMIO_FIFO_BASE = 3,
+    GX_PI_MMIO_FIFO_END = 4,
+    GX_PI_MMIO_FIFO_WRITE_PTR = 5,
+} GX_PI_MMIO;
+
+// FIFO_WRITE_PTR: address / 32 [3:26], wrap flag [2]
+#define GX_PI_GET_FIFO_WRITE_PTR_WRAP(reg) GX_BITGET((reg), 2, 1)
+#define GX_PI_SET_FIFO_WRITE_PTR_ADDR(reg, x) ((reg) = GX_BITSET((reg), 3, 24, x))
+
+/******************************************************************************
+ * CP register 0x20 - PerfSel
+ *****************************************************************************/
+// SEL [24:27] (4) - Selected counter
+        /* start bit  */ #define GX_CP_PERFSEL_SEL_B 24
+        /* end bit    */ #define GX_CP_PERFSEL_SEL_E 27
+        /* bit size   */ #define GX_CP_PERFSEL_SEL_SZ 4
+
+        /* raw mask   */ #define GX_CP_PERFSEL_SEL_MASK (((1 << 4) - 1) << (31 - 27))
+        /* local mask */ #define GX_CP_PERFSEL_SEL_LMASK ((1 << 4) - 1)
+        /* bit shift  */ #define GX_CP_PERFSEL_SEL_SHIFT 4
+
+        /* get value  */ #define GX_CP_GET_PERFSEL_SEL(reg) GX_BITGET((reg), 24, 4)
+        /* set value  */ #define GX_CP_SET_PERFSEL_SEL(reg, x) ((reg) = GX_BITSET((reg), 24, 4, x))
+
 
 /******************************************************************************
  * CP register 0x30 - MatrixIndexA
@@ -96,6 +170,7 @@ typedef enum  {
         /* get value  */ #define GX_CP_GET_MATRIXINDEXA_POSNRM(reg) GX_BITGET((reg), 26, 6)
         /* set value  */ #define GX_CP_SET_MATRIXINDEXA_POSNRM(reg, x) ((reg) = GX_BITSET((reg), 26, 6, x))
 
+
 /******************************************************************************
  * CP register 0x40 - MatrixIndexB
  *****************************************************************************/
@@ -146,6 +221,7 @@ typedef enum  {
 
         /* get value  */ #define GX_CP_GET_MATRIXINDEXB_TEX4(reg) GX_BITGET((reg), 26, 6)
         /* set value  */ #define GX_CP_SET_MATRIXINDEXB_TEX4(reg, x) ((reg) = GX_BITSET((reg), 26, 6, x))
+
 
 /******************************************************************************
  * CP register 0x50 - VCD_Lo
@@ -306,6 +382,7 @@ typedef enum  {
         /* get value  */ #define GX_CP_GET_VCD_LO_COLORSPECULAR(reg) GX_BITGET((reg), 15, 2)
         /* set value  */ #define GX_CP_SET_VCD_LO_COLORSPECULAR(reg, x) ((reg) = GX_BITSET((reg), 15, 2, x))
 
+
 /******************************************************************************
  * CP register 0x60 - VCD_Hi
  *****************************************************************************/
@@ -404,6 +481,7 @@ typedef enum  {
 
         /* get value  */ #define GX_CP_GET_VCD_HI_TEX7COORD(reg) GX_BITGET((reg), 16, 2)
         /* set value  */ #define GX_CP_SET_VCD_HI_TEX7COORD(reg, x) ((reg) = GX_BITSET((reg), 16, 2, x))
+
 
 /******************************************************************************
  * CP register 0x70 - VAT_group0
@@ -576,6 +654,7 @@ typedef enum  {
         /* get value  */ #define GX_CP_GET_VAT_GROUP0_NORMALINDEX3(reg) GX_BITGET((reg), 0, 1)
         /* set value  */ #define GX_CP_SET_VAT_GROUP0_NORMALINDEX3(reg, x) ((reg) = GX_BITSET((reg), 0, 1, x))
 
+
 /******************************************************************************
  * CP register 0x80 - VAT_group1
  *****************************************************************************/
@@ -711,6 +790,7 @@ typedef enum  {
         /* get value  */ #define GX_CP_GET_VAT_GROUP1_TXC4_TYPE(reg) GX_BITGET((reg), 1, 3)
         /* set value  */ #define GX_CP_SET_VAT_GROUP1_TXC4_TYPE(reg, x) ((reg) = GX_BITSET((reg), 1, 3, x))
 
+
 /******************************************************************************
  * CP register 0x90 - VAT_group2
  *****************************************************************************/
@@ -834,6 +914,7 @@ typedef enum  {
         /* get value  */ #define GX_CP_GET_VAT_GROUP2_TXC7_SHIFT(reg) GX_BITGET((reg), 0, 5)
         /* set value  */ #define GX_CP_SET_VAT_GROUP2_TXC7_SHIFT(reg, x) ((reg) = GX_BITSET((reg), 0, 5, x))
 
+
 /******************************************************************************
  * CP register 0xA0 - ArrayBase
  *****************************************************************************/
@@ -848,6 +929,7 @@ typedef enum  {
 
         /* get value  */ #define GX_CP_GET_ARRAYBASE_BASE(reg) GX_BITGET((reg), 6, 26)
         /* set value  */ #define GX_CP_SET_ARRAYBASE_BASE(reg, x) ((reg) = GX_BITSET((reg), 6, 26, x))
+
 
 /******************************************************************************
  * CP register 0xB0 - ArrayStride

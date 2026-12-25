@@ -19,10 +19,10 @@ static GXFifoObj FifoObj;
 static GXData gxData;
 GXData* const __GXData = &gxData;
 
-volatile void* __piReg = NULL;
-volatile void* __cpReg = NULL;
-volatile void* __peReg = NULL;
-volatile void* __memReg = NULL;
+volatile u32* __piReg = NULL;
+volatile u16* __cpReg = NULL;
+volatile u16* __peReg = NULL;
+volatile u16* __memReg = NULL;
 
 static void EnableWriteGatherPipe(void);
 

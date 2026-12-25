@@ -21,7 +21,7 @@ typedef struct _GXData {
     union { u16 vlim; u16 vLim; };          // at 0x6
     union { u32 cpCtrlReg; u32 cpEnable; }; // at 0x8
     union { u32 cpStatReg; u32 cpStatus; }; // at 0xC
-    u32 cpClr;                              // at 0x10
+    union { u32 cpClr; u32 cpClearReg; }; // at 0x10
     union { u32 vcdLoReg; u32 vcdLo; };     // at 0x14
     union { u32 vcdHiReg; u32 vcdHi; };     // at 0x18
     u32 vatA[GX_MAX_VTXFMT];                // at 0x1C
@@ -97,7 +97,7 @@ typedef struct _GXData {
     u32 perfSel;                         // at 0x5F4
     union { GXBool dlistActive; GXBool inDispList; };   // at 0x5F8
     union { GXBool dlistSave; GXBool dlSaveContext; };  // at 0x5F9
-    union { u8 BYTE_0x5FA; GXBool abtWaitPECopy; };     // at 0x5FA
+    union { u8 BYTE_0x5FA; GXBool abtWaitPECopy; GXBool abortWait; };     // at 0x5FA
     union { u8 vatDirtyFlags; u8 dirtyVAT; };           // at 0x5FB
     union { u32 gxDirtyFlags; u32 dirtyState; };        // at 0x5FC
 } GXData;
@@ -108,6 +108,12 @@ extern GXData* const __GXData;
 #ifndef gxdt
 #define gxdt __GXData
 #endif
+
+// Memory-mapped registers
+extern volatile u32* __piReg; // Processor interface
+extern volatile u16* __cpReg; // Command processor
+extern volatile u16* __peReg; // Pixel engine
+extern volatile u16* __memReg; // Memory interface
 
 GXFifoObj* GXInit(void*, u32);
 void __GXInitGX(void);

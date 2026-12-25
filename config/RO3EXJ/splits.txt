@@ -53642,6 +53642,8 @@ RVL_SDK/os/OSAlarm.c:
 
 RVL_SDK/os/OSAlloc.c:
 	.text       start:0x80399C40 end:0x80399F48
+	.sdata      start:0x80557080 end:0x80557088
+	.sbss       start:0x80557D60 end:0x80557D70
 
 RVL_SDK/os/OSArena.c:
 	.text       start:0x80399F48 end:0x80399FDC
@@ -53652,9 +53654,11 @@ RVL_SDK/os/OSAudioSystem.c:
 
 RVL_SDK/os/OSCache.c:
 	.text       start:0x8039A490 end:0x8039AAC0
+	.data       start:0x804B2788 end:0x804B29C0
 
 RVL_SDK/os/OSContext.c:
 	.text       start:0x8039AAC0 end:0x8039B348
+	.data       start:0x804B29C0 end:0x804B2BA0
 
 RVL_SDK/os/OSError.c:
 	.text       start:0x8039B348 end:0x8039B9EC
@@ -53670,9 +53674,15 @@ RVL_SDK/os/OSFatal.c:
 
 RVL_SDK/os/OSFont.c:
 	.text       start:0x8039DC94 end:0x8039F014
+	.data       start:0x804B2F30 end:0x804B3A40
+	.sdata      start:0x805570B0 end:0x805570B8
+	.sbss       start:0x80557D90 end:0x80557DA0
+	.sdata2     start:0x8055EF28 end:0x8055EF30
 
 RVL_SDK/os/OSInterrupt.c:
 	.text       start:0x8039F014 end:0x8039F798
+	.data       start:0x804B3A40 end:0x804B3A70
+	.sbss       start:0x80557DA0 end:0x80557DB8
 
 RVL_SDK/os/OSLink.c:
 	.text       start:0x8039F798 end:0x8039F7B0
@@ -53890,6 +53900,9 @@ RVL_SDK/gx/GXInit.c:
 
 RVL_SDK/gx/GXFifo.c:
 	.text       start:0x803BE0A4 end:0x803BEA60
+	.data       start:0x804C7420 end:0x804C7450
+	.bss        start:0x8050D120 end:0x8050D168
+	.sbss       start:0x80558210 end:0x80558230
 
 RVL_SDK/gx/GXAttr.c:
 	.text       start:0x803BEA60 end:0x803BFC84
@@ -53898,6 +53911,7 @@ RVL_SDK/gx/GXAttr.c:
 
 RVL_SDK/gx/GXMisc.c:
 	.text       start:0x803BFC84 end:0x803C03F0
+	.sbss       start:0x80558230 end:0x80558248
 
 RVL_SDK/gx/GXGeometry.c:
 	.text       start:0x803C03F0 end:0x803C09CC
@@ -54249,6 +54263,10 @@ MSL_C/w_sqrt.c:
 
 RVL_SDK/exi/EXIBios.c:
 	.text       start:0x803D4F98 end:0x803D682C
+	.data       start:0x804C8728 end:0x804C8770
+	.bss        start:0x8050D4D0 end:0x8050D590
+	.sdata      start:0x80557250 end:0x80557258
+	.sbss       start:0x80558280 end:0x80558288
 
 RVL_SDK/exi/EXIUart.c:
 	.text       start:0x803D682C end:0x803D6B60
@@ -54256,12 +54274,19 @@ RVL_SDK/exi/EXIUart.c:
 
 RVL_SDK/exi/EXICommon.c:
 	.text       start:0x803D6B60 end:0x803D6CEC
+	.sdata2     start:0x8055F6E0 end:0x8055F6E8
 
 RVL_SDK/si/SIBios.c:
 	.text       start:0x803D6CEC end:0x803D7CF4
+	.data       start:0x804C8770 end:0x804C87E0
+	.bss        start:0x8050D590 end:0x8050D7B0
+	.sdata      start:0x80557258 end:0x80557260
+	.sbss       start:0x80558298 end:0x805582A8
 
 RVL_SDK/si/SISamplingRate.c:
 	.text       start:0x803D7CF4 end:0x803D7DD4
+	.data       start:0x804C87E0 end:0x804C8878
+	.sbss       start:0x805582A8 end:0x805582B0
 
 MetroTRK/debugger/embedded/MetroTRK/Portable/mainloop.c:
 	.text       start:0x803D7DD4 end:0x803D7ECC
@@ -54405,6 +54430,7 @@ RVL_SDK/mem/mem_list.c:
 
 RVL_SDK/euart/euart.c:
 	.text       start:0x803DF2BC end:0x803DF62C
+	.sbss       start:0x805582E0 end:0x805582F0
 
 RVL_SDK/fs/fs.c:
 	.text       start:0x803DF62C end:0x803E0BFC
@@ -54765,6 +54791,8 @@ RVL_SDK/wenc/wenc.c:
 
 RVL_SDK/arc/arc.c:
 	.text       start:0x8042CD28 end:0x8042D6A0
+	.data       start:0x804D1B08 end:0x804D1B78
+	.sdata      start:0x80557520 end:0x80557528
 
 RVL_SDK/thp/THPDec.c:
 	.text       start:0x8042D6A0 end:0x80430A70
