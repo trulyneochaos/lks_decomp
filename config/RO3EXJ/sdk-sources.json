@@ -13174,10 +13174,12 @@
    "mw_version": "GC/3.0a5.2",
    "retail_banner": null,
    "files": [
-    "src/RVL_SDK/ax/AXOut.c"
+    "src/RVL_SDK/ax/AXOut.c",
+    "lib/include/revolution/AX/AXOut.h"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "code 99.40%, NonMatching (__AXOutNewFrame null-compare codegen)"
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "pointer tests are implicit (cmpwi); AXRegisterExceedCallback (was RVL_SDK/wpad/WPAD.c stand-in) merged into the TU"
   },
   {
    "unit": "RVL_SDK/dvd/dvderror.c",
@@ -13224,8 +13226,9 @@
    "files": [
     "src/RVL_SDK/os/OSLaunch.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "code 100%, NonMatching: retail .data keeps strings of stripped functions absent from the reference"
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "__OSLaunchTitlevForSystem/__OSLaunchTitlelForSystem/OSLaunchManualViewer bodies (deadstripped in retail) reconstructed so their retail .data strings are emitted"
   },
   {
    "unit": "nw4r/ut/ut_ResFontBase_80455A3C.cpp",

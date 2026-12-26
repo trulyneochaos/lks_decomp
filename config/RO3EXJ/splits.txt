@@ -53676,6 +53676,9 @@ RVL_SDK/os/OSPlayTime.c:
 
 RVL_SDK/os/OSLaunch.c:
 	.text       start:0x803A5938 end:0x803A66F8
+	.data       start:0x804BFEA8 end:0x804C0098
+	.sdata      start:0x805570E8 end:0x805570F0
+	.sbss       start:0x80557E58 end:0x80557E60
 
 RVL_SDK/os/__ppc_eabi_init.c:
 	.text       start:0x803A66F8 end:0x803A67AC
@@ -53769,10 +53772,9 @@ RVL_SDK/ax/AXCL.c:
 	.sbss       start:0x805580D0 end:0x805580F0
 
 RVL_SDK/ax/AXOut.c:
-	.text       start:0x803B7024 end:0x803B7884
-
-RVL_SDK/wpad/WPAD.c:
-	.text       start:0x803B7884 end:0x803B78B8
+	.text       start:0x803B7024 end:0x803B78B8
+	.bss        start:0x804FA520 end:0x804FB320
+	.sbss       start:0x805580F0 end:0x80558130
 
 RVL_SDK/ax/AXSPB.c:
 	.text       start:0x803B78B8 end:0x803B7CDC

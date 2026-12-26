@@ -93,7 +93,7 @@ u32 __AXOutNewFrame(void) {
     __AXLocalProfile.timeProcessAuxEnd = OSGetTime();
 
     __AXLocalProfile.timeUserFrameBegin = OSGetTime();
-    if (__AXUserFrameCallback != NULL) {
+    if (__AXUserFrameCallback) {
         __AXUserFrameCallback();
     }
     __AXLocalProfile.timeUserFrameEnd = OSGetTime();
@@ -128,7 +128,7 @@ u32 __AXOutNewFrame(void) {
     __AXLocalProfile.numVoices = __AXGetNumVoices();
 
     current = __AXGetCurrentProfile();
-    if (current != NULL) {
+    if (current) {
         FUNNY_COPY(current, &__AXLocalProfile, u8, sizeof(AXPROFILE));
     }
 
@@ -361,4 +361,10 @@ s32 AXRmtAdvancePtr(s32 num) {
     }
 
     return actual;
+}
+
+void AXRegisterExceedCallback(AXExceedCallback callback) {
+    BOOL enabled = OSDisableInterrupts();
+    __AXExceedCallback = callback;
+    OSRestoreInterrupts(enabled);
 }

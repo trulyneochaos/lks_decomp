@@ -12,7 +12,7 @@ extern void fn_803BA738(void *);
 extern void fn_80080B00(void);
 extern void fn_800805B0(void);
 extern void AXRegisterCallback(void (*)(void));
-extern void fn_803B7884(void (*)(void));
+extern void AXRegisterExceedCallback(void (*)(void));
 extern float lbl_804D9400[];
 extern const float lbl_80558A8C, lbl_80558A90, lbl_80558A94, lbl_80558A98, lbl_80558A9C, lbl_80558AA0;
 extern int AXFXReverbHiInit(void *);
@@ -29,7 +29,7 @@ void fn_80080B54(void *self, void *heap)
     fn_803B5744(96, voices);
     fn_803BA738(work);
     AXRegisterCallback(fn_80080B00);
-    fn_803B7884(fn_800805B0);
+    AXRegisterExceedCallback(fn_800805B0);
     lbl_804D9400[0x150 / 4] = lbl_80558A8C;
     lbl_804D9400[0x158 / 4] = lbl_80558A90;
     lbl_804D9400[0x154 / 4] = lbl_80558A94;

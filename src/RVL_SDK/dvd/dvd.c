@@ -2373,7 +2373,7 @@ int AXRmtGetSamples(int idx, short *dst, int max);
 
 void AXRmtAdvancePtr(int n);
 
-void fn_803B7884(int enable);
+void AXRegisterExceedCallback(int enable);
 
 extern char __AXStudio[];
 void *__AXGetStudio(void);

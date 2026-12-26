@@ -5242,7 +5242,7 @@ void fn_803B782C(int n) {
     }
 }
 
-void fn_803B7884(int enable)
+void AXRegisterExceedCallback(int enable)
 {
     int level = OSDisableInterrupts();
 

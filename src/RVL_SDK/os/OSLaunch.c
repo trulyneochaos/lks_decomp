@@ -505,3 +505,15 @@ void __OSReturnToMenul(u32 LaunchCode, const char *arg0, ...) {
     LaunchCommon(0x100000002, LaunchCode, argv, FALSE);
     __OSReturnToMenuForError();
 }
+
+void __OSLaunchTitlevForSystem(ESTitleId titleId, char* const argv[]) {
+    OSReport("__OSLaunchTitlevForSystem(): only system can call this function\n");
+}
+
+void __OSLaunchTitlelForSystem(ESTitleId titleId, const char* arg0, ...) {
+    OSReport("__OSLaunchTitlelForSystem(): only system can call this function\n");
+}
+
+void OSLaunchManualViewer(const char* arg) {
+    OSReport("OSLaunchManualViewer(): You can't call this API from DVD application.  \n");
+}

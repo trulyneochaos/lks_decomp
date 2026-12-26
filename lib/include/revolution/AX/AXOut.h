@@ -18,6 +18,8 @@ typedef void (*AXOutCallback)(void);
 typedef void (*AXFrameCallback)(void);
 typedef void (*AXExceedCallback)(u32 cycles);
 
+void AXRegisterExceedCallback(AXExceedCallback callback);
+
 AXOutCallback AXRegisterCallback(AXOutCallback callback);
 
 s32 AXRmtGetSamplesLeft();
