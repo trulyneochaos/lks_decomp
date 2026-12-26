@@ -6,8 +6,8 @@ static NANDCommandBlock NandCb;
 static NANDFileInfo NandInfo;
 static DVDErrorCallback Callback;
 static u32 NextOffset;
-DVDErrorInfo __ErrorInfo __attribute__ ((aligned(32)));
-DVDErrorInfo __FirstErrorInfo __attribute__ ((aligned(32)));
+DVDErrorInfo __ErrorInfo ALIGN(32);
+DVDErrorInfo __FirstErrorInfo ALIGN(32);
 
 void cbForNandClose(s32 result, NANDCommandBlock* block) {
     if (Callback) {

@@ -12936,20 +12936,19 @@
   },
   {
    "unit": "RVL_SDK/dvd/dvdFatal.c",
-   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
-   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
-   "ref_source": "src/revolution/DVD/dvdFatal.c",
-   "ref_version": "RSPE01_01",
-   "ref_build": "wii-sports-RSPE01_01",
+   "repo_url": "https://github.com/YggdrasziI/mlab-decomp",
+   "commit": "81abeaa617c5d6f876f4ae6e5a7678f3df94351c",
+   "ref_source": "src/RVL_SDK/dvd/dvdFatal.c",
+   "ref_version": "RM7E4F",
+   "ref_build": "mlab-decomp-RM7E4F",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5.2",
    "retail_banner": null,
    "files": [
-    "src/RVL_SDK/dvd/dvdFatal.c",
-    "lib/include/revolution/SC.h"
+    "src/RVL_SDK/dvd/dvdFatal.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "fuzzy 78.79% -> 81.51%, data 100%"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "RVL_SDK/os/OSFatal.c",
@@ -13179,19 +13178,20 @@
   },
   {
    "unit": "RVL_SDK/dvd/dvderror.c",
-   "repo_url": "https://github.com/SMGCommunity/Petari",
-   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "repo_url": "https://github.com/YggdrasziI/mlab-decomp",
+   "commit": "81abeaa617c5d6f876f4ae6e5a7678f3df94351c",
    "ref_source": "src/RVL_SDK/dvd/dvderror.c",
-   "ref_version": "RMGK01",
-   "ref_build": "Petari-RMGK01",
+   "ref_version": "RM7E4F",
+   "ref_build": "mlab-decomp-RM7E4F",
    "license": "CC0-1.0",
-   "mw_version": "GC/3.0a3",
+   "mw_version": "GC/3.0a5.2",
    "retail_banner": null,
    "files": [
-    "src/RVL_SDK/dvd/dvderror.c"
+    "src/RVL_SDK/dvd/dvderror.c",
+    "lib/include/revolution/NAND/nand.h"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "code 99.97%, NonMatching (NAND statics offset 0x8c vs 0x90)"
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   },
   {
    "unit": "nw4r/math/math_triangular.cpp",
