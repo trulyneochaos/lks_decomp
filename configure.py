@@ -13714,7 +13714,7 @@ config.libs = [
             Object(Matching, "nw4r/g3d/text_80320420.cpp"),
             Object(NonMatching, "nw4r/g3d/text_803204A8.cpp"),
             Object(Matching, "nw4r/g3d/text_803204D8.cpp"),
-            Object(NonMatching, "nw4r/g3d/text_803204E4.cpp"),
+            Object(Matching, "nw4r/g3d/text_803204E4.cpp"),
             Object(Matching, "nw4r/g3d/text_80320514.cpp"),
             Object(NonMatching, "nw4r/g3d/text_80320520.cpp"),
             Object(NonMatching, "nw4r/g3d/g3d_scnroot_803207DC.cpp"),
