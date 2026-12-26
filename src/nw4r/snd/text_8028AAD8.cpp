@@ -5,7 +5,7 @@ void Panic(const char* file, int line, const char* msg, ...);
 }}
 
 extern "C" {
-void* fn_80298B38(int, int, void*);
+void* GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(int, int, void*);
 extern char lbl_80556538;
 extern char lbl_80556540;
 extern char lbl_80556530;
@@ -46,7 +46,7 @@ extern "C" int fn_8028AAD8(int a, unsigned int idx, unsigned char* out)
     if (*(unsigned char*)(s + 1) != 0) {
         nw4r::db::Panic((const char*)&lbl_80556538, 0x88, lbl_804A9D68);
     }
-    res = (char*)fn_80298B38(*(unsigned char*)s, *(int*)(s + 4), (void*)s);
+    res = (char*)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(*(unsigned char*)s, *(int*)(s + 4), (void*)s);
     if (res == 0) {
         return 0;
     }
@@ -59,7 +59,7 @@ extern "C" int fn_8028AAD8(int a, unsigned int idx, unsigned char* out)
         if (*(unsigned char*)(res + 5) != 0) {
             nw4r::db::Panic((const char*)&lbl_80556540, 0x88, lbl_804A9D90);
         }
-        p = (char*)fn_80298B38(*(unsigned char*)(res + 4), *(int*)(res + 8), (void*)s);
+        p = (char*)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(*(unsigned char*)(res + 4), *(int*)(res + 8), (void*)s);
     } else {
         res += idx * 8;
         p = *(char**)(res + 8) + *(int*)(a + 0x28);
@@ -71,7 +71,7 @@ extern "C" int fn_8028AAD8(int a, unsigned int idx, unsigned char* out)
     if (*(unsigned char*)(p + 0xd) != 0) {
         nw4r::db::Panic((const char*)&lbl_80556530, 0x88, lbl_804A9D40);
     }
-    d = (char*)fn_80298B38(*(unsigned char*)(p + 0xc), *(int*)(p + 0x10), (void*)s);
+    d = (char*)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(*(unsigned char*)(p + 0xc), *(int*)(p + 0x10), (void*)s);
     if (d != 0) {
         ret = 1;
         *(unsigned int*)out = *(unsigned int*)d;

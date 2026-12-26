@@ -2,7 +2,7 @@
 
 extern "C" {
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern int fn_80298B38(int, int, int);
+extern int GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(int, int, int);
 extern char lbl_805565F0[1];
 extern const char lbl_804AAB48[];
 }
@@ -46,7 +46,7 @@ namespace nw4r { namespace snd { namespace detail {
 
 static inline int GetDataRefAddress0(const WaveArchiveReader::DataRef &ref,
                                      const void *baseAddress) {
-    return fn_80298B38(ref.refType, ref.value, (int)baseAddress);
+    return GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(ref.refType, ref.value, (int)baseAddress);
 }
 
 int WaveArchiveReader::GetWaveFile(int index) const {

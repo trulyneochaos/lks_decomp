@@ -9,7 +9,7 @@ extern char* lbl_80556538;
 extern char* lbl_80556540;
 extern const char lbl_804A9D68[];
 extern const char lbl_804A9D90[];
-int fn_80298B38(int, int, int);
+int GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(int, int, int);
 }
 
 typedef struct {
@@ -35,7 +35,7 @@ extern "C" int fn_8028A96C(int self, unsigned int index, int* out)
     if (hdr->b1 != 0) {
         nw4r::db::Panic(lbl_80556538, 0x88, lbl_804A9D68);
     }
-    res = fn_80298B38(hdr->b0, hdr->size, (int)hdr);
+    res = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(hdr->b0, hdr->size, (int)hdr);
     if (res == 0) {
         return 0;
     }
@@ -49,7 +49,7 @@ extern "C" int fn_8028A96C(int self, unsigned int index, int* out)
         if (q[5] != 0) {
             nw4r::db::Panic(lbl_80556540, 0x88, lbl_804A9D90);
         }
-        v = fn_80298B38(q[4], *(int*)(q + 8), *(int*)(self + 0x28));
+        v = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(q[4], *(int*)(q + 8), *(int*)(self + 0x28));
     }
     p = (int*)(v + *(int*)(self + 0x28));
     if (p == 0) {

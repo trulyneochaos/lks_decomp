@@ -42609,14 +42609,13 @@ nw4r/snd/snd_TaskThread.cpp:
 	.rodata     start:0x8047EB58 end:0x8047EC30
 
 nw4r/snd/snd_Util.cpp:
-	extab       start:0x80024448 end:0x80024468
-	extabindex  start:0x800438E4 end:0x80043914
-	.text       start:0x80298700 end:0x80298B38
-
-nw4r/snd/text_80298B38.cpp:
-	extab       start:0x80024468 end:0x80024470
-	extabindex  start:0x80043914 end:0x80043920
-	.text       start:0x80298B38 end:0x80298B90
+	extab       start:0x80024448 end:0x80024470
+	extabindex  start:0x800438E4 end:0x80043920
+	.text       start:0x80298700 end:0x80298B90
+	.rodata     start:0x8047EC30 end:0x804810A8
+	.data       start:0x804AA970 end:0x804AA980
+	.sdata      start:0x805565E0 end:0x805565E8
+	.sdata2     start:0x8055D138 end:0x8055D180
 
 nw4r/snd/snd_Voice.cpp:
 	extab       start:0x80024470 end:0x800245B4

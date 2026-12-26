@@ -16,7 +16,7 @@ extern char lbl_80556598;
 extern char lbl_805565A0;
 extern char lbl_805565B0;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
-extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
+extern unsigned char *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(unsigned char a, unsigned int b, void *c);
 extern void *memcpy(void *dst, const void *src, unsigned int n);
 #pragma pop
 
@@ -26,7 +26,7 @@ extern char lbl_8047E110[];
 extern char lbl_804AA648[];
 extern char lbl_805565B8;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
-extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
+extern unsigned char *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(unsigned char a, unsigned int b, void *c);
 extern int fn_80293054(void **self, void *buffer, unsigned int size);
 #ifdef __MWERKS__
 #pragma cplusplus on
@@ -84,7 +84,7 @@ extern char lbl_8047E110[];
 extern char lbl_804AA620[];
 extern char lbl_805565B0;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
-extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
+extern unsigned char *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(unsigned char a, unsigned int b, void *c);
 
 extern char lbl_804AA648[];
 extern char lbl_805565B8;
@@ -104,7 +104,7 @@ int fn_80292AE8(void *self, void *out)
     if (q[1] != 0)
         ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B8, 0x88, lbl_804AA648);
 
-    info = fn_80298B38(q[0], *(unsigned int *)(q + 4), q);
+    info = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(q[0], *(unsigned int *)(q + 4), q);
     v = *(unsigned short *)(info + 6);
     if ((v & 0x1f) != 0)
         ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0xc0, lbl_8047E110 + 0x171, v);
@@ -164,7 +164,7 @@ void fn_80292CDC(void *p, void *out)
     if (hdr[0x11] != 0)
         ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B0, 0x88, lbl_804AA620);
 
-    info = fn_80298B38(hdr[0x10], *(unsigned int *)(hdr + 0x14), ref);
+    info = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(hdr[0x10], *(unsigned int *)(hdr + 0x14), ref);
     if (*(int *)0 == 0) { }
     if (*(int *)0 != 0) { }
     if (0) { }
@@ -237,7 +237,7 @@ int fn_80293054(void **self, void *buffer, unsigned int size)
     info = (unsigned char *)self[2] + 8;
     if (info[1] != 0)
         ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B8, 0x88, lbl_804AA648);
-    hdr = fn_80298B38(info[0], *(unsigned int *)(info + 4), info);
+    hdr = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(info[0], *(unsigned int *)(info + 4), info);
     if ((*(unsigned int *)(hdr + 0x18) & 0x1f) != 0)
         ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(lbl_8047E110, 0x71, lbl_8047E110 + 0x119);
     return 1;
@@ -259,7 +259,7 @@ unsigned char fn_802933C8(unsigned char *self)
     if (data[0x11] != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_805565B0, 0x88, lbl_804AA620);
 
-    return *fn_80298B38(data[0x10], *(unsigned int *)(data + 0x14), q);
+    return *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(data[0x10], *(unsigned int *)(data + 0x14), q);
 }
 #pragma pop
 
@@ -269,7 +269,7 @@ extern char lbl_8047E110[];
 extern char lbl_804AA5F8[];
 extern char lbl_805565A8;
 extern void Panic__Q24nw4r2dbFPCciPCce(char *file, int line, char *msg);
-extern unsigned char *fn_80298B38(unsigned char a, unsigned int b, void *c);
+extern unsigned char *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(unsigned char a, unsigned int b, void *c);
 unsigned char fn_80293468(unsigned char *self)
 {
     unsigned char *data;
@@ -286,7 +286,7 @@ unsigned char fn_80293468(unsigned char *self)
     if (data[0x19] != 0)
         Panic__Q24nw4r2dbFPCciPCce(&lbl_805565A8, 0x88, lbl_804AA5F8);
 
-    return *fn_80298B38(data[0x18], *(unsigned int *)(data + 0x1c), q);
+    return *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(data[0x18], *(unsigned int *)(data + 0x1c), q);
 }
 #pragma pop
 
@@ -366,12 +366,12 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
     hdr = *(unsigned char **)(self + 8) + 8;
     if (hdr[1] != 0)
         ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565B8, 0x88, lbl_804AA648);
-    info = fn_80298B38(hdr[0], *(unsigned int *)(hdr + 4), hdr);
+    info = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(hdr[0], *(unsigned int *)(hdr + 4), hdr);
     if (info[0] == 2) {
         hdr = *(unsigned char **)(self + 8) + 8;
         if (hdr[0x11] != 0)
             ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_805565A8, 0x88, lbl_804AA5F8);
-        info = fn_80298B38(hdr[0x10], *(unsigned int *)(hdr + 0x14), hdr);
+        info = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(hdr[0x10], *(unsigned int *)(hdr + 0x14), hdr);
         if (idx < info[0]) {
             blk = (StrmBlk *)info;
             ref = (StrmBlkRef *)((unsigned char *)blk + (idx << 3));
@@ -379,7 +379,7 @@ int fn_80293580(unsigned char *self, unsigned short *in, unsigned short *out, in
                 ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_80556588, 0x88, lbl_804AA558);
             if (ref->dataType != 0)
                 ((void (*)(char *, int, char *, ...))Panic__Q24nw4r2dbFPCciPCce)(&lbl_80556590, 0x88, lbl_804AA580);
-            info = (unsigned char *)fn_80298B38(ref->dataType, ref->dataOffset,
+            info = (unsigned char *)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(ref->dataType, ref->dataOffset,
                                                  *(unsigned char **)(self + 8) + 8);
             {
                 unsigned short *p = (unsigned short *)info;

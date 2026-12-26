@@ -18,7 +18,7 @@ extern char lbl_80556610[];
 extern char lbl_80556618[];
 extern float lbl_8055D1B8;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern char *fn_80298B38(int mode, char *base, int offset);
+extern char *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(int mode, char *base, int offset);
 int fn_8029D640(char *self, DataValue *out, int i)
 {
     char *tbl = *(char **)self;
@@ -30,11 +30,11 @@ int fn_8029D640(char *self, DataValue *out, int i)
     if (p[0xd]) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80556610, 0x88, lbl_804AAC48, 0);
     }
-    q = fn_80298B38(p[0xc], *(char **)(p + 0x10), offset);
+    q = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(p[0xc], *(char **)(p + 0x10), offset);
     if (q[1]) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80556618, 0x88, lbl_804AAC70, 0);
     }
-    q = fn_80298B38(q[0], *(char **)(q + 4), offset);
+    q = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(q[0], *(char **)(q + 4), offset);
     if (*(unsigned short *)(tbl + 6) >= 0x102) {
         out->value = *(float *)q;
         out->dataType = q[4];

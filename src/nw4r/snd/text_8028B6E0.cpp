@@ -3,7 +3,7 @@
 
 extern "C" {
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void *fn_80298B38(int, int, void *);
+void *GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(int, int, void *);
 extern char lbl_80556538;
 extern char lbl_80556540;
 extern char lbl_804A9D68[];
@@ -20,7 +20,7 @@ unsigned int *fn_8028B6E0(int a, unsigned int idx)
     if (*(unsigned char *)((s = *(int *)(a + 0x28)) + 1) != 0) {
         Panic__Q24nw4r2dbFPCciPCce(&lbl_80556538, 0x88, lbl_804A9D68);
     }
-    res = fn_80298B38(*(unsigned char *)s, *(int *)(s + 4), (void *)s);
+    res = GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(*(unsigned char *)s, *(int *)(s + 4), (void *)s);
     if (res == 0) {
         return 0;
     }
@@ -33,7 +33,7 @@ unsigned int *fn_8028B6E0(int a, unsigned int idx)
         if (*(unsigned char *)((char *)res + off + 5) != 0) {
             Panic__Q24nw4r2dbFPCciPCce(&lbl_80556540, 0x88, lbl_804A9D90);
         }
-        v = (int)fn_80298B38(*(unsigned char *)((char *)res + off + 4),
+        v = (int)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(*(unsigned char *)((char *)res + off + 4),
                              *(int *)((char *)res + off + 8), (void *)s);
     } else {
         int t;

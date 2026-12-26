@@ -7,7 +7,7 @@ void Panic(const char* file, int line, const char* msg, ...);
 extern "C" {
 int fn_8028A814(void);
 int fn_8028BE20(int, int, void*);
-void* fn_80298B38(unsigned char, unsigned int, unsigned int);
+void* GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(unsigned char, unsigned int, unsigned int);
 extern char lbl_804A9B38[];
 extern const char lbl_805564C8[8];
 }
@@ -37,7 +37,7 @@ extern "C" int fn_8028AE88(int self, int a2, Out8028AE88* out)
     if (fmt[1] != 3) {
         nw4r::db::Panic(lbl_805564C8, 0x8b, lbl_804A9B38);
     }
-    res = (unsigned int*)fn_80298B38(fmt[0], *(unsigned int*)(fmt + 4), tmp);
+    res = (unsigned int*)GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(fmt[0], *(unsigned int*)(fmt + 4), tmp);
     if (!res) {
         return 0;
     }
