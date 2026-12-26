@@ -74,6 +74,11 @@ typedef struct _GXTexObjImpl {
     u8 flags;       // at 0x1F
 } GXTexObjImpl;
 
+#ifdef DECOMP_WS_SPORTS
+#define GX_TEXOBJ_MIPMAP (1 << 0)
+#define GX_TEXOBJ_NO_TLUT (1 << 1)
+#endif
+
 typedef struct _GXTlutObjImpl {
     u32 tlut;       // at 0x0
     u32 loadTlut0;  // at 0x4

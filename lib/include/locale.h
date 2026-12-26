@@ -3,7 +3,11 @@
 
 #include "ansi_params.h"
 #include "size_t.h"
+#ifdef DECOMP_WS_SPORTS
+#include "wchar_t.h"
+#else
 #include "wchar_io.h"
+#endif
 
 typedef int (*__decode_mbyte)(wchar_t*, const char*, __std(size_t));
 typedef int (*__encode_mbyte)(char*, wchar_t);

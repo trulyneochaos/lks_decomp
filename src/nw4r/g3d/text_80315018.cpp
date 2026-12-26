@@ -1,6 +1,10 @@
-// text_80315018.cpp: native C++.
+#define DECOMP_WS_SPORTS 1
+#include <nw4r/g3d.h>
 
-extern "C" int* fn_80315018(int* arg0, int arg1) {
-    *arg0 = arg1;
-    return arg0;
-}
+namespace nw4r {
+namespace g3d {
+
+Fog::Fog(FogData* pData) : ResCommon(pData) {}
+
+} // namespace g3d
+} // namespace nw4r

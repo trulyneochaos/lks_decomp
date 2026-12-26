@@ -17,6 +17,17 @@ extern "C" {
 #endif
 #endif
 
+#ifdef DECOMP_WS_SPORTS
+#ifndef NAN
+#define NAN (*(float*)&__float_nan)
+#endif
+#ifndef HUGE_VALF
+#define HUGE_VALF (*(float*)&__float_huge)
+#endif
+#ifndef HUGE_VAL
+#define HUGE_VAL (*(float*)&__double_huge)
+#endif
+#else
 #ifndef NAN
 #define NAN (*(float*)&__float_nan);
 #endif
@@ -25,6 +36,7 @@ extern "C" {
 #endif
 #ifndef HUGE_VAL
 #define HUGE_VAL (*(float*)&__double_huge);
+#endif
 #endif
 
 #ifndef FP_NAN

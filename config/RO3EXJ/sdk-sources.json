@@ -1,6 +1,6 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 244,
+ "sources": 248,
  "objects": 197,
  "units": [
   {
@@ -12933,6 +12933,79 @@
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/dvd/dvdFatal.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/DVD/dvdFatal.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/dvd/dvdFatal.c",
+    "lib/include/revolution/SC.h"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "fuzzy 78.79% -> 81.51%, data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSFatal.c",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/revolution/OS/OSFatal.c",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSFatal.c",
+    "lib/include/revolution/GX/GXInternal.h",
+    "lib/include/revolution/VI/vitypes.h"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "fuzzy 8.06% -> 88.85%, data 100%"
+  },
+  {
+   "unit": "nw4r/g3d/text_80315018.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/g3d/g3d_fog.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/g3d/text_80315018.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "nw4r/ut/ut_CharWriter.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/ut/ut_CharWriter.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/ut/ut_CharWriter.cpp",
+    "lib/include/internal/float.h",
+    "lib/include/internal/printf.h",
+    "lib/include/internal/scanf.h",
+    "lib/include/math.h",
+    "lib/include/stdio.h",
+    "lib/include/revolution/GX/GXInternal.h"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "fuzzy 10.60% -> 47.25%, data 100%"
   }
  ],
  "header_repositories": {

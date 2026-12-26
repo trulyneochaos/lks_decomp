@@ -9,6 +9,11 @@
 extern "C" {
 #endif
 
+#ifdef DECOMP_WS_SPORTS
+#ifndef SC_PRDINFO_SIZE
+#define SC_PRDINFO_SIZE 0x100
+#endif
+#endif
 #ifndef SC_MAX_DEV_ENTRY_FOR_STD
 #define SC_MAX_DEV_ENTRY_FOR_STD 10
 #endif
@@ -187,6 +192,36 @@ s32 SCReloadConfFileAsync(u8*, u32, SCReloadConfFileCallback);
 #endif
 #ifndef SC_LANG_KOREAN
 #define SC_LANG_KOREAN 9u
+#endif
+
+#ifdef DECOMP_WS_SPORTS
+/* Wii Sports / older SDK spellings of the same language and product-area values. */
+#ifndef SC_LANG_JP
+#define SC_LANG_JP 0
+#define SC_LANG_EN 1
+#define SC_LANG_DE 2
+#define SC_LANG_FR 3
+#define SC_LANG_SP 4
+#define SC_LANG_IT 5
+#define SC_LANG_NL 6
+#define SC_LANG_ZH_S 7
+#define SC_LANG_ZH_T 8
+#define SC_LANG_KR 9
+#endif
+
+#ifndef SC_AREA_JPN
+#define SC_AREA_JPN 0
+#define SC_AREA_USA 1
+#define SC_AREA_EUR 2
+#define SC_AREA_AUS 3
+#define SC_AREA_BRA 4
+#define SC_AREA_TWN 5
+#define SC_AREA_KOR 6
+#define SC_AREA_HKG 7
+#define SC_AREA_ASI 8
+#define SC_AREA_LTN 9
+#define SC_AREA_SAF 10
+#endif
 #endif
 
 u8 SCGetLanguage(void);

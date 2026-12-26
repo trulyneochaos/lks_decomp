@@ -5,4 +5,10 @@
 #include <internal/printf.h>
 #include <internal/scanf.h>
 #include <internal/wchar_io.h>
+
+#ifdef DECOMP_WS_SPORTS
+#ifndef EOF
+#define EOF (-1)
+#endif
+#endif
 #endif

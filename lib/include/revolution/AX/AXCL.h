@@ -11,6 +11,23 @@ extern "C" {
 #define AX_MAX_VOLUME 32768
 #endif
 
+#ifdef DECOMP_WS_SPORTS
+#ifndef AX_CL_MAX_CMD
+#define AX_CL_MAX_CMD 64
+#endif
+#ifndef AX_CL_SIZE
+#define AX_CL_SIZE (AX_CL_MAX_CMD * sizeof(u16))
+#endif
+
+extern u32 __AXClMode;
+
+u32 __AXGetCommandListCycles(void);
+void* __AXGetCommandListAddress(void);
+void __AXWriteToCommandList(u16 cmd);
+void __AXNextFrame(void* surround, void* lr, void* rmt);
+void __AXClInit(void);
+#endif
+
 typedef enum  {
     AX_OUTPUT_STEREO ,
     AX_OUTPUT_SURROUND ,

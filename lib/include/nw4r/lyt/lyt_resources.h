@@ -343,5 +343,16 @@ namespace nw4r {
                 u16 pad;
             };
         };  // NAMESPACE res
+
+#ifdef DECOMP_WS_SPORTS
+        class ResourceAccessor;
+
+        struct ResBlockSet {
+            const res::TextureList* pTextureList;
+            const res::FontList* pFontList;
+            const res::MaterialList* pMaterialList;
+            ResourceAccessor* pResAccessor;
+        };
+#endif
     };  // NAMESPACE lyt
 };  // NAMESPACE nw4r

@@ -13653,7 +13653,7 @@ config.libs = [
             Object(NonMatching, "nw4r/g3d/g3d_draw.cpp"),
             Object(NonMatching, "nw4r/g3d/text_803143C0.cpp"),
             Object(NonMatching, "nw4r/g3d/text_80314BE0.cpp"),
-            Object(NonMatching, "nw4r/g3d/text_80315018.cpp"),
+            Object(Matching, "nw4r/g3d/text_80315018.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_2),
             Object(Matching, "nw4r/g3d/text_80315020.cpp", cflags=[*cflags_base, "-ipa file"]),
             Object(NonMatching, "nw4r/g3d/text_803152E0.cpp"),
             Object(Matching, "nw4r/g3d/text_803153F4.cpp"),

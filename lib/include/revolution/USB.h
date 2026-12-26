@@ -2,6 +2,7 @@
 #define USB_H
 
 #include "revolution.h"
+#include "private/iostypes.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,16 +44,17 @@ typedef struct IsoTransfer {
 } IsoTransfer;
 
 typedef void (*USBCallbackFunc)(IOSError err, void* cbArg);
+typedef void (*USBCallback)(IPCResult result, void* cbArg);
 typedef void (*USBIsoCallbackFunc)(IOSError err, IsoTransfer* xfer, void* cbArg);
 
-IOSError IUSB_ReadIntrMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
-IOSError IUSB_WriteCtrlMsgAsync(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
-IOSError IUSB_WriteBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
-IOSError IUSB_OpenDeviceIds(const char* did, u16 vid, u16 pid, IOSFd* fd);
-IOSError IUSB_ReadBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
-IOSError IUSB_OpenLib(void);
-IOSError IUSB_CloseDeviceAsync(IOSFd fd, USBCallbackFunc cb, void* cbArg);
-IOSError IUSB_CloseLib(void);
+IPCResult IUSB_ReadIntrMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer, USBCallback callback, void* callbackArg);
+IPCResult IUSB_WriteCtrlMsgAsync(s32 fd, u8 requestType, u32 request, u16 value, u16 index, u16 length, void* buffer, USBCallback callback, void* callbackArg);
+IPCResult IUSB_WriteBlkMsgAsync(s32 fd, u32 endpoint, u32 length, const void* buffer, USBCallback callback, void* callbackArg);
+IPCResult IUSB_OpenDeviceIds(const char* interface, u16 vid, u16 pid, IPCResult* resultOut);
+IPCResult IUSB_ReadBlkMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer, USBCallback callback, void* callbackArg);
+IPCResult IUSB_OpenLib(void);
+IPCResult IUSB_CloseDeviceAsync(s32 fd, USBCallback callback, void* callbackArg);
+IPCResult IUSB_CloseLib(void);
 
 #ifdef __cplusplus
 }

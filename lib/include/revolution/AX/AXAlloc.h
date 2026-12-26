@@ -20,6 +20,9 @@ extern "C" {
 void AXFreeVoice(AXVPB* p);
 AXVPB* AXAcquireVoice(u32 priority, AXVoiceCallback callback, u32 userContext);
 void AXSetVoicePriority(AXVPB* p, u32 priority);
+#ifdef DECOMP_WS_SPORTS
+AXVPB* __AXGetStackHead(u32 priority);
+#endif
 
 #ifdef __cplusplus
 }
