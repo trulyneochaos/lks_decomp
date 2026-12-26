@@ -14,7 +14,39 @@ struct PlayerParamSet {
         Init();
     }
 
-    void Init();
+    void Init() {
+        volume = 1.0f;
+        pitch = 1.0f;
+        pan = 0.0f;
+        surroundPan = 0.0f;
+        lpfFreq = 0.0f;
+        remoteFilter = 0;
+        outputLineFlag = OUTPUT_LINE_MAIN;
+        mainOutVolume = 1.0f;
+        mainSend = 0.0f;
+        panMode = PAN_MODE_DUAL;
+        panCurve = PAN_CURVE_SQRT;
+
+        for (int i = 0; i < AUX_BUS_NUM; i++) {
+            fxSend[i] = 0.0f;
+        }
+
+        for (int i = 0; i < 4; i++) {
+            remoteOutVolume[i] = 1.0f;
+            remoteSend[i] = 0.0f;
+            remoteFxSend[i] = 0.0f;
+        }
+
+        for (int i = 0; i < 4; i++) {
+            VoiceOutParam* param = &voiceOutParam[i];
+            param->volume = 1.0f;
+            param->pitch = 1.0f;
+            param->pan = 0.0f;
+            param->surroundPan = 0.0f;
+            param->fxSend = 0.0f;
+            param->lpf = 0.0f;
+        }
+    }
 
   public:
     f32 volume;      // size 0x04, offset 0x00
@@ -55,9 +87,11 @@ class BasicPlayer {
     virtual bool IsPause() const = 0;
 
     void InitParam();
-    void SetRemoteOutVolume(int remote, f32 volume);
-    f32 GetRemoteOutVolume(int remote) const;
+    void SetRemoteOutVolume(int remoteIndex, f32 volume);
+    f32 GetRemoteOutVolume(int remoteIndex) const;
+    void SetRemoteSend(int remoteIndex, f32 send);
     f32 GetRemoteSend(int remoteIndex) const;
+    void SetRemoteFxSend(int remoteIndex, f32 send);
     f32 GetRemoteFxSend(int remoteIndex) const;
 
     f32 GetVolume() const {

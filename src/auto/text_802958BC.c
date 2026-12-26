@@ -12,10 +12,10 @@ typedef struct {
     float f34;
 } Arg;
 
-extern void fn_8027989C();
-extern void fn_802799B0();
-extern void fn_80279A34();
-extern void fn_80279AB8();
+extern void GetFxSend__Q44nw4r3snd6detail11BasicPlayerCFQ34nw4r3snd6AuxBus();
+extern void GetRemoteOutVolume__Q44nw4r3snd6detail11BasicPlayerCFi();
+extern void GetRemoteSend__Q44nw4r3snd6detail11BasicPlayerCFi();
+extern void GetRemoteFxSend__Q44nw4r3snd6detail11BasicPlayerCFi();
 extern void fn_80299DD8();
 extern void fn_80299EC0();
 extern void fn_80299F20();
@@ -95,17 +95,17 @@ void fn_802958BC(char* self, Arg* arg)
     f28 = f25;
     for (i = 0; i < 3; i++) {
         v4[i] = f28;
-        fn_8027989C(self, i);
+        GetFxSend__Q44nw4r3snd6detail11BasicPlayerCFQ34nw4r3snd6AuxBus(self, i);
         v4[i] += *(float*)(v4 + i);
     }
     f28 = lbl_8055D100;
     for (i = 0; i < 4; i++) {
         v1[i] = f28;
-        fn_802799B0(self, i);
+        GetRemoteOutVolume__Q44nw4r3snd6detail11BasicPlayerCFi(self, i);
         v2[i] = f28;
-        fn_80279A34(self, i);
+        GetRemoteSend__Q44nw4r3snd6detail11BasicPlayerCFi(self, i);
         v3[i] = f28;
-        fn_80279AB8(self, i);
+        GetRemoteFxSend__Q44nw4r3snd6detail11BasicPlayerCFi(self, i);
         v1[i] += *(float*)(v1 + i);
         v2[i] += *(float*)(v2 + i);
         v3[i] += *(float*)(v3 + i);
