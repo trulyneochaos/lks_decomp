@@ -15,6 +15,8 @@ typedef s32 IOSInterfaceId;
 typedef u32 IOSTime;
 typedef u32 IOSEvent;
 
+typedef IOSError (*IOSIpcCb)(IOSError, void*);
+
 typedef u8 IOSCName[64];
 typedef u8 IOSCSigDummy[60];
 typedef u8 IOSCHash[20];

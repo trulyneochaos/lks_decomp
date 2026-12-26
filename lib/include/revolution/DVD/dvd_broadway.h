@@ -1,9 +1,30 @@
 #ifndef RVL_SDK_DVD_BROADWAY_H
 #define RVL_SDK_DVD_BROADWAY_H
 #include <types.h>
+#include <revolution/esp.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+typedef struct DVDGamePartition {
+    ESTicket ticket;        // at 0x0
+    u32 tmdSize;            // at 0x2A4
+    ESTitleMeta* tmd;       // at 0x2A8
+    u32 certBlobSize;       // at 0x2AC
+    void* certBlob;         // at 0x2B0
+    u8* h3Hashes;           // at 0x2B4
+    u8* encryptedArea;      // at 0x2B8
+} DVDGamePartition;
+
+typedef struct DVDPartitionInfo {
+    DVDGamePartition* gamePartition; // at 0x0
+    u32 type;                        // at 0x4
+} DVDPartitionInfo;
+
+typedef struct DVDGameTOC {
+    u32 numGamePartitions;            // at 0x0
+    DVDPartitionInfo* partitionInfos; // at 0x4
+} DVDGameTOC;
 
 #ifndef DVD_LOW_OFFSET
 #define DVD_LOW_OFFSET(x) ((x) >> 2)
@@ -15,8 +36,6 @@ extern "C" {
 // Forward declarations
 typedef struct DVDDiskID DVDDiskID;
 typedef struct DVDDriveInfo DVDDriveInfo;
-typedef struct ESPTicket ESPTicket;
-typedef struct ESPTmd ESPTmd;
 typedef struct OSAlarm OSAlarm;
 
 typedef enum  {
@@ -85,9 +104,16 @@ typedef void (*DVDLowCallback)(u32 intType);
 
 BOOL DVDLowInit(void);
 BOOL DVDLowReadDiskID(DVDDiskID* out, DVDLowCallback callback);
-BOOL DVDLowOpenPartition(u32 offset, const ESPTicket* ticket, u32 certsSize,
-                         const void* certs, ESPTmd* tmd,
+BOOL DVDLowOpenPartition(u32 offset, const ESTicket* ticket, u32 certsSize,
+                         const void* certs, ESTitleMeta* tmd,
                          DVDLowCallback callback);
+BOOL DVDLowOpenPartitionWithTmdAndTicket(u32 offset, const ESTicket* ticket, u32 numTmdBytes,
+                                         const ESTitleMeta* tmd, u32 numCertBytes,
+                                         const u8* certificates, DVDLowCallback callback);
+BOOL DVDLowOpenPartitionWithTmdAndTicketView(u32 offset, const ESTicketView* ticketView,
+                                             u32 numTmdBytes, const ESTitleMeta* tmd,
+                                             u32 numCertBytes, const u8* certificates,
+                                             DVDLowCallback callback);
 BOOL DVDLowClosePartition(DVDLowCallback callback);
 BOOL DVDLowUnencryptedRead(void* dst, u32 size, u32 offset,
                            DVDLowCallback callback);

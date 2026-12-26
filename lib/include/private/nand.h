@@ -76,10 +76,6 @@ s32 NANDSecretGetUserUsage(u32* usedUserBlocks, u32* usedUserINodes);
 
 /* Logging */
 
-typedef void (*NANDLoggingCallback)(BOOL);
-
-BOOL NANDLoggingPrepareFile(u8* workBuf);
-BOOL NANDLoggingAddMessageAsync(NANDLoggingCallback callback, const char* format, ...);
 
 /* !! Only for use by the NAND library !! */
 

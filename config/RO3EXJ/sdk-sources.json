@@ -1,7 +1,7 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 262,
- "objects": 211,
+ "sources": 267,
+ "objects": 216,
  "units": [
   {
    "unit": "MSL_C/FILE_POS.c",
@@ -13242,6 +13242,86 @@
     "lib/include/nw4r/ut/ut_ResFontBase.h",
     "lib/include/nw4r/ut/ut_Font.h",
     "lib/include/nw4r/ut/ut_RomFont.h"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/ipc/ipcclt.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/ipc/ipcclt.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/ipc/ipcclt.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/usb/usb.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/usb/usb.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/usb/usb.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/nand/NANDLogging.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/nand/NANDLogging.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/nand/NANDLogging.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSStateTM.c",
+   "repo_url": "https://github.com/ACreTeam/cf-decomp",
+   "commit": "ecef279ab1d55d74c40b0ad86c0964951495a9ca",
+   "ref_source": "lib/RVL_SDK/src/os/OSStateTM.c",
+   "ref_version": "RUUE01_01",
+   "ref_build": "cf-decomp-RUUE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSStateTM.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSExec.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/os/OSExec.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSExec.c"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"

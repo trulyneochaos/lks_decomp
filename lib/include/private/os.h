@@ -95,7 +95,6 @@ u32 __OSGetDIConfig();
 
 /* Misc */
 
-s32 __OSSetVIForceDimming(u32 arg0, u32 arg1, u32 arg2);
 
 void OSDefaultExceptionHandler(u8 type, register OSContext* context);
 

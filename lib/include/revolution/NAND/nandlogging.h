@@ -9,7 +9,8 @@ extern "C" {
 
 typedef void (*NANDLoggingCallback)(BOOL);
 
-BOOL NANDLoggingAddMessageAsync(NANDLoggingCallback, const char *, ...);
+BOOL NANDLoggingPrepareFile(u8* workBuf);
+BOOL NANDLoggingAddMessageAsync(NANDLoggingCallback callback, const char* format, ...);
 
 #ifdef __cplusplus
 }

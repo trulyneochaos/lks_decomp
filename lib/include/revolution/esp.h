@@ -22,14 +22,6 @@ typedef u8 ESTicketReserved[48];
 typedef u8 ESSysAccessMask[2];
 typedef u8 ESCidxMask[64];
 
-typedef struct ESPTicket {
-    u8 dummy[0x2A4];
-} ESPTicket;
-
-typedef struct ESPTmd {
-    u8 dummy[0x49E4];
-} ESPTmd;
-
 #pragma pack(push, 4)
 
 typedef struct {

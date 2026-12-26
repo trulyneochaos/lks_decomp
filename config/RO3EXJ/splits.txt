@@ -53569,6 +53569,11 @@ RVL_SDK/os/OSError.c:
 
 RVL_SDK/os/OSExec.c:
 	.text       start:0x8039B9EC end:0x8039D05C
+	.data       start:0x804B2EC0 end:0x804B2F30
+	.bss        start:0x804F0DA0 end:0x804F0DC0
+	.sdata      start:0x80557098 end:0x805570A8
+	.sbss       start:0x80557D78 end:0x80557D90
+	.sdata2     start:0x8055EEE0 end:0x8055EEE8
 
 RVL_SDK/os/OSFatal.c:
 	.text       start:0x8039D05C end:0x8039DC94
@@ -53642,6 +53647,9 @@ RVL_SDK/os/OSIpc.c:
 
 RVL_SDK/os/OSStateTM.c:
 	.text       start:0x803A397C end:0x803A4030
+	.data       start:0x804BFBA8 end:0x804BFC70
+	.bss        start:0x804F1B00 end:0x804F1BC0
+	.sbss       start:0x80557DE8 end:0x80557E08
 
 RVL_SDK/os/OSPlayRecord.c:
 	.text       start:0x803A4030 end:0x803A4728
@@ -54357,6 +54365,9 @@ RVL_SDK/ipc/ipcMain.c:
 
 RVL_SDK/ipc/ipcclt.c:
 	.text       start:0x803E0CC8 end:0x803E2638
+	.bss        start:0x8050FCA0 end:0x8050FD40
+	.sdata      start:0x80557278 end:0x80557280
+	.sbss       start:0x80558320 end:0x80558330
 
 RVL_SDK/ipc/memory.c:
 	.text       start:0x803E2638 end:0x803E2B5C
@@ -54388,6 +54399,10 @@ RVL_SDK/nand/NANDCheck.c:
 
 RVL_SDK/nand/NANDLogging.c:
 	.text       start:0x803E59A4 end:0x803E5F74
+	.data       start:0x804C8C18 end:0x804C8C60
+	.bss        start:0x8050FF00 end:0x80510200
+	.sdata      start:0x805572B8 end:0x805572C0
+	.sbss       start:0x80558340 end:0x80558348
 
 RVL_SDK/sc/scsystem.c:
 	.text       start:0x803E5F74 end:0x803E78D8
@@ -54666,6 +54681,9 @@ RVL_SDK/bte/sdp_utils.c:
 
 RVL_SDK/usb/usb.c:
 	.text       start:0x804154D4 end:0x80416600
+	.data       start:0x804CE658 end:0x804CECE8
+	.sdata      start:0x80557478 end:0x80557488
+	.sbss       start:0x80558398 end:0x805583A8
 
 RVL_SDK/wpad/WPAD_80416600.c:
 	.text       start:0x80416600 end:0x8041DE50

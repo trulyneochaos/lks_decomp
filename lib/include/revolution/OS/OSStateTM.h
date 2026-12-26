@@ -13,7 +13,7 @@ BOOL __OSInitSTM(void);
 void __OSShutdownToSBY(void);
 void __OSHotReset(void);
 BOOL __OSGetResetButtonStateRaw(void);
-s32 __OSSetVIForceDimming(u32 arg0, u32 arg1, u32 arg2);
+BOOL __OSSetVIForceDimming(BOOL isEnabled, u32 yShift, u32 xShift);
 s32 __OSSetIdleLEDMode(u32 mode);
 s32 __OSUnRegisterStateEvent(void);
 

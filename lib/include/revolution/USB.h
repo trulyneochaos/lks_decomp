@@ -44,17 +44,39 @@ typedef struct IsoTransfer {
 } IsoTransfer;
 
 typedef void (*USBCallbackFunc)(IOSError err, void* cbArg);
-typedef void (*USBCallback)(IPCResult result, void* cbArg);
 typedef void (*USBIsoCallbackFunc)(IOSError err, IsoTransfer* xfer, void* cbArg);
 
-IPCResult IUSB_ReadIntrMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer, USBCallback callback, void* callbackArg);
-IPCResult IUSB_WriteCtrlMsgAsync(s32 fd, u8 requestType, u32 request, u16 value, u16 index, u16 length, void* buffer, USBCallback callback, void* callbackArg);
-IPCResult IUSB_WriteBlkMsgAsync(s32 fd, u32 endpoint, u32 length, const void* buffer, USBCallback callback, void* callbackArg);
-IPCResult IUSB_OpenDeviceIds(const char* interface, u16 vid, u16 pid, IPCResult* resultOut);
-IPCResult IUSB_ReadBlkMsgAsync(s32 fd, u32 endpoint, u32 length, void* buffer, USBCallback callback, void* callbackArg);
-IPCResult IUSB_OpenLib(void);
-IPCResult IUSB_CloseDeviceAsync(s32 fd, USBCallback callback, void* callbackArg);
-IPCResult IUSB_CloseLib(void);
+IOSError IUSB_OpenLib(void);
+IOSError IUSB_CloseLib(void);
+IOSError IUSB_OpenDeviceIds(const char* did, u16 vid, u16 pid, IOSFd* fd);
+IOSError IUSB_OpenDeviceIdsAsync(const char* did, u16 vid, u16 pid, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_CloseDevice(IOSFd fd);
+IOSError IUSB_CloseDeviceAsync(IOSFd fd, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_GetDeviceList(const char* path, USBDeviceInfo* deviceList, u8 maxDev, u8 deviceClass, u8* numDev);
+IOSError IUSB_ReadIntrMsg(IOSFd fd, u32 ep, u32 buflen, char* buf);
+IOSError IUSB_ReadIntrMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_WriteIntrMsg(IOSFd fd, u32 ep, u32 buflen, char* buf);
+IOSError IUSB_WriteIntrMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_ReadBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_WriteBlkMsgAsync(IOSFd fd, u32 ep, u32 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_ReadCtrlMsg(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf);
+IOSError IUSB_ReadCtrlMsgAsync(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_WriteCtrlMsg(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf);
+IOSError IUSB_WriteCtrlMsgAsync(IOSFd fd, u8 reqType, u8 request, u16 value, u16 index, u16 buflen, char* buf, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_GetAsciiStr(IOSFd fd, u8 ep, u16 index, u16 langId, char* buf, u16 buflen);
+IOSError IUSB_GetAsciiStrAsync(IOSFd fd, u8 ep, u16 index, u16 langId, char* buf, u16 buflen, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_GetDevDescr(IOSFd fd, USB_DevDescr* des);
+IOSError IUSB_GetDevDescrAsync(IOSFd fd, USB_DevDescr* des, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_SuspendDevice(IOSFd fd);
+IOSError IUSB_ResumeDevice(IOSFd fd);
+IOSError IUSB_ResetDevice(IOSFd fd);
+IOSError IUSB_GetRhDesca(IOSFd fd, u32* desca);
+IOSError IUSB_GetRhPortStatus(IOSFd fd, u8 port, u32* stat);
+IOSError IUSB_SetRhPortStatus(IOSFd fd, u8 port, u32 stat);
+IOSError IUSB_DeviceRemovalNotifyAsync(IOSFd fd, IOSIpcCb cb, void* cbArg);
+IOSError IUSB_IsoMsgAsync(IOSFd fd, u8 ep, IsoTransfer* xfer, USBIsoCallbackFunc cb, void* cbArg);
+IOSError IUSB_DeviceInsertionNotifyAsync(const char* path, u16 vid, u16 pid, USBCallbackFunc cb, void* cbArg);
+IOSError IUSB_DeviceClassInsertionNotifyAsync(const char* path, u8 devClass, USBCallbackFunc cb, void* cbArg);
 
 #ifdef __cplusplus
 }

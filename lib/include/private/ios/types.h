@@ -9,15 +9,12 @@
  * https://github.com/iversonjimmy/acer_cloud_wifi_copy/blob/master/sw_x/es_core/esc/core/ioscrypto/iostypes.h
  */
 
-typedef s32 IOSError;
-typedef s32 IOSFd;
-typedef s32 IOSHeapId;
+#include <private/iostypes.h>
 
 #ifndef IOS_REQUEST_MAX
 #define IOS_REQUEST_MAX 16
 #endif
 
-typedef IOSError (*IOSIpcCb)(IOSError, void*);
 
 typedef struct IOSIoVector {
     u8* base;    // 0x00

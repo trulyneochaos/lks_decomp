@@ -3,6 +3,7 @@
 #include <types.h>
 
 #include <revolution/OS.h>
+#include <private/iostypes.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -121,12 +122,12 @@ s32 IOS_OpenAsync(const char* path, IPCOpenMode mode, IPCAsyncCallback callback,
 s32 IOS_Open(const char* path, IPCOpenMode mode);
 s32 IOS_CloseAsync(s32 fd, IPCAsyncCallback callback, void* callbackArg);
 s32 IOS_Close(s32 fd);
-s32 IOS_ReadAsync(s32 fd, void* buf, s32 len, IPCAsyncCallback callback,
+s32 IOS_ReadAsync(s32 fd, void* buf, u32 len, IPCAsyncCallback callback,
                   void* callbackArg);
-s32 IOS_Read(s32 fd, void* buf, s32 len);
-s32 IOS_WriteAsync(s32 fd, const void* buf, s32 len, IPCAsyncCallback callback,
+s32 IOS_Read(s32 fd, void* buf, u32 len);
+s32 IOS_WriteAsync(s32 fd, const void* buf, u32 len, IPCAsyncCallback callback,
                    void* callbackArg);
-s32 IOS_Write(s32 fd, const void* buf, s32 len);
+s32 IOS_Write(s32 fd, const void* buf, u32 len);
 s32 IOS_SeekAsync(s32 fd, s32 offset, IPCSeekMode mode,
                   IPCAsyncCallback callback, void* callbackArg);
 s32 IOS_Seek(s32 fd, s32 offset, IPCSeekMode mode);

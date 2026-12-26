@@ -12,6 +12,7 @@ extern "C" {
 #include <revolution/NAND/NANDCore.h>
 #include <revolution/NAND/NANDOpenClose.h>
 #include <revolution/NAND/nand.h>
+#include <revolution/NAND/nandlogging.h>
 
 #ifdef __cplusplus
 }
