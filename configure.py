@@ -14443,7 +14443,7 @@ config.libs = [
             Object(Matching, "nw4r/lyt/text_8038ADEC.cpp"),
             Object(NonMatching, "nw4r/lyt/text_8038AE78.cpp"),
             Object(Matching, "nw4r/lyt/text_8038AF08.cpp"),
-            Object(NonMatching, "nw4r/lyt/text_8038AF94.cpp"),
+            Object(Matching, "nw4r/lyt/text_8038AF94.cpp"),
             Object(Matching, "nw4r/lyt/text_8038AFFC.cpp"),
             Object(NonMatching, "nw4r/lyt/text_8038B070.cpp"),
             Object(NonMatching, "nw4r/lyt/text_8038BAD4.cpp"),
