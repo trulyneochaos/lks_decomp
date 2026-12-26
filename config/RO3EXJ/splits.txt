@@ -41478,17 +41478,11 @@ nw4r/snd/snd_ExternalSoundPlayer.cpp:
 	.data       start:0x804A9130 end:0x804A91C0
 
 nw4r/snd/snd_FrameHeap.cpp:
-	.text       start:0x8027EC1C end:0x8027EC40
-
-nw4r/snd/text_8027EC40.cpp:
-	extab       start:0x80021C30 end:0x80021C38
-	extabindex  start:0x80042900 end:0x8004290C
-	.text       start:0x8027EC40 end:0x8027EE00
-
-nw4r/snd/text_8027EE00.cpp:
-	extab       start:0x80021C38 end:0x80021C50
-	extabindex  start:0x8004290C end:0x80042930
-	.text       start:0x8027EE00 end:0x8027F454
+	extab       start:0x80021C30 end:0x80021C50
+	extabindex  start:0x80042900 end:0x80042930
+	.text       start:0x8027EC1C end:0x8027F454
+	.rodata     start:0x8047ACF8 end:0x8047AEB8
+	.data       start:0x804A91C0 end:0x804A92E0
 
 nw4r/snd/text_8027F454.cpp:
 	.text       start:0x8027F454 end:0x8027F458
