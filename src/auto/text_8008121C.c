@@ -14,7 +14,7 @@ public:
 extern "C" void *lbl_804A92E0[];
 extern "C" void __dl__FPv(void *p);
 
-extern "C" void *fn_8008121C(C_8008121C *p, int flag)
+extern "C" void *__dt__Q34nw4r3snd7FxDelayFv(C_8008121C *p, int flag)
 {
     if (p != 0) {
         *(void ***)p = lbl_804A92E0;

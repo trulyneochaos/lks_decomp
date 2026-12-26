@@ -1994,9 +1994,9 @@ extern float lbl_8055EFD0, lbl_8055EFD4, lbl_8055EFD8;
 extern double lbl_8055EFE0;
 void AXFXReverbHiExpCallback(char* p);
 
-int fn_803B9B88(char *p);
+int AXFXDelayExpGetMemSize(char *p);
 
-void fn_803BA0F8(int *p);
+void AXFXDelayExpShutdown(int *p);
 
 void* fn_803BA610(void* p);
 

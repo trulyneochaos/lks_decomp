@@ -4,7 +4,7 @@ extern "C" {
 
 extern char lbl_8047AEE8[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_803BA1A4(char *, char *);
+extern void AXFXDelayExpCallback(char *, char *);
 void fn_8027FA04(char *self, int pre, int *info, unsigned int len, int preMax, int fused)
 {
     int buf[3];
@@ -22,7 +22,7 @@ void fn_8027FA04(char *self, int pre, int *info, unsigned int len, int preMax, i
         buf[0] = info[0];
         buf[1] = info[1];
         buf[2] = info[2];
-        fn_803BA1A4((char *)buf, self + 0x2c);
+        AXFXDelayExpCallback((char *)buf, self + 0x2c);
     }
 }
 

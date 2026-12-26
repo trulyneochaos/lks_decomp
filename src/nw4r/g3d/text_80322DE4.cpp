@@ -1,9 +1,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *fmt, ...);
-extern int fn_803B9B88(char *p);
-extern int fn_803B9E74(char *p);
-extern unsigned int fn_803B9FF4(char *p);
+extern int AXFXDelayExpGetMemSize(char *p);
+extern int AXFXDelayExpSettings(char *p);
+extern unsigned int AXFXDelayExpSettingsUpdate(char *p);
 extern void fn_802726B0(void *p, unsigned int a, unsigned int b);
 extern void HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(void *p, void **a, void **b);
 extern char lbl_8047AEE8[];
@@ -103,7 +103,7 @@ int fn_8027F6B4(DelayObj *self, DelayParam *param)
     if (self->flag == 0) {
         return 1;
     }
-    need = (fn_803B9B88(&self->field2c[0]) + 0x87) & ~31;
+    need = (AXFXDelayExpGetMemSize(&self->field2c[0]) + 0x87) & ~31;
     v = 0;
     if (self->field10 != 0) {
         v = (unsigned int)((int *)self->field10)[7] - (unsigned int)self->field10;
@@ -113,10 +113,10 @@ int fn_8027F6B4(DelayObj *self, DelayParam *param)
     }
     if (r30 != 0) {
         HookAlloc__Q44nw4r3snd6detail8AxfxImplFPPFUl_PvPPFPv_v(&self->field10, &a, &b);
-        got = fn_803B9E74(&self->field2c[0]);
+        got = AXFXDelayExpSettings(&self->field2c[0]);
         fn_802726B0(&self->field10, (unsigned int)a, (unsigned int)b);
     } else {
-        got = fn_803B9FF4(&self->field2c[0]);
+        got = AXFXDelayExpSettingsUpdate(&self->field2c[0]);
     }
     return (unsigned int)(-got | got) >> 31;
 }

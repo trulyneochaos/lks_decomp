@@ -5640,12 +5640,12 @@ void fn_803B8F9C(char* p)
     }
 }
 
-int fn_803B9B88(char *p)
+int AXFXDelayExpGetMemSize(char *p)
 {
     return (int)(lbl_8055F008 * *(float *)(p + 0x38)) * 12;
 }
 
-void fn_803BA0F8(int *p)
+void AXFXDelayExpShutdown(int *p)
 {
     int e = OSDisableInterrupts();
     p[13] |= 1;

@@ -18,10 +18,17 @@ class FxBase : private ut::NonCopyable {
     virtual ~FxBase() {
     }
 
-    virtual bool StartUp();
-    virtual void Shutdown();
-    virtual void UpdateBuffer(int, void **, u32, SampleFormat, f32, OutputMode);
-    virtual void OnChangeOutputMode();
+    virtual bool StartUp() {
+        return true;
+    }
+    virtual void Shutdown() {
+    }
+    virtual void UpdateBuffer(int /* numChannels */, void ** /* buffer */,
+                              u32 /* bufferSize */, SampleFormat /* format */,
+                              f32 /* sampleRate */, OutputMode /* mode */) {
+    }
+    virtual void OnChangeOutputMode() {
+    }
 
   private:
     /* base ut::NonCopyable */ // size 0x00, offset 0x00

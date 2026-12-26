@@ -1899,10 +1899,10 @@ extern float lbl_8055EFD0, lbl_8055EFD4, lbl_8055EFD8;
 extern double lbl_8055EFE0;
 void AXFXReverbHiExpCallback(char* p);
 
-int fn_803B9B88(char *p);
+int AXFXDelayExpGetMemSize(char *p);
 
-int fn_803B9BB0(char *p);
-int fn_803B9E74(int *p)
+int AXFXDelayExpInit(char *p);
+int AXFXDelayExpSettings(int *p)
 {
     int e1;
     int e2;
@@ -1924,7 +1924,7 @@ int fn_803B9E74(int *p)
         p[2] = 0;
     }
     OSRestoreInterrupts(e2);
-    if (fn_803B9BB0((char *)p) == 0) {
+    if (AXFXDelayExpInit((char *)p) == 0) {
         e2 = OSDisableInterrupts();
         p[13] |= 1;
         if (p[0] != 0) {
@@ -1951,7 +1951,7 @@ int fn_803B9E74(int *p)
 
 extern unsigned int fn_803BA41C(int *p);
 
-unsigned int fn_803B9FF4(int *p)
+unsigned int AXFXDelayExpSettingsUpdate(int *p)
 {
     int e1;
     int e2;
@@ -1983,7 +1983,7 @@ unsigned int fn_803B9FF4(int *p)
     return 1;
 }
 
-void fn_803BA0F8(int *p)
+void AXFXDelayExpShutdown(int *p)
 {
     int e = OSDisableInterrupts();
     p[13] |= 1;

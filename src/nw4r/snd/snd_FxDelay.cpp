@@ -8,7 +8,6 @@ extern "C" {
 extern const float lbl_8055CF48;
 extern const float lbl_8055CF4C;
 extern const float lbl_8055CF50;
-u32 fn_803B9B88(const void* pFx);
 }
 
 namespace nw4r { namespace ut {
@@ -98,7 +97,7 @@ FxDelay::FxDelay() : mIsActive(false) {
 }
 
 u32 FxDelay::GetRequiredMemSize() {
-    return (fn_803B9B88(&mAxfxParam) + 0x87) & ~0x1f;
+    return (AXFXDelayExpGetMemSize(reinterpret_cast<AXFX_DELAY_EXP*>(&mAxfxParam)) + 0x87) & ~0x1f;
 }
 
 bool FxDelay::AssignWorkBuffer(void* pBuffer, u32 size) {
