@@ -1,4 +1,3 @@
-#define DECOMP_WS_SPORTS 1
 #include <nw4r/g3d.h>
 
 namespace nw4r {

@@ -344,7 +344,6 @@ namespace nw4r {
             };
         };  // NAMESPACE res
 
-#ifdef DECOMP_WS_SPORTS
         class ResourceAccessor;
 
         struct ResBlockSet {
@@ -353,6 +352,5 @@ namespace nw4r {
             const res::MaterialList* pMaterialList;
             ResourceAccessor* pResAccessor;
         };
-#endif
     };  // NAMESPACE lyt
 };  // NAMESPACE nw4r

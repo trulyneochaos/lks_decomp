@@ -22,17 +22,6 @@ typedef u8 ESTicketReserved[48];
 typedef u8 ESSysAccessMask[2];
 typedef u8 ESCidxMask[64];
 
-#ifdef DECOMP_WS_SPORTS
-typedef enum {
-    ES_IOCTLV_LAUNCH_TITLE = 8,
-    ES_IOCTLV_READ_CONTENT_FILE = 10,
-    ES_IOCTLV_GET_NUM_TICKET_VIEWS = 18,
-    ES_IOCTLV_GET_TICKET_VIEWS = 19,
-    ES_IOCTLV_GET_DATA_DIR = 29,
-    ES_IOCTLV_GET_TITLE_ID = 32,
-    ES_IOCTLV_SEEK_CONTENT_FILE = 35,
-} ESIoctl;
-
 typedef struct ESPTicket {
     u8 dummy[0x2A4];
 } ESPTicket;
@@ -40,7 +29,6 @@ typedef struct ESPTicket {
 typedef struct ESPTmd {
     u8 dummy[0x49E4];
 } ESPTmd;
-#endif
 
 #pragma pack(push, 4)
 
@@ -150,10 +138,8 @@ s32 ESP_GetTmdView(ESTitleId, ESTmdView *, u32 *);
 s32 ESP_GetDataDir(ESTitleId, char *);
 s32 ESP_GetTitleId(ESTitleId *);
 s32 ESP_GetConsumption(ESTicketId, ESLpEntry *, u32 *);
-#ifdef DECOMP_WS_SPORTS
-s32 ESP_ReadContentFile(s32 fd, void* dst, u32 len);
-s32 ESP_SeekContentFile(s32 fd, s32 offset, s32 origin);
-#endif
+s32 ESP_ReadContentFile(s32, void*, u32);
+s32 ESP_SeekContentFile(s32, s32, s32);
 
 #ifdef __cplusplus
 }

@@ -159,9 +159,7 @@ void AXSetVoiceLoop(AXVPB* p, u16 loop);
 void AXSetVoiceLoopAddr(AXVPB* p, u32 addr);
 void AXSetVoiceEndAddr(AXVPB* p, u32 addr);
 void AXSetVoiceCurrentAddr(AXVPB* p, u32 addr);
-#ifdef DECOMP_WS_SPORTS
 AXPB* __AXGetPBs(void);
-#endif
 
 #ifdef __cplusplus
 }

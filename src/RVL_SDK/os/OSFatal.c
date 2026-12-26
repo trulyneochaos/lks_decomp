@@ -1,4 +1,3 @@
-#define DECOMP_WS_SPORTS 1
 #include <revolution/BASE.h>
 #include <revolution/EXI.h>
 #include <revolution/GX.h>
@@ -124,31 +123,31 @@ static void ConfigureVideo(u16 width, u16 height) {
     rmode.viHeight = height;
 
     switch (VIGetTvFormat()) {
-    case VI_TVFORMAT_NTSC:
-    case VI_TVFORMAT_MPAL: {
+    case VI_NTSC:
+    case VI_MPAL: {
         if (VI_HW_REGS[VI_VICLK] & VI_VICLK_SPEED /* == VI_VICLK_54MHZ */) {
             // Progressive mode
-            rmode.tvInfo = VI_TVMODE(VI_TVFORMAT_NTSC, VI_SCANMODE_PROG);
+            rmode.tvInfo = VI_TVMODE(VI_NTSC, VI_PROGRESSIVE);
             rmode.viYOrigin = 0;
             rmode.xfbMode = VI_XFBMODE_SF;
         } else {
             // Non-progressive mode
-            rmode.tvInfo = VI_TVMODE(VI_TVFORMAT_NTSC, VI_SCANMODE_INT);
+            rmode.tvInfo = VI_TVMODE(VI_NTSC, VI_INTERLACE);
             rmode.viYOrigin = 0;
             rmode.xfbMode = VI_XFBMODE_DF;
         }
         break;
     }
 
-    case VI_TVFORMAT_EURGB60: {
-        rmode.tvInfo = VI_TVMODE(VI_TVFORMAT_EURGB60, VI_SCANMODE_INT);
+    case VI_EURGB60: {
+        rmode.tvInfo = VI_TVMODE(VI_EURGB60, VI_INTERLACE);
         rmode.viYOrigin = 0;
         rmode.xfbMode = VI_XFBMODE_DF;
         break;
     }
 
-    case VI_TVFORMAT_PAL: {
-        rmode.tvInfo = VI_TVMODE(VI_TVFORMAT_PAL, VI_SCANMODE_INT);
+    case VI_PAL: {
+        rmode.tvInfo = VI_TVMODE(VI_PAL, VI_INTERLACE);
         rmode.viYOrigin = 47;
         rmode.xfbMode = VI_XFBMODE_DF;
         break;
