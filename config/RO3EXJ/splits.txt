@@ -41572,23 +41572,13 @@ nw4r/snd/text_80281EB8.cpp:
 	extabindex  start:0x80042A68 end:0x80042A74
 	.text       start:0x80281EB8 end:0x80281F10
 
-nw4r/snd/text_80281F10.cpp:
-	extab       start:0x80021DB4 end:0x80021DE0
-	extabindex  start:0x80042A74 end:0x80042A80
-	.text       start:0x80281F10 end:0x80281FB4
-
-nw4r/snd/text_80281FB4.cpp:
-	extab       start:0x80021DE0 end:0x80021DE8
-	extabindex  start:0x80042A80 end:0x80042A8C
-	.text       start:0x80281FB4 end:0x8028203C
-
-nw4r/snd/text_8028203C.cpp:
-	.text       start:0x8028203C end:0x80282058
-
-nw4r/snd/text_80282058.cpp:
-	extab       start:0x80021DE8 end:0x80021DF0
-	extabindex  start:0x80042A8C end:0x80042A98
-	.text       start:0x80282058 end:0x80282098
+nw4r/snd/snd_MmlSeqTrackAllocator.cpp:
+	extab       start:0x80021DB4 end:0x80021DF0
+	extabindex  start:0x80042A74 end:0x80042A98
+	.text       start:0x80281F10 end:0x80282098
+	.rodata     start:0x8047B988 end:0x8047B9F8
+	.data       start:0x804A9588 end:0x804A95B0
+	.sdata      start:0x80556420 end:0x80556428
 
 nw4r/snd/snd_NandSoundArchive.cpp:
 	extab       start:0x80021DF0 end:0x80021E0C

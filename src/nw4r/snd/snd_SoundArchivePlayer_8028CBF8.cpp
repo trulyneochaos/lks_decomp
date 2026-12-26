@@ -105,7 +105,7 @@ typedef struct S8028D114 {
 extern void fn_80290720(void *, int);
 extern void fn_8029289C(void *);
 extern void DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(void *, void *, int);
-extern void fn_80282048(void *, void *, int);
+extern void Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(void *, void *, int);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
 extern char lbl_804AA280[];
@@ -235,7 +235,7 @@ void fn_8028CE08(char *self)
         OSUnlockMutex(mtx);
     }
 
-    fn_80282048(self + 0xb8, *(void **)(self + 0xe0), *(int *)(self + 0xe4));
+    Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(self + 0xb8, *(void **)(self + 0xe0), *(int *)(self + 0xe4));
     *(int *)(self + 0xe0) = 0;
     *(int *)(self + 0xe4) = 0;
 }
@@ -301,7 +301,7 @@ struct ArchivePlayerLock {
 #pragma cplusplus off
 extern int fn_8028D6BC(char *, void *, unsigned int *, unsigned int);
 extern unsigned int CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(void *, void *, unsigned int, int);
-extern unsigned int fn_8028203C(void *, void *, unsigned int);
+extern unsigned int Create__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(void *, void *, unsigned int);
 extern char lbl_804AA1C0[];
 extern char lbl_804AA198[];
 extern char lbl_804AA140[];
@@ -413,7 +413,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
                 ok = 0;
             } else {
                 unsigned int allocated;
-                allocated = fn_8028203C(self + 0xb8, start, bytes);
+                allocated = Create__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(self + 0xb8, start, bytes);
                 if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x254, lbl_8047D2B8 + 0x1c4);
                 cur = next;
                 ok = 1;

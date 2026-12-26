@@ -14,7 +14,7 @@ extern void OSInitMutex(void *);
 extern char __vt__Q34nw4r3snd18SoundArchivePlayer[];
 extern char lbl_804A9E20[];
 extern char lbl_804A9E00[];
-extern char lbl_804A9588[];
+extern char __vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator[];
 extern char lbl_804A9558[];
 extern void GetInstance__Q44nw4r3snd6detail22DisposeCallbackManagerFv(void);
 extern void RegisterDisposeCallback__Q44nw4r3snd6detail22DisposeCallbackManagerFPQ44nw4r3snd6detail15DisposeCallback(void *, void *);
@@ -54,7 +54,7 @@ void fn_8028C694(char *r3)
         *(void **)(q + 0xc) = q + 0x8;
         OSInitMutex(q + 0x10);
     }
-    *(char **)(r3 + 0xb8) = lbl_804A9588;
+    *(char **)(r3 + 0xb8) = __vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator;
     *(char **)(r3 + 0xbc) = r3 + 0xdc;
     *(int *)(r3 + 0xc0) = 0;
     *(char **)(r3 + 0xdc) = lbl_804A9558;

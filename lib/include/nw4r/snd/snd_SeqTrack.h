@@ -7,6 +7,7 @@
 #include <nw4r/snd/snd_global.h>
 #include <nw4r/snd/snd_Lfo.h>
 #include <nw4r/snd/snd_MoveValue.h>
+#include <revolution/WPAD.h>
 
 namespace nw4r {
 namespace snd {
@@ -91,11 +92,9 @@ class SeqTrack {
         s16 envHold;            // size 0x02, offset 0x74
         u8 mainSend;            // size 0x01, offset 0x76
         u8 fxSend[AUX_BUS_NUM]; // size 0x03, offset 0x77
-        u8 biquadType;          // size 0x01, offset 0x7a
+        u8 lpfFreq;             // size 0x01, offset 0x7a
         /* 1 byte padding */
-        f32 lpfFreq;     // size 0x04, offset 0x7c
-        f32 biquadValue; // size 0x04, offset 0x80
-    }; // size 0x84
+    }; // size 0x7c
 
   public:
     SeqTrack();
@@ -187,11 +186,16 @@ class SeqTrack {
     f32 mExtPan;                                     // size 0x04, offset 0x10
     f32 mExtSurroundPan;                             // size 0x04, offset 0x14
     f32 mPanRange;                                   // size 0x04, offset 0x18
-    ParserTrackParam mParserTrackParam;              // size 0x84, offset 0x1c
-    s16 volatile mTrackVariable[TRACK_VARIABLE_NUM]; // size 0x20, offset 0xa0
-    SeqPlayer *mSeqPlayer;                           // size 0x04, offset 0xc0
-    Channel *mChannelList;                           // size 0x04, offset 0xc4
-}; // size 0xc8
+    f32 mExtLpfFreq;                                 // size 0x04, offset 0x1c
+    f32 mExtMainSend;                                // size 0x04, offset 0x20
+    f32 mExtFxSend[AUX_BUS_NUM];                     // size 0x0c, offset 0x24
+    f32 mExtRemoteSend[WPAD_MAX_CONTROLLERS];        // size 0x10, offset 0x30
+    f32 mExtRemoteFxSend[WPAD_MAX_CONTROLLERS];      // size 0x10, offset 0x40
+    ParserTrackParam mParserTrackParam;              // size 0x7c, offset 0x50
+    s16 volatile mTrackVariable[TRACK_VARIABLE_NUM]; // size 0x20, offset 0xcc
+    SeqPlayer *mSeqPlayer;                           // size 0x04, offset 0xec
+    Channel *mChannelList;                           // size 0x04, offset 0xf0
+}; // size 0xf4
 } // NAMESPACE detail
 } // NAMESPACE snd
 } // NAMESPACE nw4r

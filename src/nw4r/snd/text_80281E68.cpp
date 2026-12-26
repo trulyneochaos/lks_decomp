@@ -6,7 +6,7 @@ void* fn_802863F0(void*);
 extern char lbl_804A9568[];
 }
 
-extern "C" void* fn_80281E68(void** p)
+extern "C" void* __ct__Q44nw4r3snd6detail11MmlSeqTrackFv(void** p)
 {
     fn_802863F0(p);
     *p = lbl_804A9568;
