@@ -5,7 +5,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047E4CC[];
 extern char lbl_804AA740[];
 extern char lbl_804AA71C[];
-extern int fn_8028063C(void *);
+extern int AllocImpl__Q44nw4r3snd6detail8PoolImplFv(void *);
 extern void *OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(void *);
 extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
@@ -72,7 +72,7 @@ void fn_80296348(char *self)
     if (*(int *)(self + 0x148) == 0 && *(int *)(self + 0xdc) == 3) {
         flag = 1;
     }
-    task = (void *)fn_8028063C(self + 0x19c);
+    task = (void *)AllocImpl__Q44nw4r3snd6detail8PoolImplFv(self + 0x19c);
     if (task == 0) {
         task = 0;
     } else {

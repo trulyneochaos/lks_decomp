@@ -66,7 +66,7 @@ typedef struct {
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int level);
-extern int fn_80280390(Obj* a, void* b, void* c, int d);
+extern int CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(Obj* a, void* b, void* c, int d);
 void fn_8027BA28(Obj* self, void* a, void* b)
 {
     int level;
@@ -75,7 +75,7 @@ void fn_8027BA28(Obj* self, void* a, void* b)
     if (self->f0 != 0) {
         OSRestoreInterrupts(level);
     } else {
-        self->f14 = fn_80280390(self, a, b, 0xfc);
+        self->f14 = CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(self, a, b, 0xfc);
         self->f18 = (int)a;
         self->f1c = (int)b;
         self->f0 = 1;

@@ -25,8 +25,8 @@ extern void OSUnlockMutex(void *);
 extern char lbl_8047E4CC[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern int fn_802805DC(void *);
-extern void fn_80280528(void *, void *, int);
+extern int CountImpl__Q44nw4r3snd6detail8PoolImplCFv(void *);
+extern void DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(void *, void *, int);
 extern void fn_80294C14(char *);
 extern int fn_802928F4(void *);
 extern void fn_802929EC(void *, unsigned int);
@@ -52,10 +52,10 @@ int fn_80293D74(Obj80293D74 *self, int arg1, int arg2, int arg3, int arg4)
         }
     } else {
         *(int *)((char *)self + 0x820) = 0;
-        if (fn_802805DC((char *)self + 0x19c) != 0x20) {
+        if (CountImpl__Q44nw4r3snd6detail8PoolImplCFv((char *)self + 0x19c) != 0x20) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0xcb, lbl_8047E4CC + 0x4d);
         }
-        fn_80280528((char *)self + 0x19c, (char *)self + 0x1a0, 0x680);
+        DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl((char *)self + 0x19c, (char *)self + 0x1a0, 0x680);
         self->unk_0x11c = 0;
         OSUnlockMutex((char *)GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     }

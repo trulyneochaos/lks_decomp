@@ -1,7 +1,7 @@
 // nw4r/snd/text_80281F10.cpp: native C++.
 
 extern "C" {
-int fn_8028063C(void*);
+int AllocImpl__Q44nw4r3snd6detail8PoolImplFv(void*);
 void* fn_80281E68(void*);
 void __throw(int, int, int);
 }
@@ -9,7 +9,7 @@ void __throw(int, int, int);
 extern "C" int fn_80281F10(char* self, int val)
 {
     int r;
-    r = fn_8028063C(self + 8);
+    r = AllocImpl__Q44nw4r3snd6detail8PoolImplFv(self + 8);
     if (r == 0) {
         r = 0;
         if (r == 0) goto end;

@@ -41553,35 +41553,18 @@ nw4r/snd/text_802802AC.cpp:
 	extabindex  start:0x800429C0 end:0x800429CC
 	.text       start:0x802802AC end:0x80280390
 
-nw4r/snd/text_80280390.cpp:
-	extab       start:0x80021CE0 end:0x80021D20
-	extabindex  start:0x800429CC end:0x800429F0
-	.text       start:0x80280390 end:0x802805DC
-
-nw4r/snd/text_802805DC.cpp:
-	extab       start:0x80021D20 end:0x80021D3C
-	extabindex  start:0x800429F0 end:0x800429FC
-	.text       start:0x802805DC end:0x8028063C
-
-nw4r/snd/text_8028063C.cpp:
-	extab       start:0x80021D3C end:0x80021D58
-	extabindex  start:0x800429FC end:0x80042A08
-	.text       start:0x8028063C end:0x802806A4
-
 nw4r/snd/snd_InstancePool.cpp:
-	extab       start:0x80021D58 end:0x80021D74
-	extabindex  start:0x80042A08 end:0x80042A14
-	.text       start:0x802806A4 end:0x80280700
+	extab       start:0x80021CE0 end:0x80021D74
+	extabindex  start:0x800429CC end:0x80042A14
+	.text       start:0x80280390 end:0x80280700
+	.rodata     start:0x8047B4A8 end:0x8047B4E8
 
 nw4r/snd/snd_Lfo.cpp:
-	extab       start:0x80021D74 end:0x80021D7C
-	extabindex  start:0x80042A14 end:0x80042A20
-	.text       start:0x80280700 end:0x802807D4
-
-nw4r/snd/text_802807D4.cpp:
-	extab       start:0x80021D7C end:0x80021D84
-	extabindex  start:0x80042A20 end:0x80042A2C
-	.text       start:0x802807D4 end:0x80280958
+	extab       start:0x80021D74 end:0x80021D84
+	extabindex  start:0x80042A14 end:0x80042A2C
+	.text       start:0x80280700 end:0x80280958
+	.rodata     start:0x8047B4E8 end:0x8047B558
+	.sdata2     start:0x8055CFA8 end:0x8055CFD8
 
 nw4r/snd/text_80280958.cpp:
 	.text       start:0x80280958 end:0x802809B8

@@ -1,22 +1,22 @@
 // nw4r/snd/text_8028203C.cpp: native C++.
 
 extern "C" {
-void fn_80280528(void* self);
-void fn_80280390(void* self, int a, int b, int c);
-void fn_802805DC(void* self);
+void DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(void* self);
+void CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(void* self, int a, int b, int c);
+void CountImpl__Q44nw4r3snd6detail8PoolImplCFv(void* self);
 }
 
 extern "C" void fn_8028203C(void* self, int a, int b)
 {
-    fn_80280390((char*)self + 8, a, b, 0xf8);
+    CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl((char*)self + 8, a, b, 0xf8);
 }
 
 extern "C" void fn_80282048(void* self)
 {
-    fn_80280528((char*)self + 8);
+    DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl((char*)self + 8);
 }
 
 extern "C" void fn_80282050(void* self)
 {
-    fn_802805DC((char*)self + 8);
+    CountImpl__Q44nw4r3snd6detail8PoolImplCFv((char*)self + 8);
 }

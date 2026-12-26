@@ -104,7 +104,7 @@ typedef struct S8028D114 {
 #pragma optimize_for_size off
 extern void fn_80290720(void *, int);
 extern void fn_8029289C(void *);
-extern void fn_80280528(void *, void *, int);
+extern void DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(void *, void *, int);
 extern void fn_80282048(void *, void *, int);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
@@ -207,7 +207,7 @@ void fn_8028CE08(char *self)
         }
         mtx = self + 0x50;
         OSLockMutex(mtx);
-        fn_80280528(self + 0x40, p, (int)buf);
+        DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(self + 0x40, p, (int)buf);
         OSUnlockMutex(mtx);
     }
 
@@ -219,7 +219,7 @@ void fn_8028CE08(char *self)
         }
         mtx = self + 0x78;
         OSLockMutex(mtx);
-        fn_80280528(self + 0x68, p, (int)buf);
+        DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(self + 0x68, p, (int)buf);
         OSUnlockMutex(mtx);
     }
 
@@ -231,7 +231,7 @@ void fn_8028CE08(char *self)
         }
         mtx = self + 0xa0;
         OSLockMutex(mtx);
-        fn_80280528(self + 0x90, p, (int)buf);
+        DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(self + 0x90, p, (int)buf);
         OSUnlockMutex(mtx);
     }
 
@@ -300,7 +300,7 @@ struct ArchivePlayerLock {
 };
 #pragma cplusplus off
 extern int fn_8028D6BC(char *, void *, unsigned int *, unsigned int);
-extern unsigned int fn_80280390(void *, void *, unsigned int, int);
+extern unsigned int CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(void *, void *, unsigned int, int);
 extern unsigned int fn_8028203C(void *, void *, unsigned int);
 extern char lbl_804AA1C0[];
 extern char lbl_804AA198[];
@@ -353,7 +353,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
                 if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA1C0, 0x43, lbl_804AA198);
                 {
                     ArchivePlayerLock lock(self + 0x50);
-                    allocated = fn_80280390(self + 0x40, start, bytes, 0x4c0);
+                    allocated = CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(self + 0x40, start, bytes, 0x4c0);
                 }
                 if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x1f4, lbl_8047D2B8 + 0x197);
                 cur = next;
@@ -374,7 +374,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
                 if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA140, 0x43, lbl_804AA118);
                 {
                     ArchivePlayerLock lock(self + 0x78);
-                    allocated = fn_80280390(self + 0x68, start, bytes, 0x10c0);
+                    allocated = CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(self + 0x68, start, bytes, 0x10c0);
                 }
                 if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x234, lbl_8047D2B8 + 0x197);
                 cur = next;
@@ -395,7 +395,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
                 if (!start) Panic__Q24nw4r2dbFPCciPCce(lbl_804AA180, 0x43, lbl_804AA158);
                 {
                     ArchivePlayerLock lock(self + 0xa0);
-                    allocated = fn_80280390(self + 0x90, start, bytes, 0x240);
+                    allocated = CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(self + 0x90, start, bytes, 0x240);
                 }
                 if (allocated != count) Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x214, lbl_8047D2B8 + 0x197);
                 cur = next;
