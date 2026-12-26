@@ -12209,7 +12209,7 @@ config.libs = [
             Object(Matching, "nw4r/snd/snd_Util.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(NonMatching, "nw4r/snd/snd_Voice.cpp"),
             Object(NonMatching, "nw4r/snd/text_8029A9D4.cpp"),
-            Object(NonMatching, "nw4r/snd/text_8029AAB8.cpp"),
+            Object(Matching, "nw4r/snd/text_8029AAB8.cpp"),
             Object(NonMatching, "nw4r/snd/text_8029AB30.cpp"),
             Object(NonMatching, "nw4r/snd/text_8029AC9C.cpp"),
             Object(NonMatching, "nw4r/snd/text_8029AE14.cpp"),
