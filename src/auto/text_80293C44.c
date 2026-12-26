@@ -16,7 +16,7 @@ extern void DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(void *, void *, int);
 extern int CountImpl__Q44nw4r3snd6detail8PoolImplCFv(void *);
 extern void __destroy_arr(void *, void *, int, int);
 extern void *__dt__Q44nw4r2ut6detail12LinkListImplFv(void *, int);
-extern void fn_802977FC(void *, int);
+extern void __dt__Q44nw4r3snd6detail4TaskFv(void *, int);
 extern void __dl__FPv(void *);
 extern char lbl_8047E4CC[];
 extern char lbl_804AA670[];
@@ -46,7 +46,7 @@ void fn_80293C44(Obj *self, int deleteFlag)
         __dt__Q44nw4r2ut6detail12LinkListImplFv((char *)self + 0x190, 0);
     }
     if ((char *)self + 0x170 != 0) {
-        fn_802977FC((char *)self + 0x170, 0);
+        __dt__Q44nw4r3snd6detail4TaskFv((char *)self + 0x170, 0);
     }
     if (deleteFlag > 0) {
         __dl__FPv(self);

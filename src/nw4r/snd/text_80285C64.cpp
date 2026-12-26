@@ -8,7 +8,7 @@ public:
 }}}
 
 extern "C" {
-void fn_80297A34(void* self, void* data, int count);
+void AppendTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4TaskQ54nw4r3snd6detail11TaskManager12TaskPriority(void* self, void* data, int count);
 void fn_80285D58(void);
 }
 
@@ -49,7 +49,7 @@ extern "C" void fn_80285C64(char* self, int* a2, int a3, int a4, int a5)
             *(int*)(self + 0x4b4) = (int)q;
             *(void**)(self + 0x4b8) = (void*)fn_80285D58;
             *(void**)(self + 0x4bc) = self;
-            fn_80297A34(nw4r::snd::detail::TaskManager::GetInstance(), self + 0x49c, 1);
+            AppendTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4TaskQ54nw4r3snd6detail11TaskManager12TaskPriority(nw4r::snd::detail::TaskManager::GetInstance(), self + 0x49c, 1);
             ok = 1;
         }
     }

@@ -42586,35 +42586,21 @@ nw4r/snd/text_80297784.cpp:
 nw4r/snd/text_802977C4.cpp:
 	.text       start:0x802977C4 end:0x802977FC
 
-nw4r/snd/text_802977FC.cpp:
+nw4r/snd/snd_Task.cpp:
 	extab       start:0x80024130 end:0x80024138
 	extabindex  start:0x80043818 end:0x80043824
 	.text       start:0x802977FC end:0x8029787C
+	.rodata     start:0x8047EAD0 end:0x8047EB00
+	.data       start:0x804AA868 end:0x804AA880
 
 nw4r/snd/snd_TaskManager.cpp:
-	extab       start:0x80024138 end:0x80024378
-	extabindex  start:0x80043824 end:0x80043884
-	.text       start:0x8029787C end:0x80298090
-
-nw4r/snd/text_80298090.cpp:
-	extab       start:0x80024378 end:0x800243A4
-	extabindex  start:0x80043884 end:0x80043890
-	.text       start:0x80298090 end:0x802981F8
-
-nw4r/snd/text_802981F8.cpp:
-	extab       start:0x800243A4 end:0x800243D0
-	extabindex  start:0x80043890 end:0x8004389C
-	.text       start:0x802981F8 end:0x80298344
-
-nw4r/snd/text_80298344.cpp:
-	extab       start:0x800243D0 end:0x800243FC
-	extabindex  start:0x8004389C end:0x800438A8
-	.text       start:0x80298344 end:0x802983B8
-
-nw4r/snd/text_802983B8.cpp:
-	extab       start:0x800243FC end:0x80024428
-	extabindex  start:0x800438A8 end:0x800438B4
-	.text       start:0x802983B8 end:0x8029840C
+	extab       start:0x80024138 end:0x80024428
+	extabindex  start:0x80043824 end:0x800438B4
+	.text       start:0x8029787C end:0x8029840C
+	.rodata     start:0x8047EB00 end:0x8047EB58
+	.data       start:0x804AA880 end:0x804AA970
+	.bss        start:0x804E0A68 end:0x804E0AB0
+	.sbss       start:0x80557B10 end:0x80557B18
 
 nw4r/snd/snd_TaskThread.cpp:
 	extab       start:0x80024428 end:0x80024448

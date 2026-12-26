@@ -35,7 +35,7 @@ struct AutoInterruptLock {
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern "C" void *fn_80298090(char *, void *);
+extern "C" void *CancelTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4Task(char *, void *);
 
 extern "C" void fn_802945F8(char *self)
 {
@@ -56,7 +56,7 @@ extern "C" void fn_802945F8(char *self)
         UnregisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(GetInstance__Q44nw4r3snd6detail11SoundThreadFv(), q);
     }
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
-    fn_80298090(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x170);
+    CancelTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4Task(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x170);
     {
         AutoInterruptLock lock;
         while (*(void **)(self + 0x190) != 0) {
@@ -71,7 +71,7 @@ extern "C" void fn_802945F8(char *self)
             if (node == 0) {
                 Panic__Q24nw4r2dbFPCciPCce(lbl_804AA7D0, 0x1fb, lbl_804AA7AC);
             }
-            fn_80298090(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), node);
+            CancelTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4Task(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), node);
         }
     }
     for (i = 0; i < *(int *)(self + 0x82c); i++) {

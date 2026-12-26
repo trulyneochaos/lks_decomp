@@ -46,7 +46,7 @@ static inline char *popFront(char *list)
     return node;
 }
 
-extern "C" char *fn_80297B28(char *self)
+extern "C" char *PopTask__Q44nw4r3snd6detail11TaskManagerFv(char *self)
 {
     AutoInterruptLock lock;
     char *n;

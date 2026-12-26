@@ -92,7 +92,7 @@ static int popList(char *list)
 }
 
 #pragma cplusplus on
-extern "C" void *fn_80297DBC(char *self)
+extern "C" void *GetNextTask__Q44nw4r3snd6detail11TaskManagerFv(char *self)
 {
     if (eraseList(self + 0x18) == 0)
         return (void *)0;

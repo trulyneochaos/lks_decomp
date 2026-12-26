@@ -10,7 +10,7 @@ extern void *OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(void *);
 extern void Insert__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8IteratorPQ34nw4r2ut12LinkListNode(void *, void *, void *);
 extern void *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
-extern void fn_80297A34(void *self, void *data, int count);
+extern void AppendTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4TaskQ54nw4r3snd6detail11TaskManager12TaskPriority(void *self, void *data, int count);
 extern char __vt__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTask[];
 extern void __ct__Q54nw4r3snd6detail10StrmPlayer16StrmDataLoadTaskFv(int *);
 typedef struct {
@@ -112,7 +112,7 @@ void fn_80296348(char *self)
     if (*(unsigned char *)(self + 0x11e) != 0) {
         n = 2;
     }
-    fn_80297A34(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), task, n);
+    AppendTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4TaskQ54nw4r3snd6detail11TaskManager12TaskPriority(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), task, n);
     *(int *)(self + 0x14c) += 1;
     if (*(int *)(self + 0x14c) > *(int *)(self + 0x160)) {
         if (*(unsigned char *)(self + 0xe0) != 0) {

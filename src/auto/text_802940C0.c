@@ -32,7 +32,7 @@ extern char *GetInstance__Q44nw4r3snd6detail11TaskManagerFv(void);
 extern void OSLockMutex(void *);
 extern void OSUnlockMutex(void *);
 extern void RegisterPlayerCallback__Q44nw4r3snd6detail11SoundThreadFPQ54nw4r3snd6detail11SoundThread14PlayerCallback(char *mgr, void *item);
-extern void fn_80297A34(char *self, void *data, int count);
+extern void AppendTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4TaskQ54nw4r3snd6detail11TaskManager12TaskPriority(char *self, void *data, int count);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047E4CC[];
 #pragma optimize_for_size on
@@ -67,7 +67,7 @@ int fn_802940C0(char *self, char *a1, int a2, int a3)
     *(char **)(self + 0x184) = *(char **)(self + 0x824);
     *(int *)(self + 0x188) = *(int *)(self + 0x168);
     *(int *)(self + 0x18c) = *(int *)(self + 0x16c);
-    fn_80297A34(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x170, 1);
+    AppendTask__Q44nw4r3snd6detail11TaskManagerFPQ44nw4r3snd6detail4TaskQ54nw4r3snd6detail11TaskManager12TaskPriority(GetInstance__Q44nw4r3snd6detail11TaskManagerFv(), self + 0x170, 1);
     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);
     return 1;
 }
