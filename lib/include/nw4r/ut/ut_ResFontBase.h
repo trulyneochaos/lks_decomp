@@ -97,14 +97,20 @@ public:
     virtual int GetCharWidth(u16 ch) const;             // at 0x48
     virtual CharWidths GetCharWidths(u16 ch) const;     // at 0x4C
     virtual void GetGlyph(Glyph* pGlyph, u16 ch) const; // at 0x50
-    virtual FontEncoding GetEncoding() const;           // at 0x54
+    virtual bool HasGlyph(u16 ch) const;                // at 0x54
+    virtual FontEncoding GetEncoding() const;           // at 0x58
 
     bool IsManaging(const void* pBuffer) const {
         return mResource == pBuffer;
     }
 
+    FontInformation* GetFontInfo() const {
+        return mFontInfo;
+    }
+
 protected:
     void SetResourceBuffer(void* pBuffer, FontInformation* pInfo);
+    void* RemoveResourceBuffer();
 
 private:
     u16 GetGlyphIndex(u16 ch) const;
@@ -121,6 +127,8 @@ private:
 private:
     void* mResource;            // at 0x10
     FontInformation* mFontInfo; // at 0x14
+    mutable u16 mLastCharCode;   // at 0x18
+    mutable u16 mLastGlyphIndex; // at 0x1A
 };
 
 } // NAMESPACE detail

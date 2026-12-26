@@ -65,72 +65,72 @@ struct SUnk80457CCC {
 
 #pragma pop
 
-extern void* fn_80455A90(void *p, int flag);
+extern void* __dt__Q44nw4r2ut6detail11ResFontBaseFv(void *p, int flag);
 extern void __dl__FPv(void *p);
-extern void* fn_80455A3C(void*);
+extern void* __ct__Q44nw4r2ut6detail11ResFontBaseFv(void*);
 extern char __vt__Q34nw4r2ut7ResFont[];
 typedef struct {
     unsigned int v[3];
 } Unk_804D6A20;
 extern Unk_804D6A20 lbl_804D6A20;
-extern char lbl_804D69C0[];
-extern char lbl_804D6A2C[];
+extern char __vt__Q34nw4r2ut4Font[];
+extern char __vt__Q44nw4r2ut6detail11ResFontBase[];
 #pragma push
 #pragma auto_inline off
-void* fn_80455A3C(void* p);
+void* __ct__Q44nw4r2ut6detail11ResFontBaseFv(void* p);
 
-void* fn_80455A90(void* p, int flag);
+void* __dt__Q44nw4r2ut6detail11ResFontBaseFv(void* p, int flag);
 #pragma pop
 
-void fn_80455AD0(void* p, void* a, void* b);
+void SetResourceBuffer__Q44nw4r2ut6detail11ResFontBaseFPvPQ34nw4r2ut15FontInformation(void* p, void* a, void* b);
 
 #pragma push
 #pragma auto_inline off
-void* fn_80455ADC(void* p);
+void* RemoveResourceBuffer__Q44nw4r2ut6detail11ResFontBaseFv(void* p);
 #pragma pop
 
-unsigned char fn_80455AF4(void* p);
+unsigned char GetWidth__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_80455B00(void *p);
+unsigned char GetHeight__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
 
-unsigned char fn_80455B0C(void *p);
+unsigned char GetAscent__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
 
-int fn_80455B18(void *p);
+int GetDescent__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
 
-int fn_80455B2C(void* p);
+int GetBaselinePos__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_80455B40(void* p);
+unsigned char GetCellHeight__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_80455B50(void* p);
+unsigned char GetCellWidth__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
 
-unsigned char fn_80455B60(void *self);
+unsigned char GetMaxCharWidth__Q44nw4r2ut6detail11ResFontBaseCFv(void *self);
 
-int fn_80455B70(void);
+int GetType__Q44nw4r2ut6detail11ResFontBaseCFv(void);
 
-unsigned short fn_80455B78(void *p);
+unsigned short GetTextureFormat__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
 
-int fn_80455B88(void *p);
+int GetLineFeed__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
 
-unsigned char fn_80455BB0(char* p, volatile unsigned char* c);
+unsigned char SetDefaultCharWidths__Q44nw4r2ut6detail11ResFontBaseFRCQ34nw4r2ut10CharWidths(char* p, volatile unsigned char* c);
 
 extern void __ct__Q34nw4r2ut10CharWriterFv(void* p);
 extern float lbl_8055F908;
 extern float lbl_8055F90C;
 extern char lbl_805585C8[4];
-extern unsigned short fn_80455F78(void* p, void* node, unsigned int arg);
-extern void fn_8045604C(void* p, void* a, unsigned short v);
+extern unsigned short FindGlyphIndex__Q44nw4r2ut6detail11ResFontBaseCFPCQ34nw4r2ut11FontCodeMapUs(void* p, void* node, unsigned int arg);
+extern void GetGlyphFromIndex__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void* p, void* a, unsigned short v);
 void fn_8045A904(void *);
 #pragma push
 #pragma optimize_for_size on
 #pragma opt_propagation off
-int fn_80455BD0(void* p, unsigned int arg);
-void fn_80455C88(void *self, unsigned char value);
+int SetAlternateChar__Q44nw4r2ut6detail11ResFontBaseFUs(void* p, unsigned int arg);
+void SetLineFeed__Q44nw4r2ut6detail11ResFontBaseFi(void *self, unsigned char value);
 
 void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void *p, void *a, unsigned int arg);
 
-int fn_80455EB4(void* p, unsigned int arg);
+int HasGlyph__Q44nw4r2ut6detail11ResFontBaseCFUs(void* p, unsigned int arg);
 
-unsigned char fn_80455F6C(void *self);
+unsigned char GetEncoding__Q44nw4r2ut6detail11ResFontBaseCFv(void *self);
 
 void* __ct__Q34nw4r2ut7ResFontFv(void** p);
 

@@ -1,132 +1,126 @@
-#include <nw4r/ut.h>
-
-extern "C" void fn_80455ADC(void* p);
+#include <nw4r/ut/ut_ResFont.h>
+#include <nw4r/ut/ut_binaryFileFormat.h>
 
 namespace nw4r {
-namespace ut {
-namespace {
-
-template <typename T> inline void ResolveOffset(T*& rpPtr, void* pBase) {
-    rpPtr = reinterpret_cast<T*>(static_cast<char*>(pBase) +
-                                 reinterpret_cast<s32>(rpPtr));
-}
-
-} // namespace
-
-ResFont::ResFont() {}
-
-ResFont::~ResFont() {}
-
-bool ResFont::SetResource(void* pBuffer) {
-    BinaryFileHeader* pHeader = static_cast<BinaryFileHeader*>(pBuffer);
-    FontInformation* pInfo = NULL;
-
-    if (!IsManaging(NULL)) {
-        return false;
-    }
-
-    if (pHeader->signature == SIGNATURE_UNPACKED) {
-        BinaryBlockHeader* pBlock = reinterpret_cast<BinaryBlockHeader*>(
-            reinterpret_cast<char*>(pHeader) + pHeader->headerSize);
-
-        for (int i = 0; i < pHeader->dataBlocks; i++) {
-            if (pBlock->kind == SIGNATURE_FONTINFO) {
-                pInfo = reinterpret_cast<FontInformation*>(pBlock + 1);
-                break;
+    namespace ut {
+        namespace {
+            template < typename T >
+            inline void ResolveOffset(T*& rpPtr, void* pBase) {
+                rpPtr = reinterpret_cast< T* >(static_cast< char* >(pBase) + reinterpret_cast< s32 >(rpPtr));
             }
 
-            pBlock = reinterpret_cast<BinaryBlockHeader*>(
-                reinterpret_cast<char*>(pBlock) + pBlock->size);
+        }  // namespace
+
+        ResFont::ResFont() {
         }
-    } else {
-        if (pHeader->version == NW4R_FILE_VERSION(1, 4)) {
-            if (!IsValidBinaryFile(pHeader, SIGNATURE, NW4R_FILE_VERSION(1, 4),
-                                   2)) {
+
+        ResFont::~ResFont() {
+        }
+
+        bool ResFont::SetResource(void* brfnt) {
+            FontInformation* pFontInfo = NULL;
+            BinaryFileHeader* fileHeader = reinterpret_cast< BinaryFileHeader* >(brfnt);
+
+            if (!IsManaging(NULL)) {
                 return false;
             }
-        } else if (!IsValidBinaryFile(pHeader, SIGNATURE,
-                                      NW4R_FILE_VERSION(1, 2), 2)) {
-            return false;
-        }
+            if (fileHeader->signature == 'RFNU') {
+                BinaryBlockHeader* blockHeader;
+                int nBlocks = 0;
 
-        pInfo = Rebuild(pHeader);
-    }
+                blockHeader = reinterpret_cast< BinaryBlockHeader* >(reinterpret_cast< u8* >(fileHeader) + fileHeader->headerSize);
 
-    if (pInfo == NULL) {
-        return false;
-    }
+                while (nBlocks < fileHeader->dataBlocks) {
+                    if (blockHeader->kind == 'FINF') {
+                        pFontInfo = reinterpret_cast< FontInformation* >(reinterpret_cast< u8* >(blockHeader) + sizeof(*blockHeader));
+                        break;
+                    }
 
-    SetResourceBuffer(pHeader, pInfo);
-    InitReaderFunc(GetEncoding());
-
-    return true;
-}
-
-void ResFont::RemoveResource() {
-    fn_80455ADC(this);
-}
-
-FontInformation* ResFont::Rebuild(BinaryFileHeader* pHeader) {
-    BinaryBlockHeader* pBlock = reinterpret_cast<BinaryBlockHeader*>(
-        reinterpret_cast<char*>(pHeader) + pHeader->headerSize);
-
-    FontInformation* pInfo = NULL;
-
-    for (int i = 0; i < pHeader->dataBlocks; i++) {
-        switch (pBlock->kind) {
-        case SIGNATURE_FONTINFO: {
-            pInfo = reinterpret_cast<FontInformation*>(pBlock + 1);
-            ResolveOffset<FontTextureGlyph>(pInfo->pGlyph, pHeader);
-
-            if (pInfo->pWidth != 0) {
-                ResolveOffset<FontWidth>(pInfo->pWidth, pHeader);
+                    blockHeader = reinterpret_cast< BinaryBlockHeader* >(reinterpret_cast< u8* >(blockHeader) + blockHeader->size);
+                    nBlocks++;
+                }
+            } else {
+                if (fileHeader->version == 0x104) {
+                    if (!IsValidBinaryFile(fileHeader, 'RFNT', 0x104, 2)) {
+                        return false;
+                    }
+                } else {
+                    if (!IsValidBinaryFile(fileHeader, 'RFNT', 0x102, 2)) {
+                        return false;
+                    }
+                }
+                pFontInfo = Rebuild(fileHeader);
             }
 
-            if (pInfo->pMap != 0) {
-                ResolveOffset<FontCodeMap>(pInfo->pMap, pHeader);
+            if (pFontInfo == NULL) {
+                return false;
             }
-            break;
+
+            SetResourceBuffer(brfnt, pFontInfo);
+            InitReaderFunc(GetEncoding());
+
+            return true;
         }
 
-        case SIGNATURE_TEXGLYPH: {
-            ResolveOffset<u8>(
-                reinterpret_cast<FontTextureGlyph*>(pBlock + 1)->sheetImage,
-                pHeader);
-            break;
+        void ResFont::RemoveResource() {
+            RemoveResourceBuffer();
         }
 
-        case SIGNATURE_CHARWIDTH: {
-            FontWidth* pWidth = reinterpret_cast<FontWidth*>(pBlock + 1);
-            if (pWidth->pNext != 0) {
-                ResolveOffset<FontWidth>(pWidth->pNext, pHeader);
+        FontInformation* ResFont::Rebuild(BinaryFileHeader* fileHeader) {
+            BinaryBlockHeader* blockHeader;
+            FontInformation* info = nullptr;
+            int nBlocks = 0;
+
+            blockHeader = reinterpret_cast< BinaryBlockHeader* >(reinterpret_cast< u8* >(fileHeader) + fileHeader->headerSize);
+
+            while (nBlocks < fileHeader->dataBlocks) {
+                switch (blockHeader->kind) {
+                case 'FINF': {
+                    info = reinterpret_cast< FontInformation* >(reinterpret_cast< u8* >(blockHeader) + sizeof(*blockHeader));
+                    ResolveOffset(info->pGlyph, fileHeader);
+
+                    if (info->pWidth != nullptr) {
+                        ResolveOffset(info->pWidth, fileHeader);
+                    }
+                    if (info->pMap != nullptr) {
+                        ResolveOffset(info->pMap, fileHeader);
+                    }
+                } break;
+
+                case 'TGLP': {
+                    FontTextureGlyph* glyph = reinterpret_cast< FontTextureGlyph* >(reinterpret_cast< u8* >(blockHeader) + sizeof(*blockHeader));
+                    ResolveOffset(glyph->sheetImage, fileHeader);
+                } break;
+
+                case 'CWDH': {
+                    FontWidth* width = reinterpret_cast< FontWidth* >(reinterpret_cast< u8* >(blockHeader) + sizeof(*blockHeader));
+
+                    if (width->pNext != nullptr) {
+                        ResolveOffset(width->pNext, fileHeader);
+                    }
+                } break;
+
+                case 'CMAP': {
+                    FontCodeMap* map = reinterpret_cast< FontCodeMap* >(reinterpret_cast< u8* >(blockHeader) + sizeof(*blockHeader));
+
+                    if (map->pNext != nullptr) {
+                        ResolveOffset(map->pNext, fileHeader);
+                    }
+                } break;
+
+                case 'GLGR': {
+                } break;
+                default:
+                    return nullptr;
+                }
+
+                blockHeader = reinterpret_cast< BinaryBlockHeader* >(reinterpret_cast< u8* >(blockHeader) + blockHeader->size);
+                nBlocks++;
             }
-            break;
-        }
 
-        case SIGNATURE_CHARMAP: {
-            FontCodeMap* pMap = reinterpret_cast<FontCodeMap*>(pBlock + 1);
-            if (pMap->pNext != 0) {
-                ResolveOffset<FontCodeMap>(pMap->pNext, pHeader);
-            }
-            break;
-        }
+            fileHeader->signature = 'RFNU';
 
-        case SIGNATURE_GLGR: {
-            break;
-        }
-
-        default: {
-            return NULL;
-        }
-        }
-
-        pBlock = reinterpret_cast<BinaryBlockHeader*>(
-            reinterpret_cast<char*>(pBlock) + pBlock->size);
-    }
-
-    pHeader->signature = SIGNATURE_UNPACKED;
-    return pInfo;
-}
-
-} // namespace ut
-} // namespace nw4r
+            return info;
+        };
+    };  // namespace ut
+};  // namespace nw4r

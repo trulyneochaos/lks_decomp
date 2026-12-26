@@ -1,336 +1,236 @@
-// ut_ResFontBase_80455A3C.cpp: native C++ (nw4r::ut::detail::ResFontBase).
-// Font metric helpers and GetGlyph; the holder helpers keep their C symbols.
+#include <nw4r/ut.h>
 
-extern "C" {
-
-#pragma push
-struct FontInformation {
-    unsigned char fontType;
-    signed char linefeed;
-    unsigned short alterCharIndex;
-    unsigned char defaultWidth[3];
-    unsigned char encoding;
-    unsigned char pad[3];
-    void* pGlyph;
-    void* pWidth;
-    void* pMap;
-    unsigned char height;
-    unsigned char width;
-    unsigned char ascent;
-    unsigned char padding_[1];
-};
-
-struct BinaryFileHeader {
-    unsigned long signature;
-    unsigned short byteOrder;
-    unsigned short version;
-    unsigned long fileSize;
-    unsigned short headerSize;
-    unsigned short dataBlocks;
-};
-
-struct BinaryBlockHeader {
-    unsigned long kind;
-    unsigned long size;
-};
-#pragma pop
-
-#pragma push
-class CUnk80457CCC {
-public:
-    virtual void v08();
-    virtual int v0C();
-    virtual int v10();
-    virtual int v14();
-    virtual int v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual int v34();
-};
-
-struct SUnk80457CCC {
-    char pad0[0x24];
-    float unk24;
-    float unk28;
-    char pad2C[0x48 - 0x2C];
-    CUnk80457CCC* unk48;
-    char pad4C[0x54 - 0x4C];
-    float unk54;
-};
-
-#pragma pop
-
-extern void* fn_80455A90(void *p, int flag);
-extern void __dl__FPv(void *p);
-extern void* fn_80455A3C(void*);
-extern char __vt__Q34nw4r2ut7ResFont[];
-typedef struct {
-    unsigned int v[3];
-} Unk_804D6A20;
-extern Unk_804D6A20 lbl_804D6A20;
-extern char lbl_804D69C0[];
-extern char lbl_804D6A2C[];
-#pragma push
-#pragma auto_inline off
-void* fn_80455A3C(void* p)
-{
-    *(void**)p = lbl_804D69C0;
-    *(Unk_804D6A20*)((char*)p + 0x4) = lbl_804D6A20;
-    *(void**)p = lbl_804D6A2C;
-    *(unsigned int*)((char*)p + 0x10) = 0;
-    *(unsigned int*)((char*)p + 0x14) = 0;
-    *(unsigned short*)((char*)p + 0x18) = 0;
-    *(unsigned short*)((char*)p + 0x1a) = 0xffff;
-    return p;
-}
-
-void* fn_80455A90(void* p, int flag)
-{
-    if (p != 0 && flag > 0) {
-        __dl__FPv(p);
-    }
-    return p;
-}
-#pragma pop
-
-void fn_80455AD0(void* p, void* a, void* b) {
-    *(void**)((char*)p + 0x10) = a;
-    *(void**)((char*)p + 0x14) = b;
-}
-
-#pragma push
-#pragma auto_inline off
-void* fn_80455ADC(void* p)
-{
-    void* old = *(void**)((char*)p + 0x10);
-    *(void**)((char*)p + 0x10) = 0;
-    *(void**)((char*)p + 0x14) = 0;
-    return old;
-}
-#pragma pop
-
-unsigned char fn_80455AF4(void* p)
-{
-    return *(unsigned char*)(*(char**)((char*)p + 0x14) + 0x15);
-}
-
-unsigned char fn_80455B00(void *p)
-{
-    return (*(unsigned char **)((char *)p + 0x14))[0x14];
-}
-
-unsigned char fn_80455B0C(void *p)
-{
-    return *((unsigned char *)*(void **)((char *)p + 0x14) + 0x16);
-}
-
-int fn_80455B18(void *p)
-{
-    const unsigned char *data = *(unsigned char **)((char *)p + 0x14);
-    return data[0x14] - data[0x16];
-}
-
-int fn_80455B2C(void* p) {
-    return *((signed char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 2);
-}
-
-unsigned char fn_80455B40(void* p) {
-    return *((unsigned char*)*(void**)((char*)*(void**)((char*)p + 0x14) + 0x8) + 1);
-}
-
-unsigned char fn_80455B50(void* p)
-{
-    return **(unsigned char**)(*(char**)((char*)p + 0x14) + 0x8);
-}
-
-unsigned char fn_80455B60(void *self)
-{
-    return (*(unsigned char **)(*(char **)((char *)self + 0x14) + 0x8))[3];
-}
-
-int fn_80455B70(void)
-{
-    return 2;
-}
-
-unsigned short fn_80455B78(void *p)
-{
-    return *(unsigned short *)((char *)*(void **)((char *)*(void **)((char *)p + 0x14) + 0x8) + 0xa);
-}
-
-int fn_80455B88(void *p)
-{
-    return (*(signed char **)((char *)p + 0x14))[1];
-}
-
-unsigned char fn_80455BB0(char* p, volatile unsigned char* c) {
-    unsigned char* q = *(unsigned char* volatile *)(p + 0x14);
-    unsigned char r = c[0], g = c[1], b;
-    q[4] = r;
-    b = c[2];
-    q[5] = g;
-    q[6] = b;
-    return g;
-}
-
-extern void __ct__Q34nw4r2ut10CharWriterFv(void* p);
-extern float lbl_8055F908;
-extern float lbl_8055F90C;
-extern char lbl_805585C8[4];
-extern unsigned short fn_80455F78(void* p, void* node, unsigned int arg);
-extern void fn_8045604C(void* p, void* a, unsigned short v);
-void fn_8045A904(void *);
-#pragma push
-#pragma optimize_for_size on
-#pragma opt_propagation off
-int fn_80455BD0(void* p, unsigned int arg)
-{
-    unsigned int v;
-    void *node;
-    unsigned int code;
-    if (arg == *(unsigned short *)((char *)p + 0x18)) {
-        v = *(unsigned short *)((char *)p + 0x1a);
-    } else {
-        *(unsigned short *)((char *)p + 0x18) = arg;
-        code = arg;
-        for (node = *(void **)((char *)*(void **)((char *)p + 0x14) + 0x10);
-             node != 0; node = *(void **)((char *)node + 8)) {
-            if (*(unsigned short *)node <= arg && arg <= *(unsigned short *)((char *)node + 2)) {
-                v = (*(unsigned short *)((char *)p + 0x1a) = fn_80455F78(p, node, code));
-                goto done;
-            }
-        }
-        v = (*(unsigned short *)((char *)p + 0x1a) = 0xffff);
-    }
-done:
-    if (v != 0xffff) {
-        *(unsigned short *)((char *)*(void **)((char *)p + 0x14) + 2) = v;
-        return 1;
-    }
-    return 0;
-}
-void fn_80455C88(void *self, unsigned char value)
-{
-    (*(unsigned char **)((char *)self + 0x14))[1] = value;
-}
-
-
-int fn_80455EB4(void* p, unsigned int arg)
-{
-    unsigned short v;
-    void* node;
-    unsigned int code;
-
-    if (arg == *(unsigned short*)((char*)p + 0x18)) {
-        v = *(unsigned short*)((char*)p + 0x1a);
-    } else {
-        *(unsigned short*)((char*)p + 0x18) = arg;
-        code = arg;
-        for (node = *(void**)((char*)*(void**)((char*)p + 0x14) + 0x10); node != 0; node = *(void**)((char*)node + 0x8)) {
-            if (*(unsigned short*)node <= arg && arg <= *(unsigned short*)((char*)node + 0x2)) {
-                v = (*(unsigned short*)((char*)p + 0x1a) = fn_80455F78(p, node, code));
-                goto done;
-            }
-        }
-        v = (*(unsigned short*)((char*)p + 0x1a) = 0xffff);
-    }
-done:
-    return v != 0xffff;
-}
-
-unsigned char fn_80455F6C(void *self)
-{
-    return (*(unsigned char **)((char *)self + 0x14))[7];
-}
-
-void* __ct__Q34nw4r2ut7ResFontFv(void** p);
-
-void *__dt__Q34nw4r2ut7ResFontFv(void *p, int flag);
-
-void* RemoveResource__Q34nw4r2ut7ResFontFv(void* p);
-
-void *Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p);
-
-#pragma auto_inline off
-void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
-
-#pragma push
-extern "C" void SetFontSize__Q34nw4r2ut10CharWriterFff(SUnk80457CCC* p, float a, float b);
-
-extern "C" float GetFontWidth__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-
-#pragma pop
-
-#pragma push
-extern "C" float GetFontHeight__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-
-extern const double lbl_8055F8F0;
-extern "C" float GetFontAscent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-
-extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-#pragma pop
-
-#pragma auto_inline reset
-
-#pragma global_optimizer off
-int fn_80457C18(void* p);
-#pragma global_optimizer reset
-extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
-#pragma dont_inline on
-void *dtor_80457C74(void *p, int flag);
-#pragma dont_inline reset
-
-#pragma push
-extern "C" float fn_80457CCC(SUnk80457CCC* p);
-#pragma pop
-
-extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
-#pragma dont_inline on
-void *dtor_8045A084(void *p, int flag);
-#pragma dont_inline reset
-void fn_8045A158(void *p);
-#pragma pop
-}
-
-namespace nw4r { namespace ut {
-class Glyph;
+namespace nw4r {
+namespace ut {
 namespace detail {
-class ResFontBase {
-public:
-    void GetGlyph(Glyph* pGlyph, unsigned short arg) const;
-};
-}}} // namespace nw4r::ut::detail
 
-// nw4r::ut::detail::ResFontBase::GetGlyph(nw4r::ut::Glyph*, unsigned short) const
-// The class method is declared above; the out-of-line symbol keeps the
-// compiler's original void*/unsigned int code shape for the ABI it was built
-// with.
-extern "C" void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void *p, void *a, unsigned int arg)
-{
-  void *node;
-  if (arg == (*((unsigned short *) (((char *) p) + 0x18))))
-  {
-    arg = *((unsigned short *) (((char *) p) + 0x1a));
-  }
-  else
-  {
-    *((unsigned short *) (((char *) p) + 0x18)) = arg;
-    for (node = *((void **) (((char *) (*((void **) (((char *) p) + 0x14)))) + 0x10)); node != 0; node = *((void **) (((char *) node) + 0x8)))
-    {
-      if (((*((unsigned short *) node)) <= arg) && (arg <= (*((unsigned short *) (((char *) node) + 0x2)))))
-      {
-        arg = (*((unsigned short *) (((char *) p) + 0x1a)) = fn_80455F78(p, node, arg));
-        goto done;
-      }
+ResFontBase::ResFontBase()
+    : mResource(NULL),
+      mFontInfo(NULL),
+      mLastCharCode(0),
+      mLastGlyphIndex(GLYPH_INDEX_NOT_FOUND) {}
+
+ResFontBase::~ResFontBase() {}
+
+void ResFontBase::SetResourceBuffer(void* pBuffer, FontInformation* pInfo) {
+    mResource = pBuffer;
+    mFontInfo = pInfo;
+}
+
+void* ResFontBase::RemoveResourceBuffer() {
+    void* pUserData = mResource;
+    mResource = NULL;
+    mFontInfo = NULL;
+    return pUserData;
+}
+
+int ResFontBase::GetWidth() const {
+    return mFontInfo->width;
+}
+
+int ResFontBase::GetHeight() const {
+    return mFontInfo->height;
+}
+
+int ResFontBase::GetAscent() const {
+    return mFontInfo->ascent;
+}
+
+int ResFontBase::GetDescent() const {
+    return mFontInfo->height - mFontInfo->ascent;
+}
+
+int ResFontBase::GetBaselinePos() const {
+    return mFontInfo->pGlyph->baselinePos;
+}
+
+int ResFontBase::GetCellHeight() const {
+    return mFontInfo->pGlyph->cellHeight;
+}
+
+int ResFontBase::GetCellWidth() const {
+    return mFontInfo->pGlyph->cellWidth;
+}
+
+int ResFontBase::GetMaxCharWidth() const {
+    return mFontInfo->pGlyph->maxCharWidth;
+}
+
+Font::Type ResFontBase::GetType() const {
+    return TYPE_RESOURCE;
+}
+
+GXTexFmt ResFontBase::GetTextureFormat() const {
+    return static_cast<GXTexFmt>(mFontInfo->pGlyph->sheetFormat);
+}
+
+int ResFontBase::GetLineFeed() const {
+    return mFontInfo->linefeed;
+}
+
+CharWidths ResFontBase::GetDefaultCharWidths() const {
+    return mFontInfo->defaultWidth;
+}
+
+void ResFontBase::SetDefaultCharWidths(const CharWidths& rWidths) {
+    mFontInfo->defaultWidth = rWidths;
+}
+
+bool ResFontBase::SetAlternateChar(u16 ch) {
+    u16 index = FindGlyphIndex(ch);
+
+    if (index != GLYPH_INDEX_NOT_FOUND) {
+        mFontInfo->alterCharIndex = index;
+        return true;
     }
 
-    arg = (*((unsigned short *) (((char *) p) + 0x1a)) = 0xffff);
-  }
-  done:
-  fn_8045604C(p, a, (!(arg == 0xffff)) ? (arg) : (*((unsigned short *) (((char *) (*((void **) (((char *) p) + 0x14)))) + 0x2))));
-
+    return false;
 }
+
+void ResFontBase::SetLineFeed(int lf) {
+    mFontInfo->linefeed = lf;
+}
+
+int ResFontBase::GetCharWidth(u16 ch) const {
+    return GetCharWidths(ch).charWidth;
+}
+
+CharWidths ResFontBase::GetCharWidths(u16 ch) const {
+    return GetCharWidthsFromIndex(GetGlyphIndex(ch));
+}
+
+void ResFontBase::GetGlyph(Glyph* pGlyph, u16 ch) const {
+    GetGlyphFromIndex(pGlyph, GetGlyphIndex(ch));
+}
+
+bool ResFontBase::HasGlyph(u16 ch) const {
+    return GLYPH_INDEX_NOT_FOUND != FindGlyphIndex(ch);
+}
+
+FontEncoding ResFontBase::GetEncoding() const {
+    return static_cast<FontEncoding>(mFontInfo->encoding);
+}
+
+u16 ResFontBase::GetGlyphIndex(u16 ch) const {
+    u16 index = FindGlyphIndex(ch);
+    return index != GLYPH_INDEX_NOT_FOUND ? index : mFontInfo->alterCharIndex;
+}
+
+u16 ResFontBase::FindGlyphIndex(u16 ch) const {
+    if (ch == mLastCharCode) {
+        return mLastGlyphIndex;
+    }
+
+    mLastCharCode = ch;
+
+    for (const FontCodeMap* pIt = mFontInfo->pMap; pIt != NULL;
+         pIt = pIt->pNext) {
+
+        if (pIt->ccodeBegin <= ch && ch <= pIt->ccodeEnd) {
+            mLastGlyphIndex = FindGlyphIndex(pIt, ch);
+            return mLastGlyphIndex;
+        }
+    }
+
+    mLastGlyphIndex = GLYPH_INDEX_NOT_FOUND;
+    return mLastGlyphIndex;
+}
+
+u16 ResFontBase::FindGlyphIndex(const FontCodeMap* pMap, u16 ch) const {
+    u16 index = GLYPH_INDEX_NOT_FOUND;
+
+    switch (pMap->mappingMethod) {
+    case FONT_MAPMETHOD_DIRECT: {
+        index = pMap->mapInfo[0] + (ch - pMap->ccodeBegin);
+        break;
+    }
+
+    case FONT_MAPMETHOD_TABLE: {
+        index = pMap->mapInfo[ch - pMap->ccodeBegin];
+        break;
+    }
+
+    case FONT_MAPMETHOD_SCAN: {
+        struct CMapScanEntry {
+            u16 ccode; // at 0x0
+            u16 index; // at 0x2
+        };
+        struct CMapInfoScan {
+            u16 num;                 // at 0x0
+            CMapScanEntry entries[]; // at 0x2
+        };
+
+        const CMapInfoScan* pInfo =
+            reinterpret_cast<const CMapInfoScan*>(pMap->mapInfo);
+
+        const CMapScanEntry* pStart = pInfo->entries;
+        const CMapScanEntry* pEnd = &pInfo->entries[pInfo->num - 1];
+
+        while (pStart <= pEnd) {
+            const CMapScanEntry* pMiddle = pStart + (pEnd - pStart) / 2;
+
+            if (pMiddle->ccode < ch) {
+                pStart = pMiddle + 1;
+            } else if (ch < pMiddle->ccode) {
+                pEnd = pMiddle - 1;
+            } else {
+                return pMiddle->index;
+            }
+        }
+
+        break;
+    }
+    }
+
+    return index;
+}
+
+const CharWidths& ResFontBase::GetCharWidthsFromIndex(u16 index) const {
+    for (const FontWidth* pIt = mFontInfo->pWidth; pIt != NULL;
+         pIt = pIt->pNext) {
+
+        if (pIt->indexBegin <= index && index <= pIt->indexEnd) {
+            return GetCharWidthsFromIndex(pIt, index);
+        }
+    }
+
+    return mFontInfo->defaultWidth;
+}
+
+const CharWidths& ResFontBase::GetCharWidthsFromIndex(const FontWidth* pWidth,
+                                                      u16 index) const {
+    return pWidth->widthTable[index - pWidth->indexBegin];
+}
+
+void ResFontBase::GetGlyphFromIndex(Glyph* pGlyph, u16 index) const {
+    const FontTextureGlyph* pTexGlyph = mFontInfo->pGlyph;
+
+    u32 cellsInASheet = pTexGlyph->sheetRow * pTexGlyph->sheetLine;
+
+    u32 glyphCell = index % cellsInASheet;
+    u32 glyphSheet = index / cellsInASheet;
+
+    u32 unitX = glyphCell % pTexGlyph->sheetRow;
+    u32 unitY = glyphCell / pTexGlyph->sheetRow;
+
+    u32 pixelX = unitX * (pTexGlyph->cellWidth + 1);
+    u32 pixelY = unitY * (pTexGlyph->cellHeight + 1);
+
+    pGlyph->pTexture =
+        pTexGlyph->sheetImage + (glyphSheet * pTexGlyph->sheetSize);
+
+    pGlyph->widths = GetCharWidthsFromIndex(index);
+    pGlyph->height = pTexGlyph->cellHeight;
+
+    pGlyph->texFormat = static_cast<GXTexFmt>(pTexGlyph->sheetFormat);
+
+    pGlyph->texWidth = pTexGlyph->sheetWidth;
+    pGlyph->texHeight = pTexGlyph->sheetHeight;
+
+    pGlyph->cellX = pixelX + 1;
+    pGlyph->cellY = pixelY + 1;
+}
+
+} // namespace detail
+} // namespace ut
+} // namespace nw4r

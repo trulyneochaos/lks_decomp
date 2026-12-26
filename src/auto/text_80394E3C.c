@@ -38,7 +38,7 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" void fn_80165C98(void *, void *, char *);
 extern "C" void fn_8019ED18(void *, float);
 extern "C" void fn_801C4DB0(void *, float);
-extern "C" void fn_804571D8(void *, float);
+extern "C" void SetFontSize__Q34nw4r2ut10CharWriterFf(void *, float);
 extern "C" void fn_8009CF94(void *, int);
 extern "C" void fn_80068ED0(void *, float, float);
 extern "C" void fn_80068E30(void *, char *);
@@ -87,7 +87,7 @@ extern "C" void fn_80394E3C(char *self)
     fn_80165C98(text, (void *)entry, lbl_80493E9E + 0x22);
     fn_8019ED18(text, lbl_8055EE88);
     fn_801C4DB0(text, lbl_8055EE8C);
-    fn_804571D8(text, lbl_8055EE90);
+    SetFontSize__Q34nw4r2ut10CharWriterFf(text, lbl_8055EE90);
     fn_8009CF94(text, 0x11);
     fn_80068ED0(text, f1, f2);
     fn_80068E30(text, str);
