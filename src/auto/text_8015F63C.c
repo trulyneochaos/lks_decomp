@@ -4,7 +4,7 @@
 extern int fn_80072078(void);
 extern char *fn_80081A80(char *self);
 extern char *fn_8028DFE0(char *self, unsigned int i);
-extern void fn_80290890(char *self, int v);
+extern void StopAllSound__Q34nw4r3snd11SoundPlayerFi(char *self, int v);
 extern int fn_80056880(float *a, float *b);
 extern unsigned char lbl_804D9398[];
 void fn_8015F63C(int a, int b, int c, int d, int e, int f, float *pos)
@@ -26,7 +26,7 @@ void fn_8015F63C(int a, int b, int c, int d, int e, int f, float *pos)
         if (fn_80081A80(obj)) {
             if (obj + 8 != 0) {
                 fn_8028DFE0(obj + 8, (unsigned int)e);
-                fn_80290890(obj + 8, n);
+                StopAllSound__Q34nw4r3snd11SoundPlayerFi(obj + 8, n);
             }
         }
     }

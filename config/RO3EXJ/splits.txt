@@ -42146,99 +42146,15 @@ nw4r/snd/snd_SoundHeap.cpp:
 	.data       start:0x804AA2C8 end:0x804AA2E8
 	.sdata      start:0x80556578 end:0x80556580
 
-nw4r/snd/text_802905CC.cpp:
-	.text       start:0x802905CC end:0x80290668
-
-nw4r/snd/text_80290668.cpp:
-	extab       start:0x800234C8 end:0x800234D0
-	extabindex  start:0x80043374 end:0x80043380
-	.text       start:0x80290668 end:0x802906A8
-
-nw4r/snd/text_802906A8.cpp:
-	.text       start:0x802906A8 end:0x802906C8
-
-nw4r/snd/text_802906C8.cpp:
-	extab       start:0x800234D0 end:0x800234D8
-	extabindex  start:0x80043380 end:0x8004338C
-	.text       start:0x802906C8 end:0x80290720
-
-nw4r/snd/text_80290720.cpp:
-	extab       start:0x800234D8 end:0x80023504
-	extabindex  start:0x8004338C end:0x80043398
-	.text       start:0x80290720 end:0x80290800
-
-nw4r/snd/text_80290800.cpp:
-	extab       start:0x80023504 end:0x80023530
-	extabindex  start:0x80043398 end:0x800433A4
-	.text       start:0x80290800 end:0x80290890
-
-nw4r/snd/text_80290890.cpp:
-	extab       start:0x80023530 end:0x8002355C
-	extabindex  start:0x800433A4 end:0x800433B0
-	.text       start:0x80290890 end:0x80290920
-
-nw4r/snd/text_80290920.cpp:
-	extab       start:0x8002355C end:0x80023564
-	extabindex  start:0x800433B0 end:0x800433BC
-	.text       start:0x80290920 end:0x802909AC
-
-nw4r/snd/text_802909AC.cpp:
-	extab       start:0x80023564 end:0x8002356C
-	extabindex  start:0x800433BC end:0x800433C8
-	.text       start:0x802909AC end:0x80290A30
-
-nw4r/snd/text_80290A30.cpp:
-	extab       start:0x8002356C end:0x800235BC
-	extabindex  start:0x800433C8 end:0x800433D4
-	.text       start:0x80290A30 end:0x80290B8C
-
-nw4r/snd/text_80290B8C.cpp:
-	extab       start:0x800235BC end:0x800235E8
-	extabindex  start:0x800433D4 end:0x800433E0
-	.text       start:0x80290B8C end:0x80290E38
-
-nw4r/snd/text_80290E38.cpp:
-	.text       start:0x80290E38 end:0x80290E54
-
-nw4r/snd/text_80290E54.cpp:
-	extab       start:0x800235E8 end:0x80023650
-	extabindex  start:0x800433E0 end:0x800433EC
-	.text       start:0x80290E54 end:0x80291124
-
-nw4r/snd/text_80291124.cpp:
-	extab       start:0x80023650 end:0x800236A0
-	extabindex  start:0x800433EC end:0x800433F8
-	.text       start:0x80291124 end:0x80291204
-
-nw4r/snd/text_80291204.cpp:
-	extab       start:0x800236A0 end:0x800236CC
-	extabindex  start:0x800433F8 end:0x80043404
-	.text       start:0x80291204 end:0x80291368
-
-nw4r/snd/text_80291368.cpp:
-	extab       start:0x800236CC end:0x800236D4
-	extabindex  start:0x80043404 end:0x80043410
-	.text       start:0x80291368 end:0x802913C0
-
-nw4r/snd/text_802913C0.cpp:
-	extab       start:0x800236D4 end:0x80023700
-	extabindex  start:0x80043410 end:0x8004341C
-	.text       start:0x802913C0 end:0x80291518
-
-nw4r/snd/text_80291518.cpp:
-	extab       start:0x80023700 end:0x8002372C
-	extabindex  start:0x8004341C end:0x80043428
-	.text       start:0x80291518 end:0x802915D0
-
-nw4r/snd/text_802915D0.cpp:
-	extab       start:0x8002372C end:0x80023758
-	extabindex  start:0x80043428 end:0x80043434
-	.text       start:0x802915D0 end:0x8029170C
-
-nw4r/snd/text_8029170C.cpp:
-	extab       start:0x80023758 end:0x80023784
-	extabindex  start:0x80043434 end:0x80043440
-	.text       start:0x8029170C end:0x802917FC
+nw4r/snd/snd_SoundPlayer.cpp:
+	extab       start:0x800234C8 end:0x80023784
+	extabindex  start:0x80043374 end:0x80043440
+	.text       start:0x802905CC end:0x802917FC
+	.rodata     start:0x8047DB90 end:0x8047DD28
+	.data       start:0x804AA2E8 end:0x804AA4C8
+	.bss        start:0x804DFD68 end:0x804E0378
+	.sbss       start:0x80557AE8 end:0x80557AF0
+	.sdata2     start:0x8055D0F8 end:0x8055D100
 
 nw4r/snd/snd_SoundStartable.cpp:
 	extab       start:0x80023784 end:0x8002378C

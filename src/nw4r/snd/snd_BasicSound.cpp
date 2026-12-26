@@ -294,8 +294,8 @@ typedef struct R8027ACB4 {
 } R8027ACB4;
 
 extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
-extern void fn_8029170C(void *, void *);
-extern void fn_80291124(void *, void *);
+extern void detail_FreePlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(void *, void *);
+extern void detail_RemoveSound__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(void *, void *);
 extern void RemoveSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6detail10BasicSound(void *, void *);
 #pragma pop
 
@@ -303,7 +303,7 @@ extern void RemoveSound__Q44nw4r3snd6detail19ExternalSoundPlayerFPQ44nw4r3snd6de
 #pragma push
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_8027AE20(char *self, int arg)
+void AttachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(char *self, int arg)
 {
     if (arg == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x23e, lbl_80479FC0 + 0x6f);
@@ -323,7 +323,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8027AE9C(char *self, unsigned int arg)
+void DetachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap(char *self, unsigned int arg)
 {
     if (arg == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x24f, lbl_80479FC0 + 0x6f);
@@ -339,7 +339,7 @@ void fn_8027AE9C(char *self, unsigned int arg)
 #pragma push
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_8027AF1C(void *p, int v)
+void AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(void *p, int v)
 {
     if (v == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x261, lbl_80479FC0 + 0xe8);
@@ -353,7 +353,7 @@ void fn_8027AF1C(void *p, int v)
 #pragma push
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_8027AF98(unsigned int *self, unsigned int p) {
+void DetachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer(unsigned int *self, unsigned int p) {
     if (p == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x272, lbl_80479FC0 + 0xe8);
     if (p != self[4]) Panic__Q24nw4r2dbFPCciPCce(lbl_80479FC0, 0x273, lbl_80479FC0 + 0x13a);
     self[4] = 0;
@@ -432,7 +432,7 @@ unsigned char fn_8027B210(unsigned char *p)
 #pragma push
 extern char lbl_80479FC0[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_80290A30(int, int *);
+extern void detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(int, int *);
 typedef struct VT8027B218 { char pad[0x2c]; void (*f)(int *); } VT8027B218;
 #pragma global_optimizer off
 void fn_8027B218(int *self, int index)
@@ -446,7 +446,7 @@ void fn_8027B218(int *self, int index)
     }
     *(unsigned char *)((char *)self + 0x8c) = index;
     if (self[4] != 0) {
-        fn_80290A30(self[4], self);
+        detail_SortPriorityList__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound(self[4], self);
     }
     ((void (*)(int *))((void **)*(void **)self)[0xb])(self);
 }

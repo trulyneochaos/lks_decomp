@@ -19,7 +19,7 @@ void fn_80081DBC(char *self, int arg)
     r = cnt;
     for (i = 0; i < r; i++)
     {
-      fn_80290890(fn_8028DFE0(self + 8, i), arg);
+      StopAllSound__Q34nw4r3snd11SoundPlayerFi(fn_8028DFE0(self + 8, i), arg);
     }
 
   }

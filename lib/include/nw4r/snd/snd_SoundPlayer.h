@@ -32,12 +32,6 @@ class SoundPlayer {
     f32 GetMainOutVolume() const {
         return mMainOutVolume;
     }
-    int GetBiquadFilterType() const {
-        return mBiquadType;
-    }
-    f32 GetBiquadFilterValue() const {
-        return mBiquadValue;
-    }
     f32 GetMainSend() const {
         return mMainSend;
     }
@@ -47,7 +41,7 @@ class SoundPlayer {
     void SetFxSend(AuxBus, f32);
 
     void SetPlayableSoundCount(int count);
-    f32 GetRemoteOutVolume(int remote) const;
+    f32 GetRemoteOutVolume(int remoteIndex) const;
 
     int GetPlayingSoundCount() const {
         return mSoundList.GetSize();
@@ -125,12 +119,10 @@ class SoundPlayer {
     f32 mLpfFreq;                           // size 0x04, offset 0x30
     int mOutputLineFlag;                    // size 0x04, offset 0x34
     f32 mMainOutVolume;                     // size 0x04, offset 0x38
-    int mBiquadType;                        // size 0x04, offset 0x3c
-    f32 mBiquadValue;                       // size 0x04, offset 0x40
-    f32 mRemoteOutVolume[4];
-    f32 mMainSend;            // size 0x04, offset 0x44
-    f32 mFxSend[AUX_BUS_NUM]; // size 0x0c, offset 0x48
-}; // size 0x54
+    f32 mRemoteOutVolume[4];                // size 0x10, offset 0x3c
+    f32 mMainSend;                          // size 0x04, offset 0x4c
+    f32 mFxSend[AUX_BUS_NUM];               // size 0x0c, offset 0x50
+}; // size 0x5c
 } // NAMESPACE snd
 } // NAMESPACE nw4r
 

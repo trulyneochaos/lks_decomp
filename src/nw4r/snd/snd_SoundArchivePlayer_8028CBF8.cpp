@@ -102,7 +102,7 @@ typedef struct S8028D114 {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
-extern void fn_80290720(void *, int);
+extern void __dt__Q34nw4r3snd11SoundPlayerFv(void *, int);
 extern void fn_8029289C(void *);
 extern void DestroyImpl__Q44nw4r3snd6detail8PoolImplFPvUl(void *, void *, int);
 extern void Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl(void *, void *, int);
@@ -193,7 +193,7 @@ void fn_8028CE08(char *self)
     *(int *)(self + 0x18) = 0;
     *(int *)(self + 0x2c) = 0;
     for (i = 0; i < *(int *)(self + 0x38); i++) {
-        fn_80290720(*(char **)(self + 0x3c) + i * 0x5c, -1);
+        __dt__Q34nw4r3snd11SoundPlayerFv(*(char **)(self + 0x3c) + i * 0x5c, -1);
     }
     *(int *)(self + 0x38) = 0;
     *(int *)(self + 0x3c) = 0;
@@ -473,10 +473,10 @@ int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n) {
     return 0;
 }
 
-extern void fn_802905CC(char *);
-extern void fn_80291204(char *, int);
-extern void fn_80291518(char *, char *);
-extern void fn_80291368(char *, int);
+extern void __ct__Q34nw4r3snd11SoundPlayerFv(char *);
+extern void SetPlayableSoundCount__Q34nw4r3snd11SoundPlayerFi(char *, int);
+extern void detail_AppendPlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10PlayerHeap(char *, char *);
+extern void detail_SetPlayableSoundLimit__Q34nw4r3snd11SoundPlayerFi(char *, int);
 int fn_8028D6BC(char *self, void *arc, unsigned int *size, unsigned int limit)
 {
     int info[2];
@@ -498,12 +498,12 @@ int fn_8028D6BC(char *self, void *arc, unsigned int *size, unsigned int limit)
     obj = (char *)start;
     for (i = 0; i < n; i++, obj += 0x5c) {
         if (obj != 0) {
-            fn_802905CC(obj);
+            __ct__Q34nw4r3snd11SoundPlayerFv(obj);
         } else {
             __throw(0, 0, 0);
         }
         if (fn_80289F3C(arc, i, info)) {
-            fn_80291204(obj, info[0]);
+            SetPlayableSoundCount__Q34nw4r3snd11SoundPlayerFi(obj, info[0]);
             if (info[1] != 0) {
                 for (j = 0; j < info[0]; j++) {
                     r = fn_8028D5E8((int)self, size, limit, info[1]);
@@ -513,11 +513,11 @@ int fn_8028D6BC(char *self, void *arc, unsigned int *size, unsigned int limit)
                     if (r == 0) {
                         return 0;
                     }
-                    fn_80291518(obj, (char *)r);
+                    detail_AppendPlayerHeap__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10PlayerHeap(obj, (char *)r);
                 }
             }
         }
-        fn_80291368(obj, 0);
+        detail_SetPlayableSoundLimit__Q34nw4r3snd11SoundPlayerFi(obj, 0);
     }
     return 1;
 }
