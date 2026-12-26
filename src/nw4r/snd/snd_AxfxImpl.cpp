@@ -1,74 +1,87 @@
-// snd_AxfxImpl.cpp: native C++ (nw4r::snd::detail::AxfxImpl).
-// The class is the file's original translation unit: CreateHeap, DestroyHeap,
-// HookAlloc and RestoreAlloc, with the static state mCurrentFx/mAllocatedSize.
+#include <nw4r/snd/snd_AxfxImpl.h>
 
-typedef unsigned int u32;
+#include <nw4r/db_assert.h>
+#include <nw4r/ut/ut_algorithm.h>
 
-extern "C" {
-int MEMCreateFrmHeapEx(int, int, int);
-void* MEMDestroyFrmHeap(void*);
-void AXFXSetHooks(int, int);
-void AXFXGetHooks(unsigned int*, unsigned int*);
-void fn_802726E4(void);
-void fn_802727C0(void);
-}
+// The MEM headers do not define the NW4R invalid-handle value.
+#ifndef MEM_HEAP_INVALID_HANDLE
+#define MEM_HEAP_INVALID_HANDLE NULL
+#endif
 
-namespace nw4r { namespace snd { namespace detail {
+#define NW4R_SND_AXFXIMPL_ASSERTMSG(line, exp, ...)                            \
+    ((exp) ? (void)0                                                           \
+           : nw4r::db::Panic("snd_AxfxImpl.cpp", line, __VA_ARGS__))
+#define NW4R_SND_AXFXIMPL_ASSERT(line, exp)                                    \
+    NW4R_SND_AXFXIMPL_ASSERTMSG(line, exp, "NW4R:Failed assertion " #exp)
+#define NW4R_SND_AXFXIMPL_NULL_ASSERT(line, p)                                 \
+    NW4R_SND_AXFXIMPL_ASSERTMSG(line, (p) != NULL,                             \
+                                "NW4R:Pointer must not be NULL (" #p ")")
 
-class AxfxImpl {
-public:
-    void* mHeap;                            // 0x00
-    int mAllocCount;                        // 0x04
-    static AxfxImpl* mCurrentFx;            // 0x80557A98
-    static int mAllocatedSize;              // 0x80557A9C
+namespace nw4r {
+namespace snd {
+namespace detail {
 
-    bool CreateHeap(void* pBuffer, unsigned long size);
-    void DestroyHeap();
-    void HookAlloc(void* (**pAllocHook)(unsigned long),
-                   void (**pFreeHook)(void*));
-    u32 RestoreAlloc(void* (*pAllocHook)(unsigned long),
-                     void (*pFreeHook)(void*));
-};
+AxfxImpl* AxfxImpl::mCurrentFx = NULL;
+u32 AxfxImpl::mAllocatedSize = 0;
 
-AxfxImpl* AxfxImpl::mCurrentFx;
-int AxfxImpl::mAllocatedSize;
-
-// nw4r::snd::detail::AxfxImpl::CreateHeap(void*, unsigned long)
-bool AxfxImpl::CreateHeap(void* pBuffer, unsigned long size) {
-    int r;
-
-    if (pBuffer == 0 || size == 0) {
-        *(int*)this = 0;
-        return 0;
+bool AxfxImpl::CreateHeap(void* pBuffer, u32 size) {
+    if (pBuffer == NULL || size == 0) {
+        mHandle = NULL;
+        return false;
     }
-    r = MEMCreateFrmHeapEx((int)pBuffer, (int)size, 0);
-    *(int*)this = r;
-    return (unsigned int)(-r | r) >> 31;
+
+    mHandle = MEMCreateFrmHeap(pBuffer, size);
+    return mHandle != NULL;
 }
 
-// nw4r::snd::detail::AxfxImpl::DestroyHeap()
 void AxfxImpl::DestroyHeap() {
-    if (*(void**)this != 0) {
-        MEMDestroyFrmHeap(*(void**)this);
-        *(void**)this = 0;
+    if (mHandle != NULL) {
+        MEMDestroyFrmHeap(mHandle);
+        mHandle = NULL;
     }
 }
 
-// nw4r::snd::detail::AxfxImpl::HookAlloc(unsigned int (**)(unsigned long), void (**)(void*))
-void AxfxImpl::HookAlloc(void* (**pAllocHook)(unsigned long),
-                         void (**pFreeHook)(void*)) {
-    AXFXGetHooks((unsigned int*)pAllocHook, (unsigned int*)pFreeHook);
-    AXFXSetHooks((int)fn_802726E4, (int)fn_802727C0);
+void AxfxImpl::HookAlloc(AXFXAllocHook* pAllocHook, AXFXFreeHook* pFreeHook) {
+    AXFXGetHooks(pAllocHook, pFreeHook);
+    AXFXSetHooks(Alloc, Free);
     mCurrentFx = this;
     mAllocatedSize = 0;
 }
 
-// nw4r::snd::detail::AxfxImpl::RestoreAlloc(unsigned int (**)(unsigned long), void (**)(void*))
-u32 AxfxImpl::RestoreAlloc(void* (*pAllocHook)(unsigned long),
-                           void (*pFreeHook)(void*)) {
-    AXFXSetHooks((int)pAllocHook, (int)pFreeHook);
-    mCurrentFx = 0;
+u32 AxfxImpl::RestoreAlloc(AXFXAllocHook allocHook, AXFXFreeHook freeHook) {
+    AXFXSetHooks(allocHook, freeHook);
+    mCurrentFx = NULL;
     return mAllocatedSize;
 }
 
-}}} // namespace nw4r::snd::detail
+void* AxfxImpl::Alloc(u32 size) {
+    NW4R_SND_AXFXIMPL_NULL_ASSERT(136, mCurrentFx);
+    NW4R_SND_AXFXIMPL_ASSERT(137,
+                             mCurrentFx->mHandle != MEM_HEAP_INVALID_HANDLE);
+
+    void* addr = MEMAllocFromFrmHeap(mCurrentFx->mHandle, size);
+    NW4R_SND_AXFXIMPL_NULL_ASSERT(139, addr);
+
+    mCurrentFx->mAllocCount++;
+    mAllocatedSize += ut::RoundUp(size, 4);
+
+    return addr;
+}
+
+void AxfxImpl::Free(void* pBlock) {
+#pragma unused(pBlock)
+
+    NW4R_SND_AXFXIMPL_NULL_ASSERT(158, mCurrentFx);
+
+    if (mCurrentFx->mAllocCount != 0) {
+        mCurrentFx->mAllocCount--;
+    }
+
+    if (mCurrentFx->mAllocCount == 0) {
+        MEMFreeToFrmHeap(mCurrentFx->mHandle, MEM_FRM_HEAP_FREE_ALL);
+    }
+}
+
+} // namespace detail
+} // namespace snd
+} // namespace nw4r

@@ -11,22 +11,22 @@ namespace detail {
 
 struct AxfxImpl {
     // FE10: mIsActive lives in the Fx classes
-    MEMiHeapHead* mHeap; // at 0x0
+    MEMiHeapHead* mHandle; // at 0x0
     u32 mAllocCount;     // at 0x4
 
     static const u32 HEAP_SIZE_MIN = MEM_FRM_HEAP_MIN_SIZE + 32;
 
-    AxfxImpl() : mHeap(NULL), mAllocCount(0) {}
+    AxfxImpl() : mHandle(NULL), mAllocCount(0) {}
 
     bool CreateHeap(void* pBuffer, u32 size);
     void DestroyHeap();
 
     u32 GetHeapTotalSize() {
-        if (mHeap == NULL) {
+        if (mHandle == NULL) {
             return 0;
         }
 
-        return MEMGetHeapTotalSize(mHeap);
+        return MEMGetHeapTotalSize(mHandle);
     }
 
     void HookAlloc(AXFXAllocHook* pAllocHook, AXFXFreeHook* pFreeHook);

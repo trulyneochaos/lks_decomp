@@ -41259,20 +41259,11 @@ auto/text_80272558.c:
 	.text       start:0x80272558 end:0x802725B0
 
 nw4r/snd/snd_AxfxImpl.cpp:
-	extab       start:0x80020BE4 end:0x80020C04
-	extabindex  start:0x8004215C end:0x8004218C
-	.text       start:0x802725B0 end:0x802726E4
+	extab       start:0x80020BE4 end:0x80020C14
+	extabindex  start:0x8004215C end:0x800421A4
+	.text       start:0x802725B0 end:0x80272834
+	.rodata     start:0x80479A20 end:0x80479AC8
 	.sbss       start:0x80557A98 end:0x80557AA0
-
-nw4r/snd/text_802726E4.cpp:
-	extab       start:0x80020C04 end:0x80020C0C
-	extabindex  start:0x8004218C end:0x80042198
-	.text       start:0x802726E4 end:0x802727C0
-
-nw4r/snd/text_802727C0.cpp:
-	extab       start:0x80020C0C end:0x80020C14
-	extabindex  start:0x80042198 end:0x800421A4
-	.text       start:0x802727C0 end:0x80272834
 
 nw4r/snd/snd_AxManager.cpp:
 	extab       start:0x80020C14 end:0x80020DC0
