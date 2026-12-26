@@ -41431,37 +41431,22 @@ nw4r/snd/snd_Channel.cpp:
 	.text       start:0x8027B900 end:0x8027CDA8
 
 nw4r/snd/text_8027CDA8.cpp:
-	.text       start:0x8027CDA8 end:0x8027CE3C
+	.text       start:0x8027CDA8 end:0x8027CDC0
 
-nw4r/snd/text_8027CE3C.cpp:
+nw4r/snd/snd_debug.cpp:
 	extab       start:0x80021994 end:0x800219A4
 	extabindex  start:0x80042750 end:0x80042768
-	.text       start:0x8027CE3C end:0x8027CF48
-
-nw4r/snd/text_8027CF48.cpp:
-	extab       start:0x800219A4 end:0x800219C0
-	extabindex  start:0x80042768 end:0x80042774
-	.text       start:0x8027CF48 end:0x8027CFD4
+	.text       start:0x8027CDC0 end:0x8027CF48
+	.rodata     start:0x8047A440 end:0x8047A480
+	.sdata      start:0x80556390 end:0x80556398
 
 nw4r/snd/snd_DisposeCallbackManager.cpp:
-	extab       start:0x800219C0 end:0x800219E0
-	extabindex  start:0x80042774 end:0x800427A4
-	.text       start:0x8027CFD4 end:0x8027D14C
-
-nw4r/snd/text_8027D14C.cpp:
-	extab       start:0x800219E0 end:0x80021A44
-	extabindex  start:0x800427A4 end:0x800427B0
-	.text       start:0x8027D14C end:0x8027D2B0
-
-nw4r/snd/snd_SeqPlayer.cpp:
-	extab       start:0x80021A44 end:0x80021A4C
-	extabindex  start:0x800427B0 end:0x800427BC
-	.text       start:0x8027D2B0 end:0x8027D30C
-
-nw4r/snd/text_8027D30C.cpp:
-	extab       start:0x80021A4C end:0x80021AB0
-	extabindex  start:0x800427BC end:0x800427C8
-	.text       start:0x8027D30C end:0x8027D470
+	extab       start:0x800219A4 end:0x80021AB0
+	extabindex  start:0x80042768 end:0x800427C8
+	.text       start:0x8027CF48 end:0x8027D470
+	.data       start:0x804A8F60 end:0x804A8FC0
+	.bss        start:0x804DFA38 end:0x804DFA50
+	.sbss       start:0x80557AC0 end:0x80557AC8
 
 nw4r/snd/snd_DvdSoundArchive.cpp:
 	extab       start:0x80021AB0 end:0x80021AD4
