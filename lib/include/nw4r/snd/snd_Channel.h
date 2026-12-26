@@ -53,7 +53,7 @@ class Channel {
     typedef void Callback(Channel *dropChannel, ChannelCallbackStatus status,
                           u32 userData);
 
-    typedef ut::LinkList<Channel, 0xf8> LinkList;
+    typedef ut::LinkList<Channel, 0xf4> LinkList;
 
   public:
     static Channel *AllocChannel(int voiceChannelCount, int voiceOutCount,
@@ -123,7 +123,6 @@ class Channel {
     void SetReleaseIgnore(bool ignore) {
         mReleaseIgnoreFlag = ignore;
     }
-    void SetBiquadFilter(int type, f32 value);
     void SetRemoteFilter(int filter) {
         mRemoteFilter = filter;
     }
@@ -249,52 +248,50 @@ class Channel {
     bool mAllocFlag;              // size 0x01, offset 0x37
     bool mAutoSweep;              // size 0x01, offset 0x38
     bool mReleasePriorityFixFlag; // size 0x01, offset 0x39
-    u8 mReleaseIgnoreFlag;
-    u8 mBiquadType;   // size 0x01, offset 0x3b
-    u8 mRemoteFilter; // size 0x01, offset 0x3c
-    /* 3 bytes padding */
-    f32 mUserVolume;                   // size 0x04, offset 0x40
-    f32 mUserPitchRatio;               // size 0x04, offset 0x44
-    f32 mUserPan;                      // size 0x04, offset 0x48
-    f32 mUserSurroundPan;              // size 0x04, offset 0x4c
-    f32 mUserLpfFreq;                  // size 0x04, offset 0x50
-    f32 mBiquadValue;                  // size 0x04, offset 0x54
-    int mOutputLineFlag;               // size 0x04, offset 0x58
-    f32 mMainOutVolume;                // size 0x04, offset 0x5c
-    f32 mMainSend;                     // size 0x04, offset 0x60
-    f32 mFxSend[AUX_BUS_NUM];          // size 0x0c, offset 0x64
-    f32 mRemoteOutVolume[4];           // size 0x10, offset 0x70
-    f32 mRemoteSend[4];                // size 0x10, offset 0x80
-    f32 mRemoteFxSend[4];              // size 0x10, offset 0x90
-    f32 mUserPitch;                    // size 0x04, offset 0xa0
-    f32 mSweepPitch;                   // size 0x04, offset 0xa4
-    s32 mSweepCounter;                 // size 0x04, offset 0xa8
-    s32 mSweepLength;                  // size 0x04, offset 0xac
-    f32 mInitVolume;                   // size 0x04, offset 0xb0
-    f32 mInitPan;                      // size 0x04, offset 0xb4
-    f32 mInitSurroundPan;              // size 0x04, offset 0xb8
-    f32 mTune;                         // size 0x04, offset 0xbc
-    MoveValue<u8, u16> mSilenceVolume; // size 0x06, offset 0xc0
+    u8 mReleaseIgnoreFlag;        // size 0x01, offset 0x3a
+    /* 1 byte padding */
+    f32 mUserVolume;                   // size 0x04, offset 0x3c
+    f32 mUserPitchRatio;               // size 0x04, offset 0x40
+    f32 mUserPan;                      // size 0x04, offset 0x44
+    f32 mUserSurroundPan;              // size 0x04, offset 0x48
+    f32 mUserLpfFreq;                  // size 0x04, offset 0x4c
+    int mRemoteFilter;                 // size 0x04, offset 0x50
+    int mOutputLineFlag;               // size 0x04, offset 0x54
+    f32 mMainOutVolume;                // size 0x04, offset 0x58
+    f32 mMainSend;                     // size 0x04, offset 0x5c
+    f32 mFxSend[AUX_BUS_NUM];          // size 0x0c, offset 0x60
+    f32 mRemoteOutVolume[4];           // size 0x10, offset 0x6c
+    f32 mRemoteSend[4];                // size 0x10, offset 0x7c
+    f32 mRemoteFxSend[4];              // size 0x10, offset 0x8c
+    f32 mUserPitch;                    // size 0x04, offset 0x9c
+    f32 mSweepPitch;                   // size 0x04, offset 0xa0
+    s32 mSweepCounter;                 // size 0x04, offset 0xa4
+    s32 mSweepLength;                  // size 0x04, offset 0xa8
+    f32 mInitVolume;                   // size 0x04, offset 0xac
+    f32 mInitPan;                      // size 0x04, offset 0xb0
+    f32 mInitSurroundPan;              // size 0x04, offset 0xb4
+    f32 mTune;                         // size 0x04, offset 0xb8
+    MoveValue<u8, u16> mSilenceVolume; // size 0x06, offset 0xbc
     /* 2 bytes padding */
-    int mKey;             // size 0x04, offset 0xc8
-    int mOriginalKey;     // size 0x04, offset 0xcc
-    s32 mLength;          // size 0x04, offset 0xd0
-    PanMode mPanMode;     // size 0x04, offset 0xd4
-    PanCurve mPanCurve;   // size 0x04, offset 0xd8
-    int mAlternateAssign; // size 0x04, offset 0xdc
-    Callback *mCallback;  // size 0x04, offset 0xe0
-    u32 mCallbackData;    // size 0x04, offset 0xe4
+    int mKey;             // size 0x04, offset 0xc4
+    int mOriginalKey;     // size 0x04, offset 0xc8
+    s32 mLength;          // size 0x04, offset 0xcc
+    PanMode mPanMode;     // size 0x04, offset 0xd0
+    PanCurve mPanCurve;   // size 0x04, offset 0xd4
+    int mAlternateAssign; // size 0x04, offset 0xd8
+    Callback *mCallback;  // size 0x04, offset 0xdc
+    u32 mCallbackData;    // size 0x04, offset 0xe0
     WaveDataLocationCallback
-        *mWaveDataLocationCallback; // size 0x04, offset 0xe8
-    WaveData const *mWaveInfo;      // size 0x04, offset 0xec
-    Voice *mVoice;                  // size 0x04, offset 0xf0
-    Channel *mNextLink;             // size 0x04, offset 0xf4
+        *mWaveDataLocationCallback; // size 0x04, offset 0xe4
+    WaveData const *mWaveInfo;      // size 0x04, offset 0xe8
+    Voice *mVoice;                  // size 0x04, offset 0xec
+    Channel *mNextLink;             // size 0x04, offset 0xf0
   public:
-    ut::LinkListNode mLink; // size 0x08, offset 0xf8
+    ut::LinkListNode mLink; // size 0x08, offset 0xf4
 
   private:
     template <class> friend class InstancePool;
-}; // size 0x100
+}; // size 0xfc
 
 class ChannelManager {
   public:

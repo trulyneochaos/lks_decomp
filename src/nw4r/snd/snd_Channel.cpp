@@ -204,7 +204,7 @@ extern void Reset__Q44nw4r3snd6detail3LfoFv(void *);
 extern void Reset__Q44nw4r3snd6detail12EnvGeneratorFf(void *, float);
 extern void fn_802999D0(void *, int, int);
 extern void fn_80299C6C(void *);
-void fn_8027C640(char *self, int a, int b, int c)
+void Start__Q44nw4r3snd6detail7ChannelFRCQ44nw4r3snd6detail8WaveDataiUl(char *self, int a, int b, int c)
 {
     *(int *)(self + 0xcc) = b;
     Reset__Q44nw4r3snd6detail3LfoFv(self + 0x1c);

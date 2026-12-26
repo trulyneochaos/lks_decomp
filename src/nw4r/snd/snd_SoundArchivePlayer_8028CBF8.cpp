@@ -555,7 +555,7 @@ extern int fn_80289F24(void *, int, void *);
 extern int fn_80289F54(void *, int, void *);
 extern void *__ct__Q44nw4r3snd6detail4BankFPCv(void *, void *);
 extern void *__dt__Q44nw4r3snd6detail4BankFv(void *, int);
-extern int fn_802788EC(void *, int);
+extern int NoteOn__Q44nw4r3snd6detail4BankCFRCQ44nw4r3snd6detail10NoteOnInfo(void *, int);
 extern char lbl_80556570;
 extern char lbl_804AA298[];
 extern char lbl_8047D2B8[];
@@ -1017,7 +1017,7 @@ int fn_8028FFFC(int *self, char *p, int unused, int arg)
         Panic__Q24nw4r2dbFPCciPCce((const char *)&lbl_80556570, 0x32, lbl_804AA298);
     }
     bank[3] = b;
-    r = fn_802788EC(bank, arg);
+    r = NoteOn__Q44nw4r3snd6detail4BankCFRCQ44nw4r3snd6detail10NoteOnInfo(bank, arg);
     __dt__Q44nw4r3snd6detail4BankFv(bank, -1);
     return r;
 }
