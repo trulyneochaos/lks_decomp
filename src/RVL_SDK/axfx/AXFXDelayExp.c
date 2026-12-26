@@ -195,7 +195,7 @@ typedef struct {
     unsigned short f6c;
 } VPB;
 extern char lbl_804C6480[];
-extern int* lbl_805581C0;
+extern int* __MIXRmtChannel;
 extern char lbl_804C7010[];
 extern void (*lbl_804C7010_p)(void);
 extern void (*lbl_804FA560_p)(void);
@@ -1914,18 +1914,18 @@ extern unsigned int __AXFXAlloc;
 extern unsigned int __AXFXFree;
 void AXFXGetHooks(unsigned int* a, unsigned int* b);
 
-void fn_803BA648(int *p);
+void __MIXSetPan(int *p);
 
-unsigned short fn_803BA6FC(int x);
+unsigned short __MIXGetVolume(int x);
 
 extern int lbl_805581B0;
 extern int lbl_805581B4;
 extern int lbl_805581B8;
-void fn_803BA648(int*);
-void fn_803BC320(int);
+void __MIXSetPan(int*);
+void __MIXRmtResetChannel(int);
 void fn_803BA738(int* p);
 
-void fn_803BC320(int i);
+void __MIXRmtResetChannel(int i);
 
 unsigned int DSPCheckMailToDSP(void);
 

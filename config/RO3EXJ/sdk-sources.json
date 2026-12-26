@@ -1,7 +1,7 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 267,
- "objects": 216,
+ "sources": 268,
+ "objects": 217,
  "units": [
   {
    "unit": "MSL_C/FILE_POS.c",
@@ -13322,6 +13322,23 @@
    "retail_banner": null,
    "files": [
     "src/RVL_SDK/os/OSExec.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/mix/remote.c",
+   "repo_url": "https://github.com/YggdrasziI/mlab-decomp",
+   "commit": "81abeaa617c5d6f876f4ae6e5a7678f3df94351c",
+   "ref_source": "src/RVL_SDK/mix/remote.c",
+   "ref_version": "RM7E4F",
+   "ref_build": "mlab-decomp-RM7E4F",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/mix/remote.c",
+    "lib/include/revolution/MIX.h"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"

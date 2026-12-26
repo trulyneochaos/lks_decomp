@@ -159,7 +159,7 @@ void GXCPInterruptHandler(short, void*);
 extern unsigned int __AXFXFree;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
-extern int* lbl_805581C0;
+extern int* __MIXRmtChannel;
 extern char lbl_804C7010[];
 extern void (*lbl_804C7010_p)(void);
 extern void (*lbl_804FA560_p)(void);
@@ -1972,11 +1972,11 @@ extern unsigned int __AXFXAlloc;
 extern unsigned int __AXFXFree;
 void AXFXGetHooks(unsigned int* a, unsigned int* b);
 
-void fn_803BA648(int *p);
+void __MIXSetPan(int *p);
 
-unsigned short fn_803BA6FC(int x);
+unsigned short __MIXGetVolume(int x);
 
-void fn_803BC320(int i);
+void __MIXRmtResetChannel(int i);
 
 unsigned int DSPReadMailFromDSP(void);
 

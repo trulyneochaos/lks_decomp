@@ -53695,6 +53695,7 @@ RVL_SDK/mix/mix.c:
 
 RVL_SDK/mix/remote.c:
 	.text       start:0x803BBEE4 end:0x803BC378
+	.sbss       start:0x805581C0 end:0x805581C8
 
 RVL_SDK/dsp/dsp.c:
 	.text       start:0x803BC378 end:0x803BC5F4

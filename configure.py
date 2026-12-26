@@ -14584,7 +14584,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/axfx/AXFXDelayExp.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(NonMatching, "auto/text_803B9BB0.c"),
             Object(NonMatching, "RVL_SDK/mix/mix.c"),
-            Object(NonMatching, "RVL_SDK/mix/remote.c"),
+            Object(Matching, "RVL_SDK/mix/remote.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
             Object(Matching, "RVL_SDK/dsp/dsp.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/dsp/dsp_debug.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/gx/GXFifo.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_0),

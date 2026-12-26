@@ -159,7 +159,7 @@ void fn_803BE0A4(short, void*);
 extern unsigned int lbl_80557194;
 extern int lbl_805581BC;
 extern char lbl_804C6480[];
-extern int* lbl_805581C0;
+extern int* __MIXRmtChannel;
 extern char lbl_804C7010[];
 extern void (*lbl_804C7010_p)(void);
 extern void (*lbl_804FA560_p)(void);
@@ -5692,7 +5692,7 @@ void AXFXGetHooks(unsigned int* a, unsigned int* b) {
     *b = lbl_80557194;
 }
 
-void fn_803BA648(int *p)
+void __MIXSetPan(int *p)
 {
     char *base = lbl_804C6480;
     unsigned int a = p[6];
@@ -5719,17 +5719,17 @@ void fn_803BA648(int *p)
     }
 }
 
-unsigned short fn_803BA6FC(int x)
+unsigned short __MIXGetVolume(int x)
 {
     if (x <= -0x388) return 0;
     if (x >= 0x3c) return 0xFF64;
     return ((unsigned short*)lbl_804C6480)[x + 0x388];
 }
 
-void fn_803BC320(int i)
+void __MIXRmtResetChannel(int i)
 {
     int off = i * 0x44;
-    int* p = (int*)((char*)lbl_805581C0 + off);
+    int* p = (int*)((char*)__MIXRmtChannel + off);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;

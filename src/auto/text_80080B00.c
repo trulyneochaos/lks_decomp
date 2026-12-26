@@ -3,11 +3,11 @@
 
 int OSEnableInterrupts(void);
 void OSRestoreInterrupts(int);
-void fn_803BA854(void);
+void MIXUpdateSettings(void);
 extern void (*lbl_80557618)(void);
 void fn_80080B00(void) {
     int s = OSEnableInterrupts();
-    fn_803BA854();
+    MIXUpdateSettings();
     if (lbl_80557618) lbl_80557618();
     OSRestoreInterrupts(s);
 }
