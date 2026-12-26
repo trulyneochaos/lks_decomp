@@ -42188,10 +42188,13 @@ game/snd_StrmChannel.c:
 auto/text_80292AD8.c:
 	.text       start:0x80292AD8 end:0x80292AE8
 
-game/snd_StrmFile.c:
+nw4r/snd/snd_StrmFile.cpp:
 	extab       start:0x800239D0 end:0x80023A18
 	extabindex  start:0x80043560 end:0x800435CC
 	.text       start:0x80292AE8 end:0x802939D4
+	.rodata     start:0x8047E110 end:0x8047E448
+	.data       start:0x804AA558 end:0x804AA670
+	.sdata      start:0x80556588 end:0x805565C0
 
 auto/text_802939D4.c:
 	.text       start:0x802939D4 end:0x802939E4

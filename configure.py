@@ -12147,7 +12147,7 @@ config.libs = [
             Object(Matching, "nw4r/snd/snd_SoundThread.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(NonMatching, "game/snd_StrmChannel.c"),
             Object(NonMatching, "auto/text_80292AD8.c"),
-            Object(NonMatching, "game/snd_StrmFile.c"),
+            Object(Matching, "nw4r/snd/snd_StrmFile.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(NonMatching, "auto/text_802939D4.c"),
             Object(NonMatching, "auto/text_802939E4.c"),
             Object(NonMatching, "auto/text_80293AFC.c"),
