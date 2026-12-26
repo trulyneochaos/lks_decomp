@@ -177,6 +177,11 @@ class SeqPlayer : public BasicPlayer,
 
     static void InitGlobalVariable();
 
+  public:
+    static void InitSeqPlayer();
+
+  private:
+
   private:
     static const int DEFAULT_TEMPO = 120;
     static const int DEFAULT_TIMEBASE = 48;

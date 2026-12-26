@@ -42290,31 +42290,15 @@ nw4r/snd/snd_SoundStartable.cpp:
 	extabindex  start:0x80043440 end:0x8004344C
 	.text       start:0x802917FC end:0x802918A8
 
-nw4r/snd/text_802918A8.cpp:
-	extab       start:0x8002378C end:0x80023794
-	extabindex  start:0x8004344C end:0x80043458
-	.text       start:0x802918A8 end:0x80291970
-
-nw4r/snd/text_80291970.cpp:
-	extab       start:0x80023794 end:0x8002379C
-	extabindex  start:0x80043458 end:0x80043464
-	.text       start:0x80291970 end:0x80291C84
-
 nw4r/snd/snd_SoundSystem.cpp:
-	extab       start:0x8002379C end:0x800237A4
-	extabindex  start:0x80043464 end:0x80043470
-	.text       start:0x80291C84 end:0x80291D00
-
-nw4r/snd/text_80291D00.cpp:
-	extab       start:0x800237A4 end:0x800237AC
-	extabindex  start:0x80043470 end:0x8004347C
-	.text       start:0x80291D00 end:0x80291D90
-
-nw4r/snd/text_80291D90.cpp:
-	extab       start:0x800237AC end:0x800237B4
-	extabindex  start:0x8004347C end:0x80043488
-	.text       start:0x80291D90 end:0x80291DD8
+	extab       start:0x8002378C end:0x800237B4
+	extabindex  start:0x8004344C end:0x80043488
+	.text       start:0x802918A8 end:0x80291DD8
 	.ctors      start:0x8045C14C end:0x8045C150
+	.rodata     start:0x8047DD28 end:0x8047DF48
+	.bss        start:0x804E0378 end:0x804E06A8
+	.sdata      start:0x80556580 end:0x80556588
+	.sbss       start:0x80557AF0 end:0x80557AF8
 
 nw4r/snd/snd_SoundThread.cpp:
 	extab       start:0x800237B4 end:0x80023938

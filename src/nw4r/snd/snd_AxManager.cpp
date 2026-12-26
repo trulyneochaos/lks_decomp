@@ -373,9 +373,9 @@ extern void AXRegisterAuxBCallback(void *, void *);
 extern void AXRegisterAuxCCallback(void *, void *);
 extern void *AXRegisterCallback(void *);
 extern void fn_8027392C(void);
-void fn_80272EC8(char *param_1);
+void Init__Q44nw4r3snd6detail9AxManagerFv(char *param_1);
 
-void fn_80272EC8(char *param_1)
+void Init__Q44nw4r3snd6detail9AxManagerFv(char *param_1)
 {
     volatile int saved;
     void *handle;

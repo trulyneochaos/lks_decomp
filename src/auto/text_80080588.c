@@ -3,9 +3,9 @@
 
 extern void GetInstance__Q44nw4r3snd6detail9AxManagerFv();
 extern void PrepareReset__Q44nw4r3snd6detail9AxManagerFv();
-extern void fn_80291D00();
+extern void WaitForResetReady__Q34nw4r3snd11SoundSystemFv();
 void fn_80080588(void) {
     GetInstance__Q44nw4r3snd6detail9AxManagerFv();
     PrepareReset__Q44nw4r3snd6detail9AxManagerFv();
-    fn_80291D00();
+    WaitForResetReady__Q34nw4r3snd11SoundSystemFv();
 }

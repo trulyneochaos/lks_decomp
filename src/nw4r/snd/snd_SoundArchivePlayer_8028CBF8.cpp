@@ -115,7 +115,7 @@ extern char lbl_804AA218[];
 extern char lbl_804AA200[];
 extern char lbl_804AA1D8[];
 typedef struct S8028CBF8_info { int f[8]; } S8028CBF8_info;
-extern int fn_80291CF8(void);
+extern int IsInitializedSoundSystem__Q34nw4r3snd11SoundSystemFv(void);
 extern int fn_8028D184(void *, void *, void *, void *);
 extern void fn_802927BC(char *, void *, unsigned int, int);
 #pragma use_lmw_stmw on
@@ -129,10 +129,10 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
     int m;
     unsigned int lim;
 
-    if (fn_80291CF8() == 0) {
+    if (IsInitializedSoundSystem__Q34nw4r3snd11SoundSystemFv() == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x82, lbl_8047D2B8 + 0x1b);
     }
-    if (fn_80291CF8() == 0) {
+    if (IsInitializedSoundSystem__Q34nw4r3snd11SoundSystemFv() == 0) {
         return 0;
     }
     if (a4 == 0) {
@@ -174,7 +174,7 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
         }
     }
     fn_802927BC(self + 0xc4, a7, a6, m);
-    if (fn_80291CF8() == 0) {
+    if (IsInitializedSoundSystem__Q34nw4r3snd11SoundSystemFv() == 0) {
         return 0;
     }
     *(char **)(self + 0x2c) = self + 0xb8;

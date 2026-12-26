@@ -50,7 +50,7 @@ void *dtor_8027B9DC(void *self, int deleting)
 
 // --- snd_Channel_8027BA1C.c
 #pragma push
-int fn_8027BA1C(int a, int b) { return (b + 1) * 0xfc; }
+int GetRequiredMemSize__Q44nw4r3snd6detail14ChannelManagerFi(int a, int b) { return (b + 1) * 0xfc; }
 #pragma pop
 
 // --- snd_Channel_8027BA28.c
@@ -67,7 +67,7 @@ typedef struct {
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int level);
 extern int CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(Obj* a, void* b, void* c, int d);
-void fn_8027BA28(Obj* self, void* a, void* b)
+void Setup__Q44nw4r3snd6detail14ChannelManagerFPvUl(Obj* self, void* a, void* b)
 {
     int level;
 

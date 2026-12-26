@@ -3,7 +3,7 @@ extern "C" {
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern short lbl_804DFD28[16];
-void fn_802840BC(void)
+void InitSeqPlayer__Q44nw4r3snd6detail9SeqPlayerFv(void)
 {
     int i;
 
