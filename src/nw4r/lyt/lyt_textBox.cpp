@@ -88,13 +88,14 @@ extern "C" int fn_8038D440(Str* self, const void* src, unsigned short idx, unsig
     ret = idx + n;
     self->unkFE = ret;
     self->buf[ret] = 0;
-    return ret;
+    return (unsigned short)n;
 }
 
-extern "C" int fn_8038D580(Str* self, void* src, unsigned int idx, unsigned int count) {
+extern "C" int fn_8038D580(Str* self, void* src, unsigned short idx, unsigned int count) {
     unsigned short len;
     unsigned int size;
     unsigned int n;
+    unsigned short ret;
 
     if (self->buf == 0) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x2E1, lbl_80493414 + 0x2FE);
@@ -103,10 +104,10 @@ extern "C" int fn_8038D580(Str* self, void* src, unsigned int idx, unsigned int 
     if (self->len == 0) {
         len = 0;
     } else {
-        if (self->len >= 2) {
+        if (self->len < 2) {
             Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x268, lbl_80493414 + 0x2AC);
         }
-        len = (self->len >> 1) - 1;
+        len = (unsigned short)(((unsigned int)self->len >> 1) - 1);
     }
     if (idx >= len) {
         Warning__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x2E9, lbl_80493414 + 0x311);
@@ -121,9 +122,10 @@ extern "C" int fn_8038D580(Str* self, void* src, unsigned int idx, unsigned int 
         Warning__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x2F1, lbl_80493414 + 0x32A, count - n);
     }
     memcpy(self->buf + idx, src, n * 2);
-    self->len = idx + n;
-    self->buf[idx + n] = 0;
-    return 1;
+    ret = idx + n;
+    self->unkFE = ret;
+    self->buf[ret] = 0;
+    return (unsigned short)n;
 }
 
 extern "C" {
