@@ -17,13 +17,18 @@ struct G3dObj {
     void **vtable;
     G3dObj *child;
 };
+
+struct G3dObjInterface {
+    virtual void f0();
+    virtual void f1(int, int, G3dObj *);
+};
 #pragma push
 #pragma global_optimizer off
 extern "C" void *fn_8031639C(void **self)
 {
     void *child = self[1];
     if (child != 0) {
-        (*(void (** volatile *)(void *, int, int, void **))child)[3](child, 0x10001, 0, self);
+        reinterpret_cast<G3dObjInterface *>(child)->f1(0x10001, 0, reinterpret_cast<G3dObj *>(self));
         if (self[1] != 0) {
             nw4r::db::Panic(lbl_8048BC54, 0x38, lbl_8048BC54 + 0xc);
         }
