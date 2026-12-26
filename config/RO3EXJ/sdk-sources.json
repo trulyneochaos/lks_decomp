@@ -1,7 +1,7 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 248,
- "objects": 197,
+ "sources": 254,
+ "objects": 203,
  "units": [
   {
    "unit": "MSL_C/FILE_POS.c",
@@ -13006,6 +13006,113 @@
    ],
    "status": "code-only (NonMatching)",
    "objdiff": "fuzzy 10.60% -> 47.25%, data 100%"
+  },
+  {
+   "unit": "RVL_SDK/ax/AXCL.c",
+   "repo_url": "https://github.com/YggdrasziI/mlab-decomp",
+   "commit": "81abeaa617c5d6f876f4ae6e5a7678f3df94351c",
+   "ref_source": "src/RVL_SDK/ax/AXCL.c",
+   "ref_version": "RM7E4F",
+   "ref_build": "mlab-decomp-RM7E4F",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/ax/AXCL.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/sc/scapi_prdinfo.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/sc/scapi_prdinfo.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/sc/scapi_prdinfo.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "product area/game region tables trimmed to the retail entries (no CHN, KR, CN)"
+  },
+  {
+   "unit": "RVL_SDK/wpad/WPADHIDParser.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/wpad/WPADHIDParser.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/wpad/WPADHIDParser.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/thp/THPDec.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/thp/THPDec.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/thp/THPDec.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/tpl/TPL.c",
+   "repo_url": "https://github.com/doldecomp/forecast",
+   "commit": "92a5782ad2ffd30b4d84c17ac9777d696b5a2f17",
+   "ref_source": "src/revolution/TPL/TPL.c",
+   "ref_version": "HAFE",
+   "ref_build": "forecast-HAFE",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/tpl/TPL.c",
+    "lib/include/revolution/tpl.h"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "TPLGetGXTexObjFromPaletteCI added (structure after rhf src/revolution/tpl/TPL.c); TPLGet uses id %= n",
+   "extra_refs": [
+    {
+     "repo_url": "https://github.com/conhlee/rhf",
+     "commit": "02b140c9e7007e2a4ddd61c80ac3f2eb35251ed7",
+     "ref_source": "src/revolution/tpl/TPL.c",
+     "license": "CC0-1.0"
+    }
+   ]
+  },
+  {
+   "unit": "nw4r/g3d/g3d_transform.cpp",
+   "repo_url": "https://github.com/Etrainquandt17/Whippy",
+   "commit": "2abb43f36085f6aa8c1447774d8eed3a1732d38d",
+   "ref_source": "src/nw4r/g3d/g3d_transform.cpp",
+   "ref_version": "SUKE01",
+   "ref_build": "Whippy-SUKE01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/g3d/g3d_transform.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
   }
  ],
  "header_repositories": {

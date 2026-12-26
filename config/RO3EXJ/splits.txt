@@ -49738,6 +49738,7 @@ nw4r/g3d/g3d_state_80326D94.cpp:
 
 nw4r/g3d/g3d_transform.cpp:
 	.text       start:0x80326DFC end:0x803270EC
+	.sdata2     start:0x8055E4C8 end:0x8055E4D0
 
 nw4r/g3d/text_803270EC.cpp:
 	.text       start:0x803270EC end:0x80327120
@@ -53800,6 +53801,8 @@ RVL_SDK/ax/AXAux.c:
 
 RVL_SDK/ax/AXCL.c:
 	.text       start:0x803B659C end:0x803B7024
+	.bss        start:0x804FA420 end:0x804FA520
+	.sbss       start:0x805580D0 end:0x805580F0
 
 RVL_SDK/ax/AXOut.c:
 	.text       start:0x803B7024 end:0x803B7884
@@ -54438,6 +54441,8 @@ RVL_SDK/sc/scapi.c:
 
 RVL_SDK/sc/scapi_prdinfo.c:
 	.text       start:0x803E7CB4 end:0x803E7F28
+	.data       start:0x804C8E38 end:0x804C8E90
+	.sdata      start:0x805573C8 end:0x805573D8
 
 RVL_SDK/bte/gki_buffer.c:
 	.text       start:0x803E7F28 end:0x803E936C
@@ -54711,6 +54716,10 @@ RVL_SDK/wpad/WPAD_80416600.c:
 
 RVL_SDK/wpad/WPADHIDParser.c:
 	.text       start:0x8041DE50 end:0x804232F0
+	.data       start:0x804CF020 end:0x804CF5C0
+	.bss        start:0x80550688 end:0x805506F0
+	.sbss       start:0x805583E0 end:0x805583F8
+	.sdata2     start:0x8055F758 end:0x8055F7B8
 
 RVL_SDK/wpad/WPADEncrypt.c:
 	.text       start:0x804232F0 end:0x80424398
@@ -54737,10 +54746,10 @@ RVL_SDK/kpad/KPAD.c:
 	.text       start:0x8042957C end:0x8042C724
 
 RVL_SDK/tpl/TPL.c:
-	.text       start:0x8042C724 end:0x8042C938
-
-auto/text_8042C938.c:
-	.text       start:0x8042C938 end:0x8042CA50
+	.text       start:0x8042C724 end:0x8042CA50
+	.data       start:0x804D1AD8 end:0x804D1B08
+	.sdata      start:0x80557518 end:0x80557520
+	.sdata2     start:0x8055F828 end:0x8055F830
 
 RVL_SDK/wenc/wenc.c:
 	.text       start:0x8042CA50 end:0x8042CD28
@@ -54754,6 +54763,12 @@ RVL_SDK/arc/arc.c:
 
 RVL_SDK/thp/THPDec.c:
 	.text       start:0x8042D6A0 end:0x80430A70
+	.rodata     start:0x80495928 end:0x804959B8
+	.data       start:0x804D1B78 end:0x804D1BC0
+	.bss        start:0x80553EA0 end:0x80553FF0
+	.sdata      start:0x80557528 end:0x80557530
+	.sbss       start:0x80558460 end:0x80558588
+	.sdata2     start:0x8055F838 end:0x8055F858
 
 RVL_SDK/thp/THPAudio.c:
 	.text       start:0x80430A70 end:0x80430F04

@@ -336,7 +336,7 @@ void fn_803B5978(void);
 void fn_803B8888(void);
 void fn_803B7B6C(void);
 void fn_803B5E84(void);
-void fn_803B6FD0(void);
+void __AXClQuit(void);
 void fn_803B5A54(int* p);
 
 extern float lbl_8055EF44;
@@ -4726,7 +4726,7 @@ void fn_803B57B8(void)
         fn_803B8888();
         fn_803B7B6C();
         fn_803B5E84();
-        fn_803B6FD0();
+        __AXClQuit();
         lbl_80558078 = 0;
     }
 }
@@ -5014,12 +5014,12 @@ void fn_803B6F94(void)
     lbl_805580D0 = 0x8000;
 }
 
-void fn_803B6FD0(void)
+void __AXClQuit(void)
 {
 }
 
 extern int lbl_805580E0;
-void fn_803B6FD4(int arg0) {
+void AXSetMode(int arg0) {
     lbl_805580E0 = arg0;
 }
 
@@ -5041,7 +5041,7 @@ unsigned short AXGetAuxCReturnVolume(void)
     return lbl_805580D0;
 }
 
-void fn_803B6FF4(unsigned int value)
+void AXSetMasterVolume(unsigned int value)
 {
     if (value > 0x8000) {
         value = 0x8000;

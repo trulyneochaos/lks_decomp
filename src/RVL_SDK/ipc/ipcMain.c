@@ -2814,7 +2814,7 @@ int WPADSetExtensionCallback(int idx, int value);
 
 int WPADGetDataFormat(int index);
 
-int fn_8041D6B8(void *, unsigned int, unsigned char, int);
+int WPADiSendSetReportType(void *, unsigned int, unsigned char, int);
 int fn_80419C34(int index, unsigned int value);
 
 void __infoCallback(int index, int status);

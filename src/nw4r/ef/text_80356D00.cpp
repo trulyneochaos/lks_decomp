@@ -27,7 +27,7 @@ extern const float lbl_8055CE80;
 extern char *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
 extern void UpdateAllVoicesSync__Q44nw4r3snd6detail12VoiceManagerFUl(char *, int);
 extern void fn_80273EDC(void *, int);
-extern void fn_803B6FF4(unsigned int);
+extern void AXSetMasterVolume(unsigned int);
 extern void AXSetAuxAReturnVolume(unsigned short);
 extern void AXSetAuxBReturnVolume(unsigned short);
 extern void AXSetAuxCReturnVolume(unsigned short);
@@ -107,6 +107,6 @@ void fn_802730D8(FadeSelf *self)
     {
         float v = FadeLerp(&self->b2c) * FadeLerp(&self->b3c);
         if (v > lbl_8055CE74) v = lbl_8055CE74; else if (v < lbl_8055CE70) v = lbl_8055CE70;
-        fn_803B6FF4((unsigned short)(int)(lbl_8055CE80 * v));
+        AXSetMasterVolume((unsigned short)(int)(lbl_8055CE80 * v));
     }
 }

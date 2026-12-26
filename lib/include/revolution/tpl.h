@@ -2,7 +2,6 @@
 #define REVOLUTION_TPL_H
 
 #include <revolution/GX/GXTypes.h>
-#include <revolution/GX/GXTypes.h>
 #include <revolution/types.h>
 #include <revolution/GX/GXTexture.h>
 
@@ -58,6 +57,7 @@ void TPLBind(TPLPalette* pal);
 
 TPLDescriptor* TPLGet(TPLPalette* pal, u32 id);
 void TPLGetGXTexObjFromPalette(TPLPalette* pal, GXTexObj* texObj, u32 id);
+void TPLGetGXTexObjFromPaletteCI(TPLPalette* pal, GXTexObj* texObj, GXTlutObj* tlutObj, GXTlut tlut, u32 id);
 
 #ifdef __cplusplus
 }

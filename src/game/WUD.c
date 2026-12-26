@@ -10846,7 +10846,7 @@ int fn_80419BEC(int index)
     return value;
 }
 
-int fn_8041D6B8(void *, unsigned int, unsigned char, int);
+int WPADiSendSetReportType(void *, unsigned int, unsigned char, int);
 int fn_80419C34(int index, unsigned int value)
 {
     unsigned char *p = lbl_8054CF90[index];
@@ -10859,7 +10859,7 @@ int fn_80419C34(int index, unsigned int value)
         if (ready == 0) {
             result = -2;
         } else if (current != value) {
-            if (fn_8041D6B8(p + 0x160, value, p[0x98e], 0) == 0) {
+            if (WPADiSendSetReportType(p + 0x160, value, p[0x98e], 0) == 0) {
                 result = -2;
             } else {
                 level = OSDisableInterrupts();

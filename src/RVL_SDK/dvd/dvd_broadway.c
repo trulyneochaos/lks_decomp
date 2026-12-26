@@ -336,7 +336,7 @@ void __AXAllocInit(void);
 void fn_803B8888(void);
 void fn_803B7B6C(void);
 void fn_803B5E84(void);
-void fn_803B6FD0(void);
+void __AXClQuit(void);
 void __AXRemoveFromStack(int* p);
 
 extern float lbl_8055EF44;
@@ -1839,10 +1839,10 @@ void* __AXGetCommandListAddress(void);
 
 void __AXClInit(void);
 
-void fn_803B6FD0(void);
+void __AXClQuit(void);
 
 extern int __AXClMode;
-void fn_803B6FD4(int arg0);
+void AXSetMode(int arg0);
 
 extern unsigned short __AXAuxAVolume;
 unsigned short AXGetAuxAReturnVolume(void);
@@ -1853,7 +1853,7 @@ unsigned short AXGetAuxBReturnVolume(void);
 extern unsigned short __AXAuxCVolume;
 unsigned short AXGetAuxCReturnVolume(void);
 
-void fn_803B6FF4(unsigned int value);
+void AXSetMasterVolume(unsigned int value);
 
 void AXSetAuxAReturnVolume(unsigned short value);
 
