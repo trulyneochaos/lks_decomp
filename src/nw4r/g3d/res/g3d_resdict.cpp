@@ -1,21 +1,19 @@
-// g3d_resdict.cpp: native C++.
+#include <nw4r/g3d.h>
 
-typedef unsigned int u32;
+namespace nw4r {
+namespace g3d {
 
-struct ResName {
-    const char *name;
-};
+extern "C" ResDicNodeData* fn_80330280(const ResDic*, const ResName);
 
-struct ResDic {
-    void *root;
-};
+s32 ResDic::GetIndex(const ResName name) const {
+    if (IsValid() && name.IsValid()) {
+        ResDicNodeData* pNode = fn_80330280(this, name);
+        if (pNode != NULL) {
+            return pNode - (ref().data + 1);
+        }
+    }
+    return NOT_FOUND;
+}
 
-struct ResDicNode {
-    unsigned short flag;
-    unsigned short shift;
-    unsigned short left;
-    unsigned short right;
-    u32 stringOffset;
-};
-
-extern "C" ResDicNode *fn_80330280(ResDic *dic, ResName *name);
+} // namespace g3d
+} // namespace nw4r

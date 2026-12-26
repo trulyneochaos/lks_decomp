@@ -1,5 +1,9 @@
-// text_8030FD74.cpp: native C++.
+#include <nw4r/g3d.h>
 
-extern "C" void fn_8030FD74(int* arg0, int arg1) {
-    *arg0 = arg1;
-}
+namespace nw4r {
+namespace g3d {
+
+Camera::Camera(CameraData* pData) : ResCommon(pData) {}
+
+} // namespace g3d
+} // namespace nw4r

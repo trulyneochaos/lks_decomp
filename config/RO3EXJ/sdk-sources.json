@@ -1,6 +1,6 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 241,
+ "sources": 244,
  "objects": 197,
  "units": [
   {
@@ -9791,6 +9791,38 @@
    "objdiff": "2 functions newly 100%, 5 at 100% in span"
   },
   {
+   "unit": "nw4r/g3d/res/g3d_resdict.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/g3d/res/g3d_resdict.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/g3d/res/g3d_resdict.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "nw4r/g3d/text_8030FD74.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/g3d/g3d_camera.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/g3d/text_8030FD74.cpp"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
    "unit": "nw4r/lyt/lyt_animation.cpp",
    "repo_url": "https://github.com/SMGCommunity/Petari",
    "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
@@ -12674,6 +12706,23 @@
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "nw4r/ut/ut_ResFont_80456154.cpp",
+   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
+   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "ref_source": "src/nw4r/ut/ut_ResFont.cpp",
+   "ref_version": "RSPE01_01",
+   "ref_build": "wii-sports-RSPE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/ut/ut_ResFont_80456154.cpp",
+    "lib/include/nw4r/ut/ut_ResFont.h"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "5 functions 99.99% fuzzy, 4 at 100%"
   },
   {
    "unit": "nw4r/ut/ut_TagProcessorBase.cpp",
