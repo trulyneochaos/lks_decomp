@@ -37,7 +37,7 @@ class WsdPlayer : public BasicPlayer,
 
         virtual bool GetWaveSoundData(WaveSoundInfo *info,
                                       WaveSoundNoteInfo *noteInfo,
-                                      WaveData *waveData,
+                                      WaveInfo *waveData,
                                       void const *waveSoundData, int index,
                                       int noteIndex, u32 userData) const = 0;
 

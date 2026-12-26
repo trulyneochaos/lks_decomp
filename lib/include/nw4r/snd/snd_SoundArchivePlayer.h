@@ -111,7 +111,7 @@ class SoundArchivePlayer : public detail::DisposeCallback,
 
         virtual bool GetWaveSoundData(detail::WaveSoundInfo *info,
                                       detail::WaveSoundNoteInfo *noteInfo,
-                                      detail::WaveData *waveData,
+                                      detail::WaveInfo *waveData,
                                       void const *waveSoundData, int index,
                                       int noteIndex, u32 userData) const;
 

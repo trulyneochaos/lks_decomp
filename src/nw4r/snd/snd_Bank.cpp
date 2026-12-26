@@ -23,8 +23,8 @@ Channel* Bank::NoteOn(const NoteOnInfo& noteOnInfo) const {
         return NULL;
     }
 
-    WaveData waveParam;
-    const WaveData* waveInfoAddress;
+    WaveInfo waveParam;
+    const WaveInfo* waveInfoAddress;
     result = mBankReader.ReadWaveInfo(&waveParam, instInfo.waveDataLocation,
                                       mWaveDataAddress, &waveInfoAddress);
     if (!result) {

@@ -4,6 +4,11 @@
 
 #include <nw4r/snd/snd_global.h>
 
+#include <nw4r/db_assert.h>
+
+#define NW4R_SND_UTIL_ASSERT(line, exp, msg)                                   \
+    ((exp) ? (void)0 : nw4r::db::Panic("Util.h", line, msg))
+
 namespace nw4r {
 namespace snd {
 namespace detail {
@@ -67,6 +72,8 @@ public:
     template <typename T0, typename T1, typename T2, typename T3>
     static inline const T0*
     GetDataRefAddress0(const DataRef<T0, T1, T2, T3>& rRef, const void* pBase) {
+        NW4R_SND_UTIL_ASSERT(136, rRef.dataType == 0,
+                             "NW4R:Failed assertion ref.dataType == 0");
         return static_cast<const T0*>(GetDataRefAddressImpl(
             static_cast<RefType>(rRef.refType), rRef.value, pBase));
     }
@@ -74,6 +81,8 @@ public:
     template <typename T0, typename T1, typename T2, typename T3>
     static inline const T1*
     GetDataRefAddress1(const DataRef<T0, T1, T2, T3>& rRef, const void* pBase) {
+        NW4R_SND_UTIL_ASSERT(137, rRef.dataType == 1,
+                             "NW4R:Failed assertion ref.dataType == 1");
         return static_cast<const T1*>(GetDataRefAddressImpl(
             static_cast<RefType>(rRef.refType), rRef.value, pBase));
     }
@@ -81,6 +90,8 @@ public:
     template <typename T0, typename T1, typename T2, typename T3>
     static inline const T2*
     GetDataRefAddress2(const DataRef<T0, T1, T2, T3>& rRef, const void* pBase) {
+        NW4R_SND_UTIL_ASSERT(138, rRef.dataType == 2,
+                             "NW4R:Failed assertion ref.dataType == 2");
         return static_cast<const T2*>(GetDataRefAddressImpl(
             static_cast<RefType>(rRef.refType), rRef.value, pBase));
     }
@@ -88,6 +99,8 @@ public:
     template <typename T0, typename T1, typename T2, typename T3>
     static inline const T3*
     GetDataRefAddress3(const DataRef<T0, T1, T2, T3>& rRef, const void* pBase) {
+        NW4R_SND_UTIL_ASSERT(139, rRef.dataType == 3,
+                             "NW4R:Failed assertion ref.dataType == 3");
         return static_cast<const T3*>(GetDataRefAddressImpl(
             static_cast<RefType>(rRef.refType), rRef.value, pBase));
     }

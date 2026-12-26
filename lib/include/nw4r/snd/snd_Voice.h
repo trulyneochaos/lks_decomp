@@ -13,7 +13,7 @@
 namespace nw4r {
 namespace snd {
 namespace detail {
-struct WaveData;
+struct WaveInfo;
 }
 } // NAMESPACE snd
 } // NAMESPACE nw4r
@@ -55,7 +55,7 @@ class Voice : public DisposeCallback {
     }
     virtual void InvalidateWaveData(void const *start, void const *end);
 
-    void Setup(WaveData const &waveParam, u32 startOffset);
+    void Setup(WaveInfo const &waveParam, u32 startOffset);
 
     int GetPriority() const {
         return mPriority;

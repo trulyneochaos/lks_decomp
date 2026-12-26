@@ -69,7 +69,7 @@ struct ChannelParam {
                                    /* 2 bytes padding */
 }; // size 0x34
 
-struct WaveData {
+struct WaveInfo {
     SampleFormat sampleFormat; // size 0x04, offset 0x00
     bool loopFlag;             // size 0x01, offset 0x04
     /* 3 bytes padding */
@@ -117,11 +117,11 @@ class WaveFileReader {
     WaveFileReader(WaveFile::FileHeader const *waveFileHeader);
     WaveFileReader(WaveFile::WaveInfo const *waveInfo);
 
-    bool ReadWaveInfo(WaveData *waveData) const {
+    bool ReadWaveInfo(WaveInfo *waveData) const {
         return ReadWaveInfo(waveData, nullptr);
     }
 
-    bool ReadWaveInfo(WaveData *waveData,
+    bool ReadWaveInfo(WaveInfo *waveData,
                       void const *waveDataOffsetOrigin) const;
 
     void const *
@@ -136,8 +136,8 @@ class WaveFileReader {
 
 class WaveDataLocationCallback {
   public:
-    virtual WaveData *at_0x08();
-    virtual void at_0x0c(WaveData const *);
+    virtual WaveInfo *at_0x08();
+    virtual void at_0x0c(WaveInfo const *);
 
   private:
     /* vtable */ // size 0x04, offset 0x00

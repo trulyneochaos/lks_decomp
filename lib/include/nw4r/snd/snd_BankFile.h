@@ -24,7 +24,7 @@ struct BankFile {
     struct InstParam {
         union {
             s32 waveIndex;                                      // size 0x04
-            WaveData const *waveInfoAddress;                    // size 0x04
+            WaveInfo const *waveInfoAddress;                    // size 0x04
             WaveDataLocationCallback *waveDataLocationCallback; // size 0x04
         }; // size 0x04, offset 0x00
         u8 attack;               // size 0x01, offset 0x04
@@ -101,7 +101,7 @@ struct InstInfo {
 
         union {
             s32 index;                          // size 0x04
-            WaveData const *address;            // size 0x04
+            WaveInfo const *address;            // size 0x04
             WaveDataLocationCallback *callback; // size 0x04
         }; // size 0x04, offset 0x04
     }; // size 0x08
@@ -134,10 +134,10 @@ class BankFileReader {
 
     bool ReadInstInfo(InstInfo *instInfo, int prgNo, int key,
                       int velocity) const;
-    bool ReadWaveInfo(WaveData *waveParam,
+    bool ReadWaveInfo(WaveInfo *waveParam,
                       InstInfo::WaveDataLocation const &waveDataLocation,
                       void const *waveDataAddress,
-                      WaveData const **waveInfoAddress) const;
+                      WaveInfo const **waveInfoAddress) const;
 
   private:
     BankFile::InstParam const *GetInstParam(int prgNo, int key,

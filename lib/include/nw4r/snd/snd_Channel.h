@@ -26,7 +26,7 @@ class WaveDataLocationCallback;
 namespace nw4r {
 namespace snd {
 namespace detail {
-struct WaveData;
+struct WaveInfo;
 }
 } // NAMESPACE snd
 } // NAMESPACE nw4r
@@ -63,7 +63,7 @@ class Channel {
     static void FreeChannel(Channel *channel);
 
     void InitParam(Callback *callback, u32 callbackData);
-    void Start(WaveData const &waveParam, int length, u32 startOffset);
+    void Start(WaveInfo const &waveParam, int length, u32 startOffset);
     void Pause(bool flag) {
         mPauseFlag = flag;
         mVoice->Pause(flag);
@@ -203,7 +203,7 @@ class Channel {
         mAlternateAssign = id;
     }
     void SetWaveDataLocationCallback(WaveDataLocationCallback *callback,
-                                     WaveData const *waveInfo) {
+                                     WaveInfo const *waveInfo) {
         mWaveDataLocationCallback = callback;
         mWaveInfo = waveInfo;
     }
@@ -283,7 +283,7 @@ class Channel {
     u32 mCallbackData;    // size 0x04, offset 0xe0
     WaveDataLocationCallback
         *mWaveDataLocationCallback; // size 0x04, offset 0xe4
-    WaveData const *mWaveInfo;      // size 0x04, offset 0xe8
+    WaveInfo const *mWaveInfo;      // size 0x04, offset 0xe8
     Voice *mVoice;                  // size 0x04, offset 0xec
     Channel *mNextLink;             // size 0x04, offset 0xf0
   public:

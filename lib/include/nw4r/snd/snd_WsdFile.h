@@ -10,7 +10,7 @@
 namespace nw4r {
 namespace snd {
 namespace detail {
-struct WaveData;
+struct WaveInfo;
 }
 } // NAMESPACE snd
 } // NAMESPACE nw4r
@@ -123,7 +123,7 @@ class WsdFileReader {
   public:
     WsdFileReader(void const *wsdData);
 
-    bool ReadWaveInfo(int waveIndex, WaveData *waveData,
+    bool ReadWaveInfo(int waveIndex, WaveInfo *waveData,
                       void const *waveDataAddress) const;
     bool ReadWaveSoundInfo(WaveSoundInfo *info, int index) const;
     bool ReadWaveSoundNoteInfo(WaveSoundNoteInfo *noteInfo, int index,

@@ -11988,7 +11988,7 @@ config.libs = [
             Object(NonMatching, "nw4r/snd/text_802774E4.cpp"),
             Object(Matching, "nw4r/snd/snd_AxVoiceManager.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(Matching, "nw4r/snd/snd_Bank.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
-            Object(NonMatching, "nw4r/snd/text_80278AE4.cpp"),
+            Object(Matching, "nw4r/snd/snd_BankFile.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(Matching, "nw4r/snd/snd_BasicPlayer.cpp", cflags=[*cflags_base, "-str reuse,readonly", "-use_lmw_stmw on", "-ipa file"]),
             Object(NonMatching, "nw4r/snd/snd_BasicSound.cpp"),
             Object(NonMatching, "nw4r/snd/text_8027B7FC.cpp"),
