@@ -1,30 +1,163 @@
-#include "nw4r/snd/WsdFile.h"
+#include <nw4r/snd/snd_WsdFile.h>
 
-/* Original source:
- * kiwi515/ogws
- * src/nw4r/snd/snd_WsdFile.cpp
- */
+#include <nw4r/db_assert.h>
+#include <nw4r/snd/snd_WaveArchive.h>
+#include <nw4r/snd/snd_WaveFile.h>
+#include <nw4r/ut/ut_algorithm.h>
 
-/*******************************************************************************
- * headers
- */
+#define NW4R_SND_WSDFILE_ASSERTMSG(line, exp, msg)                             \
+    ((exp) ? (void)0 : nw4r::db::Panic("snd_WsdFile.cpp", line, msg))
+#define NW4R_SND_WSDFILE_ASSERT(line, exp)                                     \
+    NW4R_SND_WSDFILE_ASSERTMSG(line, exp, "NW4R:Failed assertion " #exp)
+#define NW4R_SND_WSDFILE_NULL_ASSERT(line, p)                                  \
+    NW4R_SND_WSDFILE_ASSERTMSG(line, (p) != NULL,                              \
+                               "NW4R:Pointer must not be NULL (" #p ")")
 
-#include "common.h" // nullptr
+namespace nw4r {
+namespace snd {
+namespace detail {
 
-#include "nw4r/snd/Util.h" // Util::GetDataRefAddress0
-#include "nw4r/snd/WaveFile.h"
-#include "nw4r/snd/WaveArchive.h" // WaveArchiveReader
+bool WsdFileReader::IsValidFileHeader(void const *wsdData)
+{
+	ut::BinaryFileHeader const *fileHeader =
+		static_cast<ut::BinaryFileHeader const *>(wsdData);
 
-#include "nw4r/ut/ut_binaryFileFormat.h" // ut::BinaryFileHeader
-#include "nw4r/ut/ut_algorithm.h" // ut::AddOffsetToPtr
+	NW4R_SND_WSDFILE_ASSERTMSG(
+		59, fileHeader->signature == WsdFile::SIGNATURE_FILE,
+		"invalid file signature. wsd data is not available.");
 
-#include "nw4r/NW4RAssert.hpp"
+	if (fileHeader->signature != WsdFile::SIGNATURE_FILE)
+		return false;
 
-/*******************************************************************************
- * functions
- */
+	NW4R_SND_WSDFILE_ASSERTMSG(67, fileHeader->version >= NW4R_FILE_VERSION(1, 0),
+	            "wsd file is not supported version.\n"
+	            "  please reconvert file using new version tools.\n");
 
-namespace nw4r { namespace snd { namespace detail {
+	if (fileHeader->version < NW4R_FILE_VERSION(1, 0))
+		return false;
+
+	NW4R_SND_WSDFILE_ASSERTMSG(73, fileHeader->version <= SUPPORTED_FILE_VERSION,
+	            "wsd file is not supported version.\n"
+	            "  please reconvert file using new version tools.\n");
+
+	if (fileHeader->version > SUPPORTED_FILE_VERSION)
+		return false;
+
+	return true;
+}
+
+WsdFileReader::WsdFileReader(void const *wsdData) :
+	mHeader		(NULL),
+	mDataBlock	(NULL),
+	mWaveBlock	(NULL)
+{
+	NW4R_SND_WSDFILE_NULL_ASSERT(93, wsdData);
+
+	if (!IsValidFileHeader(wsdData))
+		return;
+
+	mHeader = static_cast<WsdFile::Header const *>(wsdData);
+
+	if (mHeader->dataBlockOffset)
+	{
+		mDataBlock = static_cast<WsdFile::DataBlock const *>(
+			ut::AddOffsetToPtr(mHeader, mHeader->dataBlockOffset));
+
+		NW4R_SND_WSDFILE_ASSERT(105, mDataBlock->blockHeader.kind
+		                         == WsdFile::SIGNATURE_DATA_BLOCK);
+	}
+
+	if (mHeader->waveBlockOffset)
+	{
+		mWaveBlock = static_cast<WsdFile::WaveBlock const *>(
+			ut::AddOffsetToPtr(mHeader, mHeader->waveBlockOffset));
+
+		NW4R_SND_WSDFILE_ASSERT(113, mWaveBlock->blockHeader.kind
+		                         == WsdFile::SIGNATURE_WAVE_BLOCK);
+	}
+}
+
+bool WsdFileReader::ReadWaveSoundInfo(WaveSoundInfo *info, int index) const
+{
+	WsdFile::Wsd const *wsd = Util::GetDataRefAddress0(
+		mDataBlock->refWsd[index], &mDataBlock->wsdCount);
+
+	WsdFile::WsdInfo const *src =
+		Util::GetDataRefAddress0(wsd->refWsdInfo, &mDataBlock->wsdCount);
+
+	if (mHeader->fileHeader.version >= NW4R_FILE_VERSION(1, 2))
+	{
+		info->pitch			= src->pitch;
+		info->pan			= src->pan;
+		info->surroundPan	= src->surroundPan;
+
+		info->fxSendA		= src->fxSendA;
+		info->fxSendB		= src->fxSendB;
+		info->fxSendC		= src->fxSendC;
+		info->mainSend		= src->mainSend;
+	}
+	else if (mHeader->fileHeader.version >= NW4R_FILE_VERSION(1, 1))
+	{
+		info->pitch			= src->pitch;
+		info->pan			= src->pan;
+		info->surroundPan	= src->surroundPan;
+
+		info->fxSendA		= 0;
+		info->fxSendB		= 0;
+		info->fxSendC		= 0;
+		info->mainSend		= 127;
+	}
+	else
+	{
+		info->pitch			= 1.0f;
+		info->pan			= 64;
+		info->surroundPan	= 0;
+
+		info->fxSendA		= 0;
+		info->fxSendB		= 0;
+		info->fxSendC		= 0;
+		info->mainSend		= 127;
+	}
+
+	return true;
+}
+
+bool WsdFileReader::ReadWaveSoundNoteInfo(WaveSoundNoteInfo *noteInfo,
+                                          int index, int noteIndex) const
+{
+	WsdFile::Wsd const *wsd = Util::GetDataRefAddress0(
+		mDataBlock->refWsd[index], &mDataBlock->wsdCount);
+
+	WsdFile::NoteInfoTable const *noteTable =
+		Util::GetDataRefAddress0(wsd->refNoteTable, &mDataBlock->wsdCount);
+
+	WsdFile::NoteInfo const *src = Util::GetDataRefAddress0(
+		noteTable->items[noteIndex], &mDataBlock->wsdCount);
+
+	noteInfo->waveIndex		= src->waveIndex;
+	noteInfo->attack		= src->attack;
+	noteInfo->hold			= src->hold;
+	noteInfo->decay			= src->decay;
+	noteInfo->sustain		= src->sustain;
+	noteInfo->release		= src->release;
+	noteInfo->originalKey	= src->originalKey;
+	noteInfo->volume		= src->volume;
+
+	if (mHeader->fileHeader.version >= NW4R_FILE_VERSION(1, 1))
+	{
+		noteInfo->pan			= src->pan;
+		noteInfo->surroundPan	= src->surroundPan;
+		noteInfo->pitch			= src->pitch;
+	}
+	else
+	{
+		noteInfo->pan			= 64;
+		noteInfo->surroundPan	= 0;
+		noteInfo->pitch			= 1.0f;
+	}
+
+	return true;
+}
 
 bool WsdFileReader::ReadWaveInfo(int waveIndex, WaveInfo *waveData,
                                  void const *waveDataAddress) const
@@ -69,4 +202,6 @@ bool WsdFileReader::ReadWaveInfo(int waveIndex, WaveInfo *waveData,
 	}
 }
 
-}}} // namespace nw4r::snd::detail
+} // namespace detail
+} // namespace snd
+} // namespace nw4r

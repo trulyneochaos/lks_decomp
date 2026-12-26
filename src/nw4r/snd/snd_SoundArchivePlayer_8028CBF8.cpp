@@ -1028,9 +1028,9 @@ extern char lbl_8047D2B8[];
 #endif
 extern int IsAvailable__Q34nw4r3snd12SoundArchiveCFv(void *);
 extern int fn_8028E1A4(void *, int);
-extern void fn_8029D494(void *, int);
-extern int fn_8029D640(void *, int, int);
-extern int fn_8029D7C0(void *, int, int, int);
+extern void __ct__Q44nw4r3snd6detail13WsdFileReaderFPCv(void *, int);
+extern int ReadWaveSoundInfo__Q44nw4r3snd6detail13WsdFileReaderCFPQ44nw4r3snd6detail13WaveSoundInfoi(void *, int, int);
+extern int ReadWaveSoundNoteInfo__Q44nw4r3snd6detail13WsdFileReaderCFPQ44nw4r3snd6detail17WaveSoundNoteInfoii(void *, int, int, int);
 extern int ReadWaveInfo__Q44nw4r3snd6detail13WsdFileReaderCFiPQ44nw4r3snd6detail8WaveInfoPCv(void *, int, int, int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -1060,10 +1060,10 @@ int fn_80290170(char *self, int a2, int a3, int a4, int a5, int a6, int a7, int 
     r31 = z;
     if (z == 0)
         return 0;
-    fn_8029D494(buf, a5);
-    if (fn_8029D640(buf, a2, a6) == 0)
+    __ct__Q44nw4r3snd6detail13WsdFileReaderFPCv(buf, a5);
+    if (ReadWaveSoundInfo__Q44nw4r3snd6detail13WsdFileReaderCFPQ44nw4r3snd6detail13WaveSoundInfoi(buf, a2, a6) == 0)
         return 0;
-    if (fn_8029D7C0(buf, a3, a6, a7) == 0)
+    if (ReadWaveSoundNoteInfo__Q44nw4r3snd6detail13WsdFileReaderCFPQ44nw4r3snd6detail17WaveSoundNoteInfoii(buf, a3, a6, a7) == 0)
         return 0;
     return ReadWaveInfo__Q44nw4r3snd6detail13WsdFileReaderCFiPQ44nw4r3snd6detail8WaveInfoPCv(buf, *(int *)a3, a4, r31);
 }
