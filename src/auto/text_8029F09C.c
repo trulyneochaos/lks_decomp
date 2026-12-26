@@ -13,7 +13,7 @@ extern "C" void fn_80062088(void *, int, int, int, int);
 extern "C" void fn_8016534C(void *, void *);
 extern "C" void fn_80068FB0(void *, void *);
 extern "C" void fn_80069040(void *, void *);
-extern "C" void dtor_8004B298(void *, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern "C" void fn_8019E9CC(void *, float, float);
 extern "C" float fn_8009F958(void *, const char *);
 extern "C" void fn_80068E30(void *, const char *);
@@ -90,16 +90,16 @@ void fn_8029F09C(char *self, int x, char *str, int y, int a, int b, int c)
             if (y < 0) {
                 fn_8016534C(&r1, &r3);
                 fn_80068FB0(self, &r1);
-                dtor_8004B298(&r1, -1);
+                __dt__Q34nw4r2ut5ColorFv(&r1, -1);
             } else {
                 fn_8016534C(&r2, &r2);
                 fn_80068FB0(self, &r2);
-                dtor_8004B298(&r2, -1);
+                __dt__Q34nw4r2ut5ColorFv(&r2, -1);
             }
             fn_80069040(self, &r3);
-            dtor_8004B298(&r3, -1);
-            dtor_8004B298(&r2, -1);
-            dtor_8004B298(&r1, -1);
+            __dt__Q34nw4r2ut5ColorFv(&r3, -1);
+            __dt__Q34nw4r2ut5ColorFv(&r2, -1);
+            __dt__Q34nw4r2ut5ColorFv(&r1, -1);
         }
         fn_8019E9CC(self, fX, lbl_8055D1F0 * fY);
         saveW = fZ + fn_8009F958(self, lbl_80481A6A + 1);

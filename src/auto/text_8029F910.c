@@ -9,7 +9,7 @@ extern int fn_801917F4(void);
 extern void fn_8019E7AC(int, float, float);
 extern void fn_8019F194(void *, int, int);
 extern void fn_80068FB0(int, void *);
-extern void dtor_8004B298(void *, int);
+extern void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern void fn_8006901C(int, int);
 extern void fn_8009CF94(int, int);
 extern void fn_80165C98(void *, int, const char *);
@@ -35,7 +35,7 @@ void fn_8029F910(char *self, int a2)
             fn_8019E7AC(p, lbl_8055D1FC, lbl_8055D1FC);
             fn_8019F194(v, 2, 0xff);
             fn_80068FB0(p, v);
-            dtor_8004B298(v, -1);
+            __dt__Q34nw4r2ut5ColorFv(v, -1);
             fn_8006901C(p, 0);
             fn_8009CF94(p, 0x11);
             fn_80165C98(a, obj, lbl_80481A6A + 0x25);

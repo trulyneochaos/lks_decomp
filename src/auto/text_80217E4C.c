@@ -19,7 +19,7 @@ extern void *fn_801BE53C(void *);
 extern int fn_801BE4C4(void);
 extern void fn_80062088(void *, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void fn_80165708(void *, void *, void *);
-extern void dtor_8004B298(void *, int);
+extern void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern void fn_8019F194(void *, int, int);
 extern int fn_8019E09C(void);
 extern void fn_800611C0(void);

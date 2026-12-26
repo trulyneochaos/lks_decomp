@@ -6,7 +6,7 @@
 #pragma optimize_for_size on
 extern "C" void fn_80062088(void*, unsigned char, unsigned char, unsigned char, unsigned char);
 extern "C" void fn_8016534C(void*, void*);
-extern "C" void dtor_8004B298(void*, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void*, int);
 #pragma cplusplus on
 extern "C" void fn_8019F194(void* self, int index, int alpha)
 {
@@ -29,12 +29,12 @@ extern "C" void fn_8019F194(void* self, int index, int alpha)
     fn_80062088(g, 0x9e, 0xff, 0xff, alpha);
     fn_80062088(h, 0xff, 0xea, 0xa, alpha);
     fn_8016534C(self, a + index * 4);
-    dtor_8004B298(h, -1);
-    dtor_8004B298(g, -1);
-    dtor_8004B298(f, -1);
-    dtor_8004B298(e, -1);
-    dtor_8004B298(d, -1);
-    dtor_8004B298(c, -1);
-    dtor_8004B298(b, -1);
-    dtor_8004B298(a, -1);
+    __dt__Q34nw4r2ut5ColorFv(h, -1);
+    __dt__Q34nw4r2ut5ColorFv(g, -1);
+    __dt__Q34nw4r2ut5ColorFv(f, -1);
+    __dt__Q34nw4r2ut5ColorFv(e, -1);
+    __dt__Q34nw4r2ut5ColorFv(d, -1);
+    __dt__Q34nw4r2ut5ColorFv(c, -1);
+    __dt__Q34nw4r2ut5ColorFv(b, -1);
+    __dt__Q34nw4r2ut5ColorFv(a, -1);
 }

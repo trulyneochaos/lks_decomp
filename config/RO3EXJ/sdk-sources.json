@@ -12986,25 +12986,21 @@
   },
   {
    "unit": "nw4r/ut/ut_CharWriter.cpp",
-   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
-   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
+   "repo_url": "https://github.com/akiramusic000/Rhae",
+   "commit": "182cf1a172a944a088fd69b1cd84e3d0c21e0bd5",
    "ref_source": "src/nw4r/ut/ut_CharWriter.cpp",
-   "ref_version": "RSPE01_01",
-   "ref_build": "wii-sports-RSPE01_01",
+   "ref_version": "RHAE01_01",
+   "ref_build": "Rhae-RHAE01_01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5.2",
    "retail_banner": null,
    "files": [
     "src/nw4r/ut/ut_CharWriter.cpp",
-    "lib/include/internal/float.h",
-    "lib/include/internal/printf.h",
-    "lib/include/internal/scanf.h",
-    "lib/include/math.h",
-    "lib/include/stdio.h",
-    "lib/include/revolution/GX/GXInternal.h"
+    "lib/include/nw4r/ut/ut_CharWriter.h"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "fuzzy 10.60% -> 47.25%, data 100%"
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "GXSetFog arguments reordered to the canonical prototype; retail CharWriter.h inlines carry the pointer assert"
   },
   {
    "unit": "RVL_SDK/ax/AXCL.c",

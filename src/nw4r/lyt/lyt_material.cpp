@@ -13,7 +13,7 @@ extern void* mspAllocator__Q34nw4r3lyt6Layout;
 extern void MEMFreeToAllocator(void*, void*);
 extern void __destroy_arr(void*, void*, int, int);
 extern void __dt__Q44nw4r2ut6detail12LinkListImplFv(void*, int);
-extern void dtor_8004B298(void);
+extern void __dt__Q34nw4r2ut5ColorFv(void);
 extern void __dl__FPv(void*);
 extern char lbl_80492BFC[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
@@ -67,7 +67,7 @@ Material::~Material() {
         MEMFreeToAllocator(mspAllocator__Q34nw4r3lyt6Layout, self->unk40);
         self->unk40 = 0;
     }
-    __destroy_arr(self->buf28, (void*)dtor_8004B298, 4, 4);
+    __destroy_arr(self->buf28, (void*)__dt__Q34nw4r2ut5ColorFv, 4, 4);
     if ((char*)self + 4 != 0) {
         __dt__Q44nw4r2ut6detail12LinkListImplFv((char*)self + 4, 0);
     }

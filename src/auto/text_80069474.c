@@ -8,7 +8,7 @@ extern char lbl_80497B88[];
 extern char lbl_80497BCC[];
 extern char lbl_80497C00[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern void fn_8006C694(void *self, unsigned char *color);
+extern void SetTextColor__Q34nw4r2ut10CharWriterFQ34nw4r2ut5Color(void *self, unsigned char *color);
 extern void fn_80458518();
 extern float lbl_805588B0;
 
@@ -54,7 +54,7 @@ void fn_80069474(char *self)
     color[1] = self[0x6d];
     color[2] = self[0x6e];
     color[3] = self[0x6f];
-    fn_8006C694(self, color);
+    SetTextColor__Q34nw4r2ut10CharWriterFQ34nw4r2ut5Color(self, color);
     mode = *(int *)(self + 0x90);
     switch (mode) {
     case 2:

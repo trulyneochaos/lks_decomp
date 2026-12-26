@@ -24,7 +24,7 @@ struct CharMsg {
 void fn_8019F194(void *, int, int);
 void fn_80068FB0(void *, void *);
 void fn_80069040(void *, void *);
-void *dtor_8004B298(void *, int);
+void *__dt__Q34nw4r2ut5ColorFv(void *, int);
 void fn_8004AF14(void *, int, int);
 void fn_80165C98(void *, void *, const char *);
 void fn_8004BDB4(void *, void *);
@@ -42,10 +42,10 @@ void fn_801A0524(char *self, char *arg, struct Obj801A0524 *obj, int a4)
 
     fn_8019F194(s1, 2, 0xff);
     fn_80068FB0(obj, s1);
-    dtor_8004B298(s1, -1);
+    __dt__Q34nw4r2ut5ColorFv(s1, -1);
     fn_8019F194(s2, 1, 0xff);
     fn_80069040(obj, s2);
-    dtor_8004B298(s2, -1);
+    __dt__Q34nw4r2ut5ColorFv(s2, -1);
 
     fn_8004AF20(&msg);
 

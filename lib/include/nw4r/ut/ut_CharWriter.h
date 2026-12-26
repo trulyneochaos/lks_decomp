@@ -9,6 +9,25 @@
 #include <revolution/GX.h>
 
 namespace nw4r {
+namespace db {
+void Panic(const char* pFile, int line, const char* pFmt, ...);
+} // namespace db
+} // namespace nw4r
+
+// Retail CharWriter.h inlines check `this` (assert-enabled NW4R).
+#define NW4R_UT_CHARWRITER_POINTER_ASSERT(line, p)                                       \
+    (((reinterpret_cast<u32>(p) & 0xFF000000) == 0x80000000 ||                           \
+      (reinterpret_cast<u32>(p) & 0xFF800000) == 0x81000000 ||                           \
+      (reinterpret_cast<u32>(p) & 0xF8000000) == 0x90000000 ||                           \
+      (reinterpret_cast<u32>(p) & 0xFF000000) == 0xC0000000 ||                           \
+      (reinterpret_cast<u32>(p) & 0xFF800000) == 0xC1000000 ||                           \
+      (reinterpret_cast<u32>(p) & 0xF8000000) == 0xD0000000 ||                           \
+      (reinterpret_cast<u32>(p) & 0xFFFFC000) == 0xE0000000)                             \
+         ? (void)0                                                                       \
+         : nw4r::db::Panic("CharWriter.h", line,                                         \
+                           "NW4R:Pointer Error\n" "this" "(=%p) is not valid pointer.", p))
+
+namespace nw4r {
 namespace ut {
 
 // Forward declarations
@@ -34,6 +53,7 @@ public:
     f32 Print(u16 ch);
 
     void SetColorMapping(Color min, Color max) {
+        NW4R_UT_CHARWRITER_POINTER_ASSERT(88, this);
         mColorMapping.min = min;
         mColorMapping.max = max;
     }
@@ -43,6 +63,7 @@ public:
     }
 
     void SetTextColor(Color start) {
+        NW4R_UT_CHARWRITER_POINTER_ASSERT(135, this);
         mTextColor.start = start;
         UpdateVertexColor();
     }

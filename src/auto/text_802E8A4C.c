@@ -14,7 +14,7 @@ extern void fn_8006901C(void *, int);
 extern void fn_8019F194(void *, int, int);
 extern void fn_80069040(void *, void *);
 extern void fn_80068FB0(void *, void *);
-extern void dtor_8004B298(void *, int);
+extern void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern void *fn_8006C9F0(void);
 extern void fn_80190C40(void *, void *);
 extern void SetupGX__Q34nw4r2ut10CharWriterFv(void *);
@@ -76,10 +76,10 @@ void fn_802E8A4C(char *self)
     fn_8006901C(comp, 2);
     fn_8019F194(sp18, 1, 0xff);
     fn_80069040(comp, sp18);
-    dtor_8004B298(sp18, -1);
+    __dt__Q34nw4r2ut5ColorFv(sp18, -1);
     fn_8019F194(sp14, 2, 0xff);
     fn_80068FB0(comp, sp14);
-    dtor_8004B298(sp14, -1);
+    __dt__Q34nw4r2ut5ColorFv(sp14, -1);
     fn_80190C40(comp, fn_8006C9F0());
     SetupGX__Q34nw4r2ut10CharWriterFv(comp);
     fn_8009CF94(comp, 0x11);
@@ -116,7 +116,7 @@ void fn_802E8A4C(char *self)
             sum += *(int *)(s + 0x1c);
             fn_8016534C(cols, path);
             fn_80165708(p, *(char **)(s + 0x20), cols);
-            dtor_8004B298(cols, -1);
+            __dt__Q34nw4r2ut5ColorFv(cols, -1);
         }
         if (strlen(*(char **)(s + 0x20)) < 2) {
             if (k != 0)
@@ -138,10 +138,10 @@ void fn_802E8A4C(char *self)
     }
     fn_8019F194(sp14, 2, 0xff);
     fn_80069040(comp, sp14);
-    dtor_8004B298(sp14, -1);
+    __dt__Q34nw4r2ut5ColorFv(sp14, -1);
     fn_8019F194(sp18, 1, 0xff);
     fn_80068FB0(comp, sp18);
-    dtor_8004B298(sp18, -1);
+    __dt__Q34nw4r2ut5ColorFv(sp18, -1);
     fn_80165C98(path, p, lbl_80487007 + 0x12);
     fn_8004BDB4(tmp, path);
     fn_80068ED0(comp, tmp[0], tmp[1] - lbl_8055E0CC);
@@ -152,6 +152,6 @@ void fn_802E8A4C(char *self)
     *(int *)(self + 0x68) = 10000;
     fn_8029F910(self, fn_8019B69C(fn_8019BAA0(), 0x1b8));
     *(int *)(self + 0x68) = 9999;
-    dtor_8004B298(comp, -1);
+    __dt__Q34nw4r2ut5ColorFv(comp, -1);
     dtor_8006C7DC(buf, -1);
 }

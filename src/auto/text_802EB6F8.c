@@ -34,7 +34,7 @@ extern "C" void GXSetZMode(int, int, int);
 extern "C" void fn_80062088(void *, unsigned char, unsigned char, unsigned char, unsigned char);
 extern "C" void fn_8019F194(void *, int, int);
 extern "C" void fn_80069040(void *, void *);
-extern "C" void dtor_8004B298(void *, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern "C" void fn_8016534C(void *, void *);
 extern "C" void fn_80068FB0(void *, void *);
 extern "C" void fn_80165C98(void *, void *, char *);

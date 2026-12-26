@@ -4,7 +4,7 @@ typedef struct { float x, y; } V2;
 typedef struct { float x0, x1, y0, y1; } V4;
 
 extern "C" {
-extern void dtor_8004B298(void*, int);
+extern void __dt__Q34nw4r2ut5ColorFv(void*, int);
 extern void __destroy_arr(void*, void (*)(void*, int), int, int);
 extern void __dl__FPv(void*);
 extern void* mspAllocator__Q34nw4r3lyt6Layout;
@@ -64,7 +64,7 @@ public:
 
 // nw4r::lyt::Window::Content::~Content()
 Window::Content::~Content() {
-    __destroy_arr((char*)this, dtor_8004B298, 4, 4);
+    __destroy_arr((char*)this, __dt__Q34nw4r2ut5ColorFv, 4, 4);
 }
 
 }  // namespace lyt
@@ -134,7 +134,7 @@ extern "C" char* fn_8038EC98(char* p, int flag) {
         }
         Free__Q44nw4r3lyt6detail11TexCoordAryFv(p + 0xf8);
         if (p + 0xe8)
-            __destroy_arr(p + 0xe8, dtor_8004B298, 4, 4);
+            __destroy_arr(p + 0xe8, __dt__Q34nw4r2ut5ColorFv, 4, 4);
         dtor_80388700(p, 0);
         if (flag > 0)
             __dl__FPv(p);

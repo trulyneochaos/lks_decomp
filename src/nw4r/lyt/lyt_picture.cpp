@@ -8,7 +8,7 @@ extern void dtor_80388700(void* p, int flag);
 extern void __dl__FPv(void* p);
 extern int lbl_804B1970[];
 extern int mspAllocator__Q34nw4r3lyt6Layout[];
-extern void dtor_8004B298(void);
+extern void __dt__Q34nw4r2ut5ColorFv(void);
 }
 
 class Base803899B0 {
@@ -28,7 +28,7 @@ extern "C" void* fn_803899B0(void* self, int flag) {
             }
         }
         Free__Q44nw4r3lyt6detail11TexCoordAryFv((char*)self + 0xe8);
-        __destroy_arr((char*)self + 0xd8, (void*)dtor_8004B298, 4, 4);
+        __destroy_arr((char*)self + 0xd8, (void*)__dt__Q34nw4r2ut5ColorFv, 4, 4);
         dtor_80388700(self, 0);
         if (flag > 0) {
             __dl__FPv(self);

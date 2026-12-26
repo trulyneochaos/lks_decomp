@@ -16,7 +16,7 @@ unsigned short fn_800721DC(void *);
 unsigned short fn_800721E4(void *);
 void fn_80062088(void *, unsigned char, unsigned char, unsigned char, unsigned char);
 void __register_global_object(void *, void *, void *);
-void dtor_8004B298(void);
+void __dt__Q34nw4r2ut5ColorFv(void);
 unsigned long fn_801AD9C8(void);
 void *fn_801AFCD4(void);
 void fn_803C21AC(void *, int, int);
@@ -43,7 +43,7 @@ void fn_800DADA0(char *self, unsigned char type)
         f30 = (float)fn_800721E4(lbl_804D846C);
         if (!lbl_805576E8) {
             fn_80062088(lbl_805576EC, 0xff, 0xff, 0xc8, 0xff);
-            __register_global_object(lbl_805576EC, dtor_8004B298, lbl_804D9A30);
+            __register_global_object(lbl_805576EC, __dt__Q34nw4r2ut5ColorFv, lbl_804D9A30);
             lbl_805576E8 = 1;
         }
         fn_801AD9C8();

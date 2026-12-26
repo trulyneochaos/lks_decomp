@@ -27,7 +27,7 @@ extern "C" void fn_8006901C(void *, int);
 extern "C" void fn_80062088(void *, unsigned char, unsigned char, unsigned char, unsigned char);
 extern "C" void fn_8016534C(void *, void *);
 extern "C" void fn_80069040(void *, void *);
-extern "C" void dtor_8004B298(void *, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern "C" void *fn_8006C9F0(void);
 extern "C" void fn_80190C40(void *, void *);
 extern "C" void SetupGX__Q34nw4r2ut10CharWriterFv(void *);
@@ -79,7 +79,7 @@ extern "C" void fn_80394E3C(char *self)
     fn_80062088(col, lbl_8055B594, lbl_8055B595, lbl_8055B596, 0xff);
     fn_8016534C(&f1, col);
     fn_80069040(text, &f1);
-    dtor_8004B298(&f1, -1);
+    __dt__Q34nw4r2ut5ColorFv(&f1, -1);
     fn_80190C40(text, fn_8006C9F0());
     SetupGX__Q34nw4r2ut10CharWriterFv(text);
     GXSetZMode(0, 7, 0);
@@ -92,7 +92,7 @@ extern "C" void fn_80394E3C(char *self)
     fn_80068ED0(text, f1, f2);
     fn_80068E30(text, str);
     fn_800690C8(text);
-    dtor_8004B298(col, -1);
+    __dt__Q34nw4r2ut5ColorFv(col, -1);
     dtor_8006C7DC(text, -1);
 }
 #pragma cplusplus reset

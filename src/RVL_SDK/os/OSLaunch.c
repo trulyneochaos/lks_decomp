@@ -506,6 +506,8 @@ void __OSReturnToMenul(u32 LaunchCode, const char *arg0, ...) {
     __OSReturnToMenuForError();
 }
 
+/* Reconstructed: retail deadstrips the code of the three functions below; only their
+ * .data strings survive in the TU, so these bodies exist to emit them in retail order. */
 void __OSLaunchTitlevForSystem(ESTitleId titleId, char* const argv[]) {
     OSReport("__OSLaunchTitlevForSystem(): only system can call this function\n");
 }

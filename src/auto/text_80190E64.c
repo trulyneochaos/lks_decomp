@@ -14,7 +14,7 @@ extern void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int)
 extern unsigned int __cvt_fp2unsigned(float);
 extern void fn_8019F194(void *, int, int);
 extern void fn_80069040(void *, void *);
-extern void dtor_8004B298(void *, int);
+extern void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern void fn_80068FB0(void *, void *);
 extern void fn_80068E30(void *, void *);
 extern void fn_8005FE94(int);
@@ -72,13 +72,13 @@ void fn_80190E64(char *self, char *arg1, char *arg2)
         char c;
         fn_8019F194(&c, 1, 0xff);
         fn_80069040(arg1, &c);
-        dtor_8004B298(&c, -1);
+        __dt__Q34nw4r2ut5ColorFv(&c, -1);
     }
     {
         char c;
         fn_8019F194(&c, 2, 0xff);
         fn_80068FB0(arg1, &c);
-        dtor_8004B298(&c, -1);
+        __dt__Q34nw4r2ut5ColorFv(&c, -1);
     }
     f31 = lbl_8055B260;
     for (i = 0; i < n; i++) {
@@ -96,13 +96,13 @@ void fn_80190E64(char *self, char *arg1, char *arg2)
         char c;
         fn_8019F194(&c, 0, 0xff);
         fn_80069040(arg1, &c);
-        dtor_8004B298(&c, -1);
+        __dt__Q34nw4r2ut5ColorFv(&c, -1);
     }
     {
         char c;
         fn_80062088(&c, 0xff, 0xaa, 0x64, 0xff);
         fn_80068FB0(arg1, &c);
-        dtor_8004B298(&c, -1);
+        __dt__Q34nw4r2ut5ColorFv(&c, -1);
     }
     fn_80165C98(&pos, arg2, lbl_8046E6DD + 0x1f);
     fn_80191240(&pos, &x);

@@ -3,7 +3,7 @@
 
 extern void __destroy_arr(void *p, void *dtor, int a, int b);
 extern void fn_801AFF0C(void);
-extern void dtor_8004B298(void);
+extern void __dt__Q34nw4r2ut5ColorFv(void);
 extern void __dl__FPv(void *p);
 int dtor_802245CC(int self, int deleteFlag)
 {
@@ -15,8 +15,8 @@ int dtor_802245CC(int self, int deleteFlag)
             __destroy_arr((char *)self + 0x178, (void *)fn_801AFF0C, 0x1c, 4);
         }
         if ((char *)self + 0x14 != 0) {
-            __destroy_arr((char *)self + 0x120, (void *)dtor_8004B298, 4, 2);
-            __destroy_arr((char *)self + 0x108, (void *)dtor_8004B298, 4, 6);
+            __destroy_arr((char *)self + 0x120, (void *)__dt__Q34nw4r2ut5ColorFv, 4, 2);
+            __destroy_arr((char *)self + 0x108, (void *)__dt__Q34nw4r2ut5ColorFv, 4, 6);
         }
         if (deleteFlag > 0) {
             __dl__FPv((void *)self);

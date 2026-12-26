@@ -13,7 +13,7 @@ extern "C" void fn_8019F194(void*, int, int);
 extern "C" void fn_8009CF94(void*, int);
 extern "C" void fn_8016534C(void*, void*);
 extern "C" void fn_80068FB0(void*, void*);
-extern "C" void dtor_8004B298(void*, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void*, int);
 extern "C" void fn_80069040(void*, void*);
 extern "C" const float lbl_8055B590;
 extern "C" const float lbl_8055B58C;
@@ -40,10 +40,10 @@ extern "C" void fn_8019EC18(char* self)
     fn_8009CF94(object, 0);
     fn_8016534C(&b, &a);
     fn_80068FB0(object, &b);
-    dtor_8004B298(&b, -1);
+    __dt__Q34nw4r2ut5ColorFv(&b, -1);
     fn_8019F194(&c, 0, 0xff);
     fn_80069040(object, &c);
-    dtor_8004B298(&c, -1);
-    dtor_8004B298(&a, -1);
+    __dt__Q34nw4r2ut5ColorFv(&c, -1);
+    __dt__Q34nw4r2ut5ColorFv(&a, -1);
 }
 #pragma cplusplus reset

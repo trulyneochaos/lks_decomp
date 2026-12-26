@@ -7,7 +7,7 @@ extern "C" void* fn_801917F4(void*);
 extern "C" void fn_8019E7AC(void*, float, float);
 extern "C" void fn_8019F194(void*, int, int);
 extern "C" void fn_80068FB0(void*, void*);
-extern "C" void dtor_8004B298(void*, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void*, int);
 extern "C" void fn_8006901C(void*, int);
 extern "C" void fn_8009CF94(void*, int);
 extern "C" const float lbl_8055D1FC;
@@ -28,7 +28,7 @@ extern "C" int fn_8029FCD0(char* self)
     fn_8019E7AC(object, lbl_8055D1FC, lbl_8055D1FC);
     fn_8019F194(state, 2, 0xff);
     fn_80068FB0(object, state);
-    dtor_8004B298(state, -1);
+    __dt__Q34nw4r2ut5ColorFv(state, -1);
     fn_8006901C(object, 0);
     fn_8009CF94(object, 0x11);
     return 1;

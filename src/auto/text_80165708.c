@@ -14,7 +14,7 @@ public:
 extern "C" V80165708 *fn_80165AF4(void *, void *);
 extern "C" void fn_8016534C(void *, void *);
 extern "C" void fn_8016578C(void *, void *);
-extern "C" void *dtor_8004B298(void *, int);
+extern "C" void *__dt__Q34nw4r2ut5ColorFv(void *, int);
 
 extern "C" int fn_80165708(void *self, void *key, void *value)
 {
@@ -25,6 +25,6 @@ extern "C" int fn_80165708(void *self, void *key, void *value)
     }
     fn_8016534C(buf, value);
     fn_8016578C(object->s15(key, 1), buf);
-    dtor_8004B298(buf, -1);
+    __dt__Q34nw4r2ut5ColorFv(buf, -1);
     return 1;
 }

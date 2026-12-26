@@ -28,7 +28,7 @@ extern "C" void fn_8009CF94(void *, int);
 extern "C" void fn_8016534C(void *, void *);
 extern "C" void fn_80068FB0(void *, void *);
 extern "C" void fn_80069040(void *, void *);
-extern "C" void dtor_8004B298(void *, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern "C" void fn_80164BD8(void *, int, const char *);
 extern "C" void *fn_80165BB0(void *, const char *);
 extern "C" void fn_80164F58(void *, void *, const char *);
@@ -75,17 +75,17 @@ extern "C" void fn_8019FF80(unsigned char *p, void *ui, Draw8019FF80 *draw, unsi
                 if (!p[i*0x1c + fn_80191284(p+0x18)*0x55c + 0x128]) {
                     fn_8016534C(&t1,&b);
                     fn_80068FB0(draw,&t1);
-                    dtor_8004B298(&t1,-1);
+                    __dt__Q34nw4r2ut5ColorFv(&t1,-1);
                     fn_8016534C(&t2,&a);
                     fn_80069040(draw,&t2);
-                    dtor_8004B298(&t2,-1);
+                    __dt__Q34nw4r2ut5ColorFv(&t2,-1);
                 } else {
                     fn_8016534C(&t3,&c);
                     fn_80068FB0(draw,&t3);
-                    dtor_8004B298(&t3,-1);
+                    __dt__Q34nw4r2ut5ColorFv(&t3,-1);
                     fn_8016534C(&t4,&d);
                     fn_80069040(draw,&t4);
-                    dtor_8004B298(&t4,-1);
+                    __dt__Q34nw4r2ut5ColorFv(&t4,-1);
                 }
             } else {
                 point[1] += 6.0f;
@@ -120,8 +120,8 @@ extern "C" void fn_8019FF80(unsigned char *p, void *ui, Draw8019FF80 *draw, unsi
         sprintf(name,lbl_8047027B+0xb8,j);
         fn_80164BD8(ui,flags[j],name);
     }
-    dtor_8004B298(&d,-1);
-    dtor_8004B298(&c,-1);
-    dtor_8004B298(&b,-1);
-    dtor_8004B298(&a,-1);
+    __dt__Q34nw4r2ut5ColorFv(&d,-1);
+    __dt__Q34nw4r2ut5ColorFv(&c,-1);
+    __dt__Q34nw4r2ut5ColorFv(&b,-1);
+    __dt__Q34nw4r2ut5ColorFv(&a,-1);
 }

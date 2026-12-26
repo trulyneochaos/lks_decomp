@@ -8,7 +8,7 @@ extern const char lbl_804B1E04[];
 extern const char lbl_804B1DD0[];
 }
 
-extern "C" void fn_8038BC48(u32 fmt, u8* src, u8* extra) {
+extern "C" void SetColorMapping__Q34nw4r2ut10CharWriterFQ34nw4r2ut5ColorQ34nw4r2ut5Color(u32 fmt, u8* src, u8* extra) {
     u32 k1 = 1, k2 = 1, k3 = 1, k4 = 1, k5 = 1, k6 = 1, k7 = 1;
 
     if ((fmt & 0xff000000) == 0x80000000) {

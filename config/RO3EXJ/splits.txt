@@ -54935,6 +54935,9 @@ nw4r/ut/ut_ResFont_80456154.cpp:
 
 nw4r/ut/ut_CharWriter.cpp:
 	.text       start:0x8045645C end:0x80457C18
+	.bss        start:0x80554E48 end:0x80554E68
+	.sbss       start:0x805585C0 end:0x805585C8
+	.sdata2     start:0x8055F8E8 end:0x8055F908
 
 nw4r/ut/ut_TextWriterBase.cpp:
 	.text       start:0x80457C18 end:0x8045BA9C

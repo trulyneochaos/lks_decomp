@@ -14725,7 +14725,7 @@ config.libs = [
             Object(Matching, "nw4r/ut/ut_LockedCache.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_2, align_symbols=True),
             Object(Matching, "nw4r/ut/ut_ResFontBase_80455A3C.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0, align_symbols=True),
             Object(Matching, "nw4r/ut/ut_ResFont_80456154.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0, align_symbols=True),
-            Object(NonMatching, "nw4r/ut/ut_CharWriter.cpp"),
+            Object(Matching, "nw4r/ut/ut_CharWriter.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0, align_symbols=True),
             Object(NonMatching, "nw4r/ut/ut_TextWriterBase.cpp"),
             Object(Matching, "nw4r/ut/ut_TextWriterBase_8045BA9C.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_2),
         ]

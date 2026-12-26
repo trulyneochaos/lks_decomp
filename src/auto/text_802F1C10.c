@@ -35,7 +35,7 @@ extern void fn_80165C98(void *, void *, void *);
 extern void fn_8016534C(void *, void *);
 extern void fn_80069040(void *, void *);
 extern void fn_80068FB0(void *, void *);
-extern void dtor_8004B298(void *, int);
+extern void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern int fn_80191284(void *);
 extern void *fn_8019BAA0(void);
 extern void *fn_8019B69C(void *, int);
@@ -51,7 +51,7 @@ extern "C" void fn_80165C98(void *, void *, void *);
 extern "C" void fn_8016534C(void *, void *);
 extern "C" void fn_80069040(void *, void *);
 extern "C" void fn_80068FB0(void *, void *);
-extern "C" void dtor_8004B298(void *, int);
+extern "C" void __dt__Q34nw4r2ut5ColorFv(void *, int);
 extern "C" int fn_80191284(void *);
 extern "C" void *fn_8019BAA0(void);
 extern "C" void *fn_8019B69C(void *, int);
@@ -118,27 +118,27 @@ extern "C" void fn_802F1C10(char *self, void *arg1)
             WordPair t;
             fn_8016534C(&t, &c2);
             fn_80069040(comp, &t);
-            dtor_8004B298(&t, -1);
+            __dt__Q34nw4r2ut5ColorFv(&t, -1);
             fn_8016534C(&t, &c4);
             fn_80068FB0(comp, &t);
-            dtor_8004B298(&t, -1);
+            __dt__Q34nw4r2ut5ColorFv(&t, -1);
         } else {
             WordPair t;
             fn_8016534C(&t, &c2);
             fn_80069040(comp, &t);
-            dtor_8004B298(&t, -1);
+            __dt__Q34nw4r2ut5ColorFv(&t, -1);
             fn_8016534C(&t, &c1);
             fn_80068FB0(comp, &t);
-            dtor_8004B298(&t, -1);
+            __dt__Q34nw4r2ut5ColorFv(&t, -1);
         }
         if (fn_80191284(self + 0x18) == i) {
             WordPair t;
             fn_8016534C(&t, &c5);
             fn_80069040(comp, &t);
-            dtor_8004B298(&t, -1);
+            __dt__Q34nw4r2ut5ColorFv(&t, -1);
             fn_8016534C(&t, &c3);
             fn_80068FB0(comp, &t);
-            dtor_8004B298(&t, -1);
+            __dt__Q34nw4r2ut5ColorFv(&t, -1);
         }
         comp->SetPos(pos[0], pos[1]);
         if (*(unsigned char *)(self + k + 0xd4) != 0) {
@@ -149,9 +149,9 @@ extern "C" void fn_802F1C10(char *self, void *arg1)
         fn_80068E30(comp, buf);
         comp->Done();
     }
-    dtor_8004B298(&c5, -1);
-    dtor_8004B298(&c4, -1);
-    dtor_8004B298(&c3, -1);
-    dtor_8004B298(&c2, -1);
-    dtor_8004B298(&c1, -1);
+    __dt__Q34nw4r2ut5ColorFv(&c5, -1);
+    __dt__Q34nw4r2ut5ColorFv(&c4, -1);
+    __dt__Q34nw4r2ut5ColorFv(&c3, -1);
+    __dt__Q34nw4r2ut5ColorFv(&c2, -1);
+    __dt__Q34nw4r2ut5ColorFv(&c1, -1);
 }
