@@ -4,12 +4,19 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char* file, int line, const char* m
 extern char lbl_80493080[];
 }
 
-extern "C" void fn_80389180(char* a, char* b, void* c, void* d) {
-    void (*fn)(char*, char*, void*, void*);
+namespace {
+class Drawable {
+public:
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3(char*, void*, void*);
+};
+} // namespace
 
+extern "C" void fn_80389180(char* a, char* b, void* c, void* d) {
     if (b == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80493080, 0x253, lbl_80493080 + 0x124);
     }
-    fn = *(void (**)(char*, char*, void*, void*))((char*)*(void**)b + 0x14);
-    fn(b, a, c, d);
+    reinterpret_cast<Drawable*>(b)->f3(a, c, d);
 }

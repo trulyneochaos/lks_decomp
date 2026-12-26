@@ -14422,7 +14422,7 @@ config.libs = [
             Object(Matching, "nw4r/lyt/text_80388FDC.cpp"),
             Object(NonMatching, "nw4r/lyt/text_80388FE0.cpp"),
             Object(NonMatching, "nw4r/lyt/text_80389084.cpp"),
-            Object(NonMatching, "nw4r/lyt/text_80389180.cpp"),
+            Object(Matching, "nw4r/lyt/text_80389180.cpp"),
             Object(NonMatching, "nw4r/lyt/text_8038920C.cpp"),
             Object(NonMatching, "nw4r/lyt/lyt_pane_803892AC.cpp"),
             Object(Matching, "nw4r/lyt/text_80389754.cpp"),
