@@ -54841,6 +54841,9 @@ nw4r/math/math_arithmetic.cpp:
 
 nw4r/math/math_triangular.cpp:
 	.text       start:0x80451410 end:0x804516E4
+	.rodata     start:0x80495F08 end:0x80496F18
+	.data       start:0x804D6730 end:0x804D6838
+	.sdata2     start:0x8055F878 end:0x8055F898
 
 nw4r/math/text_804516E4.cpp:
 	.text       start:0x804516E4 end:0x80451748

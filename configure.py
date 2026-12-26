@@ -14708,7 +14708,7 @@ config.libs = [
             Object(Matching, "homebuttonLib/sound/synpitch.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),
             Object(NonMatching, "auto/text_80450B14.c"),
             Object(Matching, "nw4r/math/math_arithmetic.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_2, align_symbols=True),
-            Object(NonMatching, "nw4r/math/math_triangular.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0),
+            Object(Matching, "nw4r/math/math_triangular.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0, align_symbols=True),
             Object(NonMatching, "nw4r/math/text_804516E4.cpp"),
             Object(NonMatching, "nw4r/math/math_geometry_804525C4.cpp"),
             Object(Matching, "nw4r/ut/ut_TagProcessorBase.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_2),

@@ -13206,8 +13206,9 @@
    "files": [
     "src/nw4r/math/math_triangular.cpp"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "code 100%, NonMatching: .sdata2 constant order differs (AtanFIdx absent in LKS revision)"
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "AtanFIdx (deadstripped) absent and AtanFIdx_ external, defined after SinCosFIdx (retail .sdata2 order); sSinCosTbl (.rodata) and sArcTanTbl (.data) defined with the retail values"
   },
   {
    "unit": "RVL_SDK/os/OSLaunch.c",
