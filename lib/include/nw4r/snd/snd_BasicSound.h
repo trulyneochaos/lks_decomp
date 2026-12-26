@@ -127,53 +127,52 @@ class BasicSound {
     typedef ut::LinkList<BasicSound, 0xf8> ExtSoundPlayerPlayLinkList;
 
   public:
-    struct AmbientInfo {
+    class AmbientParamUpdateCallback {
       public:
-        class AmbientParamUpdateCallback {
-          public:
-            enum ParamUpdateFlags {
-                PARAM_UPDATE_VOLUME = (1 << 0),
-                PARAM_UPDATE_PAN = (1 << 1),
-                PARAM_UPDATE_SURROUND_PAN = (1 << 2),
-                PARAM_UPDATE_PRIORITY = (1 << 3),
-            };
+        enum ParamUpdateFlags {
+            PARAM_UPDATE_VOLUME = (1 << 0),
+            PARAM_UPDATE_PAN = (1 << 1),
+            PARAM_UPDATE_SURROUND_PAN = (1 << 2),
+            PARAM_UPDATE_PRIORITY = (1 << 3),
+        };
 
-          public:
-            virtual ~AmbientParamUpdateCallback() {
-            }
-            virtual void detail_UpdateAmbientParam(const void *, u32, int,
-                                                   SoundAmbientParam *);
-            virtual int detail_GetAmbientPriority(const void *, u32);
-            virtual int detail_GetRequiredVoiceOutCount(const void *, u32);
+      public:
+        virtual ~AmbientParamUpdateCallback() {
+        }
+        virtual void detail_UpdateAmbientParam(const void *, u32, int,
+                                               SoundAmbientParam *);
+        virtual int detail_GetAmbientPriority(const void *, u32);
+        virtual int detail_GetRequiredVoiceOutCount(const void *, u32);
 
-          private:
-            /* vtable */ // size 0x04, offset 0x00
-        }; // size 0x04
+      private:
+        /* vtable */ // size 0x04, offset 0x00
+    }; // size 0x04
 
-        class AmbientArgUpdateCallback {
-          public:
-            virtual ~AmbientArgUpdateCallback() {
-            }
-            virtual void detail_Update(void *, const BasicSound *);
+    class AmbientArgUpdateCallback {
+      public:
+        virtual ~AmbientArgUpdateCallback() {
+        }
+        virtual void detail_Update(void *, const BasicSound *);
 
-          private:
-            /* vtable */ // size 0x04, offset 0x00
-        }; // size 0x04
+      private:
+        /* vtable */ // size 0x04, offset 0x00
+    }; // size 0x04
 
-        class AmbientArgAllocaterCallback {
-          public:
-            virtual ~AmbientArgAllocaterCallback() {
-            }
-            virtual void *detail_AllocAmbientArg(u32 size); // at 0x8
+    class AmbientArgAllocaterCallback {
+      public:
+        virtual ~AmbientArgAllocaterCallback() {
+        }
+        virtual void *detail_AllocAmbientArg(u32 size); // at 0x8
 
-            virtual void
-            detail_FreeAmbientArg(void *pArg,
-                                  const detail::BasicSound *pSound); // at 0xC
+        virtual void
+        detail_FreeAmbientArg(void *pArg,
+                              const detail::BasicSound *pSound); // at 0xC
 
-          private:
-            /* vtable */ // size 0x04, offset 0x00
-        }; // size 0x04
+      private:
+        /* vtable */ // size 0x04, offset 0x00
+    }; // size 0x04
 
+    struct AmbientInfo {
       public:
         AmbientParamUpdateCallback
             *paramUpdateCallback;                    // size 0x04, offset 0x00

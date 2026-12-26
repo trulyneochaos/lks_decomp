@@ -8,7 +8,7 @@ void fn_802836A0(unsigned char*, int);
 void fn_802837DC(unsigned char*, int);
 void fn_802838F4(void*, int);
 #pragma push
-void fn_8028325C(unsigned char* p)
+void Update__Q34nw4r3snd13RemoteSpeakerFv(unsigned char* p)
 {
     int v;
 

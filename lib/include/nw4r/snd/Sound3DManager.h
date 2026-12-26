@@ -25,8 +25,8 @@ struct Sound3DParam {
     Sound3DParam();
 };
 
-class Sound3DManager : public detail::BasicSound::AmbientInfo::AmbientParamUpdateCallback,
-                       public detail::BasicSound::AmbientInfo::AmbientArgAllocaterCallback {
+class Sound3DManager : public detail::BasicSound::AmbientParamUpdateCallback,
+                       public detail::BasicSound::AmbientArgAllocaterCallback {
 public:
     typedef ut::LinkList<Sound3DListener, 0x64> ListenerList;
 

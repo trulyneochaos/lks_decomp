@@ -29,8 +29,8 @@ struct Sound3DParam {
 };
 
 // FE10: the Sound3DEngine generation (reference zeldaret/ss), 0x28 bytes
-class Sound3DManager : public detail::BasicSound::AmbientInfo::AmbientParamUpdateCallback,
-                       public detail::BasicSound::AmbientInfo::AmbientArgAllocaterCallback {
+class Sound3DManager : public detail::BasicSound::AmbientParamUpdateCallback,
+                       public detail::BasicSound::AmbientArgAllocaterCallback {
 public:
     typedef ut::LinkList<Sound3DListener, offsetof(Sound3DListener, mNode)>
         ListenerList;
@@ -44,7 +44,8 @@ public:
 public:
     Sound3DManager();
 
-    virtual void detail_Update(const void* pArg, u32 id, int voiceOutCount,
+    virtual void detail_UpdateAmbientParam(const void* pArg, u32 id,
+                                           int voiceOutCount,
                                SoundAmbientParam* pParam); // at 0xC
     virtual int detail_GetAmbientPriority(const void* pArg,
                                           u32 id); // at 0x10

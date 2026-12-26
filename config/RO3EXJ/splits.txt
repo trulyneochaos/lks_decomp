@@ -41647,6 +41647,9 @@ nw4r/snd/snd_RemoteSpeakerManager.cpp:
 	extab       start:0x800220A8 end:0x800220D0
 	extabindex  start:0x80042BF4 end:0x80042C30
 	.text       start:0x80283ACC end:0x80283E10
+	.rodata     start:0x8047BEE0 end:0x8047BFA0
+	.bss        start:0x804DFA50 end:0x804DFD28
+	.sbss       start:0x80557AD8 end:0x80557AE0
 
 nw4r/snd/text_80283E10.cpp:
 	extab       start:0x800220D0 end:0x800220E8
@@ -41997,30 +42000,16 @@ nw4r/snd/text_80289618.cpp:
 	extabindex  start:0x80042F84 end:0x80042F90
 	.text       start:0x80289618 end:0x8028967C
 
-nw4r/snd/text_8028967C.cpp:
-	.text       start:0x8028967C end:0x802896D8
-
-nw4r/snd/text_802896D8.cpp:
-	extab       start:0x80022BF0 end:0x80022C00
-	extabindex  start:0x80042F90 end:0x80042FA8
-	.text       start:0x802896D8 end:0x80289864
-
 nw4r/snd/snd_Sound3DManager.cpp:
-	.text       start:0x80289864 end:0x80289924
-
-nw4r/snd/snd_Sound3DManager_80289924.cpp:
-	extab       start:0x80022C00 end:0x80022C08
-	extabindex  start:0x80042FA8 end:0x80042FB4
-	.text       start:0x80289924 end:0x802899E4
-
-nw4r/snd/text_802899E4.cpp:
-	extab       start:0x80022C08 end:0x80022C10
-	extabindex  start:0x80042FB4 end:0x80042FC0
-	.text       start:0x802899E4 end:0x80289A2C
+	extab       start:0x80022BF0 end:0x80022C10
+	extabindex  start:0x80042F90 end:0x80042FC0
+	.text       start:0x8028967C end:0x80289A44
 	.ctors      start:0x8045C148 end:0x8045C14C
-
-nw4r/snd/text_80289A2C.cpp:
-	.text       start:0x80289A2C end:0x80289A44
+	.rodata     start:0x8047CD20 end:0x8047CE50
+	.data       start:0x804A99F0 end:0x804A9A38
+	.bss        start:0x804DFD48 end:0x804DFD68
+	.sdata      start:0x80556498 end:0x805564B0
+	.sdata2     start:0x8055D0D0 end:0x8055D0D8
 
 nw4r/snd/snd_SoundActor.cpp:
 	extab       start:0x80022C10 end:0x80022C78

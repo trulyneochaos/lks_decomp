@@ -7,13 +7,13 @@ extern void *fn_80158654(void);
 extern void fn_8015DFA0(void *, int);
 extern int fn_80073208(void *);
 extern void *fn_800733DC(int, void *);
-extern void fn_8028967C(void *);
+extern void __ct__Q34nw4r3snd14Sound3DManagerFv(void *);
 extern void fn_8007347C(void *, void *);
 extern void __throw(int, int, int);
 extern char lbl_804D9398[];
-extern int fn_802896D8(void *, int);
+extern int GetRequiredMemSize__Q34nw4r3snd14Sound3DManagerFPCQ34nw4r3snd12SoundArchive(void *, int);
 extern void *fn_8007342C(int, void *);
-extern void fn_80289750(void *, int, void *, int);
+extern void Setup__Q34nw4r3snd14Sound3DManagerFPCQ34nw4r3snd12SoundArchivePvUl(void *, int, void *, int);
 extern void PSMTXIdentity(float *);
 extern void fn_80289368(void *, void *);
 extern void fn_802895B0(void *, float);
@@ -44,7 +44,7 @@ int fn_8023A628(char *self, int idx, char *out, void *pos, void *heap)
     t0 = fn_80073208(heap);
     a = fn_800733DC(0x28, heap);
     if (a != 0) {
-        fn_8028967C(a);
+        __ct__Q34nw4r3snd14Sound3DManagerFv(a);
     }
     fn_8007347C(a, heap);
     __throw(0, 0, 0);
@@ -52,9 +52,9 @@ int fn_8023A628(char *self, int idx, char *out, void *pos, void *heap)
     ent = *(char **)(lbl_804D9398 + 0x28) + idx * 0x150;
     arch = ent + 8;
     t1 = fn_80073208(heap);
-    cnt = fn_802896D8(*(void **)(out + 4), *(int *)(ent + 4));
+    cnt = GetRequiredMemSize__Q34nw4r3snd14Sound3DManagerFPCQ34nw4r3snd12SoundArchive(*(void **)(out + 4), *(int *)(ent + 4));
     *(void **)(out + 0x74) = fn_8007342C(cnt, heap);
-    fn_80289750(*(void **)(out + 4), *(int *)(ent + 4), *(void **)(out + 0x74), cnt);
+    Setup__Q34nw4r3snd14Sound3DManagerFPCQ34nw4r3snd12SoundArchivePvUl(*(void **)(out + 4), *(int *)(ent + 4), *(void **)(out + 0x74), cnt);
     *(int *)(*(char **)(out + 4) + 0x1c) = 0x20;
     t2 = fn_80073208(heap);
     b = fn_800733DC(0x80, heap);

@@ -11,7 +11,7 @@ class RemoteSpeakerManager {
   public:
     static RemoteSpeakerManager &GetInstance();
 
-    RemoteSpeaker &GetRemoteSpeaker(int i);
+    RemoteSpeaker &GetRemoteSpeaker(int channelIndex);
 
     void Setup();
     void Shutdown();
@@ -24,7 +24,7 @@ class RemoteSpeakerManager {
   private:
     RemoteSpeakerManager();
 
-    static void RemoteSpeakerAlarmProc(OSAlarm *pAlarm, OSContext *pCtx);
+    static void RemoteSpeakerAlarmProc(OSAlarm *alarm, OSContext *context);
 
   private:
     bool mInitialized;                            // at 0x0

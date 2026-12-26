@@ -4,7 +4,7 @@
 int fn_80081314(char* p) {
     fn_8028C694(p + 0x8);
     __ct__Q34nw4r3snd9SoundHeapFv(p + 0xf0);
-    fn_8028967C(p + 0x11c);
+    __ct__Q34nw4r3snd14Sound3DManagerFv(p + 0x11c);
     *(int*)(p + 0x0) = 0;
     *(int*)(p + 0x4) = 0;
     *(short*)(p + 0x144) = 0;

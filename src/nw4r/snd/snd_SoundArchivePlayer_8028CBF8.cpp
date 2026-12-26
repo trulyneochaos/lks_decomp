@@ -81,7 +81,7 @@ typedef struct S8028CFBCa { int count; int size; } S8028CFBCa;
 typedef struct S8028CFBCb { int f0; int f4; int f8; int fc; int f10; int f14; } S8028CFBCb;
 extern char lbl_8047D2B8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-int fn_80289F44(void *self, void *out);
+int ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(void *self, void *out);
 extern int fn_80289EE4(void *);
 extern int fn_80289EEC(void *);
 extern int fn_80289F3C(void *, int, void *);
@@ -92,7 +92,7 @@ extern int fn_80289F3C(void *, int, void *);
 #pragma push
 extern char lbl_8047D2B8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-int fn_80289F44(void *self, void *out);
+int ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(void *self, void *out);
 
 typedef struct S8028D114 {
     char pad[0x10];
@@ -148,7 +148,7 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
     n1 = 0;
-    if (fn_80289F44(a4, &info1) != 0) {
+    if (ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(a4, &info1) != 0) {
         n1 = info1.f[4];
     }
     lim = n1 * (0x10000 - 0x6000);
@@ -162,14 +162,14 @@ int fn_8028CBF8(char *self, void *arc, void *buf, void *a4, void *a5, unsigned i
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
     n2 = 0;
-    if (fn_80289F44(a4, &info2) != 0) {
+    if (ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(a4, &info2) != 0) {
         n2 = info2.f[4];
     }
     if (a6 < n2 * (0x10000 - 0x6000)) {
         m = 0;
     } else {
         m = 0;
-        if (fn_80289F44(a4, info3) != 0) {
+        if (ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(a4, info3) != 0) {
             m = info3[4];
         }
     }
@@ -266,7 +266,7 @@ int fn_8028CFBC(int unused, void *p)
         }
     }
     size += (fn_80289EEC(p) * 8 + 7) & ~3;
-    if (fn_80289F44(p, &b)) {
+    if (ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(p, &b)) {
         size += (b.f0 * 0x4c0 + 3) & ~3;
         size += (b.f8 * 0x10c0 + 3) & ~3;
         size += (b.f14 * 0x240 + 3) & ~3;
@@ -284,7 +284,7 @@ int fn_8028D114(int unused, void *self)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x10b, lbl_8047D2B8 + 0x59);
     }
     value = 0;
-    if (fn_80289F44(self, &s) != 0) {
+    if (ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(self, &s) != 0) {
         value = s.value;
     }
     return value * 0xa000;
@@ -339,7 +339,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
         ok = 1;
     }
     if (!ok) return 0;
-    if (fn_80289F44(arc, info)) {
+    if (ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(arc, info)) {
         {
             unsigned int next;
             unsigned int count = info[0];

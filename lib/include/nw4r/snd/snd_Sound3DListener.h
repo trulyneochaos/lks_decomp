@@ -8,8 +8,8 @@
 namespace nw4r {
 namespace snd {
 
-// FE10: listener of the Sound3DEngine generation (between ogws and zeldaret/ss),
-// 0x58 bytes: velocity instead of position, no biquad filter values.
+// LKS: the zeldaret/ss listener layout without the biquad filter values,
+// 0x64 bytes.
 class Sound3DListener {
 public:
     Sound3DListener();
@@ -19,6 +19,9 @@ public:
     }
     void SetMatrix(const math::MTX34& rMtx);
 
+    const math::VEC3& GetPosition() const {
+        return mPosition;
+    }
     const math::VEC3& GetVelocity() const {
         return mVelocity;
     }
@@ -26,32 +29,39 @@ public:
     f32 GetInteriorSize() const {
         return mInteriorSize;
     }
-    void SetInteriorSize(f32 size);
+    void SetInteriorSize(f32 interiorSize);
 
     f32 GetMaxVolumeDistance() const {
         return mMaxVolumeDistance;
     }
-    void SetMaxVolumeDistance(f32 distance);
+    void SetMaxVolumeDistance(f32 maxVolumeDistance);
 
     f32 GetUnitDistance() const {
         return mUnitDistance;
     }
-    void SetUnitDistance(f32 distance);
+    void SetUnitDistance(f32 unitDistance);
+
+    u32 GetUserParam() const {
+        return mUserParam;
+    }
+    void SetUserParam(u32 param) {
+        mUserParam = param;
+    }
 
 private:
-    math::MTX34 mMtx;           // at 0x0
-    math::VEC3 mVelocity;       // at 0x30
-    f32 mInteriorSize;          // at 0x3C
-    f32 mMaxVolumeDistance;     // at 0x40
-    f32 mUnitDistance;          // at 0x44
-    u32 mUserParam;             // at 0x48
-    u8 mSkipVelocityUpdate;     // at 0x4C
+    math::MTX34 mMtx;       // at 0x0
+    math::VEC3 mPosition;   // at 0x30
+    math::VEC3 mVelocity;   // at 0x3C
+    f32 mInteriorSize;      // at 0x48
+    f32 mMaxVolumeDistance; // at 0x4C
+    f32 mUnitDistance;      // at 0x50
+    u32 mUserParam;         // at 0x54
+    bool mResetMatrixFlag;  // at 0x58
 
 public:
-    ut::LinkListNode mNode;     // at 0x50
-};
+    ut::LinkListNode mNode; // at 0x5C
+}; // size 0x64
 
-} // NAMESPACE snd
-} // NAMESPACE nw4r
-
+} // namespace snd
+} // namespace nw4r
 #endif

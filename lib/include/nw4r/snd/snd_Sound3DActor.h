@@ -16,7 +16,7 @@ class SoundHandle;
 
 // FE10: the newer NW4R Sound3DActor (reference zeldaret/ss), 0x80 bytes
 class Sound3DActor : public SoundActor,
-                     public detail::BasicSound::AmbientInfo::AmbientArgUpdateCallback {
+                     public detail::BasicSound::AmbientArgUpdateCallback {
 public:
     Sound3DActor(SoundArchivePlayer& rPlayer, Sound3DManager& rManager);
     virtual ~Sound3DActor(); // at 0x8

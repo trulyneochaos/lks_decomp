@@ -83,7 +83,7 @@ void fn_80289F3C(void* self) {
 }
 
 void fn_8028B4D8(void* p);
-void fn_80289F44(void* self) {
+void ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(void* self) {
     fn_8028B4D8(*(char**)((char*)self + 4));
 }
 
