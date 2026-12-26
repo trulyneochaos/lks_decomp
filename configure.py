@@ -13701,7 +13701,7 @@ config.libs = [
             Object(NonMatching, "nw4r/g3d/g3d_scnmdlexpand.cpp"),
             Object(Matching, "nw4r/g3d/text_8031C43C.cpp"),
             Object(Matching, "nw4r/g3d/text_8031C4B8.cpp"),
-            Object(NonMatching, "nw4r/g3d/text_8031C520.cpp"),
+            Object(Matching, "nw4r/g3d/text_8031C520.cpp"),
             Object(Matching, "nw4r/g3d/text_8031C550.cpp"),
             Object(NonMatching, "nw4r/g3d/g3d_scnmdlsmpl.cpp"),
             Object(Matching, "nw4r/g3d/g3d_anmvis_8031EC5C.cpp"),
