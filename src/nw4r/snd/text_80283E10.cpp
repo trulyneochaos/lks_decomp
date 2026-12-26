@@ -77,7 +77,7 @@ bool SeqFileReader::ReadOffsetByLabel(const char* labelName,
     NW4R_SND_SEQFILE_NULL_ASSERT(117, offsetPtr);
 
     const SeqFile::LabelBlock* labelBlock =
-        static_cast<const SeqFile::LabelBlock*>(
+        reinterpret_cast<const SeqFile::LabelBlock*>(
             ut::AddOffsetToPtr(mHeader, mHeader->labelBlockOffset));
     if (labelBlock == NULL) {
         return false;
@@ -87,9 +87,10 @@ bool SeqFileReader::ReadOffsetByLabel(const char* labelName,
 
     for (u32 i = 0; i < labelBlock->labelInfoTable.count; i++) {
         const SeqFile::LabelInfo* labelInfo =
-            static_cast<const SeqFile::LabelInfo*>(ut::AddOffsetToPtr(
-                &labelBlock->labelInfoTable,
-                labelBlock->labelInfoTable.items[i]));
+            reinterpret_cast<const SeqFile::LabelInfo*>(
+                reinterpret_cast<const u8*>(&labelBlock->labelInfoTable) +
+                labelBlock->labelInfoTable.items[i]);
+
         NW4R_SND_SEQFILE_NULL_ASSERT(133, labelInfo);
 
         if (labelNameLen == labelInfo->nameLen &&
