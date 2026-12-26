@@ -1,66 +1,106 @@
-// snd_WaveArchive.cpp: native C++ (nw4r::snd::detail::WaveArchiveReader).
+#include <nw4r/snd/snd_WaveArchive.h>
 
-extern "C" {
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern int GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(int, int, int);
-extern char lbl_805565F0[1];
-extern const char lbl_804AAB48[];
+#include <nw4r/db_assert.h>
+#include <nw4r/ut/ut_algorithm.h>
+
+#define NW4R_SND_WAVEARCHIVE_ASSERTMSG(line, exp, msg)                                     \
+    ((exp) ? (void)0 : nw4r::db::Panic("snd_WaveArchive.cpp", line, msg))
+#define NW4R_SND_WAVEARCHIVE_ASSERT(line, exp)                                             \
+    NW4R_SND_WAVEARCHIVE_ASSERTMSG(line, exp, "NW4R:Failed assertion " #exp)
+#define NW4R_SND_WAVEARCHIVE_NULL_ASSERT(line, p)                                          \
+    NW4R_SND_WAVEARCHIVE_ASSERTMSG(line, (p) != NULL, "NW4R:Pointer must not be NULL (" #p ")")
+#define NW4R_SND_WAVEARCHIVE_PANIC(line, ...) nw4r::db::Panic("snd_WaveArchive.cpp", line, __VA_ARGS__)
+#define NW4R_SND_WAVEARCHIVE_MINMAX_ASSERT(line, exp, min, max)                            \
+    ((exp) >= (min) && (exp) <= (max)                                          \
+         ? (void)0                                                             \
+         : nw4r::db::Panic("snd_WaveArchive.cpp", line,                                        \
+                           #exp " is out of bounds(%d)\n%d <= " #exp          \
+                                " <= %d not satisfied.",                       \
+                           (exp), (min), (max)))
+
+namespace nw4r {
+namespace snd {
+namespace detail {
+
+
+WaveArchiveReader::WaveArchiveReader(void const *waveArc) :
+	mTableBlock	(NULL),
+	mDataBlock	(NULL)
+{
+	NW4R_SND_WAVEARCHIVE_NULL_ASSERT(44, waveArc);
+
+	if (!VerifyFileHeader(waveArc))
+		return;
+
+	WaveArchive::FileHeader const *fileHeader =
+		static_cast<WaveArchive::FileHeader const *>(waveArc);
+
+	WaveArchive::TableBlock const *tableBlock =
+		static_cast<WaveArchive::TableBlock const *>(
+			ut::AddOffsetToPtr(fileHeader, fileHeader->tableChunkOffset));
+
+	NW4R_SND_WAVEARCHIVE_ASSERT(53, tableBlock->blockHeader.kind
+	                        == WaveArchive::SIGNATURE_TABLE_BLOCK);
+
+	WaveArchive::DataBlock const *dataBlock =
+		static_cast<WaveArchive::DataBlock const *>(
+			ut::AddOffsetToPtr(fileHeader, fileHeader->dataChunkOffset));
+
+	NW4R_SND_WAVEARCHIVE_ASSERT(58, dataBlock->blockHeader.kind
+	                        == WaveArchive::SIGNATURE_DATA_BLOCK);
+
+	mTableBlock	= tableBlock;
+	mDataBlock	= dataBlock;
 }
 
-namespace nw4r { namespace snd { namespace detail {
+WaveFile::FileHeader const *WaveArchiveReader::GetWaveFile(int index) const
+{
+	if (!mTableBlock)
+		return NULL;
 
-class WaveArchiveReader {
-public:
-    struct DataRef {
-        unsigned char refType;
-        unsigned char dataType;
-        unsigned short reserved;
-        unsigned int value;
-    };
-    struct TableItem {
-        DataRef waveFileRef;
-        unsigned int waveFileSize;
-    };
-    struct FileTable {
-        unsigned int count;
-        TableItem item[1];
-    };
-    struct TableBlock {
-        char blockHeader[8];
-        FileTable fileTable;
-    };
-    struct DataBlock {
-        char blockHeader[8];
-    };
+	if (!mDataBlock)
+		return NULL;
 
-    int GetWaveFile(int index) const;
+	if (index < 0)
+		return NULL;
 
-private:
-    const TableBlock *mTableBlock;
-    const DataBlock *mDataBlock;
-};
+	if (index >= mTableBlock->fileTable.count)
+		return NULL;
 
-}}} // namespace nw4r::snd::detail
+	Util::DataRef<WaveFile::FileHeader> waveFileRef =
+		mTableBlock->fileTable.items[index].waveFileRef;
 
-namespace nw4r { namespace snd { namespace detail {
+	WaveFile::FileHeader const *fileHeader =
+		Util::GetDataRefAddress0(waveFileRef, mDataBlock);
 
-static inline int GetDataRefAddress0(const WaveArchiveReader::DataRef &ref,
-                                     const void *baseAddress) {
-    return GetDataRefAddressImpl__Q44nw4r3snd6detail4UtilFQ54nw4r3snd6detail4Util7RefTypeUlPCv(ref.refType, ref.value, (int)baseAddress);
+	return fileHeader;
 }
 
-int WaveArchiveReader::GetWaveFile(int index) const {
-    const TableBlock *table = mTableBlock;
-    if (!table) return 0;
-    const void *data = mDataBlock;
-    if (!data) return 0;
-    if (index < 0) return 0;
-    if ((unsigned int)index >= table->fileTable.count) return 0;
-    DataRef waveFileRef = table->fileTable.item[index].waveFileRef;
-    if (waveFileRef.dataType != 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_805565F0, 0x88, lbl_804AAB48);
-    }
-    return GetDataRefAddress0(waveFileRef, data);
+bool WaveArchiveReader::VerifyFileHeader(void const *waveArc)
+{
+	ut::BinaryFileHeader const *fileHeader =
+		static_cast<ut::BinaryFileHeader const *>(waveArc);
+
+	NW4R_SND_WAVEARCHIVE_ASSERTMSG(
+		92, fileHeader->signature == WaveArchive::SIGNATURE_FILE,
+		"invalid file signature. wave archive is not available.");
+
+	if (fileHeader->signature != WaveArchive::SIGNATURE_FILE)
+		return false;
+
+		NW4R_SND_WAVEARCHIVE_MINMAX_ASSERT(96, fileHeader->version,
+	                                    SUPPORTED_FILE_VERSION_MIN,
+	                                    SUPPORTED_FILE_VERSION_MAX);
+
+	if (fileHeader->version < SUPPORTED_FILE_VERSION_MIN)
+		return false;
+
+	if (fileHeader->version > SUPPORTED_FILE_VERSION_MAX)
+		return false;
+
+	return true;
 }
 
-}}} // namespace nw4r::snd::detail
+} // namespace detail
+} // namespace snd
+} // namespace nw4r

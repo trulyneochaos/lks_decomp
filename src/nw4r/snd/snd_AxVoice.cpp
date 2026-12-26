@@ -273,7 +273,7 @@ extern void ReserveForFreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3s
 #pragma push
 extern char lbl_80479B70[];
 #pragma global_optimizer off
-int fn_802752F4(unsigned int a, int b, int c)
+int GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFormat(unsigned int a, int b, int c)
 {
     int r;
     unsigned int t;

@@ -248,7 +248,7 @@ class AxVoice {
     static u32 GetDspAddressBySample(void const *baseAddress, u32 samples,
                                      SampleFormat format);
     static u32 GetSampleByDspAddress(void const *baseAddress, u32 addr,
-                                     Format format);
+                                     SampleFormat format);
 
     static u16 GetAxFormatFromSampleFormat(SampleFormat sampleFormat);
 
