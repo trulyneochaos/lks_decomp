@@ -7,7 +7,7 @@ extern int fn_80058E8C(void *, void *);
 extern void fn_802DD498(void *);
 extern void fn_8009897C(void *, void *, void *);
 extern float PSVECMag(void *);
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern void fn_802DD894(void *, void *, void *, float, float, float, void *);
 extern const float lbl_8055DD68, lbl_8055DDC4, lbl_8055DEF0, lbl_8055DEEC, lbl_8055DEDC, lbl_8055DEC8, lbl_8055DEF4, lbl_8055DED4, lbl_8055DE9C, lbl_8055DEF8, lbl_8055DEE8, lbl_8055DEFC;
 void fn_802DD20C(char *self, int idx, void *arg)
@@ -33,9 +33,9 @@ void fn_802DD20C(char *self, int idx, void *arg)
             if (mag > lbl_8055DEEC) {
                 a = a - (mag - lbl_8055DEEC) / lbl_8055DEF0;
             }
-            b = lbl_8055DEC8 * fn_80451410(lbl_8055DEDC * *(float *)(q + 0x14));
+            b = lbl_8055DEC8 * SinFIdx__Q24nw4r4mathFf(lbl_8055DEDC * *(float *)(q + 0x14));
             b = b * lbl_8055DEF4;
-            c = lbl_8055DED4 + fn_80451410(lbl_8055DEDC * *(float *)(q + 0x18));
+            c = lbl_8055DED4 + SinFIdx__Q24nw4r4mathFf(lbl_8055DEDC * *(float *)(q + 0x18));
             t = *(float *)(p + 0xf8) + *(float *)(q + 0xc);
             while (t > lbl_8055DDC4) t -= lbl_8055DDC4;
             while (t < lbl_8055DD68) t += lbl_8055DDC4;

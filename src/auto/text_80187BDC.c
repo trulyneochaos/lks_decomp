@@ -32,7 +32,7 @@ extern const double lbl_8055B1B0;
 extern const float lbl_8055B198;
 extern const float lbl_8055B19C;
 extern const float lbl_8055B1A0;
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 void GXGetVtxDescv(void *);
 void GXGetVtxAttrFmtv(int, void *);
 void GXClearVtxDesc(void);
@@ -63,9 +63,9 @@ void fn_80187BDC(int n, unsigned char r, unsigned char g, unsigned char b,
     half = lbl_8055B198 / (float)(n + 0 + 1);
     GXBegin(0xb0, 7, (unsigned short)(m * k));
     for (i = 1; i < k; i++) {
-        fn_804514D0(&s[0], &s[1], lbl_8055B19C * (step * u16_to_float(i)));
+        SinCosFIdx__Q24nw4r4mathFPfPff(&s[0], &s[1], lbl_8055B19C * (step * u16_to_float(i)));
         for (j = 0; j < m; j++) {
-            fn_804514D0(&t[0], &t[1], lbl_8055B19C * (half * u16_to_float(j)));
+            SinCosFIdx__Q24nw4r4mathFPfPff(&t[0], &t[1], lbl_8055B19C * (half * u16_to_float(j)));
             u = lbl_8055B1A0 * s[1] * t[0];
             v = lbl_8055B1A0 * s[0] * t[0];
             position[0] = u;
@@ -79,9 +79,9 @@ void fn_80187BDC(int n, unsigned char r, unsigned char g, unsigned char b,
     }
     GXBegin(0xb0, 7, (unsigned short)(m * k));
     for (i = 0; i < m; i++) {
-        fn_804514D0(&s[0], &s[1], lbl_8055B19C * (half * u16_to_float(i)));
+        SinCosFIdx__Q24nw4r4mathFPfPff(&s[0], &s[1], lbl_8055B19C * (half * u16_to_float(i)));
         for (j = 0; j < k; j++) {
-            fn_804514D0(&t[0], &t[1], lbl_8055B19C * (step * u16_to_float(j)));
+            SinCosFIdx__Q24nw4r4mathFPfPff(&t[0], &t[1], lbl_8055B19C * (step * u16_to_float(j)));
             u = lbl_8055B1A0 * s[0] * t[0];
             v = lbl_8055B1A0 * s[0] * t[1];
             position[0] = lbl_8055B1A0 * s[1];

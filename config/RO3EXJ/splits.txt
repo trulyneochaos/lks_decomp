@@ -53589,6 +53589,9 @@ RVL_SDK/os/OSExec.c:
 
 RVL_SDK/os/OSFatal.c:
 	.text       start:0x8039D05C end:0x8039DC94
+	.bss        start:0x804F0DC0 end:0x804F10A0
+	.sdata      start:0x805570A8 end:0x805570B0
+	.sdata2     start:0x8055EEE8 end:0x8055EF28
 
 RVL_SDK/os/OSFont.c:
 	.text       start:0x8039DC94 end:0x8039F014
@@ -53620,6 +53623,9 @@ RVL_SDK/os/OSReboot.c:
 
 RVL_SDK/os/OSReset.c:
 	.text       start:0x803A061C end:0x803A0E84
+	.data       start:0x804B3A80 end:0x804B3D08
+	.sdata      start:0x805570B8 end:0x805570C0
+	.sbss       start:0x80557DC0 end:0x80557DD0
 
 RVL_SDK/os/OSRtc.c:
 	.text       start:0x803A0E84 end:0x803A1910
@@ -53727,6 +53733,11 @@ RVL_SDK/dvd/dvdFatal.c:
 
 RVL_SDK/dvd/dvdDeviceError.c:
 	.text       start:0x803ADF18 end:0x803AE1B0
+	.rodata     start:0x80493F90 end:0x80493FB0
+	.data       start:0x804C0AB0 end:0x804C0C48
+	.bss        start:0x804F6E40 end:0x804F6E60
+	.sdata      start:0x80557120 end:0x80557128
+	.sbss       start:0x80557F30 end:0x80557F38
 
 RVL_SDK/dvd/dvd_broadway.c:
 	.text       start:0x803AE1B0 end:0x803B05FC
@@ -53748,6 +53759,9 @@ RVL_SDK/pad/Pad.c:
 
 RVL_SDK/ai/ai.c:
 	.text       start:0x803B5164 end:0x803B56F0
+	.data       start:0x804C3200 end:0x804C3248
+	.sdata      start:0x80557178 end:0x80557180
+	.sbss       start:0x80558038 end:0x80558078
 
 RVL_SDK/ax/AX.c:
 	.text       start:0x803B56F0 end:0x803B5808

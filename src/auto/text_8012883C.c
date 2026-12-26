@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #pragma cplusplus on
-extern "C" float fn_80451410(float);
+extern "C" float SinFIdx__Q24nw4r4mathFf(float);
 extern "C" float *fn_8004CCE0(float *p, float a, float b, float c);
 extern "C" void fn_8004BFD8(float *dst, const float *src, float scale);
 extern "C" void fn_8004BFF4(void *dst, const void *a, const void *b);
@@ -20,7 +20,7 @@ extern "C" void fn_8012883C(unsigned char *self)
 
     if (self[0xe] != 0 && *(void **)(self + 0x14) != 0) {
         *(float *)(self + 0x6c) = *(float *)(self + 0x6c) + lbl_8055A660;
-        f = fn_80451410(lbl_8055A628 * *(float *)(self + 0x6c));
+        f = SinFIdx__Q24nw4r4mathFf(lbl_8055A628 * *(float *)(self + 0x6c));
         if (*(void **)(self + 0x10) != 0) {
             float *q = fn_8004CCE0(a, lbl_8055A5E8, lbl_8055A5E8, lbl_8055A5E8);
             *(int *)b = *(int *)q;

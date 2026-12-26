@@ -1,7 +1,7 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 254,
- "objects": 203,
+ "sources": 261,
+ "objects": 210,
  "units": [
   {
    "unit": "MSL_C/FILE_POS.c",
@@ -12953,21 +12953,20 @@
   },
   {
    "unit": "RVL_SDK/os/OSFatal.c",
-   "repo_url": "https://github.com/EliteDro2003/wii-sports-decompilation",
-   "commit": "5c4cbbac046db080e22da69c77f6894625a75da7",
-   "ref_source": "src/revolution/OS/OSFatal.c",
-   "ref_version": "RSPE01_01",
-   "ref_build": "wii-sports-RSPE01_01",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/os/OSFatal.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
    "license": "CC0-1.0",
    "mw_version": "GC/3.0a5.2",
    "retail_banner": null,
    "files": [
-    "src/RVL_SDK/os/OSFatal.c",
-    "lib/include/revolution/GX/GXInternal.h",
-    "lib/include/revolution/VI/vitypes.h"
+    "src/RVL_SDK/os/OSFatal.c"
    ],
-   "status": "code-only (NonMatching)",
-   "objdiff": "fuzzy 8.06% -> 88.85%, data 100%"
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "CLAMP/OSSwitchFiber/OSGetFontTexel call sites follow lib/include"
   },
   {
    "unit": "nw4r/g3d/text_80315018.cpp",
@@ -13113,6 +13112,120 @@
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/os/OSReset.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/os/OSReset.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSReset.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "Petari VERSION conditionals resolved to the RMGK01 (Jan 30 2008 OS) branch; field/prototype names follow lib/include"
+  },
+  {
+   "unit": "RVL_SDK/ai/ai.c",
+   "repo_url": "https://github.com/YggdrasziI/mlab-decomp",
+   "commit": "81abeaa617c5d6f876f4ae6e5a7678f3df94351c",
+   "ref_source": "src/RVL_SDK/ai/ai.c",
+   "ref_version": "RM7E4F",
+   "ref_build": "mlab-decomp-RM7E4F",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/ai/ai.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "AIDMACallback -> AIDCallback, AIInitDMA/AIInit take u32/u8*"
+  },
+  {
+   "unit": "RVL_SDK/dvd/dvdDeviceError.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/dvd/dvdDeviceError.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/dvd/dvdDeviceError.c"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/ax/AXOut.c",
+   "repo_url": "https://github.com/YggdrasziI/mlab-decomp",
+   "commit": "81abeaa617c5d6f876f4ae6e5a7678f3df94351c",
+   "ref_source": "src/RVL_SDK/ax/AXOut.c",
+   "ref_version": "RM7E4F",
+   "ref_build": "mlab-decomp-RM7E4F",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/ax/AXOut.c"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "code 99.40%, NonMatching (__AXOutNewFrame null-compare codegen)"
+  },
+  {
+   "unit": "RVL_SDK/dvd/dvderror.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/dvd/dvderror.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a3",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/dvd/dvderror.c"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "code 99.97%, NonMatching (NAND statics offset 0x8c vs 0x90)"
+  },
+  {
+   "unit": "nw4r/math/math_triangular.cpp",
+   "repo_url": "https://github.com/ACreTeam/cf-decomp",
+   "commit": "ecef279ab1d55d74c40b0ad86c0964951495a9ca",
+   "ref_source": "src/lib/nw4r/math/math_triangular.cpp",
+   "ref_version": "RUUE01_01",
+   "ref_build": "cf-decomp-RUUE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/math/math_triangular.cpp"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "code 100%, NonMatching: .sdata2 constant order differs (AtanFIdx absent in LKS revision)"
+  },
+  {
+   "unit": "RVL_SDK/os/OSLaunch.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/os/OSLaunch.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/os/OSLaunch.c"
+   ],
+   "status": "code-only (NonMatching)",
+   "objdiff": "code 100%, NonMatching: retail .data keeps strings of stripped functions absent from the reference"
   }
  ],
  "header_repositories": {
@@ -16763,9 +16876,6 @@
    "radiant-dawn-decomp/lib/ogws/include/revolution/OS/OSAudioSystem.h",
    "wiiplay/include/revolution/OS/OSAudioSystem.h"
   ],
-  "lib/include/revolution/OS/OSBootInfo.h": [
-   "lks_decomp/lib/RVL_SDK/include/revolution/os/OSBootInfo.h"
-  ],
   "lib/include/revolution/OS/OSCache.h": [
    "Castaway/include/revolution/OS/OSCache.h",
    "Petari/libs/RVL_SDK/include/revolution/os/OSCache.h",
@@ -16841,11 +16951,6 @@
    "radiant-dawn-decomp/lib/ogws/include/revolution/OS/OSExec.h",
    "tp/libs/revolution/include/revolution/os/OSExec.h",
    "wiiplay/include/revolution/OS/OSExec.h"
-  ],
-  "lib/include/revolution/OS/OSExecParams.h": [
-   "Petari/libs/RVL_SDK/include/revolution/os/OSExecParams.h",
-   "lks_decomp/lib/RVL_SDK/include/revolution/os/OSExecParams.h",
-   "wii-news-channel/include/revolution/os/OSExecParams.h"
   ],
   "lib/include/revolution/OS/OSFastCast.h": [
    "Castaway/include/revolution/OS/OSFastCast.h",

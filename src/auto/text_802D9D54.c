@@ -6,7 +6,7 @@ extern float lbl_8055DCB0, lbl_8055DCB4, lbl_8055DCC4, lbl_8055DCF4;
 extern float lbl_8055DCF8, lbl_8055DCFC, lbl_8055DD00, lbl_8055DD04;
 extern unsigned char lbl_804862C0[];
 extern void *lbl_804862F0[];
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern double acos(double);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(MTX34 *m, float x, float y, float z);
 extern void PSMTXIdentity(MTX34 *m);

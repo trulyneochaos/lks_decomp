@@ -116,7 +116,7 @@ typedef struct {
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 extern char lbl_80491604[];
 extern double ceil(double);
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern float lbl_8055EC30;
 extern double lbl_8055EC40;
 extern float lbl_8055EC68;
@@ -288,7 +288,7 @@ unsigned char fn_80373714(void *self)
         {
             float f;
 
-            f = fn_80451410(lbl_8055EC6C * ((float)fifo - (float)0x80000000 - (double)0) / (float)u4 * lbl_8055EC68);
+            f = SinFIdx__Q24nw4r4mathFf(lbl_8055EC6C * ((float)fifo - (float)0x80000000 - (double)0) / (float)u4 * lbl_8055EC68);
             sv = (short)(int)((float)emitter->unk_111 * f + lbl_8055EC30);
         }
         break;

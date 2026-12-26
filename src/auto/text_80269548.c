@@ -40,7 +40,7 @@ extern void fn_801AD85C(void *, void *);
 extern void fn_801AD6A4(void *, int);
 extern void fn_80187608(void);
 extern void GXBegin(int, int, int);
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 extern void fn_8018768C(void);
 extern const float lbl_8055CC20;
 extern const float lbl_8055CC28;
@@ -93,7 +93,7 @@ int fn_80269548(char *self, int arg, int y)
     *color = 0;
     step = lbl_8055CC30;
     for (i = 0; i < 0x21; i++) {
-        fn_804514D0(&x, &yv, lbl_8055CC34 * (step * u16_to_float(i)));
+        SinCosFIdx__Q24nw4r4mathFPfPff(&x, &yv, lbl_8055CC34 * (step * u16_to_float(i)));
         yv = lbl_8055CC38 * yv;
         *position = lbl_8055CC38 * x;
         *position = *(const volatile float *)&lbl_8055CC20;

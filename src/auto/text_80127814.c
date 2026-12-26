@@ -7,7 +7,7 @@ extern const float lbl_8055A624;
 extern const float lbl_8055A628;
 extern const float lbl_8055A630;
 
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern float *fn_8004CCE0(float *, float, float, float);
 extern void fn_800724AC(float *);
 extern void fn_8004BFF4(float *, const float *, const float *);
@@ -36,7 +36,7 @@ void fn_80127814(Obj80127814 *obj)
         obj->unk_20 = lbl_8055A5E8;
     }
     scale = lbl_8055A628 * obj->unk_20;
-    scale = fn_80451410(scale);
+    scale = SinFIdx__Q24nw4r4mathFf(scale);
     fn_8004CCE0(pos, lbl_8055A5E8, lbl_8055A5E8, lbl_8055A5E8);
     pos[2] = lbl_8055A630 * scale;
     fn_800724AC((float *)mtx);

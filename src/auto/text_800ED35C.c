@@ -11,7 +11,7 @@ extern const float lbl_80559F98;
 extern const float lbl_80559FA4;
 
 float fn_8007231C(void);
-void fn_804514D0(float *out, float x);
+void SinCosFIdx__Q24nw4r4mathFPfPff(float *out, float x);
 
 void fn_800ED35C(Vec2 *dst, const Vec2 *src, float t1, float t2)
 {
@@ -22,7 +22,7 @@ void fn_800ED35C(Vec2 *dst, const Vec2 *src, float t1, float t2)
     a.x = lbl_80559F84;
     a.y = lbl_80559F84;
     ang = lbl_80559F98 * (lbl_80559FA4 * fn_8007231C());
-    fn_804514D0(&a.x, ang);
+    SinCosFIdx__Q24nw4r4mathFPfPff(&a.x, ang);
     t = t1 + fn_8007231C() * (t2 - t1);
     dst->x = src->x + a.x * t;
     dst->y = src->y + a.y * t;

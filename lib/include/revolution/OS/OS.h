@@ -50,13 +50,13 @@ typedef enum  {
 } OSExceptionType;
 
 typedef struct OSIOSRev {
-    u8 idHi;       // at 0x0
-    u8 idLo;       // at 0x1
-    u8 verMajor;   // at 0x2
-    u8 verMinor;   // at 0x3
-    u8 buildMon;   // at 0x4
-    u8 buildDay;   // at 0x5
-    u16 buildYear; // at 0x6
+    u8 reserved; // at 0x0
+    u8 major;    // at 0x1
+    u8 minor;    // at 0x2
+    u8 micro;    // at 0x3
+    u8 month;    // at 0x4
+    u8 date;     // at 0x5
+    u16 year;    // at 0x6
 } OSIOSRev;
 
 typedef void (*OSExceptionHandler)(u8 type, OSContext* ctx);

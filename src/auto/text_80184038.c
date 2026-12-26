@@ -15,8 +15,8 @@ void OSReport(const char *, ...);
 int __fpclassifyf(float);
 void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 float FrSqrt__Q24nw4r4mathFf(float);
-float fn_80451410(float);
-float fn_80451478(float);
+float SinFIdx__Q24nw4r4mathFf(float);
+float CosFIdx__Q24nw4r4mathFf(float);
 
 #pragma paired_single on
 int fn_80184038(Obj *o, Vec3 *out, int mode, int relative, float pitch, float yaw, float limit)
@@ -93,13 +93,13 @@ int fn_80184038(Obj *o, Vec3 *out, int mode, int relative, float pitch, float ya
         dist = sq <= lbl_8055B100 ? lbl_8055B100 : sq * FrSqrt__Q24nw4r4mathFf(sq);
     }
     angle = angles.x;
-    sp = fn_80451410(lbl_8055B118 * angle);
+    sp = SinFIdx__Q24nw4r4mathFf(lbl_8055B118 * angle);
     angle = angles.x;
-    cp = fn_80451478(lbl_8055B118 * angle);
+    cp = CosFIdx__Q24nw4r4mathFf(lbl_8055B118 * angle);
     angle = angles.y;
-    sy = fn_80451410(lbl_8055B118 * angle);
+    sy = SinFIdx__Q24nw4r4mathFf(lbl_8055B118 * angle);
     angle = angles.y;
-    cy = fn_80451478(lbl_8055B118 * angle);
+    cy = CosFIdx__Q24nw4r4mathFf(lbl_8055B118 * angle);
     radius = dist * cp;
     a.x = sy * radius + b.x;
     a.y = dist * sp + b.y;

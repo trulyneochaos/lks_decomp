@@ -14,7 +14,7 @@ extern void fn_803927F8(char *, int);
 extern void fn_803927B8(char *, int);
 extern int fn_800726E0(void *);
 extern void fn_80072780(void *, void *);
-extern void fn_80451410(float);
+extern void SinFIdx__Q24nw4r4mathFf(float);
 extern int __fpclassifyf(float);
 extern unsigned char lbl_804D846C[];
 extern float lbl_8055C924, lbl_8055C928, lbl_8055C92C, lbl_8055C930, lbl_8055C934, lbl_8055C938;

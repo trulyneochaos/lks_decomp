@@ -11,13 +11,13 @@ typedef union {
 
 typedef unsigned short u16;
 extern float lbl_8055D588;
-void fn_80451410(float x);
+void SinFIdx__Q24nw4r4mathFf(float x);
 typedef float f32;
 extern f32 lbl_8055D588;
-void fn_80451410(f32 x);
+void SinFIdx__Q24nw4r4mathFf(f32 x);
 void fn_802AEB2C(u16 x) {
     u16 s = x;
     f32 f;
     *(u16*)&f = s;
-    fn_80451410(lbl_8055D588 * f);
+    SinFIdx__Q24nw4r4mathFf(lbl_8055D588 * f);
 }

@@ -19,7 +19,7 @@ extern float fn_8007235C(float x);
 extern void fn_80072554(V4 *m, const V3 *v, float f);
 extern void fn_8007E818(void *self, const V3 *v);
 extern void fn_8007E914(void *self, const V3 *v);
-extern float fn_80451410(float x);
+extern float SinFIdx__Q24nw4r4mathFf(float x);
 extern void fn_8007E994(void *self, float x, float y, float z);
 extern void fn_8007EFE8(void *self);
 extern float Atan2FIdx__Q24nw4r4mathFff(float y, float x);

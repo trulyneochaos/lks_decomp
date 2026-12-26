@@ -2,15 +2,15 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern float lbl_8055D58C;
-float fn_80451478(float);
+float CosFIdx__Q24nw4r4mathFf(float);
 float fn_802AEC0C(float x) {
-    return fn_80451478(lbl_8055D58C * x);
+    return CosFIdx__Q24nw4r4mathFf(lbl_8055D58C * x);
 }
 
 extern float lbl_8055D58C;
-float fn_80451410(float);
+float SinFIdx__Q24nw4r4mathFf(float);
 float fn_802AEC18(float x) {
-    return fn_80451410(lbl_8055D58C * x);
+    return SinFIdx__Q24nw4r4mathFf(lbl_8055D58C * x);
 }
 
 int fn_802AEC24(unsigned char *self) { return *(int *)(self + 0xf0); }

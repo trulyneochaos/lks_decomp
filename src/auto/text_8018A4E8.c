@@ -7,7 +7,7 @@ extern const float lbl_8055B19C;
 extern const float lbl_8055B1A0;
 extern const double lbl_8055B1A8;
 extern const double lbl_8055B1C0;
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 
 static inline float __u16_to_float(unsigned short v, const double *base)
 {
@@ -58,7 +58,7 @@ void fn_8018A4E8(int count, unsigned char r, unsigned char g,
     *color = a;
     for (i = 0; i < (int)n - 1; i++) {
         x = u16_to_float((unsigned short)i);
-        fn_804514D0(&x, &y, lbl_8055B19C * (half - step * x));
+        SinCosFIdx__Q24nw4r4mathFPfPff(&x, &y, lbl_8055B19C * (half - step * x));
         *position = y;
         *position = lbl_8055B190;
         *position = x;

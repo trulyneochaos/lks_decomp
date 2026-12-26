@@ -33,8 +33,8 @@ extern "C" void fn_8014D614(void *e, int a, int b);
 extern "C" void *fn_8014D6A0(void *e);
 extern "C" void *fn_800651A8(void);
 extern "C" void fn_8006759C(void *a, void *b);
-extern "C" float fn_80451410(float x);
-extern "C" float fn_80451478(float x);
+extern "C" float SinFIdx__Q24nw4r4mathFf(float x);
+extern "C" float CosFIdx__Q24nw4r4mathFf(float x);
 
 extern "C" int fn_80145500(char *self)
 {
@@ -56,8 +56,8 @@ extern "C" int fn_80145500(char *self)
             break;
         o = (VObj80145500 *)*(void **)(self + 0x10);
         ((void (*)(VObj80145500 *, float *))(*(void ***)o)[0x30 / 4])(o, &pos[1]);
-        pos[0] = pos[1] + lbl_8055A8E8 * fn_80451410(lbl_8055A8E8 * *(float *)(self + 0xe0));
-        pos[2] = pos[3] + lbl_8055A8E8 * fn_80451478(lbl_8055A8E8 * *(float *)(self + 0xe0));
+        pos[0] = pos[1] + lbl_8055A8E8 * SinFIdx__Q24nw4r4mathFf(lbl_8055A8E8 * *(float *)(self + 0xe0));
+        pos[2] = pos[3] + lbl_8055A8E8 * CosFIdx__Q24nw4r4mathFf(lbl_8055A8E8 * *(float *)(self + 0xe0));
         fn_8015141C(self + 0x1c, 1, 0);
         fn_8015141C(self + 0x1c, 4, 0);
         fn_8014F704(self + 0x1c);

@@ -10,6 +10,11 @@ extern "C" {
 
 typedef void (*AIDCallback)(void);
 
+typedef enum {
+    AI_DSP_32KHZ,
+    AI_DSP_48KHZ,
+} AIDSPSampleRate;
+
 #ifndef SET_FLAG
 #define SET_FLAG(reg, value, mask, shift) reg = reg & ~mask | value << shift;
 #endif
@@ -29,6 +34,9 @@ u32 AIGetDMALength(void);
 void AISetDSPSampleRate(u32);
 u32 AIGetDSPSampleRate(void);
 void AIInit(u8*);
+
+struct OSContext;
+void __AIDHandler(s16 intr, struct OSContext* ctx);
 
 #ifdef __cplusplus
 }

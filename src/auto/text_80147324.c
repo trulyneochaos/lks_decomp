@@ -12,8 +12,8 @@ extern void fn_80145BC8(void *self, int a, int b, int c);
 extern int fn_80151144(void *p);
 extern void fn_80147A8C(char *self, const char *fmt, int a);
 extern void fn_80147528(void *self);
-extern float fn_80451410(float x);
-extern float fn_80451478(float x);
+extern float SinFIdx__Q24nw4r4mathFf(float x);
+extern float CosFIdx__Q24nw4r4mathFf(float x);
 int fn_80147324(char *self)
 {
     char *base = lbl_80467527;
@@ -41,9 +41,9 @@ int fn_80147324(char *self)
         o = *(void **)(self + 0x10);
         vt = *(void ***)o;
         ((void (*)(void *, float *))vt[0xc])(o, v);
-        t.x = v[0] + f0 * fn_80451410(lbl_8055A8E8 * spd);
+        t.x = v[0] + f0 * SinFIdx__Q24nw4r4mathFf(lbl_8055A8E8 * spd);
         t.y = v[1];
-        t.z = v[2] + f0 * fn_80451478(lbl_8055A8E8 * spd);
+        t.z = v[2] + f0 * CosFIdx__Q24nw4r4mathFf(lbl_8055A8E8 * spd);
         fn_80147A8C(self, (const char *)&t, 0);
         v[0] = t.x; v[1] = t.y; v[2] = t.z;
         o = *(void **)(self + 0x10);

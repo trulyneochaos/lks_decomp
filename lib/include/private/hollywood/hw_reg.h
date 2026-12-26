@@ -481,12 +481,5 @@ vu32 __ACRIOPRegs[256] ADDRESS(OS_BASE_UNCACHED + ACR_REG_ADDRESS + AHB_TRUSTED_
 #define ACRIOP_HAS_REG_F(x, v) __hw_has_bit(__ACRIOPRegs[x >> 2], v)
 #endif
 
-// these are for WPAD only
-inline u32 ACRReadReg(u32 offset) {
-    return ACR_READ_REG32(offset);
-}
-inline void ACRWriteReg(u32 offset, u32 val) {
-    ACR_WRITE_REG32(offset, val);
-}
 
 #endif  // PRIVATE_HOLLYWOOD_REGISTERS_H

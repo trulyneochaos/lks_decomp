@@ -194,11 +194,11 @@ float FLog__Q34nw4r4math6detailFf(float x);
 
 float FrSqrt__Q24nw4r4mathFf(float x);
 
-float fn_80451410(float x);
+float SinFIdx__Q24nw4r4mathFf(float x);
 
-float fn_80451478(float x);
+float CosFIdx__Q24nw4r4mathFf(float x);
 
-float fn_804514D0(float *out, float x);
+float SinCosFIdx__Q24nw4r4mathFPfPff(float *out, float x);
 
 void fn_804516E4(float *dst, float *a, float *b, float t)
 {

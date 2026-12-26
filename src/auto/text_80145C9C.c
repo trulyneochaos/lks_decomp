@@ -12,8 +12,8 @@ typedef struct {
 
 extern char *fn_80145B80();
 extern void fn_8004BDB4();
-extern float fn_80451410();
-extern float fn_80451478();
+extern float SinFIdx__Q24nw4r4mathFf();
+extern float CosFIdx__Q24nw4r4mathFf();
 extern float fn_8007235C();
 extern void fn_8015141C();
 extern void fn_8014F704();

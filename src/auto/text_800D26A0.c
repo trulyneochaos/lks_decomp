@@ -27,7 +27,7 @@ typedef union {
 } Vec3;
 
 float *fn_8004CCE0(float *p, float a, float b, float c);
-float fn_80451410(float x);
+float SinFIdx__Q24nw4r4mathFf(float x);
 void fn_8007E818(char *self, float *offset);
 
 void fn_800D26A0(Obj *self)
@@ -40,7 +40,7 @@ void fn_800D26A0(Obj *self)
     fn_8004CCE0(v, lbl_80559B28, lbl_80559B1C, lbl_80559B50);
     idx = (unsigned short)(self->counter * 0xf3);
     self->f2e0 = v[0];
-    t = fn_80451410(lbl_80559B54 * idx);
+    t = SinFIdx__Q24nw4r4mathFf(lbl_80559B54 * idx);
     self->f2e4 = (lbl_805594E0 + v[1]) - lbl_80559574 * t;
     d = (float)self->counter;
     self->f2e8 = lbl_8055948C * (d + (v[2] - lbl_80559B58));

@@ -30,7 +30,7 @@ extern float lbl_8055CB10;
 extern float lbl_8055CB14;
 extern float lbl_8055CB7C;
 extern double lbl_8055CBB8;
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 extern int fn_80231428(void *);
 extern unsigned char fn_802313C4(void *);
 extern float fn_800ECE24(Vec3 *, Vec3 *, float, float);
@@ -54,7 +54,7 @@ void fn_80259928(char *self)
 
     a = lbl_8055CB14;
     b = lbl_8055CB10 * *(float *)(self + 0x4c4);
-    fn_804514D0(&a, &b, b);
+    SinCosFIdx__Q24nw4r4mathFPfPff(&a, &b, b);
 
     flag = fn_80231428(self + 0x5ec);
     *(float *)(self + 0x3c8) = *(float *)(self + 0x638);

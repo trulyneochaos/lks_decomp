@@ -11,7 +11,7 @@ extern const float lbl_8055A65C;
 extern int fn_801266DC(void *);
 extern float fn_8007235C(float);
 extern void fn_8004BFF4(void *, const void *, const void *);
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern void fn_8004BFD8(float *, const float *, float);
 extern void fn_80092BF0(float *, float *, float *, float);
 extern void fn_80126680(void *, void *);
@@ -48,9 +48,9 @@ void fn_80128050(char *self)
             *(float *)(self + 0xa4) = fn_8007235C(lbl_8055A644 + *(float *)(self + 0xa4));
             *(float *)(self + 0xa8) = fn_8007235C(lbl_8055A648 + *(float *)(self + 0xa8));
             fn_8004BFF4(v, self + 0x88, self + 0x7c);
-            t[0] = fn_80451410(lbl_8055A628 * *(float *)(self + 0xa0)) * lbl_8055A658 * v[0];
-            t[1] = fn_80451410(lbl_8055A628 * *(float *)(self + 0xa4)) * lbl_8055A658 * v[1];
-            t[2] = fn_80451410(lbl_8055A628 * *(float *)(self + 0xa8)) * lbl_8055A658 * v[2];
+            t[0] = SinFIdx__Q24nw4r4mathFf(lbl_8055A628 * *(float *)(self + 0xa0)) * lbl_8055A658 * v[0];
+            t[1] = SinFIdx__Q24nw4r4mathFf(lbl_8055A628 * *(float *)(self + 0xa4)) * lbl_8055A658 * v[1];
+            t[2] = SinFIdx__Q24nw4r4mathFf(lbl_8055A628 * *(float *)(self + 0xa8)) * lbl_8055A658 * v[2];
             fn_8004BFD8((float *)(self + 0x7c), (float *)(self + 0x7c), *(float *)(self + 0xac));
             fn_80092BF0((float *)(self + 0x94), (float *)(self + 0x94), t, lbl_8055A650);
         }

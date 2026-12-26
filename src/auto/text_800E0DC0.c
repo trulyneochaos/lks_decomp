@@ -6,7 +6,7 @@ void *fn_8015371C(void);
 void *fn_80153EB4(s16);
 extern void *lbl_80557568;
 void *fn_80056288(void *);
-float fn_80451410(float);
+float SinFIdx__Q24nw4r4mathFf(float);
 float fn_8007235C(float);
 extern float lbl_80559D80;
 extern float lbl_80559DA4;

@@ -15,8 +15,8 @@ typedef struct {
 } Ent802D9780;
 
 extern int fn_8012EDDC(void);
-extern float fn_80451410(float);
-extern float fn_80451478(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
+extern float CosFIdx__Q24nw4r4mathFf(float);
 extern float lbl_8055DCB0, lbl_8055DCBC, lbl_8055DCC4, lbl_8055DCD8, lbl_8055DCE0, lbl_8055DCE4, lbl_8055DCE8;
 extern int lbl_80557BD4;
 void fn_802D9780(char *self, V3_802D9780 *v)
@@ -44,9 +44,9 @@ void fn_802D9780(char *self, V3_802D9780 *v)
         *(float *)(p + 0x14) = lbl_8055DCB0;
         a = (float)((unsigned int)fn_8012EDDC() % 100u + 100);
         b = lbl_8055DCE0 * (lbl_8055DCC4 * ((float)((unsigned int)fn_8012EDDC() % 2000u) / lbl_8055DCE4));
-        y = a * fn_80451410(lbl_8055DCC4 * ((float)((unsigned int)fn_8012EDDC() % 2000u) / lbl_8055DCE4));
+        y = a * SinFIdx__Q24nw4r4mathFf(lbl_8055DCC4 * ((float)((unsigned int)fn_8012EDDC() % 2000u) / lbl_8055DCE4));
         x = lbl_8055DCB0;
-        z = a * fn_80451478(lbl_8055DCC4 * ((float)((unsigned int)fn_8012EDDC() % 2000u) / lbl_8055DCE4));
+        z = a * CosFIdx__Q24nw4r4mathFf(lbl_8055DCC4 * ((float)((unsigned int)fn_8012EDDC() % 2000u) / lbl_8055DCE4));
         p += 0x14;
         *(float *)(p + 0x0) = y;
         *(float *)(p + 0x4) = z;

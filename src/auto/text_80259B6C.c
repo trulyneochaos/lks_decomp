@@ -12,7 +12,7 @@ extern double lbl_8055CBB8;
 extern int fn_802313D0(void *);
 extern int fn_80231428(void *);
 extern int fn_80346198(void *, int);
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 extern float fn_800ECE24(Vec3 *, Vec3 *, float, float);
 extern int fn_801227F8(void **);
 extern int fn_8012280C(int *, int);

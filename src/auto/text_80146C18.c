@@ -18,8 +18,8 @@ extern void *fn_800FFBE0(void *, void *);
 extern int fn_80151144(void *);
 extern void fn_80152504(void *, float, float);
 extern void fn_80145BC8(void *, void *, int, int);
-extern float fn_80451410(float);
-extern float fn_80451478(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
+extern float CosFIdx__Q24nw4r4mathFf(float);
 extern void fn_8015141C(void *, int, int);
 extern void fn_801502EC(void *, int, int);
 extern void fn_8014F704(void *);
@@ -62,7 +62,7 @@ int fn_80146C18(char *self) {
         if (fn_80151144(self + 0x1c)) {
             fn_80145BC8(self, r24, k, 1);
             ((void (*)(void *, void *))V(o, 0x30))(o, v);
-            q[0] = v[0] + lbl_8055A8EC * fn_80451410(lbl_8055A8E8 * f31);
+            q[0] = v[0] + lbl_8055A8EC * SinFIdx__Q24nw4r4mathFf(lbl_8055A8E8 * f31);
             q[1] = v[1];
             fn_8015141C(self + 0x1c, 1, 0);
             fn_8015141C(self + 0x1c, 2, 0);

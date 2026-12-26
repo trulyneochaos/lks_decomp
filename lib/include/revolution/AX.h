@@ -16,6 +16,7 @@ extern "C" {
 #include <revolution/AX/AXPB.h>
 #include <revolution/AX/AXProf.h>
 #include <revolution/AX/AXVPB.h>
+#include <revolution/AX/DSPCode.h>
 
 void AXInit();
 void AXInitEx(u32 outputBufferMode);

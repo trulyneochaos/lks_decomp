@@ -6,17 +6,12 @@ extern "C" {
 #endif
 
 typedef struct OSStateFlags {
-    u32 checksum; // at 0x0
-    u8 BYTE_0x4;
-    u8 BYTE_0x5;  // at 0x5
-    u8 discState; // at 0x6
-    u8 BYTE_0x7;
-    u32 WORD_0x8;
-    u32 WORD_0xC;
-    u32 WORD_0x10;
-    u32 WORD_0x14;
-    u32 WORD_0x18;
-    u32 WORD_0x1C;
+    u32 checksum;     // at 0x0
+    u8 lastBootApp;   // at 0x4
+    u8 lastShutdown;  // at 0x5
+    u8 lastDiscState; // at 0x6
+    u8 menuMode;      // at 0x7
+    u8 reserved[24];  // at 0x8
 } OSStateFlags;
 
 BOOL __OSWriteStateFlags(const OSStateFlags* state);

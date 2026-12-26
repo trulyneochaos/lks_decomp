@@ -7,7 +7,7 @@ extern float lbl_8055E4E4;
 extern float lbl_8055E4E8;
 extern float lbl_8055E4EC;
 extern float lbl_8055E4F0;
-int fn_804514D0(float *, float *, float);
+int SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 }
 
 extern "C" void fn_803276F0(float *out, float *in)
@@ -18,7 +18,7 @@ extern "C" void fn_803276F0(float *out, float *in)
     float a;
     float b;
 
-    fn_804514D0(&v[1], &v[0], lbl_8055E4E8 * in[2]);
+    SinCosFIdx__Q24nw4r4mathFPfPff(&v[1], &v[0], lbl_8055E4E8 * in[2]);
     a = in[0];
     b = in[1];
     out[0] = a * v[0];

@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct Vec { float x, y, z; } Vec;
-extern float fn_80451478(float);
+extern float CosFIdx__Q24nw4r4mathFf(float);
 extern int fn_800AEE70();
 extern int fn_800B4220(int);
 extern int fn_800B06E8();extern void fn_800EC560(u8 *, int);
@@ -19,7 +19,7 @@ int fn_801145B0(u8 *self)
     int r = 0;
 
     f30 = *(float *)(self + 0x65c);
-    f31 = fn_80451478(*(float *)(self + 0x660) * 0.5f * 40.7437f);
+    f31 = CosFIdx__Q24nw4r4mathFf(*(float *)(self + 0x660) * 0.5f * 40.7437f);
     if (fn_800B4220(fn_800AEE70()) != 0) {
         f31 = -0.5f;
         f30 = f30 * 3.0f;

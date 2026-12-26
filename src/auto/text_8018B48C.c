@@ -8,7 +8,7 @@ extern const float lbl_8055B1D4;
 extern const float lbl_8055B1C8;
 extern const float lbl_8055B1D8;
 extern const float lbl_8055B1DC;
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern void PSMTXScaleApply(void *dst, void *src, float x, float y, float z);
 
 void fn_8018B48C(unsigned char *self, unsigned char *arg)
@@ -42,7 +42,7 @@ void fn_8018B48C(unsigned char *self, unsigned char *arg)
         idx = 0;
     }
 
-    f1 = fn_80451410(lbl_8055B1D8 * *(float *)(self + 0x1c));
+    f1 = SinFIdx__Q24nw4r4mathFf(lbl_8055B1D8 * *(float *)(self + 0x1c));
     e = arg + idx * 0x30;
 
     m[3] = *(float *)(self + 0x10) * f1 + lbl_8055B1DC;

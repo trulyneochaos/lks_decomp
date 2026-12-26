@@ -2,6 +2,7 @@
 #define FLIPPER_H
 
 #include "revolution/types.h"
+#include <revolution/IPC/ipcMain.h>
 
 #ifdef __MWERKS__
 vu16 __VIRegs[0x3B] DECL_ADDRESS(0xCC002000);
@@ -27,12 +28,5 @@ vu32 __ACRRegs[89];
 vu32 __IPCRegs[4];
 #endif
 
-inline void ACRWriteReg(u32 offset, u32 val) {
-    __ACRRegs[offset >> 2] = val;
-}
-
-inline u32 ACRReadReg(u32 offset) {
-    return __ACRRegs[offset >> 2];
-}
 
 #endif  // FLIPPER_H

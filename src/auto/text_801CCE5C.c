@@ -17,7 +17,7 @@ extern int lbl_805575D8;
 extern void *lbl_805575DC;
 extern void OSReport(const char *, ...);
 extern int sprintf(char *, const char *, ...);
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 extern float lbl_8055BD10, lbl_8055BD14;
 float fn_801CCE5C(Obj801CCE5C *obj)
 {
@@ -40,7 +40,7 @@ float fn_801CCE5C(Obj801CCE5C *obj)
     }
     OSReport(lbl_8049D6C8, msg);
     OSReport(lbl_80555040);
-    fn_804514D0(&a, &b, lbl_8055BD10 * lbl_8055BD14);
+    SinCosFIdx__Q24nw4r4mathFPfPff(&a, &b, lbl_8055BD10 * lbl_8055BD14);
     fp = obj->fc;
     if (obj->f8 == 3 && fp != 0 && *(int *)fp == 1) {
         fp[1] = b;

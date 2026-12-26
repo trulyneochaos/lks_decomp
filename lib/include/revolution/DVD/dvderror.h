@@ -11,23 +11,25 @@ typedef void (*DVDErrorCallback)(s32 result, s32 arg1);
 #define DVD_ERROR_CMD_MAX 5
 #endif
 
-typedef struct DVDErrorInfo {
-    char game[4]; // at 0x0
-    u8 disk;      // at 0x4
-    u8 version;   // at 0x5
-    u32 error;    // at 0x8
-    s32 sec;      // at 0xC
-    u32 disr;     // at 0x10
-    u32 dicr;     // at 0x14
-    u32 next;     // at 0x18
+typedef struct DVDCommandInfo {
+    u32 command; // at 0x0
+    u32 offset;  // at 0x4
+    u32 length;  // at 0x8
+    u32 intType; // at 0xC
+    u32 tick;    // at 0x10
+} DVDCommandInfo;
 
-    struct {
-        u32 command; // at 0x1C
-        u32 param1;  // at 0x20
-        u32 param2;  // at 0x24
-        u32 intType; // at 0x28
-        u32 tick;    // at 0x2C
-    } info[DVD_ERROR_CMD_MAX];
+typedef struct DVDErrorInfo {
+    char gameName[4];                           // at 0x0
+    u8 diskNumber;                              // at 0x4
+    u8 gameVersion;                             // at 0x5
+    u8 reserved0[2];                            // at 0x6
+    u32 error;                                  // at 0x8
+    u32 dateTime;                               // at 0xC
+    u32 status;                                 // at 0x10
+    u8 reserved1[4];                            // at 0x14
+    u32 nextOffset;                             // at 0x18
+    DVDCommandInfo lastCommand[DVD_ERROR_CMD_MAX]; // at 0x1C
 } DVDErrorInfo;
 
 extern DVDErrorInfo __ErrorInfo;

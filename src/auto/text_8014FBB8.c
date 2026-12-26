@@ -13,8 +13,8 @@ extern "C" void fn_80059BA8(void *, void *, void *);
 extern "C" float Atan2FIdx__Q24nw4r4mathFff(float, float);
 extern "C" float fn_8007235C(float);
 extern "C" float fn_800A8D58(float);
-extern "C" float fn_80451410(float);
-extern "C" float fn_80451478(float);
+extern "C" float SinFIdx__Q24nw4r4mathFf(float);
+extern "C" float CosFIdx__Q24nw4r4mathFf(float);
 extern "C" void fn_8004BFD8(void *, void *, float);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -102,8 +102,8 @@ extern "C" int fn_8014FBB8(char *self, char *arg)
             if (*(int *)(self + 0x68) >= 3) {
                 *(unsigned int *)(self + 0x6c) = fn_80072160(lbl_804D846C, lbl_8055A9BC);
             } else {
-                sa = fn_80451478(lbl_8055A9C0 * d);
-                ca = fn_80451410(lbl_8055A9C0 * d);
+                sa = CosFIdx__Q24nw4r4mathFf(lbl_8055A9C0 * d);
+                ca = SinFIdx__Q24nw4r4mathFf(lbl_8055A9C0 * d);
                 ca = -ca;
                 v24[0] = v24[0] * sa + v24[2] * -ca;
                 v24[2] = v24[0] * ca + v24[2] * sa;

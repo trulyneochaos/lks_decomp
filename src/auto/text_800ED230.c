@@ -4,8 +4,8 @@ typedef struct { float x, y; } Vec2;
 typedef struct { float x, y, z; } Vec;
 
 float PSVECMag(const Vec *);
-float fn_804514D0(float *, float *, float);
-float fn_80451478(float);
+float SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
+float CosFIdx__Q24nw4r4mathFf(float);
 extern float lbl_80559F84;
 extern float lbl_80559F98;
 extern float lbl_80559F94;
@@ -28,10 +28,10 @@ int fn_800ED230(const Vec *a, const Vec *b, float radius, float unk1, float unk2
     if (mag == lbl_80559F84) {
         return 1;
     }
-    fn_804514D0(&s, &c, lbl_80559F98 * radius);
+    SinCosFIdx__Q24nw4r4mathFPfPff(&s, &c, lbl_80559F98 * radius);
     cs = s * d.x + c * d.z;
     cd = lbl_80559F7C * (lbl_80559F98 * (lbl_80559F94 * unk2));
-    if (mag * fn_80451478(cd) < cs) {
+    if (mag * CosFIdx__Q24nw4r4mathFf(cd) < cs) {
         return 1;
     }
     return 0;

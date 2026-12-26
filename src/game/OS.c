@@ -222,7 +222,7 @@ extern void (*lbl_805580F0)(void);
 extern int lbl_80558108[2];
 extern unsigned int lbl_8055811C;
 extern unsigned int lbl_80558120;
-extern void* fn_803BC4F8(void*);
+extern void* DSPCancelTask(void*);
 extern char lbl_804FB280[];
 void fn_803B7024(void);
 void fn_803C03F0(void);
@@ -331,7 +331,7 @@ void fn_803B5D70(void);
 void fn_803B6F94(void);
 void fn_803B7498(int);
 void fn_803B85BC(void*, void*);
-void fn_803B7690(void);
+void __AXOutQuit(void);
 void fn_803B5978(void);
 void fn_803B8888(void);
 void fn_803B7B6C(void);
@@ -4721,7 +4721,7 @@ void fn_803B5744(void* a, void* b)
 void fn_803B57B8(void)
 {
     if (lbl_80558078 != 0) {
-        fn_803B7690();
+        __AXOutQuit();
         fn_803B5978();
         fn_803B8888();
         fn_803B7B6C();
@@ -5079,7 +5079,7 @@ extern char lbl_804FAE00[];
 void fn_803B7024(void);
 void* fn_803BC538(void*);
 void fn_803B51A8(void*, int);
-void fn_803B7284(void)
+void __AXOutAiCallback(void)
 {
     unsigned int next;
 
@@ -5123,10 +5123,10 @@ void fn_803B73A4(void)
 }
 
 extern int lbl_804FB2E0[];
-extern int lbl_804C42E0[];
-extern unsigned short lbl_80557188;
-extern unsigned short lbl_8055718A;
-extern unsigned short lbl_8055718C;
+extern int axDspSlave[];
+extern unsigned short axDspInitVector;
+extern unsigned short axDspResumeVector;
+extern unsigned short axDspSlaveLength;
 extern void (*lbl_80558110)(void);
 void fn_803B7334(void);
 void fn_803B7340(void);
@@ -5139,14 +5139,14 @@ void* fn_803BC488(void*);
 void fn_803B73A8(void)
 {
     lbl_80558124 = 0;
-    lbl_80558118 = (int)lbl_804C42E0;
-    lbl_805580F0 = (void (*)(void))lbl_8055718C;
+    lbl_80558118 = (int)axDspSlave;
+    lbl_805580F0 = (void (*)(void))axDspSlaveLength;
     lbl_80558108[0] = 0;
     lbl_80558110 = fn_803B7334;
     lbl_804FB2E0[0] = 0x40;
-    lbl_8055718C = 0xcd2;
-    lbl_80557188 = lbl_8055718A;
-    lbl_8055718A = lbl_8055718C;
+    axDspSlaveLength = 0xcd2;
+    axDspInitVector = axDspResumeVector;
+    axDspResumeVector = axDspSlaveLength;
     lbl_804FA560_p = fn_803B7340;
     lbl_804FB320_p = fn_803B7394;
     lbl_804C7010_p = fn_803B73A4;
@@ -5160,12 +5160,12 @@ void fn_803B73A8(void)
     }
 }
 
-void fn_803B7690(void) {
+void __AXOutQuit(void) {
     int level;
     int zero = 0;
     level = OSDisableInterrupts();
     lbl_8055811C = zero;
-    fn_803BC4F8(lbl_804FB280);
+    DSPCancelTask(lbl_804FB280);
     OSSleepThread(lbl_80558108);
     fn_803B5164(0);
     fn_803B5238();
@@ -5799,7 +5799,7 @@ void *fn_803BC488(void *vp)
     return p;
 }
 
-void *fn_803BC4F8(void *vp)
+void *DSPCancelTask(void *vp)
 {
     int *p = vp;
     int en = OSDisableInterrupts();

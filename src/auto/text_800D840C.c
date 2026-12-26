@@ -44,7 +44,7 @@ extern int fn_801BC2A8(void);
 extern int fn_801BC238(void *);
 extern void fn_801B9078(void *, int);
 extern void fn_800D7EE8(void *, void *);
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern void fn_801B90FC(void *, void *, void *);
 extern void fn_801B9188(void *, void *);
 extern void fn_801B91D4(void *, float);

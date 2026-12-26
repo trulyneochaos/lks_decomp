@@ -13,7 +13,7 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXBegin(int, int, int);
-extern void fn_804514D0(float, float *, float *);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float, float *, float *);
 
 #define GX_WGPIPE_F32 (*(volatile float *)0xCC008000)
 #define GX_WGPIPE_U8 (*(volatile unsigned char *)0xCC008000)

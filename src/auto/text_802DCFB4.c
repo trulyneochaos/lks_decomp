@@ -14,8 +14,8 @@ typedef struct {
     P3 pts[5];
 } Buf802DCFB4;
 extern int fn_8012EDDC(void);
-extern float fn_80451478(float);
-extern float fn_80451410(float);
+extern float CosFIdx__Q24nw4r4mathFf(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern void fn_8004BDB4(void *, const void *);
 extern float fn_8007235C(float);
 extern void fn_8008B640(void *);
@@ -44,8 +44,8 @@ void fn_802DCFB4(void *self, char *c, S802DCFB4 *s, float f1)
 
     i = 0;
     while (i < s->unk4) {
-        f29 = *(float *)(c + 0x10) * fn_80451478(lbl_8055DEDC * f30);
-        f28 = *(float *)(c + 0x10) * fn_80451410(lbl_8055DEDC * f30);
+        f29 = *(float *)(c + 0x10) * CosFIdx__Q24nw4r4mathFf(lbl_8055DEDC * f30);
+        f28 = *(float *)(c + 0x10) * SinFIdx__Q24nw4r4mathFf(lbl_8055DEDC * f30);
         fn_8004BDB4(&pts[i], (char *)s->unkc + i * 0xc);
         pts[i].x += f29;
         pts[i].z += f28;

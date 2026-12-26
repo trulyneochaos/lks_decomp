@@ -3,7 +3,7 @@
 
 extern const float lbl_80559F98;
 extern const float lbl_80559F84;
-void fn_804514D0(float *s, float *c, float t);
+void SinCosFIdx__Q24nw4r4mathFPfPff(float *s, float *c, float t);
 
 int fn_800ECDAC(const char *p)
 {
@@ -13,6 +13,6 @@ int fn_800ECDAC(const char *p)
 void fn_800ECDB4(float *p, float angle)
 {
     p[1] = lbl_80559F84;
-    fn_804514D0(p, p + 2, lbl_80559F98 * angle);
+    SinCosFIdx__Q24nw4r4mathFPfPff(p, p + 2, lbl_80559F98 * angle);
 }
 

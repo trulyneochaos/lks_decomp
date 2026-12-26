@@ -30,7 +30,7 @@ extern char lbl_804984DC[];
 extern char lbl_804984BC[];
 
 extern float fn_8007235C(float);
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void PSMTXCopy(Mtx34_ *dst, const Mtx34_ *src);
 extern void PSMTXConcat(const Mtx34_ *a, const Mtx34_ *b, Mtx34_ *out);

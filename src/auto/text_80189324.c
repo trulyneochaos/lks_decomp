@@ -22,7 +22,7 @@ extern const float lbl_8055B19C;
 extern const float lbl_8055B1A0;
 extern const double lbl_8055B1A8;
 extern const float lbl_8055B1B8;
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 void GXGetVtxDescv(void *);
 void GXGetVtxAttrFmtv(int, void *);
 void GXClearVtxDesc(void);
@@ -58,7 +58,7 @@ void fn_80189324(int count, unsigned char r, unsigned char g, unsigned char b,
     *color = a;
     for (i = 0; i < count + 1; i++) {
         float t = -step * (float)(unsigned short)i;
-        fn_804514D0(&x, &y, lbl_8055B19C * t);
+        SinCosFIdx__Q24nw4r4mathFPfPff(&x, &y, lbl_8055B19C * t);
         *position = lbl_8055B1A0 * x;
         *position = lbl_8055B1B8;
         *position = lbl_8055B1A0 * y;
@@ -77,7 +77,7 @@ void fn_80189324(int count, unsigned char r, unsigned char g, unsigned char b,
     *color = a;
     for (i = 0; i < count + 1; i++) {
         float t = step * (float)(unsigned short)i;
-        fn_804514D0(&x, &y, lbl_8055B19C * t);
+        SinCosFIdx__Q24nw4r4mathFPfPff(&x, &y, lbl_8055B19C * t);
         *position = lbl_8055B1A0 * x;
         *position = lbl_8055B1B8;
         *position = lbl_8055B1A0 * y;

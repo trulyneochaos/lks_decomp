@@ -16,7 +16,7 @@ void SetupGX__Q34nw4r2ut10CharWriterFv();
 void fn_80068E30();
 void fn_80068E94(void *, float, float);
 void fn_800690C8();
-float fn_80451410(float);
+float SinFIdx__Q24nw4r4mathFf(float);
 void fn_801C3158(float, float);
 void fn_801C3164(float, float);
 void fn_801C3170();
@@ -81,8 +81,8 @@ void fn_8009D40C(char *self) {
     fn_80068E94(&writer, (float)(int)screen.x, (float)(int)screen.y);
     fn_800690C8(&writer);
     x = lbl_80559160;
-    y = -(lbl_8055914C * fn_80451410(lbl_805591A0 * *(float *)(self+0x120)));
-    sx = fn_80451410(lbl_805591A0 * (lbl_80559148 * (lbl_805591A4 + *(float *)(self+0x120))));
+    y = -(lbl_8055914C * SinFIdx__Q24nw4r4mathFf(lbl_805591A0 * *(float *)(self+0x120)));
+    sx = SinFIdx__Q24nw4r4mathFf(lbl_805591A0 * (lbl_80559148 * (lbl_805591A4 + *(float *)(self+0x120))));
     if (sx < lbl_80559160) sx *= lbl_80559168;
     sy = lbl_80559150;
     if (*(float *)(self+0x120) >= lbl_80559170) {

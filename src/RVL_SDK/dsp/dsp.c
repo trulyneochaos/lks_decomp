@@ -258,7 +258,7 @@ extern void (*__AXExceedCallback)(void);
 extern int __AXOutThreadQueue[2];
 extern unsigned int __AXUserFrameCallback;
 extern unsigned int __AXOutDspReady;
-extern void* fn_803BC4F8(void*);
+extern void* DSPCancelTask(void*);
 extern char __AXDSPTask[];
 void __AXOutNewFrame(void);
 void __GXSetDirtyState(void);
@@ -367,7 +367,7 @@ void __AXAuxInit(void);
 void __AXClInit(void);
 void __AXOutInit(int);
 void fn_803B85BC(void*, void*);
-void fn_803B7690(void);
+void __AXOutQuit(void);
 void __AXAllocInit(void);
 void fn_803B8888(void);
 void fn_803B7B6C(void);
@@ -1782,7 +1782,7 @@ extern char lbl_804FAE00[];
 void __AXOutNewFrame(void);
 void* DSPAssertTask(void*);
 void AIInitDMA(void*, int);
-void fn_803B7284(void);
+void __AXOutAiCallback(void);
 
 extern int __AXDSPInitFlag;
 void __AXDSPInitCallback(void);
@@ -1792,10 +1792,10 @@ void __AXDSPResumeCallback(void);
 void __AXDSPRequestCallback(void);
 
 extern int __AXDramImage[];
-extern int lbl_804C42E0[];
-extern unsigned short lbl_80557188;
-extern unsigned short lbl_8055718A;
-extern unsigned short lbl_8055718C;
+extern int axDspSlave[];
+extern unsigned short axDspInitVector;
+extern unsigned short axDspResumeVector;
+extern unsigned short axDspSlaveLength;
 extern void (*__AXDebugSteppingMode)(void);
 void __AXDSPInitCallback(void);
 void __AXDSPResumeCallback(void);
@@ -1807,7 +1807,7 @@ void* DSPAddTask(void*);
 #define lbl_804FB280_a ((Ctx *)__AXDSPTask)
 void __AXOutInitDSP(void);
 
-void fn_803B7690(void);
+void __AXOutQuit(void);
 
 extern unsigned int __AXUserFrameCallback;
 unsigned int AXRegisterCallback(unsigned int value);
@@ -1984,7 +1984,7 @@ void *DSPAddTask(void *vp)
     return p;
 }
 
-void *fn_803BC4F8(void *vp)
+void *DSPCancelTask(void *vp)
 {
     int *p = vp;
     int en = OSDisableInterrupts();

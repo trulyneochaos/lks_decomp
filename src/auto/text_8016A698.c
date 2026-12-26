@@ -28,7 +28,7 @@ extern float lbl_8055AD60;
 extern float lbl_8055AD64;
 extern char lbl_8046C7D8[];
 extern void fn_8016A370(void *);
-extern float fn_80451410(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
 extern void fn_80164D88(void *, int, void *, int, float);
 extern int fn_80164EB8(void *, int);
 void fn_8016A698(char *self)
@@ -43,7 +43,7 @@ void fn_8016A698(char *self)
         *(float *)(self + 0x40) = *(float *)(p + 0x34);
         f1 = lbl_8055AD38 * *(float *)(self + 0x174);
         f2 = lbl_8055AD34;
-        f2 += lbl_8055AD3C * fn_80451410(f1);
+        f2 += lbl_8055AD3C * SinFIdx__Q24nw4r4mathFf(f1);
         *(float *)(self + 0x174) += lbl_8055AD40;
         if (*(float *)(self + 0x174) == lbl_8055AD44) {
             *(float *)(self + 0x174) = lbl_8055AD48;
@@ -55,7 +55,7 @@ void fn_8016A698(char *self)
             *(float *)(self + 0x30) = f2;
             *(float *)(self + 0x40) = lbl_8055AD48;
             f1 = lbl_8055AD38 * (lbl_8055AD50 + *(float *)(self + 0x174));
-            f1 = lbl_8055AD3C * fn_80451410(f1);
+            f1 = lbl_8055AD3C * SinFIdx__Q24nw4r4mathFf(f1);
             p = *(char **)(self + 0x58);
             *(float *)(p + 0x2c) = lbl_8055AD54;
             *(float *)(p + 0x30) = f1;

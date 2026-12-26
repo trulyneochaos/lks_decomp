@@ -25,7 +25,7 @@ extern float *fn_8004CCE0(float *, float, float, float);
 extern float PSVECMag(float *);
 extern void fn_80072780(float *, float *);
 extern float fn_8008F664(float *, float *);
-extern void fn_804514D0(float *, float *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(float *, float *, float);
 extern int fn_8008D1F8(float *, float, float, float, float);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -79,7 +79,7 @@ int fn_801B6A40(char *self, int a, float *pos, float *dir, int obj)
                 }
             }
             if (mag > lbl_8055B94C) {
-                fn_804514D0(&c, &s, lbl_8055B950 * pos[1]);
+                SinCosFIdx__Q24nw4r4mathFPfPff(&c, &s, lbl_8055B950 * pos[1]);
                 fn_8004CCE0(&vec[0], s, lbl_8055B8B0, c);
                 if (fn_8008F664(diff, vec) < lbl_8055B954) {
                     fn_80161FD4(obj);

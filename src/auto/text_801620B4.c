@@ -35,7 +35,7 @@ extern int fn_801AFE3C(void);
 extern void fn_80160164(void *p);
 extern char *lbl_80557568;
 extern void *fn_80056288(void *);
-extern void fn_804514D0(void *, float);
+extern void SinCosFIdx__Q24nw4r4mathFPfPff(void *, float);
 extern void fn_8004CCE0(void *, float, float, float);
 extern void fn_800651A8(void);
 extern void fn_800AEE70(void);
@@ -69,7 +69,7 @@ void fn_801620B4(Self801620B4 *self)
             ((V18_801620B4 *)state)->fn(state, self->pad + 0x64);
             ((V20_801620B4 *)state)->fn(state, self->pad + 0x58);
             d = 0.0f;
-            fn_804514D0(self->pad + 0xc, self->pad[0x5c] * lbl_8055AB68);
+            SinCosFIdx__Q24nw4r4mathFPfPff(self->pad + 0xc, self->pad[0x5c] * lbl_8055AB68);
             fn_8004CCE0(self->pad + 0x4c, lbl_8055AB14, *(float *)(self->pad + 8), lbl_8055AB14);
             fn_800651A8();
             fn_800AEE70();

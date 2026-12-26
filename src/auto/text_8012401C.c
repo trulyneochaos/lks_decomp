@@ -56,8 +56,8 @@ extern float PSVECMag(const Vec *);
 extern void fn_80072780(Vec *, Vec *);
 extern float Atan2FIdx__Q24nw4r4mathFff(float, float);
 extern float fn_8007235C(float);
-extern float fn_80451410(float);
-extern float fn_80451478(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
+extern float CosFIdx__Q24nw4r4mathFf(float);
 extern void *fn_80181410(void *, Vec *);
 void fn_8012401C(char *args)
 {
@@ -168,8 +168,8 @@ void fn_8012401C(char *args)
             f0 = entry->radius / (radius * radius + angle_clamp * angle_clamp);
             f0 = lbl_8055A598 - f0;
             angle_clamp = fn_8007235C(f1 * f0);
-            f1 = fn_80451410(lbl_8055A59C * angle_clamp);
-            f2 = fn_80451478(lbl_8055A59C * angle_clamp);
+            f1 = SinFIdx__Q24nw4r4mathFf(lbl_8055A59C * angle_clamp);
+            f2 = CosFIdx__Q24nw4r4mathFf(lbl_8055A59C * angle_clamp);
             f3 = to_target.x;
             f4 = to_target.z;
             f0 = f4 * f2;

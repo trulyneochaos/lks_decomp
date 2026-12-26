@@ -19,8 +19,8 @@ extern void *fn_80059AB4(void);
 extern int fn_80095E60();
 extern void fn_80058E8C();
 extern unsigned int fn_8012EDDC(void);
-extern float fn_80451410(float);
-extern float fn_80451478(float);
+extern float SinFIdx__Q24nw4r4mathFf(float);
+extern float CosFIdx__Q24nw4r4mathFf(float);
 extern void PSVECNormalize(const V3_802D9264 *, V3_802D9264 *);
 extern float PSVECMag(const V3_802D9264 *);
 extern float lbl_8055DCB0, lbl_8055DCB4, lbl_8055DCB8, lbl_8055DCBC, lbl_8055DCC0;
@@ -80,10 +80,10 @@ void fn_802D9264(Ent802D9264 *self)
                         pr->old.y += a2;
                         pr->old.z += a4;
 
-                        a8 = fn_80451478(lbl_8055DCCC * a1) * lbl_8055DCD0;
-                        a9 = fn_80451410(lbl_8055DCCC * a2) * lbl_8055DCD0;
-                        a10 = fn_80451478(lbl_8055DCCC * a4) * lbl_8055DCD0;
-                        a11 = fn_80451410(lbl_8055DCCC * a4) * lbl_8055DCD0;
+                        a8 = CosFIdx__Q24nw4r4mathFf(lbl_8055DCCC * a1) * lbl_8055DCD0;
+                        a9 = SinFIdx__Q24nw4r4mathFf(lbl_8055DCCC * a2) * lbl_8055DCD0;
+                        a10 = CosFIdx__Q24nw4r4mathFf(lbl_8055DCCC * a4) * lbl_8055DCD0;
+                        a11 = SinFIdx__Q24nw4r4mathFf(lbl_8055DCCC * a4) * lbl_8055DCD0;
                         pr->old.x = a8 + a5;
                         pr->old.y = a9 + a6;
                         pr->old.z = a10 + a7;
