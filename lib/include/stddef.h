@@ -4,9 +4,11 @@
 extern "C" {
 #endif
 
-#ifndef NULL
+#ifdef __cplusplus
 #define NULL 0
-#endif // NULL
+#else
+#define NULL ((void*)0)
+#endif
 
 #ifndef offsetof
 #ifdef __MWERKS__

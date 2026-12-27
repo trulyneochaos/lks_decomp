@@ -1,3 +1,4 @@
+#include <stddef.h>
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -10,7 +11,6 @@ typedef OSInterruptHandler __OSInterruptHandler;
 
 #define FALSE 0
 #define TRUE 1
-#define NULL ((void*)0)
 #define DECL_ADDRESS(addr) : addr
 #define ROUNDUP(x, a) (((x) + ((a) - 1)) & ~((a) - 1))
 

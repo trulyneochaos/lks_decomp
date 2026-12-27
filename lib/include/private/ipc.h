@@ -1,8 +1,6 @@
 #ifndef PRIVATE_IPC_H
 #define PRIVATE_IPC_H
 
-#include <private/ipc/types.h>
-
 #include <private/ios/types.h>
 
 #ifdef __cplusplus

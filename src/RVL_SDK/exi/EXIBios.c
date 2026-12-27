@@ -17,7 +17,7 @@ static void SetExiInterruptMask(EXIChannel chan, EXIData* exi) {
 
     switch (chan) {
     case EXI_CHAN_0: {
-        if (exi->exiCallback == NULL && exi2->exiCallback == NULL ||
+        if (exi->exiCallback == 0 && exi2->exiCallback == 0 ||
             exi->state & EXI_STATE_LOCKED) {
             __OSMaskInterrupts(OS_INTR_MASK(OS_INTR_EXI_0_EXI) |
                                OS_INTR_MASK(OS_INTR_EXI_2_EXI));
@@ -29,7 +29,7 @@ static void SetExiInterruptMask(EXIChannel chan, EXIData* exi) {
     }
 
     case EXI_CHAN_1: {
-        if (exi->exiCallback == NULL || exi->state & EXI_STATE_LOCKED) {
+        if (exi->exiCallback == 0 || exi->state & EXI_STATE_LOCKED) {
             __OSMaskInterrupts(OS_INTR_MASK(OS_INTR_EXI_1_EXI));
         } else {
             __OSUnmaskInterrupts(OS_INTR_MASK(OS_INTR_EXI_1_EXI));
@@ -38,7 +38,7 @@ static void SetExiInterruptMask(EXIChannel chan, EXIData* exi) {
     }
 
     case EXI_CHAN_2: {
-        if (__OSGetInterruptHandler(OS_INTR_PI_DEBUG) == NULL ||
+        if (__OSGetInterruptHandler(OS_INTR_PI_DEBUG) == 0 ||
             exi->state & EXI_STATE_LOCKED) {
             __OSMaskInterrupts(OS_INTR_MASK(OS_INTR_PI_DEBUG));
         } else {
@@ -85,7 +85,7 @@ BOOL EXIImm(EXIChannel chan, void* buf, s32 len, u32 type,
     }
 
     exi->tcCallback = callback;
-    if (callback != NULL) {
+    if (callback != 0) {
         u32 mask = OS_INTR_MASK(OS_INTR_EXI_0_TC);
         EXIClearInterrupts(chan, FALSE, TRUE, FALSE);
         __OSUnmaskInterrupts(mask >> (chan * 3));
@@ -115,7 +115,7 @@ BOOL EXIImmEx(EXIChannel chan, void* buf, s32 len, u32 type) {
     while (len != 0) {
         s32 immLen = (len < 4) ? len : 4;
 
-        if (!EXIImm(chan, buf, immLen, type, NULL)) {
+        if (!EXIImm(chan, buf, immLen, type, 0)) {
             return FALSE;
         }
 
@@ -141,7 +141,7 @@ BOOL EXIDma(EXIChannel chan, void* buf, s32 len, u32 type,
     }
 
     exi->tcCallback = callback;
-    if (callback != NULL) {
+    if (callback != 0) {
         u32 mask = OS_INTR_MASK(OS_INTR_EXI_0_TC);
         EXIClearInterrupts(chan, FALSE, TRUE, FALSE);
         __OSUnmaskInterrupts(mask >> (chan * 3));
@@ -454,7 +454,7 @@ static void EXIIntrruptHandler(s16 intr, OSContext* ctx) {
     EXIClearInterrupts(chan, TRUE, FALSE, FALSE);
 
     callback = exi->exiCallback;
-    if (callback != NULL) {
+    if (callback != 0) {
         OSClearContext(&temp);
         OSSetCurrentContext(&temp);
         callback(chan, ctx);
@@ -476,8 +476,8 @@ static void TCIntrruptHandler(s16 intr, OSContext* ctx) {
     EXIClearInterrupts(chan, FALSE, TRUE, FALSE);
 
     callback = exi->tcCallback;
-    if (callback != NULL) {
-        exi->tcCallback = NULL;
+    if (callback != 0) {
+        exi->tcCallback = 0;
         CompleteTransfer(chan);
         OSClearContext(&temp);
         OSSetCurrentContext(&temp);
@@ -502,10 +502,10 @@ static void EXTIntrruptHandler(s16 intr, OSContext* ctx) {
     callback = exi->extCallback;
     exi->state &= ~EXI_STATE_ATTACHED;
 
-    if (callback != NULL) {
+    if (callback != 0) {
         OSClearContext(&temp);
         OSSetCurrentContext(&temp);
-        exi->extCallback = NULL;
+        exi->extCallback = 0;
         callback(chan, ctx);
         OSClearContext(&temp);
         OSSetCurrentContext(ctx);
@@ -566,7 +566,7 @@ BOOL EXILock(EXIChannel chan, u32 dev, EXICallback callback) {
     enabled = OSDisableInterrupts();
 
     if (exi->state & EXI_STATE_LOCKED) {
-        if (callback != NULL) {
+        if (callback != 0) {
             for (i = 0; i < exi->numItems; i++) {
                 if (exi->items[i].dev == dev) {
                     OSRestoreInterrupts(enabled);
@@ -613,7 +613,7 @@ BOOL EXIUnlock(EXIChannel chan) {
                     exi->numItems * sizeof(EXIItem));
         }
 
-        callback(chan, NULL);
+        callback(chan, 0);
     }
 
     OSRestoreInterrupts(enabled);
@@ -649,7 +649,7 @@ s32 EXIGetID(EXIChannel chan, u32 dev, u32* out) {
             return exi->lastInsert;
         }
 
-        if (!__EXIAttach(chan, NULL)) {
+        if (!__EXIAttach(chan, 0)) {
             return 0;
         }
 
@@ -659,14 +659,14 @@ s32 EXIGetID(EXIChannel chan, u32 dev, u32* out) {
     enabled = OSDisableInterrupts();
     ret = !EXILock(chan, dev,
                    (chan < EXI_CHAN_2 && dev == EXI_DEV_EXT) ? UnlockedHandler
-                                                             : NULL);
+                                                             : 0);
     if (ret == 0) {
         ret = !EXISelect(chan, dev, EXI_FREQ_1MHZ);
         if (ret == 0) {
             imm = 0x00000000;
-            ret |= !EXIImm(chan, &imm, sizeof(u16), EXI_WRITE, NULL);
+            ret |= !EXIImm(chan, &imm, sizeof(u16), EXI_WRITE, 0);
             ret |= !EXISync(chan);
-            ret |= !EXIImm(chan, out, sizeof(u32), EXI_READ, NULL);
+            ret |= !EXIImm(chan, out, sizeof(u32), EXI_READ, 0);
             ret |= !EXISync(chan);
             ret |= !EXIDeselect(chan);
         }

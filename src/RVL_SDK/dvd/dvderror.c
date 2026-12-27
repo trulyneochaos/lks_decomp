@@ -11,14 +11,14 @@ DVDErrorInfo __FirstErrorInfo ALIGN(32);
 
 void cbForNandClose(s32 result, NANDCommandBlock* block) {
     if (Callback) {
-        Callback((result == 0) ? 1 : 2, NULL);
+        Callback((result == 0) ? 1 : 2, 0);
     }
 }
 
 void cbForNandWrite(s32 result, NANDCommandBlock* block) {
     if (NANDCloseAsync(&NandInfo, cbForNandClose, &NandCb) != 0) {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -33,7 +33,7 @@ void cbForNandSeek(s32 result, NANDCommandBlock* block) {
     }
     else {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -46,7 +46,7 @@ void cbForNandWrite0(s32 result, NANDCommandBlock* block) {
     }
     else {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -61,7 +61,7 @@ void cbForNandSeek2(s32 result, NANDCommandBlock* block) {
     }
     else {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -93,7 +93,7 @@ void cbForNandSeek0(s32 result, NANDCommandBlock* block) {
     }
     else {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -128,7 +128,7 @@ void cbForNandOpen(s32 result, NANDCommandBlock* block) {
     }
     else {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -141,13 +141,13 @@ void cbForNandCreate(s32 result, NANDCommandBlock* block) {
 
         if (NANDPrivateOpenAsync("/shared2/test2/dvderror.dat", &NandInfo, 3, cbForNandOpen, &NandCb) != 0) {
             if (Callback) {
-               Callback(2, NULL);
+               Callback(2, 0);
             }
         }
     }
     else {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -156,13 +156,13 @@ void cbForNandCreateDir(s32 result, NANDCommandBlock* block) {
     if (result == 0 || result == -6) {
         if (NANDPrivateCreateAsync("/shared2/test2/dvderror.dat", 0x3F, 0,  cbForNandCreate, &NandCb) != 0) {
             if (Callback) {
-                Callback(2, NULL);
+                Callback(2, 0);
             }
         }
     }
     else {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }
@@ -177,7 +177,7 @@ void cbForPrepareStatusRegister(u32 intType) {
 
     if (NANDPrivateCreateDirAsync("/shared2/test2", 0x3F, 0, cbForNandCreateDir, &NandCb) != 0) {
         if (Callback) {
-            Callback(2, NULL);
+            Callback(2, 0);
         }
     }
 }

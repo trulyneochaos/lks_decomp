@@ -2,6 +2,7 @@
 #include <private/iostypes.h>
 #include <private/iosrestypes.h>
 #include <private/iosresclt.h>
+#include <private/ios/types.h>
 #include <revolution/OS.h>
 #include <revolution/IPC.h>
 #include <cstring>
@@ -17,14 +18,6 @@ static u32 __relnchFl = 0;
 
 #define OSVirtualToPhysical(addr)    OSCachedToPhysical(addr)
 #define OSPhysicalToVirtual(addr)    OSPhysicalToCached(addr)
-
-typedef struct IOSRpcRequest {
-    IOSResourceRequest request;
-    IOSIpcCb cb ATTRIBUTE_ALIGN(32); // I am assuming this is aligned due to where cbArg is stored, and I see nothing between cb and callback_arg?
-    void* callback_arg;
-    u32 relaunch_flag;
-    OSThreadQueue thread_queue;
-} IOSRpcRequest;
 
 static IOSRpcRequest *__relnchRpc = 0;
 static IOSRpcRequest *__relnchRpcSave = 0;
@@ -147,10 +140,10 @@ void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
             break;
     }
 
-    if (rep->cb) {
+    if (rep->callback) {
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(&exceptionContext);
-        rep->cb(req->status, (void*)rep->callback_arg);
+        rep->callback(req->status, (void*)rep->callback_arg);
         OSClearContext(&exceptionContext);
         OSSetCurrentContext(context);
         ipcFree(rep);
@@ -160,7 +153,7 @@ void IpcReplyHandler(__OSInterrupt interrupt, OSContext* context) {
     }
 
     IPCWriteReg(1, (IPCReadReg(1) & (1 << 5 | 1 << 4)) | 1 << 3);
-    IPCiProfReply((IPCRequestEx*)req, (s32)req->handle);
+    IPCiProfReply((IOSRpcRequest*)req, (s32)req->handle);
 
 err:
     return;
@@ -275,7 +268,7 @@ static inline IOSError __ipcQueueRequest(IOSResourceRequest *req) {
         __responses.buf[__responses.wptr] = req;
         __responses.wptr = (__responses.wptr + 1) % (sizeof(__responses.buf) / sizeof(__responses.buf[0]));
         __responses.wcount++;
-        IPCiProfQueueReq((IPCRequestEx*)req, (s32)req->handle);
+        IPCiProfQueueReq((IOSRpcRequest*)req, (s32)req->handle);
     }
 
     return ret;
@@ -319,7 +312,7 @@ static inline IOSError __ios_Ipc1(IOSFd fd, u32 cmd, IOSIpcCb cb, void *cbArg, I
     }
 
     req = &(*rpc)->request;
-    (*rpc)->cb = cb;
+    (*rpc)->callback = cb;
     (*rpc)->callback_arg = cbArg;
     (*rpc)->relaunch_flag = 0;
     req->cmd = cmd;

@@ -12,19 +12,6 @@
 #define CLAMP(low, high, x) ((x) > (high) ? (high) : ((x) < (low) ? (low) : (x)))
 #endif
 
-#ifndef ROUND_UP
-#define ROUND_UP(x, align) (((x) + (align) - 1) & (-(align)))
-#endif
-#ifndef ROUND_UP_PTR
-#define ROUND_UP_PTR(x, align) ((void *)((((u32)(x)) + (align) - 1) & (~((align) - 1))))
-#endif
-
-#ifndef ROUND_DOWN
-#define ROUND_DOWN(x, align) ((x) & (-(align)))
-#endif
-#ifndef ROUND_DOWN_PTR
-#define ROUND_DOWN_PTR(x, align) ((void *)(((u32)(x)) & (~((align) - 1))))
-#endif
 
 #ifndef ARRAY_LENGTH
 #define ARRAY_LENGTH(x) (sizeof((x)) / sizeof((x)[0]))
@@ -233,9 +220,6 @@ typedef u32 undefined4;
 #endif
 #endif
 
-#ifndef NULL
-#define NULL 0
-#endif
 #ifndef nullptr
 #define nullptr NULL
 #endif

@@ -146,7 +146,7 @@ IOSError doTransactionCallback(IOSError ret, void* context) {
 
     requestInProgress = false;
 
-    if (dvdContext->callback != NULL) {
+    if (dvdContext->callback != 0) {
         int callbackArg;
         callbackInProgress = TRUE;
         callbackArg = ret;
@@ -179,7 +179,7 @@ static IOSError doCoverCallback(IOSError ret, void* context) {
         dvdContext->contextMagic = 0xfeebdaed;
         goto out;
     }
-    if ((volatile DVDLowCallback)dvdContext->callback != NULL) {
+    if ((volatile DVDLowCallback)dvdContext->callback != 0) {
         s32 callbackArg;
         callbackInProgress = true;
         callbackArg = ret;
@@ -376,21 +376,21 @@ bool DVDLowOpenPartitionWithTmdAndTicket(const u32 partitionWordOffset, const ES
     dvdContext_t* dvdContext;
     IOSError rv;
 
-    if (eTicket != NULL && !(((u32)(eTicket) & 0x1F) == 0)) {
+    if (eTicket != 0 && !(((u32)(eTicket) & 0x1F) == 0)) {
         OSReport("(%s) eTicket memory is unaligned\n", __FUNCTION__);
         return false;
     }
-    if (certificates != NULL && !(((u32)(certificates) & 0x1F) == 0)) {
+    if (certificates != 0 && !(((u32)(certificates) & 0x1F) == 0)) {
         return false;
     }
-    if (tmd == NULL) {
+    if (tmd == 0) {
         OSReport("(%s) tmd parameter cannot be NULL\n", __FUNCTION__);
         return false;
     } else if (!(((u32)(tmd) & 0x1F) == 0)) {
         OSReport("(%s) tmd memory is unaligned\n", __FUNCTION__);
         return false;
     }
-    if (eTicket == NULL) {
+    if (eTicket == 0) {
         OSReport("(%s) eTicket parameter cannot be NULL\n", __FUNCTION__);
         return false;
     } else if (!(((u32)(eTicket) & 0x1F) == 0)) {
@@ -410,7 +410,7 @@ bool DVDLowOpenPartitionWithTmdAndTicket(const u32 partitionWordOffset, const ES
     ioVec[2].base = (u8*)tmd;
     ioVec[2].length = numTmdBytes;
     ioVec[3].base = (u8*)certificates;
-    if (certificates == NULL) {
+    if (certificates == 0) {
         ioVec[3].length = 0;
     } else {
         ioVec[3].length = numCertBytes;
@@ -608,7 +608,7 @@ bool DVDLowNoDiscOpenPartition(const ESTicket* const eTicket, const u32 numTmdBy
     dvdContext_t* dvdContext;
     IOSError rv;
 
-    if (eTicket == NULL || tmd == NULL || certificates == NULL) {
+    if (eTicket == 0 || tmd == 0 || certificates == 0) {
         OSReport("(%s) Error: NULL pointer argument\n", __FUNCTION__);
         return false;
     }
@@ -726,7 +726,7 @@ bool DVDLowWaitForCoverClose(DVDLowCallback callback) {
     nextCommandBuf(&freeCommandBuf);
     diCommand[freeCommandBuf].theCommand = 0x79;
 
-    rv = IOS_IoctlAsync(DiFD, 0x79, &(diCommand[freeCommandBuf]), sizeof(diCommand_t), NULL, 0, doCoverCallback, dvdContext);
+    rv = IOS_IoctlAsync(DiFD, 0x79, &(diCommand[freeCommandBuf]), sizeof(diCommand_t), 0, 0, doCoverCallback, dvdContext);
 
     if (rv != IOS_ERROR_OK) {
         OSReport("@@@ (DVDLowWaitForCoverClose) IOS_IoctlAsync returned error: %d\n", rv);
@@ -796,7 +796,7 @@ bool DVDLowNotifyReset(void) {
     nextCommandBuf(&freeCommandBuf);
     diCommand[freeCommandBuf].theCommand = 0x7E;
 
-    rv = IOS_Ioctl(DiFD, 0x7E, &(diCommand[freeCommandBuf]), sizeof(diCommand_t), NULL, 0);
+    rv = IOS_Ioctl(DiFD, 0x7E, &(diCommand[freeCommandBuf]), sizeof(diCommand_t), 0, 0);
 
     if (rv != IOS_ERROR_OK) {
         OSReport("@@@ (DVDLowNotifyReset) IOS_IoctlAsync returned error: %d\n", rv);
@@ -1358,7 +1358,7 @@ bool DVDLowEnableDvdVideo(const bool enable, DVDLowCallback callback) {
     requestInProgress = true;
     dvdContext = newContext(callback, TRANSACTION_CB);
 
-    rv = IOS_IoctlAsync(DiFD, 0x8E, &(diCommand[freeCommandBuf]), sizeof(diCommand_t), NULL, 0, doTransactionCallback, dvdContext);
+    rv = IOS_IoctlAsync(DiFD, 0x8E, &(diCommand[freeCommandBuf]), sizeof(diCommand_t), 0, 0, doTransactionCallback, dvdContext);
 
     if (rv != IOS_ERROR_OK) {
         OSReport("@@@ (DVDLowEnableDvdVideo) IOS_IoctlAsync returned error: %d\n", rv);

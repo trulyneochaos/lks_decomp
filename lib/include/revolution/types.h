@@ -26,17 +26,7 @@ typedef volatile f64 vf64;
 
 typedef int BOOL;
 
-#ifndef NULL
-#ifdef __cplusplus
-#ifndef NULL
-#define NULL 0
-#endif
-#else
-#ifndef NULL
-#define NULL ((void*)0)
-#endif
-#endif
-#endif
+#include <stddef.h>
 
 #ifndef nullptr
 #ifdef __cplusplus
@@ -139,12 +129,6 @@ typedef int BOOL;
 #define FALSE 0
 #endif
 
-#ifndef ROUND_UP
-#define ROUND_UP(x, align) (((x) + (align) - 1) & (-(align)))
-#endif
-#ifndef ROUND_UP_PTR
-#define ROUND_UP_PTR(x, align) ((void*)((((u32)(x)) + (align) - 1) & (~((align) - 1))))
-#endif
 
 #ifndef ALIGN_PREV
 #define ALIGN_PREV(X, N) ((X) & ~((N) - 1))
