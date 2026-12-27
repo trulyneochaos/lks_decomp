@@ -100,7 +100,7 @@ void fn_80289F54(void* self) {
 typedef void (*Fn8028A1DC)(void *, int, int, char *, int, int);
 typedef int (*Fn8028B170)(void *, void *, void *);
 
-void fn_80289F5C(void* self) {
+void detail_ReadGroupInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(void* self) {
     fn_8028B170(*(char**)((char*)self + 4));
 }
 
@@ -120,7 +120,7 @@ void fn_80289F74(void* self) {
     ((void (*)(void *))fn_8028BAFC)(*(char**)((char*)self + 4));
 }
 
-void fn_8028A30C(void *self, int a, char *b, int c)
+void detail_OpenGroupWaveDataStream__Q34nw4r3snd12SoundArchiveCFUlPvi(void *self, int a, char *b, int c)
 {
     char buf[0x108];
     FileInfo8028 *fileInfo;
@@ -227,7 +227,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
 #pragma pop
 
 // --- auto/text_8028A30C.c
-// fn_8028A30C: file-info lookup helper; declaration moved to the top of the file
+// detail_OpenGroupWaveDataStream__Q34nw4r3snd12SoundArchiveCFUlPvi: file-info lookup helper; declaration moved to the top of the file
 #pragma push
 extern int fn_8028B170(void *p, const char *name, FileInfo8028 **fileInfo);
 

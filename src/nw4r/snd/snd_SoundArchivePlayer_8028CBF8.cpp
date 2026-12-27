@@ -836,7 +836,7 @@ int fn_8028FB44(char *self, char *sound, int fileId, int *a, char **fileStream, 
 #pragma optimize_for_size off
 #pragma inline_depth(0)
 void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-extern int fn_8028BFE0(void *, int, unsigned int, void **, unsigned int);
+extern int LoadGroup__Q44nw4r3snd6detail18SoundArchiveLoaderFUlPQ34nw4r3snd22SoundMemoryAllocatablePPvUl(void *, int, unsigned int, void **, unsigned int);
 extern int __ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(void *, void *);
 extern void *__dt__Q44nw4r3snd6detail18SoundArchiveLoaderFv(void *, int);
 int fn_8028FCE8(int *self, unsigned int id, void *allocatable, unsigned int blockSize)
@@ -870,7 +870,7 @@ int fn_8028FCE8(int *self, unsigned int id, void *allocatable, unsigned int bloc
         return 0;
     }
     __ct__Q44nw4r3snd6detail18SoundArchiveLoaderFRCQ34nw4r3snd12SoundArchive(loader, (void *)self[4]);
-    group = (int *)fn_8028BFE0(loader, id, (unsigned int)allocatable, &waveBuffer, blockSize);
+    group = (int *)LoadGroup__Q44nw4r3snd6detail18SoundArchiveLoaderFUlPQ34nw4r3snd22SoundMemoryAllocatablePPvUl(loader, id, (unsigned int)allocatable, &waveBuffer, blockSize);
     if (group == 0) {
         __dt__Q44nw4r3snd6detail18SoundArchiveLoaderFv(loader, -1);
         return 0;

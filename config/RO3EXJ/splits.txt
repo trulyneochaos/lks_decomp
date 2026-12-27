@@ -42111,6 +42111,7 @@ nw4r/snd/snd_SoundArchiveLoader.cpp:
 	extab       start:0x80022D68 end:0x80022E94
 	extabindex  start:0x8004317C end:0x800431B8
 	.text       start:0x8028BF64 end:0x8028C694
+	.rodata     start:0x8047D1A0 end:0x8047D1E8
 
 nw4r/snd/text_8028C694.cpp:
 	extab       start:0x80022E94 end:0x80022F4C
