@@ -4,7 +4,7 @@
 extern int fn_8007A584(int);
 extern char lbl_80555B18[4];
 extern char lbl_805556B0[4];
-extern void *fn_803C5660(void *, int, const char *, const char *, int);
+extern void *__dynamic_cast(void *, int, const char *, const char *, int);
 extern char lbl_80555078[4];
 int fn_800E2810(int param_1, int param_2)
 {
@@ -17,7 +17,7 @@ int fn_800E2810(int param_1, int param_2)
         unsigned int uVar3 = 0;
         iVar4 = 0;
         while (uVar3 < (unsigned int)fn_8007A584(param_1)) {
-            iVar1 = (int)fn_803C5660(*(void **)(*(int *)(param_1 + 0x17c) + iVar4), 0, lbl_805556B0, lbl_80555078, 0);
+            iVar1 = (int)__dynamic_cast(*(void **)(*(int *)(param_1 + 0x17c) + iVar4), 0, lbl_805556B0, lbl_80555078, 0);
             if ((iVar1 != 0) && (param_2 == *(short *)(iVar1 + 0x1a0))) {
                 return iVar1;
             }

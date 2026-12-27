@@ -8,7 +8,7 @@ struct Obj {
     void (*vfunc)(struct Obj *, char *, const char *);
 };
 extern int fn_8007A584(void *);
-extern void *fn_803C5660(void *, int, const char *, const char *, int);
+extern void *__dynamic_cast(void *, int, const char *, const char *, int);
 extern int fn_8007C0BC(void *);
 extern void fn_80154884();
 extern void *lbl_805556B0;
@@ -28,7 +28,7 @@ int fn_800E28C4(char *self, int arg, char *arg2)
     {
         unsigned int i, offset;
         for (i = 0, offset = 0; i < (unsigned int)fn_8007A584(self); offset += 0x14, i++) {
-            char *c = (char *)fn_803C5660(*(void **)(*(char **)(self + 0x17c) + offset), 0, lbl_805556B0, lbl_80555078, 0);
+            char *c = (char *)__dynamic_cast(*(void **)(*(char **)(self + 0x17c) + offset), 0, lbl_805556B0, lbl_80555078, 0);
             if (c != 0 && *(short *)(c + 0x1a0) == arg)
                 goto fail1;
         }

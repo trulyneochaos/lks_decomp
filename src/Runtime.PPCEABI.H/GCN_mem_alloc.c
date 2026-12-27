@@ -11,13 +11,13 @@ extern void OSSetArenaLo(void *);
 extern int OSCreateHeap(void *, void *);
 extern void *OSSetCurrentHeap(void *);
 extern void OSFreeToHeap(int, void *);
-extern void fn_803C7260(void *a, void *b, void *c);
+extern void ExPPC_ThrowHandler__FP12ThrowContext(void *a, void *b, void *c);
 void __throw(int a, int b, int c);
 
-void fn_803C77A4(int *p);
+void __end__catch(int *p);
 
 extern char lbl_804C7E7C[];
-void *fn_803C77D0(void);
+void *what__Q23std13bad_exceptionCFv(void);
 
 void __sys_free(void *p)
 {

@@ -53707,6 +53707,9 @@ Runtime.PPCEABI.H/MWRTTI.c:
 	extab       start:0x8002C7B4 end:0x8002C7C4
 	extabindex  start:0x8004ABC8 end:0x8004ABE0
 	.text       start:0x803C5660 end:0x803C5908
+	.rodata     start:0x80493FC0 end:0x80494018
+	.data       start:0x804C7D68 end:0x804C7D90
+	.sdata      start:0x80557210 end:0x80557218
 
 Runtime.PPCEABI.H/runtime.c:
 	.text       start:0x803C5908 end:0x803C6024
@@ -53722,6 +53725,10 @@ Runtime.PPCEABI.H/Gecko_ExceptionPPC.c:
 	extab       start:0x8002C7C4 end:0x8002C838
 	extabindex  start:0x8004ABE0 end:0x8004AC34
 	.text       start:0x803C6094 end:0x803C77DC
+	.rodata     start:0x80494030 end:0x80494098
+	.data       start:0x804C7D90 end:0x804C7E90
+	.bss        start:0x8050D168 end:0x8050D178
+	.sdata      start:0x80557220 end:0x80557228
 
 Runtime.PPCEABI.H/GCN_mem_alloc.c:
 	.text       start:0x803C77DC end:0x803C7894

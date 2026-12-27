@@ -7,7 +7,7 @@ typedef unsigned char u8;
 extern int fn_80337F2C(void *);
 extern unsigned int fn_80337CD8(void *);
 extern void *fn_80337C4C(void *, unsigned int);
-extern void *fn_803C5660(void *, int, const char *, const char *, int);
+extern void *__dynamic_cast(void *, int, const char *, const char *, int);
 extern void fn_80317F38(void *, void *, unsigned int);
 extern void *fn_80317D24(void *);
 extern void fn_80334964(void *, int, int, int, int, int);
@@ -31,7 +31,7 @@ void fn_8018BD74(void *self, void *arg1, void *arg2, unsigned int arg3)
         return;
     if (fn_80337F2C(arg1) == 0)
         return;
-    list = fn_803C5660(arg2, 0, lbl_80555C90, lbl_80555C98, 0);
+    list = __dynamic_cast(arg2, 0, lbl_80555C90, lbl_80555C98, 0);
     stages = (arg3 >> 8) & 0x7f;
     n = fn_80337CD8(arg1);
     for (i = 0; i < n; i++) {

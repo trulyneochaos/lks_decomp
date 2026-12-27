@@ -1,7 +1,7 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 269,
- "objects": 218,
+ "sources": 271,
+ "objects": 220,
  "units": [
   {
    "unit": "MSL_C/FILE_POS.c",
@@ -13359,6 +13359,42 @@
    "status": "code-only (NonMatching)",
    "objdiff": "fuzzy 53.29% -> 99.03%; __AXProcessAux r29/r30 swap in the __clearAux branches",
    "note": "pointer tests written as truthiness (retail cmpwi)"
+  },
+  {
+   "unit": "Runtime.PPCEABI.H/Gecko_ExceptionPPC.c",
+   "repo_url": "https://github.com/benhazey/marioparty8-decomp.git",
+   "commit": "47a3d4b6541ca14cb83da9921297eb1dfb5ea281",
+   "ref_source": "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.cpp",
+   "ref_version": "RM8E01",
+   "ref_build": "marioparty8-decomp-RM8E01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5",
+   "retail_banner": null,
+   "files": [
+    "src/Runtime.PPCEABI.H/Gecko_ExceptionPPC.c",
+    "lib/include/PowerPC_EABI_Support/Runtime/Gecko_ExceptionPPC.h"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "Runtime.PPCEABI.H/MWRTTI.c",
+   "repo_url": "https://github.com/TheSoraHD/TheLastStoryDecomp",
+   "commit": "0a5252afbccf9d127fd4a2e9ed64240ed2f10d19",
+   "ref_source": "libs/PowerPC_EABI_Support/src/Runtime/MWRTTI.cp",
+   "ref_version": "SLSP01",
+   "ref_build": "TheLastStoryDecomp-SLSP01",
+   "license": "CC0-1.0",
+   "mw_version": "Wii/1.1",
+   "retail_banner": null,
+   "files": [
+    "src/Runtime.PPCEABI.H/MWRTTI.c",
+    "lib/include/typeinfo",
+    "lib/include/exception"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "built with -RTTI on (retail emits the bad_cast RTTI record)"
   }
  ],
  "header_repositories": {
