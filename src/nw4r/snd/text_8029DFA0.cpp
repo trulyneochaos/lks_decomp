@@ -10,7 +10,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma global_optimizer off
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
 #pragma global_optimizer off
-void fn_8029DFA0(int param_1, int param_2)
+void SetChannelPriority__Q44nw4r3snd6detail9WsdPlayerFi(int param_1, int param_2)
 {
     int ok = 0;
 
@@ -26,7 +26,7 @@ void fn_8029DFA0(int param_1, int param_2)
 
 // --- auto/text_8029E01C.c
 #pragma push
-void fn_8029E01C(char *p, char v) { p[0xec] = v; }
+void SetReleasePriorityFix__Q44nw4r3snd6detail9WsdPlayerFb(char *p, char v) { p[0xec] = v; }
 #pragma pop
 
 // --- auto/text_8029E024.c

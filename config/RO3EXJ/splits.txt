@@ -42483,40 +42483,15 @@ nw4r/snd/snd_WaveFile.cpp:
 	.text       start:0x8029CB90 end:0x8029CF60
 	.rodata     start:0x804815D0 end:0x80481708
 
-nw4r/snd/text_8029CF60.cpp:
-	extab       start:0x80024854 end:0x80024870
-	extabindex  start:0x80043B48 end:0x80043B54
-	.text       start:0x8029CF60 end:0x8029CFC8
-
-nw4r/snd/text_8029CFC8.cpp:
-	extab       start:0x80024870 end:0x80024878
-	extabindex  start:0x80043B54 end:0x80043B60
-	.text       start:0x8029CFC8 end:0x8029D008
-
-nw4r/snd/text_8029D008.cpp:
-	extab       start:0x80024878 end:0x80024880
-	extabindex  start:0x80043B60 end:0x80043B6C
-	.text       start:0x8029D008 end:0x8029D048
-
-nw4r/snd/text_8029D048.cpp:
-	extab       start:0x80024880 end:0x800248C4
-	extabindex  start:0x80043B6C end:0x80043B9C
-	.text       start:0x8029D048 end:0x8029D2D0
-
-nw4r/snd/text_8029D2D0.cpp:
-	.text       start:0x8029D2D0 end:0x8029D2D8
-
-nw4r/snd/text_8029D2D8.cpp:
-	extab       start:0x800248C4 end:0x800248F0
-	extabindex  start:0x80043B9C end:0x80043BA8
-	.text       start:0x8029D2D8 end:0x8029D414
-
-nw4r/snd/text_8029D414.cpp:
-	.text       start:0x8029D414 end:0x8029D450
-
-nw4r/snd/text_8029D450.cpp:
-	.text       start:0x8029D450 end:0x8029D45C
+nw4r/snd/snd_WaveSound.cpp:
+	extab       start:0x80024854 end:0x800248F0
+	extabindex  start:0x80043B48 end:0x80043BA8
+	.text       start:0x8029CF60 end:0x8029D45C
 	.ctors      start:0x8045C154 end:0x8045C158
+	.rodata     start:0x80481708 end:0x804817D8
+	.data       start:0x804AAB70 end:0x804AABF8
+	.sdata      start:0x805565F8 end:0x80556600
+	.sbss       start:0x80557B20 end:0x80557B28
 
 nw4r/snd/text_8029D45C.cpp:
 	.text       start:0x8029D45C end:0x8029D494

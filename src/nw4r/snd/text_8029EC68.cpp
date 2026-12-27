@@ -7,7 +7,7 @@ struct VCallObj_8029EC6C { virtual void v0(); virtual void v1(); virtual void v2
 #pragma cplusplus reset
 void fn_8029EC6C(void* p);
 void fn_8029E190(void* p);
-void fn_8029D008(void* p);
+void __dt__Q44nw4r3snd6detail9WsdPlayerFv(void* p);
 void fn_8029E024(void* p);
 #pragma dont_inline on
 void fn_8029EC68(void* p) {
@@ -43,7 +43,7 @@ void fn_8029ECC4(void* p) {
 }
 
 void fn_8029ECCC(void* p) {
-    fn_8029D008((char*)p - 0xd0);
+    __dt__Q44nw4r3snd6detail9WsdPlayerFv((char*)p - 0xd0);
 }
 
 void fn_8029ECD4(void* p) {
@@ -56,7 +56,7 @@ void fn_8029ECDC(void* p) {
 }
 
 void fn_8029ECE4(void* p) {
-    fn_8029D008((char*)p - 0xdc);
+    __dt__Q44nw4r3snd6detail9WsdPlayerFv((char*)p - 0xdc);
 }
 
 int DecodeDspAdpcm__Q34nw4r3snd6detailFP10_AXPBADPCMUc(char *p, short x);

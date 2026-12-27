@@ -776,13 +776,13 @@ extern char lbl_8047D2B8[];
 extern char lbl_8047D2B8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int fn_8028E04C(S8028E04C *, int);
-int fn_8029D048(char *, int, int, char *, int, int, int, char *);
+int Prepare__Q44nw4r3snd6detail9WaveSoundFPCvlQ54nw4r3snd6detail9WsdPlayer15StartOffsetTypelPCQ54nw4r3snd6detail9WsdPlayer11WsdCallbackUl(char *, int, int, char *, int, int, int, char *);
 void fn_8027B2C0(void *, float);
 void fn_8027B638(void *, int);
 void fn_8027B674(void *, int);
 void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void *, int);
-void fn_8029D24C(void *, int);
-void fn_8029D2D0(char *, unsigned char);
+void SetChannelPriority__Q44nw4r3snd6detail9WaveSoundFi(void *, int);
+void SetReleasePriorityFix__Q44nw4r3snd6detail9WaveSoundFb(char *, unsigned char);
 
 #pragma pop
 
@@ -815,7 +815,7 @@ int fn_8028FB44(char *self, char *sound, int fileId, int *a, char **fileStream, 
         offset = startOffset;
         break;
     }
-    if (fn_8029D048(sound, a[1], fileId, *fileStream, data, offset, useFileOffset, self + 0x24) == 0) {
+    if (Prepare__Q44nw4r3snd6detail9WaveSoundFPCvlQ54nw4r3snd6detail9WsdPlayer15StartOffsetTypelPCQ54nw4r3snd6detail9WsdPlayer11WsdCallbackUl(sound, a[1], fileId, *fileStream, data, offset, useFileOffset, self + 0x24) == 0) {
         return 0xff;
     }
     if (sound == 0) {
@@ -828,8 +828,8 @@ int fn_8028FB44(char *self, char *sound, int fileId, int *a, char **fileStream, 
     fn_8027B638(sound, a[6]);
     fn_8027B674(sound, a[5]);
     SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(sound, a[7]);
-    fn_8029D24C(sound, a[1]);
-    fn_8029D2D0(sound, *(unsigned char *)(a + 2));
+    SetChannelPriority__Q44nw4r3snd6detail9WaveSoundFi(sound, a[1]);
+    SetReleasePriorityFix__Q44nw4r3snd6detail9WaveSoundFb(sound, *(unsigned char *)(a + 2));
     return 0;
 }
 
