@@ -29,7 +29,7 @@ extern void fn_8029A088();
 extern void fn_8029A15C();
 extern void fn_8029A230();
 extern void fn_8029A308();
-extern void fn_8029A3DC();
+extern void SetVoiceOutParam__Q44nw4r3snd6detail5VoiceFiRCQ34nw4r3snd13VoiceOutParam();
     extern double lbl_8055D110;
 extern float lbl_8055D11C;
 extern float lbl_8055D118;
@@ -134,7 +134,7 @@ void fn_802958BC(char* self, Arg* arg)
             }
         }
         for (i = 0; i < *(int*)(self + 0x830); i++) {
-            fn_8029A3DC(r25, i, self + 0x6c + i * 0x18);
+            SetVoiceOutParam__Q44nw4r3snd6detail5VoiceFiRCQ34nw4r3snd13VoiceOutParam(r25, i, self + 0x6c + i * 0x18);
         }
         OSRestoreInterrupts(s);
     }

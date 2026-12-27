@@ -13,11 +13,11 @@ typedef struct {
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_80299D54(void *, int);
+extern void Pause__Q44nw4r3snd6detail5VoiceFb(void *, int);
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern void fn_80299D54(void *, int);
+extern void Pause__Q44nw4r3snd6detail5VoiceFb(void *, int);
 void fn_80296644(char *self)
 {
     int *level;
@@ -36,7 +36,7 @@ void fn_80296644(char *self)
         cur = self;
         for (i = 0; i < *(int *)(self + 0x828); i++) {
             if (*(unsigned char *)(cur + 0xb74) != 0 && *(int *)(cur + 0xb78) != 0)
-                fn_80299D54(*(void **)(cur + 0xb78), flag);
+                Pause__Q44nw4r3snd6detail5VoiceFb(*(void **)(cur + 0xb78), flag);
             cur += 0x38;
         }
         *(unsigned char *)(self + 0x124) = flag;

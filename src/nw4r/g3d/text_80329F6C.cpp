@@ -49,7 +49,7 @@ extern float lbl_8055D018;
 extern float lbl_8055D014;
 extern void fn_8027C79C(void *);
 extern int fn_80285998(void *, void *, void *);
-extern void fn_8027C6C0(void *);
+extern void Release__Q44nw4r3snd6detail7ChannelFv(void *);
 extern void SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
 extern void SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
 extern void SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
@@ -136,7 +136,7 @@ void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
             while (p != 0) {
                 if (*(int *)(p + 0xd8) > 0) {
                     if (*(int *)(p + 0xd8) == *(int *)(prec + 0xd8)) {
-                        fn_8027C6C0(p);
+                        Release__Q44nw4r3snd6detail7ChannelFv(p);
                     }
                 }
                 p = *(char **)(p + 0xf0);

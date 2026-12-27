@@ -19,7 +19,7 @@ void OSLockMutex(void*);
 void OSUnlockMutex(void*);
 void fn_80286C54(void*);
 void SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(void*, unsigned char);
-void fn_8027C6C0(void*);
+void Release__Q44nw4r3snd6detail7ChannelFv(void*);
 extern char lbl_8047C5C4[];
 extern char lbl_8047C630[];
 }
@@ -49,7 +49,7 @@ extern "C" void fn_80286AD8(void* self, int track)
             }
             SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(node, (unsigned char)track);
         }
-        fn_8027C6C0(node);
+        Release__Q44nw4r3snd6detail7ChannelFv(node);
         node = *(Node**)((char*)node + 0xf0);
     }
     OSUnlockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);

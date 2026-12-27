@@ -290,7 +290,7 @@ void fn_80299C6C(unsigned char *p) {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80299D54(unsigned char *state, unsigned int value)
+void Pause__Q44nw4r3snd6detail5VoiceFb(unsigned char *state, unsigned int value)
 {
     if (state[0x9f] != value) {
         unsigned char flags = state[0xa2];
@@ -561,7 +561,7 @@ typedef struct {
 
 extern char lbl_804810C4[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void fn_8029A3DC(char *self, int index, float *src)
+void SetVoiceOutParam__Q44nw4r3snd6detail5VoiceFiRCQ34nw4r3snd13VoiceOutParam(char *self, int index, float *src)
 {
     int ok = 0;
 

@@ -17,7 +17,7 @@ public:
 extern "C" {
 void OSLockMutex(void*);
 void OSUnlockMutex(void*);
-void fn_8027CDA8(void*);
+void FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(void*);
 extern char lbl_8047C5C4[];
 }
 

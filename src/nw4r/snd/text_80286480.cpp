@@ -11,8 +11,8 @@ extern "C" {
 void OSLockMutex(void*);
 void OSUnlockMutex(void*);
 void fn_80286C54(void*);
-void fn_8027C6C0(void*);
-void fn_8027CDA8(void*);
+void Release__Q44nw4r3snd6detail7ChannelFv(void*);
+void FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(void*);
 void __dl__FPv(void*);
 extern char lbl_804A9800[];
 }
@@ -38,13 +38,13 @@ public:
         fn_80286C54(self);
         for (node = *(Node**)(self + 0xf0); node != 0; node = *(Node**)((char*)node + 0xf0)) {
             if (*(unsigned char*)((char*)node + 0x36) != 0) {
-                fn_8027C6C0(node);
+                Release__Q44nw4r3snd6detail7ChannelFv(node);
             }
         }
         OSUnlockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);
         OSLockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);
         for (node2 = *(Node**)(self + 0xf0); node2 != 0; node2 = *(Node**)((char*)node2 + 0xf0)) {
-            fn_8027CDA8(node2);
+            FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(node2);
         }
         *(int*)(self + 0xf0) = 0;
         OSUnlockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);
@@ -64,13 +64,13 @@ extern "C" void fn_80286480(void* self, int arg)
         fn_80286C54(self);
         for (node = *(Node**)((char*)self + 0xf0); node != 0; node = *(Node**)((char*)node + 0xf0)) {
             if (*(unsigned char*)((char*)node + 0x36) != 0) {
-                fn_8027C6C0(node);
+                Release__Q44nw4r3snd6detail7ChannelFv(node);
             }
         }
         OSUnlockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);
         OSLockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);
         for (node2 = *(Node**)((char*)self + 0xf0); node2 != 0; node2 = *(Node**)((char*)node2 + 0xf0)) {
-            fn_8027CDA8(node2);
+            FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(node2);
         }
         *(int*)((char*)self + 0xf0) = 0;
         OSUnlockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);

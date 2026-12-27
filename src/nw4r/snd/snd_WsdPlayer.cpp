@@ -1,109 +1,378 @@
-// snd_WsdPlayer.cpp: native C++ (nw4r::snd::detail::WsdPlayer constructor).
+#include <nw4r/snd/snd_WsdPlayer.h>
 
-#include <nw4r/types_nw4r.h>
-#include <nw4r/ut/ut_LinkList.h>
-#include <nw4r/snd/snd_DisposeCallback.h>
-#include <nw4r/snd/snd_Lfo.h>
+#include <nw4r/db_assert.h>
+#include <nw4r/snd/snd_BasicPlayer.h>
+#include <nw4r/snd/snd_Channel.h>
+#include <nw4r/snd/snd_DisposeCallbackManager.h>
+#include <nw4r/snd/snd_SoundThread.h>
+#include <nw4r/snd/snd_Voice.h>
 #include <nw4r/snd/snd_WaveFile.h>
+#include <nw4r/ut/ut_algorithm.h>
 
-namespace nw4r { namespace snd { namespace detail {
+#define NW4R_SND_WSDPLAYER_ASSERT(line, exp)                                   \
+    ((exp) ? (void)0                                                           \
+           : nw4r::db::Panic("snd_WsdPlayer.cpp", line,                        \
+                             "NW4R:Failed assertion " #exp))
+#define NW4R_SND_WSDPLAYER_NULL_ASSERT(line, p)                                \
+    ((p) != NULL ? (void)0                                                     \
+                 : nw4r::db::Panic("snd_WsdPlayer.cpp", line,                  \
+                                   "NW4R:Pointer must not be NULL (" #p ")"))
+#define NW4R_SND_WSDPLAYER_MINMAX_ASSERT(line, exp, min, max)                  \
+    ((min) <= (exp) && (exp) <= (max)                                          \
+         ? (void)0                                                             \
+         : nw4r::db::Panic("snd_WsdPlayer.cpp", line,                          \
+                           #exp " is out of bounds(%d)\n%d <= " #exp          \
+                                " <= %d not satisfied.",                       \
+                           (exp), (min), (max)))
 
-// Local declarations: lib/include snd_BasicPlayer.h/snd_WsdPlayer.h are another
-// nw4r revision (BasicPlayer 0xA4 / WsdPlayer 0x108 there, 0xD0 / 0x134 here);
-// snd_SoundThread.h is avoided for its AxManager include chain. The BasicPlayer
-// and PlayerCallback destructors are defined in text_80279B3C/text_802842D0.
+namespace nw4r {
+namespace snd {
+namespace detail {
 
-class BasicPlayer {
-public:
-    BasicPlayer();
-    virtual ~BasicPlayer() = 0;
+WsdPlayer::WsdPlayer() :
+	mActiveFlag	(false)
+{
+}
 
-    virtual bool Start() = 0;
-    virtual void Stop() = 0;
-    virtual void Pause(bool flag) = 0;
-    virtual bool IsActive() const = 0;
-    virtual bool IsStarted() const = 0;
-    virtual bool IsPause() const = 0;
+void WsdPlayer::InitParam(int voiceOutCount, WsdCallback const *callback,
+                          u32 callbackData)
+{
+	BasicPlayer::InitParam();
 
-    void InitParam();
+	mStartedFlag				= false;
+	mPauseFlag					= false;
+	mReleasePriorityFixFlag		= false;
+	mPanRange					= 1.0f;
+	mVoiceOutCount				= voiceOutCount;
+	mPriority					= DEFAULT_PRIORITY;
+	mCallback					= callback;
+	mCallbackData				= callbackData;
+	mWsdData					= NULL;
+	mWsdIndex					= -1;
+	mWaveSoundInfo.pitch		= 1.0f;
+	mWaveSoundInfo.pan			= 64;
+	mWaveSoundInfo.surroundPan	= 0;
+	mWaveSoundInfo.fxSendA		= 0;
+	mWaveSoundInfo.fxSendB		= 0;
+	mWaveSoundInfo.fxSendC		= 0;
+	mWaveSoundInfo.mainSend		= 127;
+	mLfoParam.Init();
 
-private:
-    u8 mPlayerParam[0xD0 - 0x4]; // parameters, see snd_BasicPlayer.cpp
-};
+	mWavePlayFlag = false;
 
-class SoundThread {
-public:
-    class PlayerCallback {
-    public:
-        ut::LinkListNode node; // at 0x0
+	mChannel = NULL;
+}
 
-        virtual ~PlayerCallback() = 0;
-        virtual void OnUpdateFrameSoundThread() {}
-        virtual void OnUpdateVoiceSoundThread() {}
-        virtual void OnShutdownSoundThread() {}
-    };
-};
+bool WsdPlayer::Prepare(void const *waveSoundBase, int index,
+                        StartOffsetType startOffsetType, int startOffset,
+                        int voiceOutCount, WsdCallback const *callback,
+                        u32 callbackData)
+{
+	SoundThread::AutoLock lock;
 
-class WsdPlayer : public BasicPlayer,
-                  public DisposeCallback,
-                  public SoundThread::PlayerCallback {
-public:
-    enum StartOffsetType {
-        START_OFFSET_TYPE_SAMPLE,
-        START_OFFSET_TYPE_MILLISEC
-    };
+	if (mActiveFlag)
+		FinishPlayer();
 
-    class WsdCallback {
-    public:
-        virtual ~WsdCallback() {}
-    };
+	InitParam(voiceOutCount, callback, callbackData);
 
-    static const int DEFAULT_PRIORITY = 64;
+	mWsdData			= waveSoundBase;
+	mWsdIndex			= index;
+	mStartOffsetType	= startOffsetType;
+	mStartOffset		= startOffset;
 
-    WsdPlayer();
-    virtual ~WsdPlayer();
+	DisposeCallbackManager::GetInstance().RegisterDisposeCallback(this);
 
-    virtual bool Start();
-    virtual void Stop();
-    virtual void Pause(bool flag);
-    virtual bool IsActive() const {
-        return mActiveFlag != false;
+	mActiveFlag = true;
+
+	return true;
+}
+
+bool WsdPlayer::Start()
+{
+	SoundThread::AutoLock lock;
+
+	SoundThread::GetInstance().RegisterPlayerCallback(this);
+
+	mStartedFlag = true;
+
+	return true;
+}
+
+void WsdPlayer::Stop()
+{
+	SoundThread::AutoLock lock;
+
+	FinishPlayer();
+}
+
+void WsdPlayer::Pause(bool flag)
+{
+	SoundThread::AutoLock lock;
+
+	mPauseFlag = static_cast<u8>(flag); // ???
+
+	if (IsChannelActive() && flag != mChannel->IsPause())
+		mChannel->Pause(flag);
+}
+
+void WsdPlayer::SetChannelPriority(int priority)
+{
+	NW4R_SND_WSDPLAYER_MINMAX_ASSERT(229, priority, 0, 127);
+
+	mPriority = priority;
+}
+
+void WsdPlayer::SetReleasePriorityFix(bool fix)
+{
+	mReleasePriorityFixFlag = fix;
+}
+
+void WsdPlayer::InvalidateData(void const *start, void const *end)
+{
+	SoundThread::AutoLock lock;
+
+	if (mActiveFlag)
+	{
+		void const *current = GetWsdDataAddress();
+
+		if (start <= current && current <= end)
+			FinishPlayer();
+	}
+}
+
+void WsdPlayer::FinishPlayer()
+{
+	SoundThread::AutoLock lock;
+
+	if (mStartedFlag)
+	{
+		SoundThread::GetInstance().UnregisterPlayerCallback(this);
+
+		mStartedFlag = false;
+	}
+
+	if (mActiveFlag)
+	{
+		DisposeCallbackManager::GetInstance().UnregisterDisposeCallback(this);
+
+		mActiveFlag = false;
+	}
+
+	CloseChannel();
+}
+
+void WsdPlayer::Update()
+{
+	SoundThread::AutoLock lock;
+
+	NW4R_SND_WSDPLAYER_ASSERT(362, mActiveFlag);
+	if (!mActiveFlag)
+		return;
+
+	if (!mStartedFlag)
+		return;
+
+	if (!mPauseFlag)
+	{
+		if (mWavePlayFlag && !mChannel)
+		{
+			FinishPlayer();
+			return;
+		}
+
+		if (!mWavePlayFlag && !StartChannel(mCallback, mCallbackData))
+		{
+			FinishPlayer();
+			return;
+		}
+	}
+
+	UpdateChannel();
+}
+
+bool WsdPlayer::StartChannel(WsdCallback const *callback,
+                             u32 callbackData)
+{
+	SoundThread::AutoLock lock;
+
+	int priority = DEFAULT_PRIORITY + GetChannelPriority();
+
+	WaveInfo waveData;
+	WaveSoundNoteInfo noteInfo;
+	bool result =
+		callback->GetWaveSoundData(&mWaveSoundInfo, &noteInfo, &waveData,
+	                               mWsdData, mWsdIndex, 0, callbackData);
+	if (!result)
+		return false;
+
+	u32 startOffsetSamples;
+	if (mStartOffsetType == START_OFFSET_TYPE_SAMPLE)
+	{
+		startOffsetSamples = mStartOffset;
+	}
+	else if (mStartOffsetType == START_OFFSET_TYPE_MILLISEC)
+	{
+		startOffsetSamples =
+			static_cast<s64>(mStartOffset) * waveData.sampleRate / 1000;
+	}
+
+	// NOTE: another case of start offset thing
+
+	if (startOffsetSamples > waveData.loopEnd)
+		return false;
+
+	Channel *channel = Channel::AllocChannel(
+		ut::Min(waveData.numChannels, Channel::CHANNEL_MAX), GetVoiceOutCount(),
+		priority, ChannelCallbackFunc, reinterpret_cast<u32>(this));
+	if (!channel)
+		return false;
+
+	channel->SetAttack(noteInfo.attack);
+	channel->SetHold(noteInfo.hold);
+	channel->SetDecay(noteInfo.decay);
+	channel->SetSustain(noteInfo.sustain);
+	channel->SetRelease(noteInfo.release);
+	channel->SetReleasePriorityFix(mReleasePriorityFixFlag);
+
+	channel->Start(waveData, -1, startOffsetSamples);
+	mChannel = channel;
+
+	mWavePlayFlag = true;
+
+	return true;
+}
+
+void WsdPlayer::CloseChannel()
+{
+	SoundThread::AutoLock lock;
+
+	if (IsChannelActive())
+	{
+		UpdateChannel();
+
+		mChannel->Release();
+	}
+
+	if (mChannel)
+		Channel::FreeChannel(mChannel);
+
+	mChannel = NULL;
+}
+
+void WsdPlayer::UpdateChannel() {
+    SoundThread::AutoLock lock;
+
+    if (mChannel == NULL) {
+        return;
     }
-    virtual bool IsStarted() const {
-        return mStartedFlag != false;
+
+    f32 volume = 1.0f;
+    volume *= GetVolume();
+
+    f32 pitchRatio = 1.0f;
+    pitchRatio *= GetPitch();
+    pitchRatio *= mWaveSoundInfo.pitch;
+
+    f32 pan = 0.0f;
+    if (mWaveSoundInfo.pan <= 1) {
+        pan += (mWaveSoundInfo.pan - 63) / 63.0f;
+    } else {
+        pan += (mWaveSoundInfo.pan - 64) / 63.0f;
     }
-    virtual bool IsPause() const {
-        return mPauseFlag != false;
+
+    pan *= GetPanRange();
+    pan += GetPan();
+
+    f32 surroundPan = 0.0f;
+    if (mWaveSoundInfo.surroundPan <= 1) {
+        surroundPan += (mWaveSoundInfo.surroundPan + 1) / 63.0f;
+    } else {
+        surroundPan += mWaveSoundInfo.surroundPan / 63.0f;
     }
 
-    virtual void InvalidateData(const void* pStart, const void* pEnd);
-    virtual void InvalidateWaveData(const void* pStart, const void* pEnd) {}
+    surroundPan += mWaveSoundInfo.surroundPan / 64.0f;
+    surroundPan += GetSurroundPan();
 
-    virtual void OnUpdateFrameSoundThread();
-    virtual void OnShutdownSoundThread();
+    f32 lpfFreq = 0.0f;
+    lpfFreq += GetLpfFreq();
 
-private:
-    void InitParam(int voiceOutCount, const WsdCallback* pCallback, u32 callbackData);
+    int remoteFilter = 0;
+    remoteFilter += GetRemoteFilter();
 
-    bool mActiveFlag;                 // at 0xE8
-    bool mStartedFlag;                // at 0xE9
-    bool mPauseFlag;                  // at 0xEA
-    bool mWavePlayFlag;               // at 0xEB
-    bool mReleasePriorityFixFlag;     // at 0xEC
-    f32 mPanRange;                    // at 0xF0
-    int mVoiceOutCount;               // at 0xF4
-    u8 mPriority;                     // at 0xF8
-    const WsdCallback* mCallback;     // at 0xFC
-    u32 mCallbackData;                // at 0x100
-    const void* mWsdData;             // at 0x104
-    int mWsdIndex;                    // at 0x108
-    StartOffsetType mStartOffsetType; // at 0x10C
-    int mStartOffset;                 // at 0x110
-    LfoParam mLfoParam;               // at 0x114
-    WaveSoundInfo mWaveSoundInfo;     // at 0x124
-    Channel* mChannel;                // at 0x130
-};
+    f32 mainSend = 0.0f;
+    mainSend += (mWaveSoundInfo.mainSend / 127.0f) - 1.0f;
+    mainSend += GetMainSend();
 
-WsdPlayer::WsdPlayer() : mActiveFlag(false) {}
+    u8 infoSend[AUX_BUS_NUM];
+    infoSend[AUX_A] = mWaveSoundInfo.fxSendA;
+    infoSend[AUX_B] = mWaveSoundInfo.fxSendB;
+    infoSend[AUX_C] = mWaveSoundInfo.fxSendC;
 
-}}} // namespace nw4r::snd::detail
+    f32 fxSend[AUX_BUS_NUM];
+    for (int i = 0; i < AUX_BUS_NUM; i++) {
+        fxSend[i] = 0.0f;
+        fxSend[i] += infoSend[i] / 127.0f;
+        fxSend[i] += GetFxSend(static_cast<AuxBus>(i));
+    }
+
+    f32 remoteSend[4];
+    f32 remoteFxSend[4];
+    for (int i = 0; i < 4; i++) {
+        remoteSend[i] = 0.0f;
+        remoteSend[i] += GetRemoteSend(i);
+
+        remoteFxSend[i] = 0.0f;
+        remoteFxSend[i] += GetRemoteFxSend(i);
+    }
+
+    mChannel->SetPanMode(GetPanMode());
+    mChannel->SetPanCurve(GetPanCurve());
+    mChannel->SetUserVolume(volume);
+    mChannel->SetUserPitchRatio(pitchRatio);
+    mChannel->SetUserPan(pan);
+    mChannel->SetUserSurroundPan(surroundPan);
+    mChannel->SetUserLpfFreq(lpfFreq);
+    mChannel->SetRemoteFilter(remoteFilter);
+    mChannel->SetOutputLine(GetOutputLine());
+    mChannel->SetMainOutVolume(GetMainOutVolume());
+    mChannel->SetMainSend(mainSend);
+
+    for (int i = 0; i < AUX_BUS_NUM; i++) {
+        mChannel->SetFxSend(static_cast<AuxBus>(i), fxSend[i]);
+    }
+
+    for (int i = 0; i < 4; i++) {
+        mChannel->SetRemoteOutVolume(i, GetRemoteOutVolume(i));
+        mChannel->SetRemoteSend(i, remoteSend[i]);
+        mChannel->SetRemoteFxSend(i, remoteFxSend[i]);
+    }
+
+    for (int i = 0; i < mVoiceOutCount; i++) {
+        mChannel->SetVoiceOutParam(i, GetVoiceOutParam(i));
+    }
+
+    mChannel->SetLfoParam(mLfoParam);
+}
+
+
+void WsdPlayer::ChannelCallbackFunc(Channel *dropChannel,
+                                    Channel::ChannelCallbackStatus status,
+                                    u32 userData)
+{
+	SoundThread::AutoLock lock;
+
+	WsdPlayer *player = reinterpret_cast<WsdPlayer *>(userData);
+
+	NW4R_SND_WSDPLAYER_NULL_ASSERT(638, dropChannel);
+	NW4R_SND_WSDPLAYER_NULL_ASSERT(639, player);
+	NW4R_SND_WSDPLAYER_ASSERT(640, dropChannel == player->mChannel);
+
+	if (status == Channel::CALLBACK_STATUS_FINISH)
+		Channel::FreeChannel(dropChannel);
+
+	player->mChannel = NULL;
+}
+
+} // namespace detail
+} // namespace snd
+} // namespace nw4r

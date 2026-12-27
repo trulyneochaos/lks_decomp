@@ -10,7 +10,7 @@ public:
 extern "C" {
 void OSLockMutex(void*);
 void OSUnlockMutex(void*);
-void fn_80299D54(void*, int);
+void Pause__Q44nw4r3snd6detail5VoiceFb(void*, int);
 }
 
 typedef struct Node {
@@ -31,7 +31,7 @@ extern "C" void fn_80286BB4(char* self, unsigned char flag)
         if (*(unsigned char*)(cur + 0x36) != 0 &&
             flag != (*(unsigned char*)(cur + 0x35) != 0)) {
             *(unsigned char*)(cur + 0x35) = flag;
-            fn_80299D54(*(void**)(cur + 0xec), flag);
+            Pause__Q44nw4r3snd6detail5VoiceFb(*(void**)(cur + 0xec), flag);
         }
     }
     OSUnlockMutex(nw4r::snd::detail::SoundThread::GetInstance() + 0x354);

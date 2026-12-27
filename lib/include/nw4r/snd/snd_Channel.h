@@ -15,6 +15,15 @@
 #include <nw4r/ut/ut_LinkList.h>
 
 #include <nw4r/NW4RAssert.hpp>
+#include <nw4r/db_assert.h>
+
+#define NW4R_SND_CHANNEL_H_MINMAXLT_ASSERT(line, exp, min, max)                \
+    ((min) <= (exp) && (exp) < (max)                                           \
+         ? (void)0                                                             \
+         : nw4r::db::Panic("Channel.h", line,                                  \
+                           #exp " is out of bounds(%d)\n%d <= " #exp          \
+                                " < %d not satisfied.",                        \
+                           (exp), (min), (max)))
 
 namespace nw4r {
 namespace snd {
@@ -138,13 +147,16 @@ class Channel {
     void SetUserSurroundPan(f32 surroundPan) {
         mUserSurroundPan = surroundPan;
     }
-    void SetRemoteOutVolume(int channel, f32 volume) {
-        mRemoteOutVolume[channel] = volume;
+    void SetRemoteOutVolume(int remoteIndex, f32 volume) {
+        NW4R_SND_CHANNEL_H_MINMAXLT_ASSERT(186, remoteIndex, 0, 4);
+        mRemoteOutVolume[remoteIndex] = volume;
     }
     void SetRemoteSend(int remoteIndex, f32 send) {
+        NW4R_SND_CHANNEL_H_MINMAXLT_ASSERT(191, remoteIndex, 0, 4);
         mRemoteSend[remoteIndex] = send;
     }
     void SetRemoteFxSend(int remoteIndex, f32 send) {
+        NW4R_SND_CHANNEL_H_MINMAXLT_ASSERT(196, remoteIndex, 0, 4);
         mRemoteFxSend[remoteIndex] = send;
     }
     void SetUserLpfFreq(f32 lpfFreq) {

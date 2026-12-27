@@ -10,7 +10,7 @@ public:
 extern "C" {
 void OSLockMutex(void*);
 void OSUnlockMutex(void*);
-void fn_8027CDA8(void*);
+void FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(void*);
 }
 
 class Guard802849A4 {
@@ -27,6 +27,6 @@ extern "C" void fn_80287304(char* self)
     char* p;
 
     for (p = *(char**)(self + 0xf0); p; p = *(char**)(p + 0xf0))
-        fn_8027CDA8(p);
+        FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(p);
     *(int*)(self + 0xf0) = 0;
 }

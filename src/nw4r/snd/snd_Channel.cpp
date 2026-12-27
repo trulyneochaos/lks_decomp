@@ -219,7 +219,7 @@ void Start__Q44nw4r3snd6detail7ChannelFRCQ44nw4r3snd6detail8WaveInfoiUl(char *se
 // --- auto/text_8027C6C0.c
 #pragma push
 extern void fn_8029A4A4(void *p, int a);
-void fn_8027C6C0(unsigned char *p)
+void Release__Q44nw4r3snd6detail7ChannelFv(unsigned char *p)
 {
     void *q;
 

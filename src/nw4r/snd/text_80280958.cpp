@@ -29,7 +29,8 @@ extern "C" void fn_80280968(void* p) {
 void fn_80280978(void* p) {
 }
 
-void fn_8028097C(void* p) {
+// Weak SoundThread::PlayerCallback::OnUpdateVoiceSoundThread (first copy).
+void OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv(void* p) {
 }
 
 unsigned char fn_80280980(void* p) {
