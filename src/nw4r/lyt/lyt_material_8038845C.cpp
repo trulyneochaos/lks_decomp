@@ -1,8 +1,19 @@
 // lyt_material_8038845C.cpp: native C++ (nw4r::lyt::Material animation links).
-extern "C" {
-extern void* fn_80381B90(void*, void*);
-extern void* fn_80381C98(void*, const void*);
-}
+namespace nw4r {
+namespace ut {
+template <typename T, int Ofs> class LinkList;
+} // namespace ut
+namespace lyt {
+class AnimationLink;
+class AnimTransform;
+class AnimResource;
+namespace detail {
+AnimationLink* FindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, AnimTransform* pAnimTrans);
+AnimationLink* FindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, const AnimResource& animRes);
+void UnbindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, AnimTransform* pAnimTrans);
+} // namespace detail
+} // namespace lyt
+} // namespace nw4r
 
 namespace nw4r {
 namespace lyt {
@@ -44,12 +55,12 @@ public:
 
 // nw4r::lyt::Material::FindAnimationLink(nw4r::lyt::AnimTransform*)
 AnimationLink* Material::FindAnimationLink(AnimTransform* pAnimTrans) {
-    return (AnimationLink*)fn_80381B90((char*)this + 4, pAnimTrans);
+    return detail::FindAnimationLink(reinterpret_cast<ut::LinkList<AnimationLink, 0>*>((char*)this + 4), pAnimTrans);
 }
 
 // nw4r::lyt::Material::FindAnimationLink(const nw4r::lyt::AnimResource&)
 AnimationLink* Material::FindAnimationLink(const AnimResource& rAnimRes) {
-    return (AnimationLink*)fn_80381C98((char*)this + 4, &rAnimRes);
+    return detail::FindAnimationLink(reinterpret_cast<ut::LinkList<AnimationLink, 0>*>((char*)this + 4), rAnimRes);
 }
 
 // nw4r::lyt::Material::SetAnimationEnable(nw4r::lyt::AnimTransform*, bool)

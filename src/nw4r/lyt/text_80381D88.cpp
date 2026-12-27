@@ -23,7 +23,25 @@ extern Node* Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListI
 }
 
 #pragma use_lmw_stmw on
-extern "C" void fn_80381D88(List* list, unsigned int id) {
+namespace nw4r {
+namespace ut {
+template <typename T, int Ofs> class LinkList;
+} // namespace ut
+namespace lyt {
+class AnimationLink;
+class AnimTransform;
+class AnimResource;
+namespace detail {
+AnimationLink* FindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, AnimTransform* pAnimTrans);
+AnimationLink* FindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, const AnimResource& animRes);
+void UnbindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, AnimTransform* pAnimTrans);
+} // namespace detail
+} // namespace lyt
+} // namespace nw4r
+
+void nw4r::lyt::detail::UnbindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, AnimTransform* pAnimTrans) {
+    List* list = reinterpret_cast<List*>(pAnimList);
+    unsigned int id = reinterpret_cast<unsigned int>(pAnimTrans);
     Node* cur;
     Node* next;
     Node* node;

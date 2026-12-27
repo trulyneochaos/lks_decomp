@@ -1,7 +1,7 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 274,
- "objects": 223,
+ "sources": 275,
+ "objects": 224,
  "units": [
   {
    "unit": "MSL_C/FILE_POS.c",
@@ -13449,6 +13449,25 @@
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "nw4r/lyt/lyt_pane.cpp",
+   "repo_url": "https://github.com/ACreTeam/cf-decomp",
+   "commit": "ecef279ab1d55d74c40b0ad86c0964951495a9ca",
+   "ref_source": "src/lib/nw4r/lyt/lyt_pane.cpp",
+   "ref_version": "RUUE01_01",
+   "ref_build": "cf-decomp-RUUE01_01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/nw4r/lyt/lyt_pane.cpp",
+    "lib/include/nw4r/lyt/lyt_pane.h",
+    "lib/include/nw4r/lyt/lyt_animation.h"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%",
+   "note": "rebuilt for the assert-enabled retail NW4R: retail lyt_pane.cpp assert lines/messages and the FindPaneByName debug report"
   }
  ],
  "header_repositories": {

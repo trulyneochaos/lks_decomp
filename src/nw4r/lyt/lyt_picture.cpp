@@ -4,7 +4,7 @@ extern "C" {
 extern void MEMFreeToAllocator(void* a, void* b);
 extern void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void* p);
 extern void __destroy_arr(void* p, void* dtor, int a, int b);
-extern void dtor_80388700(void* p, int flag);
+extern void __dt__Q34nw4r3lyt4PaneFv(void* p, int flag);
 extern void __dl__FPv(void* p);
 extern int lbl_804B1970[];
 extern int mspAllocator__Q34nw4r3lyt6Layout[];
@@ -29,7 +29,7 @@ extern "C" void* fn_803899B0(void* self, int flag) {
         }
         Free__Q44nw4r3lyt6detail11TexCoordAryFv((char*)self + 0xe8);
         __destroy_arr((char*)self + 0xd8, (void*)__dt__Q34nw4r2ut5ColorFv, 4, 4);
-        dtor_80388700(self, 0);
+        __dt__Q34nw4r3lyt4PaneFv(self, 0);
         if (flag > 0) {
             __dl__FPv(self);
         }
@@ -163,7 +163,7 @@ typedef struct {
 extern "C" {
 void SetVertexFormat__Q34nw4r3lyt6detailFbUc(bool a, u8 b);
 void* IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(void* a, u8 b);
-void fn_80389654(Vec2* out, void* self);
+void GetVtxPos__Q34nw4r3lyt4PaneCFv(Vec2* out, void* self);
 void fn_80383230(Vec2* out, Vec2* a, u8 b, Vec2 (*c)[4], Color* d, u8 e);
 void DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPCQ34nw4r3lyt8TexCoordPCQ34nw4r2ut5ColorUc(Vec2* base, Size* size, unsigned char num, Vec2 (*pCoords)[4], Color* pColors, unsigned char alpha);
 extern int typeInfo__Q34nw4r3lyt7Picture;
@@ -196,7 +196,7 @@ void Picture::DrawSelf(const DrawInfo& rInfo) {
     bModulate = (int)IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(self->mVtxColors, pane->mGlbAlpha);
     ((void (*)(void*, Color*, int))(*(void***)pane->mpMaterial)[3])(pane->mpMaterial, self->mVtxColors, bModulate);
     SetVertexFormat__Q34nw4r3lyt6detailFbUc(bModulate, self->mTexCoordNum);
-    fn_80389654(&base, self);
+    GetVtxPos__Q34nw4r3lyt4PaneCFv(&base, self);
     pColors = bModulate ? self->mVtxColors : 0;
     coords = (Vec2 (*)[4])self->mTexCoordAry.mpData;
     fn_80383230(&base, &self->mPos, self->mTexCoordNum, coords, pColors, pane->mGlbAlpha);

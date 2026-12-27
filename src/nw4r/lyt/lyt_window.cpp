@@ -16,16 +16,16 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern char lbl_804B20F4[];
 extern void MEMFreeToAllocator(void*, void*);
 extern void Free__Q44nw4r3lyt6detail11TexCoordAryFv(void*);
-extern void dtor_80388700(void*, int);
-extern void* fn_80382680(char*, const void*);
+extern void __dt__Q34nw4r3lyt4PaneFv(void*, int);
+extern void* EqualsMaterialName__Q34nw4r3lyt6detailFPCcPCc(char*, const void*);
 extern char lbl_8049376C[];
 extern char lbl_804B1A78[];
 extern char lbl_804B1A40[];
 extern char lbl_804B1A34[];
 extern char lbl_804B19FC[];
 extern void fn_8039113C(V4* out, int unused, int type, int* p);
-extern long long fn_80389654(void*);
-extern void fn_80389084(char*);
+extern long long GetVtxPos__Q34nw4r3lyt4PaneCFv(void*);
+extern void AnimateSelf__Q34nw4r3lyt4PaneFUl(char*);
 extern void UnbindAnimationSelf__Q34nw4r3lyt4PaneFPQ34nw4r3lyt13AnimTransform(void*, void*);
 }
 
@@ -135,7 +135,7 @@ extern "C" char* fn_8038EC98(char* p, int flag) {
         Free__Q44nw4r3lyt6detail11TexCoordAryFv(p + 0xf8);
         if (p + 0xe8)
             __destroy_arr(p + 0xe8, __dt__Q34nw4r2ut5ColorFv, 4, 4);
-        dtor_80388700(p, 0);
+        __dt__Q34nw4r3lyt4PaneFv(p, 0);
         if (flag > 0)
             __dl__FPv(p);
     }
@@ -145,12 +145,12 @@ extern "C" char* fn_8038EC98(char* p, int flag) {
 extern "C" void* fn_8038EDD4(char* p, const void* key, int recurse) {
     int i, off;
     if (*(void**)(p + 0x28) != 0) {
-        if (fn_80382680((char*)*(void**)(p + 0x28) + 0x44, key) != 0)
+        if (EqualsMaterialName__Q34nw4r3lyt6detailFPCcPCc((char*)*(void**)(p + 0x28) + 0x44, key) != 0)
             return *(void**)(p + 0x28);
     }
     for (i = 0, off = 0; i < *(unsigned char*)(p + 0x104); i++, off += 8) {
         void* obj = *(void**)(*(char**)(p + 0x100) + off + 4);
-        if (fn_80382680((char*)obj + 0x44, key) != 0)
+        if (EqualsMaterialName__Q34nw4r3lyt6detailFPCcPCc((char*)obj + 0x44, key) != 0)
             return *(void**)(*(char**)(p + 0x100) + i * 8 + 4);
     }
     if (recurse != 0) {
@@ -256,7 +256,7 @@ extern "C" void fn_8038F0DC(unsigned char* self) {
     ((Window*)self)->slot28();
     ((void (*)(void*, int, int, int*))fn_8039113C)(&tmp, (int)self, self[0x104], *(int**)(self + 0x100));
     rect = tmp;
-    long long result = fn_80389654(self);
+    long long result = GetVtxPos__Q34nw4r3lyt4PaneCFv(self);
     ((unsigned*)&pos)[0] = result >> 32;
     ((unsigned*)&pos)[1] = result;
     ((volatile unsigned*)&value)[0] = result >> 32;
@@ -280,7 +280,7 @@ namespace lyt {
 
 // nw4r::lyt::Window::AnimateSelf(unsigned long)
 void Window::AnimateSelf(unsigned long f) {
-    fn_80389084((char*)this);
+    AnimateSelf__Q34nw4r3lyt4PaneFUl((char*)this);
     if (((char*)this)[0xbb] & 1 || (!(f & 1))) {
         int off;
         int i;

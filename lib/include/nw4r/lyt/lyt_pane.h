@@ -35,8 +35,8 @@ namespace detail {
  ******************************************************************************/
 class PaneBase {
 public:
-    PaneBase();
-    virtual ~PaneBase(); // at 0x8
+    PaneBase() {}
+    virtual ~PaneBase() {} // at 0x8
 
 public:
     NW4R_UT_LINKLIST_NODE_DECL(); // at 0x4
@@ -123,6 +123,8 @@ public:
     virtual void LoadMtx(const DrawInfo& rInfo); // at 0x70
 
     void AppendChild(Pane* pChild);
+    void PrependChild(Pane* pChild);
+    void InsertChild(Pane* pNext, Pane* pChild);
     void RemoveChild(Pane* pChild);
 
     ut::Rect GetPaneRect() const;

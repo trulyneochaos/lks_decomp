@@ -179,6 +179,11 @@ namespace detail {
 
 
 
+AnimationLink* FindAnimationLink(AnimationLinkList* pAnimList,
+                                 AnimTransform* pAnimTrans);
+AnimationLink* FindAnimationLink(AnimationLinkList* pAnimList,
+                                 const AnimResource& animRes);
+
 void UnbindAnimationLink(AnimationLinkList* pAnimList,
                          AnimTransform* pAnimTrans);
 

@@ -80,7 +80,7 @@ typedef struct {
 } UnkStruct;
 
 extern "C" {
-extern int fn_80382680(void*);
+extern int EqualsMaterialName__Q34nw4r3lyt6detailFPCcPCc(void*);
 extern void fn_803883E4(void*, void*);
 }
 
@@ -94,7 +94,7 @@ extern "C" void fn_803809FC(UnkStruct* a, UnkStruct* b, unsigned char c) {
         if (q2->field_15 != 1) {
             continue;
         }
-        if (fn_80382680((char*)b + 0x44) == 0) {
+        if (EqualsMaterialName__Q34nw4r3lyt6detailFPCcPCc((char*)b + 0x44) == 0) {
             continue;
         }
         if (node == 0) {

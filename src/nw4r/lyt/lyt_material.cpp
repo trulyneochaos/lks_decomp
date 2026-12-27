@@ -18,7 +18,6 @@ extern void __dl__FPv(void*);
 extern char lbl_80492BFC[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern float lbl_8055ED78;
-extern void fn_80381D88(void*);
 }
 
 class DispatchObject {
@@ -29,6 +28,22 @@ public:
     virtual void slot14(int);
     virtual void slot18(void*, int);
 };
+
+namespace nw4r {
+namespace ut {
+template <typename T, int Ofs> class LinkList;
+} // namespace ut
+namespace lyt {
+class AnimationLink;
+class AnimTransform;
+class AnimResource;
+namespace detail {
+AnimationLink* FindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, AnimTransform* pAnimTrans);
+AnimationLink* FindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, const AnimResource& animRes);
+void UnbindAnimationLink(ut::LinkList<AnimationLink, 0>* pAnimList, AnimTransform* pAnimTrans);
+} // namespace detail
+} // namespace lyt
+} // namespace nw4r
 
 namespace nw4r {
 namespace lyt {
@@ -153,7 +168,7 @@ void Material::BindAnimation(AnimTransform* pAnimTrans) {
 
 // nw4r::lyt::Material::UnbindAnimation(nw4r::lyt::AnimTransform*)
 void Material::UnbindAnimation(AnimTransform* pAnimTrans) {
-    fn_80381D88((char*)this + 4);
+    detail::UnbindAnimationLink(reinterpret_cast<ut::LinkList<AnimationLink, 0>*>((char*)this + 4), pAnimTrans);
 }
 
 // nw4r::lyt::Material::UnbindAllAnimation()
