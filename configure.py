@@ -14707,7 +14707,7 @@ config.libs = [
             Object(Matching, "homebuttonLib/nw4hbm/ut/ut_CharWriter.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),
             Object(Matching, "nw4r/ut/ut_list.cpp"),
             Object(Matching, "homebuttonLib/nw4hbm/ut/ut_ResFont.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),
-            Object(NonMatching, "homebuttonLib/nw4hbm/ut/ut_ResFontBase.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),
+            Object(Matching, "homebuttonLib/nw4hbm/ut/ut_ResFontBase.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),
             Object(Matching, "homebuttonLib/nw4hbm/ut/ut_TagProcessorBase.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),
             Object(Matching, "homebuttonLib/nw4hbm/ut/ut_TextWriterBase.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),
             Object(Matching, "homebuttonLib/sound/mix.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_3),

@@ -148,7 +148,7 @@ FontEncoding ResFontBase::GetEncoding() const {
     return static_cast<FontEncoding>(mFontInfo->encoding);
 }
 
-u16 ResFontBase::GetGlyphIndex(u16 c) const {
+inline u16 ResFontBase::GetGlyphIndex(u16 c) const {
     NW4HBMAssertPointerValid_Line(this, 482);
     NW4HBMAssertPointerValid_Line(mFontInfo, 483);
     u16 index = FindGlyphIndex(c);
@@ -156,7 +156,7 @@ u16 ResFontBase::GetGlyphIndex(u16 c) const {
     return index != GLYPH_INDEX_NOT_FOUND ? index : mFontInfo->alterCharIndex;
 }
 
-u16 ResFontBase::FindGlyphIndex(u16 c) const {
+inline u16 ResFontBase::FindGlyphIndex(u16 c) const {
     NW4HBMAssertPointerValid_Line(this, 502);
     NW4HBMAssertPointerValid_Line(mFontInfo, 503);
     FontCodeMap* pMap;
@@ -215,7 +215,7 @@ u16 ResFontBase::FindGlyphIndex(const FontCodeMap* pMap, u16 c) const {
     return index;
 }
 
-const CharWidths& ResFontBase::GetCharWidthsFromIndex(u16 index) const {
+inline const CharWidths& ResFontBase::GetCharWidthsFromIndex(u16 index) const {
 
     const FontWidth* pWidth;
 
@@ -230,7 +230,7 @@ const CharWidths& ResFontBase::GetCharWidthsFromIndex(u16 index) const {
     return mFontInfo->defaultWidth;
 }
 
-const CharWidths& ResFontBase::GetCharWidthsFromIndex(const FontWidth* pWidth, u16 index) const {
+inline const CharWidths& ResFontBase::GetCharWidthsFromIndex(const FontWidth* pWidth, u16 index) const {
     NW4HBMAssertPointerValid_Line(pWidth, 651);
     return pWidth->widthTable[index - pWidth->indexBegin];
 }
