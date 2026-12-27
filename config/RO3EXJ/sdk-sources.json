@@ -1,7 +1,7 @@
 {
  "stamp": "a810684ff5aeab9418169a0b54460a0d8a9e5a28",
- "sources": 273,
- "objects": 222,
+ "sources": 274,
+ "objects": 223,
  "units": [
   {
    "unit": "MSL_C/FILE_POS.c",
@@ -13428,6 +13428,24 @@
     "lib/include/revolution/DVD/dvd_broadway.h",
     "lib/include/stdbool.h",
     "lib/include/private/ios/types.h"
+   ],
+   "status": "Matching",
+   "objdiff": "code and data 100%"
+  },
+  {
+   "unit": "RVL_SDK/bte/uusb_ppc.c",
+   "repo_url": "https://github.com/SMGCommunity/Petari",
+   "commit": "84776bd22b65e31280525f4bcbf3331662d20e68",
+   "ref_source": "src/RVL_SDK/bte/uusb_ppc.c",
+   "ref_version": "RMGK01",
+   "ref_build": "Petari-RMGK01",
+   "license": "CC0-1.0",
+   "mw_version": "GC/3.0a5.2",
+   "retail_banner": null,
+   "files": [
+    "src/RVL_SDK/bte/uusb_ppc.c",
+    "lib/include/revolution/BTE/rvl/uusb_ppc.h",
+    "lib/include/revolution/OS/OSContext.h"
    ],
    "status": "Matching",
    "objdiff": "code and data 100%"

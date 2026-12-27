@@ -54194,6 +54194,9 @@ RVL_SDK/bte/hcisu_h2.c:
 
 RVL_SDK/bte/uusb_ppc.c:
 	.text       start:0x803EA1F0 end:0x803EADF4
+	.bss        start:0x80540EC0 end:0x80542F20
+	.sdata      start:0x805573D8 end:0x805573E8
+	.sbss       start:0x80558360 end:0x80558378
 
 RVL_SDK/bte/bte_hcisu.c:
 	.text       start:0x803EADF4 end:0x803EAEAC

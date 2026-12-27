@@ -32,17 +32,28 @@ typedef struct UUSBReg {
 
 typedef void (*UUSBCallback)(u8 event, s8 status);
 
+typedef enum {
+    UUSB_OP_NONE,
+} UUSBIoctlOp;
+
 // Not zero while the start of the stack has to wait for the USB transport
-extern int wait4hci;
+extern volatile u32 wait4hci;
 
 u32 __ntd_get_allocated_mem_size(void);
+
+void uusb_set_trace_state(u8 state);
+u8 uusb_get_trace_state(void);
 
 void UUSB_Register(UUSBReg* reg);
 void UUSB_Open(UUSBReg* reg, UUSBCallback callback);
 u16 UUSB_Read(u8 endpoint, u8* data, u16 length);
+void UUSB_ReadBuf(void);
+int UUSB_WriteBuf(void);
 u16 UUSB_Write(u8 endpoint, u8* data, u16 length, void* msg);
+void UUSB_Ioctl(UUSBIoctlOp op, void* data);
 void UUSB_Close(void);
 void UUSB_Unregister(void);
+int UUSB_Feature(void);
 
 #ifdef __cplusplus
 }

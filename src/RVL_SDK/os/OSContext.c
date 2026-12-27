@@ -381,20 +381,20 @@ asm void OSSwitchFiber(register void* func, register void* stack) {
     // clang-format on
 }
 
-asm void OSSwitchFiberEx(u32 r3, u32 r4, u32 r5, u32 r6, register void* func,
-                         register void* stack) {
+asm int OSSwitchFiberEx(u32 arg0, u32 arg1, u32 arg2, u32 arg3, register u32 pc,
+                        register u32 newsp) {
     // clang-format off
     nofralloc
 
     mflr r0
     // Back chain
     mr r9, r1
-    stwu r9, -8(stack)
+    stwu r9, -8(newsp)
     // LR save
-    mr r1, stack
+    mr r1, newsp
     stw r0, 4(r9)
     // Call function (args in r3-r6)
-    mtlr func
+    mtlr pc
     blrl
 
     // Switch back

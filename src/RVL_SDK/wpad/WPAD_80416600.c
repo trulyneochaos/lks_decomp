@@ -2677,7 +2677,7 @@ int IUSB_OpenLib(void);
 #pragma global_optimizer reset
 int IUSB_CloseLib(void);
 
-void IUSB_WriteIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
+void IUSB_ReadIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
 
 #pragma push
 #pragma optimize_for_size on

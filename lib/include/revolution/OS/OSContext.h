@@ -398,7 +398,7 @@ BOOL OSSaveContext(OSContext* ctx);
 void OSLoadContext(OSContext* ctx);
 void* OSGetStackPointer(void);
 void OSSwitchFiber(void* func, void* stack);
-void OSSwitchFiberEx(u32 r3, u32 r4, u32 r5, u32 r6, void* func, void* stack);
+int OSSwitchFiberEx(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 pc, u32 newsp);
 void OSClearContext(OSContext* ctx);
 void OSInitContext(OSContext* ctx, void* _srr0, void* stack);
 void OSDumpContext(const OSContext* ctx);

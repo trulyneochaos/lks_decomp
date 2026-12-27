@@ -1435,6 +1435,30 @@ def MatchingFor(*versions):
 config.warn_missing_config = True
 config.warn_missing_source = False
 # BEGIN tuimport: compiler flags of imported reference objects (tools/libmatch/tuimport.py)
+cflags_ref_petari_13 = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-O4,p",
+    "-inline auto,level=3",
+    "-pragma 'cats off'",
+    "-pragma 'warn_notinlined off'",
+    "-maxerrors 1",
+    "-nosyspath",
+    "-RTTI off",
+    "-str reuse",
+    "-enc SJIS",
+    "-ipa file",
+    "-sdata 8",
+    "-sdata2 8",
+    "-DREVOLUTION",
+    "-lang=c",
+    "-ir lib/include/revolution/BTE",
+    "-i lib/include",
+]
 cflags_ref_pik1wii_0 = [
     "-nodefaults",
     "-proc gekko",
@@ -14655,7 +14679,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/sc/scsystem.c"),
             Object(Matching, "RVL_SDK/sc/scapi_prdinfo.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),
             Object(Matching, "RVL_SDK/bte/hcisu_h2.c", mw_version="GC/3.0a5", cflags=cflags_ref_wii_sports_decompilation_4, align_symbols=True),
-            Object(NonMatching, "RVL_SDK/bte/uusb_ppc.c"),
+            Object(Matching, "RVL_SDK/bte/uusb_ppc.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_petari_13, align_symbols=True),
             Object(Matching, "RVL_SDK/bte/bte_logmsg.c", mw_version="GC/3.0a5", cflags=cflags_ref_wii_sports_decompilation_4, align_symbols=True),
             Object(Matching, "RVL_SDK/bte/bte_main.c", mw_version="GC/3.0a5", cflags=cflags_ref_wii_sports_decompilation_4, align_symbols=True),
             Object(Matching, "RVL_SDK/bte/btu_task1.c", mw_version="GC/3.0a5", cflags=cflags_ref_wii_sports_decompilation_4, align_symbols=True),
