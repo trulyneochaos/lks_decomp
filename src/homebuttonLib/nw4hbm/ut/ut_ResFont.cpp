@@ -86,17 +86,6 @@ bool ResFont::SetResource(void* brfnt) {
 }
 
 
-void* ResFont::RemoveResource() {
-    void* resource = RemoveResourceBuffer();
-
-    if (!resource) {
-        OSReport("ResFont::RemoveResource(): Res font is not loaded.\n");
-        return NULL;
-    }
-
-    return resource;
-}
-
 FontInformation* ResFont::Rebuild(BinaryFileHeader* fileHeader) {
     BinaryBlockHeader* blockHeader;
     FontInformation* info;
