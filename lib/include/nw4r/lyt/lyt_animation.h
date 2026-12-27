@@ -64,8 +64,9 @@ public:
         u16 animNum
     ) = 0;                                              // at 0x10
 
-    virtual void Bind(Pane* pPane, bool bRecursive) = 0;                        // at 0x14
-    virtual void Bind(Material* pMaterial) = 0; // at 0x18
+    virtual void Bind(Pane* pPane, bool bRecursive,
+                      bool bDisable) = 0;                        // at 0x14
+    virtual void Bind(Material* pMaterial, bool bDisable) = 0; // at 0x18
 
     virtual void Animate(ulong idx, Pane* pPane) = 0;         // at 0x1C
     virtual void Animate(ulong idx, Material* pMaterial) = 0; // at 0x20
@@ -149,14 +150,16 @@ public:
                              ResourceAccessor* pResAccessor,
                              u16 animNum); // at 0x10
 
-    virtual void Bind(Pane* pPane, bool bRecursive);                        // at 0x14
-    virtual void Bind(Material* pMaterial); // at 0x18
+    virtual void Bind(Pane* pPane, bool bRecursive,
+                      bool bDisable);                        // at 0x14
+    virtual void Bind(Material* pMaterial, bool bDisable); // at 0x18
 
     virtual void Animate(ulong idx, Pane* pPane);         // at 0x1C
     virtual void Animate(ulong idx, Material* pMaterial); // at 0x20
 
     template <typename T>
-    AnimationLink* Bind(T* pTarget, AnimationLink* pAnimLink, u16 idx);
+    AnimationLink* Bind(T* pTarget, AnimationLink* pAnimLink, u16 idx,
+                        bool bDisable);
 
 protected:
     AnimationLink* FindUnbindLink(AnimationLink* pLink) const;

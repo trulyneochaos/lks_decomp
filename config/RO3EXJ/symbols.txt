@@ -35556,8 +35556,8 @@ SetResource__Q34nw4r3lyt18AnimTransformBasicFPCQ44nw4r3lyt3res14AnimationBlockPQ
 SetResource__Q34nw4r3lyt18AnimTransformBasicFPCQ44nw4r3lyt3res14AnimationBlockPQ34nw4r3lyt16ResourceAccessorUs = .text:0x803804F4; // type:function size:0x194
 fn_80380688 = .text:0x80380688; // type:function size:0xCC
 fn_80380754 = .text:0x80380754; // type:function size:0xBC
-Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt4Paneb = .text:0x80380810; // type:function size:0x1EC
-Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt8Material = .text:0x803809FC; // type:function size:0x124
+Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt4Panebb = .text:0x80380810; // type:function size:0x1EC
+Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt8Materialb = .text:0x803809FC; // type:function size:0x124
 Animate__Q34nw4r3lyt18AnimTransformBasicFUlPQ34nw4r3lyt4Pane = .text:0x80380B20; // type:function size:0x2E4
 Animate__Q34nw4r3lyt18AnimTransformBasicFUlPQ34nw4r3lyt8Material = .text:0x80380E04; // type:function size:0x4F8
 fn_803812FC = .text:0x803812FC; // type:function size:0x18
