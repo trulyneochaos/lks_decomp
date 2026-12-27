@@ -23,7 +23,7 @@ extern void *dtor_801B6E84(void *self, int deleting);
 extern unsigned long fn_800AEE70(void);
 extern void *fn_800B3FB8(char *self, int id);
 extern void fn_80391814(void *, void *, int, int, int);
-extern void dtor_8004B794(void);
+extern void __dt__Q34nw4r3snd11SoundHandleFv(void);
 void fn_801B79F0(char *self, char *a)
 {
     char buf[0x140];
@@ -41,7 +41,7 @@ void fn_801B79F0(char *self, char *a)
         fn_802C5318(buf, (float *)(buf2 + 0x50));
         fn_802C5308(buf, *(short *)(a + 0xa), self);
         fn_802C4BBC(buf, 3);
-        __destroy_arr(buf2 + 0x9c, (void *)dtor_8004B794, 4, 1);
+        __destroy_arr(buf2 + 0x9c, (void *)__dt__Q34nw4r3snd11SoundHandleFv, 4, 1);
         dtor_801B6E84(buf2 + 8, 0);
     } else {
         o = fn_800B3FB8((char *)fn_800AEE70(), *(short *)(a + 8));
@@ -51,7 +51,7 @@ void fn_801B79F0(char *self, char *a)
             fn_802C3EE0(sp0);
             fn_802C5308(sp0, *(short *)(a + 0xa), self);
             fn_802C4BBC(sp0, 3);
-            __destroy_arr(buf, (void *)dtor_8004B794, 4, 1);
+            __destroy_arr(buf, (void *)__dt__Q34nw4r3snd11SoundHandleFv, 4, 1);
             dtor_801B6E84(buf + 4, 0);
         }
     }

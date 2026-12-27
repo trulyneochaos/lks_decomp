@@ -10,7 +10,7 @@ typedef struct {
 extern const Names lbl_80475E00;
 int sprintf(char *, const char *, ...);
 void OSReport(const char *, ...);
-void dtor_8004B794(void);
+void __dt__Q34nw4r3snd11SoundHandleFv(void);
 void __destroy_arr(void *p, void (*f)(void), int a, int b);
 void dtor_801B6E84(void *p, int f);
 int fn_800AEE70(void);
@@ -73,7 +73,7 @@ int fn_80220D7C(char *self)
     fn_802C52B4(buf, (short)v, self2);
     fn_802C53A8(buf);
     fn_802C4BBC(buf, 3);
-    __destroy_arr(buf + 0xfc, dtor_8004B794, 4, 1);
+    __destroy_arr(buf + 0xfc, __dt__Q34nw4r3snd11SoundHandleFv, 4, 1);
     dtor_801B6E84(buf + 0x70, 0);
     return one;
 }

@@ -3,7 +3,7 @@
 
 void __dl__FPv(void *);
 void DetachSound__Q34nw4r3snd15StrmSoundHandleFv(int *p);
-int *__dt__Q34nw4r3snd11SoundHandleFv(int *p, int f) {
+int *__dt__Q34nw4r3snd15StrmSoundHandleFv(int *p, int f) {
     if (p != 0) {
         DetachSound__Q34nw4r3snd15StrmSoundHandleFv(p);
         if (f > 0) __dl__FPv(p);

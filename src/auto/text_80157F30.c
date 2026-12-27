@@ -6,11 +6,11 @@
 void __dl__FPv(void *);
 void __destroy_arr(void *, void *, int, int);
 void dtor_801B6E84(void *, int);
-void dtor_8004B794(void);
+void __dt__Q34nw4r3snd11SoundHandleFv(void);
 void *dtor_80157F30(void *p, int f)
 {
     if (p != 0) {
-        __destroy_arr((char *)p + 0x8c, dtor_8004B794, 4, 1);
+        __destroy_arr((char *)p + 0x8c, __dt__Q34nw4r3snd11SoundHandleFv, 4, 1);
         dtor_801B6E84(p, 0);
         if (f > 0) __dl__FPv(p);
     }

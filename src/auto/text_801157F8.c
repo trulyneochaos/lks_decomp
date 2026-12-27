@@ -20,7 +20,7 @@ extern void fn_802C5300(void *, short, char *);
 extern float lbl_8055A29C;
 extern void fn_802C5340(void *, float, float, float);
 extern void fn_802C4BBC(void *, int);
-extern void dtor_8004B794(void);
+extern void __dt__Q34nw4r3snd11SoundHandleFv(void);
 extern void __destroy_arr(void *, void *, int, int);
 extern void dtor_801B6E84(void *, int);
 extern void fn_800ECBAC(void *, int);
@@ -93,7 +93,7 @@ void fn_801157F8(char *self)
             fn_802C4BBC(&ctx.name, 1);
         }
     }
-    __destroy_arr(&ctx.name, dtor_8004B794, 4, 1);
+    __destroy_arr(&ctx.name, __dt__Q34nw4r3snd11SoundHandleFv, 4, 1);
     dtor_801B6E84(&ctx, 0);
     fn_800ECBAC(self + 0xc, 1);
 }

@@ -767,7 +767,7 @@ void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027B2C0(void *, float);
 void fn_8027B638(void *, int);
 void fn_8027B674(void *, int);
-void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void *, int);
+void SetPanCurve__Q44nw4r3snd6detail10BasicSoundFQ44nw4r3snd6detail8PanCurve(void *, int);
 extern char lbl_8047D2B8[];
 #pragma pop
 
@@ -780,7 +780,7 @@ int Prepare__Q44nw4r3snd6detail9WaveSoundFPCvlQ54nw4r3snd6detail9WsdPlayer15Star
 void fn_8027B2C0(void *, float);
 void fn_8027B638(void *, int);
 void fn_8027B674(void *, int);
-void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void *, int);
+void SetPanCurve__Q44nw4r3snd6detail10BasicSoundFQ44nw4r3snd6detail8PanCurve(void *, int);
 void SetChannelPriority__Q44nw4r3snd6detail9WaveSoundFi(void *, int);
 void SetReleasePriorityFix__Q44nw4r3snd6detail9WaveSoundFb(char *, unsigned char);
 
@@ -827,7 +827,7 @@ int fn_8028FB44(char *self, char *sound, int fileId, int *a, char **fileStream, 
     fn_8027B2C0(sound, (float)a[4] / 127.0f);
     fn_8027B638(sound, a[6]);
     fn_8027B674(sound, a[5]);
-    SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(sound, a[7]);
+    SetPanCurve__Q44nw4r3snd6detail10BasicSoundFQ44nw4r3snd6detail8PanCurve(sound, a[7]);
     SetChannelPriority__Q44nw4r3snd6detail9WaveSoundFi(sound, a[1]);
     SetReleasePriorityFix__Q44nw4r3snd6detail9WaveSoundFb(sound, *(unsigned char *)(a + 2));
     return 0;

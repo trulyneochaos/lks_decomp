@@ -9,7 +9,7 @@ extern char lbl_8047DB38[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern int fn_8027B848(int);
 extern void fn_8027B864(int);
-void fn_802902A4(int *p, int v)
+void detail_AttachSoundAsTempHandle__Q34nw4r3snd11SoundHandleFPQ44nw4r3snd6detail10BasicSound(int *p, int v)
 {
     if (v == 0) Panic__Q24nw4r2dbFPCciPCce(lbl_8047DB38, 0x3b, lbl_8047DB38 + 0x14);
     *p = v;

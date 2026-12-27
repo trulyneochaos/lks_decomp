@@ -1,11 +1,30 @@
-#include <nw4r/snd.h>
+#include <nw4r/snd/snd_Sound3DActor.h>
 
-// FE10: the newer NW4R Sound3DActor (reference zeldaret/ss).
-
-extern "C" void SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(void*, int);
+#include <nw4r/snd/snd_BasicSound.h>
+#include <nw4r/snd/snd_ExternalSoundPlayer.h>
+#include <nw4r/snd/snd_Sound3DManager.h>
+#include <nw4r/snd/snd_SoundArchive.h>
+#include <nw4r/snd/snd_SoundArchivePlayer.h>
+#include <nw4r/snd/snd_SoundHandle.h>
+#include <nw4r/snd/snd_SoundStartable.h>
+#include <nw4r/snd/snd_global.h>
 
 namespace nw4r {
 namespace snd {
+
+Sound3DActor::Sound3DActor(SoundArchivePlayer& rPlayer,
+                           Sound3DManager& rManager)
+    : SoundActor(rPlayer),
+      m3DManager(rManager),
+      mSoundArchivePlayer(&rPlayer),
+      mUserParam(0),
+      mPosition(0.0f, 0.0f, 0.0f),
+      mVelocity(0.0f, 0.0f, 0.0f),
+      mSkipVelocityUpdate(true) {}
+
+Sound3DActor::~Sound3DActor() {
+    ForEachSound(ClearUpdateCallback, false);
+}
 
 SoundStartable::StartResult
 Sound3DActor::SetupSound(SoundHandle* pHandle, u32 id,
@@ -41,8 +60,7 @@ Sound3DActor::SetupSound(SoundHandle* pHandle, u32 id,
         pHandle, id, pStartInfo, &info, pArg);
 
     if (pHandle->detail_GetAttachedSound() != NULL) {
-        SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd7PanMode(
-            pHandle->detail_GetAttachedSound(), 3);
+        pHandle->detail_GetAttachedSound()->SetPanCurve(detail::PAN_CURVE_SINCOS);
     }
 
     return result;
@@ -55,6 +73,25 @@ void Sound3DActor::SetPosition(const math::VEC3& rPosition) {
 
     mPosition = rPosition;
     mSkipVelocityUpdate = false;
+}
+
+void Sound3DActor::ResetPosition() {
+    mSkipVelocityUpdate = true;
+    mPosition = mVelocity = math::VEC3(0.0f, 0.0f, 0.0f);
+}
+
+void Sound3DActor::detail_Update(void* pArg, const detail::BasicSound* pSound) {
+    Sound3DParam* pParam = static_cast<Sound3DParam*>(pArg);
+
+    pParam->position = mPosition;
+    pParam->velocity = mVelocity;
+    pParam->userParam = mUserParam;
+}
+
+void Sound3DActor::ClearUpdateCallback(SoundHandle& rHandle) {
+    if (rHandle.IsAttachedSound()) {
+        rHandle.detail_GetAttachedSound()->ClearAmbientArgUpdateCallback();
+    }
 }
 
 } // namespace snd

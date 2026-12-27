@@ -5,14 +5,14 @@
 void __dl__FPv(void *);
 void __destroy_arr(void *, void *, int, int);
 void dtor_801B6E84(void *, int);
-void dtor_8004B794(void);
+void __dt__Q34nw4r3snd11SoundHandleFv(void);
 
 void *dtor_8014B01C(char *p, int f)
 {
     if (p != 0) {
         if (p + 0x50 != 0) {
             if (p + 0x50 != 0) {
-                __destroy_arr(p + 0xdc, dtor_8004B794, 4, 1);
+                __destroy_arr(p + 0xdc, __dt__Q34nw4r3snd11SoundHandleFv, 4, 1);
                 dtor_801B6E84(p + 0x50, 0);
             }
         }

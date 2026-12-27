@@ -41820,21 +41820,14 @@ nw4r/snd/text_80287704.cpp:
 	extabindex  start:0x80042E94 end:0x80042EA0
 	.text       start:0x80287704 end:0x80287BD8
 
-nw4r/snd/snd_Sound3DActor_80287BD8.cpp:
-	extab       start:0x80022B2C end:0x80022B4C
-	extabindex  start:0x80042EA0 end:0x80042EB8
-	.text       start:0x80287BD8 end:0x80287D7C
-
 nw4r/snd/snd_Sound3DActor.cpp:
-	extab       start:0x80022B4C end:0x80022B54
-	extabindex  start:0x80042EB8 end:0x80042EC4
-	.text       start:0x80287D7C end:0x80287F44
-	.rodata     start:0x8047C8A8 end:0x8047C8C0
-
-nw4r/snd/snd_Sound3DActor_80287F44.cpp:
-	extab       start:0x80022B54 end:0x80022B5C
-	extabindex  start:0x80042EC4 end:0x80042ED0
-	.text       start:0x80287F44 end:0x80287FCC
+	extab       start:0x80022B2C end:0x80022B5C
+	extabindex  start:0x80042EA0 end:0x80042ED0
+	.text       start:0x80287BD8 end:0x80287FCC
+	.rodata     start:0x8047C8A8 end:0x8047C948
+	.data       start:0x804A9910 end:0x804A9968
+	.sdata      start:0x80556468 end:0x80556488
+	.sdata2     start:0x8055D040 end:0x8055D048
 
 nw4r/snd/text_80287FCC.cpp:
 	extab       start:0x80022B5C end:0x80022B8C

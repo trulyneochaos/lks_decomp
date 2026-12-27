@@ -36,6 +36,7 @@ public:
     }
 
     void SetPosition(const math::VEC3& rPosition);
+    void ResetPosition();
 
     void SetUserParam(u32 param) {
         mUserParam = param;

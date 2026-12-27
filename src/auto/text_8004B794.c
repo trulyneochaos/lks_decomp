@@ -6,7 +6,7 @@ void __dl__FPv(void* p);
 #pragma push
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-void* dtor_8004B794(void* self, int flag) {
+void* __dt__Q34nw4r3snd11SoundHandleFv(void* self, int flag) {
     if (self != 0) {
         DetachSound__Q34nw4r3snd11SoundHandleFv(self);
         if (flag > 0) {
