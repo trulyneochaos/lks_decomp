@@ -103,11 +103,15 @@ public:
 
     f32 CalcLineWidth(const T* pStr, int len);
     f32 CalcStringWidth(const T* pStr, int len) const;
+    f32 CalcStringHeight(const T* pStr, int len) const;
+    void CalcFormatStringRect(Rect* pRect, const T* pFormat, ...) const;
     void CalcStringRect(Rect* pRect, const T* pStr, int len) const;
+    void CalcVStringRect(Rect* pRect, const T* pFormat, std::va_list args) const;
 
-    int VSNPrintf(T* buffer, u32 count, const T* pStr, std::va_list args);
+    static int VSNPrintf(T* buffer, u32 count, const T* pStr, std::va_list args);
     f32 VPrintf(const T* pStr, std::va_list args);
     f32 Print(const T* pStr, int len);
+    f32 PrintMutable(const T* pStr, int len);
 
     static T* GetBuffer() {
         return mFormatBuffer;

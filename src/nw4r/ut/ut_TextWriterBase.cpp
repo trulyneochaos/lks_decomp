@@ -1,222 +1,533 @@
-// ut_TextWriterBase.cpp: native C++ translation unit for the nw4r/ut TextWriterBase unit.
-// Original C++-mangled function symbols are preserved via C linkage.
-extern "C" {
+#include <nw4r/ut/ut_TextWriterBase.h>
 
-int fn_8045645C(void*);
+#include <nw4r/ut/ut_Font.h>
+#include <nw4r/ut/ut_Rect.h>
+#include <nw4r/ut/ut_algorithm.h>
 
-#pragma push
-struct FontInformation {
-    unsigned char fontType;
-    signed char linefeed;
-    unsigned short alterCharIndex;
-    unsigned char defaultWidth[3];
-    unsigned char encoding;
-    unsigned char pad[3];
-    void* pGlyph;
-    void* pWidth;
-    void* pMap;
-    unsigned char height;
-    unsigned char width;
-    unsigned char ascent;
-    unsigned char padding_[1];
-};
+namespace nw4r {
+namespace ut {
 
-struct BinaryFileHeader {
-    unsigned long signature;
-    unsigned short byteOrder;
-    unsigned short version;
-    unsigned long fileSize;
-    unsigned short headerSize;
-    unsigned short dataBlocks;
-};
+template <typename T>
+T* TextWriterBase<T>::mFormatBuffer = nullptr;
 
-struct BinaryBlockHeader {
-    unsigned long kind;
-    unsigned long size;
-};
-#pragma pop
+template <typename T>
+u32 TextWriterBase<T>::mFormatBufferSize = DEFAULT_FORMAT_BUFFER_SIZE;
 
-#pragma push
-class CUnk80457CCC {
-public:
-    virtual void v08();
-    virtual int v0C();
-    virtual int v10();
-    virtual int v14();
-    virtual int v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual int v34();
-};
+template <typename T>
+TagProcessorBase<T> TextWriterBase<T>::mDefaultTagProcessor;
 
-struct SUnk80457CCC {
-    char pad0[0x24];
-    float unk24;
-    float unk28;
-    char pad2C[0x48 - 0x2C];
-    CUnk80457CCC* unk48;
-    char pad4C[0x54 - 0x4C];
-    float unk54;
-};
-
-#pragma pop
-
-extern void* __dt__Q44nw4r2ut6detail11ResFontBaseFv(void *p, int flag);
-extern void __dl__FPv(void *p);
-extern void* __ct__Q44nw4r2ut6detail11ResFontBaseFv(void*);
-extern char __vt__Q34nw4r2ut7ResFont[];
-typedef struct {
-    unsigned int v[3];
-} Unk_804D6A20;
-extern Unk_804D6A20 lbl_804D6A20;
-extern char __vt__Q34nw4r2ut4Font[];
-extern char __vt__Q44nw4r2ut6detail11ResFontBase[];
-#pragma push
-#pragma auto_inline off
-void* __ct__Q44nw4r2ut6detail11ResFontBaseFv(void* p);
-
-void* __dt__Q44nw4r2ut6detail11ResFontBaseFv(void* p, int flag);
-#pragma pop
-
-void SetResourceBuffer__Q44nw4r2ut6detail11ResFontBaseFPvPQ34nw4r2ut15FontInformation(void* p, void* a, void* b);
-
-#pragma push
-#pragma auto_inline off
-void* RemoveResourceBuffer__Q44nw4r2ut6detail11ResFontBaseFv(void* p);
-#pragma pop
-
-unsigned char GetWidth__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
-
-unsigned char GetHeight__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
-
-unsigned char GetAscent__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
-
-int GetDescent__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
-
-int GetBaselinePos__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
-
-unsigned char GetCellHeight__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
-
-unsigned char GetCellWidth__Q44nw4r2ut6detail11ResFontBaseCFv(void* p);
-
-unsigned char GetMaxCharWidth__Q44nw4r2ut6detail11ResFontBaseCFv(void *self);
-
-int GetType__Q44nw4r2ut6detail11ResFontBaseCFv(void);
-
-unsigned short GetTextureFormat__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
-
-int GetLineFeed__Q44nw4r2ut6detail11ResFontBaseCFv(void *p);
-
-unsigned char SetDefaultCharWidths__Q44nw4r2ut6detail11ResFontBaseFRCQ34nw4r2ut10CharWidths(char* p, volatile unsigned char* c);
-
-extern void __ct__Q34nw4r2ut10CharWriterFv(void* p);
-extern float lbl_8055F908;
-extern float lbl_8055F90C;
-extern char lbl_805585C8[4];
-extern unsigned short FindGlyphIndex__Q44nw4r2ut6detail11ResFontBaseCFPCQ34nw4r2ut11FontCodeMapUs(void* p, void* node, unsigned int arg);
-extern void GetGlyphFromIndex__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void* p, void* a, unsigned short v);
-void fn_8045A904(void *);
-#pragma push
-#pragma optimize_for_size on
-#pragma opt_propagation off
-int SetAlternateChar__Q44nw4r2ut6detail11ResFontBaseFUs(void* p, unsigned int arg);
-void SetLineFeed__Q44nw4r2ut6detail11ResFontBaseFi(void *self, unsigned char value);
-
-void GetGlyph__Q44nw4r2ut6detail11ResFontBaseCFPQ34nw4r2ut5GlyphUs(void *p, void *a, unsigned int arg);
-
-int HasGlyph__Q44nw4r2ut6detail11ResFontBaseCFUs(void* p, unsigned int arg);
-
-unsigned char GetEncoding__Q44nw4r2ut6detail11ResFontBaseCFv(void *self);
-
-void* __ct__Q34nw4r2ut7ResFontFv(void** p);
-
-void *__dt__Q34nw4r2ut7ResFontFv(void *p, int flag);
-
-void* RemoveResource__Q34nw4r2ut7ResFontFv(void* p);
-
-void *Rebuild__Q34nw4r2ut7ResFontFPQ34nw4r2ut16BinaryFileHeader(void *p);
-
-#pragma auto_inline off
-void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
-
-#pragma push
-extern "C" void SetFontSize__Q34nw4r2ut10CharWriterFff(SUnk80457CCC* p, float a, float b);
-
-extern "C" float GetFontWidth__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-
-#pragma pop
-
-#pragma push
-extern "C" float GetFontHeight__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-
-extern const double lbl_8055F8F0;
-extern "C" float GetFontAscent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-
-extern "C" float GetFontDescent__Q34nw4r2ut10CharWriterCFv(SUnk80457CCC* p);
-#pragma pop
-
-#pragma auto_inline reset
-
-#pragma global_optimizer off
-int fn_80457C18(void* p)
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+TextWriterBase<T>::TextWriterBase()
+    : mCharSpace(0.0f)
+    , mWidthLimit(NW4R_MATH_FLT_MAX)
+    , mLineSpace(0.0f)
+    , mTabWidth(4)
+    , mDrawFlag(0)
+    , mTagProcessor(&mDefaultTagProcessor)
 {
-    float f0, f1;
-    fn_8045645C(p);
-    f0 = lbl_8055F90C;
-    f1 = lbl_8055F908;
-    *(float*)((char*)p + 0x50) = f0;
-    *(float*)((char*)p + 0x4c) = f1;
-    *(float*)((char*)p + 0x54) = f0;
-    *(int*)((char*)p + 0x58) = 4;
-    *(int*)((char*)p + 0x5c) = 0;
-    *(void**)((char*)p + 0x60) = lbl_805585C8;
-    return 1;
 }
-#pragma global_optimizer reset
-extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
-#pragma dont_inline on
-void *dtor_80457C74(void *p, int flag)
-{
-    if (p != 0) {
-        __dt__Q34nw4r2ut10CharWriterFv(p, 0);
-        if (flag > 0) {
-            __dl__FPv(p);
-        }
-    }
-    return p;
-}
-#pragma dont_inline reset
 
-#pragma push
-extern "C" float fn_80457CCC(SUnk80457CCC* p)
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+TextWriterBase<T>::~TextWriterBase()
 {
-    CUnk80457CCC* o = p->unk48;
-    int n = o != 0 ? o->v34() : 0;
-    float f = p->unk28 * (float)n;
-    return p->unk54 + f;
 }
-#pragma pop
 
-extern void *__dt__Q34nw4r2ut10CharWriterFv(void *p, int flag);
-#pragma dont_inline on
-void *dtor_8045A084(void *p, int flag)
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::GetLineHeight() const
 {
-    if (p != 0) {
-        __dt__Q34nw4r2ut10CharWriterFv(p, 0);
-        if (flag > 0) {
-            __dl__FPv(p);
-        }
-    }
-    return p;
+	const Font* pFont = GetFont();
+	int lf            = pFont != nullptr ? pFont->GetLineFeed() : 0;
+	return mLineSpace + GetScaleV() * lf;
 }
-#pragma dont_inline reset
-void fn_8045A158(void *p)
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+void TextWriterBase<T>::CalcStringRect(Rect* pRect, const T* pStr, int len) const
 {
-    fn_8045A904(p);
+	TextWriterBase<T> clone(*this);
+	clone.CalcStringRectImpl(pRect, pStr, len);
 }
-#pragma pop
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+void TextWriterBase<T>::CalcVStringRect(Rect* rect, const T* format, std::va_list args) const
+{
+	T* pBuffer;
+
+	if (mFormatBuffer != nullptr) {
+		pBuffer = mFormatBuffer;
+	} else {
+		pBuffer = static_cast<T*>(__alloca(mFormatBufferSize));
+	}
+
+	int len = VSNPrintf(pBuffer, mFormatBufferSize, format, args);
+	len     = Min(len, (int)mFormatBufferSize - 1);
+
+	CalcStringRect(rect, pBuffer, len);
 }
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+void TextWriterBase<T>::CalcFormatStringRect(Rect* rect, const T* format, ...) const
+{
+	std::va_list args;
+
+	va_start(args, format);
+	CalcVStringRect(rect, format, args);
+	va_end(args);
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::CalcStringWidth(const T* pStr, int len) const
+{
+	Rect rect;
+	CalcStringRect(&rect, pStr, len);
+	return rect.GetWidth();
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::CalcStringHeight(const T* pStr, int len) const
+{
+	Rect rect;
+	CalcStringRect(&rect, pStr, len);
+	return rect.GetHeight();
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::Print(const T* pStr, int len)
+{
+	TextWriterBase<T> clone(*this);
+
+	f32 width = clone.PrintImpl(pStr, len);
+	SetCursor(clone.GetCursorX(), clone.GetCursorY());
+
+	return width;
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::VPrintf(const T* pStr, std::va_list args)
+{
+	T* pBuffer;
+
+	if (mFormatBuffer != nullptr) {
+		pBuffer = mFormatBuffer;
+	} else {
+		pBuffer = static_cast<T*>(__alloca(mFormatBufferSize));
+	}
+
+	int len = VSNPrintf(pBuffer, mFormatBufferSize, pStr, args);
+	return Print(pBuffer, len);
+}
+
+template <typename T>
+f32 TextWriterBase<T>::PrintMutable(const T* str, int length)
+{
+	return PrintImpl(str, length);
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::CalcLineWidth(const T* pStr, int len)
+{
+	Rect rect;
+	TextWriterBase<T> clone(*this);
+
+	clone.SetCursor(0.0f, 0.0f);
+	clone.CalcLineRectImpl(&rect, &pStr, len);
+
+	return rect.GetWidth();
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+bool TextWriterBase<T>::CalcLineRectImpl(Rect* pRect, const T** ppStr, int len)
+{
+	const T* pStrBegin = *ppStr;
+	const T* pStrEnd   = pStrBegin + len;
+	bool useLimit      = mWidthLimit < NW4R_MATH_FLT_MAX;
+
+	PrintContext<T> context = {
+		this,     // writer
+		pStrBegin // str
+	};
+
+	f32 x          = 0.0f;
+	bool charSpace = false;
+	bool overLimit = false;
+
+	const T* pPrevStream = nullptr;
+	Rect prevRect;
+
+	CharStrmReader reader = GetFont()->GetCharStrmReader();
+
+	pRect->left   = 0.0f;
+	pRect->right  = 0.0f;
+	pRect->top    = Min(0.0f, GetLineHeight());
+	pRect->bottom = Max(0.0f, GetLineHeight());
+	prevRect      = *pRect;
+
+	reader.Set(pStrBegin);
+	pPrevStream = nullptr;
+
+	u16 ch = reader.Next();
+
+	while (static_cast<const T*>(reader.GetCurrentPos()) <= pStrEnd) {
+		if (ch < ' ') {
+			Rect r(x, 0.0f, 0.0f, 0.0f);
+			context.str   = static_cast<const T*>(reader.GetCurrentPos());
+			context.flags = charSpace ? 0 : PrintContext<T>::FLAGS_CHARSPACE;
+
+			SetCursorX(x);
+
+			if (useLimit && ch != '\n' && pPrevStream != nullptr) {
+				PrintContext<T> context2 = context;
+				TextWriterBase<T> clone(*this);
+
+				Rect r;
+				context2.writer = &clone;
+				mTagProcessor->CalcRect(&r, ch, &context2);
+
+				if (r.GetWidth() > 0.0f && clone.GetCursorX() - context.x > mWidthLimit) {
+					overLimit = true;
+					ch        = '\n';
+					reader.Set(pPrevStream);
+					continue;
+				}
+			}
+
+			typename TagProcessorType::Operation oper = mTagProcessor->CalcRect(&r, ch, &context);
+
+			reader.Set(context.str);
+
+			pRect->left   = Min(pRect->left, r.left);
+			pRect->top    = Min(pRect->top, r.top);
+			pRect->right  = Max(pRect->right, r.right);
+			pRect->bottom = Max(pRect->bottom, r.bottom);
+
+			x = GetCursorX();
+
+			if (oper == TagProcessorType::OPERATION_END_DRAW) {
+				*ppStr += len;
+				return false;
+			}
+
+			if (oper == TagProcessorType::OPERATION_NO_CHAR_SPACE) {
+				charSpace = false;
+			} else if (oper == TagProcessorType::OPERATION_CHAR_SPACE) {
+				charSpace = true;
+			} else if (oper == TagProcessorType::OPERATION_NEXT_LINE) {
+				break;
+			}
+		} else {
+			f32 dx = 0.0f;
+
+			if (charSpace) {
+				dx += GetCharSpace();
+			}
+
+			if (IsWidthFixed()) {
+				dx += GetFixedWidth();
+			} else {
+				dx += GetFont()->GetCharWidth(ch) * GetScaleH();
+			}
+
+			if (useLimit && pPrevStream != nullptr && x + dx > mWidthLimit) {
+				overLimit = true;
+				ch        = '\n';
+				reader.Set(pPrevStream);
+				continue;
+			}
+
+			x += dx;
+			pRect->left  = Min(pRect->left, x);
+			pRect->right = Max(pRect->right, x);
+
+			charSpace = true;
+		}
+
+		if (useLimit) {
+			pPrevStream = static_cast<const T*>(reader.GetCurrentPos());
+		}
+
+		ch = reader.Next();
+	}
+
+	*ppStr = static_cast<const T*>(reader.GetCurrentPos());
+	return overLimit;
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+void TextWriterBase<T>::CalcStringRectImpl(Rect* pRect, const T* pStr, int len)
+{
+	const T* pEnd = pStr + len;
+	int remain    = len;
+
+	pRect->left   = 0.0f;
+	pRect->right  = 0.0f;
+	pRect->top    = 0.0f;
+	pRect->bottom = 0.0f;
+
+	SetCursor(0.0f, 0.0f);
+
+	do {
+		Rect r;
+		CalcLineRectImpl(&r, &pStr, remain);
+		remain = pEnd - pStr;
+
+		pRect->left   = Min(pRect->left, r.left);
+		pRect->top    = Min(pRect->top, r.top);
+		pRect->right  = Max(pRect->right, r.right);
+		pRect->bottom = Max(pRect->bottom, r.bottom);
+	} while (remain > 0);
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::PrintImpl(const T* pStr, int len)
+{
+	f32 cursorX = GetCursorX();
+	f32 cursorY = GetCursorY();
+
+	bool useLimit = mWidthLimit < NW4R_MATH_FLT_MAX;
+
+	f32 orgCursorX = cursorX;
+	f32 orgCursorY = cursorY;
+
+	f32 cursorXAdj = 0.0f;
+	f32 cursorYAdj = 0.0f;
+
+	bool charSpace = false;
+
+	const T* pPrevStream  = pStr;
+	const T* pPrevNewLine = pStr;
+
+	f32 textWidth = AdjustCursor(&cursorX, &cursorY, pStr, len);
+
+	cursorXAdj = orgCursorX - GetCursorX();
+	cursorYAdj = orgCursorY - GetCursorY();
+
+	PrintContext<T> context = {
+		this,    // writer
+		pStr,    // str
+		cursorX, // x
+		cursorY  // y
+	};
+
+	CharStrmReader reader = GetFont()->GetCharStrmReader();
+	reader.Set(pStr);
+
+	typename TagProcessorType::Operation oper;
+	u16 ch = reader.Next();
+
+	while (static_cast<const T*>(reader.GetCurrentPos()) - pStr <= len) {
+		if (ch < ' ') {
+			context.str   = static_cast<const T*>(reader.GetCurrentPos());
+			context.flags = charSpace ? 0 : PrintContext<T>::FLAGS_CHARSPACE;
+
+			if (useLimit && ch != '\n' && pPrevStream != pPrevNewLine) {
+				PrintContext<T> context2 = context;
+				TextWriterBase<T> clone(*this);
+				Rect rect;
+
+				context2.writer = &clone;
+				oper            = mTagProcessor->CalcRect(&rect, ch, &context2);
+
+				if (rect.GetWidth() > 0.0f && clone.GetCursorX() - context.x > mWidthLimit) {
+					ch = '\n';
+					reader.Set(pPrevStream);
+					continue;
+				}
+			}
+
+			oper = mTagProcessor->Process(ch, &context);
+			if (oper == TagProcessorType::OPERATION_NEXT_LINE) {
+				if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_CENTER)) {
+
+					int remain = len - (context.str - pStr);
+					f32 width  = CalcLineWidth(context.str, remain);
+
+					f32 offset = (textWidth - width) / 2.0f;
+					SetCursorX(context.x + offset);
+				} else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_RIGHT)) {
+
+					int remain = len - (context.str - pStr);
+					f32 width  = CalcLineWidth(context.str, remain);
+
+					f32 offset = textWidth - width;
+					SetCursorX(context.x + offset);
+				} else {
+					f32 width = GetCursorX() - context.x;
+					textWidth = Max(textWidth, width);
+					SetCursorX(context.x);
+				}
+
+				if (useLimit) {
+					pPrevNewLine = static_cast<const T*>(reader.GetCurrentPos());
+				}
+
+				charSpace = false;
+			} else if (oper == TagProcessorType::OPERATION_NO_CHAR_SPACE) {
+				charSpace = false;
+			} else if (oper == TagProcessorType::OPERATION_CHAR_SPACE) {
+				charSpace = true;
+			} else if (oper == TagProcessorType::OPERATION_END_DRAW) {
+				break;
+			}
+
+			reader.Set(context.str);
+		} else {
+			f32 baseY = GetCursorY();
+			if (useLimit && pPrevStream != pPrevNewLine) {
+				f32 baseX = GetCursorX();
+				f32 space = charSpace ? GetCharSpace() : 0.0f;
+
+				f32 width = IsWidthFixed() ? GetFixedWidth() : GetFont()->GetCharWidth(ch) * GetScaleH();
+
+				if (baseX - cursorX + space + width > mWidthLimit) {
+					ch = '\n';
+					reader.Set(pPrevStream);
+					continue;
+				}
+			}
+
+			if (charSpace) {
+				MoveCursorX(GetCharSpace());
+			}
+
+			charSpace = true;
+
+			f32 adj = -GetFont()->GetBaselinePos() * GetScaleV();
+			MoveCursorY(adj);
+			CharWriter::Print(ch);
+			SetCursorY(baseY);
+		}
+
+		if (useLimit) {
+			pPrevStream = static_cast<const T*>(reader.GetCurrentPos());
+		}
+
+		ch = reader.Next();
+	}
+
+	f32 width = GetCursorX() - context.x;
+	textWidth = Max(textWidth, width);
+
+	if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_CENTER) || IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_TOP)) {
+		SetCursorY(orgCursorY);
+	} else {
+		MoveCursorY(cursorYAdj);
+	}
+
+	return textWidth;
+}
+
+/**
+ * @brief TODO
+ *
+ */
+template <typename T>
+f32 TextWriterBase<T>::AdjustCursor(f32* pX, f32* pY, const T* pStr, int len)
+{
+	f32 textWidth  = 0.0f;
+	f32 textHeight = 0.0f;
+
+	if (!IsDrawFlagSet(DRAWFLAG_MASK_ALL, DRAWFLAG_MASK_ALIGN_V) && !IsDrawFlagSet(DRAWFLAG_MASK_ALL, 0)) {
+
+		Rect rect;
+		CalcStringRect(&rect, pStr, len);
+
+		textWidth  = rect.left + rect.right;
+		textHeight = rect.top + rect.bottom;
+
+		// if (textWidth > mWidthLimit) {
+		// 	textWidth = mWidthLimit;
+		// }
+	}
+
+	if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_H, DRAWFLAG_ALIGN_H_CENTER)) {
+		*pX -= textWidth / 2;
+	} else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_H, DRAWFLAG_ALIGN_H_RIGHT)) {
+		*pX -= textWidth;
+	}
+
+	if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_CENTER)) {
+		*pY -= textHeight / 2;
+	} else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_TOP)) {
+		*pY -= textHeight;
+	}
+
+	if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_CENTER)) {
+		SetCursorX(*pX + (textWidth - CalcLineWidth(pStr, len)) / 2);
+	} else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_RIGHT)) {
+		SetCursorX(*pX + (textWidth - CalcLineWidth(pStr, len)));
+	} else {
+		SetCursorX(*pX);
+	}
+
+	if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_CENTER | DRAWFLAG_ALIGN_V_TOP)) {
+		SetCursorY(*pY);
+	} else {
+		SetCursorY(*pY + GetFontAscent());
+	}
+
+	return textWidth;
+}
+
+// instantiate class for writing single-width chars
+template struct TextWriterBase<char>;
+
+// instantiate class for writing wide-width chars
+template struct TextWriterBase<wchar_t>;
+
+} // namespace ut
+} // namespace nw4r

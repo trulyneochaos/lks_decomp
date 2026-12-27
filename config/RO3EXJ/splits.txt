@@ -54816,13 +54816,11 @@ nw4r/ut/ut_CharWriter.cpp:
 	.sdata2     start:0x8055F8E8 end:0x8055F908
 
 nw4r/ut/ut_TextWriterBase.cpp:
-	.text       start:0x80457C18 end:0x8045BA9C
-
-nw4r/ut/ut_TextWriterBase_8045BA9C.cpp:
-	.text       start:0x8045BA9C end:0x8045BB20
+	.text       start:0x80457C18 end:0x8045BB20
 	.ctors      start:0x8045C1E4 end:0x8045C1E8
 	.bss        start:0x80554E68 end:0x80554E80
 	.sbss       start:0x805585C8 end:0x805585D8
+	.sdata2     start:0x8055F908 end:0x8055F91C
 
 nw4r/db/db_console.cpp:
 	.text       start:0x8045BB20 end:0x8045BBF4

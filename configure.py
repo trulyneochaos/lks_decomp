@@ -1435,6 +1435,31 @@ def MatchingFor(*versions):
 config.warn_missing_config = True
 config.warn_missing_source = False
 # BEGIN tuimport: compiler flags of imported reference objects (tools/libmatch/tuimport.py)
+cflags_ref_pik1wii_0 = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-O4,p",
+    "-inline auto",
+    "-pragma 'cats off'",
+    "-pragma 'warn_notinlined off'",
+    "-maxerrors 1",
+    "-nosyspath",
+    "-RTTI off",
+    "-fp_contract on",
+    "-str reuse",
+    "-enc SJIS",
+    "-DNDEBUG=1",
+    "-w off",
+    "-enc SJIS",
+    "-fp_contract off",
+    "-ipa file",
+    "-lang=c++",
+    "-i lib/include",
+]
 cflags_ref_thelaststorydecomp_5 = [
     "-nodefaults",
     "-proc gekko",
@@ -14718,8 +14743,7 @@ config.libs = [
             Object(Matching, "nw4r/ut/ut_ResFontBase_80455A3C.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_cf_decomp_0, align_symbols=True),
             Object(Matching, "nw4r/ut/ut_ResFont_80456154.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0, align_symbols=True),
             Object(Matching, "nw4r/ut/ut_CharWriter.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_rhae_0, align_symbols=True),
-            Object(NonMatching, "nw4r/ut/ut_TextWriterBase.cpp"),
-            Object(Matching, "nw4r/ut/ut_TextWriterBase_8045BA9C.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_2),
+            Object(Matching, "nw4r/ut/ut_TextWriterBase.cpp", mw_version="GC/3.0a5.2", cflags=cflags_ref_pik1wii_0, align_symbols=True),
         ]
     },
     # BEGIN tuimport: reference translation units (tools/libmatch/tuimport.py)

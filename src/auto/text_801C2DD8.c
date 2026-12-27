@@ -12,5 +12,5 @@ typedef struct Vec3D {
     /* 0x0C */ u32 w;
 } Vec3D;
 
-void fn_801C2DD8(Vec3D* out, const char* s);
+void GetCharStrmReader__Q34nw4r2ut4FontCFv(Vec3D* out, const char* s);
 
