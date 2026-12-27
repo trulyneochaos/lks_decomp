@@ -42334,18 +42334,11 @@ nw4r/snd/snd_StrmSound.cpp:
 	.sbss       start:0x80557B08 end:0x80557B10
 	.sdata2     start:0x8055D128 end:0x8055D138
 
-nw4r/snd/text_80297674.cpp:
-	extab       start:0x8002410C end:0x80024128
-	extabindex  start:0x80043800 end:0x8004380C
-	.text       start:0x80297674 end:0x80297784
-
-nw4r/snd/text_80297784.cpp:
-	extab       start:0x80024128 end:0x80024130
-	extabindex  start:0x8004380C end:0x80043818
-	.text       start:0x80297784 end:0x802977C4
-
-nw4r/snd/text_802977C4.cpp:
-	.text       start:0x802977C4 end:0x802977FC
+nw4r/snd/snd_StrmSoundHandle.cpp:
+	extab       start:0x8002410C end:0x80024130
+	extabindex  start:0x80043800 end:0x80043818
+	.text       start:0x80297674 end:0x802977FC
+	.rodata     start:0x8047EA90 end:0x8047EAD0
 
 nw4r/snd/snd_Task.cpp:
 	extab       start:0x80024130 end:0x80024138

@@ -9,8 +9,15 @@
 namespace nw4r {
 namespace snd {
 
+class SoundHandle;
+
 class StrmSoundHandle : private ut::NonCopyable {
 public:
+    explicit StrmSoundHandle(SoundHandle* handle);
+    ~StrmSoundHandle() {
+        DetachSound();
+    }
+
     void DetachSound();
 
     bool IsAttachedSound() {
