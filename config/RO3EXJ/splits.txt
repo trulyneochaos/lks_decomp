@@ -41881,15 +41881,12 @@ auto/text_80289D8C.c:
 	extabindex  start:0x80043014 end:0x80043020
 	.text       start:0x80289D8C end:0x80289DF4
 
-nw4r/misc/SoundArchive.cpp:
-	extab       start:0x80022C80 end:0x80022C90
-	extabindex  start:0x80043020 end:0x80043038
-	.text       start:0x80289DF4 end:0x80289EFC
-
-auto/text_80289EFC.c:
-	extab       start:0x80022C90 end:0x80022CB0
-	extabindex  start:0x80043038 end:0x80043068
-	.text       start:0x80289EFC end:0x8028A4EC
+nw4r/snd/snd_SoundArchive.cpp:
+	extab       start:0x80022C80 end:0x80022CB0
+	extabindex  start:0x80043020 end:0x80043068
+	.text       start:0x80289DF4 end:0x8028A4EC
+	.rodata     start:0x8047CED8 end:0x8047CF68
+	.data       start:0x804A9AA0 end:0x804A9AC0
 
 nw4r/snd/snd_SoundArchiveFile.cpp:
 	extab       start:0x80022CB0 end:0x80022D68

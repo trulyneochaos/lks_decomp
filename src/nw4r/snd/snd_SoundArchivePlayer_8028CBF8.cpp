@@ -60,9 +60,9 @@ struct R8028F360 {
     int f38;
     void *f3c;
 };
-extern int fn_80289F6C(void *, int, void *);
-extern int fn_80289F74(void *, int, int, void *);
-extern int fn_80289F64(void *, int, int, void *);
+extern int detail_ReadFileInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8FileInfo(void *, int, void *);
+extern int detail_ReadFilePos__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(void *, int, int, void *);
+extern int detail_ReadGroupItemInfo__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(void *, int, int, void *);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 // --- auto/text_8028CBF8.c
@@ -82,9 +82,9 @@ typedef struct S8028CFBCb { int f0; int f4; int f8; int fc; int f10; int f14; } 
 extern char lbl_8047D2B8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 int ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(void *self, void *out);
-extern int fn_80289EE4(void *);
-extern int fn_80289EEC(void *);
-extern int fn_80289F3C(void *, int, void *);
+extern int GetPlayerCount__Q34nw4r3snd12SoundArchiveCFv(void *);
+extern int GetGroupCount__Q34nw4r3snd12SoundArchiveCFv(void *);
+extern int ReadPlayerInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(void *, int, void *);
 
 #pragma pop
 
@@ -253,10 +253,10 @@ int fn_8028CFBC(int unused, void *p)
     if (p == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0xd0, lbl_8047D2B8 + 0x59);
     }
-    n = fn_80289EE4(p);
+    n = GetPlayerCount__Q34nw4r3snd12SoundArchiveCFv(p);
     size = (n * 0x5c + 3) & ~3;
     for (i = 0; i < n; i++) {
-        if (fn_80289F3C(p, i, &a)) {
+        if (ReadPlayerInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(p, i, &a)) {
             for (k = 0; k < a.count; k++) {
                 if (a.size != 0) {
                     size = (size + 0x3f) & ~0x1f;
@@ -265,7 +265,7 @@ int fn_8028CFBC(int unused, void *p)
             }
         }
     }
-    size += (fn_80289EEC(p) * 8 + 7) & ~3;
+    size += (GetGroupCount__Q34nw4r3snd12SoundArchiveCFv(p) * 8 + 7) & ~3;
     if (ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(p, &b)) {
         size += (b.f0 * 0x4c0 + 3) & ~3;
         size += (b.f8 * 0x10c0 + 3) & ~3;
@@ -323,7 +323,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
     end = (unsigned int)buf + size;
     cur = (unsigned int)buf;
     if (!fn_8028D6BC(self, arc, &cur, end)) return 0;
-    next = fn_80289EEC(arc) * 8 + 4;
+    next = GetGroupCount__Q34nw4r3snd12SoundArchiveCFv(arc) * 8 + 4;
     next = (next + cur + 3) & ~3;
     if ((int)(next - end) > 0) {
         ok = 0;
@@ -331,7 +331,7 @@ extern "C" int fn_8028D184(void *obj, void *arc, void *buf, void *length)
         S8028E1A4 *player = (S8028E1A4 *)obj;
         player->a14 = (S8028E1A4_tbl *)cur;
         cur = next;
-        player->a14->count = fn_80289EEC(arc);
+        player->a14->count = GetGroupCount__Q34nw4r3snd12SoundArchiveCFv(arc);
         for (i = 0; i < player->a14->count; i++) {
             player->a14->e[i].a = 0;
             player->a14->e[i].b = 0;
@@ -487,7 +487,7 @@ int fn_8028D6BC(char *self, void *arc, unsigned int *size, unsigned int limit)
     char *obj;
     unsigned int start;
 
-    n = fn_80289EE4(arc);
+    n = GetPlayerCount__Q34nw4r3snd12SoundArchiveCFv(arc);
     start = *size;
     if ((int)(((start + n * 0x5c + 3) & ~3) - limit) > 0) {
         return 0;
@@ -502,7 +502,7 @@ int fn_8028D6BC(char *self, void *arc, unsigned int *size, unsigned int limit)
         } else {
             __throw(0, 0, 0);
         }
-        if (fn_80289F3C(arc, i, info)) {
+        if (ReadPlayerInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(arc, i, info)) {
             SetPlayableSoundCount__Q34nw4r3snd11SoundPlayerFi(obj, info[0]);
             if (info[1] != 0) {
                 for (j = 0; j < info[0]; j++) {
@@ -534,8 +534,8 @@ int fn_8028DF90(char **p)
 
 // --- auto/text_8028D6BC.c
 #pragma push
-extern int fn_80289EE4(void *);
-extern int fn_80289F3C(void *, int, void *);
+extern int GetPlayerCount__Q34nw4r3snd12SoundArchiveCFv(void *);
+extern int ReadPlayerInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(void *, int, void *);
 extern void __throw(int, int, int);
 extern int fn_8028D5E8(int self, unsigned int *size, unsigned int limit, int n);
 extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
@@ -551,8 +551,8 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
 // --- auto/text_8028DF90.c
 #pragma push
-extern int fn_80289F24(void *, int, void *);
-extern int fn_80289F54(void *, int, void *);
+extern int detail_ReadSeqSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(void *, int, void *);
+extern int detail_ReadBankInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8BankInfo(void *, int, void *);
 extern void *__ct__Q44nw4r3snd6detail4BankFPCv(void *, void *);
 extern void *__dt__Q44nw4r3snd6detail4BankFv(void *, int);
 extern int NoteOn__Q44nw4r3snd6detail4BankCFRCQ44nw4r3snd6detail10NoteOnInfo(void *, int);
@@ -605,11 +605,11 @@ int fn_8028E04C(S8028E04C *self, int id)
     if (r != 0) {
         return r;
     }
-    if (fn_80289F6C(self->a10, id, b10) == 0) {
+    if (detail_ReadFileInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8FileInfo(self->a10, id, b10) == 0) {
         return 0;
     }
     for (i = 0; i < (unsigned int)b10[3]; i++) {
-        if (fn_80289F74(self->a10, id, i, b8) != 0) {
+        if (detail_ReadFilePos__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(self->a10, id, i, b8) != 0) {
             int *t = (int *)self->a14;
             unsigned int k = b8[0];
             if (t == 0) {
@@ -621,7 +621,7 @@ int fn_8028E04C(S8028E04C *self, int id)
                 p = (char *)t[k * 2 + 1];
             }
             if (p != 0) {
-                if (fn_80289F64(self->a10, b8[0], b8[1], b20) != 0) {
+                if (detail_ReadGroupItemInfo__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(self->a10, b8[0], b8[1], b20) != 0) {
                     return (int)(p + b20[1]);
                 }
             }
@@ -649,11 +649,11 @@ int fn_8028E1A4(void *obj, int id)
             return r;
         }
     }
-    if (fn_80289F6C(self->a10, id, b10) == 0) {
+    if (detail_ReadFileInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8FileInfo(self->a10, id, b10) == 0) {
         return 0;
     }
     for (i = 0; i < (unsigned int)b10[3]; i++) {
-        if (fn_80289F74(self->a10, id, i, b8) != 0) {
+        if (detail_ReadFilePos__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(self->a10, id, i, b8) != 0) {
             S8028E1A4_tbl *t = self->a14;
             unsigned int idx = b8[0];
             if (t == 0) {
@@ -665,7 +665,7 @@ int fn_8028E1A4(void *obj, int id)
                 p = (char *)t->e[idx].b;
             }
             if (p != 0) {
-                if (fn_80289F64(self->a10, b8[0], b8[1], b20) != 0) {
+                if (detail_ReadGroupItemInfo__Q34nw4r3snd12SoundArchiveCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(self->a10, b8[0], b8[1], b20) != 0) {
                     return (int)(p + b20[3]);
                 }
             }
@@ -729,7 +729,7 @@ extern float lbl_8055D0E8;
 extern double lbl_8055D0F0;
 extern int Debug_GetWarningFlag__Q34nw4r3snd6detailFQ34nw4r3snd16DebugWarningFlag(int);
 extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
-extern int fn_80289F7C(char *, int, int, int, void *, int);
+extern int detail_OpenFileStream__Q34nw4r3snd12SoundArchiveCFUlPvi(char *, int, int, int, void *, int);
 extern int GetFreeSize__Q44nw4r3snd6detail10PlayerHeapCFv(int);
 extern void Setup__Q44nw4r3snd6detail8SeqSoundFPQ44nw4r3snd6detail17SeqTrackAllocatorUlPQ44nw4r3snd6detail14NoteOnCallback(void *, void *, void *, void *);
 extern void SetChannelPriority__Q44nw4r3snd6detail8SeqSoundFi(void *, int);
@@ -761,7 +761,7 @@ extern int Debug_GetWarningFlag__Q34nw4r3snd6detailFQ34nw4r3snd16DebugWarningFla
 extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 extern void Setup__Q44nw4r3snd6detail9StrmSoundFPQ44nw4r3snd6detail14StrmBufferPooliUs(void *, void *, int, int);
 extern int Prepare__Q44nw4r3snd6detail9StrmSoundFQ54nw4r3snd6detail10StrmPlayer15StartOffsetTypelPQ34nw4r2ut10FileStream(void *, int, int);
-extern int fn_80289F7C(char *, int, int, int, void *, int);
+extern int detail_OpenFileStream__Q34nw4r3snd12SoundArchiveCFUlPvi(char *, int, int, int, void *, int);
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 void fn_8027B2C0(void *, float);
@@ -855,7 +855,7 @@ int fn_8028FCE8(int *self, unsigned int id, void *allocatable, unsigned int bloc
     if ((self[4] == 0 ? 0 : IsAvailable__Q34nw4r3snd12SoundArchiveCFv((void *)self[4])) == 0) {
         return 0;
     }
-    if (id >= (unsigned int)fn_80289EEC((void *)self[4])) {
+    if (id >= (unsigned int)GetGroupCount__Q34nw4r3snd12SoundArchiveCFv((void *)self[4])) {
         return 0;
     }
     if (self[5] != 0) {
@@ -997,10 +997,10 @@ int fn_8028FFFC(int *self, char *p, int unused, int arg)
         Panic__Q24nw4r2dbFPCciPCce(lbl_8047D2B8, 0x28f, lbl_8047D2B8 + 0x2cb);
     }
     arc = (int *)arc[4];
-    if (fn_80289F24(arc, *(int *)(p + 0xcc), info) == 0) {
+    if (detail_ReadSeqSoundInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(arc, *(int *)(p + 0xcc), info) == 0) {
         return 0;
     }
-    if (fn_80289F54(arc, info[1], ids) == 0) {
+    if (detail_ReadBankInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive8BankInfo(arc, info[1], ids) == 0) {
         return 0;
     }
     r = fn_8028E04C((S8028E04C *)self[1], ids[0]);

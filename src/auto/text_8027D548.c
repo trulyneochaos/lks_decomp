@@ -10,8 +10,8 @@ extern void Warning__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047A544[];
 extern void Init__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCv(char *self, void *data);
-extern void fn_80289E6C(char *self, void *data);
-extern void fn_8028A43C(char *self, char *name);
+extern void Setup__Q34nw4r3snd12SoundArchiveFPQ44nw4r3snd6detail22SoundArchiveFileReader(char *self, void *data);
+extern void SetExternalFileRoot__Q34nw4r3snd12SoundArchiveFPCc(char *self, char *name);
 #define NW4R_ASSERT(exp) ((void)((exp) || (Panic__Q24nw4r2dbFPCciPCce(lbl_8047A544, 0x74, lbl_8047A544 + 0xa5), 0)))
 int fn_8027D548(char *self, char *path)
 {
@@ -38,7 +38,7 @@ int fn_8027D548(char *self, char *path)
             ret = 0;
         } else {
             Init__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCv(self + 0x108, aligned);
-            fn_80289E6C(self, self + 0x108);
+            Setup__Q34nw4r3snd12SoundArchiveFPQ44nw4r3snd6detail22SoundArchiveFileReader(self, self + 0x108);
             ret = 1;
         }
         if (ret == 0) {
@@ -64,7 +64,7 @@ int fn_8027D548(char *self, char *path)
                 {
                     char *p = strncpy(pathbuf, path, i);
                     *(p + i) = 0;
-                    fn_8028A43C(self, pathbuf);
+                    SetExternalFileRoot__Q34nw4r3snd12SoundArchiveFPCc(self, pathbuf);
                 }
                 break;
             }

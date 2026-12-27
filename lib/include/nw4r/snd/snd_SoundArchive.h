@@ -136,12 +136,14 @@ class SoundArchive {
     void Setup(detail::SoundArchiveFileReader *fileReader);
     void Shutdown();
 
+    u32 GetSoundCount() const;
     u32 GetPlayerCount() const;
     u32 GetGroupCount() const;
     bool IsAvailable() const;
     SoundType GetSoundType(u32 soundId) const;
 
     const char *GetSoundLabelString(u32 id) const;
+    const char *GetPlayerLabelString(u32 id) const;
     u32 ConvertLabelStringToSoundId(char const *label) const DECOMP_DONT_INLINE;
     u32 ConvertLabelStringToPlayerId(const char *pLabel) const;
     u32 ConvertLabelStringToGroupId(const char *pLabel) const;
@@ -183,13 +185,13 @@ class SoundArchive {
                                       u32 length) const;
 
   public:
-    static int const FILE_PATH_MAX = 255;
+    static int const FILE_PATH_MAX = 256;
     static u32 const INVALID_ID = -1;
 
   private:
     /* vtable */                                 // size 0x004, offset 0x000
     detail::SoundArchiveFileReader *mFileReader; // size 0x004, offset 0x004
-    char mExtFileRoot[FILE_PATH_MAX + 1];        // size 0x100, offset 0x008
+    char mExtFileRoot[FILE_PATH_MAX];            // size 0x100, offset 0x008
 }; // size 0x108
 } // NAMESPACE snd
 } // NAMESPACE nw4r
