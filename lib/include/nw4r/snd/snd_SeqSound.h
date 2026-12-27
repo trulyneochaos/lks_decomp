@@ -89,6 +89,7 @@ class SeqSound : public BasicSound {
     bool WriteVariable(int idx, s16 value);
     static bool ReadGlobalVariable(int idx, s16 *pValue); // CF 802677D4
     static bool WriteGlobalVariable(int idx, s16 value);
+    bool WriteTrackVariable(int trackNo, int varNo, s16 value);
     u32 GetTick() const; // CF 8026785C: 0 before the sequence started
 
     void *GetFileStreamBuffer() {

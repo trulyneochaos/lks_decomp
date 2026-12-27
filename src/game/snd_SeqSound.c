@@ -5,6 +5,6 @@
 #pragma push
 extern char lbl_8047C3A8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-int fn_8027B210(void *);
-void fn_802845F4(void *, void *, void *, int, void *);
+int GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv(void *);
+void Setup__Q44nw4r3snd6detail9SeqPlayerFPQ44nw4r3snd6detail17SeqTrackAllocatorUliPQ44nw4r3snd6detail14NoteOnCallback(void *, void *, void *, int, void *);
 #pragma pop

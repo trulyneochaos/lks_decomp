@@ -115,7 +115,7 @@ void fn_80279B7C(char *self, int priority, unsigned char *arg)
     *(unsigned char **)(self + 0x48) = arg;
 }
 
-void fn_80279CD8(BasicSoundU *self, int flag)
+void InitParam__Q44nw4r3snd6detail10BasicSoundFv(BasicSoundU *self, int flag)
 {
     float speed;
     self->i7c = 0;
@@ -217,7 +217,7 @@ int fn_8027A2C4(char *p)
 
 // --- auto/text_8027A8E8.c
 #pragma push
-void fn_8027A8E8(int* s) {
+void UpdateMoveValue__Q44nw4r3snd6detail10BasicSoundFv(int* s) {
     if (s[0x64 / 4] < s[0x60 / 4]) {
         s[0x64 / 4]++;
     }
@@ -422,7 +422,7 @@ void DetachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6deta
 
 // --- auto/text_8027B210.c
 #pragma push
-unsigned char fn_8027B210(unsigned char *p)
+unsigned char GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv(unsigned char *p)
 {
     return p[0x8d];
 }

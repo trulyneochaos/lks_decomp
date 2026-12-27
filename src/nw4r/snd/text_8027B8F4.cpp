@@ -2,10 +2,10 @@ extern "C" {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned long lbl_80557AB0;
+extern unsigned long typeInfo__Q44nw4r3snd6detail10BasicSound;
 void fn_8027B8F4(void)
 {
-    lbl_80557AB0 = 0;
+    typeInfo__Q44nw4r3snd6detail10BasicSound = 0;
 }
 
 }

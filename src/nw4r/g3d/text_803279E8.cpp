@@ -22,7 +22,7 @@ struct SoundThreadLock80284310 {
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-void fn_80284310(char *self, int flag) {
+void __dt__Q44nw4r3snd6detail9SeqPlayerFv(char *self, int flag) {
     int i;
     char *cur;
     char *base;

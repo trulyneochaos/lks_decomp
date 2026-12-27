@@ -10,7 +10,7 @@ extern "C" {
 extern char lbl_8047C130[];
 }
 
-extern "C" void fn_80284D04(int self, int v)
+extern "C" void SetChannelPriority__Q44nw4r3snd6detail9SeqPlayerFi(int self, int v)
 {
     int ok = 0;
 

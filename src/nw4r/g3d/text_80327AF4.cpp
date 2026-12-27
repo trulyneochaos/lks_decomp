@@ -78,7 +78,7 @@ extern "C" void fn_80286374(char *, int);
 #pragma cplusplus on
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
-void fn_802845F4(char *self, SafeObj845F4 *obj, unsigned int mask, int a, void *b)
+void Setup__Q44nw4r3snd6detail9SeqPlayerFPQ44nw4r3snd6detail17SeqTrackAllocatorUliPQ44nw4r3snd6detail14NoteOnCallback(char *self, SafeObj845F4 *obj, unsigned int mask, int a, void *b)
 {
     int i;
     char *cur;

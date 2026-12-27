@@ -2,12 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" {
-extern char lbl_80557AB0[8];
+extern char typeInfo__Q44nw4r3snd6detail10BasicSound[8];
 extern char* lbl_80557B20;
-extern char lbl_80557AB0[8];
+extern char typeInfo__Q44nw4r3snd6detail10BasicSound[8];
 extern char* lbl_80557B20;
 void fn_8029D450(void) {
-    lbl_80557B20 = lbl_80557AB0;
+    lbl_80557B20 = typeInfo__Q44nw4r3snd6detail10BasicSound;
 }
 } // extern "C"
 

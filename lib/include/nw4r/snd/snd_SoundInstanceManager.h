@@ -13,7 +13,15 @@
 
 #include <revolution/OS.h>
 
-#include <nw4r/NW4RAssert.hpp>
+#include <nw4r/db_assert.h>
+
+#define NW4R_SND_SIM_NULL_ASSERT(line, p)                                      \
+    ((p) != NULL ? (void)0                                                     \
+                 : nw4r::db::Panic("SoundInstanceManager.h", line,             \
+                                   "NW4R:Pointer must not be NULL (" #p ")"))
+#define NW4R_SND_SIM_WARNMSG(line, exp, ...)                                   \
+    ((exp) ? (void)0                                                           \
+           : nw4r::db::Warning("SoundInstanceManager.h", line, __VA_ARGS__))
 
 namespace nw4r {
 namespace snd {
@@ -25,7 +33,7 @@ template <class Sound> class SoundInstanceManager {
     }
 
     u32 Create(void *buffer, u32 size) {
-        NW4RAssertPointerNonnull_Line(67, buffer);
+        NW4R_SND_SIM_NULL_ASSERT(67, buffer);
 
         ut::detail::AutoLock<OSMutex> lock(mMutex);
 
@@ -33,7 +41,7 @@ template <class Sound> class SoundInstanceManager {
     }
 
     void Destroy(void *buffer, u32 size) {
-        NW4RAssertPointerNonnull_Line(86, buffer);
+        NW4R_SND_SIM_NULL_ASSERT(86, buffer);
 
         ut::detail::AutoLock<OSMutex> lock(mMutex);
 
@@ -64,7 +72,7 @@ template <class Sound> class SoundInstanceManager {
 
             OSUnlockMutex(&mMutex);
 
-            NW4RCheckMessage_Line(
+            NW4R_SND_SIM_WARNMSG(
                 133,
                 !Debug_GetWarningFlag(Debug_GetDebugWarningFlagFromSoundType(
                     sound->GetSoundType())),
@@ -83,7 +91,7 @@ template <class Sound> class SoundInstanceManager {
     }
 
     void Free(Sound *sound) {
-        NW4RAssertPointerNonnull_Line(158, sound);
+        NW4R_SND_SIM_NULL_ASSERT(158, sound);
 
         ut::detail::AutoLock<OSMutex> lock(mMutex);
 

@@ -7,7 +7,7 @@ extern "C" {
 #pragma push
 extern char lbl_80481728[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char* file, int line, char* msg, ...);
-extern int fn_8027B210(char* self);
+extern int GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv(char* self);
 extern int fn_8029DB98(char* self, int a, int b, int c, int d, int e, int f, int g);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
@@ -23,7 +23,7 @@ int fn_8029D048(char* self, int a, int b, int c, int d, int e, int f, int g)
     }
     fp = *(void (**)(char*))(*(int*)self + 0x20);
     fp(self);
-    r = fn_8029DB98(self + 0x100, a, b, c, d, fn_8027B210(self), f, g);
+    r = fn_8029DB98(self + 0x100, a, b, c, d, GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv(self), f, g);
     if (r == 0) {
         return 0;
     }
@@ -37,7 +37,7 @@ int fn_8029D048(char* self, int a, int b, int c, int d, int e, int f, int g)
 struct Lock { void *p; };
 
 typedef void (*fnptr)(void *, int);
-void fn_8027ACB4(void);
+void Shutdown__Q44nw4r3snd6detail10BasicSoundFv(void);
 void Panic__Q24nw4r2dbFPCciPCce(char* file, int line, char* msg, ...);
 void OSLockMutex(void *p);
 void OSUnlockMutex(void *p);
@@ -50,7 +50,7 @@ void fn_8029D124(int *param_1)
     int *local_8;
     int *p;
 
-    fn_8027ACB4();
+    Shutdown__Q44nw4r3snd6detail10BasicSoundFv();
     iVar1 = param_1[0x8e];
     if (param_1 == 0) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_804AABDC, 0x9e, lbl_804AABB4);

@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" {
-extern void fn_8027A91C(char *self);
+extern void UpdateParam__Q44nw4r3snd6detail10BasicSoundFv(char *self);
 extern char *fn_802969C0(char *self, int index);
 extern void fn_8029692C(char *self, unsigned int mask, float value);
 extern float lbl_8055D130;
@@ -13,7 +13,7 @@ void fn_802972D4(char *self)
     int i;
 
     f31 = lbl_8055D130;
-    fn_8027A91C(self);
+    UpdateParam__Q44nw4r3snd6detail10BasicSoundFv(self);
     p = self;
     for (i = 0; i < 8; i++) {
         if (fn_802969C0(self + 0x100, i) != 0) {

@@ -731,12 +731,12 @@ extern int Debug_GetWarningFlag__Q34nw4r3snd6detailFQ34nw4r3snd16DebugWarningFla
 extern void Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, int);
 extern int fn_80289F7C(char *, int, int, int, void *, int);
 extern int GetFreeSize__Q44nw4r3snd6detail10PlayerHeapCFv(int);
-extern void fn_80285B3C(void *, void *, void *, void *);
-extern void fn_80285FBC(void *, int);
-extern void fn_80286040(void *, unsigned char);
-extern void fn_80286048(void *, unsigned char);
-extern void fn_80285BDC(void *, void *, int, void *, int);
-extern void fn_80285C64(void *, void *, int, int, int);
+extern void Setup__Q44nw4r3snd6detail8SeqSoundFPQ44nw4r3snd6detail17SeqTrackAllocatorUlPQ44nw4r3snd6detail14NoteOnCallback(void *, void *, void *, void *);
+extern void SetChannelPriority__Q44nw4r3snd6detail8SeqSoundFi(void *, int);
+extern void SetReleasePriorityFix__Q44nw4r3snd6detail8SeqSoundFb(void *, unsigned char);
+extern void SetSeqUserprocCallback__Q44nw4r3snd6detail8SeqSoundFPFUsPQ34nw4r3snd24SeqUserprocCallbackParamPv_vPv(void *, unsigned char);
+extern void Prepare__Q44nw4r3snd6detail8SeqSoundFPCvlQ54nw4r3snd6detail9SeqPlayer10OffsetTypei(void *, void *, int, void *, int);
+extern void Prepare__Q44nw4r3snd6detail8SeqSoundFPQ34nw4r2ut10FileStreamlQ54nw4r3snd6detail9SeqPlayer10OffsetTypei(void *, void *, int, int, int);
 int __ct__Q44nw4r3snd6detail13SeqFileReaderFPCv(void *, void *);
 int GetBaseAddress__Q44nw4r3snd6detail13SeqFileReaderCFv(void *);
 int ReadOffsetByLabel__Q44nw4r3snd6detail13SeqFileReaderCFPCcPUl(void *, void *, void *);

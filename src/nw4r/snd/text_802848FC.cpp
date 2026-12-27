@@ -22,7 +22,7 @@ void fn_8028674C(void*);
 extern char lbl_8047C130[];
 }
 
-extern "C" void fn_802848FC(char* param_1, void* param_2, void* param_3)
+extern "C" void SetSeqData__Q44nw4r3snd6detail9SeqPlayerFPCvl(char* param_1, void* param_2, void* param_3)
 {
     char* p;
     char* local;

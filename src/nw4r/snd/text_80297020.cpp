@@ -9,5 +9,5 @@ typedef struct {
     int unk_c;
 } Lerp;
 
-void fn_80279CD8(void *);
+void InitParam__Q44nw4r3snd6detail10BasicSoundFv(void *);
 } // extern "C"

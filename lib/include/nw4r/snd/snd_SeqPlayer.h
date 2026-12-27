@@ -117,6 +117,7 @@ class SeqPlayer : public BasicPlayer,
     static s16 GetGlobalVariable(int idx); // CF 80266534
 
     void SetTrackVolume(u32 trackFlags, f32 volume);
+    void SetTrackPitch(u32 trackFlags, f32 pitch);
     void SetTrackPan(u32 trackFlags, f32 pan);
 
     SeqTrack *GetPlayerTrack(int idx) const;
