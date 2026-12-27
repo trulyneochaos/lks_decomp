@@ -14575,7 +14575,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/ai/ai.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
             Object(Matching, "RVL_SDK/ax/AX.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/ax/AXAlloc.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
-            Object(NonMatching, "RVL_SDK/ax/AXAux.c"),
+            Object(NonMatching, "RVL_SDK/ax/AXAux.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0),
             Object(Matching, "RVL_SDK/ax/AXCL.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
             Object(Matching, "RVL_SDK/ax/AXOut.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
             Object(Matching, "RVL_SDK/ax/AXSPB.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),

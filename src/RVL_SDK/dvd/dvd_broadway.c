@@ -335,7 +335,7 @@ void fn_803B7690(void);
 void __AXAllocInit(void);
 void fn_803B8888(void);
 void fn_803B7B6C(void);
-void fn_803B5E84(void);
+void __AXAuxQuit(void);
 void __AXClQuit(void);
 void __AXRemoveFromStack(int* p);
 
@@ -1786,7 +1786,7 @@ void AXFreeVoice(int* p);
 
 void AXSetVoicePriority(int* p, int idx);
 
-void fn_803B5E84(void);
+void __AXAuxQuit(void);
 
 void __AXGetAuxAInput(unsigned int* out);
 

@@ -334,7 +334,7 @@ void __AXOutQuit(void);
 void __AXAllocInit(void);
 void fn_803B8888(void);
 void fn_803B7B6C(void);
-void fn_803B5E84(void);
+void __AXAuxQuit(void);
 void __AXClQuit(void);
 void __AXRemoveFromStack(int* p);
 
@@ -1685,7 +1685,7 @@ void AXSetVoicePriority(int* p, int idx);
 #pragma optimize_for_size on
 void __AXAuxInit(void);
 #pragma pop
-void fn_803B5E84(void);
+void __AXAuxQuit(void);
 
 void __AXGetAuxAInput(unsigned int* out);
 

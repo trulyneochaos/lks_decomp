@@ -335,7 +335,7 @@ void __AXOutQuit(void);
 void fn_803B5978(void);
 void fn_803B8888(void);
 void fn_803B7B6C(void);
-void fn_803B5E84(void);
+void __AXAuxQuit(void);
 void __AXClQuit(void);
 void fn_803B5A54(int* p);
 
@@ -4725,7 +4725,7 @@ void fn_803B57B8(void)
         fn_803B5978();
         fn_803B8888();
         fn_803B7B6C();
-        fn_803B5E84();
+        __AXAuxQuit();
         __AXClQuit();
         lbl_80558078 = 0;
     }
@@ -4856,7 +4856,7 @@ void fn_803B5CD4(int* p, int idx)
     OSRestoreInterrupts(enabled);
 }
 
-void fn_803B5E84(void) {
+void __AXAuxQuit(void) {
     lbl_805580C0 = 0;
     lbl_805580BC = 0;
     lbl_805580B8 = 0;
