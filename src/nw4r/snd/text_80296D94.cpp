@@ -8,7 +8,7 @@ struct VCallObj_80296D9C { virtual void v0(); virtual void v1(); virtual void v2
 
 extern "C" void fn_802956D4(void *);
 extern "C" void fn_80295C38(void *);
-extern "C" void fn_80293C44(void *);
+extern "C" void __dt__Q44nw4r3snd6detail10StrmPlayerFv(void *);
 
 #pragma dont_inline on
 void fn_80296D94(void* p) {
@@ -51,7 +51,7 @@ void fn_80296DD4(void* p) {
 }
 
 void fn_80296DDC(void* p) {
-    fn_80293C44((char*)p - 0xd0);
+    __dt__Q44nw4r3snd6detail10StrmPlayerFv((char*)p - 0xd0);
 }
 
 } // extern "C"

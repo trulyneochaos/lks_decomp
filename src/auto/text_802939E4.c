@@ -11,7 +11,7 @@ extern unsigned char lbl_80557B04;
 extern char lbl_804E0A50[], lbl_8047E4CC[];
 extern char lbl_804AA670[], lbl_804AA6F8[];
 extern unsigned CreateImpl__Q44nw4r3snd6detail8PoolImplFPvUlUl(void *, void *, int, int);
-int fn_802939E4(char *self)
+int __ct__Q44nw4r3snd6detail10StrmPlayerFv(char *self)
 {
     int zero = 0;
     char *p;

@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8027B454(void *);
-unsigned char fn_80247778(char *p) { return *(unsigned char *)(p + 0x21f); }
+unsigned char IsPrepared__Q44nw4r3snd6detail9StrmSoundCFv(char *p) { return *(unsigned char *)(p + 0x21f); }
 
 int fn_80247780(char *p, int i)
 {

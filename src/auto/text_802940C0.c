@@ -37,7 +37,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047E4CC[];
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int fn_802940C0(char *self, char *a1, int a2, int a3)
+int Prepare__Q44nw4r3snd6detail10StrmPlayerFPQ34nw4r2ut10FileStreamQ54nw4r3snd6detail10StrmPlayer15StartOffsetTypei(char *self, char *a1, int a2, int a3)
 {
     Obj2_802940C0 *p = (Obj2_802940C0 *)(self + 0x10c);
     OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv() + 0x354);

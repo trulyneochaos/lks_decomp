@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" {
-void fn_802977C4(int *p)
+void DetachSound__Q34nw4r3snd15StrmSoundHandleFv(int *p)
 {
     int a = *p;
     if (a != 0 && *(int **)(a + 0xe34) == p) {

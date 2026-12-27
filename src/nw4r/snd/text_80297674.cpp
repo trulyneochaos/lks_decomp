@@ -7,13 +7,13 @@ extern "C" {
 #pragma push
 
 extern char lbl_8047EA90[];
-extern char lbl_80557B08[];
+extern char typeInfo__Q44nw4r3snd6detail9StrmSound[];
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 
-// is the object's vtable/label word lbl_80557B08? if so return 1, else the object itself
+// is the object's vtable/label word typeInfo__Q44nw4r3snd6detail9StrmSound? if so return 1, else the object itself
 static void *IsSameSound_80297674(void *p)
 {
-    if (*(void **)p == lbl_80557B08) return (void *)1;
+    if (*(void **)p == typeInfo__Q44nw4r3snd6detail9StrmSound) return (void *)1;
     return 0;
 }
 
@@ -21,7 +21,7 @@ static void *IsSameSound_80297674(void *p)
 
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047EA90[];
-extern char lbl_80557B08[];
+extern char typeInfo__Q44nw4r3snd6detail9StrmSound[];
 void fn_80297674(void **pHandle, void *pSound)
 {
     int *sound;

@@ -42323,62 +42323,16 @@ nw4r/snd/text_80296CEC.cpp:
 nw4r/snd/text_80296D94.cpp:
 	.text       start:0x80296D94 end:0x80296DE4
 
-nw4r/snd/text_80296DE4.cpp:
-	extab       start:0x80024060 end:0x8002407C
-	extabindex  start:0x80043788 end:0x80043794
-	.text       start:0x80296DE4 end:0x80296FE0
-
-nw4r/snd/text_80296FE0.cpp:
-	extab       start:0x8002407C end:0x80024084
-	extabindex  start:0x80043794 end:0x800437A0
-	.text       start:0x80296FE0 end:0x80297020
-
-nw4r/snd/text_80297020.cpp:
-	extab       start:0x80024084 end:0x8002408C
-	extabindex  start:0x800437A0 end:0x800437AC
-	.text       start:0x80297020 end:0x80297154
-
-nw4r/snd/text_80297154.cpp:
-	extab       start:0x8002408C end:0x80024094
-	extabindex  start:0x800437AC end:0x800437B8
-	.text       start:0x80297154 end:0x802971F4
-
-nw4r/snd/text_802971F4.cpp:
-	extab       start:0x80024094 end:0x8002409C
-	extabindex  start:0x800437B8 end:0x800437C4
-	.text       start:0x802971F4 end:0x80297254
-
-nw4r/snd/text_80297254.cpp:
-	extab       start:0x8002409C end:0x800240A4
-	extabindex  start:0x800437C4 end:0x800437D0
-	.text       start:0x80297254 end:0x802972D4
-
-nw4r/snd/text_802972D4.cpp:
-	extab       start:0x800240A4 end:0x800240AC
-	extabindex  start:0x800437D0 end:0x800437DC
-	.text       start:0x802972D4 end:0x802973B4
-
-nw4r/snd/text_802973B4.cpp:
-	extab       start:0x800240AC end:0x800240D8
-	extabindex  start:0x800437DC end:0x800437E8
-	.text       start:0x802973B4 end:0x8029749C
-
-nw4r/snd/text_8029749C.cpp:
-	extab       start:0x800240D8 end:0x800240E0
-	extabindex  start:0x800437E8 end:0x800437F4
-	.text       start:0x8029749C end:0x802974F8
-
-nw4r/snd/text_802974F8.cpp:
-	extab       start:0x800240E0 end:0x8002410C
-	extabindex  start:0x800437F4 end:0x80043800
-	.text       start:0x802974F8 end:0x80297634
-
-nw4r/snd/text_80297634.cpp:
-	.text       start:0x80297634 end:0x80297668
-
-nw4r/snd/text_80297668.cpp:
-	.text       start:0x80297668 end:0x80297674
+nw4r/snd/snd_StrmSound.cpp:
+	extab       start:0x80024060 end:0x8002410C
+	extabindex  start:0x80043788 end:0x80043800
+	.text       start:0x80296DE4 end:0x80297674
 	.ctors      start:0x8045C150 end:0x8045C154
+	.rodata     start:0x8047EA30 end:0x8047EA90
+	.data       start:0x804AA7E0 end:0x804AA868
+	.sdata      start:0x805565D8 end:0x805565E0
+	.sbss       start:0x80557B08 end:0x80557B10
+	.sdata2     start:0x8055D128 end:0x8055D138
 
 nw4r/snd/text_80297674.cpp:
 	extab       start:0x8002410C end:0x80024128

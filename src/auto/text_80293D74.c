@@ -31,7 +31,7 @@ extern void fn_80294C14(char *);
 extern int fn_802928F4(void *);
 extern void fn_802929EC(void *, unsigned int);
 
-int fn_80293D74(Obj80293D74 *self, int arg1, int arg2, int arg3, int arg4)
+int Setup__Q44nw4r3snd6detail10StrmPlayerFPQ44nw4r3snd6detail14StrmBufferPooliUsi(Obj80293D74 *self, int arg1, int arg2, int arg3, int arg4)
 {
     int i;
     int j;

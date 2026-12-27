@@ -21,7 +21,7 @@ extern void __dl__FPv(void *);
 extern char lbl_8047E4CC[];
 extern char lbl_804AA670[];
 
-void fn_80293C44(Obj *self, int deleteFlag)
+void __dt__Q44nw4r3snd6detail10StrmPlayerFv(Obj *self, int deleteFlag)
 {
     if (self == 0) {
         return;

@@ -7,7 +7,7 @@ typedef struct {
     int d;
 } Lerp4;
 
-extern char lbl_804AA7E0[];
+extern char __vt__Q44nw4r3snd6detail9StrmSound[];
 extern float lbl_8055D128;
 
 static Lerp4 *S80296DE4_setup(Lerp4 *p)
@@ -19,15 +19,15 @@ static Lerp4 *S80296DE4_setup(Lerp4 *p)
     return p + 1;
 }
 void fn_80279B7C(void *self, void *a, void *b);
-void *fn_802939E4(void *self);
+void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *self);
 void *fn_80296DE4(char *self, void *a, void *b)
 {
     Lerp4 *p;
     float f;
 
     fn_80279B7C(self, a, b);
-    *(void **)self = lbl_804AA7E0;
-    fn_802939E4(self + 0x100);
+    *(void **)self = __vt__Q44nw4r3snd6detail9StrmSound;
+    __ct__Q44nw4r3snd6detail10StrmPlayerFv(self + 0x100);
     *(int *)(self + 0xe34) = 0;
     *(void **)(self + 0xe38) = a;
     f = lbl_8055D128;
