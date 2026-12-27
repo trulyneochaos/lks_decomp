@@ -2,6 +2,7 @@
 #define HBM_COMPAT_H
 
 /* nw4hbm base typedefs and decomp helper macros shared by the homebuttonLib sources. */
+#include <decomp.h>
 #include <revolution/types.h>
 #ifndef __MWERKS__
 /* lib/include/stddef.h offsetof is not a constant expression for clang templates. */
@@ -22,9 +23,6 @@ typedef unsigned char char8_t;
 
 #ifndef ALIGN
 #define ALIGN(x) __attribute__((aligned(x)))
-#endif
-#ifndef DECOMP_DONT_INLINE
-#define DECOMP_DONT_INLINE __attribute__((never_inline))
 #endif
 #ifndef OSSetAlarmUserDataAny
 #define OSSetAlarmUserDataAny(alarm_, data_) OSSetAlarmUserData(alarm_, (void*)(data_))

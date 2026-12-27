@@ -142,7 +142,7 @@ class SoundArchive {
     SoundType GetSoundType(u32 soundId) const;
 
     const char *GetSoundLabelString(u32 id) const;
-    u32 ConvertLabelStringToSoundId(char const *label) const DONT_INLINE;
+    u32 ConvertLabelStringToSoundId(char const *label) const DECOMP_DONT_INLINE;
     u32 ConvertLabelStringToPlayerId(const char *pLabel) const;
     u32 ConvertLabelStringToGroupId(const char *pLabel) const;
     u32 ConvertLabelStringToBankId(const char *pLabel) const;

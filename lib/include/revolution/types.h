@@ -27,6 +27,7 @@ typedef volatile f64 vf64;
 typedef int BOOL;
 
 #include <stddef.h>
+#include <macros.h>
 
 #ifndef nullptr
 #ifdef __cplusplus
@@ -137,23 +138,11 @@ typedef int BOOL;
 #define ALIGN_NEXT(X, N) ALIGN_PREV(((X) + (N) - 1), N)
 #endif
 
-#ifndef ARRAY_SIZE
-#define ARRAY_SIZE(o) (s32)(sizeof(o) / sizeof(o[0]))
-#endif
 #ifndef ARRAY_SIZEU
 #define ARRAY_SIZEU(o) (sizeof(o) / sizeof(o[0]))
 #endif
 
-#ifndef MAX
-#define MAX(x, y) ((x) > (y) ? (x) : (y))
-#endif
-#ifndef MIN
-#define MIN(x, y) ((x) < (y) ? (x) : (y))
-#endif
 
-#ifndef FOURCC
-#define FOURCC(c0, c1, c2, c3) (u32)((c0 & 0xFF) << 24 | (c1 & 0xFF) << 16 | (c2 & 0xFF) << 8 | (c3 & 0xFF))
-#endif
 
 #ifndef IS_ALIGNED
 #define IS_ALIGNED(x, align) (((unsigned long)(x) & ((align) - 1)) == 0)
@@ -231,8 +220,5 @@ void* __memcpy(void*, const void*, int);
 typedef unsigned long ulong;
 #endif
 
-#ifndef CW_DONT_INLINE
-#define CW_DONT_INLINE __attribute__((never_inline))
-#endif
 
 #endif  // TYPES_H

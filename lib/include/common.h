@@ -1,12 +1,8 @@
 #ifndef DECOMP_COMMON_TYPES_H
 #define DECOMP_COMMON_TYPES_H
 
-#ifndef MAX
-#define MAX(x, y) ((x) > (y) ? (x) : (y))
-#endif
-#ifndef MIN
-#define MIN(x, y) ((x) < (y) ? (x) : (y))
-#endif
+#include <decomp.h>
+
 
 #ifndef CLAMP
 #define CLAMP(low, high, x) ((x) > (high) ? (high) : ((x) < (low) ? (low) : (x)))
@@ -58,9 +54,6 @@
 #ifndef DECL_WEAK
 #define DECL_WEAK __declspec(weak)
 #endif
-#ifndef DONT_INLINE
-#define DONT_INLINE __attribute__((never_inline))
-#endif
 #ifndef FORCE_INLINE
 #define FORCE_INLINE inline
 #endif
@@ -76,9 +69,6 @@
 #endif
 #ifndef DECL_WEAK
 #define DECL_WEAK
-#endif
-#ifndef DONT_INLINE
-#define DONT_INLINE
 #endif
 #ifndef FORCE_INLINE
 #define FORCE_INLINE
@@ -117,9 +107,6 @@
 #endif
 #ifndef DECOMP_INLINE
 #define DECOMP_INLINE
-#endif
-#ifndef DECOMP_DONT_INLINE
-#define DECOMP_DONT_INLINE
 #endif
 #else
 // Force reference specific data
@@ -181,9 +168,6 @@
 #endif
 #ifndef DECOMP_INLINE
 #define DECOMP_INLINE inline
-#endif
-#ifndef DECOMP_DONT_INLINE
-#define DECOMP_DONT_INLINE __attribute__((never_inline))
 #endif
 #endif
 
