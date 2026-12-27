@@ -5,6 +5,7 @@
 #include <nw4r/g3d/g3d_calcview.h>
 #include <nw4r/g3d/g3d_scnobj.h>
 #include <nw4r/g3d/res/g3d_resmdl.h>
+
 #include <nw4r/math.h>
 
 namespace nw4r {
@@ -40,9 +41,7 @@ public:
         BYTE_CODE_DRAW_XLU,
     };
 
-#ifndef OPT
 #define OPT(KEY, VALUE) OPTID_##KEY = (0x20000 | (VALUE))
-#endif
     enum ScnMdlSimpleOption {
         OPT(NONE, 0),
         OPT(IGNORE_ANMCHR_TRANS, 1),
@@ -50,31 +49,27 @@ public:
 #undef OPT
 
 public:
-    static ScnMdlSimple* Construct(MEMAllocator* pAllocator, u32* pSize,
+    static ScnMdlSimple* Construct(MEMAllocator* pAllocator, size_t* pSize,
                                    ResMdl mdl, int numView);
 
     ScnMdlSimple(MEMAllocator* pAllocator, ResMdl mdl,
-                 math::MTX34* pWorldMtxArray, u32* pWorldMtxAttribArray,
+                 math::MTX34* pWorldMtxArray, ulong* pWorldMtxAttribArray,
                  math::MTX34* pViewPosMtxArray, math::MTX33* pViewNrmMtxArray,
                  math::MTX34* pViewTexMtxArray, int numView, int numViewMtx);
 
-    virtual void G3dProc(u32 task, u32 param, void* pInfo); // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo); // at 0xC
     virtual ~ScnMdlSimple();                                // at 0x10
 
-    virtual bool SetScnObjOption(u32 option, u32 value);         // at 0x20
-    virtual bool GetScnObjOption(u32 option, u32* pValue) const; // at 0x24
+    virtual bool SetScnObjOption(ulong option, ulong value);         // at 0x20
+    virtual bool GetScnObjOption(ulong option, ulong* pValue) const; // at 0x24
 
-    virtual bool
-    SetAnmObj(AnmObj* pObj,
-              AnmObjType type = ANMOBJTYPE_NOT_SPECIFIED); // at 0x34
-
-    virtual bool RemoveAnmObj(AnmObj* pObj);       // at 0x38
-    virtual AnmObj* RemoveAnmObj(AnmObjType type); // at 0x3C
-
+    virtual bool SetAnmObj(AnmObj* pObj, AnmObjType type);  // at 0x34
+    virtual bool RemoveAnmObj(AnmObj* pObj);                // at 0x38
+    virtual AnmObj* RemoveAnmObj(AnmObjType type);          // at 0x3C
     virtual AnmObj* GetAnmObj(AnmObjType type);             // at 0x40
     virtual const AnmObj* GetAnmObj(AnmObjType type) const; // at 0x44
 
-    bool GetScnMtxPos(math::MTX34* pMtx, ScnObjMtxType type, u32 idx) const;
+    bool GetScnMtxPos(math::MTX34* pMtx, ScnObjMtxType type, size_t idx) const;
 
     void UpdateFrame();
 
@@ -102,11 +97,11 @@ public:
     math::MTX34* GetWldMtxArray() {
         return mpWorldMtxArray;
     }
-    u32* GetWldMtxAttribArray() {
+    ulong* GetWldMtxAttribArray() {
         return mpWorldMtxAttribArray;
     }
 
-    u32 GetNumViewMtx() const {
+    ulong GetNumViewMtx() const {
         return mNumViewMtx;
     }
 
@@ -126,6 +121,9 @@ public:
     ResMdlDrawMode GetDrawMode() const {
         return mDrawMode;
     }
+    void SetDrawMode(ResMdlDrawMode mode) {
+        mDrawMode = mode;
+    }
 
     void SetScnMdlCallback(ICalcWorldCallback* pCallback) {
         mpCalcWorldCallback = pCallback;
@@ -138,10 +136,10 @@ public:
         return mCwcbTiming;
     }
 
-    void SetScnMdlCallbackNodeID(u32 id) {
+    void SetScnMdlCallbackNodeID(ulong id) {
         mCwcbNodeID = id;
     }
-    u32 GetScnMdlCallbackNodeID() const {
+    ulong GetScnMdlCallbackNodeID() const {
         return mCwcbNodeID;
     }
 
@@ -173,31 +171,31 @@ protected:
         sizeof(detail::MtxCacheMap) / sizeof(math::MTX34) + 1;
 
 protected:
-    void ScnMdlSmpl_CalcPosture(u32 param, const math::MTX34* pParent);
+    void ScnMdlSmpl_CalcPosture(ulong param, const math::MTX34* pParent);
 
-    void ScnMdlSmpl_G3DPROC_GATHER_SCNOBJ(u32 param,
+    void ScnMdlSmpl_G3DPROC_GATHER_SCNOBJ(ulong param,
                                           IScnObjGather* pCollection);
-    void ScnMdlSmpl_G3DPROC_CALC_WORLD(u32 param, const math::MTX34* pParent);
-    void ScnMdlSmpl_G3DPROC_CALC_MAT(u32 param, void* pInfo);
-    void ScnMdlSmpl_G3DPROC_CALC_VIEW(u32 param, const math::MTX34* pCamera);
-    void ScnMdlSmpl_G3DPROC_DRAW_OPA(u32 param, void* pInfo);
-    void ScnMdlSmpl_G3DPROC_DRAW_XLU(u32 param, void* pInfo);
+    void ScnMdlSmpl_G3DPROC_CALC_WORLD(ulong param, const math::MTX34* pParent);
+    void ScnMdlSmpl_G3DPROC_CALC_MAT(ulong param, void* pInfo);
+    void ScnMdlSmpl_G3DPROC_CALC_VIEW(ulong param, const math::MTX34* pCamera);
+    void ScnMdlSmpl_G3DPROC_DRAW_OPA(ulong param, void* pInfo);
+    void ScnMdlSmpl_G3DPROC_DRAW_XLU(ulong param, void* pInfo);
 
-    void ScnMdlSmpl_G3DPROC_UPDATEFRAME(u32 /* param */, void* /* pInfo */) {
+    void ScnMdlSmpl_G3DPROC_UPDATEFRAME(ulong /* param */, void* /* pInfo */) {
         UpdateFrame();
     }
 
 private:
     ResMdl mResMdl;                 // at 0xE8
     math::MTX34* mpWorldMtxArray;   // at 0xEC
-    u32* mpWorldMtxAttribArray;     // at 0xF0
+    ulong* mpWorldMtxAttribArray;     // at 0xF0
     math::MTX34* mpViewPosMtxArray; // at 0xF4
     math::MTX33* mpViewNrmMtxArray; // at 0xF8
     math::MTX34* mpViewTexMtxArray; // at 0xFC
     u8 mNumView;                    // at 0x100
     u8 mCurView;                    // at 0x101
     u16 mNumViewMtx;                // at 0x102
-    u32 mFlagScnMdlSimple;          // at 0x104
+    ulong mFlagScnMdlSimple;          // at 0x104
 
     const u8* mpByteCodeCalc;    // at 0x108
     const u8* mpByteCodeMix;     // at 0x10C
@@ -219,7 +217,7 @@ private:
     NW4R_G3D_RTTI_DECL_DERIVED(ScnMdlSimple, ScnLeaf);
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

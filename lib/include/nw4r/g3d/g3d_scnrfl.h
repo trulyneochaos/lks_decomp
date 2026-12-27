@@ -108,7 +108,7 @@ private:
     NW4R_G3D_RTTI_DECL_DERIVED(ScnRfl, ScnLeaf);
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

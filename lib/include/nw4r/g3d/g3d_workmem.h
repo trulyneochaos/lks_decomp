@@ -57,15 +57,15 @@ static const int WORKMEM_NUMSHPANMRESULT =
  *
  ******************************************************************************/
 math::VEC3* GetScaleTemporary();
-u32* GetMtxIDTemporary();
+ulong* GetMtxIDTemporary();
 MdlZ* GetMdlZTemporary();
 math::MTX34* GetSkinningMtxTemporary();
 math::MTX34* GetBillboardMtxTemporary();
 ShpAnmResultBuf* GetShpAnmResultBufTemporary();
 
-} // NAMESPACE workmem
-} // NAMESPACE detail
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace workmem
+} // namespace detail
+} // namespace g3d
+} // namespace nw4r
 
 #endif

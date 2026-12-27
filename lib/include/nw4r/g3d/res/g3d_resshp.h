@@ -49,7 +49,7 @@ public:
  ******************************************************************************/
 struct ResCacheVtxDescv {
     union {
-        u32 data_u32[0xC / sizeof(u32)];
+        ulong data_u32[0xC / sizeof(ulong)];
         u8 data[0xC / sizeof(u8)];
     }; // at 0x0
 
@@ -65,7 +65,7 @@ struct ResCacheVtxDescv {
 };
 
 struct ResMtxSetUsed {
-    u32 numMtxID;    // at 0x0
+    ulong numMtxID;    // at 0x0
     u16 vecMtxID[2]; // at 0x4
 };
 
@@ -78,24 +78,26 @@ struct ResShpData {
         FLAG_INVISIBLE = (1 << 1),
     };
 
-    u32 size;                                         // at 0x0
+    ulong size;                                         // at 0x0
     s32 toResMdlData;                                 // at 0x4
     s32 curMtxIdx;                                    // at 0x8
     ResCacheVtxDescv cache;                           // at 0xC
     ResTagDLData tagPrePrimDL;                        // at 0x18
     ResTagDLData tagPrimDL;                           // at 0x24
-    u32 vcdBitmap;                                    // at 0x30
-    u32 flag;                                         // at 0x34
+    ulong vcdBitmap;                                    // at 0x30
+    ulong flag;                                         // at 0x34
     s32 name;                                         // at 0x38
-    u32 id;                                           // at 0x3C
-    u32 numVtx;                                       // at 0x40
-    u32 numPolygon;                                   // at 0x44
+    ulong id;                                           // at 0x3C
+    ulong numVtx;                                       // at 0x40
+    ulong numPolygon;                                   // at 0x44
     s16 idVtxPosition;                                // at 0x48
     s16 idVtxNormal;                                  // at 0x4A
     s16 idVtxColor[GX_VA_TEX0 - GX_VA_CLR0];          // at 0x4C
     s16 idVtxTexCoord[GX_POS_MTX_ARRAY - GX_VA_TEX0]; // at 0x50
-    s32 toMtxSetUsed;                                 // at 0x60
-    ResMtxSetUsed msu;                                // at 0x64
+    s16 idVtxFurVec;                                  // at 0x60
+    s16 idVtxFurPos;                                  // at 0x62
+    s32 toMtxSetUsed;                                 // at 0x64
+    ResMtxSetUsed msu;                                // at 0x68
 };
 
 class ResShp : public ResCommon<ResShpData> {
@@ -107,20 +109,6 @@ public:
 
     ResMdl GetParent() const;
 
-    const char* GetName() const {
-        const ResShpData& r = ref();
-
-        if (r.name != 0) {
-            return reinterpret_cast<const char*>(&r) + r.name;
-        }
-
-        return NULL;
-    }
-
-    u32 GetID() const {
-        return ref().id;
-    }
-
     bool GXGetVtxDescv(GXVtxDescList* pList) const;
     bool GXGetVtxAttrFmtv(GXVtxAttrFmtList* pList) const;
     void GXSetArray(GXAttr attr, const void* pBase, u8 stride);
@@ -128,8 +116,9 @@ public:
 
     ResVtxPos GetResVtxPos() const;
     ResVtxNrm GetResVtxNrm() const;
-    ResVtxClr GetResVtxClr(u32 idx) const;
-    ResVtxTexCoord GetResVtxTexCoord(u32 idx) const;
+    ResVtxClr GetResVtxClr(ulong idx) const;
+    ResVtxTexCoord GetResVtxTexCoord(ulong idx) const;
+    ResVtxFurPos GetResVtxFurPos() const;
 
     void CallPrePrimitiveDisplayList(bool sync, bool cacheIsSame) const;
     void CallPrimitiveDisplayList(bool sync) const;
@@ -162,17 +151,9 @@ public:
     bool IsVisible() const {
         return !(ref().flag & ResShpData::FLAG_INVISIBLE);
     }
-
-    void SetVisible(bool visible) {
-        if (visible) {
-            ref().flag &= ~ResShpData::FLAG_INVISIBLE;
-        } else {
-            ref().flag |= ResShpData::FLAG_INVISIBLE;
-        }
-    }
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

@@ -2,11 +2,14 @@
 #define NW4R_G3D_RES_RES_MAT_H
 #include <nw4r/types_nw4r.h>
 
+#include <cstring>
+
 #include <nw4r/g3d/res/g3d_resanmtexsrt.h>
 #include <nw4r/g3d/res/g3d_rescommon.h>
 #include <nw4r/g3d/res/g3d_respltt.h>
 #include <nw4r/g3d/res/g3d_restev.h>
 #include <nw4r/g3d/res/g3d_restex.h>
+
 #include <nw4r/math.h>
 
 #include <revolution/GX.h>
@@ -95,6 +98,26 @@ struct ResMatMiscData {
     s8 normal_map_ref_light[GX_ITM_2 + 1]; // at 0x8
 };
 
+struct ResMatFurData {
+    enum LayerInterval {
+        UNIFORM,
+        TIP
+    };
+
+    f32 length;                // at 0x0
+    ulong lyrSize;             // at 0x4
+    LayerInterval lyrInterval; // at 0x8
+    f32 alphaCurve;            // at 0xC
+    f32 specCurve;             // at 0x10
+};
+
+class ResMatFur : public ResCommon<ResMatFurData> {
+public:
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResMatFur);
+
+    f32 GetLyrRate(ulong idx) const;
+};
+
 class ResMatMisc : public ResCommon<ResMatMiscData> {
 public:
     NW4R_G3D_RESOURCE_FUNC_DEF(ResMatMisc);
@@ -102,8 +125,10 @@ public:
     ResMatMisc CopyTo(void* pDst) const;
 
     GXBool GXGetZCompLoc() const;
+    void SetLightSetIdx(int);
     int GetLightSetIdx() const;
     int GetFogIdx() const;
+    void SetFogIdx(int);
 
     void GetIndirectTexMtxCalcMethod(GXIndTexMtxID id,
                                      ResMatMiscData::IndirectMethod* pMethod,
@@ -139,9 +164,9 @@ public:
 
     bool GXGetTexCoordGen2(GXTexCoordID id, GXTexGenType* pFunc,
                            GXTexGenSrc* pParam, GXBool* pNormalize,
-                           u32* pPostMtx) const;
+                           ulong* pPostMtx) const;
     void GXSetTexCoordGen2(GXTexCoordID id, GXTexGenType func,
-                           GXTexGenSrc param, GXBool normalize, u32 postMtx);
+                           GXTexGenSrc param, GXBool normalize, ulong postMtx);
 
     void EndEdit() {
         DCStore(false);
@@ -154,7 +179,7 @@ public:
  *
  ******************************************************************************/
 struct ResTexObjData {
-    u32 flagUsedTexMapID;           // at 0x0
+    ulong flagUsedTexMapID;           // at 0x0
     GXTexObj texObj[GX_MAX_TEXMAP]; // at 0x4
 };
 
@@ -181,7 +206,7 @@ public:
  *
  ******************************************************************************/
 struct ResTlutObjData {
-    u32 flagUsedTlutID;                     // at 0x0
+    ulong flagUsedTlutID;                     // at 0x0
     GXTlutObj tlutObj[GX_TLUT8 - GX_TLUT0]; // at 0x4
 };
 
@@ -222,7 +247,7 @@ struct TexMtxEffect : TexSrtTypedef {
 struct ResTexSrtData : TexSrtTypedef {
     static const int NUM_OF_TEXTURE = 8;
 
-    u32 flag;                            // at 0x0
+    ulong flag;                            // at 0x0
     TexMatrixMode texMtxMode;            // at 0x4
     TexSrt texSrt[NUM_OF_TEXTURE];       // at 0x8
     TexMtxEffect effect[NUM_OF_TEXTURE]; // at 0xA8
@@ -234,20 +259,20 @@ public:
 
     ResTexSrt CopyTo(void* pDst) const;
 
-    bool GetEffectMtx(u32 id, math::MTX34* pMtx) const;
-    bool SetEffectMtx(u32 id, const math::MTX34* pMtx);
+    bool GetEffectMtx(ulong id, math::MTX34* pMtx) const;
+    bool SetEffectMtx(ulong id, const math::MTX34* pMtx);
 
-    bool GetMapMode(u32 id, u32* pMode, int* pCamRef, int* pLightRef) const;
-    bool SetMapMode(u32 id, u32 mode, int camRef, int lightRef);
+    bool GetMapMode(ulong id, ulong* pMode, int* pCamRef, int* pLightRef) const;
+    bool SetMapMode(ulong id, ulong mode, int camRef, int lightRef);
 
-    TexSrt::Flag GetTexSrtFlag(u32 id) const {
+    TexSrt::Flag GetTexSrtFlag(ulong id) const {
         return static_cast<TexSrt::Flag>(
             (ref().flag >> id * TexSrt::NUM_OF_FLAGS) &
             (TexSrt::FLAG_ANM_EXISTS | TexSrt::FLAG_SCALE_ONE |
              TexSrt::FLAG_ROT_ZERO | TexSrt::FLAG_TRANS_ZERO));
     }
 
-    bool IsExist(u32 id) const {
+    bool IsExist(ulong id) const {
         if (IsValid()) {
             return ptr()->flag & (1 << id * TexSrt::NUM_OF_FLAGS);
         } else {
@@ -255,7 +280,7 @@ public:
         }
     }
 
-    bool IsIdentity(u32 id) const {
+    bool IsIdentity(ulong id) const {
         return (((ref().flag >> id * TexSrt::NUM_OF_FLAGS) &
                  TexSrt::FLAGSET_IDENTITY) == TexSrt::FLAGSET_IDENTITY) &&
                (ref().effect[id].misc_flag & TexMtxEffect::FLAG_IDENT);
@@ -285,11 +310,11 @@ struct Chan {
         FLAG_CTRL_ALPHA_ENABLE = (1 << 5),
     };
 
-    u32 flag;           // at 0x0
+    ulong flag;           // at 0x0
     GXColor matColor;   // at 0x4
     GXColor ambColor;   // at 0x8
-    u32 paramChanCtrlC; // at 0xC
-    u32 paramChanCtrlA; // at 0x10
+    ulong paramChanCtrlC; // at 0xC
+    ulong paramChanCtrlA; // at 0x10
 };
 
 struct ResChanData {
@@ -438,6 +463,8 @@ public:
     void CallDisplayList(u8 indNum, bool sync) const;
 
     bool GXGetIndTexMtx(GXIndTexMtxID id, math::MTX34* pMtx) const;
+    bool GXGetIndTexMtx(GXIndTexMtxID id, math::MTX34* pMtx,
+                        s8* pScaleExp) const;
     void GXSetIndTexMtx(GXIndTexMtxID id, const math::MTX34& rMtx, s8 scaleExp);
 
     void EndEdit() {
@@ -476,26 +503,6 @@ public:
     bool Bind(const ResFile file, ResTexObj texObj, ResTlutObj tlutObj);
     void Release(ResTexObj texObj, ResTlutObj tlutObj);
 
-    const char* GetTexName() const {
-        const ResTexPlttInfoData& r = ref();
-
-        if (r.nameTex != 0) {
-            return reinterpret_cast<const char*>(&r) + r.nameTex;
-        }
-
-        return NULL;
-    }
-
-    const char* GetPlttName() const {
-        const ResTexPlttInfoData& r = ref();
-
-        if (r.namePltt != 0) {
-            return reinterpret_cast<const char*>(&r) + r.namePltt;
-        }
-
-        return NULL;
-    }
-
     ResName GetTexResName() const {
         const ResTexPlttInfoData& r = ref();
 
@@ -520,12 +527,29 @@ public:
         return ref().namePltt != 0;
     }
 
-    GXTexMapID GetTexMapID() const {
-        return ref().mapID;
+    bool ForceBindTex(const ResTex tex, ResTexObj texObj, const char* pName,
+                      ulong len);
+    bool ForceBindPltt(const ResPltt pltt, ResTlutObj tlutObj,
+                       const char* pName, ulong len);
+
+    void ReleaseTex(ResTexObj texObj, const char* pName, ulong len) {
+        ResName name = GetTexResName();
+
+        if (name.IsValid() && len == name.GetLength() &&
+            std::strcmp(name.GetName(), pName) == 0) {
+            ref().pTexData = NULL;
+            texObj.Invalidate(ref().mapID);
+        }
     }
 
-    GXTlut GetTlutID() const {
-        return ref().tlutID;
+    void ReleasePltt(ResTlutObj tlutObj, const char* pName, ulong len) {
+        ResName name = GetPlttResName();
+
+        if (name.IsValid() && len == name.GetLength() &&
+            std::strcmp(name.GetName(), pName) == 0) {
+            ref().pPlttData = NULL;
+            tlutObj.Invalidate(static_cast<GXTlut>(ref().mapID));
+        }
     }
 
 private:
@@ -544,7 +568,7 @@ struct OffsetPair {
 };
 
 struct ResTexPlttInfoOffsetData {
-    u32 numOffset;     // at 0x0
+    ulong numOffset;     // at 0x0
     OffsetPair vec[1]; // at 0x4
 };
 
@@ -552,11 +576,11 @@ class ResTexPlttInfoOffset : public ResCommon<ResTexPlttInfoOffsetData> {
 public:
     NW4R_G3D_RESOURCE_FUNC_DEF(ResTexPlttInfoOffset);
 
-    u32 GetNumOffset() const {
+    ulong GetNumOffset() const {
         return ref().numOffset;
     }
 
-    ResTexPlttInfo GetResTexPlttInfo(u32 idx) {
+    ResTexPlttInfo GetResTexPlttInfo(ulong idx) {
         return ofs_to_obj<ResTexPlttInfo>(ref().vec[idx].toTexPlttInfo);
     }
 };
@@ -574,22 +598,23 @@ struct ResMatDLData {
 };
 
 struct ResMatData {
-    u32 size;                   // at 0x0
+    ulong size;                   // at 0x0
     s32 toResMdlData;           // at 0x4
     s32 name;                   // at 0x8
-    u32 id;                     // at 0xC
-    u32 flag;                   // at 0x10
+    ulong id;                     // at 0xC
+    ulong flag;                   // at 0x10
     ResGenModeData genMode;     // at 0x14
     ResMatMiscData misc;        // at 0x1C
     s32 toResTevData;           // at 0x28
-    u32 numResTexPlttInfo;      // at 0x2C
+    ulong numResTexPlttInfo;      // at 0x2C
     s32 toResTexPlttInfo;       // at 0x30
-    s32 toResUserData;          // at 0x34
-    s32 toResMatDLData;         // at 0x38
-    ResTexObjData texObjData;   // at 0x3C
-    ResTlutObjData tlutObjData; // at 0x140
-    ResTexSrtData texSrtData;   // at 0x1A4
-    ResChanData chan;           // at 0x3EC
+    s32 toResMatFurData;        // at 0x34
+    s32 toResUserData;          // at 0x38
+    s32 toResMatDLData;         // at 0x40
+    ResTexObjData texObjData;   // at 0x44
+    ResTlutObjData tlutObjData; // at 0x144
+    ResTexSrtData texSrtData;   // at 0x1A8
+    ResChanData chan;           // at 0x3F0
 };
 
 class ResMat : public ResCommon<ResMatData> {
@@ -600,20 +625,17 @@ public:
 
     bool Bind(const ResFile file);
     void Release();
+    bool ForceBindTex(const ResTex tex, const char* pName, ulong len);
+    bool ForceBindTex(const ResTex tex, const char* pName);
+    bool ForceBindPltt(const ResPltt pltt, const char* pName, ulong len);
+    bool ForceBindPltt(const ResPltt pltt, const char* pName);
+    void ReleaseTex(const char* pName, ulong len);
+    void ReleasePltt(const char* pName, ulong len);
+    void DCStore(bool sync);
 
     ResMdl GetParent();
 
-    const char* GetName() const {
-        const ResMatData& r = ref();
-
-        if (r.name != 0) {
-            return reinterpret_cast<const char*>(&r) + r.name;
-        }
-
-        return NULL;
-    }
-
-    u32 GetID() const {
+    ulong GetID() const {
         return ref().id;
     }
 
@@ -626,17 +648,17 @@ public:
     }
 
     ResTev GetResTev();
-    ResTev GetResTev() const;
+    ResMatFur GetResMatFur();
 
-    u32 GetNumResTexPlttInfo() const {
+    ulong GetNumResTexPlttInfo() const {
         return ref().numResTexPlttInfo;
     }
 
-    ResTexPlttInfo GetResTexPlttInfo(u32 idx) {
+    ResTexPlttInfo GetResTexPlttInfo(ulong id) {
         ResTexPlttInfoData* pData =
             ofs_to_ptr<ResTexPlttInfoData>(ref().toResTexPlttInfo);
 
-        return ResTexPlttInfo(&pData[idx]);
+        return ResTexPlttInfo(&pData[id]);
     }
 
     ResMatDLData* GetResMatDLData() {
@@ -676,7 +698,7 @@ public:
     }
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

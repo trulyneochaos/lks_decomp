@@ -9,7 +9,7 @@
 namespace nw4r {
 namespace g3d {
 
-// TODO(kiwi) Why?
+// TODO: Why?
 static const int TEV_STAGES_PER_DL = 2;
 
 struct ResTevCommonDL {
@@ -52,9 +52,9 @@ struct ResTevDL {
 };
 
 struct ResTevData {
-    u32 size;                               // at 0x0
+    ulong size;                               // at 0x0
     s32 toResMdlData;                       // at 0x4
-    u32 id;                                 // at 0x8
+    ulong id;                                 // at 0x8
     u8 nStages;                             // at 0xC
     u8 PADDING_0xD[0x10 - 0xD];             // at 0xD
     u8 texCoordToTexMapID[GX_MAX_TEXCOORD]; // at 0x10
@@ -73,8 +73,29 @@ public:
                                GXTevColorChan g, GXTevColorChan b,
                                GXTevColorChan a);
 
+    bool GXGetTevSwapMode(GXTevStageID stage, GXTevSwapSel* pRasSel,
+                          GXTevSwapSel* pTexSel) const;
+    bool GXGetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg* pA,
+                         GXTevAlphaArg* pB, GXTevAlphaArg* pC,
+                         GXTevAlphaArg* pD) const;
+    bool GXGetTevAlphaOp(GXTevStageID stage, GXTevOp* pOp, GXTevBias* pBias,
+                         GXTevScale* pScale, GXBool* pClamp,
+                         GXTevRegID* pOutReg) const;
+
     bool GXGetTevOrder(GXTevStageID stage, GXTexCoordID* pCoord,
                        GXTexMapID* pMap, GXChannelID* pChannel) const;
+
+    bool GXGetTevColorIn(GXTevStageID stage, GXTevColorArg* pA,
+                         GXTevColorArg* pB, GXTevColorArg* pC,
+                         GXTevColorArg* pD) const;
+    bool GXGetTevColorOp(GXTevStageID stage, GXTevOp* pOp, GXTevBias* pBias,
+                         GXTevScale* pScale, GXBool* pClamp,
+                         GXTevRegID* pOutReg) const;
+    bool GXGetTevIndirect(GXTevStageID stage, GXIndTexStageID* pIndStage,
+                          GXIndTexFormat* pFormat, GXIndTexBiasSel* pBias,
+                          GXIndTexMtxID* pMtx, GXIndTexWrap* pWrapS,
+                          GXIndTexWrap* pWrapT, GXBool* pAddPrev,
+                          GXBool* pUtcLod, GXIndTexAlphaSel* pAlphaSel) const;
 
     void GXSetTevColorIn(GXTevStageID stage, GXTevColorArg a, GXTevColorArg b,
                          GXTevColorArg c, GXTevColorArg d);
@@ -94,7 +115,7 @@ public:
     }
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

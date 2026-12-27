@@ -15,7 +15,7 @@ class AnmObjMatClr;
 void CalcMaterialDirectly(ResMdl mdl, AnmObjTexPat* pAnmTexPat,
                           AnmObjTexSrt* pAnmTexSrt, AnmObjMatClr* pAnmMatClr);
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

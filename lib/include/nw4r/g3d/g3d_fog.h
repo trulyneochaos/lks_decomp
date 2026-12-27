@@ -77,9 +77,17 @@ public:
     bool IsFogRangeAdjEnable() const {
         return IsValid() && ref().adjEnable == TRUE;
     }
+
+    void SetFogRangeAdjEnable(bool enable) {
+        if (!IsValid()) {
+            return;
+        }
+
+        ref().adjEnable = enable;
+    }
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

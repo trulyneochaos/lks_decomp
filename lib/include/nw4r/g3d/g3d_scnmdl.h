@@ -17,21 +17,26 @@ class ScnMdl : public ScnMdlSimple {
 public:
     class CopiedMatAccess {
     public:
-        CopiedMatAccess(ScnMdl* pScnMdl, u32 id);
+        CopiedMatAccess(ScnMdl* pScnMdl, size_t id);
 
         ResTexObj GetResTexObj(bool markDirty);
         ResTexSrt GetResTexSrt(bool markDirty);
         ResMatChan GetResMatChan(bool markDirty);
         ResGenMode GetResGenMode(bool markDirty);
+        ResMatMisc GetResMatMisc(bool markDirty);
+        ResMatMisc GetResMatMisc();
         ResMatPix GetResMatPix(bool markDirty);
         ResMatTevColor GetResMatTevColor(bool markDirty);
+        ResMatTevColor GetResMatTevColor();
+
+        bool IsValid() const { return mpScnMdl != NULL; }
         ResTev GetResTev(bool markDirty);
 
         ResTexSrt GetResTexSrtEx();
 
     private:
         ScnMdl* mpScnMdl;                     // at 0x0
-        u32 mMatID;                           // at 0x4
+        ulong mMatID;                           // at 0x4
         ResTexObj mTexObj;                    // at 0x8
         ResTlutObj mTlutObj;                  // at 0xC
         ResTexSrt mTexSrt;                    // at 0x10
@@ -47,20 +52,18 @@ public:
 
     class CopiedVisAccess {
     public:
-        CopiedVisAccess(ScnMdl* pScnMdl, u32 id);
+        CopiedVisAccess(ScnMdl* pScnMdl, ulong id);
 
         bool IsVisible() const;
         bool SetVisibilityEx(bool visible);
 
     private:
         ScnMdl* mpScnMdl; // at 0x0
-        u32 mNodeID;      // at 0x4
+        ulong mNodeID;      // at 0x4
         u8* mpVis;        // at 0x8
     };
 
-#ifndef OPT
 #define OPT(KEY, VALUE) OPTID_##KEY = (0x30000 | (VALUE))
-#endif
     enum ScnMdlOption {
         OPT(NONE, 0),
         OPT(VISBUFFER_REFRESH_NEEDED, 1),
@@ -84,6 +87,10 @@ public:
         BUFFER_RESVTXNRM = (1 << 13),
         BUFFER_RESVTXCLR = (1 << 14),
 
+        BUFFER_KEEP_VTX = (1 << 24),
+
+        REPLACEMENTFLAG_KEEP_VTX = (1 << 0),
+
         ANM_VIS = BUFFER_RESANMVIS,
         ANM_TEXPAT = BUFFER_RESTEXOBJ | BUFFER_RESTLUTOBJ,
         ANM_TEXSRT = BUFFER_RESTEXSRT | BUFFER_RESMATINDMTXSCALE,
@@ -92,33 +99,29 @@ public:
     };
 
 public:
-    static ScnMdl* Construct(MEMAllocator* pAllocator, u32* pSize, ResMdl mdl,
-                             u32 bufferOption, int numView);
+    static ScnMdl* Construct(MEMAllocator* pAllocator, size_t* pSize, ResMdl mdl,
+                             size_t bufferOption, int numView);
 
     ScnMdl(MEMAllocator* pAllocator, ResMdl mdl, math::MTX34* pWorldMtxArray,
-           u32* pWorldMtxAttribArray, math::MTX34* pViewPosMtxArray,
+           ulong* pWorldMtxAttribArray, math::MTX34* pViewPosMtxArray,
            math::MTX33* pViewNrmMtxArray, math::MTX34* pViewTexMtxArray,
            int numView, int numViewMtx, DrawResMdlReplacement* pReplacement,
-           u32* pMatBufferDirtyFlag);
+           ulong* pMatBufferDirtyFlag, ulong replacementFlag);
 
-    virtual void G3dProc(u32 task, u32 param, void* pInfo); // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo); // at 0xC
     virtual ~ScnMdl();                                      // at 0x10
 
-    virtual bool SetScnObjOption(u32 option, u32 value);         // at 0x20
-    virtual bool GetScnObjOption(u32 option, u32* pValue) const; // at 0x24
+    virtual bool SetScnObjOption(ulong option, ulong value);         // at 0x20
+    virtual bool GetScnObjOption(ulong option, ulong* pValue) const; // at 0x24
 
-    virtual bool
-    SetAnmObj(AnmObj* pObj,
-              AnmObjType type = ANMOBJTYPE_NOT_SPECIFIED); // at 0x34
-
-    virtual bool RemoveAnmObj(AnmObj* pObj);       // at 0x38
-    virtual AnmObj* RemoveAnmObj(AnmObjType type); // at 0x3C
-
+    virtual bool SetAnmObj(AnmObj* pObj, AnmObjType type);  // at 0x34
+    virtual bool RemoveAnmObj(AnmObj* pObj);                // at 0x38
+    virtual AnmObj* RemoveAnmObj(AnmObjType type);          // at 0x3C
     virtual AnmObj* GetAnmObj(AnmObjType type);             // at 0x40
     virtual const AnmObj* GetAnmObj(AnmObjType type) const; // at 0x44
 
     void InitBuffer();
-    void CleanMatBuffer(u32 idx, u32 option);
+    void CleanMatBuffer(ulong idx, ulong option);
     void CleanVisBuffer();
 
     AnmObjShp* GetAnmObjShp() {
@@ -130,11 +133,11 @@ public:
     }
 
 protected:
-    void ScnMdl_G3DPROC_CALC_WORLD(u32 param, const math::MTX34* pParent);
-    void ScnMdl_G3DPROC_CALC_MAT(u32 param, void* pInfo);
-    void ScnMdl_G3DPROC_CALC_VTX(u32 param, void* pInfo);
-    void ScnMdl_G3DPROC_DRAW_OPA(u32 param, void* pInfo);
-    void ScnMdl_G3DPROC_DRAW_XLU(u32 param, void* pInfo);
+    void ScnMdl_G3DPROC_CALC_WORLD(ulong param, const math::MTX34* pParent);
+    void ScnMdl_G3DPROC_CALC_MAT(ulong param, void* pInfo);
+    void ScnMdl_G3DPROC_CALC_VTX(ulong param, void* pInfo);
+    void ScnMdl_G3DPROC_DRAW_OPA(ulong param, void* pInfo);
+    void ScnMdl_G3DPROC_DRAW_XLU(ulong param, void* pInfo);
 
 private:
     enum VisBufferFlag {
@@ -153,23 +156,24 @@ private:
         mFlagVisBuffer |= VISBUFFER_DIRTY;
     }
 
-    bool IsMatBufferDirty(u32 idx, u32 option) const {
+    bool IsMatBufferDirty(ulong idx, ulong option) const {
         return option & mpMatBufferDirtyFlag[idx];
     }
-    void MatBufferDirty(u32 idx, u32 option) {
+    void MatBufferDirty(ulong idx, ulong option) {
         mpMatBufferDirtyFlag[idx] |= option;
     }
 
 private:
     AnmObjShp* mpAnmObjShp;             // at 0x138
-    u32 mFlagVisBuffer;                 // at 0x13C
-    u32* mpMatBufferDirtyFlag;          // at 0x140
+    ulong mFlagVisBuffer;                 // at 0x13C
+    ulong* mpMatBufferDirtyFlag;          // at 0x140
     DrawResMdlReplacement mReplacement; // at 0x144
+    ulong mReplacementFlag;               // at 0x184
 
     NW4R_G3D_RTTI_DECL_DERIVED(ScnMdl, ScnMdlSimple);
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

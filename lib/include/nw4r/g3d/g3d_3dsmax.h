@@ -14,9 +14,9 @@ namespace dcc {
 bool CalcTexMtx_3dsmax(math::MTX34* pMtx, bool set, const TexSrt& rSrt,
                        TexSrt::Flag flag);
 
-} // NAMESPACE dcc
-} // NAMESPACE detail
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace dcc
+} // namespace detail
+} // namespace g3d
+} // namespace nw4r
 
 #endif

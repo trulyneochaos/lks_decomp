@@ -44,11 +44,11 @@ inline f32 U16_0ToF32(const u16* pPtr) {
 inline f32 S7_8ToF32(register const s16* pPtr) {
     register f32 f;
 
-#ifdef __MWERKS__
-    ASM (
+    // clang-format off
+    asm {
         psq_l f, 0(pPtr), 1, 7
-    )
-#endif
+    }
+    // clang-format on
 
     return f;
 }
@@ -56,11 +56,11 @@ inline f32 S7_8ToF32(register const s16* pPtr) {
 inline f32 S10_5ToF32(register const s16* pPtr) {
     register f32 f;
 
-#ifdef __MWERKS__
-    ASM (
+    // clang-format off
+    asm {
         psq_l f, 0(pPtr), 1, 6
-    )
-#endif
+    }
+    // clang-format on
 
     return f;
 }
@@ -80,11 +80,11 @@ inline s16 F32ToS10_5(register f32 f) {
     s16 x;
     register s16* pPtr = &x;
 
-#ifdef __MWERKS__
-    ASM (
+    // clang-format off
+    asm {
         psq_st f, 0(pPtr), 1, 6
-    )
-#endif
+    }
+    // clang-format on
 
     return x;
 }
@@ -114,8 +114,8 @@ inline void Init() {
     SetGQR7_S7_8();
 }
 
-} // NAMESPACE detail
-} // NAMESPACE fastcast
+} // namespace detail
+} // namespace fastcast
 
 /******************************************************************************
  *
@@ -124,23 +124,23 @@ inline void Init() {
  ******************************************************************************/
 namespace DC {
 
-inline void StoreRange(void* pBase, u32 size) {
+inline void StoreRange(void* pBase, ulong size) {
     DCStoreRange(pBase, size);
 }
 
-inline void StoreRangeNoSync(void* pBase, u32 size) {
+inline void StoreRangeNoSync(void* pBase, ulong size) {
     DCStoreRangeNoSync(pBase, size);
 }
 
-inline void FlushRangeNoSync(void* pBase, u32 size) {
+inline void FlushRangeNoSync(void* pBase, ulong size) {
     DCFlushRangeNoSync(pBase, size);
 }
 
-inline void InvalidateRange(void* pBase, u32 size) {
+inline void InvalidateRange(void* pBase, ulong size) {
     DCInvalidateRange(pBase, size);
 }
 
-} // NAMESPACE DC
+} // namespace DC
 
 /******************************************************************************
  *
@@ -149,10 +149,10 @@ inline void InvalidateRange(void* pBase, u32 size) {
  ******************************************************************************/
 namespace detail {
 
-void Copy32ByteBlocks(void* pDst, const void* pSrc, u32 size);
-void ZeroMemory32ByteBlocks(void* pDst, u32 size);
+void Copy32ByteBlocks(void* pDst, const void* pSrc, ulong size);
+void ZeroMemory32ByteBlocks(void* pDst, ulong size);
 
-} // NAMESPACE detail
+} // namespace detail
 
 /******************************************************************************
  *
@@ -163,7 +163,7 @@ inline void InitFastCast() {
     fastcast::detail::Init();
 }
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

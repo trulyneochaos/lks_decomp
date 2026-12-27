@@ -13,13 +13,14 @@ namespace g3d {
 // Forward declarations
 namespace G3DState {
 class IndMtxOp;
-} // NAMESPACE G3DState
+} // namespace G3DState
 
 enum Draw1Mat1ShpCtrl {
     DRAW1MAT1SHP_CTRL_NOPPCSYNC = (1 << 0),
     DRAW1MAT1SHP_CTRL_NOSWAPSHP = (1 << 1),
     DRAW1MAT1SHP_CTRL_CULL_FRONT = (1 << 2),
     DRAW1MAT1SHP_CTRL_FORCE_LIGHTOFF = (1 << 3),
+    DRAW1MAT1SHP_CTRL_IGNORE_MATERIAL = (1 << 4),
 };
 
 struct Draw1Mat1ShpSwap {
@@ -43,11 +44,11 @@ struct Draw1Mat1ShpSwap {
 };
 
 void Draw1Mat1ShpDirectly(ResMat mat, ResShp shp, const math::MTX34* pViewPos,
-                          const math::MTX34* pViewNrm, u32 ctrl,
+                          const math::MTX34* pViewNrm, ulong ctrl,
                           Draw1Mat1ShpSwap* pSwap,
                           G3DState::IndMtxOp* pIndMtxOp);
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

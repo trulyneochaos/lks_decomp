@@ -3,6 +3,7 @@
 #include <nw4r/types_nw4r.h>
 
 #include <nw4r/g3d/g3d_obj.h>
+
 #include <nw4r/math.h>
 
 namespace nw4r {
@@ -54,9 +55,7 @@ public:
         BOUNDINGVOLUME_MAX
     };
 
-#ifndef OPT
 #define OPT(KEY, VALUE) OPTID_##KEY = (0x00000 | (VALUE))
-#endif
     enum ScnObjOption {
         OPT(NONE, 0),
         OPT(DISABLE_GATHER_SCNOBJ, 1),
@@ -75,9 +74,7 @@ public:
         CALLBACK_TIMING_A = (1 << 0),
         CALLBACK_TIMING_B = (1 << 1),
         CALLBACK_TIMING_C = (1 << 2),
-
-        CALLBACK_TIMING_ALL =
-            CALLBACK_TIMING_A | CALLBACK_TIMING_B | CALLBACK_TIMING_C
+        CALLBACK_TIMING_ALL = (CALLBACK_TIMING_A | CALLBACK_TIMING_B | CALLBACK_TIMING_C)
     };
 
     enum ExecOp {
@@ -91,20 +88,20 @@ public:
 public:
     explicit ScnObj(MEMAllocator* pAllocator);
 
-    virtual void G3dProc(u32 task, u32 param, void* pInfo) = 0; // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo) = 0; // at 0xC
     virtual ~ScnObj();                                          // at 0x10
 
     virtual ForEachResult ForEach(ForEachFunc pFunc, void* pInfo,
                                   bool postOrder) = 0; // at 0x1C
 
-    virtual bool SetScnObjOption(u32 option, u32 value);         // at 0x20
-    virtual bool GetScnObjOption(u32 option, u32* pValue) const; // at 0x24
+    virtual bool SetScnObjOption(ulong option, ulong value);         // at 0x20
+    virtual bool GetScnObjOption(ulong option, ulong* pValue) const; // at 0x24
 
     virtual f32 GetValueForSortOpa() const; // at 0x28
     virtual f32 GetValueForSortXlu() const; // at 0x2C
 
     virtual void CalcWorldMtx(const math::MTX34* pParent,
-                              u32* pParam); // at 0x30
+                              ulong* pParam); // at 0x30
 
     void CalcViewMtx(const math::MTX34* pCamera);
 
@@ -122,13 +119,6 @@ public:
     void SetPriorityDrawXlu(int prio);
     int GetPriorityDrawXlu() const {
         return mPriorityDrawXlu;
-    }
-
-    void SetScnObjCallback(IScnObjCallback* pCallback) {
-        mpFuncObjExec = pCallback;
-    }
-    IScnObjCallback* GetScnObjCallback() {
-        return mpFuncObjExec;
     }
 
     void EnableScnObjCallbackTiming(Timing timing);
@@ -165,21 +155,19 @@ protected:
     };
 
 protected:
-    void SetScnObjFlag(ScnObjFlag flag, u32 on) {
+    void SetScnObjFlag(ScnObjFlag flag, ulong on) {
         if (on) {
             mScnObjFlags |= flag;
         } else {
             mScnObjFlags &= ~flag;
         }
     }
-    u32 TestScnObjFlag(ScnObjFlag flag) const {
+    ulong TestScnObjFlag(ScnObjFlag flag) const {
         return (mScnObjFlags & flag) != 0;
     }
 
-    bool IsG3dProcDisabled(u32 task) const {
-        if (task < __G3DPROC_OPTIONAL_END &&
-            ((1 << (task - 1)) & mScnObjFlags)) {
-
+    bool IsG3dProcDisabled(ulong task) const {
+        if (task < __G3DPROC_OPTIONAL_END && ((1 << task - 1) & mScnObjFlags)) {
             return true;
         }
 
@@ -189,18 +177,18 @@ protected:
     /**
      * Defined elsewhere to resolve circular dependency with IScnObjCallback
      */
-    inline void CheckCallback_CALC_VIEW(Timing timing, u32 param, void* pInfo);
-    inline void CheckCallback_CALC_MAT(Timing timing, u32 param, void* pInfo);
-    inline void CheckCallback_CALC_WORLD(Timing timing, u32 param, void* pInfo);
-    inline void CheckCallback_DRAW_OPA(Timing timing, u32 param, void* pInfo);
-    inline void CheckCallback_DRAW_XLU(Timing timing, u32 param, void* pInfo);
+    inline void CheckCallback_CALC_VIEW(Timing timing, ulong param, void* pInfo);
+    inline void CheckCallback_CALC_MAT(Timing timing, ulong param, void* pInfo);
+    inline void CheckCallback_CALC_WORLD(Timing timing, ulong param, void* pInfo);
+    inline void CheckCallback_DRAW_OPA(Timing timing, ulong param, void* pInfo);
+    inline void CheckCallback_DRAW_XLU(Timing timing, ulong param, void* pInfo);
 
 protected:
     math::MTX34 mMtxArray[MTX_TYPE_MAX];  // at 0xC
     math::AABB mAABB[BOUNDINGVOLUME_MAX]; // at 0x9C
 
 private:
-    u32 mScnObjFlags;               // at 0xCC
+    ulong mScnObjFlags;               // at 0xCC
     u8 mPriorityDrawOpa;            // at 0xD0
     u8 mPriorityDrawXlu;            // at 0xD1
     u8 PADDING_0xD2;                // at 0xD2
@@ -229,6 +217,11 @@ public:
         CULLINGSTATUS_NOTEST
     };
 
+    enum CheckStatus {
+        CHECKSTATUS_GATHER_SCNOBJ,
+        CHECKSTATUS_IGNORE_SCNOBJ
+    };
+
 public:
     virtual ~IScnObjGather() {} // at 0x8
 
@@ -242,6 +235,10 @@ public:
 
     virtual void DrawOpa(ResMdlDrawMode* pForceMode) = 0; // at 0x20
     virtual void DrawXlu(ResMdlDrawMode* pForceMode) = 0; // at 0x24
+
+    virtual CheckStatus CheckScnObj(ScnObj* /* pObj */) {
+        return CHECKSTATUS_GATHER_SCNOBJ;
+    } // at 0x28
 };
 
 /******************************************************************************
@@ -254,23 +251,23 @@ public:
     virtual ~IScnObjCallback() {} // at 0x8
 
     virtual void ExecCallback_CALC_WORLD(ScnObj::Timing /* timing */,
-                                         ScnObj* /* pObj */, u32 /* param */,
+                                         ScnObj* /* pObj */, ulong /* param */,
                                          void* /* pInfo */) {} // at 0xC
 
     virtual void ExecCallback_CALC_MAT(ScnObj::Timing /* timing */,
-                                       ScnObj* /* pObj */, u32 /* param */,
+                                       ScnObj* /* pObj */, ulong /* param */,
                                        void* /* pInfo */) {} // at 0x10
 
     virtual void ExecCallback_CALC_VIEW(ScnObj::Timing /* timing */,
-                                        ScnObj* /* pObj */, u32 /* param */,
+                                        ScnObj* /* pObj */, ulong /* param */,
                                         void* /* pInfo */) {} // at 0x14
 
     virtual void ExecCallback_DRAW_OPA(ScnObj::Timing /* timing */,
-                                       ScnObj* /* pObj */, u32 /* param */,
+                                       ScnObj* /* pObj */, ulong /* param */,
                                        void* /* pInfo */) {} // at 0x18
 
     virtual void ExecCallback_DRAW_XLU(ScnObj::Timing /* timing */,
-                                       ScnObj* /* pObj */, u32 /* param */,
+                                       ScnObj* /* pObj */, ulong /* param */,
                                        void* /* pInfo */) {} // at 0x1C
 };
 
@@ -279,7 +276,7 @@ public:
  * ScnObj implementation
  *
  ******************************************************************************/
-void ScnObj::CheckCallback_CALC_VIEW(Timing timing, u32 param, void* pInfo) {
+void ScnObj::CheckCallback_CALC_VIEW(Timing timing, ulong param, void* pInfo) {
     if (mpFuncObjExec != NULL && (mCallbackExecOpMask & EXECOP_CALC_VIEW) &&
         (mCallbackTiming & timing)) {
 
@@ -287,7 +284,7 @@ void ScnObj::CheckCallback_CALC_VIEW(Timing timing, u32 param, void* pInfo) {
     }
 }
 
-void ScnObj::CheckCallback_CALC_MAT(Timing timing, u32 param, void* pInfo) {
+void ScnObj::CheckCallback_CALC_MAT(Timing timing, ulong param, void* pInfo) {
     if (mpFuncObjExec != NULL && (mCallbackExecOpMask & EXECOP_CALC_MAT) &&
         (mCallbackTiming & timing)) {
 
@@ -295,7 +292,7 @@ void ScnObj::CheckCallback_CALC_MAT(Timing timing, u32 param, void* pInfo) {
     }
 }
 
-void ScnObj::CheckCallback_CALC_WORLD(Timing timing, u32 param, void* pInfo) {
+void ScnObj::CheckCallback_CALC_WORLD(Timing timing, ulong param, void* pInfo) {
     if (mpFuncObjExec != NULL && (mCallbackExecOpMask & EXECOP_CALC_WORLD) &&
         (mCallbackTiming & timing)) {
 
@@ -303,7 +300,7 @@ void ScnObj::CheckCallback_CALC_WORLD(Timing timing, u32 param, void* pInfo) {
     }
 }
 
-void ScnObj::CheckCallback_DRAW_OPA(Timing timing, u32 param, void* pInfo) {
+void ScnObj::CheckCallback_DRAW_OPA(Timing timing, ulong param, void* pInfo) {
     if (mpFuncObjExec != NULL && (mCallbackExecOpMask & EXECOP_DRAW_OPA) &&
         (mCallbackTiming & timing)) {
 
@@ -311,7 +308,7 @@ void ScnObj::CheckCallback_DRAW_OPA(Timing timing, u32 param, void* pInfo) {
     }
 }
 
-void ScnObj::CheckCallback_DRAW_XLU(Timing timing, u32 param, void* pInfo) {
+void ScnObj::CheckCallback_DRAW_XLU(Timing timing, ulong param, void* pInfo) {
     if (mpFuncObjExec != NULL && (mCallbackExecOpMask & EXECOP_DRAW_XLU) &&
         (mCallbackTiming & timing)) {
 
@@ -332,9 +329,7 @@ public:
         NONUNIFORM_SCALED,
     };
 
-#ifndef OPT
 #define OPT(KEY, VALUE) OPTID_##KEY = (0x10000 | (VALUE))
-#endif
     enum ScnLeafOption {
         OPT(NONE, 0),
         OPT(DISABLE_DRAW_ALL, 1),
@@ -345,36 +340,32 @@ public:
     explicit ScnLeaf(MEMAllocator* pAllocator)
         : ScnObj(pAllocator), mScale(1.0f, 1.0f, 1.0f) {}
 
-    virtual void G3dProc(u32 task, u32 param, void* pInfo) = 0; // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo) = 0; // at 0xC
     virtual ~ScnLeaf() {}                                       // at 0x10
 
     virtual ForEachResult ForEach(ForEachFunc pFunc, void* pInfo,
                                   bool postOrder); // at 0x1C
 
-    virtual bool SetScnObjOption(u32 option, u32 value);         // at 0x20
-    virtual bool GetScnObjOption(u32 option, u32* pValue) const; // at 0x24
+    virtual bool SetScnObjOption(ulong option, ulong value);         // at 0x20
+    virtual bool GetScnObjOption(ulong option, ulong* pValue) const; // at 0x24
 
     virtual void CalcWorldMtx(const math::MTX34* pParent,
-                              u32* pParam); // at 0x30
+                              ulong* pParam); // at 0x30
 
     ScaleProperty GetScaleProperty() const;
 
-    const nw4r::math::VEC3& GetScale() const {
-        return mScale;
+    void SetScale(float x, float y, float z) {
+        mScale.x = x;
+        mScale.y = y;
+        mScale.z = z;
     }
 
-    void SetScale(f32 sx, f32 sy, f32 sz) {
-        mScale.x = sx;
-        mScale.y = sy;
-        mScale.z = sz;
-    }
-
-    void SetScale(const math::VEC3& rScale) {
-        mScale = rScale;
+    void SetScale(const math::VEC3& scale) {
+        mScale = scale;
     }
 
 protected:
-    void DefG3dProcScnLeaf(u32 task, u32 param, void* pInfo);
+    void DefG3dProcScnLeaf(ulong task, ulong param, void* pInfo);
 
 private:
     math::VEC3 mScale; // at 0xDC
@@ -389,16 +380,16 @@ private:
  ******************************************************************************/
 class ScnGroup : public ScnObj {
 public:
-    ScnGroup(MEMAllocator* pAllocator, ScnObj** ppObj, u32 capacity);
+    ScnGroup(MEMAllocator* pAllocator, ScnObj** ppObj, ulong capacity);
 
-    virtual void G3dProc(u32 task, u32 param, void* pInfo); // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo); // at 0xC
     virtual ~ScnGroup();                                    // at 0x10
 
     virtual ForEachResult ForEach(ForEachFunc pFunc, void* pInfo,
                                   bool postOrder); // at 0x1C
 
-    virtual bool Insert(u32 idx, ScnObj* pObj); // at 0x34
-    virtual ScnObj* Remove(u32 idx);            // at 0x38
+    virtual bool Insert(ulong idx, ScnObj* pObj); // at 0x34
+    virtual ScnObj* Remove(ulong idx);            // at 0x38
     virtual bool Remove(ScnObj* pObj);          // at 0x3C
 
     ScnObj** Begin() {
@@ -408,11 +399,11 @@ public:
         return mpScnObjArray + mNumScnObj;
     }
 
-    ScnObj* operator[](u32 idx) {
+    ScnObj* operator[](ulong idx) {
         return mpScnObjArray[idx];
     }
 
-    u32 Size() const {
+    ulong Size() const {
         return mNumScnObj;
     }
     bool Empty() const {
@@ -437,23 +428,23 @@ public:
     }
 
 protected:
-    void DefG3dProcScnGroup(u32 task, u32 param, void* pInfo);
+    void DefG3dProcScnGroup(ulong task, ulong param, void* pInfo);
 
 private:
-    void ScnGroup_G3DPROC_GATHER_SCNOBJ(u32 param, IScnObjGather* pCollection);
-    void ScnGroup_G3DPROC_CALC_WORLD(u32 param, const math::MTX34* pParent);
-    void ScnGroup_G3DPROC_CALC_MAT(u32 param, void* pInfo);
-    void ScnGroup_G3DPROC_CALC_VIEW(u32 param, const math::MTX34* pCamera);
+    void ScnGroup_G3DPROC_GATHER_SCNOBJ(ulong param, IScnObjGather* pCollection);
+    void ScnGroup_G3DPROC_CALC_WORLD(ulong param, const math::MTX34* pParent);
+    void ScnGroup_G3DPROC_CALC_MAT(ulong param, void* pInfo);
+    void ScnGroup_G3DPROC_CALC_VIEW(ulong param, const math::MTX34* pCamera);
 
 private:
     ScnObj** mpScnObjArray; // at 0xDC
-    u32 mSizeScnObj;        // at 0xE0
-    u32 mNumScnObj;         // at 0xE4
+    ulong mSizeScnObj;        // at 0xE0
+    ulong mNumScnObj;         // at 0xE4
 
     NW4R_G3D_RTTI_DECL_DERIVED(ScnGroup, ScnObj);
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

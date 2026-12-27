@@ -8,6 +8,7 @@
 #include <nw4r/g3d/res/g3d_resnode.h>
 #include <nw4r/g3d/res/g3d_resshp.h>
 #include <nw4r/g3d/res/g3d_resvtx.h>
+
 #include <nw4r/math.h>
 
 namespace nw4r {
@@ -39,18 +40,18 @@ enum ScalingRule {
 };
 
 struct ResMtxIDToNodeIDData {
-    u32 numMtxID; // at 0x0
+    ulong numMtxID; // at 0x0
 };
 
 struct ResMdlInfoData : ResMdlInfoDataTypedef {
-    u32 size;                   // at 0x0
+    ulong size;                   // at 0x0
     s32 toResMdlData;           // at 0x4
     ScalingRule scaling_rule;   // at 0x8
     TexMatrixMode tex_mtx_mode; // at 0xC
     s32 vertex_size;            // at 0x10
     s32 triangle_size;          // at 0x14
     s32 original_path;          // at 0x18
-    u32 numViewMtx;             // at 0x1C
+    ulong numViewMtx;             // at 0x1C
     bool need_nrm_mtx_array;    // at 0x20
     bool need_tex_mtx_array;    // at 0x21
     bool is_valid_volume;       // at 0x22
@@ -69,7 +70,7 @@ public:
         return ref().scaling_rule;
     }
 
-    u32 GetNumViewMtx() const {
+    ulong GetNumViewMtx() const {
         return ref().numViewMtx;
     }
 
@@ -77,7 +78,7 @@ public:
         return static_cast<EnvelopeMatrixMode>(ref().envelope_mtx_mode);
     }
 
-    u32 GetNumPosNrmMtx() const {
+    ulong GetNumPosNrmMtx() const {
         const ResMtxIDToNodeIDData* pData =
             reinterpret_cast<const ResMtxIDToNodeIDData*>(
                 reinterpret_cast<const u8*>(&ref()) + ref().toMtxIDToNodeID);
@@ -85,7 +86,7 @@ public:
         return pData->numMtxID;
     }
 
-    s32 GetNodeIDFromMtxID(u32 id) const {
+    s32 GetNodeIDFromMtxID(ulong id) const {
         const s32* pArray = reinterpret_cast<const s32*>(
             reinterpret_cast<const u8*>(&ref()) + ref().toMtxIDToNodeID +
             sizeof(ResMtxIDToNodeIDData));
@@ -101,7 +102,7 @@ public:
  ******************************************************************************/
 struct ResMdlData {
     ResBlockHeaderData header;         // at 0x0
-    u32 revision;                      // at 0x8
+    ulong revision;                      // at 0x8
     s32 toResFileData;                 // at 0xC
     s32 toResByteCodeDic;              // at 0x10
     s32 toResNodeDic;                  // at 0x14
@@ -109,18 +110,21 @@ struct ResMdlData {
     s32 toResVtxNrmDic;                // at 0x1C
     s32 toResVtxClrDic;                // at 0x20
     s32 toResVtxTexCoordDic;           // at 0x24
-    s32 toResMatDic;                   // at 0x28
-    s32 toResTevDic;                   // at 0x2C
-    s32 toResShpDic;                   // at 0x30
-    s32 toResTexNameToTexPlttInfoDic;  // at 0x34
-    s32 toResPlttNameToTexPlttInfoDic; // at 0x38
-    s32 name;                          // at 0x3C
-    ResMdlInfoData info;               // at 0x40
+    s32 toResVtxFurVecDic;             // at 0x28
+    s32 toResVtxFurPosDic;             // at 0x2C
+    s32 toResMatDic;                   // at 0x30
+    s32 toResTevDic;                   // at 0x34
+    s32 toResShpDic;                   // at 0x38
+    s32 toResTexNameToTexPlttInfoDic;  // at 0x3C
+    s32 toResPlttNameToTexPlttInfoDic; // at 0x40
+    s32 toResUserData;                 // at 0x44
+    s32 name;                          // at 0x48
+    ResMdlInfoData info;               // at 0x4C
 };
 
 class ResMdl : public ResCommon<ResMdlData> {
 public:
-    static const u32 SIGNATURE = FOURCC('M', 'D', 'L', '0');
+    static const ulong SIGNATURE = 'MDL0';
     static const int REVISION = 9;
 
 public:
@@ -131,8 +135,10 @@ public:
 
     bool Bind(const ResFile file);
     void Release();
+    void ReleaseTex(const char* pName);
+    void ReleasePltt(const char* pName);
 
-    u32 GetRevision() const {
+    ulong GetRevision() const {
         return ref().revision;
     }
 
@@ -145,40 +151,47 @@ public:
     ResNode GetResNode(const char* pName) const;
     ResNode GetResNode(const ResName name) const;
     ResNode GetResNode(int idx) const;
-    ResNode GetResNode(u32 idx) const;
-    u32 GetResNodeNumEntries() const;
+    ResNode GetResNode(ulong idx) const;
+    ulong GetResNodeNumEntries() const;
 
     ResVtxPos GetResVtxPos(const ResName name) const;
     ResVtxPos GetResVtxPos(int idx) const;
-    ResVtxPos GetResVtxPos(u32 idx) const;
-    u32 GetResVtxPosNumEntries() const;
+    ResVtxPos GetResVtxPos(ulong idx) const;
+    ulong GetResVtxPosNumEntries() const;
 
     ResVtxNrm GetResVtxNrm(const ResName name) const;
     ResVtxNrm GetResVtxNrm(int idx) const;
-    ResVtxNrm GetResVtxNrm(u32 idx) const;
-    u32 GetResVtxNrmNumEntries() const;
+    ResVtxNrm GetResVtxNrm(ulong idx) const;
+    ulong GetResVtxNrmNumEntries() const;
 
     ResVtxClr GetResVtxClr(const ResName name) const;
     ResVtxClr GetResVtxClr(int idx) const;
-    ResVtxClr GetResVtxClr(u32 idx) const;
-    u32 GetResVtxClrNumEntries() const;
+    ResVtxClr GetResVtxClr(ulong idx) const;
+    ulong GetResVtxClrNumEntries() const;
 
     ResVtxTexCoord GetResVtxTexCoord(int idx) const;
-    u32 GetResVtxTexCoordNumEntries() const;
+    ulong GetResVtxTexCoordNumEntries() const;
+
+    ResVtxFurVec GetResVtxFurVec(ulong idx) const;
+    ulong GetResVtxFurVecNumEntries() const;
+
+    ResVtxFurPos GetResVtxFurPos(int idx) const;
+    ResVtxFurPos GetResVtxFurPos(ulong idx) const;
+    ulong GetResVtxFurPosNumEntries() const;
 
     ResMat GetResMat(const char* pName) const;
     ResMat GetResMat(const ResName name) const;
     ResMat GetResMat(int idx) const;
-    ResMat GetResMat(u32 idx) const;
-    u32 GetResMatNumEntries() const;
+    ResMat GetResMat(size_t idx) const;
+    ulong GetResMatNumEntries() const;
 
     ResShp GetResShp(const char* pName) const;
     ResShp GetResShp(int idx) const;
-    ResShp GetResShp(u32 idx) const;
-    u32 GetResShpNumEntries() const;
+    ResShp GetResShp(ulong idx) const;
+    ulong GetResShpNumEntries() const;
 
     ResTexPlttInfoOffset GetResTexPlttInfoOffsetFromTexName(int idx) const;
-    u32 GetResTexPlttInfoOffsetFromTexNameNumEntries() const;
+    ulong GetResTexPlttInfoOffsetFromTexNameNumEntries() const;
 
     ResMdlInfo GetResMdlInfo() {
         return ResMdlInfo(&ref().info);
@@ -188,7 +201,7 @@ public:
     }
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

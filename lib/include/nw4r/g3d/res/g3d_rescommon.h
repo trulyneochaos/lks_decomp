@@ -2,7 +2,12 @@
 #define NW4R_G3D_RES_RES_COMMON_H
 #include <nw4r/types_nw4r.h>
 
+#include <nw4r/ut.h>
+
 #include <revolution/GX.h>
+#include <revolution/GX/GXHardwareBP.h>
+#include <revolution/GX/GXHardwareCP.h>
+#include <revolution/GX/GXHardwareXF.h>
 
 /******************************************************************************
  *
@@ -13,35 +18,26 @@
 /**
  * Define ResName pascal string for file resource groups.
  */
-#ifndef NW4R_G3D_RESFILE_NAME_DEF
 #define NW4R_G3D_RESFILE_NAME_DEF(VAR, STR)                                    \
     nw4r::g3d::ResNameData27 ResNameData_##VAR ALIGN(32) = {sizeof(STR) - 1,   \
                                                             STR}
-#endif
 
 /**
  * Similar to "ofs_to_obj" but accounting for the additional -4 offset.
  * Debug builds show this behavior was not achieved through a function.
  */
-#ifndef NW4R_G3D_OFS_TO_RESNAME
 #define NW4R_G3D_OFS_TO_RESNAME(BASE, OFS)                                     \
-    nw4r::g3d::ResName((char*)(BASE) + (OFS) - sizeof(u32))
-#endif
+    nw4r::g3d::ResName((char*)(BASE) + (OFS) - sizeof(ulong))
 
 /**
  * Define common functions for resource classes.
  * @note Hides ResCommon::ref, why did they do this???
  */
-#ifndef NW4R_G3D_RESOURCE_FUNC_DEF
 #define NW4R_G3D_RESOURCE_FUNC_DEF(T)                                          \
     NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(T, T##Data)
-#endif
-#ifndef NW4R_G3D_RESOURCE_FUNC_DEF_EX
 #define NW4R_G3D_RESOURCE_FUNC_DEF_EX(TCLS, TDATA)                             \
     NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(TCLS, TDATA)
-#endif
 
-#ifndef NW4R_G3D_RESOURCE_FUNC_DEF_IMPL
 #define NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(TCLS, TDATA)                           \
     explicit TCLS(void* pData = NULL) : nw4r::g3d::ResCommon<TDATA>(pData) {}  \
                                                                                \
@@ -60,7 +56,6 @@
     bool operator!=(const TCLS& rOther) const {                                \
         return ptr() != rOther.ptr();                                          \
     }
-#endif
 
 namespace nw4r {
 namespace g3d {
@@ -95,49 +90,49 @@ public:
         return *mpData;
     }
 
-    template <typename TTo> TTo* ofs_to_ptr_raw(s32 ofs) {
-        return reinterpret_cast<TTo*>((char*)mpData + ofs);
+    template <typename T2> T2* ofs_to_ptr_raw(s32 ofs) {
+        return reinterpret_cast<T2*>((char*)mpData + ofs);
     }
-    template <typename TTo> const TTo* ofs_to_ptr_raw(s32 ofs) const {
-        return reinterpret_cast<const TTo*>((char*)mpData + ofs);
+    template <typename T2> const T2* ofs_to_ptr_raw(s32 ofs) const {
+        return reinterpret_cast<const T2*>((char*)mpData + ofs);
     }
 
-    template <typename TTo> TTo* ofs_to_ptr(s32 ofs) {
+    template <typename T2> T2* ofs_to_ptr(s32 ofs) {
         u8* pPtr = reinterpret_cast<u8*>(mpData);
 
         if (ofs != 0) {
-            return reinterpret_cast<TTo*>(pPtr + ofs);
+            return reinterpret_cast<T2*>(pPtr + ofs);
         }
 
         return NULL;
     }
-    template <typename TTo> const TTo* ofs_to_ptr(s32 ofs) const {
+    template <typename T2> const T2* ofs_to_ptr(s32 ofs) const {
         const u8* pPtr = reinterpret_cast<const u8*>(mpData);
 
         if (ofs != 0) {
-            return reinterpret_cast<const TTo*>(pPtr + ofs);
+            return reinterpret_cast<const T2*>(pPtr + ofs);
         }
 
         return NULL;
     }
 
-    template <typename TTo> TTo ofs_to_obj(s32 ofs) {
+    template <typename T2> T2 ofs_to_obj(s32 ofs) {
         u8* pPtr = reinterpret_cast<u8*>(mpData);
 
         if (ofs != 0) {
-            return TTo(pPtr + ofs);
+            return T2(pPtr + ofs);
         }
 
-        return TTo(NULL);
+        return T2(NULL);
     }
-    template <typename TTo> const TTo ofs_to_obj(s32 ofs) const {
+    template <typename T2> const T2 ofs_to_obj(s32 ofs) const {
         const u8* pPtr = reinterpret_cast<const u8*>(mpData);
 
         if (ofs != 0) {
-            return TTo(const_cast<u8*>(pPtr + ofs));
+            return T2(const_cast<u8*>(pPtr + ofs));
         }
 
-        return TTo(NULL);
+        return T2(NULL);
     }
 
 private:
@@ -149,15 +144,15 @@ private:
  */
 struct ResBlockHeaderData {
     char kind[4]; // at 0x0
-    u32 size;     // at 0x4
+    ulong size;     // at 0x4
 };
 
 /**
  * Name for file resource groups.
  */
 struct ResNameData27 {
-    u32 len;                    // at 0x0
-    char str[32 - sizeof(u32)]; // at 0x4
+    ulong len;                    // at 0x0
+    char str[32 - sizeof(ulong)]; // at 0x4
 };
 
 /******************************************************************************
@@ -166,7 +161,7 @@ struct ResNameData27 {
  *
  ******************************************************************************/
 struct ResNameData {
-    u32 len;     // at 0x0
+    ulong len;     // at 0x0
     char str[4]; // at 0x4
 };
 
@@ -174,7 +169,7 @@ class ResName : public ResCommon<const ResNameData> {
 public:
     explicit ResName(const void* pData) : ResCommon(pData) {}
 
-    u32 GetLength() const {
+    ulong GetLength() const {
         return ref().len;
     }
 
@@ -191,8 +186,8 @@ public:
  *
  ******************************************************************************/
 struct ResTagDLData {
-    u32 bufSize; // at 0x0
-    u32 cmdSize; // at 0x4
+    ulong bufSize; // at 0x0
+    ulong cmdSize; // at 0x4
     s32 toDL;    // at 0x8
 };
 
@@ -200,11 +195,11 @@ class ResTagDL : public ResCommon<ResTagDLData> {
 public:
     NW4R_G3D_RESOURCE_FUNC_DEF(ResTagDL);
 
-    u32 GetBufSize() const {
+    ulong GetBufSize() const {
         return ref().bufSize;
     }
 
-    u32 GetCmdSize() const {
+    ulong GetCmdSize() const {
         return ref().cmdSize;
     }
 
@@ -289,7 +284,7 @@ struct MtxDupParams {
     u8 fromMtxIdLo; // at 0x2
 };
 
-} // NAMESPACE ResByteCodeData
+} // namespace ResByteCodeData
 
 namespace detail {
 
@@ -302,8 +297,8 @@ inline u8 ResRead_u8(const u8* pPtr) {
     return *pPtr;
 }
 
-inline u32 ResRead_u32(const u8* pPtr) {
-    u32 value = ResRead_u8(pPtr++) << 24;
+inline ulong ResRead_u32(const u8* pPtr) {
+    ulong value = ResRead_u8(pPtr++) << 24;
     value |= ResRead_u8(pPtr++) << 16;
     value |= ResRead_u8(pPtr++) << 8;
     value |= ResRead_u8(pPtr++) << 0;
@@ -319,7 +314,7 @@ inline void ResWrite_u16(u8* pPtr, u16 data) {
     ResWrite_u8(pPtr++, data >> 0);
 }
 
-inline void ResWrite_u32(u8* pPtr, u32 data) {
+inline void ResWrite_u32(u8* pPtr, ulong data) {
     ResWrite_u8(pPtr++, data >> 24);
     ResWrite_u8(pPtr++, data >> 16);
     ResWrite_u8(pPtr++, data >> 8);
@@ -331,38 +326,38 @@ inline void ResWrite_u32(u8* pPtr, u32 data) {
  * GX Blitting Processor (BP)
  *
  ******************************************************************************/
-inline void ResReadBPCmd(const u8* pPtr, u32* pOut) {
+inline void ResReadBPCmd(const u8* pPtr, ulong* pOut) {
     // Skip over FIFO command byte
     *pOut = ResRead_u32(pPtr + 1);
 }
 
-void ResWriteBPCmd(u8* pPtr, u32 reg);
-void ResWriteBPCmd(u8* pPtr, u32 reg, u32 mask);
-void ResWriteSSMask(u8* pPtr, u32 value);
+void ResWriteBPCmd(u8* pPtr, ulong reg);
+void ResWriteBPCmd(u8* pPtr, ulong reg, ulong mask);
+void ResWriteSSMask(u8* pPtr, ulong value);
 
 /******************************************************************************
  *
  * GX Command Processor (CP)
  *
  ******************************************************************************/
-inline void ResReadCPCmd(const u8* pPtr, u32* pOut) {
+inline void ResReadCPCmd(const u8* pPtr, ulong* pOut) {
     // Skip over FIFO command byte + addr byte
     *pOut = ResRead_u32(pPtr + 2);
 }
 
-void ResWriteCPCmd(u8* pPtr, u8 addr, u32 value);
+void ResWriteCPCmd(u8* pPtr, u8 addr, ulong value);
 
 /******************************************************************************
  *
  * GX Transform Unit (XF)
  *
  ******************************************************************************/
-inline void ResReadXFCmd(const u8* pPtr, u32* pOut) {
+inline void ResReadXFCmd(const u8* pPtr, ulong* pOut) {
     // Skip over FIFO command byte + size short + addr short
     *pOut = ResRead_u32(pPtr + 5);
 }
 
-void ResWriteXFCmd(u8* pPtr, u16 addr, u32 value);
+void ResWriteXFCmd(u8* pPtr, u16 addr, ulong value);
 
 /******************************************************************************
  *
@@ -375,9 +370,12 @@ inline GXColor GetRGBA(u8 r, u8 g, u8 b, u8 a) {
 inline GXColorS10 GetRGBAS10(s16 r, s16 g, s16 b, s16 a) {
     return (GXColorS10){r, g, b, a};
 }
+inline GXColorS10 GetRGBAS10(const nw4r::ut::Color &col) {
+    return (GXColorS10){col.r, col.g, col.b, col.a};
+}
 
-} // NAMESPACE detail
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace detail
+} // namespace g3d
+} // namespace nw4r
 
 #endif

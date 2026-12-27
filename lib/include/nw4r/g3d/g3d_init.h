@@ -10,7 +10,7 @@ namespace g3d {
 void G3dInit(bool enableLockedCache);
 void G3dReset();
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

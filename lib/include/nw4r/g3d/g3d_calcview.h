@@ -23,28 +23,32 @@ struct MtxCacheMap {
     u8 prevTexArray[32 * sizeof(math::MTX44)];  // at 0x3800
 };
 
-} // NAMESPACE detail
+bool CalcViewNrmMtx(math::MTX33* pOut, const math::MTX34* pV);
+bool CalcViewTexMtx(math::MTX34* pOut, const math::MTX34* pV);
+bool CalcInvWorldMtx(math::MTX34* pOut, const math::MTX34* pW);
+
+} // namespace detail
 
 void CalcView(math::MTX34* pViewPosArray, math::MTX33* pViewNrmArray,
               const math::MTX34* pModelMtxArray,
-              const u32* pModelMtxAttribArray, u32 numMtx,
+              const ulong* pModelMtxAttribArray, ulong numMtx,
               const math::MTX34* pViewMtx, const ResMdl mdl,
               math::MTX34* pViewTexMtxArray);
 
 void CalcView_LC(math::MTX34* pViewPosArray, math::MTX33* pViewNrmArray,
                  const math::MTX34* pModelMtxArray,
-                 const u32* pModelMtxAttribArray, u32 numMtx,
+                 const ulong* pModelMtxAttribArray, ulong numMtx,
                  const math::MTX34* pViewMtx, const ResMdl mdl,
                  math::MTX34* pViewTexMtxArray);
 
 void CalcView_LC_DMA_ModelMtx(math::MTX34* pViewPosArray,
                               math::MTX33* pViewNrmArray,
                               const math::MTX34* pModelMtxArray,
-                              const u32* pModelMtxAttribArray, u32 numMtx,
+                              const ulong* pModelMtxAttribArray, ulong numMtx,
                               const math::MTX34* pViewMtx, const ResMdl mdl,
                               math::MTX34* pViewTexMtxArray);
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

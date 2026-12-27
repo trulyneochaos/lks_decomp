@@ -22,7 +22,7 @@ public:
 
 public:
     AnmObjChr(MEMAllocator* pAllocator, u16* pBindingBuf, int numBinding);
-    virtual void G3dProc(u32 task, u32 param, void* pInfo) = 0; // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo) = 0; // at 0xC
     virtual ~AnmObjChr() {}                                     // at 0x10
 
     virtual void SetFrame(f32 frame) = 0; // at 0x1C
@@ -36,7 +36,7 @@ public:
     virtual void Release();                  // at 0x34
 
     virtual const ChrAnmResult* GetResult(ChrAnmResult* pResult,
-                                          u32 idx) = 0; // at 0x38
+                                          ulong idx) = 0; // at 0x38
 
     virtual AnmObjChrRes* Attach(int idx, AnmObjChrRes* pRes); // at 0x3C
     virtual AnmObjChrRes* Detach(int idx);                     // at 0x40
@@ -45,13 +45,13 @@ public:
     virtual void SetWeight(int idx, f32 weight); // at 0x48
     virtual f32 GetWeight(int idx) const;        // at 0x4C
 
-    virtual bool Bind(const ResMdl mdl, u32 target,
+    virtual bool Bind(const ResMdl mdl, ulong target,
                       BindOption option) = 0; // at 0x50
-    virtual void Release(const ResMdl mdl, u32 target,
+    virtual void Release(const ResMdl mdl, ulong target,
                          BindOption option) = 0; // at 0x54
 
-    bool TestExistence(u32 idx) const;
-    bool TestDefined(u32 idx) const;
+    bool TestExistence(ulong idx) const;
+    bool TestDefined(ulong idx) const;
 
     void UseQuaternionBlend(bool enable) {
         SetAnmFlag(FLAG_USE_QUATERNION_ROTATION_BLEND, enable);
@@ -87,7 +87,7 @@ class AnmObjChrNode : public AnmObjChr {
 public:
     AnmObjChrNode(MEMAllocator* pAllocator, u16* pBindingBuf, int numBinding,
                   AnmObjChrRes** ppChildrenBuf, int numChildren);
-    virtual void G3dProc(u32 task, u32 param, void* pInfo); // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo); // at 0xC
     virtual ~AnmObjChrNode();                               // at 0x10
 
     virtual void SetFrame(f32 frame); // at 0x1C
@@ -104,10 +104,13 @@ public:
     virtual AnmObjChrRes* Detach(int idx);                     // at 0x40
     virtual void DetachAll();                                  // at 0x44
 
-    virtual bool Bind(const ResMdl mdl, u32 target,
+    virtual bool Bind(const ResMdl mdl, ulong target,
                       BindOption option); // at 0x50
-    virtual void Release(const ResMdl mdl, u32 target,
+    virtual void Release(const ResMdl mdl, ulong target,
                          BindOption option); // at 0x54
+
+    int Size() const { return mChildrenArraySize; }
+    AnmObjChrRes* GetChild(int idx) const { return mpChildrenArray[idx]; }
 
 protected:
     int mChildrenArraySize;         // at 0x18
@@ -123,7 +126,7 @@ protected:
  ******************************************************************************/
 class AnmObjChrBlend : public AnmObjChrNode {
 public:
-    static AnmObjChrBlend* Construct(MEMAllocator* pAllocator, u32* pSize,
+    static AnmObjChrBlend* Construct(MEMAllocator* pAllocator, size_t* pSize,
                                      ResMdl mdl, int numChildren);
 
     AnmObjChrBlend(MEMAllocator* pAllocator, u16* pBindingBuf, int numBinding,
@@ -133,7 +136,7 @@ public:
     virtual ~AnmObjChrBlend() {} // at 0x10
 
     virtual const ChrAnmResult* GetResult(ChrAnmResult* pResult,
-                                          u32 idx); // at 0x38
+                                          ulong idx); // at 0x38
 
     virtual void SetWeight(int idx, f32 weight); // at 0x48
     virtual f32 GetWeight(int idx) const;        // at 0x4C
@@ -151,12 +154,12 @@ private:
  ******************************************************************************/
 class AnmObjChrRes : public AnmObjChr, protected FrameCtrl {
 public:
-    static AnmObjChrRes* Construct(MEMAllocator* pAllocator, u32* pSize,
+    static AnmObjChrRes* Construct(MEMAllocator* pAllocator, size_t* pSize,
                                    ResAnmChr chr, ResMdl mdl, bool cache);
 
     AnmObjChrRes(MEMAllocator* pAllocator, ResAnmChr chr, u16* pBindingBuf,
                  int numBinding, ChrAnmResult* pCacheBuf);
-    virtual void G3dProc(u32 task, u32 param, void* pInfo); // at 0xC
+    virtual void G3dProc(ulong task, ulong param, void* pInfo); // at 0xC
     virtual ~AnmObjChrRes() {}                              // at 0x10
 
     virtual void SetFrame(f32 frame); // at 0x1C
@@ -167,14 +170,14 @@ public:
     virtual f32 GetUpdateRate() const;    // at 0x2C
 
     virtual bool Bind(const ResMdl mdl); // at 0x30
-    using AnmObjChr::Release;            // at 0x34
+    using AnmObjChr::Release;            // at 0x40
 
     virtual const ChrAnmResult* GetResult(ChrAnmResult* pResult,
-                                          u32 idx); // at 0x38
+                                          ulong idx); // at 0x38
 
-    virtual bool Bind(const ResMdl mdl, u32 target,
+    virtual bool Bind(const ResMdl mdl, ulong target,
                       BindOption option); // at 0x50
-    virtual void Release(const ResMdl mdl, u32 target,
+    virtual void Release(const ResMdl mdl, ulong target,
                          BindOption option); // at 0x54
 
     void UpdateCache();
@@ -194,7 +197,7 @@ private:
     NW4R_G3D_RTTI_DECL_DERIVED(AnmObjChrRes, AnmObjChr);
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

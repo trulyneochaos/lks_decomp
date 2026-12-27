@@ -15,39 +15,44 @@ namespace g3d {
 // Forward declarations
 namespace G3DState {
 class IndMtxOp;
-} // NAMESPACE G3DState
+} // namespace G3DState
 
 namespace detail {
 
 G3DState::IndMtxOp* GetIndMtxOp(ResMat mat, ResNode node, ResShp shp);
 
-} // NAMESPACE detail
+} // namespace detail
 
 struct DrawResMdlReplacement {
-    u8* visArray;                               // at 0x0
-    ResTexObjData* texObjDataArray;             // at 0x4
-    ResTlutObjData* tlutObjDataArray;           // at 0x8
-    ResTexSrtData* texSrtDataArray;             // at 0xC
-    ResChanData* chanDataArray;                 // at 0x10
-    ResGenModeData* genModeDataArray;           // at 0x14
-    ResMatMiscData* matMiscDataArray;           // at 0x18
-    ResPixDL* pixDLArray;                       // at 0x1C
-    ResTevColorDL* tevColorDLArray;             // at 0x20
-    ResIndMtxAndScaleDL* indMtxAndScaleDLArray; // at 0x24
-    ResTexCoordGenDL* texCoordGenDLArray;       // at 0x28
-    ResTevData* tevDataArray;                   // at 0x2C
-    ResVtxPosData** vtxPosTable;                // at 0x30
-    ResVtxNrmData** vtxNrmTable;                // at 0x34
-    ResVtxClrData** vtxClrTable;                // at 0x38
+    enum Flag {
+        FLAG_IGNORE_VTX = (1 << 0)
+    };
+
+    ulong flag;                                 // at 0x0
+    u8* visArray;                               // at 0x4
+    ResTexObjData* texObjDataArray;             // at 0x8
+    ResTlutObjData* tlutObjDataArray;           // at 0xC
+    ResTexSrtData* texSrtDataArray;             // at 0x10
+    ResChanData* chanDataArray;                 // at 0x14
+    ResGenModeData* genModeDataArray;           // at 0x18
+    ResMatMiscData* matMiscDataArray;           // at 0x1C
+    ResPixDL* pixDLArray;                       // at 0x20
+    ResTevColorDL* tevColorDLArray;             // at 0x24
+    ResIndMtxAndScaleDL* indMtxAndScaleDLArray; // at 0x28
+    ResTexCoordGenDL* texCoordGenDLArray;       // at 0x2C
+    ResTevData* tevDataArray;                   // at 0x30
+    ResVtxPosData** vtxPosTable;                // at 0x34
+    ResVtxNrmData** vtxNrmTable;                // at 0x38
+    ResVtxClrData** vtxClrTable;                // at 0x3C
 };
 
 void DrawResMdlDirectly(const ResMdl mdl, const math::MTX34* pViewPosMtxArray,
                         const math::MTX33* pViewNrmMtxArray,
                         const math::MTX34* pViewEnvMtxArray,
                         const u8* pByteCodeOpa, const u8* pByteCodeXlu,
-                        DrawResMdlReplacement* pReplacement, u32 drawMode);
+                        DrawResMdlReplacement* pReplacement, ulong drawMode);
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif

@@ -20,21 +20,21 @@ struct ResAnmScnInfoData {
     u16 numResLightSetData;       // at 0x8
     u16 numResAnmAmbLightData;    // at 0xA
     u16 numResAnmLightData;       // at 0xC
-    u16 numResAnmCameraData;      // at 0xE
-    u16 numResAnmFogData;         // at 0x10
+    u16 numResAnmFogData;         // at 0xE
+    u16 numResAnmCameraData;      // at 0x10
     u8 PADDING_0x12[0x14 - 0x12]; // at 0x12
 };
 
 struct ResAnmScnData {
     ResBlockHeaderData header;     // at 0x0
-    u32 revision;                  // at 0x8
+    ulong revision;                  // at 0x8
     s32 toResFileData;             // at 0xC
     s32 toScnTopLevelDic;          // at 0x10
     s32 toResLightSetDataArray;    // at 0x14
     s32 toResAnmAmbLightDataArray; // at 0x18
     s32 toResAnmLightDataArray;    // at 0x1C
-    s32 toResAnmCameraDataArray;   // at 0x20
-    s32 toResAnmFogDataArray;      // at 0x24
+    s32 toResAnmFogDataArray;      // at 0x20
+    s32 toResAnmCameraDataArray;   // at 0x24
     s32 name;                      // at 0x28
     s32 original_path;             // at 0x2C
     ResAnmScnInfoData info;        // at 0x30
@@ -42,7 +42,7 @@ struct ResAnmScnData {
 
 class ResAnmScn : public ResCommon<ResAnmScnData> {
 public:
-    static const u32 SIGNATURE = FOURCC('S', 'C', 'N', '0');
+    static const ulong SIGNATURE = 'SCN0';
     static const int REVISION = 4;
 
 public:
@@ -54,7 +54,7 @@ public:
         return Bind(*this);
     }
 
-    u32 GetRevision() const {
+    ulong GetRevision() const {
         return ref().revision;
     }
 
@@ -66,45 +66,29 @@ public:
     bool HasResAnmLight() const;
 
     ResLightSet GetResLightSet(int idx) const;
-    ResLightSet GetResLightSet(u32 idx) const;
-    u32 GetResLightSetNumEntries() const;
+    ResLightSet GetResLightSet(ulong idx) const;
+    ulong GetResLightSetNumEntries() const;
 
     ResAnmAmbLight GetResAnmAmbLight(const ResName name) const;
     ResAnmAmbLight GetResAnmAmbLight(int idx) const;
-    ResAnmAmbLight GetResAnmAmbLight(u32 idx) const;
+    ResAnmAmbLight GetResAnmAmbLight(ulong idx) const;
 
     ResAnmLight GetResAnmLight(const ResName name) const;
     ResAnmLight GetResAnmLight(int idx) const;
-    ResAnmLight GetResAnmLight(u32 idx) const;
+    ResAnmLight GetResAnmLight(ulong idx) const;
 
-    ResLightSet GetResLightSetByRefNumber(u32 refNumber) const;
-    ResAnmAmbLight GetResAnmAmbLightByRefNumber(u32 refNumber) const;
-    ResAnmLight GetResAnmLightByRefNumber(u32 refNumber) const;
-    ResAnmFog GetResAnmFogByRefNumber(u32 refNumber) const;
-    ResAnmCamera GetResAnmCameraByRefNumber(u32 refNumber) const;
-
-    u16 GetResLightSetMaxRefNumber() const {
-        return ref().info.numResLightSetData;
-    }
-
-    u16 GetResAnmAmbLightMaxRefNumber() const {
-        return ref().info.numResAnmAmbLightData;
-    }
-
-    u16 GetResAnmLightMaxRefNumber() const {
-        return ref().info.numResAnmLightData;
-    }
+    ResLightSet GetResLightSetByRefNumber(ulong refNumber) const;
+    ResAnmAmbLight GetResAnmAmbLightByRefNumber(ulong refNumber) const;
+    ResAnmLight GetResAnmLightByRefNumber(ulong refNumber) const;
+    ResAnmFog GetResAnmFogByRefNumber(ulong refNumber) const;
+    ResAnmCamera GetResAnmCameraByRefNumber(ulong refNumber) const;
 
     u16 GetResAnmFogMaxRefNumber() const {
         return ref().info.numResAnmFogData;
     }
-
-    u16 GetResAnmCameraMaxRefNumber() const {
-        return ref().info.numResAnmCameraData;
-    }
 };
 
-} // NAMESPACE g3d
-} // NAMESPACE nw4r
+} // namespace g3d
+} // namespace nw4r
 
 #endif
