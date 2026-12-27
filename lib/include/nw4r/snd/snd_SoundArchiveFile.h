@@ -249,6 +249,7 @@ class SoundArchiveFileReader {
     char const *GetString(u32 id) const;
     SoundArchive::SoundType GetSoundType(u32 soundId) const;
     u32 GetSoundStringId(u32 id) const;
+    u32 GetSoundCount() const;
     u32 GetBankCount() const;
     u32 GetPlayerCount() const;
     u32 GetGroupCount() const;
@@ -290,6 +291,7 @@ class SoundArchiveFileReader {
     u32 ConvertLabelStringToId(SoundArchiveFile::StringTree const *tree,
                                char const *str) const;
     const char *GetSoundLabelString(u32 id) const;
+    const char *GetPlayerLabelString(u32 id) const;
     u32 GetSoundUserParam(u32 id) const;
 
     u32 ConvertLabelStringToSoundId(const char *pLabel) const {

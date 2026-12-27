@@ -37,7 +37,7 @@ int NANDSeek(void*, int, int);
 int NANDRead(void*, void*, int);
 int fn_80454B7C(char*, int, int, int);
 int __throw(int, int, int);
-void fn_8028A790(int, void*);
+void SetInfoChunk__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCvUl(int, void*);
 void DCStoreRange(int, int);
 void dtor_80454C5C(void* p, int flag);
 void __dl__FPv(void* p);
@@ -158,7 +158,7 @@ extern "C" int fn_80282854(char* p, void* buf, unsigned int size)
         nw4r::db::Panic(lbl_8047BA5C, 0x123, lbl_8047BA5C + 0xed);
     if (NANDRead(p + 0x14c, buf, size) != *(int*)(p + 0x124))
         nw4r::db::Panic(lbl_8047BA5C, 0x12e, lbl_8047BA5C + 0x11d);
-    fn_8028A790((int)(p + 0x108), buf);
+    SetInfoChunk__Q44nw4r3snd6detail22SoundArchiveFileReaderFPCvUl((int)(p + 0x108), buf);
     return 1;
 }
 

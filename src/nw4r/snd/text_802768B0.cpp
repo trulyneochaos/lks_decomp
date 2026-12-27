@@ -12,7 +12,7 @@ extern char lbl_804A9D18[];
 extern char lbl_804A8C10[];
 #pragma optimize_for_size on
 #pragma use_lmw_stmw on
-int fn_8028B170(int a, unsigned int idx, char *out)
+int ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(int a, unsigned int idx, char *out)
 {
     int s = *(int *)(a + 0x28);
     unsigned int off;

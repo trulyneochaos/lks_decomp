@@ -32,14 +32,14 @@ void strncpy(void *, const char *, unsigned int);
 void strncat(void *, const char *, unsigned int);
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern char lbl_8047CED8[];
-void fn_8028B58C(void* p);
-void fn_8028B5FC(void* p);
-void fn_8028B66C(void* p);
-void fn_8028B800(void* p);
-void fn_8028B6E0(void* p);
-void fn_8028B970(void* p);
-void fn_8028AE88(void* p);
-void fn_8028AF84(void* p);
+void GetSoundCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(void* p);
+void GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(void* p);
+void GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(void* p);
+void GetPlayerLabelString__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(void* p);
+void GetSoundUserParam__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(void* p);
+void ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(void* p);
+void ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(void* p);
+void ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo(void* p);
 }
 
 using namespace nw4r::snd;
@@ -86,19 +86,19 @@ void SoundArchive::Shutdown()
 }
 
 void fn_80289EDC(void* self) {
-    fn_8028B58C(*(char**)((char*)self + 4));
+    GetSoundCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(*(char**)((char*)self + 4));
 }
 
 void fn_80289EE4(void* self) {
-    fn_8028B5FC(*(char**)((char*)self + 4));
+    GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(*(char**)((char*)self + 4));
 }
 
 void fn_80289EEC(void* self) {
-    fn_8028B66C(*(char**)((char*)self + 4));
+    GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(*(char**)((char*)self + 4));
 }
 
 void fn_80289EF4(void* self) {
-    fn_8028B800(*(char**)((char*)self + 4));
+    GetPlayerLabelString__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(*(char**)((char*)self + 4));
 }
 
 }

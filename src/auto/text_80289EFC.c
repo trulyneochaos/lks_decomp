@@ -28,96 +28,96 @@ void fn_80289E6C(int *p, int v);
 
 // --- auto/text_80289EC4.c
 #pragma push
-void fn_8028B58C(void* p);
+void GetSoundCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(void* p);
 void Shutdown__Q34nw4r3snd12SoundArchiveFv(char* p);
 
 void fn_80289EDC(void* self);
 
-void fn_8028B5FC(void* p);
+void GetPlayerCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(void* p);
 void fn_80289EE4(void* self);
 
-void fn_8028B66C(void* p);
+void GetGroupCount__Q44nw4r3snd6detail22SoundArchiveFileReaderCFv(void* p);
 void fn_80289EEC(void* self);
 
-void fn_8028B800(void* p);
+void GetPlayerLabelString__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(void* p);
 void fn_80289EF4(void* self);
 
-void fn_8028BCB0(void* p, void* q, void* r);
+void ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(void* p, void* q, void* r);
 void fn_80289EFC(void* self, void* arg) {
-    fn_8028BCB0(*(char**)((char*)self + 4), *(void**)(*(char**)((char*)self + 4) + 0x34), arg);
+    ConvertLabelStringToId__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPCQ54nw4r3snd6detail16SoundArchiveFile10StringTreePCc(*(char**)((char*)self + 4), *(void**)(*(char**)((char*)self + 4) + 0x34), arg);
 }
 
-void fn_8028B6E0(void* p);
+void GetSoundUserParam__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(void* p);
 void fn_80289F0C(void* self) {
-    fn_8028B6E0(*(char**)((char*)self + 4));
+    GetSoundUserParam__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(*(char**)((char*)self + 4));
 }
 
-void fn_8028A814(void* p);
+void GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(void* p);
 void fn_80289F14(void* self) {
-    fn_8028A814(*(char**)((char*)self + 4));
+    GetSoundType__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUl(*(char**)((char*)self + 4));
 }
 
-void fn_8028A96C(void* p);
+void ReadSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9SoundInfo(void* p);
 void fn_80289F1C(void* self) {
-    fn_8028A96C(*(char**)((char*)self + 4));
+    ReadSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9SoundInfo(*(char**)((char*)self + 4));
 }
 
-void fn_8028AC50(void* p);
+void ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(void* p);
 void fn_80289F24(void* self) {
-    fn_8028AC50(*(char**)((char*)self + 4));
+    ReadSeqSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12SeqSoundInfo(*(char**)((char*)self + 4));
 }
 
-void fn_8028AD5C(void* p);
+void ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(void* p);
 void fn_80289F2C(void* self) {
-    fn_8028AD5C(*(char**)((char*)self + 4));
+    ReadStrmSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13StrmSoundInfo(*(char**)((char*)self + 4));
 }
 
-void fn_8028AE88(void* p);
+void ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(void* p);
 void fn_80289F34(void* self) {
-    fn_8028AE88(*(char**)((char*)self + 4));
+    ReadWaveSoundInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive13WaveSoundInfo(*(char**)((char*)self + 4));
 }
 
-void fn_8028B074(void* p);
+void ReadPlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(void* p);
 void fn_80289F3C(void* self) {
-    fn_8028B074(*(char**)((char*)self + 4));
+    ReadPlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive10PlayerInfo(*(char**)((char*)self + 4));
 }
 
-void fn_8028B4D8(void* p);
+void ReadSoundArchivePlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(void* p);
 void ReadSoundArchivePlayerInfo__Q34nw4r3snd12SoundArchiveCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(void* self) {
-    fn_8028B4D8(*(char**)((char*)self + 4));
+    ReadSoundArchivePlayerInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFPQ44nw4r3snd12SoundArchive22SoundArchivePlayerInfo(*(char**)((char*)self + 4));
 }
 
-void fn_8028AAD8(void* p);
+void ReadSound3DParam__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12Sound3DParam(void* p);
 void fn_80289F4C(void* self) {
-    fn_8028AAD8(*(char**)((char*)self + 4));
+    ReadSound3DParam__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive12Sound3DParam(*(char**)((char*)self + 4));
 }
 
-void fn_8028AF84(void* p);
+void ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo(void* p);
 void fn_80289F54(void* self) {
-    fn_8028AF84(*(char**)((char*)self + 4));
+    ReadBankInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8BankInfo(*(char**)((char*)self + 4));
 }
 
 typedef void (*Fn8028A1DC)(void *, int, int, char *, int, int);
 typedef int (*Fn8028B170)(void *, void *, void *);
 
 void detail_ReadGroupInfo__Q34nw4r3snd12SoundArchiveCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(void* self) {
-    fn_8028B170(*(char**)((char*)self + 4));
+    ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(*(char**)((char*)self + 4));
 }
 
-int fn_8028B30C(void *p, unsigned int i1, unsigned int i2, char *out);
+int ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(void *p, unsigned int i1, unsigned int i2, char *out);
 void fn_80289F64(void* self) {
-    ((void (*)(void *))fn_8028B30C)(*(char**)((char*)self + 4));
+    ((void (*)(void *))ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo)(*(char**)((char*)self + 4));
 }
 
-int fn_8028B970(void *p, unsigned int idx, unsigned int *out);
-int fn_8028BAFC(void *p, unsigned int a, unsigned int b, unsigned int *out);
+int ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(void *p, unsigned int idx, unsigned int *out);
+int ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(void *p, unsigned int a, unsigned int b, unsigned int *out);
 void fn_80289F6C(void* self) {
-    ((void (*)(void *))fn_8028B970)(*(char**)((char*)self + 4));
+    ((void (*)(void *))ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo)(*(char**)((char*)self + 4));
 }
 
-int fn_8028BAFC(void *p, unsigned int a, unsigned int b, unsigned int *out);
+int ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(void *p, unsigned int a, unsigned int b, unsigned int *out);
 void fn_80289F74(void* self) {
-    ((void (*)(void *))fn_8028BAFC)(*(char**)((char*)self + 4));
+    ((void (*)(void *))ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos)(*(char**)((char*)self + 4));
 }
 
 void detail_OpenGroupWaveDataStream__Q34nw4r3snd12SoundArchiveCFUlPvi(void *self, int a, char *b, int c)
@@ -127,7 +127,7 @@ void detail_OpenGroupWaveDataStream__Q34nw4r3snd12SoundArchiveCFUlPvi(void *self
     int len;
     int l2;
 
-    if (fn_8028B170(*(char **)((char *)self + 4), b, &fileInfo) != 0) {
+    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(*(char **)((char *)self + 4), b, &fileInfo) != 0) {
         return;
     }
     if (fileInfo != 0) {
@@ -171,7 +171,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
     int baseLen;
     int total;
 
-    if (fn_8028B970(*(void **)(self + 4), a, info1) != 0) {
+    if (ReadFileInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive8FileInfo(*(void **)(self + 4), a, info1) != 0) {
         return 0;
     }
     path = (const char *)info1[2];
@@ -192,13 +192,13 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
         ((void (*)(char *, int, int, const char *, int, int))(*(void ***)self)[7])(self, a, b, resolved, 0, info1[0]);
         return 0;
     }
-    if (fn_8028BAFC(*(void **)(self + 4), c, 0, info1 + 1) != 0) {
+    if (ReadFilePos__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive7FilePos(*(void **)(self + 4), c, 0, info1 + 1) != 0) {
         return 0;
     }
-    if (fn_8028B170(*(void **)(self + 4), (const char *)info1[1], &info2) != 0) {
+    if (ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(*(void **)(self + 4), (const char *)info1[1], &info2) != 0) {
         return 0;
     }
-    if (fn_8028B30C(*(void **)(self + 4), info1[1], info1[2], buf2) != 0) {
+    if (ReadGroupItemInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlUlPQ44nw4r3snd12SoundArchive13GroupItemInfo(*(void **)(self + 4), info1[1], info1[2], buf2) != 0) {
         return 0;
     }
     total = info2->size + info1[4];
@@ -229,7 +229,7 @@ int fn_80289F7C(char *self, int a, int b, int c, void *cb, int e)
 // --- auto/text_8028A30C.c
 // detail_OpenGroupWaveDataStream__Q34nw4r3snd12SoundArchiveCFUlPvi: file-info lookup helper; declaration moved to the top of the file
 #pragma push
-extern int fn_8028B170(void *p, const char *name, FileInfo8028 **fileInfo);
+extern int ReadGroupInfo__Q44nw4r3snd6detail22SoundArchiveFileReaderCFUlPQ44nw4r3snd12SoundArchive9GroupInfo(void *p, const char *name, FileInfo8028 **fileInfo);
 
 #pragma pop
 
