@@ -73,7 +73,7 @@ static inline void fn_dis(volatile int *pe) { *pe = OSDisableInterrupts(); }
 extern void *memset(void *, int, unsigned long);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-void fn_80274834(char *self, void *a, void *b, void *c)
+void Setup__Q44nw4r3snd6detail7AxVoiceFPCvQ34nw4r3snd12SampleFormati(char *self, void *a, void *b, void *c)
 {
     volatile int en;
     int *pe = (int *)&en;
@@ -102,7 +102,7 @@ static inline void fn_802748A0_lock(IntrLock *l) { l->level = OSDisableInterrupt
 extern char lbl_80479B70[];
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern void *fn_802734AC(void **p);
-int fn_802748A0(char *self)
+int IsPlayFinished__Q44nw4r3snd6detail7AxVoiceCFv(char *self)
 {
     int *pe;
     int level;
@@ -196,7 +196,7 @@ static inline void unlock(volatile int *state)
 typedef int BOOL;
 BOOL OSDisableInterrupts(void);
 BOOL OSRestoreInterrupts(BOOL);
-void fn_80274CE4(int *param_1, short param_2)
+void SetLoopFlag__Q44nw4r3snd6detail7AxVoiceFb(int *param_1, short param_2)
 {
     int enabled;
     int enabled2;
@@ -232,7 +232,7 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 #pragma frame_pointer off
 #pragma global_optimizer off
-int fn_80274FE4(unsigned int* self, unsigned int lower, unsigned int upper) {
+int IsDataAddressCoverd__Q44nw4r3snd6detail7AxVoiceCFPCvPCv(unsigned int* self, unsigned int lower, unsigned int upper) {
     int lock;
     int saved;
     unsigned int value;
@@ -304,7 +304,7 @@ int GetSampleByDspAddress__Q44nw4r3snd6detail7AxVoiceFPCvUlQ34nw4r3snd12SampleFo
 // --- snd_AxVoice_80275398.c
 #pragma push
 extern void AXSetVoicePriority(void *);
-void fn_80275398(void **handle)
+void SetPriority__Q44nw4r3snd6detail7AxVoiceFUl(void **handle)
 {
     void *object = *handle;
     if (object != 0) {
@@ -315,7 +315,7 @@ void fn_80275398(void **handle)
 
 // --- snd_AxVoice_802753AC.c
 #pragma push
-void fn_802753AC(int *param_1, short param_2)
+void SetVoiceType__Q44nw4r3snd6detail7AxVoiceFQ54nw4r3snd6detail7AxVoice9VoiceType(int *param_1, short param_2)
 {
     int en[1];
 
@@ -335,7 +335,7 @@ void fn_802753AC(int *param_1, short param_2)
 struct IntLock { int level; };
 
 
-void fn_80275420(int *param_1, unsigned short param_2)
+void EnableRemote__Q44nw4r3snd6detail7AxVoiceFb(int *param_1, unsigned short param_2)
 {
     struct IntLock lock;
     struct IntLock *pl = &lock;
@@ -399,7 +399,7 @@ typedef struct {
     u32 f0;
 } Unk80275494Root;
 
-int fn_80275494(Unk80275494 *self)
+int ResetDelta__Q44nw4r3snd6detail7AxVoiceFv(Unk80275494 *self)
 {
     u32 level;
     u16 tmp[22];

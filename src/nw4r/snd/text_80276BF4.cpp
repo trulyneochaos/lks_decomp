@@ -14,7 +14,7 @@ struct AXPBADPCM_80276BF4 {
 short DecodeDspAdpcm__Q34nw4r3snd6detailFP10_AXPBADPCMUc(struct AXPBADPCM_80276BF4 *p, unsigned char bits);
 void *memcpy(void *dst, const void *src, unsigned long n);
 
-void fn_80276BF4(unsigned short *outPredScale, unsigned short *outYn1, unsigned short *outYn2,
+void CalcOffsetAdpcmParam__Q44nw4r3snd6detail7AxVoiceFPUsPUsPUsUlPCvRCQ44nw4r3snd6detail10AdpcmParam(unsigned short *outPredScale, unsigned short *outYn1, unsigned short *outYn2,
                  unsigned int offset, char *dataAddr, unsigned int currentPos, short gain,
                  unsigned short *predScale) {
     struct AXPBADPCM_80276BF4 adpcm;

@@ -426,8 +426,9 @@ public:
         return reinterpret_cast<T*>(reinterpret_cast<char*>(p) - Ofs);
     }
 
-    static const T* GetPointerFromNode(const LinkListNode* pNode) {
-        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(pNode) -
+    static const T* GetPointerFromNode(const LinkListNode* p) {
+        NW4R_UT_LINKLIST_NULL_ASSERT(578, p);
+        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(p) -
                                           Ofs);
     }
 };

@@ -105,6 +105,7 @@ class Voice : public DisposeCallback {
     void SetLoopStart(int channelIndex, void const *baseAddress, u32 samples);
     void SetLoopEnd(int channelIndex, void const *baseAddress, u32 samples);
     void SetAdpcmLoop(int channelIndex, AdpcmLoopParam const *param);
+    AxVoice *GetAxVoice(int channelIndex, int voiceOutIndex);
 
     bool Acquire(int channelCount, int voiceOutCount, int priority,
                  Callback *callback, void *callbackData);

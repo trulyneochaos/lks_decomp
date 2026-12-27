@@ -43,7 +43,7 @@ typedef struct {
 extern BOOL OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(BOOL);
 
-void fn_80276D28(S80276D28 *self)
+void Sync__Q44nw4r3snd6detail17AxVoiceParamBlockFv(S80276D28 *self)
 {
     BOOL level = OSDisableInterrupts();
     S80276D28Head *head = (S80276D28Head *)self;

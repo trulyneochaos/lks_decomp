@@ -4,7 +4,7 @@ extern char lbl_80479B70[];
 extern void Panic__Q24nw4r2dbFPCciPCce(char *, int, char *, ...);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
-extern int fn_802748A0(void *self);
+extern int IsPlayFinished__Q44nw4r3snd6detail7AxVoiceCFv(void *self);
 
 static unsigned int voice_addr(unsigned int voice)
 {
@@ -33,7 +33,7 @@ static int clamp_voice(int mode, unsigned int voice)
     return v;
 }
 
-int fn_8027508C(char *p)
+int GetCurrentPlayingSample__Q44nw4r3snd6detail7AxVoiceCFv(char *p)
 {
     unsigned int lock;
     char *info;
@@ -53,7 +53,7 @@ int fn_8027508C(char *p)
         OSRestoreInterrupts(lock);
         return 0;
     }
-    if (fn_802748A0(p) != 0) {
+    if (IsPlayFinished__Q44nw4r3snd6detail7AxVoiceCFv(p) != 0) {
         info = *(char **)p;
         start = 0;
         if (info != 0)

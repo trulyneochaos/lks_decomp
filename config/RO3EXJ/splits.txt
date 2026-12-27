@@ -42232,40 +42232,13 @@ nw4r/snd/snd_Util.cpp:
 	.sdata2     start:0x8055D138 end:0x8055D180
 
 nw4r/snd/snd_Voice.cpp:
-	extab       start:0x80024470 end:0x800245B4
-	extabindex  start:0x80043920 end:0x80043A4C
-	.text       start:0x80298B90 end:0x8029A9D4
-
-nw4r/snd/text_8029A9D4.cpp:
-	extab       start:0x800245B4 end:0x800245BC
-	extabindex  start:0x80043A4C end:0x80043A58
-	.text       start:0x8029A9D4 end:0x8029AAB8
-
-nw4r/snd/text_8029AAB8.cpp:
-	extab       start:0x800245BC end:0x800245C4
-	extabindex  start:0x80043A58 end:0x80043A64
-	.text       start:0x8029AAB8 end:0x8029AB30
-
-nw4r/snd/text_8029AB30.cpp:
-	extab       start:0x800245C4 end:0x800245CC
-	extabindex  start:0x80043A64 end:0x80043A70
-	.text       start:0x8029AB30 end:0x8029AC9C
-
-nw4r/snd/text_8029AC9C.cpp:
-	.text       start:0x8029AC9C end:0x8029AE14
-
-nw4r/snd/text_8029AE14.cpp:
-	extab       start:0x800245CC end:0x800245D4
-	extabindex  start:0x80043A70 end:0x80043A7C
-	.text       start:0x8029AE14 end:0x8029B9B0
-
-nw4r/snd/text_8029B9B0.cpp:
-	extab       start:0x800245D4 end:0x800245DC
-	extabindex  start:0x80043A7C end:0x80043A88
-	.text       start:0x8029B9B0 end:0x8029BAF4
-
-nw4r/snd/text_8029BAF4.cpp:
-	.text       start:0x8029BAF4 end:0x8029BAF8
+	extab       start:0x80024470 end:0x800245DC
+	extabindex  start:0x80043920 end:0x80043A88
+	.text       start:0x80298B90 end:0x8029BAF8
+	.rodata     start:0x804810A8 end:0x804813B0
+	.data       start:0x804AA980 end:0x804AA9F8
+	.sdata      start:0x805565E8 end:0x805565F0
+	.sdata2     start:0x8055D180 end:0x8055D1B8
 
 nw4r/snd/snd_VoiceManager.cpp:
 	extab       start:0x800245DC end:0x8002482C

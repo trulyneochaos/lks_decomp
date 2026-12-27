@@ -27,6 +27,9 @@ class VoiceManager {
     void NotifyVoiceUpdate();
 
     void ChangeVoicePriority(Voice* voice);
+    const Voice::LinkList& GetVoiceList() const {
+        return mPrioVoiceList;
+    }
     void UpdateAllVoicesSync(u32 syncFlag);
 
   private:

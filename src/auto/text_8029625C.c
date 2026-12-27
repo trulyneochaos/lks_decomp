@@ -20,7 +20,7 @@ typedef struct {
 
 extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32);
-extern void fn_8029A7F8(void*, int, void*, void*);
+extern void StopAtPoint__Q44nw4r3snd6detail5VoiceFiPCvUl(void*, int, void*, void*);
 
 void fn_8029625C(Hdr8029625C* hdr, int arg1) {
     Entry8029625C* e;
@@ -49,7 +49,7 @@ void fn_8029625C(Hdr8029625C* hdr, int arg1) {
                         }
                     }
                     v = *(u32*)p;
-                    fn_8029A7F8(obj, j, (void*)v, (char*)hdr + arg1 * *(u32*)((char*)hdr + 0x104) + *(u32*)((char*)hdr + 0x10c));
+                    StopAtPoint__Q44nw4r3snd6detail5VoiceFiPCvUl(obj, j, (void*)v, (char*)hdr + arg1 * *(u32*)((char*)hdr + 0x104) + *(u32*)((char*)hdr + 0x10c));
                 }
             }
         }

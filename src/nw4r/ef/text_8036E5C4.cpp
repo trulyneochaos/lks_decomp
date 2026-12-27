@@ -16,7 +16,7 @@ struct InterruptLock {
 };
 
 #pragma c99 on
-int fn_80275F4C(unsigned char *voice, const unsigned short *src)
+int SetMix__Q44nw4r3snd6detail7AxVoiceFRCQ54nw4r3snd6detail7AxVoice8MixParam(unsigned char *voice, const unsigned short *src)
 {
     unsigned short mix[24];
     unsigned short *cur = (unsigned short *)(voice + 30);

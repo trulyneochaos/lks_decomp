@@ -19,9 +19,9 @@ typedef struct {
     float unkB0;
 } Player;
 
-extern void fn_802765F4(void *p, u32 flag, float f);
-extern void fn_80276A58(void *p, int filter);
-extern void fn_8029A8E4(void *self);
-extern int fn_8029A9D4(void *self);
+extern void SetSrc__Q44nw4r3snd6detail7AxVoiceFfb(void *p, u32 flag, float f);
+extern void SetRemoteFilter__Q44nw4r3snd6detail7AxVoiceFUc(void *p, int filter);
+extern void CalcAxVe__Q44nw4r3snd6detail5VoiceFv(void *self);
+extern int CalcAxMix__Q44nw4r3snd6detail5VoiceFv(void *self);
 extern u16 CalcLpfFreq__Q44nw4r3snd6detail4UtilFf(float x);
-extern void fn_802768B0(void *h, u32 freq);
+extern void SetLpf__Q44nw4r3snd6detail7AxVoiceFUs(void *h, u32 freq);

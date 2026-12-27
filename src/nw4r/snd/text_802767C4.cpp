@@ -11,7 +11,7 @@ extern void OSRestoreInterrupts(int);
 #define OSLockInterrupts(lp) ((*(lp) = OSDisableInterrupts()), (void)0)
 #define OSUnlockInterrupts(lp) (OSRestoreInterrupts(*(lp)))
 
-void fn_802767C4(u8 *self, float a, float b)
+void SetVe__Q44nw4r3snd6detail7AxVoiceFff(u8 *self, float a, float b)
 {
     int lock1;
     int lock2;

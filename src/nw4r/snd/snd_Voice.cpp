@@ -1,884 +1,1399 @@
-extern "C" {
+#include <nw4r/snd/snd_Voice.h>
 
-namespace nw4r { namespace snd { namespace detail {
+#include <nw4r/db_assert.h>
+#include <nw4r/snd/snd_AxManager.h>
+#include <nw4r/snd/snd_AxVoice.h>
+#include <nw4r/snd/snd_AxVoiceManager.h>
+#include <nw4r/snd/snd_Util.h>
+#include <nw4r/snd/snd_VoiceManager.h>
+#include <nw4r/snd/snd_WaveFile.h>
+#include <nw4r/snd/snd_global.h>
+#include <nw4r/ut/ut_algorithm.h>
+#include <nw4r/ut/ut_lock.h>
 
-struct AdpcmLoopParam;
+#define NW4R_SND_VOICE_ASSERT(line, exp)                                       \
+    ((exp) ? (void)0                                                           \
+           : nw4r::db::Panic("snd_Voice.cpp", line,                            \
+                             "NW4R:Failed assertion " #exp))
+#define NW4R_SND_VOICE_NULL_ASSERT(line, p)                                    \
+    ((p) != NULL ? (void)0                                                     \
+                 : nw4r::db::Panic("snd_Voice.cpp", line,                      \
+                                   "NW4R:Pointer must not be NULL (" #p ")"))
+#define NW4R_SND_VOICE_MINMAX_ASSERT(line, exp, min, max)                      \
+    ((min) <= (exp) && (exp) <= (max)                                          \
+         ? (void)0                                                             \
+         : nw4r::db::Panic("snd_Voice.cpp", line,                              \
+                           #exp " is out of bounds(%d)\n%d <= " #exp          \
+                                " <= %d not satisfied.",                       \
+                           (exp), (min), (max)))
+#define NW4R_SND_VOICE_MINMAXLT_ASSERT(line, exp, min, max)                    \
+    ((min) <= (exp) && (exp) < (max)                                           \
+         ? (void)0                                                             \
+         : nw4r::db::Panic("snd_Voice.cpp", line,                              \
+                           #exp " is out of bounds(%d)\n%d <= " #exp          \
+                                " < %d not satisfied.",                        \
+                           (exp), (min), (max)))
 
-class Voice {
-public:
-    void StopFinished();
-    void SetAdpcmLoop(int idx, const AdpcmLoopParam* arg);
-    int GetCurrentPlayingSample() const;
-};
+// The Voice:: limits are folded into literals in retail (no .sdata2 objects).
+#define SEND_MAX   1.0f
+#define SEND_MIN   0.0f
+#define PAN_CENTER 0.0f
+#define PAN_RIGHT  1.0f
+#define PAN_LEFT   -1.0f
+#define VOLUME_MAX 1.0f
+#define VOLUME_MIN 0.0f
 
-}}} // namespace nw4r::snd::detail
+namespace nw4r {
+namespace snd {
+namespace detail {
 
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+	inline u16 CalcMixVolume(f32 volume)
+	{
+		if (volume <= 0.0f)
+			return 0;
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+		return ut::Min<u32>(65535, AX_MAX_VOLUME * volume);
+	}
 
-extern void __dl__FPv(void *);
-void *dtor_80298DF4(void *self, int deleting)
+
+Voice::Voice() :
+	mCallback		(NULL),
+	mActiveFlag		(false),
+	mStartFlag		(false),
+	mStartedFlag	(false),
+	mPauseFlag		(false),
+	mSyncFlag		(0)
 {
-    if (self != 0 && deleting > 0) {
-        __dl__FPv(self);
-    }
-    return self;
+	for (int channelIndex = 0; channelIndex < CHANNEL_MAX; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < 4; voiceOutIndex++)
+			mAxVoice[channelIndex][voiceOutIndex] = NULL;
+	}
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-typedef struct {
-    void* unk0;
-    void* vt;
-    void* slot[7];
-} Unk;
-
-extern void* lbl_804AA9A4[];
-extern void* GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
-extern void FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(void*, void*);
-extern void __dl__FPv(void*);
-void* fn_80298E34(void* p, int n) {
-    int i, j;
-    char* q = (char*)p;
-    if (p != 0) {
-        *(void***)((char*)p + 8) = lbl_804AA9A4;
-        for (i = 0; i < 2; i++) {
-            for (j = 0; j < 4; j++) {
-                void* v = *(void**)(q + 0xc);
-                if (v != 0) {
-                    FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), v);
-                }
-                q += 4;
-            }
-            q += 0x10;
-        }
-        if (n > 0) {
-            __dl__FPv(p);
-        }
-    }
-    return p;
-}
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-extern char lbl_804810C4[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-
-typedef unsigned char u8;
-typedef float f32;
-
-typedef struct Voice {
-    u8 pad0[0x8c];
-    int channelCount;      /* 0x8c */
-    int voiceOutCount;     /* 0x90 */
-    int unk94;             /* 0x94 */
-    int unk98;             /* 0x98 */
-    u8 pad9c[0x9e - 0x9c];
-    u8 b9e;                /* 0x9e */
-    u8 b9f;                /* 0x9f */
-    u8 ba0;                /* 0xa0 */
-    u8 ba1;                /* 0xa1 */
-    u8 ba2;                /* 0xa2 */
-    u8 ba3;                /* 0xa3 */
-    u8 padA4[0xa8 - 0xa4];
-    f32 fa8;               /* 0xa8 */
-    f32 fac;               /* 0xac */
-    f32 fb0;               /* 0xb0 */
-    int ib4;               /* 0xb4 */
-    f32 fb8;               /* 0xb8 */
-    f32 fbc;               /* 0xbc */
-    f32 fc0;               /* 0xc0 */
-    f32 fc4;               /* 0xc4 */
-    f32 fc8;               /* 0xc8 */
-    f32 fcc;               /* 0xcc */
-    f32 fd0;               /* 0xd0 */
-    f32 fd4;               /* 0xd4 */
-    f32 fd8;               /* 0xd8 */
-    f32 fdc;               /* 0xdc */
-    f32 fe0;               /* 0xe0 */
-    f32 fe4;               /* 0xe4 */
-    f32 fe8;               /* 0xe8 */
-    f32 fec;               /* 0xec */
-    f32 ff0;               /* 0xf0 */
-    f32 ff4;               /* 0xf4 */
-    f32 ff8;               /* 0xf8 */
-    f32 ffc;               /* 0xfc */
-    f32 f100;              /* 0x100 */
-    f32 f104;              /* 0x104 */
-    f32 f108;              /* 0x108 */
-    int i10c;              /* 0x10c */
-    int i110;              /* 0x110 */
-} Voice;
-
-void fn_80298ED0(Voice *self, int channelCount, int voiceOutCount, int a3, int a4)
+Voice::~Voice()
 {
-    int ok;
-
-    ok = (channelCount >= 1 && channelCount <= 2);
-    if (!ok) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x7d, lbl_804810C4 + 0xe, channelCount, 1, 2);
-    }
-    ok = (voiceOutCount >= 1 && voiceOutCount <= 4);
-    if (!ok) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x7e, lbl_804810C4 + 0x58, voiceOutCount, 1, 4);
-    }
-
-    self->channelCount = channelCount;
-    self->voiceOutCount = voiceOutCount;
-    self->unk94 = a3;
-    self->unk98 = a4;
-    self->ba2 = 0;
-    self->b9f = 0;
-    self->ba0 = 0;
-    self->b9e = 0;
-    self->ba1 = 0;
-    self->f100 = 1.0f;
-    self->f104 = 0.0f;
-    self->f108 = 1.0f;
-    self->fb0 = 1.0f;
-    self->fa8 = 0.0f;
-    self->fac = 0.0f;
-    self->ib4 = 1;
-    self->fb8 = 1.0f;
-    self->fbc = 1.0f;
-    self->fc0 = 0.0f;
-    self->fc4 = 0.0f;
-    self->fc8 = 0.0f;
-    self->fcc = 1.0f;
-    self->fdc = 1.0f;
-    self->fec = 0.0f;
-    self->fd0 = 1.0f;
-    self->fe0 = 1.0f;
-    self->ff0 = 0.0f;
-    self->fd4 = 1.0f;
-    self->fe4 = 1.0f;
-    self->ff4 = 0.0f;
-    self->fd8 = 1.0f;
-    self->fe8 = 1.0f;
-    self->ff8 = 0.0f;
-    self->ffc = 1.0f;
-    self->ba3 = 0;
-    self->i10c = 0;
-    self->i110 = 0;
+	for (int channelIndex = 0; channelIndex < CHANNEL_MAX; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < 4; voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				AxVoiceManager::GetInstance().FreeAxVoice(axVoice);
+		}
+	}
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+void Voice::InitParam(int channelCount, int voiceOutCount, Callback *callback,
+                      void *callbackData)
+{
+	NW4R_SND_VOICE_MINMAX_ASSERT(125, channelCount, 1, CHANNEL_MAX);
+	NW4R_SND_VOICE_MINMAX_ASSERT(126, voiceOutCount, 1, 4);
 
-extern int fn_802748A0(int);
-typedef void (*cb_t)(void *, int, int);
-// nw4r::snd::detail::Voice::StopFinished()
-namespace nw4r { namespace snd { namespace detail {
+	mChannelCount					= channelCount;
+	mVoiceOutCount					= voiceOutCount;
+	mCallback						= callback;
+	mCallbackData					= callbackData;
+	mSyncFlag						= 0;
+	mPauseFlag						= false;
+	mPausingFlag					= false;
+	mStartedFlag					= false;
+	mVoiceOutParamPitchDisableFlag	= false;
+	mVolume							= 1.0f;
+	mVeInitVolume					= 0.0f;
+	mVeTargetVolume					= 1.0f;
+	mLpfFreq						= 1.0f;
+	mPan							= 0.0f;
+	mSurroundPan					= 0.0f;
+	mOutputLineFlag					= OUTPUT_LINE_MAIN;
+	mMainOutVolume					= 1.0f;
+	mMainSend						= 1.0f;
+
+	for (int i = 0; i < AUX_BUS_NUM; i++)
+		mFxSend[i] = 0.0f;
+
+	for (int i = 0; i < 4; i++)
+	{
+		mRemoteOutVolume[i] = 1.0f;
+		mRemoteSend[i] = 1.0f;
+		mRemoteFxSend[i] = 0.0f;
+	}
+
+	mPitch							= 1.0f;
+	mRemoteFilter					= 0;
+	mPanMode						= PAN_MODE_DUAL;
+	mPanCurve						= PAN_CURVE_SQRT;
+}
 
 void Voice::StopFinished()
 {
-    int ok;
+	if (mActiveFlag && mStartedFlag && IsPlayFinished())
+	{
+		if (mCallback)
+			(*mCallback)(this, CALLBACK_STATUS_FINISH_WAVE, mCallbackData);
 
-    if (((unsigned char *)this)[0x9c] != 0 && ((unsigned char *)this)[0x9e] != 0) {
-        ok = 0;
-        if (*(int *)((char *)this + 0xc) != 0 && fn_802748A0(*(int *)((char *)this + 0xc)) != 0) {
-            ok = 1;
-        }
-        if (ok) {
-            cb_t cb = *(cb_t *)((char *)this + 0x94);
-            if (cb != 0) {
-                cb(this, 0, *(int *)((char *)this + 0x98));
-            }
-            ((unsigned char *)this)[0x9e] = 0;
-            ((unsigned char *)this)[0x9d] = 0;
-        }
-    }
+		mStartedFlag	= false;
+		mStartFlag		= false;
+	}
 }
 
-}}} // namespace nw4r::snd::detail
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-typedef struct {
-    volatile int mOldState;
-} AutoInterruptLock;
-
-extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
-extern void* GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
-extern void* GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(void);
-extern void FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(void*, void*);
-extern void FreeVoice__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(void*, void*);
-#pragma use_lmw_stmw on
-void Free__Q44nw4r3snd6detail5VoiceFv(char* self)
+void Voice::Calc()
 {
-    volatile int enabled;
-    char *row;
-    char *cell;
-    int i, j;
+	if (!mStartFlag)
+		return;
 
-    enabled = (volatile int)OSDisableInterrupts();
-    if (*(unsigned char *)(self + 0x9c) == 0) {
-        OSRestoreInterrupts(enabled);
-        return;
-    }
-    for (row = self, i = 0; i < *(int *)(self + 0x8c); row += 0x10, i++) {
-        for (cell = row, j = 0; j < *(int *)(self + 0x90); cell += 4, j++) {
-            void *v = *(void **)(cell + 0xc);
-            if (v != 0) {
-                FreeAxVoice__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice(GetInstance__Q44nw4r3snd6detail14AxVoiceManagerFv(), v);
-                *(void **)(cell + 0xc) = 0;
-            }
-        }
-    }
-    *(int *)(self + 0x8c) = 0;
-    FreeVoice__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), self);
-    *(unsigned char *)(self + 0x9c) = 0;
-    OSRestoreInterrupts(enabled + 0);
-}
-#pragma use_lmw_stmw reset
+	if (mSyncFlag & UPDATE_SRC)
+	{
+		CalcAxSrc(false);
+		mSyncFlag &= ~UPDATE_SRC;
+	}
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+	if (mSyncFlag & UPDATE_VE)
+	{
+		CalcAxVe();
+		mSyncFlag &= ~UPDATE_VE;
+	}
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+	if (mSyncFlag & UPDATE_MIX)
+	{
+		bool nextUpdateFlag = CalcAxMix();
 
-void Start__Q44nw4r3snd6detail5VoiceFv(unsigned char *p) {
-    p[0x9d] = 1;
-    p[0x9f] = 0;
-    p[0xa2] |= 1;
+		if (!nextUpdateFlag)
+			mSyncFlag &= ~UPDATE_MIX;
+	}
+
+	if (mSyncFlag & UPDATE_LPF)
+	{
+		CalcAxLpf();
+		mSyncFlag &= ~UPDATE_LPF;
+	}
+
+	if (mSyncFlag & UPDATE_REMOTE_FILTER)
+	{
+		CalcAxRemoteFilter();
+		mSyncFlag &= ~UPDATE_REMOTE_FILTER;
+	}
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-void Pause__Q44nw4r3snd6detail5VoiceFb(unsigned char *state, unsigned int value)
+void Voice::Update()
 {
-    if (state[0x9f] != value) {
-        unsigned char flags = state[0xa2];
-        state[0x9f] = value;
-        state[0xa2] = flags | 2;
-    }
+	ut::AutoInterruptLock lock;
+
+	if (!mActiveFlag)
+		return;
+
+	enum
+	{
+		NONE,
+
+		RUN,
+		STOP,
+	} runFlag = NONE;
+
+	if (mSyncFlag & UPDATE_START && mStartFlag && !mStartedFlag)
+	{
+		CalcAxSrc(true);
+
+		runFlag = RUN;
+
+		mStartedFlag = true;
+
+		mSyncFlag &= ~UPDATE_START;
+		mSyncFlag &= ~UPDATE_SRC;
+	}
+
+	if (mStartedFlag)
+	{
+		if (mSyncFlag & UPDATE_PAUSE && mStartFlag)
+		{
+			if (mPauseFlag)
+			{
+				mPausingFlag = true;
+				runFlag = STOP;
+			}
+			else
+			{
+				mPausingFlag = false;
+				runFlag = RUN;
+			}
+
+			mSyncFlag &= ~UPDATE_PAUSE;
+		}
+
+		SyncAxVoice();
+	}
+
+	switch (runFlag)
+	{
+	case NONE:
+		break;
+
+	case RUN:
+		RunAllAxVoice();
+		break;
+
+	case STOP:
+		StopAllAxVoice();
+		break;
+	}
 }
 
-#pragma pop
-#pragma push
-typedef struct Obj { char pad[0xc]; struct Inner *p; } Obj;
-struct Inner { char pad[0x14]; int v; };
-extern char lbl_804810C4[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern char lbl_804810C4[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void *fn_80299D74(Obj *o)
+bool Voice::Acquire(int channelCount, int voiceOutCount, int priority,
+                    Callback *callback, void *callbackData)
 {
-    struct Inner *p;
 
-    if (o->p == 0)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x23b, (const char *)(lbl_804810C4 + 0x13e));
-    p = o->p;
-    if (p != 0)
-        return (void *)p->v;
-    return (void *)1;
+	NW4R_SND_VOICE_MINMAX_ASSERT(324, channelCount, 1, CHANNEL_MAX);
+	channelCount = ut::Clamp(channelCount, 1, CHANNEL_MAX);
+
+	NW4R_SND_VOICE_MINMAX_ASSERT(327, voiceOutCount, 1, 4);
+	voiceOutCount = ut::Clamp(voiceOutCount, 1, 4);
+
+	ut::AutoInterruptLock lock;
+
+	u32 axPriority =
+		priority == PRIORITY_MAX ? VOICE_PRIORITY_MAX : 16;
+
+	NW4R_SND_VOICE_ASSERT(334, ! mActiveFlag);
+
+	int requiredVoiceCount = channelCount * voiceOutCount;
+	AxVoice *voiceTable[CHANNEL_MAX * 4];
+
+	for (int i = 0; i < requiredVoiceCount; i++)
+	{
+		AxVoice *axVoice = NULL;
+
+		axVoice = AxVoiceManager::GetInstance().AcquireAxVoice(
+			axPriority, &AxVoiceCallbackFunc, this);
+
+		if (!axVoice)
+		{
+			int restAXVPBCount = requiredVoiceCount - i;
+
+			Voice::LinkList const &voiceList =
+				VoiceManager::GetInstance().GetVoiceList();
+
+			NW4R_RANGE_FOR(itr, voiceList)
+			{
+				if (priority < itr->GetPriority())
+					break;
+
+				restAXVPBCount -= itr->GetPhysicalVoiceCount();
+				if (restAXVPBCount <= 0)
+					break;
+			}
+
+			if (restAXVPBCount > 0)
+			{
+				for (int j = 0; j < i; j++)
+					AxVoiceManager::GetInstance().FreeAxVoice(voiceTable[j]);
+
+				return false;
+			}
+
+			u32 allocPriority = axPriority == VOICE_PRIORITY_MAX
+			                      ? VOICE_PRIORITY_MAX
+			                      : 17;
+
+			axVoice = AxVoiceManager::GetInstance().AcquireAxVoice(
+				allocPriority, &AxVoiceCallbackFunc, this);
+		}
+
+		NW4R_SND_VOICE_NULL_ASSERT(387, axVoice);
+
+		if (!axVoice)
+		{
+			for (int j = 0; j < i; j++)
+				AxVoiceManager::GetInstance().FreeAxVoice(voiceTable[j]);
+
+			return false;
+		}
+
+		voiceTable[i] = axVoice;
+	}
+
+	int axVoiceIndex = 0;
+	for (int channelIndex = 0; channelIndex < channelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < voiceOutCount;
+		     voiceOutIndex++)
+		{
+			voiceTable[axVoiceIndex]->SetPriority(axPriority);
+			mAxVoice[channelIndex][voiceOutIndex] = voiceTable[axVoiceIndex];
+
+			axVoiceIndex++;
+		}
+	}
+
+	InitParam(channelCount, voiceOutCount, callback, callbackData);
+
+	mActiveFlag = true;
+	return true;
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern float lbl_8055D180;
-extern float lbl_8055D184;
-
-void SetVolume__Q44nw4r3snd6detail5VoiceFf(char *p, float x)
+void Voice::Free()
 {
-    float v;
-    if (x > lbl_8055D180) {
-        v = lbl_8055D180;
-    } else if (x < lbl_8055D184) {
-        v = lbl_8055D184;
-    } else {
-        v = x;
-    }
-    if (v != *(float *)(p + 0x100)) {
-        *(float *)(p + 0x100) = v;
-        *(unsigned char *)(p + 0xa2) |= 8;
-    }
+	ut::AutoInterruptLock lock;
+
+	if (!mActiveFlag)
+		return;
+
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+			{
+				AxVoiceManager::GetInstance().FreeAxVoice(axVoice);
+				mAxVoice[channelIndex][voiceOutIndex] = NULL;
+			}
+		}
+	}
+
+	mChannelCount = 0;
+	VoiceManager::GetInstance().FreeVoice(this);
+
+	mActiveFlag = false;
 }
 
-void SetVeVolume__Q44nw4r3snd6detail5VoiceFff(char *p, float x, float y)
+void Voice::Setup(WaveInfo const &waveParam, u32 startOffset)
 {
-    float a, b;
-    if (x > lbl_8055D180) {
-        a = lbl_8055D180;
-    } else if (x < lbl_8055D184) {
-        a = lbl_8055D184;
-    } else {
-        a = x;
-    }
-    if (y > lbl_8055D180) {
-        b = lbl_8055D180;
-    } else if (y < lbl_8055D184) {
-        b = lbl_8055D184;
-    } else {
-        b = y;
-    }
-    if (b < lbl_8055D184) {
-        if (a != *(float *)(p + 0x108)) {
-            *(float *)(p + 0x108) = a;
-            *(unsigned char *)(p + 0xa2) |= 8;
-        }
-        return;
-    }
-    if (b == *(float *)(p + 0x104) && a == *(float *)(p + 0x108)) return;
-    *(float *)(p + 0x104) = b;
-    *(float *)(p + 0x108) = a;
-    *(unsigned char *)(p + 0xa2) |= 8;
+	int sampleRate = waveParam.sampleRate;
+
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		if (!mAxVoice[channelIndex][0])
+			continue;
+
+		NW4R_SND_VOICE_NULL_ASSERT(
+			465, waveParam.channelParam[channelIndex].dataAddr);
+		void *dataAddr = waveParam.channelParam[channelIndex].dataAddr;
+
+		AdpcmParam adpcmParam;
+		if (waveParam.sampleFormat == SAMPLE_FORMAT_DSP_ADPCM)
+		{
+			adpcmParam = waveParam.channelParam[channelIndex].adpcmParam;
+			AxVoice::CalcOffsetAdpcmParam(&adpcmParam.pred_scale,
+			                              &adpcmParam.yn1, &adpcmParam.yn2,
+			                              startOffset, dataAddr, adpcmParam);
+		}
+
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex];
+			if (!axVoice)
+				continue;
+
+			axVoice->Setup(waveParam.channelParam[channelIndex].dataAddr,
+			               waveParam.sampleFormat, sampleRate);
+			axVoice->SetAddr(waveParam.loopFlag, dataAddr, startOffset,
+			                 waveParam.loopStart, waveParam.loopEnd);
+
+			if (waveParam.sampleFormat == SAMPLE_FORMAT_DSP_ADPCM)
+			{
+				axVoice->SetAdpcm(&adpcmParam);
+				axVoice->SetAdpcmLoop(
+					&waveParam.channelParam[channelIndex].adpcmLoopParam);
+			}
+
+			axVoice->SetSrcType(AxVoice::SRC_4TAP_AUTO, mPitch);
+			axVoice->SetVoiceType(AxVoice::VOICE_TYPE_NORMAL);
+		}
+	}
+
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		mVoiceOutParam[voiceOutIndex].volume		= 1.0f;
+		mVoiceOutParam[voiceOutIndex].pitch			= 1.0f;
+		mVoiceOutParam[voiceOutIndex].pan			= 0.0f;
+		mVoiceOutParam[voiceOutIndex].surroundPan	= 0.0f;
+		mVoiceOutParam[voiceOutIndex].fxSend		= 0.0f;
+		mVoiceOutParam[voiceOutIndex].lpf			= 0.0f;
+	}
+
+	mPauseFlag		= false;
+	mPausingFlag	= false;
+	mStartFlag		= false;
+	mStartedFlag	= false;
+
+	mSyncFlag |= UPDATE_MIX;
+	mSyncFlag |= UPDATE_VE;
+	mSyncFlag |= UPDATE_LPF;
 }
 
-void SetPitch__Q44nw4r3snd6detail5VoiceFf(char *p, float v)
+void Voice::Start()
 {
-    if (v != *(float *)(p + 0xfc)) {
-        *(float *)(p + 0xfc) = v;
-        *(unsigned char *)(p + 0xa2) |= 4;
-    }
+	mStartFlag	= true;
+	mPauseFlag	= false;
+
+	mSyncFlag |= UPDATE_START;
 }
 
-void SetPanMode__Q44nw4r3snd6detail5VoiceFQ44nw4r3snd6detail7PanMode(char *p, int v)
+void Voice::Stop()
 {
-    if (v != *(int *)(p + 0x10c)) {
-        *(int *)(p + 0x10c) = v;
-        *(unsigned char *)(p + 0xa2) |= 0x10;
-    }
+	if (mStartedFlag)
+	{
+		StopAllAxVoice();
+
+		mStartedFlag = false;
+	}
+
+	mPausingFlag	= false;
+	mPauseFlag		= false;
+	mStartFlag		= false;
 }
 
-void SetPanCurve__Q44nw4r3snd6detail5VoiceFQ44nw4r3snd6detail8PanCurve(char *p, int v)
+void Voice::Pause(bool flag)
 {
-    if (v == *(int *)(p + 0x110)) return;
-    *(int *)(p + 0x110) = v;
-    *(unsigned char *)(p + 0xa2) |= 0x10;
+	if (mPauseFlag != flag)
+	{
+		mPauseFlag = flag;
+
+		mSyncFlag |= UPDATE_PAUSE;
+	}
 }
 
-void SetPan__Q44nw4r3snd6detail5VoiceFf(char *p, float v)
+SampleFormat Voice::GetFormat() const
 {
-    if (v != *(float *)(p + 0xa8)) {
-        *(float *)(p + 0xa8) = v;
-        *(unsigned char *)(p + 0xa2) |= 0x10;
-    }
+	NW4R_SND_VOICE_ASSERT(571, IsActive());
+
+	if (IsActive())
+		return mAxVoice[0][0]->GetFormat();
+
+	return SAMPLE_FORMAT_PCM_S16;
 }
 
-void SetSurroundPan__Q44nw4r3snd6detail5VoiceFf(char *p, float v)
+void Voice::SetVolume(f32 volume)
 {
-    if (v != *(float *)(p + 0xac)) {
-        *(float *)(p + 0xac) = v;
-        *(unsigned char *)(p + 0xa2) |= 0x10;
-    }
+	volume = ut::Clamp(volume, VOLUME_MIN, VOLUME_MAX);
+
+	if (volume != mVolume)
+	{
+		mVolume = volume;
+
+		mSyncFlag |= UPDATE_VE;
+	}
 }
 
-void SetLpfFreq__Q44nw4r3snd6detail5VoiceFf(char *p, float x)
+void Voice::SetVeVolume(f32 targetVolume, f32 initVolume)
 {
-    float v;
-    if (x > lbl_8055D180) {
-        v = lbl_8055D180;
-    } else if (x < lbl_8055D184) {
-        v = lbl_8055D184;
-    } else {
-        v = x;
-    }
-    if (v != *(float *)(p + 0xb0)) {
-        *(float *)(p + 0xb0) = v;
-        *(unsigned char *)(p + 0xa2) |= 0x20;
-    }
+	targetVolume = ut::Clamp(targetVolume, VOLUME_MIN, VOLUME_MAX);
+	initVolume = ut::Clamp(initVolume, VOLUME_MIN, VOLUME_MAX);
+
+	if (initVolume < 0.0f)
+	{
+		// NOTE: unreachable (initVolume was clamped)
+
+		if (targetVolume == mVeTargetVolume)
+			return;
+
+		mVeTargetVolume = targetVolume;
+
+		mSyncFlag |= UPDATE_VE;
+		return;
+	}
+
+	if (initVolume != mVeInitVolume || targetVolume != mVeTargetVolume)
+	{
+		mVeInitVolume = initVolume;
+		mVeTargetVolume = targetVolume;
+
+		mSyncFlag |= UPDATE_VE;
+	}
 }
 
-void SetRemoteFilter__Q44nw4r3snd6detail5VoiceFi(char *p, int v) {
-    if (v > 0x7f) v = 0x7f;
-    else v = v & ~(v >> 31);
-    if (v == *(unsigned char *)(p + 0xa3)) return;
-    *(unsigned char *)(p + 0xa3) = v;
-    *(unsigned char *)(p + 0xa2) |= 0x80;
-}
-
-void SetOutputLine__Q44nw4r3snd6detail5VoiceFi(char *p, int v)
+void Voice::SetPitch(f32 pitch)
 {
-    if (v == *(int *)(p + 0xb4)) return;
-    *(int *)(p + 0xb4) = v;
-    *(unsigned char *)(p + 0xa2) |= 0x10;
+	if (pitch != mPitch)
+	{
+		mPitch = pitch;
+
+		mSyncFlag |= UPDATE_SRC;
+	}
 }
 
-extern float lbl_8055D180;
-extern float lbl_8055D184;
-void SetMainOutVolume__Q44nw4r3snd6detail5VoiceFf(char *p, float x)
+void Voice::SetPanMode(PanMode panMode)
 {
-    float v;
-    if (x > lbl_8055D180) {
-        v = lbl_8055D180;
-    } else if (x < lbl_8055D184) {
-        v = lbl_8055D184;
-    } else {
-        v = x;
-    }
-    if (v != *(float *)(p + 0xb8)) {
-        *(float *)(p + 0xb8) = v;
-        *(unsigned char *)(p + 0xa2) |= 0x10;
-    }
+	if (panMode != mPanMode)
+	{
+		mPanMode = panMode;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
 
-void SetMainSend__Q44nw4r3snd6detail5VoiceFf(char *self, float x)
+void Voice::SetPanCurve(PanCurve panCurve)
 {
-    float hi = 1.0f;
-    float v = x + hi;
-    float r;
-    if (v > hi) {
-        r = hi;
-    } else if (v < 0.0f) {
-        r = 0.0f;
-    } else {
-        r = v;
-    }
-    if (r != *(float *)(self + 0xbc)) {
-        *(float *)(self + 0xbc) = r;
-        *(unsigned char *)(self + 0xa2) |= 0x10;
-    }
+	if (panCurve != mPanCurve)
+	{
+		mPanCurve = panCurve;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern char lbl_804810C4[];
-extern float lbl_8055D180;
-extern float lbl_8055D184;
-void SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf(char *self, int index, float vol)
+void Voice::SetPan(f32 pan)
 {
-    int ok = index >= 0 && index < 3;
-    if (!ok)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x2c9, lbl_804810C4 + 0x15f, index, 3);
-    if (vol > lbl_8055D180)
-        vol = lbl_8055D180;
-    else if (vol < lbl_8055D184)
-        vol = lbl_8055D184;
-    if (*(float *)(self + 0xc0 + (index << 2)) != vol)
-    {
-        *(float *)(self + 0xc0 + (index << 2)) = vol;
-        self[0xa2] |= 0x10;
-    }
+	if (pan != mPan)
+	{
+		mPan = pan;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern char lbl_804810C4[];
-extern float lbl_8055D180;
-extern float lbl_8055D184;
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern char lbl_804810C4[];
-extern float lbl_8055D180;
-extern float lbl_8055D184;
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-void SetRemoteFxSend__Q44nw4r3snd6detail5VoiceFif(char *self, int index, float vol)
+void Voice::SetSurroundPan(f32 pan)
 {
-    float f;
-    if (index < 0 || index >= 4)
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x2ef, lbl_804810C4 + 0x196, index, 4);
-    if (vol > lbl_8055D180)
-        f = lbl_8055D180;
-    else if (vol < lbl_8055D184)
-        f = lbl_8055D184;
-    else
-        f = vol;
-    if (*(float *)(self + 0xec + index * 4) != f)
-    {
-        *(float *)(self + 0xec + index * 4) = f;
-        self[0xa2] |= 0x10;
-    }
+	if (pan != mSurroundPan)
+	{
+		mSurroundPan = pan;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-typedef struct {
-    char pad[0x2c];
-    float v[6];
-} Sub;
-
-
-extern char lbl_804810C4[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void SetVoiceOutParam__Q44nw4r3snd6detail5VoiceFiRCQ34nw4r3snd13VoiceOutParam(char *self, int index, float *src)
+void Voice::SetLpfFreq(f32 freq)
 {
-    int ok = 0;
+	freq = ut::Clamp(freq, 0.0f, 1.0f);
 
-    if (index >= 0 && index <= 4) {
-        ok = 1;
-    }
-    if (ok == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x311, lbl_804810C4 + 0x1dd, index, 0, 4);
-    }
-    {
-        float *dst = (float *)(self + index * 0x18);
-        float f0 = src[0];
-        float f1 = src[1];
-        float f2 = src[2];
-        float f3 = src[3];
-        float f4 = src[4];
-        float f5 = src[5];
+	if (freq != mLpfFreq)
+	{
+		mLpfFreq = freq;
 
-        dst[0xb] = f0;
-        dst[0xc] = f1;
-        dst[0xd] = f2;
-        dst[0xe] = f3;
-        dst[0xf] = f4;
-        dst[0x10] = f5;
-    }
-    self[0xa2] |= 0x3c;
+		mSyncFlag |= UPDATE_LPF;
+	}
 }
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern char lbl_804810C4[];
-extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *str, ...);
-extern void *GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(void);
-extern void ChangeVoicePriority__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(void *, int);
-extern void fn_80275398(void **, int);
-
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-#pragma global_optimizer off
-void SetPriority__Q44nw4r3snd6detail5VoiceFi(char *self, int level)
+void Voice::SetRemoteFilter(int filter)
 {
-    char *row;
-    char *cell;
-    int i;
-    int j;
-    int ok;
+	filter = ut::Clamp(filter, REMOTE_FILTER_MIN, REMOTE_FILTER_MAX);
 
-    ok = 0;
-    if (level >= 0 && level <= 0xff) {
-        ok = 1;
-    }
-    if (ok == 0) {
-        Panic__Q24nw4r2dbFPCciPCce(lbl_804810C4, 0x319, lbl_804810C4 + 0x229, level, 0, 0xff);
-    }
-    *(int *)(self + 0xa4) = level;
-    ChangeVoicePriority__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice(GetInstance__Q44nw4r3snd6detail12VoiceManagerFv(), (int)self);
-    if (*(int *)(self + 0xa4) == 1) {
-        for (row = self, i = 0; i < *(int *)(self + 0x8c); row += 0x10, i++) {
-            for (cell = row, j = 0; j < *(int *)(self + 0x90); cell += 4, j++) {
-                if (*(void ***)(cell + 0xc) != 0)
-                    fn_80275398(*(void ***)(cell + 0xc), 0xf);
-            }
-        }
-    }
+	if (filter != mRemoteFilter)
+	{
+		mRemoteFilter = filter;
+
+		mSyncFlag |= UPDATE_REMOTE_FILTER;
+	}
 }
-#pragma global_optimizer reset
-#pragma optimize_for_size reset
-#pragma use_lmw_stmw reset
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern void fn_80275398(void **, int);
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void UpdateVoicesPriority__Q44nw4r3snd6detail5VoiceFv(char *grid)
+void Voice::SetOutputLine(int lineFlag)
 {
-    char *row;
-    char *cell;
-    int i;
-    int j;
+	if (lineFlag != mOutputLineFlag)
+	{
+		mOutputLineFlag = lineFlag;
 
-    if (*(int *)(grid + 0xa4) != 1) {
-        for (row = grid, i = 0; i < *(int *)(grid + 0x8c); row += 0x10, i++) {
-            for (cell = row, j = 0; j < *(int *)(grid + 0x90); cell += 4, j++) {
-                if (*(void ***)(cell + 0xc) != 0)
-                    fn_80275398(*(void ***)(cell + 0xc), 0x10);
-            }
-        }
-    }
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
 
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern void fn_80275E4C(void *, void *);
-
-// nw4r::snd::detail::Voice::SetAdpcmLoop(int, const nw4r::snd::detail::AdpcmLoopParam*)
-namespace nw4r { namespace snd { namespace detail {
-
-void Voice::SetAdpcmLoop(int idx, const AdpcmLoopParam* arg)
+void Voice::SetMainOutVolume(f32 volume)
 {
-    char *self = (char *)this;
-    char *p = self + idx * 16;
-    int i;
+	volume = ut::Clamp(volume, VOLUME_MIN, VOLUME_MAX);
 
-    for (i = 0; i < *(int *)(self + 0x90); i++) {
-        void *q = *(void **)(p + 0xc);
-        if (q != 0)
-            fn_80275E4C(q, (void *)arg);
-        p += 4;
-    }
+	if (volume != mMainOutVolume)
+	{
+		mMainOutVolume = volume;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
 
-}}} // namespace nw4r::snd::detail
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-int fn_8027508C(void *);
-// nw4r::snd::detail::Voice::GetCurrentPlayingSample() const
-namespace nw4r { namespace snd { namespace detail {
-
-int Voice::GetCurrentPlayingSample() const
+void Voice::SetMainSend(f32 send)
 {
-    char *p = (char *)this;
-    void *object = *(void **)(p + 0xc);
-    if (object != 0) {
-        return fn_8027508C(object);
-    }
-    return 0;
+	send += 1.0f;
+	send = ut::Clamp(send, SEND_MIN, SEND_MAX);
+
+	if (send != mMainSend)
+	{
+		mMainSend = send;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
 
-}}} // namespace nw4r::snd::detail
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern void fn_80274A20(void* obj, void* a, void* b);
-#pragma use_lmw_stmw on
-void fn_8029A6A0(void* arg0, int arg1, void* arg2, void* arg3) {
-    char* p = (char*)arg0 + (arg1 << 4);
-    int i;
-
-    for (i = 0; i < *(int*)((char*)arg0 + 0x90); i++) {
-        if (*(void**)(p + 0xc) != 0) {
-            fn_80274A20(*(void**)(p + 0xc), arg2, arg3);
-        }
-        p += 4;
-    }
-}
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern void fn_80274B7C(void* obj, void* a, void* b);
-#pragma use_lmw_stmw on
-void fn_8029A70C(void* arg0, int arg1, void* arg2, void* arg3) {
-    char* p = (char*)arg0 + (arg1 << 4);
-    int i;
-
-    for (i = 0; i < *(int*)((char*)arg0 + 0x90); i++) {
-        if (*(void**)(p + 0xc) != 0) {
-            fn_80274B7C(*(void**)(p + 0xc), arg2, arg3);
-        }
-        p += 4;
-    }
-}
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-void fn_80274CE4(void* p, void* arg);
-
-typedef struct Grid8029A778 {
-    char pad[0xc];
-    void* items[8][4];
-    int rows;
-    int cols;
-} Grid8029A778;
-
-#pragma push
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void fn_8029A778(Grid8029A778* grid, void* arg) {
-    Grid8029A778* row;
-    Grid8029A778* cell;
-    int i;
-    int j;
-    for (i = 0, row = grid; i < grid->rows; row = (Grid8029A778*)((char*)row + 0x10), i++) {
-        for (cell = row, j = 0; j < grid->cols; cell = (Grid8029A778*)((char*)cell + 4), j++) {
-            if (cell->items[0][0] != 0) {
-                fn_80274CE4(cell->items[0][0], arg);
-            }
-        }
-    }
-}
-#pragma pop
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-extern void fn_80274D8C(void* obj, void* a, void* b);
-#pragma use_lmw_stmw on
-#pragma optimize_for_size on
-void fn_8029A7F8(void* arg0, int arg1, void* arg2, void* arg3) {
-    char* p = (char*)arg0 + (arg1 << 4);
-    int i;
-
-    for (i = 0; i < *(int*)((char*)arg0 + 0x90); i++) {
-        if (*(void**)(p + 0xc) != 0) {
-            fn_80274D8C(*(void**)(p + 0xc), arg2, arg3);
-        }
-        p += 4;
-    }
-}
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-void fn_802753AC(void* p, void* arg);
-
-typedef struct Grid8029A864 {
-    char pad[0xc];
-    void* items[8][4];
-    int rows;
-    int cols;
-} Grid8029A864;
-
-#pragma push
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void fn_8029A864(Grid8029A864* grid, void* arg) {
-    Grid8029A864* row;
-    Grid8029A864* cell;
-    int i;
-    int j;
-    for (i = 0, row = grid; i < grid->rows; row = (Grid8029A864*)((char*)row + 0x10), i++) {
-        for (cell = row, j = 0; j < grid->cols; cell = (Grid8029A864*)((char*)cell + 4), j++) {
-            if (cell->items[0][0] != 0) {
-                fn_802753AC(cell->items[0][0], arg);
-            }
-        }
-    }
-}
-#pragma pop
-
-#pragma pop
-#pragma push
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
-
-typedef unsigned int u32;
-
-typedef struct {
-    u8 pad[0x100];
-    float unk100;
-    int unk8c;
-    int unk90;
-    float unk104;
-    float unk108;
-} SndMgr;
-
-extern float lbl_8055D180;
-extern SndMgr *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
-extern float GetOutputVolume__Q44nw4r3snd6detail9AxManagerCFv(void);
-
-extern void fn_802767C4(u8 *self, float a, float b);
-void fn_8029A8E4(SndMgr *self)
+void Voice::SetFxSend(AuxBus bus, f32 send)
 {
-    float scale;
-    float a;
-    float b;
-    u8 *p;
-    u8 *q;
-    int i;
-    int j;
+	NW4R_SND_VOICE_MINMAXLT_ASSERT(713, bus, 0, AUX_BUS_NUM);
 
-    scale = lbl_8055D180 * self->unk100;
-    scale = scale * GetOutputVolume__Q44nw4r3snd6detail9AxManagerCFv();
-    p = (u8 *)self + 0x2c;
-    i = 0;
-    while (i < self->unk90) {
-        q = (u8 *)self + i * 4;
-        a = scale * *(float *)p * self->unk108;
-        b = scale * *(float *)p * self->unk104;
-        j = 0;
-        while (j < self->unk8c) {
-            if (*(u32 *)(q + 0xc) != 0)
-                fn_802767C4(q + 0xc, a, b);
-            q += 0x10;
-            j++;
-        }
-        p += 0x18;
-        i++;
-    }
+	send = ut::Clamp(send, SEND_MIN, SEND_MAX);
+
+	if (send != mFxSend[bus])
+	{
+		mFxSend[bus] = send;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
 
-#pragma pop
+void Voice::SetRemoteOutVolume(int remoteIndex, f32 volume)
+{
+	NW4R_SND_VOICE_MINMAXLT_ASSERT(726, remoteIndex, 0, 4);
 
+	volume = ut::Clamp(volume, VOLUME_MIN, VOLUME_MAX);
+
+	if (volume != mRemoteOutVolume[remoteIndex])
+	{
+		mRemoteOutVolume[remoteIndex] = volume;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
 }
+
+void Voice::SetRemoteSend(int remoteIndex, f32 send)
+{
+	NW4R_SND_VOICE_MINMAXLT_ASSERT(738, remoteIndex, 0, 4);
+
+	send += 1.0f;
+	send = ut::Clamp(send, SEND_MIN, SEND_MAX);
+
+	if (send != mRemoteSend[remoteIndex])
+	{
+		mRemoteSend[remoteIndex] = send;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
+}
+
+void Voice::SetRemoteFxSend(int remoteIndex, f32 send)
+{
+	NW4R_SND_VOICE_MINMAXLT_ASSERT(751, remoteIndex, 0, 4);
+
+	send = ut::Clamp(send, SEND_MIN, SEND_MAX);
+
+	if (send != mRemoteFxSend[remoteIndex])
+	{
+		mRemoteFxSend[remoteIndex] = send;
+
+		mSyncFlag |= UPDATE_MIX;
+	}
+}
+
+void Voice::SetVoiceOutParam(int voiceOutIndex,
+                             VoiceOutParam const &voiceOutParam)
+{
+	NW4R_SND_VOICE_MINMAX_ASSERT(785, voiceOutIndex, 0, 4);
+
+	mVoiceOutParam[voiceOutIndex] = voiceOutParam;
+
+	mSyncFlag |= UPDATE_SRC | UPDATE_VE | UPDATE_MIX | UPDATE_LPF;
+}
+
+void Voice::SetPriority(int priority)
+{
+	NW4R_SND_VOICE_MINMAX_ASSERT(793, priority, PRIORITY_MIN, PRIORITY_MAX);
+
+	mPriority = priority;
+	VoiceManager::GetInstance().ChangeVoicePriority(this);
+
+	if (mPriority != AX_PRIORITY_MIN)
+		return;
+
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetPriority(15);
+		}
+	}
+}
+
+void Voice::UpdateVoicesPriority()
+{
+	if (mPriority == AX_PRIORITY_MIN)
+		return;
+
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetPriority(16);
+		}
+	}
+}
+
+AxVoice *Voice::GetAxVoice(int channelIndex, int voiceOutIndex)
+{
+	NW4R_SND_VOICE_ASSERT(815, channelIndex < CHANNEL_MAX);
+
+	return mAxVoice[channelIndex][voiceOutIndex];
+}
+
+void Voice::SetAdpcmLoop(int channelIndex, AdpcmLoopParam const *param)
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+			axVoice->SetAdpcmLoop(param);
+	}
+}
+
+u32 Voice::GetCurrentPlayingSample() const
+{
+	if (IsActive())
+		return mAxVoice[0][0]->GetCurrentPlayingSample();
+
+	return 0;
+}
+
+void Voice::SetLoopStart(int channelIndex, void const *baseAddress, u32 samples)
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+			axVoice->SetLoopStart(baseAddress, samples);
+	}
+}
+
+void Voice::SetLoopEnd(int channelIndex, void const *baseAddress, u32 samples)
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+			axVoice->SetLoopEnd(baseAddress, samples);
+	}
+}
+
+void Voice::SetLoopFlag(bool loopFlag)
+{
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetLoopFlag(loopFlag);
+		}
+	}
+}
+
+void Voice::StopAtPoint(int channelIndex, void const *baseAddress, u32 samples)
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+			axVoice->StopAtPoint(baseAddress, samples);
+	}
+}
+
+void Voice::SetVoiceType(AxVoice::VoiceType type)
+{
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetVoiceType(type);
+		}
+	}
+}
+
+void Voice::CalcAxSrc(bool initialUpdate)
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		f32 ratio = mPitch;
+
+		if (!mVoiceOutParamPitchDisableFlag)
+			ratio *= mVoiceOutParam[voiceOutIndex].pitch;
+
+		for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetSrc(ratio, initialUpdate);
+		}
+	}
+}
+
+void Voice::CalcAxVe()
+{
+	f32 baseVolume = 1.0f;
+	baseVolume *= mVolume;
+	baseVolume *= AxManager::GetInstance().GetOutputVolume();
+
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		f32 volume = baseVolume * mVoiceOutParam[voiceOutIndex].volume;
+		f32 targetVolume = volume * mVeTargetVolume;
+		f32 initVolume = volume * mVeInitVolume;
+
+		for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetVe(targetVolume, initVolume);
+		}
+	}
+}
+
+bool Voice::CalcAxMix()
+{
+	bool nextUpdateFlag = false;
+
+	AxVoice::MixParam mix;
+
+	/* The address is taken and the members are set, but the members aren't used
+	 * after that
+	 */
+	AxVoice::RemoteMixParam rmtmix;
+
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+			{
+				CalcMixParam(channelIndex, voiceOutIndex, &mix, &rmtmix);
+
+				nextUpdateFlag |= axVoice->SetMix(mix);
+				if (mOutputLineFlag == 0 || mOutputLineFlag == OUTPUT_LINE_MAIN) {
+					axVoice->EnableRemote(false);
+				} else {
+					axVoice->EnableRemote(true);
+					axVoice->SetRmtMix(rmtmix);
+				}
+			}
+		}
+	}
+
+	return nextUpdateFlag;
+}
+
+void Voice::CalcAxLpf()
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		u32 freq =
+			Util::CalcLpfFreq(mLpfFreq + mVoiceOutParam[voiceOutIndex].lpf);
+
+		for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetLpf(freq);
+		}
+	}
+}
+
+void Voice::CalcAxRemoteFilter()
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->SetRemoteFilter(mRemoteFilter);
+		}
+	}
+}
+
+void Voice::SyncAxVoice()
+{
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			// What
+			if (mAxVoice[channelIndex][voiceOutIndex])
+				mAxVoice[channelIndex][voiceOutIndex]->Sync();
+		}
+	}
+}
+
+void Voice::ResetDelta()
+{
+	for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount; voiceOutIndex++)
+	{
+		for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->ResetDelta();
+		}
+	}
+}
+
+void Voice::AxVoiceCallbackFunc(AxVoice *dropVoice,
+                                AxVoice::AxVoiceCallbackStatus status,
+                                void *callbackData)
+{
+	Voice *voice = static_cast<Voice *>(callbackData);
+	NW4R_SND_VOICE_NULL_ASSERT(1115, voice);
+
+	VoiceCallbackStatus voiceStatus;
+	bool freeDropVoice = false;
+
+	switch (status)
+	{
+	case AxVoice::CALLBACK_STATUS_CANCEL:
+		voiceStatus = CALLBACK_STATUS_CANCEL;
+		break;
+
+	case AxVoice::CALLBACK_STATUS_DROP_DSP:
+		voiceStatus = CALLBACK_STATUS_DROP_DSP;
+		freeDropVoice = true;
+		break;
+	}
+
+	for (int channelIndex = 0; channelIndex < voice->mChannelCount;
+	     channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < voice->mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			AxVoice *axVoice = voice->mAxVoice[channelIndex][voiceOutIndex];
+			if (!axVoice)
+				continue;
+
+			if (axVoice == dropVoice)
+			{
+				if (!freeDropVoice)
+					AxVoiceManager::GetInstance().FreeAxVoice(axVoice);
+			}
+			else
+			{
+				axVoice->Stop();
+				AxVoiceManager::GetInstance().FreeAxVoice(axVoice);
+			}
+
+			voice->mAxVoice[channelIndex][voiceOutIndex] = NULL;
+		}
+	}
+
+	voice->mPauseFlag = false;
+	voice->mStartFlag = false;
+	voice->mChannelCount = 0;
+
+	if (freeDropVoice)
+		voice->Free();
+
+	if (voice->mCallback)
+		(*voice->mCallback)(voice, voiceStatus, voice->mCallbackData);
+}
+
+void Voice::TransformDpl2Pan(f32 *outPan, f32 *outSurroundPan, f32 inPan,
+                             f32 inSurroundPan)
+{
+	inSurroundPan -= 1.0f;
+
+	if (ut::Abs(inPan) <= ut::Abs(inSurroundPan))
+	{
+		if (inSurroundPan <= 0.0f)
+		{
+			*outPan = inPan;
+			*outSurroundPan = -0.12f + 0.88f * inSurroundPan;
+		}
+		else
+		{
+			*outPan = 0.5f * inPan;
+			*outSurroundPan = -0.12f + 1.12f * inSurroundPan;
+		}
+	}
+	else if (inPan >= 0.0f)
+	{
+		/* NOTE: do not constant-fold 1.0f - 0.85f or 1.0f - 0.65f; they differ
+		 * by 1 digit
+		 */
+		if (inSurroundPan <= 0.0f)
+		{
+			*outPan = (0.85f + (1.0f - 0.85f) * (-inSurroundPan / inPan))
+			        * ut::Abs(inPan);
+			*outSurroundPan = -0.12f + (2.0f * inSurroundPan + 0.88f * inPan);
+		}
+		else
+		{
+			*outPan = (0.85f + (1.0f - 0.65f) * (-inSurroundPan / inPan))
+			        * ut::Abs(inPan);
+			*outSurroundPan = -0.12f + 1.12f * inPan;
+		}
+	}
+	else
+	{
+		if (inSurroundPan <= 0.0f)
+		{
+			*outPan = ((1.0f - 0.85f) * (-inSurroundPan / inPan) - 0.85f)
+			        * ut::Abs(inPan);
+			*outSurroundPan = -0.12f + (2.0f * inSurroundPan - 1.12f * inPan);
+		}
+		else
+		{
+			*outPan = ((1.0f - 0.65f) * (-inSurroundPan / inPan) - 0.85f)
+			        * ut::Abs(inPan);
+			*outSurroundPan = -0.12f + 1.12f * -inPan;
+		}
+	}
+
+	*outSurroundPan += 1.0f;
+}
+
+void Voice::CalcMixParam(int channelIndex, int voiceOutIndex,
+                         AxVoice::MixParam *mix,
+                         AxVoice::RemoteMixParam *rmtmix)
+{
+	NW4R_SND_VOICE_NULL_ASSERT(1234, mix);
+
+	f32 mainVolume = 0.0f;
+	f32 mainSend = 0.0f;
+
+	f32 fxSendA = 0.0f;
+	f32 fxSendB = 0.0f;
+	f32 fxSendC = 0.0f;
+
+	if (mOutputLineFlag & OUTPUT_LINE_MAIN)
+	{
+		mainVolume = mMainOutVolume;
+		mainSend = mMainSend;
+
+		fxSendA = ut::Clamp(mFxSend[AUX_A] + mVoiceOutParam[voiceOutIndex].fxSend,
+		                    SEND_MIN, SEND_MAX);
+		fxSendB = mFxSend[AUX_B];
+		fxSendC = mFxSend[AUX_C];
+	}
+
+	f32 main = mainVolume * mainSend;
+	f32 fx_a = mainVolume * fxSendA;
+	f32 fx_b = mainVolume * fxSendB;
+	f32 fx_c = mainVolume * fxSendC;
+
+	f32 remote[4];
+	f32 remoteFx[4];
+	for (int i = 0; i < 4; i++)
+	{
+		f32 remoteVolume = 0.0f;
+		f32 remoteSend = 0.0f;
+		f32 remoteFxSend = 0.0f;
+
+		if (mOutputLineFlag & (OUTPUT_LINE_REMOTE_N << i))
+		{
+			remoteVolume = mRemoteOutVolume[i];
+			remoteSend = mRemoteSend[i];
+			remoteFxSend = mRemoteFxSend[i];
+		}
+
+		remote[i] = remoteVolume * remoteSend;
+		remoteFx[i] = remoteVolume * remoteFxSend;
+	}
+
+	f32 left, right, surround, lrMixed;
+	f32 front, rear;
+
+	Util::PanInfo panInfo;
+	panInfo.curve			= Util::PAN_CURVE_SQRT;
+	panInfo.centerZeroFlag	= false;
+	panInfo.zeroClampFlag	= false;
+
+	switch (mPanCurve)
+	{
+	case PAN_CURVE_SQRT:
+		panInfo.curve			= Util::PAN_CURVE_SQRT;
+		break;
+
+	case PAN_CURVE_SQRT_0DB:
+		panInfo.curve			= Util::PAN_CURVE_SQRT;
+		panInfo.centerZeroFlag	= true;
+		break;
+
+	case PAN_CURVE_SQRT_0DB_CLAMP:
+		panInfo.curve			= Util::PAN_CURVE_SQRT;
+		panInfo.centerZeroFlag	= true;
+		panInfo.zeroClampFlag	= true;
+		break;
+
+	case PAN_CURVE_SINCOS:
+		panInfo.curve			= Util::PAN_CURVE_SINCOS;
+		break;
+
+	case PAN_CURVE_SINCOS_0DB:
+		panInfo.curve			= Util::PAN_CURVE_SINCOS;
+		panInfo.centerZeroFlag	= true;
+		break;
+
+	case PAN_CURVE_SINCOS_0DB_CLAMP:
+		panInfo.curve			= Util::PAN_CURVE_SINCOS;
+		panInfo.centerZeroFlag	= true;
+		panInfo.zeroClampFlag	= true;
+		break;
+
+	case PAN_CURVE_LINEAR:
+		panInfo.curve			= Util::PAN_CURVE_LINEAR;
+		break;
+
+	case PAN_CURVE_LINEAR_0DB:
+		panInfo.curve			= Util::PAN_CURVE_LINEAR;
+		panInfo.centerZeroFlag	= true;
+		break;
+
+	case PAN_CURVE_LINEAR_0DB_CLAMP:
+		panInfo.curve			= Util::PAN_CURVE_LINEAR;
+		panInfo.centerZeroFlag	= true;
+		panInfo.zeroClampFlag	= true;
+		break;
+
+	default:
+		panInfo.curve			= Util::PAN_CURVE_SQRT;
+		break;
+	}
+
+	if (mChannelCount > 1 && mPanMode == PAN_MODE_BALANCE)
+	{
+		f32 pan = mPan + mVoiceOutParam[voiceOutIndex].pan;
+		f32 surroundPan =
+			mSurroundPan + mVoiceOutParam[voiceOutIndex].surroundPan;
+
+		if (channelIndex == 0)
+		{
+			left = Util::CalcPanRatio(pan, panInfo);
+			right = 0.0f;
+		}
+		else if (channelIndex == 1)
+		{
+			left = 0.0f;
+			right = Util::CalcPanRatio(-pan, panInfo);
+		}
+
+		/* ERRATUM: left and right are used uninitialized if channelIndex is
+		 * neither 0 nor 1
+		 */
+
+		front = Util::CalcSurroundPanRatio(surroundPan, panInfo);
+		rear = Util::CalcSurroundPanRatio(2.0f - surroundPan, panInfo);
+	}
+	else
+	{
+		f32 voicePan = PAN_CENTER;
+		f32 pan, surroundPan;
+
+		if (mChannelCount == 2)
+		{
+			if (channelIndex == 0)
+				voicePan = PAN_LEFT;
+			if (channelIndex == 1)
+				voicePan = PAN_RIGHT;
+		}
+
+		switch (AxManager::GetInstance().GetOutputMode())
+		{
+		case OUTPUT_MODE_DPL2:
+			TransformDpl2Pan(
+				&pan, &surroundPan,
+				mPan + voicePan + mVoiceOutParam[voiceOutIndex].pan,
+				mSurroundPan + mVoiceOutParam[voiceOutIndex].surroundPan);
+			break;
+
+		case OUTPUT_MODE_STEREO:
+		case OUTPUT_MODE_SURROUND:
+		case OUTPUT_MODE_MONO:
+		default:
+			pan = mPan + voicePan + mVoiceOutParam[voiceOutIndex].pan;
+			surroundPan =
+				mSurroundPan + mVoiceOutParam[voiceOutIndex].surroundPan;
+			break;
+		}
+
+		left = Util::CalcPanRatio(pan, panInfo);
+		right = Util::CalcPanRatio(-pan, panInfo);
+		front = Util::CalcSurroundPanRatio(surroundPan, panInfo);
+		rear = Util::CalcSurroundPanRatio(2.0f - surroundPan, panInfo);
+	}
+
+	surround = Util::CalcVolumeRatio(-3.0f);
+	lrMixed = 0.5f * (left + right);
+
+	f32 m_l;
+	f32 m_r;
+	f32 m_s;
+	f32 a_l;
+	f32 a_r;
+	f32 a_s;
+	f32 b_l;
+	f32 b_r;
+	f32 b_s;
+	f32 c_l;
+	f32 c_r;
+	f32 c_s;
+
+	f32 &m_sl = m_s;
+	f32 &m_sr = c_l;
+
+	f32 &a_sl = a_s;
+	f32 &a_sr = c_r;
+
+	f32 &b_sl = b_s;
+	f32 &b_sr = c_s;
+
+	switch (AxManager::GetInstance().GetOutputMode())
+	{
+	case OUTPUT_MODE_STEREO:
+		m_l = main * left;
+		m_r = main * right;
+		m_s = 0.0f;
+
+		a_l = fx_a * left;
+		a_r = fx_a * right;
+		a_s = 0.0f;
+
+		b_l = fx_b * left;
+		b_r = fx_b * right;
+		b_s = 0.0f;
+
+		c_l = fx_c * left;
+		c_r = fx_c * right;
+		c_s = 0.0f;
+
+		break;
+
+	case OUTPUT_MODE_MONO:
+		m_l = main * lrMixed;
+		m_r = main * lrMixed;
+		m_s = 0.0f;
+
+		a_l = fx_a * lrMixed;
+		a_r = fx_a * lrMixed;
+		a_s = 0.0f;
+
+		b_l = fx_b * lrMixed;
+		b_r = fx_b * lrMixed;
+		b_s = 0.0f;
+
+		c_l = fx_c * lrMixed;
+		c_r = fx_c * lrMixed;
+		c_s = 0.0f;
+
+		break;
+
+	case OUTPUT_MODE_SURROUND:
+	{
+		f32 fl = left * front;
+		f32 fr = right * front;
+		f32 rs = surround * rear;
+
+		m_l = main * fl;
+		m_r = main * fr;
+		m_s = main * rs;
+
+		a_l = fx_a * fl;
+		a_r = fx_a * fr;
+		a_s = fx_a * rs;
+
+		b_l = fx_b * fl;
+		b_r = fx_b * fr;
+		b_s = fx_b * rs;
+
+		c_l = fx_c * fl;
+		c_r = fx_c * fr;
+		c_s = fx_c * rs;
+	}
+		break;
+
+	case OUTPUT_MODE_DPL2:
+	{
+		f32 fl = left * front;
+		f32 fr = right * front;
+		f32 rl = left * rear;
+		f32 rr = right * rear;
+
+		m_l = main * fl;
+		m_r = main * fr;
+		m_sl = main * rl;
+		m_sr = main * rr;
+
+		a_l = fx_a * fl;
+		a_r = fx_a * fr;
+		a_sl = fx_a * rl;
+		a_sr = fx_a * rr;
+
+		b_l = fx_b * fl;
+		b_r = fx_b * fr;
+		b_sl = fx_b * rl;
+		b_sr = fx_b * rr;
+	}
+		break;
+	}
+
+	f32 rmt[4];
+	f32 rmtFx[4];
+	for (int i = 0; i < 4; i++)
+	{
+		rmt[i] = lrMixed * remote[i];
+		rmtFx[i] = lrMixed * remoteFx[i];
+	}
+
+	mix->vL			= CalcMixVolume(m_l);
+	mix->vR			= CalcMixVolume(m_r);
+	mix->vS			= CalcMixVolume(m_s);
+	mix->vAuxAL		= CalcMixVolume(a_l);
+	mix->vAuxAR		= CalcMixVolume(a_r);
+	mix->vAuxAS		= CalcMixVolume(a_s);
+	mix->vAuxBL		= CalcMixVolume(b_l);
+	mix->vAuxBR		= CalcMixVolume(b_r);
+	mix->vAuxBS		= CalcMixVolume(b_s);
+	mix->vAuxCL		= CalcMixVolume(c_l);
+	mix->vAuxCR		= CalcMixVolume(c_r);
+	mix->vAuxCS		= CalcMixVolume(c_s);
+
+	rmtmix->vMain0	= CalcMixVolume(rmt[0]);
+	rmtmix->vAux0	= 0;
+	rmtmix->vMain1	= CalcMixVolume(rmt[1]);
+	rmtmix->vAux1	= 0;
+	rmtmix->vMain2	= CalcMixVolume(rmt[2]);
+	rmtmix->vAux2	= 0;
+	rmtmix->vMain3	= CalcMixVolume(rmt[3]);
+	rmtmix->vAux3	= 0;
+}
+
+void Voice::RunAllAxVoice()
+{
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->Run();
+		}
+	}
+}
+
+void Voice::StopAllAxVoice()
+{
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		for (int voiceOutIndex = 0; voiceOutIndex < mVoiceOutCount;
+		     voiceOutIndex++)
+		{
+			if (AxVoice *axVoice = mAxVoice[channelIndex][voiceOutIndex])
+				axVoice->Stop();
+		}
+	}
+}
+
+void Voice::InvalidateWaveData(void const *start, void const *end)
+{
+	bool disposeFlag = false;
+
+	for (int channelIndex = 0; channelIndex < mChannelCount; channelIndex++)
+	{
+		AxVoice *axVoice = mAxVoice[channelIndex][0];
+
+		if (axVoice && axVoice->IsDataAddressCoverd(start, end))
+		{
+			disposeFlag = true;
+			break;
+		}
+	}
+
+	if (disposeFlag)
+	{
+		Stop();
+
+		if (mCallback)
+			(*mCallback)(this, CALLBACK_STATUS_CANCEL, mCallbackData);
+	}
+}
+
+} // namespace detail
+} // namespace snd
+} // namespace nw4r

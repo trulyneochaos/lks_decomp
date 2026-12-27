@@ -39,7 +39,7 @@ static inline void LockDtor(AutoInterruptLock *l) {
 
 extern void GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(int, u16*, u16*, u16*, u16*, u16*);
 extern void fn_802774E4(int*, unsigned int, u16, ...);
-void fn_80276A58(int *p, int filter)
+void SetRemoteFilter__Q44nw4r3snd6detail7AxVoiceFUc(int *p, int filter)
 {
     BOOL saved = OSDisableInterrupts();
     if (p[0] == 0) {

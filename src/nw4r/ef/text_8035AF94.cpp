@@ -10,7 +10,7 @@ extern void OSRestoreInterrupts(int);
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
 extern unsigned int fn_802734AC(void **p);
 static inline void fn_80274D8C_lock(volatile int *pe) { *pe = OSDisableInterrupts(); }
-void fn_80274D8C(char *self, unsigned int a2, unsigned int a3)
+void StopAtPoint__Q44nw4r3snd6detail7AxVoiceFPCvUl(char *self, unsigned int a2, unsigned int a3)
 {
     volatile int lock0, lock1, lock2, lock3;
     char *p;

@@ -3,9 +3,9 @@
 #pragma cplusplus on
 extern "C" int OSDisableInterrupts();
 extern "C" int OSRestoreInterrupts(int);
-extern "C" void fn_8029A6A0(void *, int, int, int);
-extern "C" void fn_8029A70C(void *, int, int, int);
-extern "C" void fn_8029A778(void *, int);
+extern "C" void SetLoopStart__Q44nw4r3snd6detail5VoiceFiPCvUl(void *, int, int, int);
+extern "C" void SetLoopEnd__Q44nw4r3snd6detail5VoiceFiPCvUl(void *, int, int, int);
+extern "C" void SetLoopFlag__Q44nw4r3snd6detail5VoiceFb(void *, int);
 
 struct InterruptLock {
     int state;
@@ -34,9 +34,9 @@ extern "C" void fn_80295DC8(unsigned char *p, int a, int b)
                 int idx = base[0xb84 + j];
                 item = idx >= 16 ? 0 : (int *)(p + 0x834 + idx * 0x34);
             }
-            fn_8029A6A0(obj, j, *item, a);
-            fn_8029A70C(obj, j, *item, b);
+            SetLoopStart__Q44nw4r3snd6detail5VoiceFiPCvUl(obj, j, *item, a);
+            SetLoopEnd__Q44nw4r3snd6detail5VoiceFiPCvUl(obj, j, *item, b);
         }
-        fn_8029A778(obj, 1);
+        SetLoopFlag__Q44nw4r3snd6detail5VoiceFb(obj, 1);
     }
 }

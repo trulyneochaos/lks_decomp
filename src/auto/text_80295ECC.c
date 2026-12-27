@@ -6,8 +6,8 @@ struct _INTERRUPT {
     int state;
 };
 extern void fn_80295DC8(char *, int, int);
-extern int fn_80299D74(void *);
-extern void fn_8029A864(void *, int);
+extern int GetFormat__Q44nw4r3snd6detail5VoiceCFv(void *);
+extern void SetVoiceType__Q44nw4r3snd6detail5VoiceFQ54nw4r3snd6detail7AxVoice9VoiceType(void *, int);
 extern void SetAdpcmLoop__Q44nw4r3snd6detail5VoiceFiPCQ44nw4r3snd6detail14AdpcmLoopParam(void *, int, char *);
 extern void fn_80296104(char *, int);
 extern int OSDisableInterrupts(void);
@@ -55,7 +55,7 @@ br:
                 if (!*(unsigned char *)track)
                     continue;
                 voice = *(int **)(track + 4);
-                if (voice == 0 || fn_80299D74(voice) != 3)
+                if (voice == 0 || GetFormat__Q44nw4r3snd6detail5VoiceCFv(voice) != 3)
                     continue;
                 if (!*(unsigned char *)(p + 0x128))
                     Warning__Q24nw4r2dbFPCciPCce(lbl_8047E4CC, 0x58a, lbl_8047E4CC + 0x439);
@@ -74,7 +74,7 @@ br:
                     param[2] = 0;
                     SetAdpcmLoop__Q44nw4r3snd6detail5VoiceFiPCQ44nw4r3snd6detail14AdpcmLoopParam(voice, j, (char *)param);
                 }
-                fn_8029A864(voice, 1);
+                SetVoiceType__Q44nw4r3snd6detail5VoiceFQ54nw4r3snd6detail7AxVoice9VoiceType(voice, 1);
                 OSRestoreInterrupts(idx);
             }
             *(unsigned char *)(p + 0x128) = 0;

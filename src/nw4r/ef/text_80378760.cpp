@@ -5,7 +5,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void AXGetLpfCoefs(unsigned int freq, unsigned short *a, unsigned short *b);
 extern void *memcpy(void *, const void *, unsigned long);
-void fn_802768B0(unsigned int *handle, unsigned short freq)
+void SetLpf__Q44nw4r3snd6detail7AxVoiceFUs(unsigned int *handle, unsigned short freq)
 {
     int level;
     unsigned short coef[4];

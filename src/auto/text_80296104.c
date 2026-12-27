@@ -6,8 +6,8 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void fn_80295DC8(char *, int, int);
 extern void fn_8029625C(char *, int);
-extern int fn_80299D74(void *);
-extern void fn_8029A864(void *, int);
+extern int GetFormat__Q44nw4r3snd6detail5VoiceCFv(void *);
+extern void SetVoiceType__Q44nw4r3snd6detail5VoiceFQ54nw4r3snd6detail7AxVoice9VoiceType(void *, int);
 extern void SetAdpcmLoop__Q44nw4r3snd6detail5VoiceFiPCQ44nw4r3snd6detail14AdpcmLoopParam(void *, int, char *);
 #pragma use_lmw_stmw on
 void fn_80296104(char *p, int index)
@@ -28,9 +28,9 @@ void fn_80296104(char *p, int index)
                 if (!*(unsigned char *)track)
                     continue;
                 voice = *(void **)(track + 4);
-                if (!voice || fn_80299D74(voice) != 3)
+                if (!voice || GetFormat__Q44nw4r3snd6detail5VoiceCFv(voice) != 3)
                     continue;
-                fn_8029A864(voice, 0);
+                SetVoiceType__Q44nw4r3snd6detail5VoiceFQ54nw4r3snd6detail7AxVoice9VoiceType(voice, 0);
                 for (j = 0; j < *(int *)(track + 12); j++) {
                     char *channel;
                     if (j >= 2)

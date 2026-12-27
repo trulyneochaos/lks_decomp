@@ -194,7 +194,7 @@ class AxVoice {
     AxVoice();
     ~AxVoice();
 
-    void Setup(void const *waveAddr, Format format, int sampleRate);
+    void Setup(void const *waveAddr, SampleFormat format, int sampleRate);
 
     SampleFormat GetFormat() const {
         return mFormat;

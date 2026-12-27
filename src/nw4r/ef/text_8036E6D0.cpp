@@ -32,7 +32,7 @@ static float clamp01(float n) {
 }
 
 unsigned long __cvt_fp2unsigned(double);
-void fn_802765F4(SndThing* p, float f) {
+void SetSrc__Q44nw4r3snd6detail7AxVoiceFfb(SndThing* p, float f) {
     u16 buf[7];
     u32 x;
     u8* b;
