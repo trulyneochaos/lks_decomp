@@ -18,6 +18,7 @@ public:
         return mMtx;
     }
     void SetMatrix(const math::MTX34& rMtx);
+    void ResetMatrix();
 
     const math::VEC3& GetPosition() const {
         return mPosition;

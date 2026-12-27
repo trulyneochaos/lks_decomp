@@ -18,8 +18,8 @@ extern void PSMTXIdentity(void *);
 extern void MTX34RotXYZFIdx__Q24nw4r4mathFPQ34nw4r4math5MTX34fff(void *, float, float, float);
 extern void PSMTXTransApply(void *, void *, float, float, float);
 extern void PSMTXInverse(void *, void *);
-extern void fn_802894FC(void *);
-extern void fn_80289368(void *, void *);
+extern void ResetMatrix__Q34nw4r3snd15Sound3DListenerFv(void *);
+extern void SetMatrix__Q34nw4r3snd15Sound3DListenerFRCQ34nw4r4math5MTX34(void *, void *);
 void fn_8015D474(char *self, int idx, Vec *a, Vec *b)
 {
     Vec diff;
@@ -59,7 +59,7 @@ void fn_8015D474(char *self, int idx, Vec *a, Vec *b)
     PSMTXTransApply(mtx, mtx, trans.x, trans.y, trans.z);
     PSMTXInverse(mtx, inv);
     entry = self + idx * 0x78 + 0x484;
-    fn_802894FC(entry);
-    fn_80289368(entry, inv);
+    ResetMatrix__Q34nw4r3snd15Sound3DListenerFv(entry);
+    SetMatrix__Q34nw4r3snd15Sound3DListenerFRCQ34nw4r4math5MTX34(entry, inv);
 }
 

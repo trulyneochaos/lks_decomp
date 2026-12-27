@@ -41850,35 +41850,12 @@ nw4r/snd/text_802892B4.cpp:
 	extabindex  start:0x80042F3C end:0x80042F48
 	.text       start:0x802892B4 end:0x802892F4
 
-nw4r/snd/text_802892F4.cpp:
-	extab       start:0x80022BAC end:0x80022BC8
-	extabindex  start:0x80042F48 end:0x80042F54
-	.text       start:0x802892F4 end:0x80289368
-
-nw4r/snd/text_80289368.cpp:
-	extab       start:0x80022BC8 end:0x80022BD0
-	extabindex  start:0x80042F54 end:0x80042F60
-	.text       start:0x80289368 end:0x802894FC
-
-nw4r/snd/text_802894FC.cpp:
-	extab       start:0x80022BD0 end:0x80022BD8
-	extabindex  start:0x80042F60 end:0x80042F6C
-	.text       start:0x802894FC end:0x8028954C
-
-nw4r/snd/text_8028954C.cpp:
-	extab       start:0x80022BD8 end:0x80022BE0
-	extabindex  start:0x80042F6C end:0x80042F78
-	.text       start:0x8028954C end:0x802895B0
-
-nw4r/snd/text_802895B0.cpp:
-	extab       start:0x80022BE0 end:0x80022BE8
-	extabindex  start:0x80042F78 end:0x80042F84
-	.text       start:0x802895B0 end:0x80289618
-
-nw4r/snd/text_80289618.cpp:
-	extab       start:0x80022BE8 end:0x80022BF0
-	extabindex  start:0x80042F84 end:0x80042F90
-	.text       start:0x80289618 end:0x8028967C
+nw4r/snd/snd_Sound3DListener.cpp:
+	extab       start:0x80022BAC end:0x80022BF0
+	extabindex  start:0x80042F48 end:0x80042F90
+	.text       start:0x802892F4 end:0x8028967C
+	.rodata     start:0x8047CC80 end:0x8047CD20
+	.sdata2     start:0x8055D0C8 end:0x8055D0D0
 
 nw4r/snd/snd_Sound3DManager.cpp:
 	extab       start:0x80022BF0 end:0x80022C10

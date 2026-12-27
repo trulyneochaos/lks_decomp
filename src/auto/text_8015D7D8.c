@@ -1,6 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern void fn_802895B0(void*, float);
+extern void SetMaxVolumeDistance__Q34nw4r3snd15Sound3DListenerFf(void*, float);
 
 extern const float lbl_8055AA98;
 extern const float lbl_8055AA7C;
@@ -9,7 +9,7 @@ static inline void Apply8015D7D8(void* obj, float v) {
     if (v <= lbl_8055AA98) {
         v = lbl_8055AA7C;
     }
-    fn_802895B0(obj, v);
+    SetMaxVolumeDistance__Q34nw4r3snd15Sound3DListenerFf(obj, v);
 }
 
 void fn_8015D7D8(char* self, float v)

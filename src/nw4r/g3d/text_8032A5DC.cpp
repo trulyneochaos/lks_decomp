@@ -21,7 +21,7 @@ typedef struct {
     u8 flag;
 } Target;
 
-void fn_80289368(Target *s, M12 *m) {
+void SetMatrix__Q34nw4r3snd15Sound3DListenerFRCQ34nw4r4math5MTX34(Target *s, M12 *m) {
     float a, b, c;
 
     a = m->f[4] * m->f[7] + m->f[0] * m->f[3] - m->f[8] * m->f[11];
