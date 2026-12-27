@@ -41734,7 +41734,7 @@ nw4r/snd/snd_SeqSound.cpp:
 	.sdata      start:0x80556450 end:0x80556468
 	.sbss       start:0x80557AE0 end:0x80557AE8
 
-nw4r/snd/text_8028633C.cpp:
+nw4r/snd/snd_SeqSoundHandle.cpp:
 	.text       start:0x8028633C end:0x80286374
 
 nw4r/snd/text_80286374.cpp:
@@ -42440,7 +42440,7 @@ nw4r/snd/snd_WaveSound.cpp:
 	.sdata      start:0x805565F8 end:0x80556600
 	.sbss       start:0x80557B20 end:0x80557B28
 
-nw4r/snd/text_8029D45C.cpp:
+nw4r/snd/snd_WaveSoundHandle.cpp:
 	.text       start:0x8029D45C end:0x8029D494
 
 nw4r/snd/snd_WsdFile.cpp:
