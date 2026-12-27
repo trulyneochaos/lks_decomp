@@ -13,7 +13,7 @@ void OSUnlockMutex(void*);
 void fn_80286C54(void*);
 void Release__Q44nw4r3snd6detail7ChannelFv(void*);
 void FreeChannel__Q44nw4r3snd6detail7ChannelFPQ44nw4r3snd6detail7Channel(void*);
-void fn_8027C79C(void*);
+void Stop__Q44nw4r3snd6detail7ChannelFv(void*);
 }
 
 typedef struct Node {

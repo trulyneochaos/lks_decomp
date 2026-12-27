@@ -23,9 +23,9 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char*, int, const char*, ...);
 extern s32 fn_802955C8(Strm*, s32);
 extern void fn_802929EC(void*, u32);
 extern s32 fn_8029670C(Strm*, u32*, u32*, u32*);
-extern void fn_802999D0(void*, void*, u32);
+extern void Setup__Q44nw4r3snd6detail5VoiceFRCQ44nw4r3snd6detail8WaveInfoUl(void*, void*, u32);
 extern void fn_8029A864(void*, int);
-extern void fn_80299C6C(void*);
+extern void Start__Q44nw4r3snd6detail5VoiceFv(void*);
 extern void fn_80296104(Strm*, int);
 extern void fn_80296644(Strm*);
 
@@ -92,9 +92,9 @@ s32 fn_80294230(Strm* p) {
                 }
                 irq = OSDisableInterrupts();
                 if (ch->voice != 0) {
-                    fn_802999D0(ch->voice, &hdr, b);
+                    Setup__Q44nw4r3snd6detail5VoiceFRCQ44nw4r3snd6detail8WaveInfoUl(ch->voice, &hdr, b);
                     fn_8029A864(ch->voice, 1);
-                    fn_80299C6C(ch->voice);
+                    Start__Q44nw4r3snd6detail5VoiceFv(ch->voice);
                 }
                 OSRestoreInterrupts(irq);
             }

@@ -274,7 +274,7 @@ void Free__Q44nw4r3snd6detail5VoiceFv(char* self)
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80299C6C(unsigned char *p) {
+void Start__Q44nw4r3snd6detail5VoiceFv(unsigned char *p) {
     p[0x9d] = 1;
     p[0x9f] = 0;
     p[0xa2] |= 1;
@@ -330,7 +330,7 @@ void *fn_80299D74(Obj *o)
 extern float lbl_8055D180;
 extern float lbl_8055D184;
 
-void fn_80299DD8(char *p, float x)
+void SetVolume__Q44nw4r3snd6detail5VoiceFf(char *p, float x)
 {
     float v;
     if (x > lbl_8055D180) {
@@ -346,7 +346,7 @@ void fn_80299DD8(char *p, float x)
     }
 }
 
-void fn_80299E1C(char *p, float x, float y)
+void SetVeVolume__Q44nw4r3snd6detail5VoiceFff(char *p, float x, float y)
 {
     float a, b;
     if (x > lbl_8055D180) {
@@ -376,7 +376,7 @@ void fn_80299E1C(char *p, float x, float y)
     *(unsigned char *)(p + 0xa2) |= 8;
 }
 
-void fn_80299EC0(char *p, float v)
+void SetPitch__Q44nw4r3snd6detail5VoiceFf(char *p, float v)
 {
     if (v != *(float *)(p + 0xfc)) {
         *(float *)(p + 0xfc) = v;
@@ -384,7 +384,7 @@ void fn_80299EC0(char *p, float v)
     }
 }
 
-void fn_80299EE0(char *p, int v)
+void SetPanMode__Q44nw4r3snd6detail5VoiceFQ44nw4r3snd6detail7PanMode(char *p, int v)
 {
     if (v != *(int *)(p + 0x10c)) {
         *(int *)(p + 0x10c) = v;
@@ -392,14 +392,14 @@ void fn_80299EE0(char *p, int v)
     }
 }
 
-void fn_80299F00(char *p, int v)
+void SetPanCurve__Q44nw4r3snd6detail5VoiceFQ44nw4r3snd6detail8PanCurve(char *p, int v)
 {
     if (v == *(int *)(p + 0x110)) return;
     *(int *)(p + 0x110) = v;
     *(unsigned char *)(p + 0xa2) |= 0x10;
 }
 
-void fn_80299F20(char *p, float v)
+void SetPan__Q44nw4r3snd6detail5VoiceFf(char *p, float v)
 {
     if (v != *(float *)(p + 0xa8)) {
         *(float *)(p + 0xa8) = v;
@@ -407,7 +407,7 @@ void fn_80299F20(char *p, float v)
     }
 }
 
-void fn_80299F40(char *p, float v)
+void SetSurroundPan__Q44nw4r3snd6detail5VoiceFf(char *p, float v)
 {
     if (v != *(float *)(p + 0xac)) {
         *(float *)(p + 0xac) = v;
@@ -415,7 +415,7 @@ void fn_80299F40(char *p, float v)
     }
 }
 
-void fn_80299F60(char *p, float x)
+void SetLpfFreq__Q44nw4r3snd6detail5VoiceFf(char *p, float x)
 {
     float v;
     if (x > lbl_8055D180) {
@@ -431,7 +431,7 @@ void fn_80299F60(char *p, float x)
     }
 }
 
-void fn_80299FA4(char *p, int v) {
+void SetRemoteFilter__Q44nw4r3snd6detail5VoiceFi(char *p, int v) {
     if (v > 0x7f) v = 0x7f;
     else v = v & ~(v >> 31);
     if (v == *(unsigned char *)(p + 0xa3)) return;
@@ -439,7 +439,7 @@ void fn_80299FA4(char *p, int v) {
     *(unsigned char *)(p + 0xa2) |= 0x80;
 }
 
-void fn_80299FDC(char *p, int v)
+void SetOutputLine__Q44nw4r3snd6detail5VoiceFi(char *p, int v)
 {
     if (v == *(int *)(p + 0xb4)) return;
     *(int *)(p + 0xb4) = v;
@@ -448,7 +448,7 @@ void fn_80299FDC(char *p, int v)
 
 extern float lbl_8055D180;
 extern float lbl_8055D184;
-void fn_80299FFC(char *p, float x)
+void SetMainOutVolume__Q44nw4r3snd6detail5VoiceFf(char *p, float x)
 {
     float v;
     if (x > lbl_8055D180) {
@@ -464,7 +464,7 @@ void fn_80299FFC(char *p, float x)
     }
 }
 
-void fn_8029A040(char *self, float x)
+void SetMainSend__Q44nw4r3snd6detail5VoiceFf(char *self, float x)
 {
     float hi = 1.0f;
     float v = x + hi;
@@ -490,7 +490,7 @@ void fn_8029A040(char *self, float x)
 extern char lbl_804810C4[];
 extern float lbl_8055D180;
 extern float lbl_8055D184;
-void fn_8029A088(char *self, int index, float vol)
+void SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf(char *self, int index, float vol)
 {
     int ok = index >= 0 && index < 3;
     if (!ok)
@@ -530,7 +530,7 @@ extern char lbl_804810C4[];
 extern float lbl_8055D180;
 extern float lbl_8055D184;
 extern void Panic__Q24nw4r2dbFPCciPCce(const char *file, int line, const char *msg, ...);
-void fn_8029A308(char *self, int index, float vol)
+void SetRemoteFxSend__Q44nw4r3snd6detail5VoiceFif(char *self, int index, float vol)
 {
     float f;
     if (index < 0 || index >= 4)
@@ -604,7 +604,7 @@ extern void fn_80275398(void **, int);
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma global_optimizer off
-void fn_8029A4A4(char *self, int level)
+void SetPriority__Q44nw4r3snd6detail5VoiceFi(char *self, int level)
 {
     char *row;
     char *cell;

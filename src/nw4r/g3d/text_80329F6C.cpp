@@ -47,7 +47,7 @@ extern char lbl_8047C5A0[];
 extern double lbl_8055D038;
 extern float lbl_8055D018;
 extern float lbl_8055D014;
-extern void fn_8027C79C(void *);
+extern void Stop__Q44nw4r3snd6detail7ChannelFv(void *);
 extern int fn_80285998(void *, void *, void *);
 extern void Release__Q44nw4r3snd6detail7ChannelFv(void *);
 extern void SetAttack__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
@@ -55,7 +55,7 @@ extern void SetDecay__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
 extern void SetSustain__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
 extern void SetRelease__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
 extern void SetHold__Q44nw4r3snd6detail12EnvGeneratorFi(void *, int);
-extern void fn_8027C90C(void *, int, int);
+extern void SetSweepParam__Q44nw4r3snd6detail7ChannelFfib(void *, int, int);
 #pragma global_optimizer off
 void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
 {
@@ -103,7 +103,7 @@ void fn_80287704(char *self, int a, int playerTrackNo, int b, int c)
         prec = (char *)s->unk_f0;
         if (prec != 0) {
             if (*(int *)prec == 4) {
-                fn_8027C79C(prec);
+                Stop__Q44nw4r3snd6detail7ChannelFv(prec);
                 prec = 0;
             } else {
                 *(int *)(prec + 0xc4) = (unsigned char)a;

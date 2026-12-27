@@ -16,19 +16,19 @@ extern void GetFxSend__Q44nw4r3snd6detail11BasicPlayerCFQ34nw4r3snd6AuxBus();
 extern void GetRemoteOutVolume__Q44nw4r3snd6detail11BasicPlayerCFi();
 extern void GetRemoteSend__Q44nw4r3snd6detail11BasicPlayerCFi();
 extern void GetRemoteFxSend__Q44nw4r3snd6detail11BasicPlayerCFi();
-extern void fn_80299DD8();
-extern void fn_80299EC0();
-extern void fn_80299F20();
-extern void fn_80299F40();
-extern void fn_80299F60();
-extern void fn_80299FA4();
-extern void fn_80299FDC();
-extern void fn_80299FFC();
-extern void fn_8029A040();
-extern void fn_8029A088();
-extern void fn_8029A15C();
-extern void fn_8029A230();
-extern void fn_8029A308();
+extern void SetVolume__Q44nw4r3snd6detail5VoiceFf();
+extern void SetPitch__Q44nw4r3snd6detail5VoiceFf();
+extern void SetPan__Q44nw4r3snd6detail5VoiceFf();
+extern void SetSurroundPan__Q44nw4r3snd6detail5VoiceFf();
+extern void SetLpfFreq__Q44nw4r3snd6detail5VoiceFf();
+extern void SetRemoteFilter__Q44nw4r3snd6detail5VoiceFi();
+extern void SetOutputLine__Q44nw4r3snd6detail5VoiceFi();
+extern void SetMainOutVolume__Q44nw4r3snd6detail5VoiceFf();
+extern void SetMainSend__Q44nw4r3snd6detail5VoiceFf();
+extern void SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf();
+extern void SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif();
+extern void SetRemoteSend__Q44nw4r3snd6detail5VoiceFif();
+extern void SetRemoteFxSend__Q44nw4r3snd6detail5VoiceFif();
 extern void SetVoiceOutParam__Q44nw4r3snd6detail5VoiceFiRCQ34nw4r3snd13VoiceOutParam();
     extern double lbl_8055D110;
 extern float lbl_8055D11C;
@@ -115,22 +115,22 @@ void fn_802958BC(char* self, Arg* arg)
         int s = OSDisableInterrupts();
         int r25 = *(int*)(arg + 4);
         if (r25 != 0) {
-            fn_80299DD8(r25, f31);
-            fn_80299EC0(r25, f30);
-            fn_80299F20(r25, f29);
-            fn_80299F40(r25, f27);
-            fn_80299F60(r25, f26);
-            fn_80299FA4(r25, *(void**)p);
-            fn_80299FDC(r25, *(int*)(p + 4));
-            fn_80299FFC(r25, *(float*)(p + 8));
-            fn_8029A040(r25, f25);
+            SetVolume__Q44nw4r3snd6detail5VoiceFf(r25, f31);
+            SetPitch__Q44nw4r3snd6detail5VoiceFf(r25, f30);
+            SetPan__Q44nw4r3snd6detail5VoiceFf(r25, f29);
+            SetSurroundPan__Q44nw4r3snd6detail5VoiceFf(r25, f27);
+            SetLpfFreq__Q44nw4r3snd6detail5VoiceFf(r25, f26);
+            SetRemoteFilter__Q44nw4r3snd6detail5VoiceFi(r25, *(void**)p);
+            SetOutputLine__Q44nw4r3snd6detail5VoiceFi(r25, *(int*)(p + 4));
+            SetMainOutVolume__Q44nw4r3snd6detail5VoiceFf(r25, *(float*)(p + 8));
+            SetMainSend__Q44nw4r3snd6detail5VoiceFf(r25, f25);
             for (i = 0; i < 3; i++) {
-                fn_8029A088(r25, i, v4[i]);
+                SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf(r25, i, v4[i]);
             }
             for (i = 0; i < 4; i++) {
-                fn_8029A15C(r25, i, v1[i]);
-                fn_8029A230(r25, i, v2[i]);
-                fn_8029A308(r25, i, v3[i]);
+                SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(r25, i, v1[i]);
+                SetRemoteSend__Q44nw4r3snd6detail5VoiceFif(r25, i, v2[i]);
+                SetRemoteFxSend__Q44nw4r3snd6detail5VoiceFif(r25, i, v3[i]);
             }
         }
         for (i = 0; i < *(int*)(self + 0x830); i++) {

@@ -41399,10 +41399,12 @@ nw4r/snd/text_8027B8F4.cpp:
 nw4r/snd/snd_Channel.cpp:
 	extab       start:0x800218B8 end:0x80021994
 	extabindex  start:0x800426A8 end:0x80042750
-	.text       start:0x8027B900 end:0x8027CDA8
-
-nw4r/snd/text_8027CDA8.cpp:
-	.text       start:0x8027CDA8 end:0x8027CDC0
+	.text       start:0x8027B900 end:0x8027CDC0
+	.rodata     start:0x8047A358 end:0x8047A440
+	.data       start:0x804A8F00 end:0x804A8F60
+	.bss        start:0x804DFA08 end:0x804DFA38
+	.sbss       start:0x80557AB8 end:0x80557AC0
+	.sdata2     start:0x8055CEF0 end:0x8055CF18
 
 nw4r/snd/snd_debug.cpp:
 	extab       start:0x80021994 end:0x800219A4
