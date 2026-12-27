@@ -10,5 +10,5 @@ extern "C" unsigned char fn_8038AF94(char* self, unsigned int idx) {
     if (idx >= 0x10) {
         Panic__Q24nw4r2dbFPCciPCce(lbl_80493414, 0x200, lbl_80493414 + 0x130);
     }
-    return *(unsigned char*)(self + 0xdc + (idx >> 3) * 4 + (idx & 3));
+    return *(unsigned char*)(self + 0xdc + (idx / 4) * 2 + idx % 4);
 }
