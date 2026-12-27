@@ -2,6 +2,7 @@
 #define RVL_SDK_DVD_BROADWAY_H
 #include <types.h>
 #include <revolution/esp.h>
+#include <stdbool.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -102,36 +103,61 @@ typedef struct DVDVideoReportKey {
 
 typedef void (*DVDLowCallback)(u32 intType);
 
-BOOL DVDLowInit(void);
-BOOL DVDLowReadDiskID(DVDDiskID* out, DVDLowCallback callback);
-BOOL DVDLowOpenPartition(u32 offset, const ESTicket* ticket, u32 certsSize,
-                         const void* certs, ESTitleMeta* tmd,
-                         DVDLowCallback callback);
-BOOL DVDLowOpenPartitionWithTmdAndTicket(u32 offset, const ESTicket* ticket, u32 numTmdBytes,
-                                         const ESTitleMeta* tmd, u32 numCertBytes,
-                                         const u8* certificates, DVDLowCallback callback);
-BOOL DVDLowOpenPartitionWithTmdAndTicketView(u32 offset, const ESTicketView* ticketView,
-                                             u32 numTmdBytes, const ESTitleMeta* tmd,
-                                             u32 numCertBytes, const u8* certificates,
+bool DVDLowFinalize(void);
+bool DVDLowInit(void);
+bool DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback);
+bool DVDLowOpenPartition(const u32 partitionWordOffset, const ESTicket* const eTicket,
+                         const u32 numCertBytes, const u8* const certificates,
+                         ESTitleMeta* tmd, DVDLowCallback callback);
+bool DVDLowOpenPartitionWithTmdAndTicket(const u32 partitionWordOffset, const ESTicket* const eTicket,
+                                         const u32 numTmdBytes, const ESTitleMeta* const tmd,
+                                         const u32 numCertBytes, const u8* const certificates,
+                                         DVDLowCallback callback);
+bool DVDLowOpenPartitionWithTmdAndTicketView(const u32 partitionWordOffset,
+                                             const ESTicketView* const eTicketView,
+                                             const u32 numTmdBytes, const ESTitleMeta* const tmd,
+                                             const u32 numCertBytes, const u8* const certificates,
                                              DVDLowCallback callback);
-BOOL DVDLowClosePartition(DVDLowCallback callback);
-BOOL DVDLowUnencryptedRead(void* dst, u32 size, u32 offset,
-                           DVDLowCallback callback);
-BOOL DVDLowStopMotor(BOOL eject, BOOL kill, DVDLowCallback callback);
-BOOL DVDLowInquiry(DVDDriveInfo* out, DVDLowCallback callback);
-BOOL DVDLowRequestError(DVDLowCallback callback);
-BOOL DVDLowSetSpinupFlag(BOOL enable);
-BOOL DVDLowReset(DVDLowCallback callback);
-BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
-BOOL DVDLowSetMaximumRotation(u32 speed, DVDLowCallback callback);
-BOOL DVDLowRead(void* dst, u32 size, u32 offset, DVDLowCallback callback);
-BOOL DVDLowSeek(u32 offset, DVDLowCallback callback);
+bool DVDLowGetNoDiscBufferSizes(const u32 partitionWordOffset, u32* numTmdBytes,
+                                u32* numCertBytes, DVDLowCallback callback);
+bool DVDLowGetNoDiscOpenPartitionParams(const u32 partitionWordOffset, ESTicket* eTicket,
+                                        u32* numTmdBytes, ESTitleMeta* tmd, u32* numCertBytes,
+                                        u8* certificates, u32* dataWordOffset, u8* h3HashPtr,
+                                        DVDLowCallback callback);
+bool DVDLowNoDiscOpenPartition(const ESTicket* const eTicket, const u32 numTmdBytes,
+                               const ESTitleMeta* const tmd, const u32 numCertBytes,
+                               const u8* const certificates, const u32 dataWordOffset,
+                               const u8* const h3HashPtr, DVDLowCallback callback);
+bool DVDLowClosePartition(DVDLowCallback callback);
+bool DVDLowUnencryptedRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback);
+bool DVDLowStopMotor(bool eject, bool saving, DVDLowCallback callback);
+bool DVDLowWaitForCoverClose(DVDLowCallback callback);
+bool DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback);
+bool DVDLowRequestError(DVDLowCallback callback);
+bool DVDLowSetSpinupFlag(u32 spinUp);
+bool DVDLowNotifyReset(void);
+bool DVDLowReset(DVDLowCallback callback);
+bool DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback);
+bool DVDLowReadDvd(u32 strm, u32 retry, void* destAddr, u32 lengthInSectors, u32 lsn,
+                   DVDLowCallback callback);
+bool DVDLowReadDvdConfig(bool set, u32 type, u32 config, DVDLowCallback callback);
+bool DVDLowReadDvdCopyright(u32 layer, DVDLowCallback callback);
+bool DVDLowReadDvdPhysical(DVDVideoPhysical* physical, u32 layer, DVDLowCallback callback);
+bool DVDLowReadDvdDiscKey(DVDVideoDiscKey* diskKey, u32 layer, DVDLowCallback callback);
+bool DVDLowReportKey(DVDVideoReportKey* reportKey, u32 format, u32 lsn, DVDLowCallback callback);
+bool DVDLowSetMaximumRotation(u32 subcmd, DVDLowCallback callback);
+bool DVDLowRead(void* destAddr, u32 length, u32 wordOffset, DVDLowCallback callback);
+bool DVDLowSeek(u32 wordOffset, DVDLowCallback callback);
 u32 DVDLowGetCoverRegister(void);
-BOOL DVDLowPrepareCoverRegister(DVDLowCallback callback);
+bool DVDLowPrepareCoverRegister(DVDLowCallback callback);
+u32 DVDLowGetStatusRegister(void);
+bool DVDLowPrepareStatusRegister(DVDLowCallback callback);
 u32 DVDLowGetImmBufferReg(void);
-BOOL DVDLowUnmaskStatusInterrupts(void);
-BOOL DVDLowMaskCoverInterrupt(void);
-BOOL DVDLowClearCoverInterrupt(DVDLowCallback callback);
+bool DVDLowUnmaskStatusInterrupts(void);
+bool DVDLowMaskCoverInterrupt(void);
+bool DVDLowClearCoverInterrupt(DVDLowCallback callback);
+bool DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback);
+bool DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback);
 BOOL __DVDLowTestAlarm(const OSAlarm* alarm);
 
 #ifdef __cplusplus

@@ -53480,6 +53480,10 @@ RVL_SDK/dvd/dvdDeviceError.c:
 
 RVL_SDK/dvd/dvd_broadway.c:
 	.text       start:0x803AE1B0 end:0x803B05FC
+	.data       start:0x804C0C48 end:0x804C1B08
+	.bss        start:0x804F6E60 end:0x804F7000
+	.sdata      start:0x80557128 end:0x80557138
+	.sbss       start:0x80557F38 end:0x80557F60
 
 RVL_SDK/vi/vi.c:
 	.text       start:0x803B05FC end:0x803B3028

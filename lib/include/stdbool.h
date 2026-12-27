@@ -1,8 +1,11 @@
-#pragma once
+#ifndef MSL_STDBOOL_H
+#define MSL_STDBOOL_H
 
 #ifndef __cplusplus
-typedef _Bool bool;
+typedef unsigned char bool;
 
-#define true ((_Bool)1)
-#define false ((_Bool)0)
+#define true 1
+#define false 0
 #endif // __cplusplus
+
+#endif

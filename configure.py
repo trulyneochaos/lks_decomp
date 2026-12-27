@@ -14586,7 +14586,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/dvd/dvderror.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
             Object(Matching, "RVL_SDK/dvd/dvdFatal.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
             Object(Matching, "RVL_SDK/dvd/dvdDeviceError.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),
-            Object(NonMatching, "RVL_SDK/dvd/dvd_broadway.c"),
+            Object(Matching, "RVL_SDK/dvd/dvd_broadway.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),
             Object(NonMatching, "RVL_SDK/vi/vi.c"),
             Object(NonMatching, "RVL_SDK/vi/vi3in1.c"),
             Object(Matching, "RVL_SDK/ai/ai.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
