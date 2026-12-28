@@ -53894,6 +53894,11 @@ RVL_SDK/nand/NANDLogging.c:
 
 RVL_SDK/sc/scsystem.c:
 	.text       start:0x803E5F74 end:0x803E78D8
+	.rodata     start:0x804953D8 end:0x80495430
+	.data       start:0x804C8C60 end:0x804C8E38
+	.bss        start:0x80510200 end:0x805183A0
+	.sdata      start:0x805572C0 end:0x805573C8
+	.sbss       start:0x80558348 end:0x80558360
 
 RVL_SDK/sc/scapi.c:
 	.text       start:0x803E78D8 end:0x803E7CB4
