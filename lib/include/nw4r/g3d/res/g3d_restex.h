@@ -39,7 +39,7 @@ public:
     static const int REVISION = 1;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTex);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTex, "g3d_restex_ac.h", 38, 0x1f);
 
     void Init();
 

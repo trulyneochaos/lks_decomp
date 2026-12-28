@@ -80,7 +80,7 @@ struct ResNodeData : ResNodeDataTypedef {
 
 class ResNode : public ResCommon<ResNodeData>, public ResNodeDataTypedef {
   public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResNode);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResNode, "g3d_resnode_ac.h", 44, 0x3);
 
     void PatchChrAnmResult(ChrAnmResult *pResult) const;
     void CalcChrAnmResult(ChrAnmResult *pResult) const;

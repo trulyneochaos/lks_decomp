@@ -130,7 +130,7 @@ public:
     static const int REVISION = 4;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmTexSrt);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmTexSrt, "g3d_resanmtexsrt_ac.h", 38, 0x3);
 
     ulong GetRevision() const {
         return ref().revision;

@@ -118,7 +118,7 @@ struct ResAnmLightData : ResAnmLightDataTypedef {
 class ResAnmLight : public ResCommon<ResAnmLightData>,
                     public ResAnmLightDataTypedef {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmLight);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmLight, "g3d_resanmlight_ac.h", 143, 0x3);
 
     void GetAnmResult(LightAnmResult* pResult, f32 frame) const;
 

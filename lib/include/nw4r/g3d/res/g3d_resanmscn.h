@@ -46,7 +46,7 @@ public:
     static const int REVISION = 4;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmScn);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmScn, "g3d_resanmscn_ac.h", 40, 0x3);
 
     bool Bind(const ResAnmScn scene);
 

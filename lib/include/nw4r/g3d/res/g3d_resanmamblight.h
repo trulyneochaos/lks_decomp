@@ -47,7 +47,7 @@ struct ResAnmAmbLightData {
 
 class ResAnmAmbLight : public ResCommon<ResAnmAmbLightData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmAmbLight);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmAmbLight, "g3d_resanmamblight_ac.h", 37, 0x3);
 
     void GetAnmResult(AmbLightAnmResult* pResult, f32 frame) const;
 

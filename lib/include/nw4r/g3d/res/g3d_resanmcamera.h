@@ -117,7 +117,7 @@ struct ResAnmCameraData : ResAnmCameraDataTypedef {
 class ResAnmCamera : public ResCommon<ResAnmCameraData>,
                      public ResAnmCameraDataTypedef {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmCamera);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmCamera, "g3d_resanmcamera_ac.h", 125, 0x3);
 
     void GetAnmResult(CameraAnmResult* pResult, f32 frame) const;
 

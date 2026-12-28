@@ -3,6 +3,7 @@
 #include <nw4r/types_nw4r.h>
 
 #include <nw4r/ut.h>
+#include <nw4r/NW4RAssert.hpp>
 
 #include <revolution/GX.h>
 #include <revolution/GX/GXHardwareBP.h>
@@ -31,21 +32,32 @@
 
 /**
  * Define common functions for resource classes.
- * @note Hides ResCommon::ref, why did they do this???
+ * Retail NW4R (assert-enabled) checks the pointer alignment in the constructor
+ * and IsValid() in ref(); both report the "*_ac.h" accessor header and the line
+ * of the class definition there, so each class passes its own (file, line,
+ * alignment mask). The checks compile away unless NW4R_ASSERT is defined.
+ * @note Hides ResCommon::ref
  */
-#define NW4R_G3D_RESOURCE_FUNC_DEF(T)                                          \
-    NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(T, T##Data)
-#define NW4R_G3D_RESOURCE_FUNC_DEF_EX(TCLS, TDATA)                             \
-    NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(TCLS, TDATA)
+#define NW4R_G3D_RESOURCE_FUNC_DEF(T, FILE, LINE, MASK)                        \
+    NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(T, T##Data, FILE, LINE, MASK)
+#define NW4R_G3D_RESOURCE_FUNC_DEF_EX(TCLS, TDATA, FILE, LINE, MASK)           \
+    NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(TCLS, TDATA, FILE, LINE, MASK)
 
-#define NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(TCLS, TDATA)                           \
-    explicit TCLS(void* pData = NULL) : nw4r::g3d::ResCommon<TDATA>(pData) {}  \
+#define NW4R_G3D_RESOURCE_FUNC_DEF_IMPL(TCLS, TDATA, FILE, LINE, MASK)         \
+    explicit TCLS(void* p = NULL) : nw4r::g3d::ResCommon<TDATA>(p) {           \
+        NW4RAssertMessage_FileLine(FILE, LINE, !((u32)p & MASK),               \
+                                   "NW4R:Failed assertion !((u32)p & " #MASK ")"); \
+    }                                                                          \
                                                                                \
     TDATA& ref() {                                                             \
+        NW4RAssertMessage_FileLine(FILE, LINE, IsValid(),                      \
+                                   "%s::%s: Object not valid.", #TCLS, "ref"); \
         return *ptr();                                                         \
     }                                                                          \
                                                                                \
     const TDATA& ref() const {                                                 \
+        NW4RAssertMessage_FileLine(FILE, LINE, IsValid(),                      \
+                                   "%s::%s: Object not valid.", #TCLS, "ref"); \
         return *ptr();                                                         \
     }                                                                          \
                                                                                \
@@ -84,16 +96,20 @@ public:
     }
 
     T& ref() {
+        NW4RAssertPointerNonnull_FileLine("g3d_rescommon_ac.h", 140, mpData);
         return *mpData;
     }
     const T& ref() const {
+        NW4RAssertPointerNonnull_FileLine("g3d_rescommon_ac.h", 143, mpData);
         return *mpData;
     }
 
     template <typename T2> T2* ofs_to_ptr_raw(s32 ofs) {
+        NW4RAssert_FileLine("g3d_rescommon_ac.h", 123, ofs != 0);
         return reinterpret_cast<T2*>((char*)mpData + ofs);
     }
     template <typename T2> const T2* ofs_to_ptr_raw(s32 ofs) const {
+        NW4RAssert_FileLine("g3d_rescommon_ac.h", 123, ofs != 0);
         return reinterpret_cast<const T2*>((char*)mpData + ofs);
     }
 
@@ -193,7 +209,7 @@ struct ResTagDLData {
 
 class ResTagDL : public ResCommon<ResTagDLData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTagDL);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTagDL, "g3d_rescommon_ac.h", 337, 0x3);
 
     ulong GetBufSize() const {
         return ref().bufSize;

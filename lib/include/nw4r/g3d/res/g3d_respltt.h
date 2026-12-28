@@ -28,7 +28,7 @@ public:
     static const int REVISION = 1;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResPltt);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResPltt, "g3d_respltt_ac.h", 42, 0x1f);
 
     void Init() {
         DCStore(false);

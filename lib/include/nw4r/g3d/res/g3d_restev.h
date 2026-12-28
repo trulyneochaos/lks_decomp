@@ -64,7 +64,7 @@ struct ResTevData {
 
 class ResTev : public ResCommon<ResTevData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTev);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTev, "g3d_restev_ac.h", 37, 0x1f);
 
     bool GXGetTevSwapModeTable(GXTevSwapSel swap, GXTevColorChan* pR,
                                GXTevColorChan* pG, GXTevColorChan* pB,

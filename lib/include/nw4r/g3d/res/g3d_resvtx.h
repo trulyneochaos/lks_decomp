@@ -33,7 +33,7 @@ struct ResVtxPosData {
 
 class ResVtxPos : public ResCommon<ResVtxPosData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxPos);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxPos, "g3d_resvtx_ac.h", 39, 0x3);
 
     void Init() {
         DCStore(false);
@@ -91,7 +91,7 @@ struct ResVtxNrmData {
 
 class ResVtxNrm : public ResCommon<ResVtxNrmData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxNrm);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxNrm, "g3d_resvtx_ac.h", 98, 0x3);
 
     void Init() {
         DCStore(false);
@@ -143,7 +143,7 @@ struct ResVtxClrData {
 
 class ResVtxClr : public ResCommon<ResVtxClrData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxClr);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxClr, "g3d_resvtx_ac.h", 154, 0x3);
 
     void Init() {
         DCStore(false);
@@ -197,7 +197,7 @@ struct ResVtxTexCoordData {
 
 class ResVtxTexCoord : public ResCommon<ResVtxTexCoordData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxTexCoord);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxTexCoord, "g3d_resvtx_ac.h", 211, 0x3);
 
     void Init() {
         DCStore(false);
@@ -237,7 +237,7 @@ struct ResVtxFurVecData {
 
 class ResVtxFurVec : public ResCommon<ResVtxFurVecData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxFurVec);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxFurVec, "g3d_resvtx_ac.h", 270, 0x3);
 
     void Init() {
         DCStore(false);
@@ -267,7 +267,7 @@ struct ResVtxFurPosData {
 
 class ResVtxFurPos : public ResCommon<ResVtxFurPosData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxFurPos);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResVtxFurPos, "g3d_resvtx_ac.h", 318, 0x3);
 
     void Init() {
         DCStore(false);

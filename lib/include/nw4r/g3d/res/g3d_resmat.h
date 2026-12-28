@@ -36,7 +36,7 @@ struct ResGenModeData {
 
 class ResGenMode : public ResCommon<ResGenModeData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResGenMode);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResGenMode, "g3d_resmat_ac.h", 175, 0x3);
 
     ResGenMode CopyTo(void* pDst) const;
 
@@ -113,14 +113,15 @@ struct ResMatFurData {
 
 class ResMatFur : public ResCommon<ResMatFurData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResMatFur);
+    // Retail LKS never checks a ResMatFur, so its accessor line is unknown.
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResMatFur, "g3d_resmat_ac.h", __LINE__, 0x3);
 
     f32 GetLyrRate(ulong idx) const;
 };
 
 class ResMatMisc : public ResCommon<ResMatMiscData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResMatMisc);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResMatMisc, "g3d_resmat_ac.h", 243, 0x3);
 
     ResMatMisc CopyTo(void* pDst) const;
 
@@ -155,7 +156,7 @@ struct ResTexCoordGenDL {
 
 class ResMatTexCoordGen : public ResCommon<ResTexCoordGenDL> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatTexCoordGen, ResTexCoordGenDL);
+    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatTexCoordGen, ResTexCoordGenDL, "g3d_resmat_ac.h", 513, 0x1f);
 
     void DCStore(bool sync);
     ResMatTexCoordGen CopyTo(void* pDst) const;
@@ -185,7 +186,7 @@ struct ResTexObjData {
 
 class ResTexObj : public ResCommon<ResTexObjData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexObj);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexObj, "g3d_resmat_ac.h", 40, 0x3);
 
     ResTexObj CopyTo(void* pDst) const;
 
@@ -212,7 +213,7 @@ struct ResTlutObjData {
 
 class ResTlutObj : public ResCommon<ResTlutObjData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTlutObj);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTlutObj, "g3d_resmat_ac.h", 74, 0x3);
 
     ResTlutObj CopyTo(void* pDst) const;
 
@@ -255,7 +256,7 @@ struct ResTexSrtData : TexSrtTypedef {
 
 class ResTexSrt : public ResCommon<ResTexSrtData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexSrt);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexSrt, "g3d_resmat_ac.h", 107, 0x3);
 
     ResTexSrt CopyTo(void* pDst) const;
 
@@ -323,7 +324,7 @@ struct ResChanData {
 
 class ResMatChan : public ResCommon<ResChanData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatChan, ResChanData);
+    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatChan, ResChanData, "g3d_resmat_ac.h", 465, 0x3);
 
     ResMatChan CopyTo(void* pDst) const;
 
@@ -364,7 +365,7 @@ struct ResPixDL {
 
 class ResMatPix : public ResCommon<ResPixDL> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatPix, ResPixDL);
+    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatPix, ResPixDL, "g3d_resmat_ac.h", 340, 0x1f);
 
     void DCStore(bool sync);
     ResMatPix CopyTo(void* pDst) const;
@@ -412,7 +413,7 @@ struct ResTevColorDL {
 
 class ResMatTevColor : public ResCommon<ResTevColorDL> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatTevColor, ResTevColorDL);
+    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatTevColor, ResTevColorDL, "g3d_resmat_ac.h", 378, 0x1f);
 
     void DCStore(bool sync);
     ResMatTevColor CopyTo(void* pDst) const;
@@ -455,7 +456,7 @@ struct ResIndMtxAndScaleDL {
 
 class ResMatIndMtxAndScale : public ResCommon<ResIndMtxAndScaleDL> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatIndMtxAndScale, ResIndMtxAndScaleDL);
+    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResMatIndMtxAndScale, ResIndMtxAndScaleDL, "g3d_resmat_ac.h", 413, 0x1f);
 
     void DCStore(bool sync);
     ResMatIndMtxAndScale CopyTo(void* pDst) const;
@@ -498,7 +499,7 @@ struct ResTexPlttInfoData {
 
 class ResTexPlttInfo : public ResCommon<ResTexPlttInfoData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexPlttInfo);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexPlttInfo, "g3d_resmat_ac.h", 560, 0x3);
 
     bool Bind(const ResFile file, ResTexObj texObj, ResTlutObj tlutObj);
     void Release(ResTexObj texObj, ResTlutObj tlutObj);
@@ -574,7 +575,8 @@ struct ResTexPlttInfoOffsetData {
 
 class ResTexPlttInfoOffset : public ResCommon<ResTexPlttInfoOffsetData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexPlttInfoOffset);
+    // Retail LKS never checks a ResTexPlttInfoOffset, so its accessor line is unknown.
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResTexPlttInfoOffset, "g3d_resmat_ac.h", __LINE__, 0x3);
 
     ulong GetNumOffset() const {
         return ref().numOffset;
@@ -619,7 +621,7 @@ struct ResMatData {
 
 class ResMat : public ResCommon<ResMatData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResMat);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResMat, "g3d_resmat_ac.h", 621, 0x3);
 
     void Init();
 

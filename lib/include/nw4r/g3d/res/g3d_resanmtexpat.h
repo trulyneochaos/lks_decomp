@@ -99,7 +99,7 @@ public:
     static const int REVISION = 3;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmTexPat);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmTexPat, "g3d_resanmtexpat_ac.h", 92, 0x3);
 
     bool Bind(const ResFile file);
     void Release();

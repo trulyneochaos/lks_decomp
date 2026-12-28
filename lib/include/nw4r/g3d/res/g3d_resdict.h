@@ -27,7 +27,7 @@ public:
     static const s32 NOT_FOUND = -1;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResDic);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResDic, "g3d_resdict_ac.h", 84, 0x3);
 
     void* operator[](const char* pName) const;
     void* operator[](const ResName name) const;

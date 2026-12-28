@@ -85,7 +85,7 @@ public:
     static const int REVISION = 3;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmClr);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmClr, "g3d_resanmclr_ac.h", 39, 0x3);
 
     ulong GetRevision() const {
         return ref().revision;

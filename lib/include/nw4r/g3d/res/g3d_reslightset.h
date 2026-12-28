@@ -30,7 +30,7 @@ struct ResLightSetData {
 
 class ResLightSet : public ResCommon<ResLightSetData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResLightSet);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResLightSet, "g3d_reslightset_ac.h", 39, 0x3);
 
     bool Bind(const ResAnmScn scene);
 

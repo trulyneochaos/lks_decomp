@@ -64,7 +64,7 @@ struct ResMdlInfoData : ResMdlInfoDataTypedef {
 class ResMdlInfo : public ResCommon<ResMdlInfoData>,
                    public ResMdlInfoDataTypedef {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResMdlInfo);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResMdlInfo, "g3d_resmdl_ac.h", 57, 0x3);
 
     ScalingRule GetScalingRule() const {
         return ref().scaling_rule;
@@ -128,7 +128,7 @@ public:
     static const int REVISION = 9;
 
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResMdl);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResMdl, "g3d_resmdl_ac.h", 114, 0x1f);
 
     void Init();
     void Terminate();

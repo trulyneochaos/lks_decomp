@@ -50,7 +50,7 @@ struct ResAnmFogData {
 
 class ResAnmFog : public ResCommon<ResAnmFogData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmFog);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResAnmFog, "g3d_resanmfog_ac.h", 62, 0x3);
 
     void GetAnmResult(FogAnmResult* pResult, f32 frame) const;
 

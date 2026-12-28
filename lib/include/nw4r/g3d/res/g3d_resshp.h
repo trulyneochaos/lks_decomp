@@ -37,7 +37,7 @@ struct ResPrePrimDL {
 
 class ResShpPrePrim : public ResCommon<ResPrePrimDL> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResShpPrePrim, ResPrePrimDL);
+    NW4R_G3D_RESOURCE_FUNC_DEF_EX(ResShpPrePrim, ResPrePrimDL, "g3d_resshp_ac.h", 44, 0x3);
 
     void DCStore(bool sync);
 };
@@ -102,7 +102,7 @@ struct ResShpData {
 
 class ResShp : public ResCommon<ResShpData> {
 public:
-    NW4R_G3D_RESOURCE_FUNC_DEF(ResShp);
+    NW4R_G3D_RESOURCE_FUNC_DEF(ResShp, "g3d_resshp_ac.h", 58, 0x3);
 
     void Init();
     void Terminate();
