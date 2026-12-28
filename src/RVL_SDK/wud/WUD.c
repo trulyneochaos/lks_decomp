@@ -1,4782 +1,3219 @@
-#ifndef DECL_ADDRESS
-#ifdef __MWERKS__
-#define DECL_ADDRESS(addr) : (addr)
-#else
-#define DECL_ADDRESS(addr)
-#endif
-#endif
-extern unsigned char _speakerVolume;
+#include "revolution/wud/WUDInternal.h"
 
-// WUD.c: the game's source file of this code, named by the assert strings in it. decompdecomp moved its stand-in file here;
-// each keeps its own pragmas between #pragma push and #pragma pop.
+#include <cstddef>
+#include <cstdio>
+#include <cstring>
+#include <mem.h>
+#include "revolution/bte.h"
+#include "revolution/os.h"
+#include "revolution/sc.h"
+#include "revolution/wpad.h"
+#include "revolution/wud.h"
 
-// --- auto/text_803D0CAC.c
-#pragma push
-typedef struct S402F60 { unsigned char used; unsigned char x1[0xf]; unsigned char st; unsigned char x2[3]; unsigned short a; unsigned short b; unsigned char x3[0x1c]; } S402F60;
-typedef struct E402F60 { unsigned char pad; unsigned char a : 2; unsigned char f : 1; unsigned char b : 5; } E402F60;
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern unsigned char hd_cb[];
-extern const char lbl_804CB708[];
-extern const char lbl_804CB720[];
-extern const char lbl_804CB738[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char rfc_cb[];
-extern void rfcomm_l2cap_if_init(void);
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-extern int _initialized_80558400;
-extern const char lbl_804D0CB0[];
-extern const char lbl_804D0CC8[];
-extern unsigned char __bte_trace_level_80558404;
-extern void BTA_Init(void);
-extern int _initialized;
-extern unsigned char _sensorBarPos;
-extern unsigned char _wcb[];
-extern int _abortSync;
-typedef struct WUDDevInfoList2 {
-    unsigned char *devInfo;
-    struct WUDDevInfoList2 *prev;
-    struct WUDDevInfoList2 *next;
-} WUDDevInfoList2;
-typedef struct WUDCB2 {
-    unsigned char pad[0x64];
-    WUDDevInfoList2 *stdListHead;
-    WUDDevInfoList2 *stdListTail;
-    WUDDevInfoList2 stdList[10];
-} WUDCB2;
-extern WUDCB2 _wcb2;
-extern unsigned char _wcb[];
-typedef struct WUDMoveDevList { unsigned char *devInfo; struct WUDMoveDevList *prev; struct WUDMoveDevList *next; } WUDMoveDevList;
-#define _wcbp ((WUDMoveCB *)(void *)_wcb)
-typedef struct WUDMoveCB { unsigned char pad0[0x64]; WUDMoveDevList *stdListHead; WUDMoveDevList *stdListTail; WUDMoveDevList stdList[10]; } WUDMoveCB;
-extern WUDMoveCB _wcbType;
-static inline unsigned char *WUDiGetDevByIdx(int idx)
-{
-    unsigned char *base = _wcb;
-    unsigned char *r;
-    int level = OSDisableInterrupts();
-    if (idx >= 0 && idx < 10)
-        r = base + idx * 0x60 + 0xe4;
-    else
-        r = base + (idx - 10) * 0x60 + 0x4a4;
-    OSRestoreInterrupts(level);
-    return r;
-}
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern char lbl_804CD468[];
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-extern void rfc_check_send_cmd(unsigned char *, int);
-struct s805572A0 { unsigned short a; unsigned short b; };
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void __ct__Q36nw4hbm3lyt16ResourceAccessorFv(void *);
-extern unsigned char __vt__Q36nw4hbm3lyt19ArcResourceAccessor[];
-void ControllerCallback__Q210homebutton10ControllerFll(int, int);
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char *, int);
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *, int, int);
-int WPADGetInfoAsync(int, int, void (*)(int, int));
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void PORT_DlcEstablishCnf(unsigned char *, unsigned int, int, int);
-extern const char *__HBMVersion[];
-#define __HBMVersion (__HBMVersion[0])
-extern unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-extern void calc__Q210homebutton10HomeButtonFPC17HBMControllerData(void *, void *);
-extern int getSelectBtnNum__Q210homebutton10HomeButtonFv(void *);
-extern void __CtrlMsgInt(int, int, int, int, int, unsigned long, void *, int, int, int);
-extern void OSRegisterShutdownFunction(void *);
-extern int WUDInit(void);
-extern void __dl__FPv(void *);
-extern void WPADiExcludeButton(void *);
-extern void WPADiCopyOut(void *);
-extern void (*__a1_input_reports_array[])(void *, unsigned char *);
-extern void WUD_DEBUGPrint(const char *, ...);
-extern const char lbl_804D09C4[];
-extern void WPADiInitSub(void);
-extern unsigned char _regShutdown;
-extern int _startup, _initialized, _recFlag, _recCnt;
-extern unsigned char ShutdownFunctionInfo[];
-extern void init__Q210homebutton10HomeButtonFv(void);
-extern const char lbl_804CD2E8[];
-extern const char lbl_804CD48C[];
-extern void port_rfc_closed(void *, int);
-extern const char lbl_804CD4A0[];
-extern void rfc_release_multiplexer_channel(void *);
-extern void RFCOMM_StartRsp(void *, unsigned short);
-extern const float lbl_804959D4[];
-extern unsigned char lbl_804CA4BC[];
-typedef struct {
-    unsigned char flags[8];
-    unsigned char firstAlarm[4][0x30];
-    unsigned char secondAlarm[4][0x30];
-    unsigned char *entries[4];
-} StateAlarmTable;
-extern unsigned char sBatteryFlag__Q210homebutton10Controller[];
-extern unsigned char* _wpdcb[];
-extern unsigned char _dev_handle_index[];
-extern const char lbl_804CEF28[];
-extern const char lbl_804CEF40[];
-extern int WPADiHIDParser();
-extern const char lbl_804D0A30[];
-extern const char lbl_804D1074[];
-extern const char lbl_804D0A58[];
-extern const char lbl_804D0A7C[];
-extern unsigned int __THPLCWork512[];
-extern unsigned int __THPLCWork672[];
-extern const char* __THPVersion;
-extern int __THPInitFlag;
-extern void __mtspr(int, unsigned int);
-unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btu_cb[];
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-extern void btm_cback_803FD850(int, int);
-extern unsigned char lbl_804C9738[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_80557438[];
-extern int memcmp(void*, void*, int);
-extern char lbl_804CA8A8[];
-extern int btsnd_hcic_reset(void);
-extern int btsnd_hcic_read_local_features(void);
-extern void btsnd_hcic_change_name(void*, void*);
-extern unsigned char lbl_804C90A0[];
-extern void bta_dm_search_timer_cback(void);
-extern void bta_dm_discover_next_device(void);
-extern unsigned char bta_sys_cb[];
-extern void bta_hh_co_data(int, void*, int, int, int, int);
-extern char bta_hh_reg;
-extern void btm_sec_init(int);
-extern void btm_sco_init(void);
-extern unsigned int btm_esco_defaults[];
-typedef struct { unsigned int a, b, c, d; } Q4;
-typedef struct { unsigned int x, y; } Q2;
-typedef struct { short id; char pad[6]; unsigned char b8; char pad2[0x27]; int f30; } Msg34;
-typedef struct { int unk0, unk4, unk8, unkC; } TRKSerialHandler;
-extern unsigned char* p_bta_sys_cfg;
-extern unsigned char appl_trace_level;
-extern unsigned char bta_dm_cb[];
-extern unsigned char bta_hh_cb[];
-extern unsigned char btm_cb[];
-extern unsigned char lbl_804C9354[];
-extern unsigned char HID_HostDeregister(void);
-extern unsigned char HID_HostCloseDev(unsigned int);
-extern void bta_hh_sm_execute(void* a, int b, void* c);
-extern void bta_hh_start_sdp(void* a, void* b);
-typedef struct S805448F4 {
-    unsigned char pad[0x72];
-    unsigned char b72;
-    unsigned char pad73;
-    unsigned char t74[8];
-    void (*cb)(void);
-} S805448F4;
-extern unsigned char BT_BD_ANY;
-typedef struct {
-    unsigned char pad0[0x31];
-    unsigned char conn;
-    unsigned char pad32[2];
-    unsigned short unk34;
-    unsigned char pad36[4];
-    unsigned short unk3a;
-    unsigned char pad3c[0x18];
-    unsigned short unk54;
-    unsigned char pad56[2];
-    int unk58;
-    unsigned char pad5c[0xc0];
-} Slot80544C58;
-typedef struct {
-    Slot80544C58 slots[5];
-    unsigned char pad58c[0x38];
-    void (*cb)(void*);
-} Global80544C58;
-typedef struct {
-    unsigned char b0;
-    unsigned char pad[7];
-    unsigned short w8;
-} Msg80544C58;
-typedef struct {
-    unsigned char pad[0x10];
-    unsigned int unk10;
-} P80544C58;
-#define G80544C58 ((Global80544C58*)btm_cb)
-void btm_inq_db_reset(void);
-void btm_discovery_db_reset(void);
-void btm_acl_device_down(void);
-void btm_db_reset(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-extern unsigned char lbl_804C9080[];
-extern unsigned char lbl_804C9708[];
-void L2CA_SetIdleTimeoutByBdAddr(int, int);
-void bta_sys_disable(void);
-void* GKI_getpoolbuf(int);
-void btsnd_hcic_write_scan_enable(void*, int);
-void BTM_SendHciReset(void (*)(void));
-int L2CA_SetIdleTimeout(int, int, int);
-extern unsigned char lbl_804CC228[];
-extern unsigned char lbl_80552988[];
-extern unsigned char gap_cb[];
-extern unsigned char lbl_804CB040[];
-void gap_connect_ind(void);
-void gap_connect_cfm(void);
-void gap_config_ind(void);
-void gap_config_cfm(void);
-void gap_disconnect_ind(void);
-void gap_data_ind(void);
-void gap_congestion_ind(void);
-void btu_hcif_send_cmd(void);
-void bta_dm_reset_complete(void);
-void SDP_InitDiscoveryDb(void*, int, int, void*, int, int);
-void btsnd_hcic_write_inqscan_type(void*, int);
-void BTM_SetDiscoverability(int, int, int);
-void BTM_SetConnectability(int, int, int);
-void bta_dm_disable_pm(void);
-unsigned short BTM_GetNumAclLinks(void);
-void bta_dm_disable_conn_down_timer_cback(void);
-int btm_remove_acl(void*);
-void bta_dm_disable_timer_cback(void);
-void ptim_init(void*, int, unsigned char);
-extern void (*bta_dm_action[])(unsigned short*);
-extern unsigned char bta_dm_st_table[];
-extern unsigned char bta_dm_conn_srvcs[];
-extern unsigned char* p_bta_dm_pm_cfg;
-extern void btsnd_hcic_write_dev_class(void*, void*);
-extern void bta_dm_pm_cback(void);
-extern void bta_dm_pm_btm_cback(unsigned char*, unsigned char, unsigned short, unsigned char);
-extern int BTM_PmRegister(int, void*, void*);
-extern void bta_dm_pm_set_mode(void*, int);
-extern unsigned char l2cb[];
-extern void *List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(void *, int);
-extern void *List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv(void *, void *);
-extern void List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-extern unsigned char __vt__Q310homebutton3gui7Manager[];
-extern void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
-extern void __dt__Q36nw4hbm3lyt16ResourceAccessorFv(void *, int);
-extern int ARCFastOpen(unsigned int *, int, unsigned int *);
-extern int ARCGetStartAddrInMem(unsigned int *);
-extern unsigned int ARCGetLength(const unsigned int *);
-extern int ARCClose(void);
-extern const char *scBtnName__Q210homebutton10HomeButton[];
-extern const char *scFuncTouchPaneName__Q210homebutton10HomeButton[];
-extern const char lbl_804CB8B4[];
-extern int L2CA_DisconnectReq(void *);
-extern const char lbl_804CBD00[], lbl_804CBD34[];
-extern unsigned char *l2cu_find_rcb_by_psm(int);
-extern const char lbl_804CBFB0[], lbl_804CBFD0[];
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void PORT_LineStatusInd(unsigned char *, unsigned int, unsigned int);
-extern void rfc_send_rls(unsigned char *, unsigned int, int, unsigned int);
-extern void rfc_port_timer_stop(unsigned char *);
-extern void rfc_send_fcon(unsigned char *, int);
-extern void PORT_FlowInd(unsigned char *, int, int);
-extern void rfc_send_fcoff(unsigned char *, int);
-extern void rfc_send_buf_uih(unsigned char *, int, unsigned char *);
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-extern unsigned char lbl_804CA218[];
-extern unsigned char lbl_804CA258[];
-extern void btsnd_hcic_write_page_tout(void*, int);
-extern void btsnd_hcic_write_pagescan_type(void*, int);
-extern void btsnd_hcic_write_inquiry_mode(void*, int);
-extern unsigned char btsnd_hcic_rmt_name_req_cancel(void*);
-extern unsigned char lbl_804CA49C[];
-void ptim_timer_update(void*);
-void GKI_remove_from_timer_list(void*, int);
-void ptim_stop_timer(void*, int);
-void WUDiInitSub(void);
-void WUDGetAllocatedMemSize(void);
-typedef struct S80540EC0 {
-    int w0;
-    int pad[3];
-    unsigned char b10, b11, b12, b13;
-    int pad2[3];
-    void (*cb)(int, int);
-    int pad3;
-    unsigned char b28, b29;
-    unsigned char pad4[2];
-    unsigned short w34;
-    unsigned char pad5[2];
-    unsigned char b38;
-} S80540EC0;
-extern S80540EC0 usb;
-extern unsigned char uusb_g_usb_devid_found;
-extern unsigned char uusb_g_trace_state_initialized;
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void hcisu_h2_usb_cback(int, signed char);
-void bta_usb_close_evt(int);
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-typedef struct S80544C58Entry {
-    unsigned short id;
-    unsigned char pad0[0x108];
-    unsigned short w10a;
-    unsigned short w10c;
-    unsigned char pad2[0xa];
-    unsigned char b118;
-    unsigned char enabled;
-    unsigned char pad3[2];
-} S80544C58Entry;
-extern unsigned char btm_cb[];
-extern void OSCreateAlarm(void *);
-extern long long OSGetTime(void);
-extern unsigned int OS_BUS_CLOCK_SPEED;
-extern unsigned int OS_BUS_CLOCK;
-extern void OSSetPeriodicAlarm(void *, long long, long long, void *);
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2c_csm_execute(void *, int, void *);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-extern int l2c_link_hci_disc_comp(unsigned short, int);
-extern void rfc_port_timer_start(unsigned char *, int);
-extern void* memcpy(void*, const void*, unsigned long);
-extern void* memset(void*, int, unsigned long);
-extern void TRK_memcpy(void *, const void *, unsigned long);
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb(unsigned char*);
-extern void bta_dm_inq_cmpl_cb(unsigned char*);
-extern void BTM_DeviceAuthorized(void*, int, void*);
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
+#define DEBUGPrint WUD_DEBUGPrint
+#define DeleteAllHandler DeleteAllHandler_80425478
 
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-typedef struct {
-    void (*f0)(int, int, int);
-    void (*f1)(void*);
-    void (*f2)(void);
-} CbTable;
-extern CbTable* p_hcisu_if;
-extern void* p_hcisu_cfg;
-extern int WUDStopSyncSimple(void);
-extern void GKI_send_msg(int, int, int);
-extern void ptim_start_timer(void*, int, int, int);
-extern int __ntd_get_allocated_mem_size(void);
-typedef struct OSContext { unsigned char data[0x2c8]; } OSContext;
-extern void OSClearContext(OSContext *context);
-extern void OSSetCurrentContext(OSContext *context);
-extern int OSDisableInterrupts(void);
-extern int OSRestoreInterrupts(int level);
-typedef struct {
-    char gpr;
-    char fpr;
-    char reserved[2];
-    char *input_arg_area;
-    char *reg_save_area;
-} __va_list_struct;
-typedef __va_list_struct va_list[1];
-extern void __builtin_va_info(void *);
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
-extern char lbl_80542F20[];
-extern char lbl_80557418[];
-extern void vsprintf(char *, const char *, va_list);
-extern int sprintf(char *, const char *, ...);
-extern void OSReport(const char *, ...);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned char gki_cb[];
-extern unsigned char bta_sys_cb[];
-extern void WUDRegisterAllocator();
-extern unsigned char btu_count;
-extern int execute_btu;
-extern int _btu_g_count;
-extern int _btu_last_timer_tick;
-extern void btu_init_core(void);
-extern void BTE_InitStack(void);
-extern void bta_sys_init(void);
-extern void GKI_add_to_timer_list(void*, void*);
-typedef struct LNode LNode;
-struct LNode {
-    LNode* next;
-    int pad[2];
-    int count;
+#define BT_VSC_NINTENDO_INSTALL_PATCH 0xFC4F
+#define BT_VSC_NINTENDO_WRITE_PATCH 0xFC4C
+
+void WUDSecurityCallback(tBTA_DM_SEC_EVT event, tBTA_DM_SEC* pData);
+void WUDSearchCallback(tBTA_DM_SEARCH_EVT event, tBTA_DM_SEARCH* pData);
+void WUDVendorSpecificCallback(UINT8 len, UINT8* pData);
+void WUDDeviceStatusCallback(tBTM_DEV_STATUS status);
+void WUDStoredLinkKeyCallback(void* p1);
+void WUDPowerManagerCallback(BD_ADDR addr, tBTM_PM_STATUS status, UINT16 value, UINT8 hciStatus);
+
+static void InitCore(void);
+static inline void WUDiResetAuthFailCount(void);
+
+static void WUDiRemovePatch(void);
+static void WUDiWritePatch(void);
+static void WUDiInstallPatch(void);
+
+WUDCB _wcb;
+WUDDevInfo _work;
+static WUDDiscResp _discResp;
+SCBtDeviceInfoArray _scArray;
+SCBtCmpDevInfoArray _spArray;
+u8 __WUDHandlerStack[0x1000] ATTRIBUTE_ALIGN(32);
+
+extern u8 _scFlush;
+
+BD_ADDR_PTR _dev_handle_to_bda[WUD_MAX_DEV_ENTRY];
+u16 _dev_handle_queue_size[WUD_MAX_DEV_ENTRY];
+u16 _dev_handle_notack_num[WUD_MAX_DEV_ENTRY];
+
+static u8 _discNumResps;
+static s8 _discRssi;
+
+static BOOL _initialized = FALSE;
+static u8 __bte_trace_level = 0;
+static u8 _normalTarget;
+static BOOL _readNand = FALSE;
+static volatile BOOL _abortSync = FALSE;
+
+// clang-format off
+static u8 descriptor[] = {
+    0x05, 0x01, // Usage Page (Generic Desktop Ctrls)
+    0x09, 0x05, // Usage (Game Pad)
+
+    0xA1, 0x01, // Collection (Application)
+
+    0x85, 0x10,       // Report ID (16)
+    0x15, 0x00,       // Logical Minimum (0)
+    0x26, 0xFF, 0x00, // Logical Maximum (255)
+    0x75, 0x08,       // Report Size (8)
+    0x95, 0x01,       // Report Count (1)
+    0x06, 0x00, 0xFF, // Usage Page (Vendor Defined 0xFF00)
+    0x09, 0x01,       // Usage (0x01)
+    0x91, 0x00,       // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x11, // Report ID (17)
+    0x95, 0x01, // Report Count (1)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x12, // Report ID (18)
+    0x95, 0x02, // Report Count (2)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x13, // Report ID (19)
+    0x95, 0x01, // Report Count (1)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x14, // Report ID (20)
+    0x95, 0x01, // Report Count (1)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x15, // Report ID (21)
+    0x95, 0x01, // Report Count (1)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x16, // Report ID (22)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x17, // Report ID (23)
+    0x95, 0x06, // Report Count (6)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x18, // Report ID (24)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x19, // Report ID (25)
+    0x95, 0x01, // Report Count (1)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x1A, // Report ID (26)
+    0x95, 0x01, // Report Count (1)
+    0x09, 0x01, // Usage (0x01)
+    0x91, 0x00, // Output (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position,Non-volatile)
+
+    0x85, 0x20, // Report ID (32)
+    0x95, 0x06, // Report Count (6)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x21, // Report ID (33)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x22, // Report ID (34)
+    0x95, 0x04, // Report Count (4)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x30, // Report ID (48)
+    0x95, 0x02, // Report Count (2)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x31, // Report ID (49)
+    0x95, 0x05, // Report Count (5)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x32, // Report ID (50)
+    0x95, 0x0A, // Report Count (10)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x33, // Report ID (51)
+    0x95, 0x11, // Report Count (17)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x34, // Report ID (52)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x35, // Report ID (53)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x36, // Report ID (54)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x37, // Report ID (55)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x3D, // Report ID (61)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x3E, // Report ID (62)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0x85, 0x3F, // Report ID (63)
+    0x95, 0x15, // Report Count (21)
+    0x09, 0x01, // Usage (0x01)
+    0x81, 0x00, // Input (Data,Array,Abs,No Wrap,Linear,Preferred State,No Null Position)
+
+    0xC0,       // End Collection
 };
-typedef struct LHead {
-    LNode* first;
-    int unk_4;
-    int total;
-} LHead;
-extern void* memset(void*, int, unsigned long);
-extern void gki_buffer_init(void);
-extern void gki_timers_init(void);
-extern int OSEnableInterrupts(void);
-extern char Control_80510200[];
-extern int SCReplaceIntegerItem(void *, unsigned int, unsigned int);
-void CloseCallbackFromReloadError(void);
-extern void IUSB_CloseDeviceAsync(int, void (*)(void), int);
-extern void WUDStartFastSyncSimple(void);
-extern void uusb_CloseDeviceCB(char);
-extern int BTM_CancelRemoteDeviceName(void);
-extern void* bta_sys_sendmsg(void* p);
-extern void BTM_ClearInqDb(int);
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-int GKI_get_taskid(void);
-extern void GKI_disable(void);
-extern void GKI_enable(void);
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-extern void *memmove(void *dst, const void *src, unsigned long n);
-extern unsigned short _dev_handle_queue_size[];
-void fn_803E3988(int result, void* block);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern void IPCSetBufferLo(int);
-extern int iosCreateHeap(void *base, unsigned int size);
-extern int hid_8055727C;
-extern int __ios_Ipc2(void *request, int (*callback)(int, void *));
-extern unsigned char bUseSerialIO[];
-extern unsigned char gRecvCB[];
-extern int DBQueryData(void);
-extern int DBRead(unsigned char *buf, int len);
-extern void CircleBufferWriteBytes(void *table, unsigned char *buf, int len);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
+// clang-format on
 
-typedef void (*EXICallback)(int chan, OSContext *context);
-
-typedef struct EXIControl {
-    EXICallback exiCallback;
-    EXICallback tcCallback;
-    EXICallback extCallback;
-    unsigned int state;
-    int immLen;
-    unsigned char *immBuf;
-    unsigned int dev;
-    unsigned int id;
-    int idTime;
-    int items;
-    struct {
-        unsigned int dev;
-        EXICallback callback;
-    } queue[3];
-} EXIControl;
-
-extern int __ieee754_rem_pio2(double, double *);
-extern double __kernel_cos(double, double);
-extern double __kernel_sin(double, double, int);
-extern double __kernel_tan(double, double, int);
-extern unsigned char __WPADiManageHandlerStack[];
-extern void WPADiManageHandler(void);
-extern int OSSwitchFiberEx(void *, void *, int, int, void (*)(void), void *);
-extern unsigned char bte_target_mode;
-extern void LogMsg(const char*, ...);
-typedef struct TRKEvent {
-    int type;
-    unsigned int id;
-    int bufferId;
-} TRKEvent;
-
-typedef struct TRKEventQueue {
-    int mutex;
-    int count;
-    int head;
-    TRKEvent events[2];
-    unsigned int nextId;
-} TRKEventQueue;
-
-extern TRKEventQueue gTRKEventQueue;
-extern void Connect__Q210homebutton9RemoteSpkFl(void *self, int index);
-extern void TRKReleaseBuffer(int bufferId);
-extern int TRKReleaseMutex(int *mutex);
-extern int TRKAcquireMutex(int *mutex);
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern void *spAllocator;
-extern int MEMAllocFromAllocator(void *object, int value);
-extern void TRK_board_display(const char *message);
-extern void TRK_memset(void *dst, int value, unsigned long size);
-extern unsigned int g_CurrentSequence[];
-static inline unsigned int trk_next_id(unsigned int *p)
-{
-    unsigned int id = *p;
-    *p = id + 1;
-    return id;
+void* App_MEMalloc(u32 size) {
+    DEBUGPrint("App_MEMalloc\n");
+    return _wcb.allocFunc(size);
 }
-typedef struct WUDBuf {
-    unsigned char pad0[4];
-    int inUse;
-    unsigned char rest[0x888];
-} WUDBuf;
 
-extern WUDBuf gTRKMsgBufs[3];
-extern int TRKGetFreeBuffer(int *bufferId, void **buffer);
-extern int TRKAppendBuffer_ui8(void *buffer, const void *data, unsigned long length);
-extern int TRKRequestSend(void *buffer, int *bufferId, int a, int b, int c);
-extern void *TRKGetBuffer(int bufferId);
-extern int TRKWriteUARTN(const void *data, unsigned long length);
-#pragma fp_contract off
+u8 App_MEMfree(void* ptr) {
+    WUDCB* p_wcb = &_wcb;
+    u8 ret;
 
-typedef struct DBCommTable {
-    void (*unk_0x0)(void *arg0, void *arg1);
-    int (*unk_0x4)(struct DBCommTable *table);
-    void (*unk_0x8)(void);
-    int (*unk_0xC)(struct DBCommTable *table);
-    int (*unk_0x10)(void *arg0, int arg1);
-    int (*unk_0x14)(void);
-    void (*unk_0x18)(struct DBCommTable *table);
-    void (*unk_0x20)(void);
-    void (*unk_0x24)(void);
-} DBCommTable;
+    WUD_DEBUGPrint("App_MEMfree\n");
+    ret = p_wcb->freeFunc(ptr);
 
-extern DBCommTable gDBCommTable;
-extern volatile unsigned char TRK_Use_BBA;
-
-typedef struct WUDBufRing {
-    unsigned char pad[8];
-    unsigned long head;
-    unsigned long tail;
-    unsigned char buf[0x880];
-} WUDBufRing;
-
-typedef struct TRKNode {
-    void *unk_0x0;
-    void *unk_0x4;
-} TRKNode;
-
-typedef struct TRKNodeList {
-    void *unk_0x0;
-    void *unk_0x4;
-    unsigned short unk_0x8;
-    unsigned short unk_0xA;
-} TRKNodeList;
-
-#pragma dont_inline on
-
-extern unsigned int _current_locale[];
-int strcasecmp(const signed char* left, const signed char* right);
-
-double __kernel_sin(double x, double y, int iy);
-
-double copysign(double x, double y);
-
-double cos(double x);
-
-#pragma dont_inline reset
-#pragma fp_contract on
-
-double frexp(double x, int *exp);
-
-double modf(double x, double *integer);
-
-double sin(double x);
-
-double tan(double x);
-
-void acos(void);
-
-void fn_803D4D34(void);
-
-void fn_803D4D38(void);
-
-void fn_803D4D3C(void);
-
-void log10(void);
-
-void pow(void);
-
-extern double __ieee754_sqrt(double);
-
-void fn_803D4F90(void);
-
-double sqrt(double x);
-
-extern void (*IsTRKConnected[])(void);
-extern unsigned char gTRKCPUState[];
-extern unsigned char gTRKStepStatus[];
-extern EXIControl Ecb_8050D4D0[];
-extern unsigned int __OSMaskInterrupts(unsigned int);
-extern unsigned int __OSUnmaskInterrupts(unsigned int);
-extern int __OSGetInterruptHandler(int);
-#pragma scheduling off
-void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling reset
-extern int EXIImm(int chan, void *buffer, int length, int mode, EXICallback callback);
-extern int EXISync(int chan);
-int EXIImmEx(int chan, char *bytes, int length, int mode);
-
-#pragma scheduling off
-#pragma opt_propagation off
-int EXIDma(int chan, void *buffer, int length, int mode, EXICallback callback);
-#pragma opt_propagation reset
-#pragma scheduling reset
-extern void SetExiInterruptMask(int chan, EXIControl *exi);
-#pragma scheduling off
-#pragma dont_inline on
-EXICallback EXISetExiCallback(int chan, EXICallback callback);
-#pragma dont_inline reset
-#pragma scheduling reset
-extern unsigned long spHomeButtonObj__Q210homebutton10HomeButton[8];
-#pragma scheduling off
-void EXTIntrruptHandler(short interrupt, OSContext *context);
-#pragma dont_inline on
-int EXILock(int chan, unsigned int dev, EXICallback unlockedCallback);
-int EXIUnlock(int chan);
-#pragma dont_inline reset
-extern int EXIGetID(int, unsigned int, unsigned int *);
-extern void OSRegisterVersion(const char *);
-extern void SISetSamplingRate(void *);
-extern void SIInterruptHandler(int, void *);
-extern void __OSSetInterruptHandler(int, void (*)(int, void *));
-extern unsigned int SIGetType(int);
-extern int OSRestoreInterrupts(int);
-extern const char *__SIVersion;
-extern int Si_804C87B8[];
-extern int Packet_8050D590[][8];
-extern int MEMAllocFromExpHeapEx(void *, int, int);
-void UnlockedHandler(int chan, void *context);
-
-void SIInit(void);
-
-unsigned int SISetXY(unsigned int x, unsigned int y);
-
-extern unsigned char Alarm[];
-extern int __SITransfer(int, int, int, int, int);
-int AlarmHandler(void *p);
-
-#pragma optimize_for_size reset
-#pragma scheduling reset
-extern unsigned long SamplingRate_805582A8;
-void SISetSamplingRate(void* p);
-void SIRefreshSamplingRate(void);
-
-void TRKDestructEvent(TRKEvent *event);
-
-void TRKConstructEvent(TRKEvent *event, int type);
-
-int TRKPostEvent(const TRKEvent *event);
-
-int TRKGetNextEvent(TRKEvent *event);
-
-int TRKInitializeEventQueue(void);
-
-void TRKNubWelcome(void);
-
-int TRKTerminateNub(void* arg);
-
-int TRKMessageSend(unsigned char *self);
-
-int TRKAppendBuffer_ui8(void *ring, const void *src, unsigned long n);
-
-int TRKReadBuffer(WUDBufRing *ring, void *src, unsigned long len);
-
-int TRKAppendBuffer(unsigned char *self, unsigned char *data, unsigned int len);
-
-int TRKSetBufferPosition(unsigned char *self, unsigned int len);
-
-void TRKResetBuffer(unsigned char *self, int flag);
-
-void TRKReleaseBuffer(int bufferId);
-
-void *TRKGetBuffer(int bufferId);
-
-int TRKInitializeMessageBuffers(void);
-
-int TRKTerminateSerialHandler(void);
-
-extern unsigned char gTRKFramingState[];
-extern char lbl_8050F190c[];
-extern void TRKConstructEvent(TRKEvent *event, int type);
-extern int TRKPostEvent(const TRKEvent *event);
-extern int TRKTestForPacket(void);
-int TRKInitializeSerialHandler(void);
-
-void TRKProcessInput(int a);
-
-void TRKGetInput(void);
-
-void usr_put_initialize(void);
-
-int TRKInitializeDispatcher(void);
-
-int TRKDoSupportMask(void);
-
-int TRKDoVersions(void);
-
-int __TRK_copy_vectors(void);
-int TRKDoOverride(void);
-
-void TRKDoDisconnect(void);
-
-#pragma global_optimizer off
-int TRKDoConnect(void);
-#pragma global_optimizer reset
-void SetTRKConnected(void (*callback)(void));
-
-#pragma scheduling off
-extern int nandCreate(void*, void*, void*, int*, int, int);
-extern void nandGenerateAbsPath(char*, const char*);
-extern char s_currentDir_804C8A40[];
-extern void nandConvertPath(char*, const char*, const char*);
-extern int nandIsPrivatePath(const char*);
-extern int nandIsRelativePath(const char*);
-extern int ISFS_Delete(const char*);
-#pragma global_optimizer off
-int GetTRKConnected(void);
-#pragma global_optimizer reset
-#pragma scheduling reset
-int HandleCloseFileSupportRequest(int arg0, int *arg1);
-
-void SetTRKConnected(void (*callback)(void));
-
-int TRKReleaseMutex(int *mutex);
-
-int TRKAcquireMutex(int *mutex);
-
-int TRKInitializeMutex(int *mutex);
-
-int TRKDoNotifyStopped(int arg0);
-
-extern void DCFlushRange(void *, unsigned long);
-extern void ICInvalidateRange(void *, unsigned long);
-void __dcbf(void *addr, int size);
-void __sync(void);
-void __icbi(void *addr, int size);
-void __isync(void);
-void __dcbst(void *addr, int reg);
-void __dcbf(void *addr, int reg);
-void __icbi(void *addr, int reg);
-void TRK_flush_cache(void *addr, unsigned long size);
-
-void TRK_fill_mem(unsigned char *dst, unsigned char value, unsigned int count);
-
-int TRK_strlen(const char *s);
-
-extern void TRK_memcpy(void *destination, const void *source, unsigned long size);
-extern unsigned int PPCMfmsr(void);
-extern unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __mfmsr(void);
-#pragma inline on
-unsigned int __TRK_get_MSR(void);
-void __TRK_set_MSR(unsigned int value);
-extern void PPCMtmsr(unsigned int value);
-extern void __mtmsr(unsigned int value);
-#pragma inline on
-void __TRK_set_MSR(unsigned int value);
-
-unsigned int TRK_ppc_memcpy(unsigned char *dst, const unsigned char *src, unsigned int count, unsigned int msr1, unsigned int msr2);
-
-extern unsigned char gTRKExceptionStatus_804C892C[];
-extern unsigned int PPCMfsrr0(void);
-extern void PPCMtsrr0(unsigned int value);
-extern void TerminalReport(void);
-extern void __restorecr(void);
-extern void __restoregpr(void);
-extern void __restoregpr3(void);
-extern unsigned int __mfsrr0(void);
-extern void __mtsrr0(unsigned int);
-#pragma inline on
-void TRKExceptionHandler(unsigned short exceptionID);
-
-unsigned char gTRKState[];
-extern void TRKPostInterruptEvent(void);
-void TRKInterruptHandlerEnableInterrupts(void);
-
-double __mffs(void);
-#pragma inline on
-void ReadFPSCR(double *p);
-void WriteFPSCR(unsigned int *value);
-
-extern unsigned char gTRKState[];
-void TRKTargetSetInputPendingPtr(void *p);
-
-int TRKTargetStop(void);
-
-int TRKTargetStopped(void);
-
-int TRKTargetGetPC(void);
-
-int TRKTargetStepOutOfRange(int arg0, int arg1, int arg2);
-
-int TRKTargetSingleStep(int arg0, int arg1);
-
-int TRKTargetAddExceptionInfo(int arg0);
-
-int TRKTargetAddStopInfo(int bufferId);
-
-void TRKPostInterruptEvent(void);
-
-int TRKTargetReadInstruction(void);
-extern int TRKTargetAccessMemory(void *, void *, int *, int);
-int TRKTargetReadInstruction(void);
-
-int TRKTargetAccessMemory(void *addr, void *data, int *length, int a4);
-
-extern unsigned char GetUseSerialIO(void);
-extern int TRKAccessFile(int chan, int mode, void *dst, int *src);
-extern int GetTRKConnected(void);
-int __read_console(int *ctx, int offset, int *out);
-
-void TRKUARTInterruptHandler(void);
-
-int TRKReadUARTN(void *arg0, int arg1);
-
-extern unsigned long strnlen(const char *, unsigned long);
-extern int IOS_OpenAsync(const char *, int, int (*)(int, void *), void *);
-extern int IOS_Seek(int);
-extern int IOS_SeekAsync(int, void *, int, int (*)(int, void *), void *);
-#pragma push
-#pragma optimize_for_size off
-#pragma global_optimizer off
-void TRKPollUART(void);
-#pragma pop
-#pragma push
-#pragma optimize_for_size off
-void EnableEXI2Interrupts(void);
-#pragma pop
-#pragma optimize_for_size reset
-extern unsigned char bta_dm_search_cb[];
-extern void OSEnableScheduler(void);
-extern void TRKLoadContext(OSContext* context, int id);
-extern void TRKTargetSetStopped(int stopped);
-extern void UnreserveEXI2Port(void);
-extern void TRKSwapAndGo(void);
-extern void ReserveEXI2Port(void);
-extern void TRKEXICallBack(int chan, OSContext* context);
-#pragma push
-#pragma optimization_level 1
-int TRKInitializeIntDrivenUART(unsigned int baudRate, unsigned int port, unsigned int length, unsigned char* buffer, DBCommTable* commTable);
-#pragma pop
-void TRKEXICallBack(int chan, OSContext* context);
-
-int TRKTargetContinue(void);
-
-#pragma opt_propagation off
-unsigned char GetUseSerialIO(void);
-#pragma opt_propagation reset
-void SetUseSerialIO(unsigned char value);
-
-int udp_cc_post_stop(void);
-
-int udp_cc_pre_continue(void);
-
-int udp_cc_peek(void);
-
-int udp_cc_write(void);
-
-int udp_cc_read(void);
-
-int udp_cc_close(void);
-
-int udp_cc_open(void);
-
-int udp_cc_shutdown(void);
-
-int udp_cc_initialize(void);
-
-extern void DBInitInterrupts(void*);
-int gdev_cc_initinterrupts(void* arg);
-
-int gdev_cc_peek(void);
-
-extern void DBOpen(void*);
-int gdev_cc_post_stop(void* arg);
-
-extern void DBClose(void*);
-int gdev_cc_pre_continue(void* arg);
-
-extern int gIsInitialized;
-extern int DBWrite(void *, unsigned long);
-int gdev_cc_write(void* buf, int len);
-
-extern void *CBGetBytesAvailableForRead(void *p);
-extern void CircleBufferReadBytes(void *, void *, unsigned long);
-#pragma push
-#pragma use_lmw_stmw on
-#pragma optimization_level 1
-int gdev_cc_read(void* buf, int len);
-#pragma pop
-int gdev_cc_close(void);
-
-int gdev_cc_shutdown(void);
-
-int gdev_cc_initialize(void);
-
-#pragma push
-#pragma optimization_level 2
-void OutputData(void *p, int n);
-#pragma pop
-extern void DCInvalidateRange(void *addr, unsigned long len);
-extern void __IntrBlkMsgInt(int a, int b, unsigned long c, void *d, int e, int f, int g, int h);
-extern void DBInitComm();
-extern void CircleBufferInitialize(void *p, void *buf, int size);
-extern unsigned char gRecvBuf[];
-extern void MWInitializeCriticalSection(void *p);
-#pragma push
-#pragma peephole off
-void CircleBufferInitialize(void *p, void *buf, int size);
-#pragma pop
-void* CBGetBytesAvailableForRead(void* p);
-
-void MWExitCriticalSection(int* level);
-
-#pragma push
-#pragma scheduling off
-void MWEnterCriticalSection(int* level);
-#pragma pop
-void MWInitializeCriticalSection(void* p);
-
-typedef void (*IntrCb)(int);
-typedef void (*VoidCb)(void);
-extern IntrCb __DBMtrCallback;
-extern VoidCb __DBDbgCallback;
-extern unsigned char __DBEXIInputFlag;
-extern void __DBEXIInit(void);
-void __DBMtrHandler(void);
-
-volatile unsigned int __PIRegs_803DD534[12] DECL_ADDRESS(0xCC003000);
-void __DBIntrHandler(int chan, void* ctx);
-
-#pragma push
-#pragma optimize_for_size on
-void DBInitComm(unsigned char** p, IntrCb cb);
-#pragma pop
-void DBInitInterrupts(void* arg);
-
-extern unsigned int __DBRecvMail;
-extern int __DBRecvDataSize;
-extern void __DBEXIReadReg(unsigned int, void*, int);
-int DBQueryData(void);
-
-extern void __DBEXIReadRam(unsigned int, void*, unsigned int);
-int DBRead(unsigned char* buf, int len);
-
-extern int hId_80558304;
-extern void *__iosAlloc(int, unsigned, unsigned);
-extern int IpcNumPendingReqs_80558330;
-extern int IpcNumUnIssuedReqs_80558334;
-extern void *IpcReqPtrArray_8050FE40[32];
-extern int IpcFdArray_8050FDC0[32];
-extern void* iosAllocAligned(int, unsigned, unsigned);
-extern void _isfsFuncCb(int, void*);
-extern int IOS_ReadAsync(int, void*, int, void (*)(int, void*), void*);
-extern unsigned __OSMaskInterrupts(unsigned);
-extern int __EXI2Imm(void*, int, int);
-void DBOpen(void* arg);
-
-void DBClose(void* arg);
-
-void __DBEXIInit(void);
-
-void __DBEXIReadRam(unsigned int arg0, void *arg1, unsigned int arg2);
-
-int __DBEXIWriteRam(int arg0, unsigned *arg1, int arg2);
-
-int AllocFromHead_(void *heap, unsigned int start, int end);
-
-int AllocUsedBlockFromFreeBlock_(void *, void *, int, int, int);
-int AllocFromTail_(char *self, unsigned int start, int end);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyExpHeap(void* p);
-
-void MEMFreeToExpHeap();
-
-int MEMGetSizeForMBlockExpHeap(int p);
-
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-extern void MEMiInitHeapHead(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-unsigned int MEMCreateFrmHeapEx(unsigned int base, unsigned int size, unsigned int flags);
-
-void MEMiFinalizeHeap(void* p);
-void* MEMDestroyFrmHeap(void* p);
-
-void MEMFreeToFrmHeap(unsigned int *heap, unsigned int mode);
-
-#pragma push
-#pragma optimize_for_size on
-unsigned int MEMGetAllocatableSizeForFrmHeapEx(unsigned int *heap, int alignment);
-#pragma pop
-// --- MEMGetAllocatableSizeForExpHeapEx
-extern void OSLockMutex(void *);
-extern void OSUnlockMutex(void *);
-void* MEMDestroyUnitHeap(void* p);
-
-extern void *memset(void *, int, unsigned long);
-void *MEMAllocFromUnitHeap(unsigned int *pool);
-
-void MEMFreeToUnitHeap(unsigned int *pool, unsigned int *block);
-
-int fn_803DF124(void **args, int alignment);
-
-void MEMFreeToExpHeap();
-void fn_803DF134(void* self);
-
-extern int MEMAllocFromFrmHeapEx(void *, int, int);
-int fn_803DF13C(void **args, int alignment);
-
-void fn_803DF14C(void);
-
-int MEMAllocFromAllocator(void *object, int value);
-
-void MEMFreeToAllocator(void* self, void* arg);
-
-extern char lbl_8055F6E8[];
-void MEMInitAllocatorForExpHeap(int *p, int a, int b);
-
-void MEMInitList(void *self, unsigned short value);
-
-void MEMAppendListObject(TRKNodeList *list, void *data);
-
-void MEMRemoveListObject(TRKNodeList *list, void *data);
-
-extern unsigned char lc_base[];
-extern char lbl_8049518C[];
-extern void OSReport(const char *, ...);
-extern void PPCHalt(void);
-extern void ICInvalidateRange(void *, unsigned long);
-extern void DCFlushRange(void *, unsigned long);
-extern char EndofProgramInstruction_80495188[];
-#pragma push
-#pragma peephole off
-void TRK_board_display(const char *message);
-
-void UnreserveEXI2Port(void);
-
-void ReserveEXI2Port(void);
-
-int TRKWriteUARTN(const void *data, unsigned long length);
-
-#pragma pop
-
-void InitializeProgramEndTrap(void);
-
-void TRKInitializeTarget(void);
-
-int TRKTargetTranslate(unsigned int addr);
-
-int TRKInitializeNub(void);
-void TRKNubWelcome(void);
-void TRKNubMainLoop(void);
-int TRKTerminateNub(void *arg);
-int TRK_mainError_8050F738;
-int TRK_main(void);
-
-void TRKLoadContext(OSContext *context, int id);
-
-void* MEMGetNextListObject(void* self, void* base);
-
-int InitializeUART(void);
-
-extern unsigned int OSGetConsoleType(void);
-extern unsigned int Enabled;
-extern int __fsFd_80557268;
-extern int IOS_IoctlAsync(int, int, void*, int, void*, int, void (*)(int, void*), void*);
-int fn_803DF8D4(void* path, void (*callback)(int, void*), void* arg);
-
-extern void* memcpy(void *, const void *, unsigned long);
-extern int IOS_IoctlvAsync(int, int, unsigned int, unsigned int, void *, void (*)(int, void *), void *);
-int ISFS_ReadDirAsync(const char* path, int flag, int* out, void (*callback)(int, void*), void* context);
-
-#pragma push
-#pragma dont_inline on
-#pragma optimize_for_size on
-extern unsigned long strnlen(const char*, unsigned long);
-extern void* iosAllocAligned(int, unsigned int, unsigned int);
-int ISFS_DeleteAsync(char* path, void (*callback)(int, void*), void* context);
-#pragma pop
-
-#pragma global_optimizer off
-int ISFS_Open(const char *path, int mode);
-#pragma global_optimizer reset
-extern void *memcpy(void *, const void *, unsigned long);
-int ISFS_OpenAsync(const char *path, int mode, void (*callback)(int, void *), void *arg);
-
-#pragma global_optimizer off
-extern int IOS_Ioctl(int, int, void*, int, void*, int);
-extern int iosFree(int, void*);
-int ISFS_GetFileStats(int fd, void *buf);
-#pragma global_optimizer reset
-
-int ISFS_Seek(int fd);
-
-int ISFS_SeekAsync(int fd, void *buf, int size, void (*callback)(int, void *), void *arg);
-
-int ISFS_ReadAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_WriteAsync(int, void*, int, void (*)(int, void*), void*);
-int ISFS_WriteAsync(int fd, void *buf, void *size, void (*callback)(int, void *), int *arg);
-
-extern int IOS_Close(void *);
-extern int IOS_CloseAsync(void *, int (*)(int, void *), void *);
-int ISFS_Close(void *usage);
-
-int ISFS_CloseAsync(void *usage, void (*callback)(int, void *), void *arg);
-
-int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-
-extern unsigned char lbl_80558308;
-extern unsigned long IPCBufferHi, IPCBufferLo, IPCCurrentBufferHi, IPCCurrentBufferLo;
-extern unsigned long fn_803A3954(void);
-extern unsigned long fn_803A395C(void);
-#pragma dont_inline on
-void IPCInit(void);
-#pragma dont_inline reset
-
-void IPCReInit(void);
-
-#pragma peephole off
-unsigned int IPCReadReg(int reg);
-
-#pragma dont_inline on
-void IPCWriteReg(int index, unsigned int value);
-#pragma dont_inline reset
-
-#pragma peephole reset
-extern unsigned long IPCCurrentBufferHi;
-#pragma dont_inline on
-unsigned long IPCGetBufferHi(void);
-
-extern unsigned long IPCCurrentBufferLo;
-unsigned long IPCGetBufferLo(void);
-
-void IPCSetBufferLo(int arg0);
-#pragma dont_inline reset
-
-unsigned long strnlen(const char *str, unsigned long maxlen);
-
-extern void IPCInit(void);
-extern unsigned long IPCGetBufferLo(void);
-extern unsigned long IPCGetBufferHi(void);
-extern int iosCreateHeap(void *, unsigned int);
-extern void IPCSetBufferLo(int);
-extern void IPCInterruptHandler(int, void *);
-extern void IPCiProfInit(void);
-extern int hid_8055727C;
-#pragma push
-#pragma inline off
-int IPCCltInit(void);
-
-int IPCCltReInit(void);
-
-#pragma auto_inline off
-int IOS_CloseAsync(void *fd, int (*callback)(int, void *), void *context);
-
-#pragma auto_inline off
-int IOS_Close(void *fd);
-
-#pragma auto_inline off
-int IOS_SeekAsync(int fd, void *a, int b, int (*callback)(int, void *), void *context);
-
-int fn_803E217C(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector, int (*callback)(int, void *), void *context);
-
-extern int __ios_Ioctlv(void *, int, unsigned int, unsigned int, unsigned int *);
-extern void *iosAllocAligned(int, unsigned int, unsigned int);
-int IOS_Ioctlv(int fd, int cmd, unsigned int numIn, unsigned int numOut, unsigned int *vector);
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma auto_inline reset
-
-#pragma pop
-void *iosAllocAligned(int heap, unsigned size, unsigned alignment);
-
-void IPCiProfInit(void);
-
-void IPCiProfQueueReq(void *request, int fd);
-#pragma align_loops reset
-void IPCiProfAck(void);
-
-void IPCiProfReply(void* req, int fd);
-
-int NANDCreate(void* path, void* out, void* count);
-
-int NANDPrivateCreate(void* path, void* out, void* count);
-
-extern int nandCreate(void* a, void* b, void* c, int* d, int e, int f);
-#pragma push
-#pragma optimize_for_size on
-int NANDCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDDelete(const char* path);
-
-typedef struct { unsigned int w[16]; } NandAbsPath;
-#pragma always_inline on
-static inline int fn_803E1758_alloc(void *fd, unsigned int *volatile *out)
-{
-    int result = 0;
-    if (!out) {
-        result = -4;
-    } else {
-        unsigned int *packet = iosAllocAligned(hid_8055727C, 0x40, 0x20);
-        *out = packet;
-        if (!packet) {
-            result = -22;
-        } else {
-            packet[8] = 0;
-            (*out)[9] = 0;
-            (*out)[10] = 0;
-            packet[0] = 2;
-            packet[2] = (unsigned int)fd;
-        }
-    }
-    return result;
+    return ret;
 }
-#pragma always_inline reset
-int NANDPrivateDelete(const char* path);
 
-extern void nandGenerateAbsPath(char *, const char *);
-extern int nandIsPrivatePath(const char *);
-#pragma optimize_for_size on
-int fn_803E3168(const char* path, int callback, int* block);
-extern void nandCallback(int, void *);
-#pragma optimize_for_size off
-int NANDPrivateDeleteAsync(const char *path, int callback, int *block);
-
-extern int nandIsInitialized(void);
-extern int nandConvertErrorCode(int);
-extern int ISFS_Read(int, void *, unsigned long);
-int NANDRead(int* ctx, void* buf, unsigned long len);
-
-extern void nandCallback(int, void*);
-extern int ISFS_ReadAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDReadAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-
-extern int ISFS_Write(int, void *, unsigned long);
-int NANDWrite(int* ctx, void* buf, unsigned long len);
-
-extern int ISFS_WriteAsync(int, void*, void*, void (*)(int, void*), int*);
-#pragma push
-#pragma optimize_for_size on
-int NANDWriteAsync(int* ctx, void* b, void* c, int d, int* block);
-#pragma pop
-extern int ISFS_DeleteAsync(char *, void (*)(int, void *), void *);
-#pragma global_optimizer off
-int NANDSeek(int *ctx, int offset, int whence);
-#pragma global_optimizer reset
-int NANDSeekAsync(int *ctx, void *offset, int whence, int callback, int *block);
-
-extern int nandCreateDir(void* a, void* b, void* c, int* d, int e, int f);
-int NANDCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-int NANDPrivateCreateDirAsync(void* a, void* b, void* c, int d, int* block);
-
-#pragma inline off
-int fn_803E390C(unsigned int* blocks, unsigned int* inodes, void (*callback)(int, void*), void* block);
-#pragma inline reset
-void fn_803E3988(int result, void* block);
-
-void fn_803E3988(int, void*);
-extern int ISFS_GetFileStats(int, void*);
-#pragma optimize_for_size on
-int NANDGetLength(int* file, unsigned int* length);
-#pragma optimize_for_size reset
-void nandComposePerm(unsigned char *perm, unsigned int owner, unsigned int group, unsigned int other);
-
-void nandSplitPerm_803E3ADC(unsigned int perm, volatile unsigned int *owner, volatile unsigned int *group, volatile unsigned int *other);
-
-#pragma inline_depth 0
-void nandGetStatusCallback(int result, void *block);
-#pragma inline_depth reset
-extern int nandGetStatus(void*, void*, void**, int, int);
-#pragma push
-#pragma optimize_for_size on
-int NANDGetStatus(void* path, void* status);
-
-int NANDPrivateGetStatus(void* path, void* status);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateGetStatusAsync(void* path, void* status, void* callback, void** block);
-#pragma pop
-
-void NANDSetUserData(int* arg0, int arg1);
-
-void* NANDGetUserData(void* p);
-
-extern int nandOpen(const char*, unsigned char, void*, int, int);
-#pragma push
-#pragma optimize_for_size off
-int NANDOpen(const char* path, int* info, unsigned char accType);
-
-#pragma push
-#pragma optimize_for_size off
-int NANDPrivateOpen(const char* path, int* info, unsigned char accType);
-
-int NANDOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-int NANDPrivateOpenAsync(const char* path, void* info, unsigned char accType, void* callback, void** block);
-
-void nandOpenCallback(int result, void** block);
-
-void nandCloseCallback(int, void*);
-
-int NANDClose(void** info);
-
-#pragma push
-#pragma auto_inline off
-int NANDCloseAsync(void* file, void (*callback)(int, void*), void* block);
-#pragma pop
-void nandCloseCallback(int result, void* block);
-
-extern int strlen(const char *);
-extern char* strcpy(char *, const char *);
-extern void strncpy(void *, const void *, int);
-void nandRemoveTailToken(char *dst, const char *src);
-
-void nandGetHeadToken(char *arg0, char *arg1, char *arg2);
-
-void nandCloseCallback(int, void*);
-extern int strncmp(const void*, const void*, unsigned int);
-extern const char lbl_804C8A90[];
-int nandIsPrivatePath(const char* path);
-
-int nandIsUnderPrivatePath(const char *path);
-
-extern const char lbl_804C8A9C[];
-extern int s_libState_80558338;
-int nandIsInitialized(void);
-
-void nandReportErrorCode(void);
-
-void nandGenerateAbsPath(char *absPath, const char *path);
-
-extern long long OSGetTime(void);
-extern int ISFS_ShutdownAsync(void (*callback)(int, void *), void *arg);
-extern unsigned int __div2i(unsigned int a, unsigned int b, int c, unsigned int d);
-void nandShutdownCallback(int result, int *done);
-int nandOnShutdown_803E4A4C(int chan, unsigned int flags);
-#pragma optimize_for_size reset
-void nandShutdownCallback(int result, int *done);
-
-extern int fn_803E4B24(int *, int *, int, int);
-int fn_803E4DB8(int *info);
-
-int fn_803E4DFC(int *info, int callback, int *block);
-
-extern char s_currentDir_804C8A40[];
-void fn_803E4E44(int result, void* block);
-
-int NANDGetCurrentDir(char* path);
-
-extern char s_homeDir_8050FEC0[];
-#pragma push
-#pragma opt_branch off
-int NANDGetHomeDir(char* path);
-#pragma pop
-void nandCallback(int result, void* block);
-
-extern int nandGetType(void*, void*, int*, int, int);
-int NANDPrivateGetTypeAsync(void* path, void* type, int callback, int* block);
-
-void nandGetTypeCallback(int result, void* block);
-
-extern int ISFS_GetUsage(char*, void*, void*);
-int NANDSecretGetUsage(const char* path, void* a, void* b);
-
-int nandCalcUsage(int* a, int* b, int* list);
-
-extern char* nandGetHomeDir(void);
-int fn_803E56C4(int a, int b, int c, int d, int* blk);
-
-int reserveFileDescriptor(void);
-
-extern unsigned char Initialized_8055835E;
-extern unsigned char BgJobStatus_80558348;
-extern unsigned char IsDevKit_8055835C;
-extern const char *__SCVersion;
-extern void OSInitThreadQueue(void *);
-extern int NANDInit(void);
-extern int SCReloadConfFileAsync(unsigned char *, unsigned int, void *);
-void SCInit(void);
-
-extern void ReadCallbackFromReload(void);
-#pragma push
-int NANDReadAsync(int *, void *, void *, int, int *);
-void OpenCallbackFromReload(int result, void *block);
-#pragma pop
-void CloseCallbackFromReload(int p);
-
-extern void FinishFromReload(void);
-extern int s_fd;
-extern char USER_DIR_LIST[];
-extern void fn_803E5770(void);
-extern int fn_803E0370(int, int*, int*, void (*)(void), int*);
-void CloseCallbackFromReloadError(void);
-
-#pragma pop
-
-#pragma pop
-
-extern unsigned char ConfBuf_805103A0[];
-extern unsigned int ItemIDMaxPlus1, ItemIDOffsetTblOffset_80558358;
-
-int SCFindByteArrayItem(void* dst, unsigned int len, unsigned int id);
-
-extern int UnpackItem(void*, void*);
-extern void* memcpy(void*, const void*, unsigned long);
-int SCFindU8Item(void* dst, unsigned int id);
-
-#pragma optimize_for_size on
-int SCFindU32Item(void* dst, unsigned int id);
-#pragma optimize_for_size reset
-#pragma dont_inline on
-int SCReplaceU8Item(int c, int x);
-#pragma dont_inline reset
-
-extern char Control_80510200[];
-void OSWakeupThread(void *p);
-void __SCFlushSyncCallback(void);
-
-unsigned char SCGetAspectRatio(void);
-
-int SCFindS8Item(void* dst, unsigned int id);
-int SCGetDisplayOffsetH(void);
-
-int SCGetIdleMode(void* p);
-
-extern signed char SCGetProductArea(void);
-unsigned char SCGetLanguage(void);
-
-unsigned char SCGetScreenSaverMode(void);
-
-#pragma global_optimizer off
-unsigned char SCGetSoundMode(void);
-#pragma global_optimizer reset
-unsigned int SCGetCounterBias(void);
-
-extern int SCFindByteArrayItem(void *, unsigned int, unsigned int);
-int SCGetBtDeviceInfoArray(void *data);
-
-extern int SCReplaceByteArrayItem(void *, unsigned int, unsigned int);
-int SCSetBtDeviceInfoArray(void *data);
-
-void SCGetBtCmpDevInfoArray(void *a);
-
-int SCSetBtCmpDevInfoArray(void *a);
-
-unsigned int SCGetBtDpdSensibility(void);
-
-unsigned char SCGetWpadMotorMode(void);
-
-void SCSetWpadMotorMode(int p);
-
-unsigned char SCGetWpadSensorBarPosition(void);
-
-unsigned char SCGetWpadSpeakerVolume(void);
-
-int SCSetWpadSpeakerVolume(int a);
-
-signed char SCGetProductArea(void);
-
-signed char SCGetProductGameRegion(void);
-
-void GKI_init_q(int* p);
-
-unsigned short GKI_get_buf_size(int p);
-
-int* GKI_read_mbox(unsigned int n);
-
-void* GKI_dequeue(int* p);
-
-void* GKI_remove_from_queue(int* p, int node);
-
-void* GKI_getfirst(void* p);
-
-int* GKI_getnext(int* p);
-
-unsigned char GKI_queue_is_empty(int p);
-
-void gki_timers_init(void);
-
-unsigned int GKI_get_tick_count(void);
-
-#pragma global_optimizer off
-void GKI_stop_timer(int type);
-#pragma global_optimizer reset
-void GKI_init_timer_list(unsigned int *p);
-
-int GKI_update_timer_list(LHead* h, int n);
-
-void GKI_init(void);
-
-void GKI_shutdown(void);
-
-void GKI_run(void);
-
-#pragma dont_inline on
-void GKI_sched_lock(void);
-
-void GKI_sched_unlock(void);
-#pragma dont_inline reset
-
-int SCFindU32Item(void *dst, unsigned int id);
-void GKI_delay(void);
-
-int GKI_send_event(unsigned int a, unsigned short b);
-
-#pragma dont_inline on
-int GKI_get_taskid(void);
-#pragma dont_inline reset
-
-void GKI_enable(void);
-
-void GKI_disable(void);
-
-extern int SCReplaceU8Item(int, int);
-extern int __SCF1(void*, char*, int);
-extern int strcmp(const char*, const char*);
-extern char lbl_805573C8[4];
-extern char lbl_805573D0[4];
-extern unsigned char ProductAreaAndStringTbl[];
-extern unsigned char ProductGameRegionAndStringTbl[];
-void GKI_exception(void);
-
-int GKI_os_malloc(void);
-
-extern void App_MEMfree();
-void GKI_os_free(void);
-
-void hcisu_h2_usb_cback(int a, signed char b);
-
-void hcisu_h2_init(unsigned char a, unsigned char b, unsigned short c);
-
-int hcisu_h2_open(unsigned short *p);
-
-void hcisu_h2_close(void);
-
-int hcisu_h2_send(int a);
-
-int hcisu_h2_handle_event(int a);
-
-int __ntd_get_allocated_mem_size(void);
-
-void uusb_CloseDeviceCB(char a);
-
-int UUSB_Read(void);
-
-void UUSB_Unregister(void);
-
-void bte_hcisu_task(void);
-
-void bte_hcisu_close(void);
-
-void bta_ci_hci_msg_handler(int a);
-
-void LogMsg(const char *a, ...);
-
-void LogMsg_0(int type, const char *fmt);
-
-void LogMsg_1(const char* fmt);
-
-void LogMsg_2(const char* fmt);
-
-void LogMsg_3(const char* fmt);
-
-void LogMsg_4(const char* fmt);
-
-void LogMsg_5(const char* fmt);
-
-void LogMsg_6(const char* fmt);
-
-void BTUInterruptHandler(void);
-
-void BTA_CleanUp(int a);
-
-void btu_task_init(void);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btu_start_timer(void* p, short a, int b);
-#pragma pop
-#pragma dont_inline on
-void btu_stop_timer(int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void bdcpy(unsigned char* dst, const unsigned char* src);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-int bdcmp(unsigned char* a, unsigned char* b);
-#pragma global_optimizer reset
-void bta_sys_rm_register(unsigned int v);
-
-void bta_sys_compress_register(unsigned int v);
-
-void bta_sys_pm_register(unsigned int v);
-
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-void bta_sys_conn_open(int a, int b, int c);
-
-#pragma use_lmw_stmw on
-void bta_sys_conn_close(int a, int b, int c);
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw reset
-#pragma optimize_for_size reset
-void bta_sys_sco_close(int a, int b, int c);
-
-void bta_sys_idle(int a, int b, int c);
-
-void bta_sys_busy(int a, int b, int c);
-
-void bta_sys_init(void);
-
-void bta_sys_timer_update(void);
-
-#pragma dont_inline on
-void bta_sys_register(unsigned char idx, int value);
-#pragma dont_inline reset
-
-#pragma dont_inline on
-void* bta_sys_sendmsg(void* a);
-#pragma dont_inline reset
-
-void bta_sys_start_timer(int a, int b, int c);
-
-#pragma dont_inline on
-void bta_sys_stop_timer(int value);
-#pragma dont_inline reset
-
-void bta_sys_disable(void);
-#pragma pop
-extern unsigned char appl_trace_level;
-void bta_sys_set_trace_level(unsigned char a);
-
-#pragma dont_inline on
-void ptim_init(void* p, int a, unsigned char b);
-#pragma dont_inline reset
-#pragma pop
-void* GKI_freebuf(void*);
-extern void* GKI_getbuf(int n);
-extern void strncpy(void*, const void*, int);
-#pragma dont_inline on
-void utl_freebuf(void** p);
-#pragma dont_inline reset
-
-void bta_dm_disable(void);
-
-void bta_dm_disable_timer_cback(void);
-
-extern int BTM_SetLocalDeviceName(void *self);
-void bta_dm_set_dev_name(void *self);
-
-void bta_dm_set_visibility(unsigned char *p);
-
-void bta_dm_bond(unsigned char* p);
-
-void bta_dm_pin_reply(unsigned char* p);
-
-void bta_dm_auth_reply(unsigned char* p);
-
-void bta_dm_search_start(unsigned char* p);
-
-void bta_dm_search_cancel(void);
-
-void bta_dm_disc_rmt_name(unsigned char* p);
-
-void bta_dm_search_cmpl(void);
-
-void bta_dm_disc_result(unsigned char* self);
-
-void bta_dm_search_result(unsigned char* self);
-
-void bta_dm_search_timer_cback(void);
-
-void bta_dm_free_sdp_db(void);
-
-void bta_dm_queue_search(void* src);
-
-void bta_dm_queue_disc(void* src);
-
-void bta_dm_search_clear_queue(void);
-
-void bta_dm_search_cancel_cmpl(void);
-
-void bta_dm_search_cancel_transac_cmpl(void);
-
-void bta_dm_search_cancel_notify(void);
-
-extern int BTM_InqDbNext(int);
-int BTM_IsAclConnectionUp(unsigned char*);
-int BTM_SecAddRmtNameNotifyCallback(unsigned int);
-void bdcpy(unsigned char*, const unsigned char*);
-void bta_dm_find_services(void*);
-void* GKI_getbuf(int);
-void* bta_sys_sendmsg(void*);
-void bta_dm_service_search_remname_cback(int, int, void*);
-void bta_dm_discover_next_device(void);
-
-void bta_dm_sdp_callback(short a);
-
-void bta_dm_inq_results_cb(unsigned char* self);
-
-void bta_dm_inq_cmpl_cb(unsigned char* self);
-
-void bta_dm_service_search_remname_cback(int a, int b, void* c);
-
-#pragma push
-#pragma optimize_for_size off
-#pragma dont_inline on
-void bta_dm_remname_cback(unsigned char* a);
-extern void strncpy(void*, const void*, int);
-void bta_dm_disc_remname_cback(unsigned char* a);
-#pragma pop
-void bta_dm_cancel_rmt_name(void);
-
-extern unsigned char bta_service_id_to_btm_srv_id_lkup_tbl[];
-extern void bdcpy(unsigned char*, const unsigned char*);
-int bta_dm_authorize_cback_803ED27C(unsigned char* a, int b, const void* c, int d);
-
-void bta_dm_pinname_cback(unsigned short* a);
-
-int bta_dm_link_key_request_cback_803ED534(void);
-
-int bta_dm_new_link_key_cback_803ED53C(unsigned char* a, int b, unsigned char* c, unsigned char* d);
-
-int bta_dm_authentication_complete_cback_803ED5D8(unsigned char* a, int b, unsigned char* c, int d);
-
-void bta_dm_local_addr_cback(void* a);
-
-extern void bta_dm_signal_strength_timer_cback(int a);
-void bta_dm_signal_strength(unsigned char* self);
-
-void bta_dm_acl_change_cback(unsigned char* a, int b, int c, int e, unsigned char d);
-
-void bta_dm_disable_conn_down_timer_cback(void);
-
-#pragma global_optimizer off
-void bta_dm_rssi_cback(unsigned char* self);
-
-void bta_dm_link_quality_cback(unsigned char* self);
-
-extern unsigned char bta_dm_compress_srvcs[];
-extern char lbl_804C9114[];
-extern int bdcmp(unsigned char*, unsigned char*);
-extern int bta_dm_co_get_compress_memory();
-#pragma dont_inline on
-int bta_dm_l2cap_server_compress_cback(unsigned char* a, int b, int c);
-#pragma dont_inline reset
-void bta_dm_keep_acl(unsigned char* self);
-
-void bta_dm_immediate_disable(void);
-void bta_dm_immediate_disable(void);
-
-#pragma global_optimizer reset
-void bta_dm_reset_complete(void);
-
-void bta_dm_send_hci_reset(void);
-
-int BTA_EnableBluetooth(int a);
-
-void BTA_DisableBluetooth(void);
-
-int BTA_DmIsDeviceUp(void);
-
-void BTA_DmSetDeviceName(void* src);
-
-void BTA_DmSetVisibility(unsigned char a, unsigned char b);
-
-void BTA_DmSearch(void* src, int a, int b);
-
-void BTA_DmSearchCancel(void);
-
-void BTA_DmPinReply(unsigned char* a, int b, unsigned int c, void* d);
-
-#pragma dont_inline on
-int BTA_DmRemoveDevice(void* a);
-#pragma dont_inline reset
-void BTA_DmSendHciReset(void);
-
-int bta_dm_sm_execute(unsigned short* p);
-
-extern unsigned char *bta_dm_search_st_tbl[];
-extern void (*bta_dm_search_action[])(unsigned short *);
-int bta_dm_search_sm_execute(unsigned short *p);
-
-#pragma dont_inline on
-void bta_dm_init_pm(void);
-#pragma dont_inline reset
-void bta_dm_disable_pm(void);
-
-void bta_dm_pm_btm_cback(unsigned char* a, unsigned char b, unsigned short c, unsigned char d);
-
-void bta_dm_pm_timer(unsigned char* p);
-
-void bta_hh_disc_cmpl(void);
-
-void bta_hh_api_disc_act(unsigned char* self, unsigned short* o);
-
-#pragma global_optimizer off
-void bta_hh_open_act(unsigned char* self, unsigned short* o);
-#pragma global_optimizer reset
-void bta_hh_data_act(unsigned char* a, unsigned char* b);
-
-void bta_hh_get_dscp_act(int a);
-
-void BTA_HhEnable(unsigned char a, int b);
-
-void BTA_HhDisable(void);
-
-#pragma peephole off
-void BTA_HhClose(unsigned short a);
-#pragma peephole reset
-void BTA_HhOpen(unsigned char* src, unsigned char a, unsigned char b);
-#pragma global_optimizer reset
-void BTA_HhSendData(unsigned short a, int b);
-
-#pragma peephole off
-void BTA_HhAddDev(unsigned char* a, unsigned short b, unsigned char c, unsigned char d, void* e);
-#pragma peephole reset
-void BTA_HhRemoveDev(unsigned short a);
-
-extern void* GKI_getbuf(int);
-extern void* bta_sys_sendmsg(void*);
-extern unsigned char lbl_804C9738[];
-extern void utl_freebuf(void**);
-void bta_hh_clean_up_kdev(unsigned char* p);
-
-void bta_hh_add_device_to_list(void* obj, unsigned char a1, unsigned short a2, unsigned char* a3, unsigned int a4, unsigned char a5);
-
-int bta_hh_tod_spt(unsigned char* obj, unsigned int id);
-
-extern char lbl_804C9A18[];
-void bta_hh_trace_dev_db(void);
-
-#pragma optimize_for_size off
-#pragma dont_inline on
-void btm_acl_init(void);
-#pragma dont_inline reset
-
-unsigned int btm_handle_to_acl_index(unsigned int id);
-
-void btm_acl_removed(void* key);
-
-#pragma dont_inline on
-void btm_acl_device_down(void);
-#pragma dont_inline reset
-
-void BTM_SetDefaultLinkPolicy(unsigned short v);
-
-#pragma optimize_for_size on
-void btm_read_remote_version_complete(unsigned char *p);
-#pragma optimize_for_size reset
-extern unsigned char btsnd_hcic_disconnect(unsigned short, int);
-extern void BTM_DeleteStoredLinkKey(void*, int);
-void BTM_SetDefaultLinkSuperTout(unsigned short v);
-
-extern unsigned char lbl_804C9EB8[];
-int BTM_IsAclConnectionUp(unsigned char* p);
-
-unsigned short BTM_GetNumAclLinks(void);
-
-unsigned char btm_get_acl_disc_reason_code(void);
-
-unsigned short BTM_GetHCIConnHandle(void* key);
-
-void btm_process_clk_off_comp_evt(unsigned int id, unsigned short v);
-
-void btm_acl_timeout(P80544C58* p);
-
-int BTM_AclRegisterForChanges(int v);
-
-extern void btu_stop_timer(int);
-extern unsigned char lbl_804C9F5C[];
-void btm_qos_setup_complete(signed char a, short b, unsigned char *p);
-
-int btm_remove_acl(void* key);
-
-int BTM_SecDeleteDevice(void* key);
-
-int BTM_SecReadDevName(void *key);
-
-#pragma dont_inline on
-unsigned char* btm_find_dev_by_handle(unsigned int id);
-
-unsigned char* btm_find_dev(void* key);
-
-void btm_dev_init(void);
-
-void btm_db_reset(void);
-
-void BTM_DeviceReset(unsigned int a);
-
-void BTM_SendHciReset(void (*a)(void));
-
-#pragma dont_inline on
-int BTM_IsDeviceUp(void);
-#pragma dont_inline reset
-
-#pragma global_optimizer off
-void btm_read_local_version_complete(unsigned char* p);
-#pragma global_optimizer reset
-int BTM_SetLocalDeviceName(void* p);
-
-#pragma dont_inline reset
-void btm_read_local_name_complete(unsigned char* self);
-#pragma global_optimizer reset
-#pragma dont_inline reset
-int BTM_ReadLocalDeviceAddr(void (*cb)(void*));
-
-void btm_read_local_addr_complete(unsigned char* p);
-
-int BTM_ReadLocalVersion(unsigned short* p);
-
-int BTM_SetDeviceClass(void* p);
-
-void *BTM_ReadDeviceClass(void);
-
-unsigned char* BTM_ReadLocalFeatures(void);
-
-int BTM_RegisterForDeviceStatusNotif(int v);
-
-void btm_vsc_complete(void* src, short a, unsigned long n);
-
-int BTM_RegisterForVSEvents(int v);
-
-void btm_vendor_specific_evt(void* a, void* b);
-
-int BTM_WritePageTimeout(int n);
-
-extern unsigned char lbl_804CA2C8[];
-extern unsigned char lbl_804CA2F4[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void btsnd_hcic_write_stored_key(void*, unsigned int, int, int);
-int BTM_WriteStoredLinkKey(unsigned int mode, int arg, int flags, void (*callback)(void*));
-
-extern char lbl_804CA320[];
-extern const char *lbl_80557444[];
-extern const char *lbl_8055743C[];
-extern void LogMsg_1(const char *);
-extern int btsnd_hcic_delete_stored_key(unsigned char *, unsigned char);
-void BTM_DeleteStoredLinkKey(void *pv, int flag);
-
-void btm_read_stored_link_key_complete(unsigned char* p);
-
-void btm_write_stored_link_key_complete(unsigned char* p);
-
-void btm_delete_stored_link_key_complete(unsigned char* p);
-
-void btm_report_device_status(void* a);
-
-void btm_discovery_db_init(void);
-
-void btm_discovery_db_reset(void);
-
-void btm_discovery_timeout(void);
-
-int BTM_SetInquiryScanType(int a);
-
-int BTM_SetPageScanType(int n);
-
-int BTM_SetInquiryMode(int n);
-
-#pragma dont_inline on
-int BTM_IsInquiryActive(void);
-
-int BTM_CancelRemoteDeviceName(void);
-
-int BTM_IsAclConnectionUp(unsigned char* p);
-unsigned char* BTM_InqDbRead(unsigned char* p);
-
-#pragma opt_propagation off
-unsigned char* BTM_InqDbFirst(void);
-#pragma opt_propagation reset
-
-#pragma dont_inline on
-void btm_inq_db_init(void);
-
-int btm_inq_find_bdaddr(unsigned char *key);
-
-#pragma dont_inline reset
-
-void btm_inq_rmt_name_failed(void);
-
-void btm_init(void);
-
-int BTM_PmRegister(int flags, void *idxp, void *cbp);
-
-void fn_803F6E70_tmp(int flags, void *idxp, void *cbp) {
-    unsigned char *idx = idxp;
+static void ReverseAddr(BD_ADDR_PTR pDst, BD_ADDR src) {
+    BOOL enabled;
     int i;
-    unsigned char *p;
-    if (flags & 4) {
-        if (*idx >= 2) return;
-        btm_cb[*idx * 8 + 0x558] = 0;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < BD_ADDR_LEN; i++) {
+        pDst[i] = src[BD_ADDR_LEN - 1 - i];
+    }
+
+    OSRestoreInterrupts(enabled);
+}
+
+static void SyncFlushCallback(u32 status) {
+    WUDCB* p = &_wcb;
+
+    DEBUGPrint("SyncFlushCallback() : %d, Sync: %d\n", status, _wcb.syncState);
+
+    if (p->syncState == WUD_STATE_SYNC_START) {
         return;
     }
-    p = btm_cb;
-    for (i = 0; i < 2; i++, p += 8) {
-        if (p[0x558] == 0) {
-            if (flags & 2) {
-                if (cbp == 0) return;
-                *(void**)(btm_cb + i * 8 + 0x554) = cbp;
-            }
-            btm_cb[i * 8 + 0x558] = flags;
-            *idx = i;
-            return;
-        }
+
+    if (status == SC_STATUS_OK) {
+        p->syncState = WUD_STATE_SYNC_COMPLETE;
+    } else {
+        p->syncState = WUD_STATE_SYNC_ERROR;
     }
 }
 
-int BTM_ReadPowerMode(void *key, unsigned char *out);
-
-void btm_pm_reset(void);
-
-void btm_pm_sm_alloc(int i);
-
-void btm_pm_proc_cmd_status(int a);
-
-void btm_sco_init(void);
-
-extern void BTM_ChangeEScoLinkParms(unsigned int, unsigned char *, unsigned short, unsigned short);
-void btm_sco_connected(unsigned char kind, unsigned char *key, unsigned short id, unsigned char *out);
-
-#pragma global_optimizer reset
-int BTM_RemoveSco(unsigned int i);
-
-void btm_remove_sco_links(void *k);
-
-void btm_sco_acl_removed(void *key);
-
-void* btm_route_sco_data(void* p);
-
-int btm_is_sco_active(unsigned int a);
-
-#pragma global_optimizer off
-int btm_num_sco_links_active(void);
-#pragma global_optimizer reset
-int btm_is_sco_active_by_bdaddr(void* mac);
-
-#pragma optimize_for_size on
-int BTM_SecRegister(unsigned int* s);
-#pragma optimize_for_size reset
-
-#pragma optimize_for_size on
-int BTM_SecAddRmtNameNotifyCallback(unsigned int v);
-#pragma optimize_for_size reset
-extern unsigned char lbl_804CA940[];
-extern int btsnd_hcic_write_pin_type(int);
-extern int btsnd_hcic_write_auth_enable(unsigned char);
-extern int btsnd_hcic_write_encr_mode(int);
-#pragma optimize_for_size on
-int BTM_SecDeleteRmtNameNotifyCallback(unsigned int id);
-#pragma optimize_for_size reset
-void BTM_SetPinType(int a, void *b, int c);
-
-void BTM_PINCodeReply(void* self, int b, int c, void* d, void* e);
-
-void btm_sec_init(int v);
-
-void btm_sec_dev_reset(void);
-
-void btm_sec_abort_access_req(unsigned int id);
-
-int btm_sec_is_bonding(unsigned int id);
-
-int btm_sec_disconnect(unsigned int id, int arg);
-
-void btm_sec_pin_code_request_timeout(void);
-
-void btm_sec_update_clock_offset(unsigned int id, unsigned short v);
-
-extern unsigned char btm_sec_execute_procedure(unsigned char *);
-extern unsigned char lbl_804CB29C[];
-extern void LogMsg_0(int, const char *);
-unsigned char btm_sec_collision_timeout(void);
-
-void* btm_read_trusted_mask(void* key);
-
-void btu_hcif_connection_comp_evt(unsigned char *p);
-
-#pragma global_optimizer off
-void btu_hcif_connection_request_evt(unsigned char* p);
-
-void btu_hcif_link_key_notification_evt(unsigned char *p);
-
-#pragma global_optimizer reset
-void BTE_Init(void);
-
-extern unsigned short SDP_GetLocalDiRecord(unsigned short *, int *);
-extern unsigned short SDP_SetLocalDiRecord(unsigned char *, int *);
-extern void SDP_AddUuidSequence(unsigned int, unsigned short, int, unsigned short *);
-extern int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-int WBT_ExtCreateRecord(void);
-
-extern void btm_sec_conn_req(void*, void*);
-extern void btm_sco_conn_req(void*, void*);
-void GAP_Init(void);
-extern void gap_btm_cback0(int);
-extern void gap_btm_cback1(void);
-extern void gap_conn_init(void);
-#pragma optimize_for_size on
-void GAP_Init(void);
-#pragma optimize_for_size reset
-
-#pragma push
-#pragma optimization_level 2
-void gap_conn_init(void);
-#pragma pop
-
-extern void btm_cback_803FD850(int, int);
-void gap_btm_cback0(int a);
-
-int gap_convert_btm_status(unsigned int param_1);
-
-int btsnd_hcic_inquiry(unsigned char *param_1, unsigned char param_2, unsigned char param_3);
-
-int btsnd_hcic_inq_cancel(void);
-
-#pragma optimize_for_size on
-int btsnd_hcic_per_inq_mode(int a, unsigned short b, const unsigned char *c, unsigned char d, unsigned char e);
-
-unsigned char btsnd_hcic_create_conn(unsigned char *k, int a, int b, int c, int d, int e);
-
-unsigned char btsnd_hcic_disconnect(unsigned short a, int b);
-#pragma optimize_for_size reset
-int btsnd_hcic_add_SCO_conn(int a, unsigned short b);
-#pragma scheduling reset
-void btsnd_hcic_accept_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-void btsnd_hcic_reject_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-int btsnd_hcic_link_key_neg_reply(unsigned char *k);
-
-int btsnd_hcic_pin_code_neg_reply(unsigned char *s);
-
-int btsnd_hcic_change_conn_type(unsigned short a, unsigned short b);
-
-int btsnd_hcic_auth_request(unsigned short a);
-#pragma optimize_for_size on
-int btsnd_hcic_set_conn_encrypt(unsigned short a, unsigned char b);
-
-int btsnd_hcic_rmt_name_req(unsigned char* k, unsigned char a, unsigned char b, unsigned short c);
-
-#pragma optimize_for_size on
-unsigned char btsnd_hcic_rmt_name_req_cancel(void *addr);
-#pragma optimize_for_size reset
-int btsnd_hcic_rmt_features_req(unsigned short a);
-#pragma global_optimizer reset
-int btsnd_hcic_rmt_ver_req(unsigned short v);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_rmt_clk_offset(unsigned short v);
-
-void btsnd_hcic_reject_esco_conn(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_hold_mode(unsigned char *p, int a, int b, unsigned short c);
-
-#pragma schedule on
-int btsnd_hcic_sniff_mode(unsigned char *p, int a, int b, int c, int d, unsigned short e);
-
-#pragma global_optimizer reset
-int btsnd_hcic_exit_sniff_mode(unsigned char *p, unsigned int value);
-
-int btsnd_hcic_park_mode(unsigned char *p, int a, int b, unsigned int value);
-
-int btsnd_hcic_exit_park_mode(unsigned char *p, unsigned int value);
-#pragma global_optimizer off
-int btsnd_hcic_switch_role(unsigned char *addr, unsigned char mode);
-#pragma global_optimizer reset
-int btsnd_hcic_write_policy_set(int first, unsigned short second);
-
-#pragma global_optimizer off
-int btsnd_hcic_reset(void);
-
-int btsnd_hcic_write_pin_type(int a);
-
-#pragma global_optimizer reset
-void btsnd_hcic_read_stored_key(unsigned char *p, unsigned char *k, unsigned char c);
-
-#pragma global_optimizer off
-int btsnd_hcic_delete_stored_key(unsigned char* k, unsigned char c);
-#pragma global_optimizer reset
-void btsnd_hcic_write_page_tout(void *buffer, int value);
-
-void btsnd_hcic_write_scan_enable(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_cfg(unsigned char *p, unsigned int value, unsigned int second);
-
-void btsnd_hcic_write_inqscan_cfg(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_write_auth_enable(unsigned char c);
-
-#pragma optimize_for_size on
-int btsnd_hcic_write_encr_mode(int value);
-#pragma optimize_for_size reset
-void btsnd_hcic_write_dev_class(void *packet, void *data);
-
-void btsnd_hcic_write_auto_flush_tout(unsigned char *p, unsigned int a, unsigned int b);
-
-int btsnd_hcic_set_host_buf_size(int a, int b, int c, unsigned int e);
-
-int btsnd_hcic_write_link_super_tout(int a, unsigned int b);
-
-#pragma optimize_for_size on
-void btsnd_hcic_write_cur_iac_lap(unsigned char *p, int count, unsigned char *data);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_ver(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_read_local_features(void);
-#pragma schedule reset
-
-#pragma schedule reset
-void btsnd_hcic_read_buffer_size(unsigned char *p);
-
-#pragma optimize_for_size on
-int btsnd_hcic_read_bd_addr(void);
-#pragma optimize_for_size reset
-int btsnd_hcic_get_link_quality(unsigned short a);
-int btsnd_hcic_read_rssi(unsigned short a);
-
-void btsnd_hcic_write_inqscan_type(void *buffer, int value);
-
-void btsnd_hcic_write_inquiry_mode(void *buffer, int value);
-
-void btsnd_hcic_write_pagescan_type(void *buffer, int value);
-
-extern void rfc_mx_sm_execute(void *, int, unsigned short *);
-extern unsigned char hd_cb[];
-extern unsigned char hh_cb[];
-extern void SDP_InitDiscoveryDb(void *, int, int, void *, int, int);
-extern int SDP_ServiceSearchRequest(int, int, int (*)(int, int));
-extern void hidd_proc_repage_timeout(void);
-void HID_DevInit(void);
-
-int hidd_conn_initiate(void);
-
-void hidd_proc_repage_timeout(void);
-
-void hidd_pm_inact_timeout(void);
-
-extern const char lbl_804CB708[], lbl_804CB720[];
-extern unsigned short L2CA_ConnectReq(int, void *);
-extern void hidd_pm_set_now(void *);
-extern unsigned char hh_cb[];
-void HID_HostInit(void);
-
-extern unsigned int hidh_conn_reg(void);
-unsigned int HID_HostRegister(int callback);
-
-extern void btu_stop_timer(int value);
-extern unsigned char hidh_conn_disconnect(unsigned int index);
-#pragma optimize_for_size on
-unsigned char HID_HostRemoveDev(unsigned int id);
-#pragma optimize_for_size reset
-extern int hidh_conn_initiate(unsigned int);
-int HID_HostOpenDev(unsigned int id);
-
-extern unsigned char hidh_conn_disconnect(unsigned int);
-#pragma optimize_for_size on
-unsigned char HID_HostCloseDev(unsigned int id);
-
-unsigned char hidh_conn_disconnect(unsigned int index);
-
-extern const char lbl_804CBBB8[], lbl_804CBBF0[];
-void hidh_l2cif_cong_ind_80402F60(unsigned int id, int on);
-
-#pragma optimize_for_size reset
-
-extern void L2CA_Deregister(int);
-void hidh_conn_dereg(void);
-
-extern void l2cu_release_rcb(unsigned char *);
-void L2CA_Deregister(int handle);
-
-#pragma global_optimizer off
-int L2CA_ConfigReq(void *handle, unsigned char *data);
-
-extern char lbl_804CBFFC[];
-extern char lbl_804CC028[];
-int L2CA_ConfigRsp(void *arg, unsigned short *data);
-
-#pragma global_optimizer reset
-extern unsigned char lbl_804CC054[], lbl_804CC078[];
-extern void *l2cu_find_ccb_by_cid(int, void *);
-extern void l2c_csm_execute(void *, int, void *);
-int L2CA_DisconnectReq(void *arg);
-
-extern unsigned char lbl_804CC0A4[], lbl_804CC0C8[];
-int L2CA_DisconnectRsp(void *arg);
-
-int L2CA_SetIdleTimeout(int arg, int value, int flag);
-
-unsigned char L2CA_SetTraceLevel(unsigned int v);
-
-int App_MEMalloc();
-void L2CA_RegisterCompression(void);
-
-extern void l2c_csm_closed_804044CC(void *, int, void *);
-extern void l2c_csm_orig_w4_sec_comp_80404760(void *, int, void *);
-extern void l2c_csm_term_w4_sec_comp_804048D0(void *, int, void *);
-extern void l2c_csm_w4_l2cap_connect_rsp_80404A38(void *, int, void *);
-extern void l2c_csm_w4_l2ca_connect_rsp_80404C7C(void *, int, void *);
-extern void l2c_csm_config_80404E54(void *, int, void *);
-extern void l2c_csm_open_8040521C(void *, int, void *);
-extern void l2c_csm_w4_l2cap_disconnect_rsp_80405478(void *, int, void *);
-extern void l2c_csm_w4_l2ca_disconnect_rsp_8040565C(void *, int, void *);
-void l2c_csm_execute(void *entry, int event, void *data);
-
-#pragma opt_loop_invariants off
-void l2c_link_sec_comp(void *address, int unused, unsigned int enabled);
-int l2c_link_hci_disc_comp(unsigned short id, int reason);
-
-int l2c_link_hci_qos_violation(unsigned short id);
-
-void l2c_link_processs_num_bufs(unsigned short v);
-
-#pragma global_optimizer off
-int l2cap_link_chk_pkt_end(void);
-#pragma global_optimizer reset
-void l2c_link_role_changed(void *id, unsigned char value);
-
-void l2c_link_role_change_failed(void);
-
-void l2c_pin_code_request(void *key);
-
-extern void l2c_link_timeout(void *);
-extern void l2c_process_held_packets(int);
-#pragma global_optimizer off
-void l2c_process_timeout(void *message);
-
-extern void l2c_link_adjust_allocation(int, void *);
-void *l2cu_allocate_lcb(void *id);
-
-char *l2cu_find_lcb_by_bd_addr(void *key);
-
-char *l2cu_find_lcb_by_handle(unsigned short id);
-
-#pragma global_optimizer reset
-
-unsigned char l2cu_get_conn_role(void);
-
-unsigned char *l2cu_build_header(unsigned short a, int b, int c, int d);
-
-void l2cu_send_peer_connect_req(int param_1);
-
-void l2cu_send_peer_connect_rsp(unsigned char *p, unsigned short a, unsigned short b);
-
-void l2cu_reject_connection(unsigned char *p, int a, int b, unsigned short c);
-
-void WPADControlMotor(int, int);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void GKI_enqueue(void *, void *);
-unsigned char *l2cu_build_header(unsigned short, int, int, int);
-void l2c_link_check_send_pkts(void *, int, void *);
-extern char lbl_804CD1AC[];
-void l2cu_send_peer_disc_rsp(unsigned char *p, int a, int b, unsigned short c);
-
-void l2cu_send_peer_info_rsp(void *self, int flags, unsigned short value);
-
-void *l2cu_find_ccb_by_cid(int owner, void *arg);
-
-#pragma optimize_for_size on
-unsigned char *l2cu_allocate_rcb(unsigned short value);
-#pragma optimize_for_size reset
-
-void l2cu_release_rcb(unsigned char* p);
-
-extern char lbl_804CDEE8[];
-extern char lbl_804CDEF8[];
-#pragma global_optimizer off
-#pragma optimize_for_size on
-unsigned char *l2cu_find_rcb_by_psm(int handle);
-#pragma optimize_for_size reset
-#pragma global_optimizer reset
-void l2cu_process_peer_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_process_our_cfg_rsp(unsigned int *dst, unsigned int *src);
-
-void l2cu_device_reset(void);
-
-extern unsigned char* BTM_ReadLocalFeatures(void);
-extern unsigned char* BTM_InqDbRead(unsigned char*);
-extern unsigned char btsnd_hcic_create_conn(unsigned char*, int, int, int, int, int);
-extern void LogMsg_0(int, const char*);
-extern void btu_start_timer(void*, short, int);
-extern void l2cu_release_lcb(void*);
-extern char lbl_804CD250[];
-void l2cu_create_conn_after_switch(void *self);
-
-int l2cu_find_lcb_by_state(int id);
-
-void RFCOMM_Init(void);
-
-void PORT_StartInd(void *self);
-
-#pragma global_optimizer off
-void PORT_ControlCnf(unsigned char *self);
-
-void PORT_LineStatusInd(unsigned char *self, unsigned int param_2, unsigned int param_3);
-
-#pragma global_optimizer reset
-void PORT_DlcReleaseInd(unsigned char *self, unsigned int index);
-
-void PORT_CloseInd(unsigned int id);
-
-void Port_TimeOutCloseMux(unsigned int id);
-
-extern const char lbl_804CD6A8[];
-extern void rfc_check_mcb_active(unsigned char *);
-void port_release_port(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char *port_find_mcb_dlci_port(unsigned char *p, unsigned int index);
-#pragma global_optimizer reset
-unsigned char *port_find_dlci_port(unsigned int id);
-#pragma optimize_for_size reset
-int port_flow_control_user(unsigned char *entry);
-
-unsigned int port_get_signal_changes(unsigned char *entry, unsigned int old, unsigned int value);
-
-extern void L2CA_Register(int);
-extern void RFCOMM_ConnectInd(int, int, unsigned int, unsigned char);
-extern void RFCOMM_ConnectCnf(void);
-extern void RFCOMM_ConfigInd(void);
-extern void RFCOMM_ConfigCnf(void);
-extern void RFCOMM_DisconnectInd(void);
-extern void RFCOMM_QoSViolationInd(void);
-extern void RFCOMM_BufDataInd(void);
-extern void RFCOMM_CongestionStatusInd(void);
-#pragma global_optimizer off
-void rfcomm_l2cap_if_init(void);
-
-void RFCOMM_ConnectInd(int a, int b, unsigned int c, unsigned char d);
-
-#pragma global_optimizer reset
-extern unsigned char hcisu_h2_cb[];
-void UUSB_Register(void *);
-void UUSB_Open(void *, void (*)(void));
-void UUSB_Close(void);
-void UUSB_Unregister(void);
-void hcisu_h2_send_msg_now(void *, int);
-void RFCOMM_QoSViolationInd(void);
-
-extern unsigned char rfc_cb[];
-extern char lbl_804CA8A8[];
-void rfc_save_lcid_mcb(unsigned int v, int i);
-
-void rfc_mx_sm_execute(void* self, int event, unsigned short* data);
-
-extern int _initialized;
-extern unsigned char _wcb[];
-extern char lbl_804D108C[];
-extern int rfc_alloc_multiplexer_channel(int, int);
-extern void L2CA_ConnectRsp(int, int, int, int, int);
-extern void rfc_mx_sm_execute(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_idle_8040BD78(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_conn_cnf(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_configure_8040C148(void*, int, unsigned short*);
-extern void rfc_mx_sm_sabme_wait_ua_8040C270(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_wait_sabme(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_connected_8040C504(void*, int, unsigned short*);
-extern void rfc_mx_sm_state_disc_wait_ua_8040C61C(void*, int, unsigned short*);
-extern unsigned char lbl_804CDAE8[];
-extern void rfc_port_sm_state_closed_8040CA08(void);
-extern void rfc_port_sm_sabme_wait_ua_8040CB7C(void);
-extern void rfc_port_sm_orig_wait_sec_check_8040CED4(void);
-extern void rfc_port_sm_term_wait_sec_check_8040CD18(void);
-extern void rfc_port_sm_opened_8040D024(void);
-extern void rfc_port_sm_disc_wait_ua_8040D210(void);
-void rfc_port_sm_execute(int self, int event, int data);
-#pragma global_optimizer reset
-void rfc_process_rls(unsigned char *p, int status, unsigned char *event);
-#pragma global_optimizer reset
-void rfc_process_nsc(void);
-
-void rfc_process_test_rsp(int a, void* b);
-
-void rfc_process_fcon(unsigned char *p, int status);
-
-void rfc_process_fcoff(unsigned char *p, int status);
-
-void rfc_process_l2cap_congestion(unsigned char *p, int mode);
-
-void rfc_set_port_state(unsigned char *out, unsigned char *in);
-
-void RFCOMM_StartRsp(void *self, unsigned short value);
-
-void RFCOMM_DlcEstablishReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DlcEstablishRsp(unsigned char *self, unsigned int index, int unused, unsigned short status);
-
-extern void rfc_send_pn(char *, int, int, int, int, int);
-void RFCOMM_ParNegRsp(char *self, int a, int b, int c, int e);
-
-void RFCOMM_PortNegReq(unsigned char *self, unsigned int index, int mode);
-
-void RFCOMM_PortNegRsp(char *self, int a, int b, int c);
-
-void RFCOMM_ControlReq(unsigned char *self, unsigned int index, int mode);
-
-#pragma global_optimizer off
-void RFCOMM_FlowReq(unsigned char *p, unsigned int index, int enabled);
-#pragma global_optimizer reset
-void RFCOMM_LineStatusReq(unsigned char *p, unsigned int index, unsigned int arg);
-
-extern unsigned char *port_find_mcb_dlci_port(unsigned char *, unsigned int);
-extern void rfc_port_sm_execute(int, int, int);
-void RFCOMM_DlcReleaseReq(unsigned char *p, unsigned int index);
-
-void RFCOMM_DataReq(unsigned char *p, unsigned int index, int event);
-
-#pragma optimize_for_size on
-void rfc_send_sabme(unsigned char *entry, unsigned char channel);
-
-#pragma global_optimizer off
-void rfc_send_ua(unsigned char *self, unsigned char channel);
-
-void rfc_send_dm(unsigned char *self, unsigned int flag, int level);
-
-#pragma global_optimizer reset
-void rfc_send_disc(unsigned char *self, unsigned char channel);
-
-void rfc_send_pn(char *self, int a, int flag, int b, int c, int d);
-
-#pragma optimize_for_size reset
-void rfc_send_fcon(unsigned char *self, int flag);
-
-void rfc_send_fcoff(unsigned char *p, int flag);
-
-void rfc_send_rls(unsigned char *p, unsigned int size, int flag, unsigned int config);
-
-void rfc_send_test(unsigned char *p, int flag, unsigned char *packet);
-
-extern const unsigned char rfc_crctable[];
-unsigned char rfc_calc_fcs(unsigned short count, const unsigned char *p);
-
-unsigned char rfc_check_fcs(unsigned short count, const unsigned char *p, unsigned char value);
-
-void rfc_release_multiplexer_channel(void *self);
-
-void rfc_timer_start(void *self, int arg);
-
-void rfc_timer_stop(int self);
-
-void rfc_port_timer_start(unsigned char *entry, int ticks);
-
-extern const char lbl_804CDF18[];
-extern const char lbl_804CDF3C[];
-void rfc_port_timer_stop(unsigned char *entry);
-
-void rfc_check_mcb_active(unsigned char *self);
-
-void rfcomm_process_timeout(unsigned char *timer);
-
-#pragma global_optimizer off
-void rfc_sec_check_complete(void* unused, unsigned char* self, unsigned char v);
-#pragma global_optimizer reset
-void rfc_inc_credit(unsigned char* self, unsigned short v);
-#pragma global_optimizer reset
-void rfc_dec_credit(unsigned char* self);
-
-void rfc_check_send_cmd(unsigned char *self, int packet);
-
-int SDP_ServiceSearchRequest(int a, int b, int (*c)(int, int));
-
-int SDP_ServiceSearchAttributeRequest(int a, int b, int c);
-
-char *SDP_FindAttributeInRec(char *p, unsigned int id);
-
-#pragma optimize_for_size on
-void *SDP_FindServiceInDb(void *self, unsigned id, void *after);
-#pragma optimize_for_size reset
-extern unsigned char sdp_cb[];
-unsigned char SDP_SetTraceLevel(unsigned int v);
-
-unsigned int* sdp_db_find_record(unsigned int key);
-
-unsigned char* sdp_db_find_attr_in_rec(unsigned char* p, unsigned int lo, unsigned int hi);
-
-int SDP_CreateRecord(void);
-
-extern const char lbl_804CE004[];
-int SDP_AddAttribute(unsigned int, unsigned short, int, int, unsigned char *);
-void SDP_AddUuidSequence(unsigned int a0, unsigned short a1, int count, unsigned short *src);
-
-#pragma global_optimizer off
-void sdp_disc_connected(unsigned char *p);
-
-void* add_record(unsigned char* self, void* data);
-
-extern char *sdpu_allocate_ccb();
-extern int L2CA_ConfigReq(void *, unsigned char *);
-extern char lbl_804CE238[];
-void sdp_connect_ind(unsigned char *src, unsigned short id, int a3, void *a4);
-
-void sdp_data_ind(int id, int arg);
-
-extern char lbl_804CE37C[];
-extern char lbl_804CE3E8[];
-extern char lbl_804CE420[];
-extern void sdp_disc_server_rsp(int);
-extern void sdp_server_handle_client_req(int);
-extern char lbl_804CE498[];
-extern char lbl_804CE4C8[];
-extern char lbl_804CE4F0[];
-extern void sdpu_release_ccb(unsigned char *);
-extern char *sdpu_find_ccb_by_cid(unsigned int);
-void sdp_disconnect(unsigned char *self, unsigned short status);
-
-void sdp_disconnect_cfm(int id);
-
-void sdp_conn_timeout(unsigned char *self);
-
-char *sdpu_find_ccb_by_cid(unsigned int id);
-
-#pragma optimize_for_size on
-#pragma opt_lifetimes off
-char *sdpu_allocate_ccb(void);
-#pragma opt_lifetimes reset
-#pragma optimize_for_size reset
-void sdpu_release_ccb(unsigned char *self);
-
-#pragma global_optimizer off
-unsigned char find_uuid_in_seq(unsigned char *p, int size, int a, int b, int depth);
-unsigned char sdpu_compare_uuid_arrays(const void *a, unsigned alen, const void *b, unsigned blen);
-
-const unsigned char *sdpu_get_len_from_type(const unsigned char *p, unsigned flags, unsigned *out);
-
-extern const unsigned char sdp_base_uuid[];
-int sdpu_is_base_uuid(const unsigned char *arg0);
-
-#pragma global_optimizer reset
-
-unsigned char sdpu_compare_uuid_with_attr(unsigned char *key, unsigned char *entry);
-
-void sdpu_sort_attr_list(unsigned int count, unsigned char *data);
-
-#pragma push
-#pragma optimize_for_size on
-void USB_LOG(const char *fmt, ...);
-#pragma pop
-void USB_ERR(const char *fmt, ...);
-
-#pragma global_optimizer reset
-int IUSB_CloseLib(void);
-
-void IUSB_ReadIntrMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-#pragma push
-#pragma optimize_for_size on
-void IUSB_ReadBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-extern void DCFlushRange(void *addr, unsigned long len);
-void IUSB_WriteBlkMsgAsync(int a, int b, unsigned long len, void *buf, int e, int f);
-
-void IUSB_WriteCtrlMsgAsync(int a, int b, int c, int d, int e, unsigned long len, void *buf, int h, int i);
-
-#pragma pop
-
-extern void DEBUGPrint(const char *fmt, ...);
-extern const char lbl_804CED34[];
-int noAlloc(void);
-
-extern const char lbl_804CED50[];
-int noFree(void);
-
-int WPADiManageHandler0(void *arg0, void *arg1);
-
-void WPADInit(void);
-
-void WPADStartFastSimpleSync(void);
-
-void WPADStopSimpleSync(void);
-
-extern int WUDSetSyncSimpleCallback(int);
-extern void btu_task_msg_handler(void);
-extern char __BTUInterruptHandlerStack[];
-extern void OSSwitchFiber(void (*)(void), void *);
-extern int _bte_app_info;
-extern char _bte_alarm[];
-extern void OSCancelAlarm(void *);
-extern void bte_hcisu_close(void);
-extern void GKI_shutdown(void);
-void WPADSetSimpleSyncCallback(int value);
-
-void WPADRegisterAllocator(void);
-
-void WPADGetWorkMemorySize(void);
-
-int WUDGetStatus(void);
-int WPADGetStatus(void);
-
-unsigned char WPADGetRadioSensitivity(int index);
-
-unsigned char WPADGetSensorBarPosition(void);
-
-extern unsigned int _WUDGetDevAddr(unsigned int index);
-void setupCallback(int index, int channel);
-
-void WPADiRecvCallback(int index);
-
-void WPADGetAccGravityUnit(int index, int type, unsigned short *out);
-
-extern unsigned char *_wpdcb[];
-void DisconnectCallback(int index, int channel);
-
-extern unsigned char _scArray[];
-extern unsigned char _scFlush;
-extern void WPADControlLed(int, int, void (*)(int, int));
-void DisconnectCallback(int, int);
-void WPADDisconnect(int index);
-
-int WPADProbe(int index, int* out);
-
-extern char lbl_804CEF6C[];
-extern char lbl_804CEF88[];
-extern char lbl_804CEFA4[];
-int WPADSetSamplingCallback(int idx, int value);
-
-int WPADSetConnectCallback(int idx, int value);
-
-int WPADSetExtensionCallback(int idx, int value);
-
-int WPADGetDataFormat(int index);
-
-int WPADiSendSetReportType(void *, unsigned int, unsigned char, int);
-int fn_80419C34(int index, unsigned int value);
-
-void __infoCallback(int index, int status);
-
-void WPADControlMotor(int index, int enabled);
-
-void WPADEnableMotor(int enable);
-
-extern unsigned int _rumble;
-unsigned int WPADIsMotorEnabled(void);
-
-#pragma global_optimizer off
-int WPADSaveConfig(void (*callback)(int));
-#pragma global_optimizer reset
-unsigned int WPADGetLatestIndexInBuf(int index);
-
-void WPADiExcludeButton(void *a);
-
-int WPADIsSpeakerEnabled(int index);
-
-unsigned char WPADGetSpeakerVolume(void);
-
-#pragma global_optimizer off
-extern unsigned char _speakerVolume;
-void WPADSetSpeakerVolume(unsigned int value);
-
-int IsBusyStream(int index);
-int WPADCanSendStreamData(int index);
-
-#pragma global_optimizer reset
-
-extern unsigned char _dpdSensitivity;
-unsigned char WPADGetDpdSensitivity(void);
-
-int WPADIsDpdEnabled(int index);
-
-char *l2cu_find_lcb_by_bd_addr(void *);
-void l2cu_create_conn_after_switch(void *);
-void __dpdCb(int index);
-
-void WPADiClearQueue(unsigned char *p);
-
-#pragma global_optimizer off
-int WPADiHIDParser(void *p, unsigned char *event);
-#pragma global_optimizer reset
-void __a1_3d_data_type(void);
-
-void __a1_unused_report(void);
-
-void DEBUGPrint(const char *fmt, ...);
-
-int App_MEMalloc(void *p)
-{
-    WUD_DEBUGPrint(lbl_804D09C4);
-    return (*(int (**)(void *))(_wcb + 0x6f4))(p);
-}
-
-void App_MEMfree(int a)
-{
-    extern char lbl_804D09D4[];
-    WUD_DEBUGPrint(lbl_804D09D4);
-    (*(void (**)(int))(_wcb + 0x6f8))(a);
-}
-
-void SyncFlushCallback(int a)
-{
-    extern char lbl_804D09E4[];
-    WUD_DEBUGPrint(lbl_804D09E4, a, _wcb[0xc]);
-    if (_wcb[0xc] != 0) {
-        if (a == 0)
-            _wcb[0xc] = 0x17;
-        else
-            _wcb[0xc] = 0xff;
+static void DeleteFlushCallback(u32 status) {
+    WUDCB* p = &_wcb;
+
+    DEBUGPrint("DeleteFlushCallback() : %d, Delete: %d\n", status, _wcb.deleteState);
+
+    if (p->deleteState == WUD_STATE_DELETE_START) {
+        return;
+    }
+
+    if (status == SC_STATUS_OK) {
+        p->deleteState = WUD_STATE_DELETE_DONE;
+    } else {
+        p->deleteState = WUD_STATE_DELETE_DONE;
     }
 }
 
-void DeleteFlushCallback(int a)
-{
-    extern char lbl_804D0A08[];
-    WUD_DEBUGPrint(lbl_804D0A08, a, _wcb[0xd]);
-    if (_wcb[0xd] != 0)
-        _wcb[0xd] = 8;
+static void ShutFlushCallback(u32 result) {
+    WUDCB* p_wcb = &_wcb;
+
+    WUD_DEBUGPrint("ShutFlushCallback() : %d, Shutdown: %d\n", result, p_wcb->shutdownState);
+
+    p_wcb->shutdownState = 3;
 }
 
-void ShutFlushCallback(int a)
-{
-    WUD_DEBUGPrint(lbl_804D0A30, a, _wcb[0x11]);
-    _wcb[0x11] = 3;
+static void InitFlushCallback(u32 result) {
+    WUDCB* p_wcb = &_wcb;
+
+    WUD_DEBUGPrint("InitFlushCallback() : %d, Init: %d\n", result, p_wcb->initState);
+
+    p_wcb->initState = 4;
 }
 
-void InitFlushCallback(int a)
-{
-    WUD_DEBUGPrint(lbl_804D0A58, a, _wcb[0x10]);
-    _wcb[0x10] = 4;
+static void ClearDiscoverResult(void) {
+    _discNumResps = 0;
+    memset(&_discResp, 0, sizeof(WUDDiscResp));
 }
 
-#pragma inline off
-#pragma optimize_for_size on
-#pragma use_lmw_stmw on
-int WUDiIsSyncDisabled(void)
-{
-    unsigned char *base = _wcb;
-    int level;
-    unsigned char state;
+static u8 WUDiWaitForIncomingConnection() {
+    u8 next = 24;
+
+    if ((WUDiGetLinkNum() == 4) && (WUDiGetConnNumber() == 4)) {
+        next = 14;
+    }
+
+    if (--_wcb.incomeCnt < 0) {
+        next = 1;
+    }
+
+    return next;
+}
+
+static u8 WUDiDelaySearch() {
+    WUDCB* p_wcb = &_wcb;
+
+    if (p_wcb->syncLoopNum == 0) {
+        return 14;
+    }
+
+    if ((WUDiGetLinkNum() == 4) && (WUDiGetConnNumber() == 4)) {
+        return 14;
+    }
+
+    if (--p_wcb->delayCnt < 0) {
+        return 2;
+    }
+
+    return 29;
+}
+
+static u8 WUDiIsSyncDisabled(void) {
+    WUDCB* p = &_wcb;
     int i;
-    int ofs;
-    unsigned char *p;
+    WUDDevInfo* pInfo;
 
-    level = OSDisableInterrupts();
-    base[0x6eb] = 0;
-    base[0x6ea] = 0;
-    OSRestoreInterrupts(level);
-    BTA_DmSetVisibility(0, 0);
-    if ((signed char)base[0x6e8] == 0)
-        return 0xe;
-    level = OSDisableInterrupts();
-    state = base[0x6e5];
-    OSRestoreInterrupts(level);
-    if (state == 4) {
-        level = OSDisableInterrupts();
-        state = base[0x6e4];
-        OSRestoreInterrupts(level);
-        if (state == 4)
-            return 0xe;
+    WUDSetVisibility(FALSE, FALSE);
+
+    if (p->syncLoopNum == 0) {
+        return WUD_STATE_SYNC_DONE;
     }
-    if (base[0x6e7] != 0) {
-        for (i = 0, ofs = 0; i < 0x10; i++, ofs += 0x60) {
-            level = OSDisableInterrupts();
-            if (i >= 0 && i < 10)
-                p = base + i * 0x60 + 0xe4;
-            else
-                p = base + (i - 10) * 0x60 + 0x4a4;
-            OSRestoreInterrupts(level);
-            if (p[0x59] == 9) {
-                unsigned short params[5];
-                params[0] = 0;
-                params[1] = 0;
-                params[2] = 1;
-                params[3] = 0;
-                params[4] = 0;
-                BTM_SetPowerMode(base[0x70a], p + 0x40, params);
-                return 1;
+
+    if (WUDiGetLinkNum() == WUD_MAX_CHANNELS && WUDiGetConnNumber() == WUD_MAX_CHANNELS) {
+        return WUD_STATE_SYNC_DONE;
+    }
+
+    if (p->syncSkipChecks) {
+        for (i = 0; i < WUD_MAX_DEV_ENTRY; i++) {
+            pInfo = WUDiGetDevInfoIndex(i);
+
+            if (pInfo->status == 9) {
+                WUDSetSniffMode(pInfo->devAddr, 0);
+                return WUD_STATE_SYNC_PREPARE_SEARCH;
             }
         }
     }
-    if ((signed char)base[0x6e8] > 0)
-        base[0x6e8]--;
-    *(unsigned short *)(base + 0x748) = 0x32;
-    return 0x1d;
-}
-#pragma optimize_for_size reset
-#pragma inline reset
-int WUDiSaveDeviceToNand(void)
-{
-    unsigned char *node;
-    unsigned char count;
-    int status;
-    int r;
 
-    r = SCCheckStatus();
-    if (-(unsigned int)(r ^ 1) >> 31)
-        return 0x16;
-
-    memset(_scArray + 1, 0, 0x2bc);
-    count = _wcb[0x12];
-    _scArray[0] = count;
-
-    count = 0;
-    node = *(unsigned char **)(_wcb + 0x64);
-    while (node != 0) {
-        memcpy(_scArray + 1 + count * 0x46, *(unsigned char **)node + 0x40, 6);
-        memcpy(_scArray + 1 + count * 0x46 + 6, *(unsigned char **)node, 0x40);
-        node = *(unsigned char **)(node + 8);
-        count++;
+    if (p->syncLoopNum > 0) {
+        p->syncLoopNum--;
     }
 
-    WUD_DEBUGPrint(lbl_804D0A7C, count);
-    status = SCSetBtDeviceInfoArray(_scArray);
-    if (status != 0)
-        return 0x19;
-    return 0x16;
+    p->delayCnt = 50;
+    return WUD_STATE_SYNC_WAIT_FOR_START_SEARCH;
 }
 
-extern const char lbl_804D0A9C[];
-#pragma push
-#pragma global_optimizer off
-#pragma inline on
-#pragma optimize_for_size off
-int WUDiSyncDone(void)
-{
-    unsigned char *base = _wcb;
-    unsigned char *p;
-    int i;
-    int level;
-    if (base[0x6e7] != 0) {
-        for (i = 0; i < 0x10; i++) {
-            level = OSDisableInterrupts();
-            if (i >= 0 && i < 10)
-                p = base + i * 0x60 + 0xe4;
-            else
-                p = base + (i - 10) * 0x60 + 0x4a4;
-            OSRestoreInterrupts(level);
-            if (p[0x59] == 8) {
-                struct {
-                    unsigned short min;
-                    unsigned short max;
-                    unsigned short latency;
-                    unsigned short timeout;
-                    unsigned char mode;
-                } params;
-                params.min = 8;
-                params.max = 8;
-                params.latency = 1;
-                params.timeout = 0;
-                params.mode = 2;
-                BTM_SetPowerMode(base[0x70a], p + 0x40, (void *)&params);
-                return 0xe;
+static u8 WUDiStartSearch(void) {
+    WUDCB* p = &_wcb;
+    tBTA_DM_INQ dm_inq;
+
+    dm_inq.mode = BTM_LIMITED_INQUIRY;
+    dm_inq.max_resps = 1;
+    dm_inq.report_dup = FALSE;
+
+    if (p->syncSkipChecks) {
+        dm_inq.duration = 5 - 2;
+    } else if (p->syncType == WUD_SYNC_TYPE_STANDARD) {
+        dm_inq.duration = WUDiGetLinkNum() == WUD_MAX_CHANNELS - 1 ? 10 : 5;
+        dm_inq.duration -= p->syncLoopNum;
+    } else {
+        dm_inq.duration = WUDiGetLinkNum() == WUD_MAX_CHANNELS - 1 ? 10 - 2 : 5 - 2;
+    }
+
+    ClearDiscoverResult();
+    BTA_DmSearch(&dm_inq, 0, &WUDSearchCallback);
+
+    return WUD_STATE_SYNC_WAIT_FOR_SEARCH_RESULT;
+}
+
+static u8 WUDiWaitForSearchResult(void) {
+    if (WUDiGetLinkNum() == WUD_MAX_CHANNELS && WUDiGetConnNumber() == WUD_MAX_CHANNELS) {
+        DEBUGPrint("Cancel searching because 4 connections exist.\n");
+        BTA_DmSearchCancel();
+
+        return WUD_STATE_SYNC_CANCEL_SEARCH;
+    }
+
+    return WUD_STATE_SYNC_WAIT_FOR_SEARCH_RESULT;
+}
+
+static u8 WUDiNextStepBySearchResult() {
+    u8 next = 1;
+
+    if (_discNumResps) {
+        if (_normalTarget == 0) {
+            if (!memcmp(_discResp.devName, "Nintendo RVL-CNT", 16)
+
+            ) {
+                next = 5;
             }
         }
+
+        if (_discRssi < _wcb.syncRssi) {
+            next = 1;
+        }
     }
-    OSCancelAlarm(base + 0x710);
-    if (_abortSync == 0) {
-        level = OSDisableInterrupts();
-        base[0x6eb] = 0;
-        base[0x6ea] = 1;
-        OSRestoreInterrupts(level);
-        BTA_DmSetVisibility(0, 1);
-        if (base[0x6e9] == 0)
-            (*(void (**)(int, int))(base + 4))(1, base[0x6e6]);
-        else
-            (*(void (**)(int, int))(base + 0))(1, base[0x6e6]);
-        WUD_DEBUGPrint(lbl_804D0A9C);
+
+    if (_wcb.syncType == 0 && next == 1) {
+        next = 24;
+
+        _wcb.incomeCnt = (s16)((WUDiGetLinkNum() == 4 - 1) ? 200 : 100);
+
+        WUDSetVisibility(FALSE, TRUE);
     }
+    return next;
+}
+
+static u8 WUDiCheckDeviceDataBase(void) {
+    WUDDevInfo* pInfo;
+    WUDSyncState nextState = WUD_STATE_SYNC_PREPARE_FOR_UNKNOWN_DEVICE;
+
+    pInfo = WUDiGetDevInfo(_discResp.devAddr);
+
+    if (pInfo != NULL) {
+        memcpy(&_work, pInfo, sizeof(WUDDevInfo));
+        nextState = WUD_STATE_SYNC_PREPARE_FOR_EXISTED_DEVICE;
+    }
+
+    return nextState;
+}
+
+static u8 WUDiExistedDevice(void) {
+    WUDDevInfo* pWork = &_work;
+
+    pWork->status = 1;
+
+    switch (pWork->sync_type) {
+    case 0:
+    case 2:
+    case 4:
+    case 5: {
+        if (_wcb.syncType == WUD_SYNC_TYPE_STANDARD) {
+            WUDiMoveBottomStdDevInfoPtr(pWork);
+            WUDiRemoveDevice(pWork->devAddr);
+            return WUD_STATE_SYNC_PREPARE_FOR_UNKNOWN_DEVICE;
+        } else {
+            pWork->sync_type = 4;
+        }
+
+        break;
+    }
+
+    case 1:
+    case 3: {
+        WUDiMoveBottomSmpDevInfoPtr(pWork);
+        WUDiRemoveDevice(_wcb.smpListTail->devInfo->devAddr);
+        return WUD_STATE_SYNC_PREPARE_FOR_UNKNOWN_DEVICE;
+    }
+    }
+
+    return WUD_STATE_SYNC_TRY_CONNECT;
+}
+
+static u8 WUDiUnknownDevice(void) {
+    WUDDevInfo* pWork = &_work;
+
+    pWork->status = 1;
+    pWork->sync_type = _wcb.syncType == WUD_SYNC_TYPE_STANDARD ? 0 : 1;
+
+    WUD_BDCPY(pWork->devAddr, _discResp.devAddr);
+    memcpy(pWork->conf.devName, _discResp.devName, sizeof(_discResp.devName));
+    memset(pWork->linkKey, 0, LINK_KEY_LEN);
+
+    return WUD_STATE_SYNC_TRY_CONNECT;
+}
+
+static u8 WUDiTryConnecting(void) {
+    WUDSyncState nextState = WUD_STATE_SYNC_ERROR;
+
+    if (WUD_DEV_NAME_IS_CNT(_discResp.devName)) {
+        _work.status = 2;
+        BTA_HhOpen(_work.devAddr, BTA_HH_PROTO_RPT_MODE, BTA_SEC_AUTHENTICATE);
+        nextState = WUD_STATE_SYNC_6;
+    }
+
+    return nextState;
+}
+
+static int WUDiSetPinCode(BD_ADDR addr) {
+    BD_ADDR pin;
+    BD_ADDR_PTR pAddr;
+
+    pAddr = _wcb.syncType == WUD_SYNC_TYPE_STANDARD ? _wcb.hostAddr : addr;
+
+    if (_work.sync_type == 4) {
+        WUDiRemoveDevice(_work.devAddr);
+        btm_remove_acl(_work.devAddr);
+    }
+
+    _work.UNK_0x5A = 1;
+
+    ReverseAddr(pin, pAddr);
+    BTA_DmPinReply(addr, TRUE, BD_ADDR_LEN, pin);
+
     return 0;
 }
-#pragma pop
-extern unsigned char __WUDHandlerStack[];
-extern void SyncHandler(void);
-int SyncHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, SyncHandler, __WUDHandlerStack + 0x1000);
+
+static BOOL WUDiIsFinishLinkKeyCmd(void) {
+    return _wcb.linkKeyState == WUD_STATE_LINK_KEY_START ? TRUE : FALSE;
 }
 
-int WUDiTerminateDevice(void)
-{
-  int i;
-  unsigned char *p;
-  unsigned char *base = _wcb;
-  p = base + 0xe4;
-  i = 0;
-  for (; i < 10; i++, p += 0x60)
-  {
-    if (p[0x59] > 1)
-    {
-      btm_remove_acl(p + 0x40);
-    }
-  }
-
-  p = base + 0x4a4;
-  for (i = 0; i < 6; i++, p = p + 0x60)
-  {
-    if (p[0x59] > 1)
-    {
-      btm_remove_acl(p + 0x40);
-    }
-  }
-
-  return 3;
+static BOOL WUDiIsFinishScCmd(void) {
+    return SCCheckStatus() != SC_STATUS_BUSY ? TRUE : FALSE;
 }
 
-extern void WUDiRemoveDevice(void *);
-int WUDiDeleteDevice(void)
-{
-  int i;
-  int enabled;
-  unsigned char *p;
-  unsigned char *base;
-  unsigned char state;
-  base = _wcb;
-  enabled = OSDisableInterrupts();
-  state = base[0x6e5];
-  OSRestoreInterrupts(enabled);
-  if (state)
-  {
-    return 3;
-  }
+static u8 WUDiSaveDeviceToNand(void) {
+    WUDSyncState nextState = WUD_STATE_SYNC_COMPLETE;
+    u8 i;
+    WUDDevInfoList* pIt;
 
-  p = base + 0xe4;
-  for (i = 0; i < 10; i++, p += 0x60)
-  {
-    if (p[0x59] == 1)
-    {
-      WUDiRemoveDevice(p + 0x40);
-    }
-  }
-
-  p = base + 0x4a4;
-  for (i = 0; i < 6; i++, p = p + 0x60)
-  {
-    if (p[0x59] == 1)
-    {
-      WUDiRemoveDevice(p + 0x40);
-    }
-  }
-
-  return 5;
-}
-
-#pragma global_optimizer off
-void DeleteAllHandler_80425478(void)
-{
-  unsigned char *p = _wcb;
-  unsigned char *q = _wcb;
-  int level;
-  unsigned char vis;
-  int ret;
-  q[0xc] = 0;
-  switch (q[0xd]) {
-  case 0:
-    BTA_DmSetVisibility(0, 0);
-    q[0xd] = 2;
-    break;
-  case 2:
-    break;
-  case 1:
-    q[0xd] = WUDiTerminateDevice();
-    break;
-  case 3:
-    q[0xd] = WUDiDeleteDevice();
-    break;
-  case 4:
-    if (SCCheckStatus() != 1u) {
-      memset(p + 0x750, 0, 0x461);
-      memset(p + 0x1d60, 0, 0x205);
-      ret = SCSetBtDeviceInfoArray(p + 0x750);
-      ret |= SCSetBtCmpDevInfoArray(p + 0x1d60);
-      if (ret != 0) {
-        q[0xd] = 6;
-        SCFlushAsync(DeleteFlushCallback);
-      } else {
-        q[0xd] = 8;
-      }
-    }
-    break;
-  case 5:
-    level = OSDisableInterrupts();
-    vis = q[0x6ea];
-    OSRestoreInterrupts(level);
-    level = OSDisableInterrupts();
-    q[0x6eb] = 0;
-    q[0x6ea] = vis;
-    OSRestoreInterrupts(level);
-    BTA_DmSetVisibility(0, vis);
-    OSCancelAlarm(q + 0x710);
-    q[0xd] = 0;
-    if (*((void (**)(int))(q + 8)) != 0)
-      (*((void (**)(int))(q + 8)))(1);
-    q[0xd] = 0;
-    break;
-  case 8:
-    break;
-  }
-}
-#pragma global_optimizer reset
-
-extern void DeleteAllHandler_80425478(void);
-int DeleteAllHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, DeleteAllHandler_80425478, __WUDHandlerStack + 0x1000);
-}
-
-extern void WUDStoredLinkKeyCallback(void);
-extern void *WUDiGetDevInfo(void *key);
-int WUDiClearUnregisteredDevice(void)
-{
-    void *info;
-    unsigned char *dev;
-    int level;
-    unsigned char *wcb;
-    int i;
-
-    wcb = _wcb;
-    if (wcb[0xe] == 0) {
-        for (i = 0; i < 16; i++) {
-            level = OSDisableInterrupts();
-            if (i >= 0 && i < 10)
-                dev = wcb + i * 0x60 + 0xe4;
-            else
-                dev = ((unsigned char (*)[0x60])(wcb + 0x4a4))[i - 10];
-            OSRestoreInterrupts(level);
-            if (dev[0x59] != 0) {
-                if (dev[0x5c] == 1) {
-                    wcb[0xe] = 3;
-                    BTM_DeleteStoredLinkKey(dev + 0x40, (int)WUDStoredLinkKeyCallback);
-                    dev[0x5c] = 0;
-                    return 2;
-                }
-                if (dev[0x5c] != 3) {
-                    info = WUDiGetDevInfo(dev + 0x40);
-                    if (info != 0) {
-                        level = OSDisableInterrupts();
-                        memset(info, 0, 0x60);
-                        OSRestoreInterrupts(level);
-                    }
-                }
-            }
-        }
-        return 3;
-    }
-    return 2;
-}
-
-extern unsigned char _wcb[];
-extern char lbl_804D08E8[];
-extern void WUD_DEBUGPrint(const char *, ...);
-extern void OSCancelAlarm(void *);
-extern int BTM_ReadLocalVersion(unsigned short *);
-extern void WUDiInitSub(void);
-extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
-extern void BTM_ReadStoredLinkKey(void *, void *);
-extern void WUDStoredLinkKeyCallback(void);
-extern int WUDiClearUnregisteredDevice(void);
-extern void remove_patch_cb(void);
-extern unsigned char patch_binary[];
-extern void *addr_80558414;
-extern int size_8055841C;
-extern void EnableStackHandler(void);
-int EnableStackHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, EnableStackHandler, __WUDHandlerStack + 0x1000);
-}
-
-extern long long __OSGetSystemTime(void);
-extern long long __OSStartTime;
-extern void InitCore(void);
-static inline int WUDiZero16(void *a, void *b)
-{
-    unsigned int *w = (unsigned int *)a;
-    unsigned short *s = (unsigned short *)b;
-    int i;
-
-    for (i = 0; i < 16; i++) {
-        w[i] = 0;
-        s[i] = 0;
-    }
-    return i;
-}
-extern void WUDiGetRegisteredDevice(void);
-extern void WUDSecurityCallback(unsigned char, unsigned char *);
-void InitHandler(void)
-{
-    int state;
-    unsigned char *p = _wcb;
-    switch (p[0x10]) {
-    case 1:
-        state = 1;
-        if ((int)(500 - ((unsigned)__OSGetSystemTime() - (unsigned)__OSStartTime) /
-            ((*(volatile unsigned *)0x800000f8 >> 2) / 1000)) < 0 && SCCheckStatus() != 1U) {
-            InitCore();
-            state = 2;
-        }
-        p[0x10] = state;
-        break;
-    case 2:
-        WUDiGetRegisteredDevice();
-        break;
-    case 4:
-        OSCancelAlarm(p + 0x710);
-        p[0x708] = 1;
-        BTA_EnableBluetooth((int)WUDSecurityCallback);
-        p[0x10] = 5;
-        break;
-    }
-}
-
-extern void InitHandler(void);
-int InitHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, InitHandler, __WUDHandlerStack + 0x1000);
-}
-
-extern unsigned int _readNand;
-extern int SCSetBtCmpDevInfoArray(void *);
-extern unsigned int _readNand_80558408;
-void ShutdownHandler(void)
-{
-    unsigned char *p = _wcb;
-    int flag;
-    switch (p[0x11]) {
-    case 1:
-        p = _wcb;
-        flag = _readNand_80558408;
-        if (SCCheckStatus() == 1u)
-            break;
-        flag &= SCSetBtDeviceInfoArray(p + 0x750);
-        flag &= SCSetBtCmpDevInfoArray(p + 0x1d60);
-        if (flag) {
-            p[0x11] = 2;
-            SCFlushAsync(ShutFlushCallback);
-        } else {
-            p[0x11] = 3;
-        }
-        break;
-    case 3:
-        OSCancelAlarm(p + 0x710);
-        BTA_DisableBluetooth();
-        break;
-    }
-}
-
-extern void ShutdownHandler(void);
-int ShutdownHandler0(void *arg0, void *arg1) {
-    return OSSwitchFiberEx(arg0, arg1, 0, 0, ShutdownHandler, __WUDHandlerStack + 0x1000);
-}
-
-#pragma global_optimizer off
-#pragma inline off
-void InitCore(void)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D0CA4[];
-    extern void WUD_DEBUGPrint(const char *, ...);
-    extern int OSDisableInterrupts(void);
-    extern int OSRestoreInterrupts(int level);
-    extern void *memset(void *, int, unsigned long);
-    unsigned char *base = _wcb;
-    unsigned char *p;
-    int level;
-    int i;
-
-    WUD_DEBUGPrint(lbl_804D0CA4);
-
-    WUDiZero16(base + 0xd20, base + 0x1f68);
-    WUDiZero16(base + 0x1f88, base + 0x1f88);
-
-    *(void **)(base + 0x18) = base + 0x58;
-    *(void **)(base + 0x14) = base + 0x1c;
-
-    p = base + 0x1c;
-    for (i = 0; i < 8; i++, p += 0x18) {
-        *(void **)(p + 0) = base + (5 - i) * 0x60 + 0x4a4;
-        *(void **)(p + 4) = (i == 0) ? 0 : base + (i - 1) * 0xc + 0x1c;
-        *(void **)(p + 8) = (i == 5) ? 0 : base + (i + 1) * 0xc + 0x1c;
+    if (!WUDiIsFinishScCmd()) {
+        return WUD_STATE_SYNC_STORED_DEV_INFO_TO_NAND;
     }
 
-    *(void **)(base + 0x64) = base + 0x6c;
-    *(void **)(base + 0x68) = base + 0xd8;
+    memset(&_scArray.info, 0, sizeof(SCBtDeviceInfo) * WUD_MAX_DEV_ENTRY_FOR_STD);
 
-    p = base + 0x6c;
-    for (i = 0; i < 10; i++, p += 0x18) {
-        *(void **)(p + 0) = base + 0xe4 + i * 0x60;
-        *(void **)(p + 4) = (i == 0) ? 0 : base + (i - 1) * 0xc + 0x6c;
-        *(void **)(p + 8) = (i == 9) ? 0 : base + (i + 1) * 0xc + 0x6c;
+    _scArray.num = WUDiGetDevNumber();
+
+    for (pIt = _wcb.stdListHead, i = 0; pIt != NULL; i++, pIt = pIt->next) {
+        WUD_BDCPY(_scArray.info[i].bd_addr, pIt->devInfo->devAddr);
+
+        memcpy(&_scArray.info[i].bd_name, &pIt->devInfo->conf, sizeof(SCDevInfo));
     }
 
-    base[0xc] = 0;
-    base[0xd] = 0;
-    base[0xe] = 0;
-    base[0xf] = 0;
-    base[0x10] = 0;
-    base[0x11] = 0;
-    base[0x6e7] = 0;
-    base[0x6e8] = 1;
-    base[0x6e9] = 0;
-    base[0x6ea] = 0;
-    base[0x6eb] = 0;
-    base[0x708] = 0;
-    base[0x70a] = 0;
-    base[0x70b] = 0xbf;
+    DEBUGPrint("%d devices is stored into SC.\n", i);
 
-    memset(base + 0x702, 0, 6);
-    memset(base + 0x6fc, 0, 6);
-
-    *(unsigned short *)(base + 0x744) = 0;
-    *(unsigned short *)(base + 0x746) = 0xa;
-
-    level = OSDisableInterrupts();
-    memset(base + 0xe4, 0, 0x3c0);
-    memset(base + 0x4a4, 0, 0x240);
-    base[0x12] = 0;
-    base[0x13] = 0;
-    base[0x6e4] = 0;
-    base[0x6e5] = 0;
-    base[0x6e6] = 0;
-    OSRestoreInterrupts(level);
-}
-#pragma inline reset
-#pragma global_optimizer reset
-int WUDInit(void)
-{
-    unsigned char *base;
-
-    if (_initialized_80558400) {
-        return 0;
-    }
-    WUD_DEBUGPrint("BTA_Init() is started\n");
-    BTA_Init();
-    bta_sys_set_trace_level(__bte_trace_level_80558404);
-    L2CA_SetTraceLevel(__bte_trace_level_80558404);
-    SDP_SetTraceLevel(__bte_trace_level_80558404);
-    WUD_DEBUGPrint("BTA_Init() is done\n");
-    base = _wcb;
-    *(unsigned int *)(base + 0x0) = 0;
-    *(unsigned int *)(base + 0x4) = 0;
-    *(unsigned int *)(base + 0x8) = 0;
-    *(unsigned int *)(base + 0x6f0) = 0;
-    *(unsigned int *)(base + 0x6ec) = 0;
-    base[0x10] = 1;
-    SCInit();
-    OSCreateAlarm(base + 0x710);
-    OSSetPeriodicAlarm(base + 0x710, OSGetTime(), (*(volatile unsigned int *)0x800000f8 >> 2) / 1000 * 10, InitHandler0);
-    _initialized_80558400 = 1;
-    return 1;
-}
-
-void WUDRegisterAllocator(int a, int b) {
-    int enabled = OSDisableInterrupts();
-    unsigned char *base = _wcb;
-    *(int *)(base + 0x6f4) = a;
-    *(int *)(base + 0x6f8) = b;
-    OSRestoreInterrupts(enabled);
-}
-
-#pragma dont_inline on
-void WUDGetAllocatedMemSize(void)
-{
-    __ntd_get_allocated_mem_size();
-}
-#pragma dont_inline reset
-
-extern const char lbl_804D0CDC[];
-void WUDShutdown(int saveNand)
-{
-    unsigned char *base = _wcb;
-    unsigned char *p;
-    int level;
-    int level2;
-    int i;
-    int count;
-    unsigned char *node;
-    unsigned char *end;
-
-    WUD_DEBUGPrint(lbl_804D0CDC);
-    level = OSDisableInterrupts();
-    level2 = OSDisableInterrupts();
-    if (base[0xc] == 0 && base[0xd] == 0 && base[0xf] == 4 && base[0x10] == 5) {
-        OSRestoreInterrupts(level2);
-        i = 0;
+    if (!SCSetBtDeviceInfoArray(&_scArray)) {
+        nextState = WUD_STATE_SYNC_STORED_DEV_INFO_TO_NAND;
     } else {
-        OSRestoreInterrupts(level2);
-        i = 1;
+        nextState = WUD_STATE_SYNC_SC_FLUSH;
     }
-    if (i) {
-        OSCancelAlarm(base + 0x710);
-        memset(base + 0x750, 0, 0x2bc);
-        p = base + 0x750;
-        count = 0;
-        node = *(unsigned char **)(base + 0x64);
-        end = p;
-        p = end + 1;
-        end = end + 7;
-        while (node != 0) {
-            memcpy(p, *(unsigned char **)node + 0x40, 6);
-            memcpy(end, *(unsigned char **)node, 0x40);
-            node = *(unsigned char **)(node + 8);
-            p += 0x46;
-            end += 0x46;
-        }
-        base[0x750] = base[0x12];
-        memset(base + 0x1d60, 0, 0x204);
-        if (saveNand != 0) {
-            node = *(unsigned char **)(base + 0x14);
-            end = base + 0x1d60;
-            p = end + 1;
-            end = end + 7;
-            count = (int)(end + 0x40);
-            while (node != 0) {
-                memcpy(p, *(unsigned char **)node + 0x40, 6);
-                memcpy(end, *(unsigned char **)node, 0x40);
-                memcpy((unsigned char *)count, *(unsigned char **)node + 0x46, 0x10);
-                node = *(unsigned char **)(node + 8);
-                p += 0x56;
-                end += 0x56;
-                count += 0x56;
+
+    return nextState;
+}
+
+static void WUDiSaveFlush(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    p->syncState = WUD_STATE_SYNC_13;
+    OSRestoreInterrupts(enabled);
+
+    SCFlushAsync(SyncFlushCallback);
+}
+
+static u8 WUDiVirginSimpleSync(void) {
+    WUDDevInfo* pInfo;
+
+    if (WUDiGetDevSmpNumber() == WUD_MAX_DEV_ENTRY_FOR_SMP) {
+        pInfo = WUDiGetRemoveSmpDevice();
+        WUDiRemoveDevice(pInfo->devAddr);
+    }
+
+    pInfo = WUDiGetNewDevInfo();
+    if (pInfo == NULL) {
+        return WUD_STATE_SYNC_ERROR;
+    }
+    if (pInfo->status != 0) {
+        return WUD_STATE_SYNC_ERROR;
+    }
+    memcpy(pInfo, &_work, sizeof(WUDDevInfo));
+
+    WUDiRegisterDevice(pInfo->devAddr);
+    WUDiMoveTopSmpDevInfoPtr(pInfo);
+
+    _dev_handle_to_bda[pInfo->devHandle] = pInfo->devAddr;
+
+    return WUD_STATE_SYNC_COMPLETE;
+}
+
+static u8 WUDiVirginStandardSync(void) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+
+    if (WUDiGetDevNumber() == WUD_MAX_DEV_ENTRY_FOR_STD) {
+        pInfo = WUDiGetRemoveStdDevice();
+        WUDiRemoveDevice(pInfo->devAddr);
+    }
+
+    pInfo = WUDiGetNewDevInfo();
+    if (pInfo == NULL) {
+        return WUD_STATE_SYNC_ERROR;
+    }
+    if (pInfo->status != 0) {
+        return WUD_STATE_SYNC_ERROR;
+    }
+    memcpy(pInfo, &_work, sizeof(WUDDevInfo));
+
+    WUDiRegisterDevice(pInfo->devAddr);
+    WUDiMoveTopStdDevInfoPtr(pInfo);
+
+    _dev_handle_to_bda[pInfo->devHandle] = pInfo->devAddr;
+
+    return WUD_STATE_SYNC_STORED_LINK_KEY_TO_EEPROM;
+}
+
+static u8 WUDiChangeSimpleToStandard(void) {
+    WUDiMoveBottomSmpDevInfoPtr(&_work);
+    WUDiRemoveDevice(_wcb.smpListTail->devInfo->devAddr);
+    return WUDiVirginStandardSync();
+}
+
+static u8 WUDiRegisterSyncDevice(void) {
+    WUDSyncState nextState;
+
+    switch (_work.sync_type) {
+    case 1: {
+        nextState = WUD_STATE_SYNC_VIRGIN_SIMPLE;
+        break;
+    }
+
+    case 0: {
+        nextState = WUD_STATE_SYNC_VIRGIN_STANDARD;
+        break;
+    }
+
+    case 5: {
+        nextState = WUD_STATE_SYNC_CHANGE_SIMPLE_TO_STANDARD;
+        break;
+    }
+
+    case 3: {
+        nextState = WUD_STATE_SYNC_COMPLETE;
+        break;
+    }
+
+    case 4: {
+        nextState = WUD_STATE_SYNC_STORED_LINK_KEY_TO_EEPROM;
+        break;
+    }
+
+    case 2: {
+        nextState = WUD_STATE_SYNC_STORED_LINK_KEY_TO_EEPROM;
+        break;
+    }
+
+    default: {
+        // UB
+        break;
+    }
+    }
+
+    return nextState;
+}
+
+static u8 WUDiStoredLinkKey(void) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+
+    if (!WUDiIsFinishLinkKeyCmd()) {
+        return WUD_STATE_SYNC_STORED_LINK_KEY_TO_EEPROM;
+    }
+
+    pInfo = WUDiGetDevInfo(_work.devAddr);
+
+    // clang-format off
+    DEBUGPrint("write stored link key\n");
+
+    DEBUGPrint("addr : %02x:%02x:%02x:%02x:%02x:%02x\n",
+               pInfo->devAddr[0], pInfo->devAddr[1], pInfo->devAddr[2],
+               pInfo->devAddr[3], pInfo->devAddr[4], pInfo->devAddr[5]);
+
+    DEBUGPrint("key  : %02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x\n",
+               pInfo->linkKey[0],  pInfo->linkKey[1],  pInfo->linkKey[2],  pInfo->linkKey[3],
+               pInfo->linkKey[4],  pInfo->linkKey[5],  pInfo->linkKey[6],  pInfo->linkKey[7],
+               pInfo->linkKey[8],  pInfo->linkKey[9],  pInfo->linkKey[10], pInfo->linkKey[11],
+               pInfo->linkKey[12], pInfo->linkKey[13], pInfo->linkKey[14], pInfo->linkKey[15]);
+    // clang-format on
+
+    p->linkKeyState = WUD_STATE_LINK_KEY_WRITING;
+
+    BTM_WriteStoredLinkKey(1, &pInfo->devAddr, &pInfo->linkKey, WUDStoredLinkKeyCallback);
+
+    return WUD_STATE_SYNC_WAIT_FOR_STORING;
+}
+
+static u8 WUDiWaitFinishStoring(void) {
+    return WUDiIsFinishLinkKeyCmd() ? WUD_STATE_SYNC_STORED_DEV_INFO_TO_NAND : WUD_STATE_SYNC_WAIT_FOR_STORING;
+}
+
+static u8 WUDiWaitFinishReading(void) {
+    WUDSyncState nextState = WUD_STATE_SYNC_WAIT_FOR_READING;
+
+    if (WUDiIsFinishLinkKeyCmd()) {
+        nextState = WUD_STATE_SYNC_VIRGIN_STANDARD;
+        WUDiRemoveDevice(_wcb.pairAddr);
+    }
+
+    return nextState;
+}
+
+static u8 WUDiSyncComplete(void) {
+    _wcb.syncedNum++;
+
+    memset(&_work, 0, sizeof(WUDDevInfo));
+
+    return _wcb.syncType == WUD_SYNC_TYPE_STANDARD ? WUD_STATE_SYNC_DONE : WUD_STATE_SYNC_PREPARE_SEARCH;
+}
+
+static u8 WUDiSyncError(void) {
+    memset(&_work, 0, sizeof(WUDDevInfo));
+
+    return _wcb.syncType == WUD_SYNC_TYPE_STANDARD ? WUD_STATE_SYNC_DONE : WUD_STATE_SYNC_PREPARE_SEARCH;
+}
+
+static u8 WUDiSyncDone(void) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    int i;
+    WUDSyncDeviceCallback pSyncCallback;
+
+    if (p->syncSkipChecks) {
+        for (i = 0; i < WUD_MAX_DEV_ENTRY; i++) {
+            pInfo = WUDiGetDevInfoIndex(i);
+
+            if (pInfo->status == 8) {
+                WUDSetSniffMode(pInfo->devAddr, 8);
+                return WUD_STATE_SYNC_DONE;
             }
-            base[0x1d60] = base[0x13];
-        } else {
-            base[0x1d60] = 0;
         }
-        base[0x11] = 1;
-        OSCreateAlarm(base + 0x710);
-        OSSetPeriodicAlarm(base + 0x710, OSGetTime(), (*(volatile unsigned int *)0x800000f8 >> 2) / 1000 * 10, ShutdownHandler0);
-        base[0x708] = 4;
     }
-    OSRestoreInterrupts(level);
+
+    OSCancelAlarm(&p->alarm);
+
+    if (!_abortSync) {
+        WUDSetVisibility(FALSE, TRUE);
+    }
+
+    pSyncCallback = p->syncType == WUD_SYNC_TYPE_STANDARD ? p->syncStdCB : p->syncSmpCB;
+
+    if (pSyncCallback != NULL) {
+        pSyncCallback(WUD_RESULT_SYNC_DONE, p->syncedNum);
+    }
+
+    DEBUGPrint("Pairing Done\n");
+    return WUD_STATE_SYNC_START;
 }
 
-extern char lbl_804CE37C[], lbl_804CE498[], lbl_804CE4C8[], lbl_804CE4F0[];
-int WUDGetStatus(void)
-{
-    int level = OSDisableInterrupts();
-    unsigned char result = _wcb[0x708];
-    OSRestoreInterrupts(level);
-    return (signed char)result;
+static void SyncHandler(void) {
+    WUDCB* p = &_wcb;
+
+    switch (p->syncState) {
+    case WUD_STATE_SYNC_PREPARE_SEARCH: {
+        p->syncState = WUDiIsSyncDisabled();
+        break;
+    }
+
+    case WUD_STATE_SYNC_WAIT_FOR_START_SEARCH: {
+        p->syncState = WUDiDelaySearch();
+        break;
+    }
+
+    case WUD_STATE_SYNC_START_SEARCH: {
+        p->syncState = WUDiStartSearch();
+        break;
+    }
+
+    case WUD_STATE_SYNC_CHECK_SEARCH_RESULT: {
+        p->syncState = WUDiNextStepBySearchResult();
+        break;
+    }
+
+    case WUD_STATE_SYNC_IS_EXISTED_DEVICE: {
+        p->syncState = WUDiCheckDeviceDataBase();
+        break;
+    }
+
+    case WUD_STATE_SYNC_PREPARE_FOR_EXISTED_DEVICE: {
+        p->syncState = WUDiExistedDevice();
+        break;
+    }
+
+    case WUD_STATE_SYNC_PREPARE_FOR_UNKNOWN_DEVICE: {
+        p->syncState = WUDiUnknownDevice();
+        break;
+    }
+
+    case WUD_STATE_SYNC_TRY_CONNECT: {
+        p->syncState = WUDiTryConnecting();
+        break;
+    }
+
+    case WUD_STATE_SYNC_REGISTER_DEVICE: {
+        p->syncState = WUDiRegisterSyncDevice();
+        break;
+    }
+
+    case WUD_STATE_SYNC_VIRGIN_SIMPLE: {
+        p->syncState = WUDiVirginSimpleSync();
+        break;
+    }
+
+    case WUD_STATE_SYNC_VIRGIN_STANDARD: {
+        p->syncState = WUDiVirginStandardSync();
+        break;
+    }
+
+    case WUD_STATE_SYNC_CHANGE_SIMPLE_TO_STANDARD: {
+        p->syncState = WUDiChangeSimpleToStandard();
+        break;
+    }
+
+    case WUD_STATE_SYNC_STORED_LINK_KEY_TO_EEPROM: {
+        p->syncState = WUDiStoredLinkKey();
+        break;
+    }
+
+    case WUD_STATE_SYNC_WAIT_FOR_STORING: {
+        p->syncState = WUDiWaitFinishStoring();
+        break;
+    }
+
+    case WUD_STATE_SYNC_STORED_DEV_INFO_TO_NAND: {
+        p->syncState = WUDiSaveDeviceToNand();
+        break;
+    }
+
+    case WUD_STATE_SYNC_SC_FLUSH: {
+        WUDiSaveFlush();
+        break;
+    }
+
+    case WUD_STATE_SYNC_WAIT_FOR_READING: {
+        p->syncState = WUDiWaitFinishReading();
+        break;
+    }
+
+    case WUD_STATE_SYNC_COMPLETE: {
+        p->syncState = WUDiSyncComplete();
+        break;
+    }
+
+    case WUD_STATE_SYNC_ERROR: {
+        p->syncState = WUDiSyncError();
+        break;
+    }
+
+    case WUD_STATE_SYNC_DONE: {
+        p->syncState = WUDiSyncDone();
+        break;
+    }
+
+    case WUD_STATE_SYNC_WAIT_FOR_SEARCH_RESULT: {
+        p->syncState = WUDiWaitForSearchResult();
+        break;
+    }
+
+    case WUD_STATE_SYNC_WAIT_FOR_INCOMING: {
+        p->syncState = WUDiWaitForIncomingConnection();
+        break;
+    }
+
+    case WUD_STATE_SYNC_6:
+    case WUD_STATE_SYNC_13:
+    case WUD_STATE_SYNC_CANCEL_SEARCH: {
+        break;
+    }
+
+    case WUD_STATE_SYNC_11:
+    case WUD_STATE_SYNC_12:
+    default: {
+        DEBUGPrint("WARNING: Illigal status\n");
+        break;
+    }
+    }
 }
 
-unsigned char WUDGetBufferStatus(void) {
-    int enabled = OSDisableInterrupts();
-    unsigned char *base = _wcb;
-    unsigned short first = *(unsigned short *)(base + 0x744);
-    unsigned short last = *(unsigned short *)(base + 0x746);
-    unsigned char count = last - first;
-    OSRestoreInterrupts(enabled);
-    return count;
+static void SyncHandler0(OSAlarm* pAlarm, OSContext* pContext) {
+    OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, (u32)SyncHandler, (u32)__WUDHandlerStack + sizeof(__WUDHandlerStack));
 }
 
-#pragma global_optimizer off
-void WUDSetSniffMode(int channel, int size)
-{
-    unsigned char *base = _wcb;
-    struct {
-        unsigned short min;
-        unsigned short max;
-        unsigned short latency;
-        unsigned short timeout;
-        unsigned char mode;
-    } params;
-    if (size > 0)
-        params.mode = 2;
-    else
-        params.mode = 0;
-    params.min = size;
-    params.max = size;
-    params.latency = 1;
-    params.timeout = 0;
-    BTM_SetPowerMode(base[0x70a], channel, &params);
-}
-#pragma global_optimizer reset
-int WUDSetSyncSimpleCallback(int value)
-{
-    extern const char lbl_804D0CEC[];
-    int enabled;
-    int previous;
-    WUD_DEBUGPrint(lbl_804D0CEC);
-    enabled = OSDisableInterrupts();
-    previous = *(int *)(_wcb + 4);
-    *(int *)(_wcb + 4) = value;
-    OSRestoreInterrupts(enabled);
-    return previous;
+static WUDDeleteState WUDiDisallowIncoming(void) {
+    BTA_DmSetVisibility(FALSE, FALSE);
+    return WUD_STATE_DELETE_DISCONNECT_ALL;
 }
 
-extern unsigned char _normalTarget_80558420[];
-#pragma global_optimizer off
-void StartSyncDevice(int a, int b, int c, int d)
-{
-    unsigned char *base = _wcb;
-    int enabled;
-    int result = 0;
-    unsigned int state;
-    int t0, t1;
-    enabled = OSDisableInterrupts();
-    state = (signed char)base[0x708];
-    OSRestoreInterrupts(enabled);
-    if (state == 3) {
-        enabled = OSDisableInterrupts();
-        if (base[0xc] == 0 && base[0xd] == 0 && base[0xf] == 4 && base[0x10] == 5) {
-            OSRestoreInterrupts(enabled);
-            t0 = 0;
-        } else {
-            OSRestoreInterrupts(enabled);
-            t0 = 1;
+static WUDDeleteState WUDiTerminateDevice(void) {
+    int i;
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+        pInfo = &p->stdDevs[i];
+
+        if (pInfo->status > 1) {
+            btm_remove_acl(pInfo->devAddr);
         }
-        if (t0 == 0) {
-            enabled = OSDisableInterrupts();
-            _normalTarget_80558420[0] = c;
-            base[0xc] = 1;
-            base[0x6e8] = b;
-            base[0x6e9] = a;
-            t1 = d;
-            t1 = (-t1) | t1;
-            base[0x6e7] = (unsigned int)t1 >> 31;
-            base[0x6e6] = 0;
-            *(unsigned short *)(base + 0x748) = 0x32;
-            *(unsigned short *)(base + 0x74a) = 0xc8;
-            OSCreateAlarm(base + 0x710);
-            OSSetPeriodicAlarm(base + 0x710, OSGetTime(), (*(volatile unsigned int *)0x800000f8 >> 2) / 1000 * 20, SyncHandler0);
-            OSRestoreInterrupts(enabled);
-            result = 1;
+    }
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+        pInfo = &p->smpDevs[i];
+
+        if (pInfo->status > 1) {
+            btm_remove_acl(pInfo->devAddr);
         }
+    }
+
+    return WUD_STATE_DELETE_CLEANUP_DATABASE;
+}
+
+static WUDDeleteState WUDiDeleteDevice(void) {
+    int i;
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+
+    if (WUDiGetLinkNum() > 0) {
+        return WUD_STATE_DELETE_CLEANUP_DATABASE;
+    }
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+        pInfo = &p->stdDevs[i];
+
+        if (pInfo->status == 1) {
+            WUDiRemoveDevice(pInfo->devAddr);
+        }
+    }
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+        pInfo = &p->smpDevs[i];
+
+        if (pInfo->status == 1) {
+            WUDiRemoveDevice(pInfo->devAddr);
+        }
+    }
+
+    return WUD_STATE_DELETE_CLEANUP_SETTING;
+}
+
+static void WUDiCleanUp() {
+    WUDCB* p_wcb = &_wcb;
+
+    BOOL result = FALSE;
+
+    if (SCCheckStatus() == SC_STATUS_BUSY) {
+        return;
+    }
+
+    memset(&_scArray, 0, sizeof(_scArray));
+    memset(&_spArray, 0, sizeof(_spArray));
+
+    result |= SCSetBtDeviceInfoArray(&_scArray);
+    result |= SCSetBtCmpDevInfoArray(&_spArray);
+
+    if (result) {
+        p_wcb->deleteState = 6;
+        SCFlushAsync(DeleteFlushCallback);
+    } else {
+        p_wcb->deleteState = 8;
     }
     return;
 }
-#pragma sdata_threshold 8
-extern char lbl_804D0D3C[];
-extern char lbl_804D09D4[];
-extern char lbl_804D09E4[];
-extern char lbl_804D0A08[];
-extern void StartSyncDevice(int, int, int, int);
-void WUDStartFastSyncSimple(void)
-{
-    WUD_DEBUGPrint(lbl_804D0D3C);
-    StartSyncDevice(1, -1, 0, 1);
-}
 
-extern const char lbl_804D0D70[];
-extern int _abortSync;
-extern void BTA_DmSearchCancel(void);
-#pragma global_optimizer off
-int WUDCancelSyncDevice(void)
-{
-    int enabled;
-    int result;
-    unsigned char *base;
-    WUD_DEBUGPrint(lbl_804D0D70);
-    _abortSync = 1;
-    base = _wcb;
-    result = 0;
-    enabled = OSDisableInterrupts();
-    if ((int)base[0x708] == 3) {
-        if ((signed char)base[0x6e8] != 0) {
-            if (base[0xc] == 3)
-                BTA_DmSearchCancel();
-            base[0x6e8] = 0;
-        }
-        result = 1;
+static WUDDeleteState WUDiDeleteAllComplete(void) {
+    WUDCB* p = &_wcb;
+
+    WUDSetVisibility(FALSE, WUDGetConnectable());
+
+    OSCancelAlarm(&p->alarm);
+    p->deleteState = WUD_STATE_DELETE_START;
+
+    if (p->clearDevCB != NULL) {
+        p->clearDevCB(WUD_RESULT_DELETE_COMPLETE);
     }
-    OSRestoreInterrupts(enabled);
-    return result;
+
+    return WUD_STATE_DELETE_START;
 }
 
-#pragma global_optimizer off
-int WUDStopSyncSimple(void)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D0D88[];
-    extern void WUD_DEBUGPrint(const char *, ...);
-    int level;
-    int result;
-    unsigned char *p;
-    WUD_DEBUGPrint(lbl_804D0D88);
-    p = _wcb;
-    result = 0;
-    level = OSDisableInterrupts();
-    if ((int)p[0x708] == 3) {
-        if (*(signed char *)(p + 0x6e8)) {
-            if (p[0xc] == 3)
-                BTA_DmSearchCancel();
-            p[0x6e8] = 0;
-        }
-        result = 1;
+static void DeleteAllHandler(void) {
+    WUDCB* p = &_wcb;
+
+    p->syncState = WUD_STATE_SYNC_START;
+
+    switch (p->deleteState) {
+    case WUD_STATE_DELETE_DISALLOW_INCOMING: {
+        p->deleteState = WUDiDisallowIncoming();
+        break;
     }
-    OSRestoreInterrupts(level);
-    return result;
+
+    case WUD_STATE_DELETE_DISCONNECT_ALL: {
+        p->deleteState = WUDiTerminateDevice();
+        break;
+    }
+
+    case WUD_STATE_DELETE_CLEANUP_DATABASE: {
+        p->deleteState = WUDiDeleteDevice();
+        break;
+    }
+
+    case WUD_STATE_DELETE_CLEANUP_SETTING: {
+        WUDiCleanUp();
+        break;
+    }
+
+    case WUD_STATE_DELETE_DONE: {
+        p->deleteState = WUDiDeleteAllComplete();
+        break;
+    }
+
+    case WUD_STATE_DELETE_7: {
+        break;
+    }
+    }
 }
 
-extern char lbl_804D0DB8[];
-extern char lbl_804D0DD0[];
-extern unsigned char BTM_SetAfhChannels(unsigned char, unsigned char);
-#pragma optimization_level 4
-#pragma global_optimizer on
-int WUDSetDisableChannel(signed char channel)
-{
-    signed char state;
-    int result = 0;
-    unsigned char *wcb = _wcb;
-    int level;
-    int low, high;
-    unsigned char status;
+static void DeleteAllHandler0(OSAlarm* pAlarm, OSContext* pContext) {
+    OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, (u32)DeleteAllHandler, (u32)__WUDHandlerStack + sizeof(__WUDHandlerStack));
+}
 
-    WUD_DEBUGPrint(lbl_804D0DB8);
-    if (channel < 0 || channel > 13)
-        return 0;
-    level = OSDisableInterrupts();
-    state = (signed char)wcb[0x708];
-    OSRestoreInterrupts(level);
-    if ((unsigned int)state == 3) {
-        if (channel == 0) {
-            low = 255;
-            high = 255;
+static WUDStackState WUDiCheckRegisteredDeviceInfo(void) {
+    WUDCB* p = &_wcb;
+
+    // Set by BTA_HH_ENABLE_EVT
+    if (p->hhFlags == 1) {
+        p->linkKeyState = WUD_STATE_LINK_KEY_READING;
+        BTM_ReadStoredLinkKey(NULL, WUDStoredLinkKeyCallback);
+    }
+
+    return WUD_STATE_STACK_CHECK_DEVICE_INFO;
+}
+
+static WUDStackState WUDiClearUnregisteredDevice(void) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    int i;
+
+    if (p->linkKeyState == WUD_STATE_LINK_KEY_START) {
+        for (i = 0; i < WUD_MAX_DEV_ENTRY; i++) {
+            pInfo = WUDiGetDevInfoIndex(i);
+            if (pInfo->status == 0) {
+                continue;
+            }
+
+            if (pInfo->UNK_0x5C == 1) {
+                p->linkKeyState = WUD_STATE_LINK_KEY_DELETING;
+                BTM_DeleteStoredLinkKey(pInfo->devAddr, WUDStoredLinkKeyCallback);
+
+                pInfo->UNK_0x5C = 0;
+                return WUD_STATE_STACK_CHECK_DEVICE_INFO;
+            }
+
+            if (pInfo->UNK_0x5C != 3) {
+                WUDiRemoveDevInfo(pInfo->devAddr);
+            }
+        }
+
+        return WUD_STATE_STACK_DONE;
+    }
+
+    return WUD_STATE_STACK_CHECK_DEVICE_INFO;
+}
+
+static WUDStackState WUDiStackSetupComplete(void) {
+    WUDCB* p = &_wcb;
+
+    if (p->linkKeyState == WUD_STATE_LINK_KEY_START) {
+        OSCancelAlarm(&p->alarm);
+        WUDiGetFirmwareVersion();
+        return WUD_STATE_STACK_INITIALIZED;
+    }
+
+    return WUD_STATE_STACK_CHECK_DEVICE_INFO;
+}
+
+static void EnableStackHandler(void) {
+    WUDCB* p = &_wcb;
+
+    switch (p->stackState) {
+    case WUD_STATE_STACK_GET_STORED_LINK_KEY: {
+        p->stackState = WUDiCheckRegisteredDeviceInfo();
+        break;
+    }
+
+    case WUD_STATE_STACK_CHECK_DEVICE_INFO: {
+        p->stackState = WUDiClearUnregisteredDevice();
+        break;
+    }
+
+    case WUD_STATE_STACK_DONE: {
+        p->stackState = WUDiStackSetupComplete();
+        break;
+    }
+    }
+}
+
+static void EnableStackHandler0(OSAlarm* pAlarm, OSContext* pContext) {
+    OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, (u32)EnableStackHandler, (u32)__WUDHandlerStack + sizeof(__WUDHandlerStack));
+}
+
+static WUDInitState WUDiWaitSCSetup(void) {
+    s32 diff = 0;
+    WUDInitState nextState = WUD_STATE_INIT_WAIT_FOR_INITIALIZATION;
+    s64 time = __OSGetSystemTime();
+
+    diff = 500 - OSTicksToMilliseconds(OS_TICKS_DELTA(time, __OSStartTime));
+
+    if (diff < 0 && SCCheckStatus() != SC_STATUS_BUSY) {
+        InitCore();
+        nextState = WUD_STATE_INIT_GET_DEV_INFO;
+    }
+
+    return nextState;
+}
+
+static BOOL WUDiIsDeviceExisted(u8* bd_addr) {
+    int i;
+
+    for (i = 0; i < _scArray.num; i++) {
+        if (!memcmp(_scArray.info[i].bd_addr, bd_addr, BD_ADDR_LEN)) {
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+static u8 WUDiGetRegisteredDevice() {
+    int i;
+    int j;
+    int num;
+    u8 scNum;
+    WUDDevInfo* p_info;
+    u8 zero[6];
+
+    memset(&_scArray, 0, sizeof(_scArray));
+    memset(&_spArray, 0, sizeof(_spArray));
+
+    memset(zero, 0, sizeof(zero));
+
+    SCGetBtDeviceInfoArray(&_scArray);
+    SCGetBtCmpDevInfoArray(&_spArray);
+    ASSERT(_scArray.num >= 0 && _scArray.num <= 10);
+    ASSERT(_spArray.num >= 0 && _spArray.num <= 6);
+
+    _wcb.syncType = 0;
+
+    for (i = 0, num = _scArray.num, scNum = 0; i < 10; i++) {
+        if (num == 0) {
+            break;
+        }
+        if (memcmp(_scArray.info[i].bd_name, "Nintendo RVL-CNT", 16)) {
+            memset(&_scArray.info[i], 0, sizeof(SCBtDeviceInfoSingle));
+        }
+        if (!memcmp(_scArray.info[i].bd_addr, zero, BD_ADDR_LEN)) {
+            if (i < 10 - 1) {
+                for (j = i + 1; j < 10; j++) {
+                    if (!memcmp(_scArray.info[j].bd_name, "Nintendo RVL-CNT", 16)) {
+                        memcpy(&_scArray.info[i], &_scArray.info[j], sizeof(SCBtDeviceInfoSingle));
+                        memset(&_scArray.info[j], 0, sizeof(SCBtDeviceInfoSingle));
+                        goto setting;
+                    }
+                }
+            }
+            continue;
+        }
+
+    setting:
+
+        p_info = WUDiGetNewDevInfo();
+        if (p_info == NULL) {
+            continue;
+        }
+
+        memcpy(p_info->devAddr, _scArray.info[i].bd_addr, BD_ADDR_LEN);
+        memcpy(p_info->conf.devName, _scArray.info[i].bd_name, 64);
+        p_info->status = 1;
+        p_info->sync_type = 0;
+        p_info->UNK_0x5C = 2;
+        p_info->subclass = 2;
+        p_info->hhAttrMask = (BTA_HH_BATTERY_POWER | BTA_HH_REMOTE_WAKE | BTA_HH_SUP_TOUT_AVLBL | BTA_HH_SEC_REQUIRED | BTA_HH_RECONN_INIT);
+        p_info->appID = 3;
+
+        WUD_DEBUGPrint("addr : %02x:%02x:%02x:%02x:%02x:%02x\n", p_info->devAddr[0], p_info->devAddr[1], p_info->devAddr[2], p_info->devAddr[3],
+                       p_info->devAddr[4], p_info->devAddr[5]);
+        WUD_DEBUGPrint("name : %s\n", p_info->conf.devName);
+
+        scNum++;
+        num--;
+    }
+
+    _scArray.num = scNum;
+
+    _wcb.syncType = 1;
+
+    for (i = 6 - 1, num = _spArray.num; i >= 0; i--) {
+        if (num == 0) {
+            break;
+        }
+        if (!memcmp(_spArray.info[i].bd_addr, zero, BD_ADDR_LEN)) {
+            continue;
+        }
+
+        if (!WUDiIsDeviceExisted(_spArray.info[i].bd_addr)) {
+            p_info = WUDiGetNewDevInfo();
+            if (p_info == NULL) {
+                continue;
+            }
+
+            memcpy(p_info->devAddr, _spArray.info[i].bd_addr, BD_ADDR_LEN);
+            memcpy(p_info->conf.devName, _spArray.info[i].bd_name, 64);
+            memcpy(p_info->linkKey, _spArray.info[i].link_key, 16);
+            p_info->status = 1;
+            p_info->sync_type = 1;
+            p_info->UNK_0x5C = 3;
+
+            if (!memcmp(p_info->conf.devName, "Nintendo RVL-CNT-01", 19)) {
+                p_info->subclass = 2;
+                p_info->hhAttrMask = (BTA_HH_BATTERY_POWER | BTA_HH_REMOTE_WAKE | BTA_HH_SUP_TOUT_AVLBL | BTA_HH_SEC_REQUIRED | BTA_HH_RECONN_INIT);
+                p_info->appID = 3;
+            }
+            WUD_DEBUGPrint("addr : %02x:%02x:%02x:%02x:%02x:%02x\n", p_info->devAddr[0], p_info->devAddr[1], p_info->devAddr[2], p_info->devAddr[3],
+                           p_info->devAddr[4], p_info->devAddr[5]);
+            WUD_DEBUGPrint("name : %s\n", p_info->conf.devName);
+
+            WUDiMoveTopSmpDevInfoPtr(p_info);
+
+            num--;
+        }
+    }
+
+    _wcb.syncType = 0;
+
+    _wcb.initState = 3;
+
+    memset(&_spArray, 0, sizeof(_spArray));
+    SCSetBtDeviceInfoArray(&_scArray);
+    SCSetBtCmpDevInfoArray(&_spArray);
+    SCFlushAsync(InitFlushCallback);
+
+    return 4;
+}
+
+static WUDInitState WUDiInitComplete(void) {
+    WUDCB* p = &_wcb;
+
+    OSCancelAlarm(&p->alarm);
+    p->libStatus = WUD_LIB_STATUS_1;
+
+    BTA_EnableBluetooth(WUDSecurityCallback);
+    return 5;
+}
+
+static void InitHandler(void) {
+    WUDCB* p = &_wcb;
+
+    switch (p->initState) {
+    case WUD_STATE_INIT_WAIT_FOR_INITIALIZATION: {
+        p->initState = WUDiWaitSCSetup();
+        break;
+    }
+
+    case WUD_STATE_INIT_GET_DEV_INFO: {
+        WUDiGetRegisteredDevice();
+        break;
+    }
+
+    case 4: {
+        p->initState = WUDiInitComplete();
+        break;
+    }
+    }
+}
+
+static void InitHandler0(OSAlarm* pAlarm, OSContext* pContext) {
+    OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, (u32)InitHandler, (u32)__WUDHandlerStack + sizeof(__WUDHandlerStack));
+}
+
+static void WUDiContMapTableFlush() {
+    BOOL result = _readNand;
+
+    if (SCCheckStatus() != SC_STATUS_BUSY) {
+        result &= SCSetBtDeviceInfoArray(&_scArray);
+        result &= SCSetBtCmpDevInfoArray(&_spArray);
+        if (result) {
+            _wcb.shutdownState = 2;
+            SCFlushAsync(ShutFlushCallback);
         } else {
-            int center = (channel + 1) * 5;
-            low = center - 14;
-            high = center + 14;
-            if (low < 0)
-                low = 0;
-            if (high > 78)
-                high = 78;
+            _wcb.shutdownState = 3;
         }
-        status = BTM_SetAfhChannels(low, high);
-        WUD_DEBUGPrint(lbl_804D0DD0, status);
-        result = 1;
     }
-    return result;
-}
-void *WUDSetHidRecvCallback(void *callback)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D0DEC[];
-    extern void WUD_DEBUGPrint(const char *, ...);
-    void *previous;
-    int level;
-    WUD_DEBUGPrint(lbl_804D0DEC);
-    level = OSDisableInterrupts();
-    previous = *(void **)(_wcb + 0x6ec);
-    *(void **)(_wcb + 0x6ec) = callback;
-    OSRestoreInterrupts(level);
-    return previous;
 }
 
-void *WUDSetHidConnCallback(void *callback)
-{
-    extern unsigned char _wcb[];
-    extern const char lbl_804D0E08[];
-    extern void WUD_DEBUGPrint(const char *, ...);
-    void *previous;
-    int level;
-    WUD_DEBUGPrint(lbl_804D0E08);
-    level = OSDisableInterrupts();
-    previous = *(void **)(_wcb + 0x6f0);
-    *(void **)(_wcb + 0x6f0) = callback;
-    OSRestoreInterrupts(level);
-    return previous;
+static void WUDiFinishShutdown() {
+    OSCancelAlarm(&_wcb.alarm);
+    BTA_DisableBluetooth();
 }
 
-void WUDSetVisibility(unsigned char a, unsigned char b)
-{
-    int level = OSDisableInterrupts();
-    _wcb[0x6eb] = a;
-    _wcb[0x6ea] = b;
-    OSRestoreInterrupts(level);
-    BTA_DmSetVisibility(a, b);
+static void ShutdownHandler(void) {
+    WUDCB* p = &_wcb;
+
+    switch (p->shutdownState) {
+    case WUD_STATE_SHUTDOWN_STORE_SETTINGS: {
+        WUDiContMapTableFlush();
+        break;
+    }
+
+    case WUD_STATE_SHUTDOWN_DONE: {
+        WUDiFinishShutdown();
+        break;
+    }
+
+    case WUD_STATE_SHUTDOWN_FLUSH_SETTINGS: {
+        break;
+    }
+    }
 }
 
-#pragma global_optimizer reset
-void reset_again_cb(void)
-{
+static void ShutdownHandler0(OSAlarm* pAlarm, OSContext* pContext) {
+    OSSwitchFiberEx((u32)pAlarm, (u32)pContext, 0, 0, (u32)ShutdownHandler, (u32)__WUDHandlerStack + sizeof(__WUDHandlerStack));
+}
+
+static void InitCore(void) {
+    WUDCB* p = &_wcb;
+    int i;
+
+    DEBUGPrint("InitCore\n");
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY; i++) {
+        _dev_handle_to_bda[i] = NULL;
+        _dev_handle_queue_size[i] = 0;
+        _dev_handle_notack_num[i] = 0;
+    }
+
+    p->smpListTail = &p->smpList[WUD_MAX_DEV_ENTRY_FOR_SMP - 1];
+    p->smpListHead = &p->smpList[0];
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+        p->smpList[i].devInfo = &p->smpDevs[WUD_MAX_DEV_ENTRY_FOR_SMP - 1 - i];
+        p->smpList[i].prev = i == 0 ? NULL : &p->smpList[i - 1];
+        p->smpList[i].next = i == WUD_MAX_DEV_ENTRY_FOR_SMP - 1 ? NULL : &p->smpList[i + 1];
+    }
+
+    p->stdListTail = &p->stdList[WUD_MAX_DEV_ENTRY_FOR_STD - 1];
+    p->stdListHead = &p->stdList[0];
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+        p->stdList[i].devInfo = &p->stdDevs[i];
+        p->stdList[i].prev = i == 0 ? NULL : &p->stdList[i - 1];
+        p->stdList[i].next = i == WUD_MAX_DEV_ENTRY_FOR_STD - 1 ? NULL : &p->stdList[i + 1];
+    }
+
+    p->syncState = WUD_STATE_SYNC_START;
+    p->linkKeyState = WUD_STATE_LINK_KEY_START;
+    p->deleteState = WUD_STATE_DELETE_START;
+    p->stackState = WUD_STATE_STACK_START;
+    p->initState = WUD_STATE_INIT_START;
+    p->shutdownState = WUD_STATE_SHUTDOWN_START;
+
+    p->syncSkipChecks = FALSE;
+    p->syncType = WUD_SYNC_TYPE_STANDARD;
+    p->syncLoopNum = 1;
+
+    p->connectable = FALSE;
+    p->discoverable = FALSE;
+
+    p->libStatus = WUD_LIB_STATUS_0;
+    p->pmID = 0;
+    p->syncRssi = -65;
+
+    memset(p->hostAddr, 0, BD_ADDR_LEN);
+    memset(p->pairAddr, 0, BD_ADDR_LEN);
+
+    p->bufferStatus0 = 0;
+    p->bufferStatus1 = 10;
+
+    WUDiClearDevice();
+}
+
+BOOL WUDInit(void) {
+    WUDCB* p = &_wcb;
+
+    if (_initialized) {
+        return FALSE;
+    }
+
+    DEBUGPrint("BTA_Init() is started\n");
+
+    BTA_Init();
+    bta_sys_set_trace_level(__bte_trace_level);
+    L2CA_SetTraceLevel(__bte_trace_level);
+    SDP_SetTraceLevel(__bte_trace_level);
+
+    DEBUGPrint("BTA_Init() is done\n");
+
+    p->syncStdCB = NULL;
+    p->syncSmpCB = NULL;
+    p->clearDevCB = NULL;
+
+    p->hidConnCB = NULL;
+    p->hidRecvCB = NULL;
+
+    p->initState = WUD_STATE_INIT_WAIT_FOR_INITIALIZATION;
+
+    SCInit();
+
+    OSCreateAlarm(&p->alarm);
+    OSSetPeriodicAlarm(&p->alarm, OSGetTime(), OSMillisecondsToTicks(10), InitHandler0);
+
+    _initialized = TRUE;
+    return TRUE;
+}
+
+void WUDRegisterAllocator(WUDAllocFunc pAllocFunc, WUDFreeFunc pFreeFunc) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+
+    p->allocFunc = pAllocFunc;
+    p->freeFunc = pFreeFunc;
+
+    OSRestoreInterrupts(enabled);
+}
+
+extern u32 __ntd_get_allocated_mem_size(void);
+
+u32 WUDGetAllocatedMemSize(void) {
+    return __ntd_get_allocated_mem_size();
+}
+
+void WUDShutdown(BOOL exec) {
+    WUDCB* p_wcb = &_wcb;
+    BOOL enable;
+    int i;
+    WUDDevInfoList* ptr;
+
+    WUD_DEBUGPrint("WUDShutdown()\n");
+
+    enable = OSDisableInterrupts();
+
+    if (WUDIsBusy()) {
+        OSCancelAlarm(&p_wcb->alarm);
+    }
+
+    memset(_scArray.info, 0, sizeof(SCBtDeviceInfoSingle) * 10);
+
+    i = 0;
+    ptr = _wcb.stdListHead;
+    while (ptr != NULL) {
+        memcpy(_scArray.info[i].bd_addr, ptr->devInfo->devAddr, BD_ADDR_LEN);
+        memcpy(_scArray.info[i].bd_name, ptr->devInfo->conf.devName, 64);
+        ptr = ptr->next;
+        i++;
+    }
+    _scArray.num = WUDiGetDevNumber();
+
+    memset(_spArray.info, 0, sizeof(SCBtCmpDevInfoSingle) * 6);
+
+    if (exec) {
+        i = 0;
+        ptr = _wcb.smpListHead;
+        while (ptr != NULL) {
+            memcpy(_spArray.info[i].bd_addr, ptr->devInfo->devAddr, BD_ADDR_LEN);
+            memcpy(_spArray.info[i].bd_name, ptr->devInfo->conf.devName, 64);
+            memcpy(_spArray.info[i].link_key, ptr->devInfo->linkKey, 16);
+            ptr = ptr->next;
+            i++;
+        }
+        _spArray.num = WUDiGetDevSmpNumber();
+    } else {
+        _spArray.num = 0;
+    }
+
+    p_wcb->shutdownState = 1;
+    OSCreateAlarm(&p_wcb->alarm);
+    OSSetPeriodicAlarm(&p_wcb->alarm, OSGetTime(), OSMillisecondsToTicks(10), ShutdownHandler0);
+
+    p_wcb->libStatus = 4;
+    OSRestoreInterrupts(enable);
+}
+
+WUDLibStatus WUDGetStatus(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled = OSDisableInterrupts();
+
+    s8 libStatus = p->libStatus;
+
+    OSRestoreInterrupts(enabled);
+    return libStatus;
+}
+
+u8 WUDGetBufferStatus(void) {
+    WUDCB* p = &_wcb;
+    u8 status;
+    BOOL enabled = OSDisableInterrupts();
+
+    status = p->bufferStatus1 - p->bufferStatus0;
+
+    OSRestoreInterrupts(enabled);
+    return status;
+}
+
+void WUDSetSniffMode(BD_ADDR addr, s32 interval) {
+    WUDCB* p = &_wcb;
+    tBTM_PM_PWR_MD block;
+
+    if (interval > 0) {
+        block.mode = BTM_PM_MD_SNIFF;
+    } else {
+        block.mode = BTM_PM_MD_ACTIVE;
+    }
+
+    block.max = interval;
+    block.min = interval;
+    block.attempt = 1;
+    block.timeout = 0;
+
+    BTM_SetPowerMode(p->pmID, addr, &block);
+}
+
+WUDSyncDeviceCallback WUDSetSyncSimpleCallback(WUDSyncDeviceCallback pCallback) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+    WUDSyncDeviceCallback pOldCallback;
+
+    DEBUGPrint("WUDSetSyncDeviceCallback\n");
+
+    enabled = OSDisableInterrupts();
+
+    pOldCallback = p->syncSmpCB;
+    p->syncSmpCB = pCallback;
+
+    OSRestoreInterrupts(enabled);
+    return pOldCallback;
+}
+
+const char extra_wud_set_clear[] __attribute__((section(".data"))) = "WUDSetClearDeviceCallback\n";
+const char extra_wud_start_sync_device[] __attribute__((section(".data"))) = "WUDStartSyncDevice()\n";
+
+static inline WUDClearDeviceCallback WUDSetClearDeviceCallback(WUDClearDeviceCallback pCallback) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+    WUDClearDeviceCallback pOldCallback;
+
+    DEBUGPrint(extra_wud_set_clear);
+
+    enabled = OSDisableInterrupts();
+
+    pOldCallback = p->clearDevCB;
+    p->clearDevCB = pCallback;
+
+    OSRestoreInterrupts(enabled);
+    return pOldCallback;
+}
+
+static BOOL StartSyncDevice(u8 syncType, s8 syncLoopNum, u8 target, BOOL fast) {
+    WUDCB* p = &_wcb;
+    BOOL success = FALSE;
+    BOOL enabled;
+    u32 libStatus;
+
+    enabled = OSDisableInterrupts();
+    libStatus = p->libStatus;
+    OSRestoreInterrupts(enabled);
+
+    if (libStatus == WUD_LIB_STATUS_3 && !WUDIsBusy()) {
+        enabled = OSDisableInterrupts();
+        _normalTarget = target;
+        p->syncState = WUD_STATE_SYNC_PREPARE_SEARCH;
+        p->syncLoopNum = syncLoopNum;
+        p->syncType = syncType;
+        p->syncSkipChecks = fast ? TRUE : FALSE;
+        p->syncedNum = 0;
+        p->delayCnt = 50;
+        p->incomeCnt = 200;
+
+        OSCreateAlarm(&p->alarm);
+        OSSetPeriodicAlarm(&p->alarm, OSGetTime(), OSMillisecondsToTicks(20), SyncHandler0);
+
+        OSRestoreInterrupts(enabled);
+
+        success = TRUE;
+    }
+
+    return success;
+}
+
+static BOOL StartSyncStandard(BOOL fast) {
+    WUD_DEBUGPrint(extra_wud_start_sync_device);
+
+    return StartSyncDevice(0, 3, 0, fast);
+}
+
+static inline BOOL WUDStartSyncDevice() {
+    return StartSyncStandard(FALSE);
+}
+
+static BOOL StartSyncSimple(BOOL syncSkipChecks) {
+    return StartSyncDevice(WUD_SYNC_TYPE_SIMPLE, -1, syncSkipChecks, TRUE);
+}
+
+BOOL WUDStartFastSyncSimple(void) {
+    WUDCB* p = &_wcb;
+    BOOL success;
+    BOOL enabled;
+    WUDSyncDeviceCallback pSyncCallback;
+
+    DEBUGPrint("WUDStartSyncSimple()\n");
+    success = StartSyncSimple(FALSE);
+    return success;
+}
+
+static inline BOOL WUDStartSyncSimple(void) {
+    WUDCB* p = &_wcb;
+    BOOL success;
+    BOOL enabled;
+    WUDSyncDeviceCallback pSyncCallback;
+
+    DEBUGPrint("WUDStartSyncSimple()\n");
+    success = StartSyncSimple(FALSE);
+
+    enabled = OSDisableInterrupts();
+    pSyncCallback = p->syncSmpCB;
+    OSRestoreInterrupts(enabled);
+
+    if (!success && pSyncCallback != NULL) {
+        pSyncCallback(WUD_RESULT_SYNC_BUSY, 0);
+    }
+
+    return success;
+}
+
+const char extra_wud_start_sync_sp_device[] __attribute__((section(".data"), aligned(8))) = "WUDStartSyncSpDevice()\n";
+
+static inline BOOL WUDStartSyncSpDevice(u8 type) {
+    WUDCB* p_wcb = &_wcb;
+    WUDSyncDeviceCallback cb;
+    BOOL enable;
+    BOOL busy;
+
+    WUD_DEBUGPrint(extra_wud_start_sync_sp_device);
+    busy = StartSyncDevice(1, -1, type, FALSE);
+
+    enable = OSDisableInterrupts();
+    cb = p_wcb->syncSmpCB;
+    OSRestoreInterrupts(enable);
+
+    if (!busy && cb) {
+        cb(-1, 0);
+    }
+
+    return busy;
+}
+
+static BOOL StopSync(void) {
+    WUDCB* p;
+    BOOL success;
+    BOOL enabled;
+
+    p = &_wcb;
+    success = FALSE;
+    enabled = OSDisableInterrupts();
+
+    if (p->libStatus == WUD_LIB_STATUS_3) {
+        if (p->syncLoopNum != 0) {
+            if (p->syncState == WUD_STATE_SYNC_WAIT_FOR_SEARCH_RESULT) {
+                BTA_DmSearchCancel();
+            }
+
+            p->syncLoopNum = 0;
+        }
+
+        success = TRUE;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return success;
+}
+
+BOOL WUDCancelSyncDevice() {
+    WUD_DEBUGPrint("WUDCancelSyncDevice()\n");
+
+    _abortSync = TRUE;
+
+    return StopSync();
+}
+
+BOOL WUDStopSyncSimple(void) {
+    DEBUGPrint("WUDStopSyncSimple()\n");
+    return StopSync();
+}
+
+const char extra_wud_start_clear_device[] __attribute__((section(".data"))) = "WUDStartClearDevice()\n";
+
+static inline BOOL WUDStartClearDevice(void) {
+    WUDCB* p = &_wcb;
+    BOOL success;
+    BOOL enabled;
+    u32 libStatus;
+
+    success = FALSE;
+    DEBUGPrint(extra_wud_start_clear_device);
+
+    enabled = OSDisableInterrupts();
+    libStatus = p->libStatus;
+
+    OSRestoreInterrupts(enabled);
+
+    if (libStatus == WUD_LIB_STATUS_3 && !WUDIsBusy()) {
+        enabled = OSDisableInterrupts();
+
+        p->deleteState = WUD_STATE_DELETE_DISALLOW_INCOMING;
+
+        OSCreateAlarm(&p->alarm);
+        OSSetPeriodicAlarm(&p->alarm, OSGetTime(), OSMillisecondsToTicks(20), DeleteAllHandler0);
+
+        OSRestoreInterrupts(enabled);
+
+        success = TRUE;
+    }
+
+    return success;
+}
+
+BOOL WUDSetDisableChannel(s8 afhChannel) {
+    int first = 0;
+    int last = 0;
+    BOOL success = FALSE;
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+    u32 libStatus;
+    tBTM_STATUS status;
+
+    DEBUGPrint("WUDSetDisableChannel()\n");
+
+    if (afhChannel < 0 || 13 < afhChannel) {
+        return FALSE;
+    }
+
+    enabled = OSDisableInterrupts();
+    libStatus = p->libStatus;
+    OSRestoreInterrupts(enabled);
+
+    if (libStatus == WUD_LIB_STATUS_3) {
+        if (!afhChannel) {
+            first = 0xFF;
+            last = 0xFF;
+        } else {
+            first = (afhChannel + 1) * 5 - 14;
+            last = (afhChannel + 1) * 5 + 14;
+
+            if (first < 0) {
+                first = 0;
+            }
+
+            if (last > 78) {
+                last = 78;
+            }
+        }
+
+        status = BTM_SetAfhChannels(first, last);
+        DEBUGPrint("BTM_SetAfhChannels() : %d\n", status);
+
+        success = TRUE;
+    }
+
+    return success;
+}
+
+WUDHidRecvCallback WUDSetHidRecvCallback(WUDHidRecvCallback pCallback) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+    WUDHidRecvCallback pOldCallback;
+
+    DEBUGPrint("WUDSetHidRecvCallback()\n");
+
+    enabled = OSDisableInterrupts();
+
+    pOldCallback = p->hidRecvCB;
+    p->hidRecvCB = pCallback;
+
+    OSRestoreInterrupts(enabled);
+    return pOldCallback;
+}
+
+WUDHidConnCallback WUDSetHidConnCallback(WUDHidConnCallback pCallback) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+    WUDHidConnCallback pOldCallback;
+
+    DEBUGPrint("WUDSetHidConnCallback()\n");
+
+    enabled = OSDisableInterrupts();
+
+    pOldCallback = p->hidConnCB;
+    p->hidConnCB = pCallback;
+
+    OSRestoreInterrupts(enabled);
+    return pOldCallback;
+}
+
+void WUDSetVisibility(u8 disc, u8 conn) {
+    WUDCB* p = &_wcb;
+    BOOL enabled = OSDisableInterrupts();
+
+    p->discoverable = disc;
+    p->connectable = conn;
+
+    OSRestoreInterrupts(enabled);
+    BTA_DmSetVisibility(disc, conn);
+}
+
+static inline u8 WUDGetConnectable(void) {
+    WUDCB* p = &_wcb;
+    u8 connectable;
+    BOOL enabled = OSDisableInterrupts();
+
+    connectable = p->connectable;
+
+    OSRestoreInterrupts(enabled);
+    return connectable;
+}
+
+void reset_again_cb(void* p1) {
+#pragma unused(p1)
+
     WUDiInitSub();
 }
 
-extern unsigned char install_num_80558411;
-extern unsigned char patch_num_80558412;
-extern unsigned char patch_install_804D0EE0[];
-extern void install_patch_cb(int a);
-extern void write_patch_cb(int a);
-extern int offset_80558418;
-void write_patch_cb(int a)
-{
-    unsigned char buf[0x104];
-    unsigned char count;
-    int n;
+static inline void reset_again(void) {
+    BTM_DeviceReset(reset_again_cb);
+}
 
-    if (a != 0) {
-        if (offset_80558418 == size_8055841C) {
-            unsigned char tmp[0x100];
-            int cnt = patch_install_804D0EE0[0];
-            install_num_80558411 = 0;
-            patch_num_80558412 = cnt;
-            if (cnt < 0x13) {
-                buf[0] = cnt;
-                memcpy(buf + 1, patch_install_804D0EE0 + 1, cnt * 0xd);
-                install_num_80558411 += cnt;
-                BTM_VendorSpecificCommand(0xfc4f, cnt * 0xd + 1, buf, install_patch_cb);
-            }
-            (void)tmp;
-            return;
+// clang-format off
+static u8 patch_binary[] = {
+    0x70, 0x99, 0x08, 0x00, // address (little-endian)
+    0xB4, 0x00, 0x00, 0x00, // size (little-endian)
+
+    // patch data
+    0x88, 0x43, 0xD1, 0x07,
+    0x09, 0x0C, 0x08, 0x43,
+    0xA0, 0x62, 0x19, 0x23,
+    0xDB, 0x01, 0x33, 0x80,
+    0x7C, 0xF7, 0x88, 0xF8,
+    0x28, 0x76, 0x80, 0xF7,
+    0x17, 0xFF, 0x43, 0x78,
+    0xEB, 0x70, 0x19, 0x23,
+    0xDB, 0x01, 0x33, 0x87,
+    0x7C, 0xF7, 0xBC, 0xFB,
+    0x0B, 0x60, 0xA3, 0x7B,
+    0x01, 0x49, 0x0B, 0x60,
+    0x90, 0xF7, 0x96, 0xFB,
+    0xD8, 0x1D, 0x08, 0x00,
+    0x00, 0xF0, 0x04, 0xF8,
+    0x00, 0x23, 0x79, 0xF7,
+    0xE3, 0xFA, 0x00, 0x00,
+    0x00, 0xB5, 0x00, 0x23,
+    0x11, 0x49, 0x0B, 0x60,
+    0x1D, 0x21, 0xC9, 0x03,
+    0x0B, 0x60, 0x7D, 0x20,
+    0x80, 0x01, 0x01, 0x38,
+    0xFD, 0xD1, 0x0E, 0x4B,
+    0x0E, 0x4A, 0x13, 0x60,
+    0x47, 0x20, 0x00, 0x21,
+    0x96, 0xF7, 0x96, 0xFF,
+    0x46, 0x20, 0x00, 0x21,
+    0x96, 0xF7, 0x92, 0xFF,
+    0x0A, 0x4A, 0x13, 0x68,
+    0x0A, 0x48, 0x03, 0x40,
+    0x13, 0x60, 0x0A, 0x4A,
+    0x13, 0x68, 0x0A, 0x48,
+    0x03, 0x40, 0x13, 0x60,
+    0x09, 0x4A, 0x13, 0x68,
+    0x09, 0x48, 0x03, 0x40,
+    0x13, 0x60, 0x00, 0xBD,
+    0x24, 0x80, 0x0E, 0x00,
+    0x81, 0x03, 0x0F, 0xFE,
+    0x5C, 0x00, 0x0F, 0x00,
+    0x60, 0xFC, 0x0E, 0x00,
+    0xFE, 0xFF, 0x00, 0x00,
+    0xFC, 0xFC, 0x0E, 0x00,
+    0xFF, 0x9F, 0x00, 0x00,
+    0x30, 0xFC, 0x0E, 0x00,
+    0x7F, 0xFF, 0x00, 0x00
+};
+// clang-format on
+
+// clang-format off
+static WUDPatchList patch_install = {
+    7,
+    {
+        {0x20, 0xBC, 0x65, 0x01, 0x00, 0x84, 0x42, 0x09, 0xD2, 0x84, 0x42, 0x09, 0xD1},
+        {0x21, 0x84, 0x5A, 0x00, 0x00, 0x83, 0xF0, 0x74, 0xFF, 0x09, 0x0C, 0x08, 0x43},
+        {0x22, 0x00, 0x61, 0x00, 0x00, 0x83, 0xF0, 0x40, 0xFC, 0x00, 0x00, 0x00, 0x00},
+        {0x23, 0xCC, 0x9F, 0x01, 0x00, 0x6F, 0xF0, 0xE4, 0xFC, 0x03, 0x28, 0x7D, 0xD1},
+        {0x24, 0x3C, 0x62, 0x01, 0x00, 0x28, 0x20, 0x00, 0xE0, 0x60, 0x8D, 0x23, 0x68},
+        {0x25, 0x04, 0x12, 0x01, 0x00, 0x20, 0x1C, 0x20, 0x1C, 0x24, 0xE0, 0xB0, 0x21},
+        {0x26, 0x74, 0x2F, 0x00, 0x00, 0x86, 0xF0, 0x18, 0xFD, 0x21, 0x4F, 0x3B, 0x60}
+    }
+};
+// clang-format on
+
+static u8 remove_patch[] = {0x00};
+
+static u8 install_num = 0;
+static u8 patch_num = 0;
+
+static u32 addr = 0;
+static s32 offset = 0;
+static u32 size = 0;
+
+static void remove_patch_cb(tBTM_VSC_CMPL* p1) {
+    if (p1 == NULL) {
+        reset_again();
+    } else {
+        offset = 0;
+        WUDiWritePatch();
+    }
+}
+
+static void WUDiRemovePatch(void) {
+    BTM_VendorSpecificCommand(BT_VSC_NINTENDO_INSTALL_PATCH, sizeof(remove_patch), remove_patch, remove_patch_cb);
+}
+
+static void write_patch_cb(tBTM_VSC_CMPL* p1) {
+    if (p1 != NULL) {
+        if (size == (u32)offset) {
+            install_num = 0;
+            patch_num = patch_install.num;
+            WUDiInstallPatch();
+        } else {
+            WUDiWritePatch();
         }
-        n = size_8055841C - offset_80558418;
-        count = (n < 0xfb) ? n : 0xfb;
-        if (count != 0) {
-            unsigned int word = (unsigned int)addr_80558414 + offset_80558418;
-            unsigned char *dst;
-            int i;
-            buf[0] = word >> 24;
-            buf[1] = word >> 16;
-            buf[2] = word >> 8;
-            buf[3] = word;
-            dst = buf + 4;
-            for (i = 0; i < count; i++) {
-                dst[i] = patch_binary[offset_80558418 + i];
-            }
-            offset_80558418 += count;
-            BTM_VendorSpecificCommand(0xfc4c, count + 4, buf, write_patch_cb);
+    } else {
+        reset_again();
+    }
+}
+
+static void WUDiWritePatch(void) {
+    u8 buf[WUD_PATCH_BUFFER_SIZE];
+    u8 length;
+    int i;
+
+    length = MIN(size - offset, WUD_PATCH_BUFFER_SIZE - sizeof(u32));
+
+    for (i = 0; i < (s32)sizeof(u32); i++) {
+        buf[i] = (addr + offset) >> i * 8;
+    }
+
+    for (i = 0; i < (s32)length; i++) {
+        buf[(s32)sizeof(u32) + i] = patch_binary[sizeof(size) + sizeof(offset) + offset + i];
+    }
+
+    offset += length;
+    BTM_VendorSpecificCommand(BT_VSC_NINTENDO_WRITE_PATCH, (s32)sizeof(u32) + length, buf, write_patch_cb);
+}
+
+static void install_patch_cb(tBTM_VSC_CMPL* p1) {
+    if (p1 != NULL) {
+        if (patch_num == install_num) {
+            reset_again();
+        } else {
+            WUDiInstallPatch();
         }
+    } else {
+        reset_again();
+    }
+}
+
+static void WUDiInstallPatch(void) {
+    u8 buf[WUD_PATCH_BUFFER_SIZE];
+    u8 num;
+
+    num = MIN(patch_num - install_num, WUD_MAX_PATCHES);
+    buf[offsetof(WUDPatchList, num)] = num;
+
+    memcpy(&buf[offsetof(WUDPatchList, cmds)], patch_install.cmds[install_num].data, num * sizeof(WUDPatchCmd));
+
+    install_num += num;
+    BTM_VendorSpecificCommand(BT_VSC_NINTENDO_INSTALL_PATCH, sizeof(num) + num * sizeof(WUDPatchCmd), buf, install_patch_cb);
+}
+
+static void WUDiAppendRuntimePatch(void) {
+    int i;
+
+    DEBUGPrint("WUDiAppendRuntimePatch()\n");
+
+    size = 0;
+    addr = 0;
+
+    for (i = 0; i < (int)sizeof(u32); i++) {
+        addr <<= 8;
+        addr += patch_binary[3 - i];
+
+        size <<= 8;
+        size += patch_binary[7 - i];
+    }
+
+    WUDiRemovePatch();
+}
+
+static inline void WUDiGetFirmwareVersion(void) {
+    tBTM_VERSION_INFO version;
+    BTM_ReadLocalVersion(&version);
+
+    DEBUGPrint("hci_version   : %02x\n", version.hci_version);
+    DEBUGPrint("hci_revision  : %04x\n", version.hci_revision);
+
+    DEBUGPrint("lmp_version   : %02x\n", version.lmp_version);
+    DEBUGPrint("lmp_subversion: %04x\n", version.lmp_subversion);
+
+    DEBUGPrint("manufacturer  : %04x\n", version.manufacturer);
+
+    DEBUGPrint(" ==> 2045 firmware ver.002.003.014.%d\n", version.hci_revision & 0xFFF);
+
+    if ((version.hci_revision & 0xFFF) == 167) {
+        WUDiAppendRuntimePatch();
+    } else {
+        WUDiInitSub();
+    }
+}
+
+void WUDiInitSub() {
+    WUDCB* p_wcb = &_wcb;
+    const char RVL_DEV_NAME[] = "Wii";
+    const DEV_CLASS RVL_DEV_CLASS = {0x00, 0x04, 0x48};
+
+    int i;
+    BOOL enable;
+
+    WUD_DEBUGPrint("start WUDiInitSub()\n");
+
+    BTA_DmSetDeviceName((char*)RVL_DEV_NAME);
+
+    BTM_SetDeviceClass((u8*)RVL_DEV_CLASS);
+
+    BTM_RegisterForVSEvents(&WUDVendorSpecificCallback);
+
+    BTM_RegisterForDeviceStatusNotif(&WUDDeviceStatusCallback);
+
+    BTM_PmRegister(BTM_PM_REG_SET | BTM_PM_REG_NOTIF, &p_wcb->pmID, &WUDPowerManagerCallback);
+
+    BTM_WritePageTimeout(32768);
+
+    BTM_SetDefaultLinkPolicy(HCI_ENABLE_SNIFF_MODE | HCI_ENABLE_MASTER_SLAVE_SWITCH);
+
+    BTM_SetDefaultLinkSuperTout(3200);
+
+    for (i = 0; i < 10; i++) {
+        if (p_wcb->stdDevs[i].status == 1) {
+            WUDiRegisterDevice(p_wcb->stdDevs[i].devAddr);
+        }
+    }
+
+    for (i = 0; i < 6; i++) {
+        if (p_wcb->smpDevs[i].status == 1) {
+            WUDiRegisterDevice(p_wcb->smpDevs[i].devAddr);
+        }
+    }
+
+    enable = OSDisableInterrupts();
+    p_wcb->libStatus = 3;
+    _readNand = TRUE;
+    OSRestoreInterrupts(enable);
+
+    WUDSetVisibility(FALSE, TRUE);
+}
+
+static inline void WUDiEnableStack(void) {
+    WUDCB* p = &_wcb;
+
+    BTA_HhEnable(BTA_SEC_AUTHENTICATE, WUDHidHostCallback);
+
+    p->stackState = WUD_STATE_STACK_GET_STORED_LINK_KEY;
+
+    OSCreateAlarm(&p->alarm);
+    OSSetPeriodicAlarm(&p->alarm, OSGetTime(), OSMillisecondsToTicks(10), EnableStackHandler0);
+}
+
+const char extra_wud_auto_sync[] __attribute__((section(".data"))) = "WUDiAutoSync()\n";
+
+static inline void WUDiAutoSync() {
+    WUDCB* p_wcb = &_wcb;
+    WUDSyncDeviceCallback callback;
+    BOOL enable;
+
+    WUD_DEBUGPrint(extra_wud_auto_sync);
+
+    if (!WUDIsBusy()) {
+        enable = OSDisableInterrupts();
+        callback = p_wcb->syncStdCB;
+        OSRestoreInterrupts(enable);
+
+        if (callback) {
+            callback(0, 0);
+        } else {
+            WUDStartSyncDevice();
+        }
+    }
+}
+
+const char extra_wud_cancel_sync[] __attribute__((section(".data"))) = "WUDiCancelSync()\n";
+
+static inline void WUDiCancelSync() {
+    WUDCB* p_wcb = &_wcb;
+    WUDSyncDeviceCallback callback;
+    BOOL enable;
+
+    WUD_DEBUGPrint(extra_wud_cancel_sync);
+
+    enable = OSDisableInterrupts();
+    if (p_wcb->syncState != 0) {
+        if (p_wcb->syncState == 3) {
+            BTA_DmSearchCancel();
+        }
+        OSCancelAlarm(&p_wcb->alarm);
+
+        callback = (p_wcb->syncType == 0) ? p_wcb->syncStdCB : p_wcb->syncSmpCB;
+        if (callback) {
+            callback(1, p_wcb->syncedNum);
+        }
+
+        p_wcb->syncState = 0;
+    }
+    OSRestoreInterrupts(enable);
+}
+
+const char extra_wud_delete_all_link_keys[] __attribute__((section(".data"))) = "WUDiDeleteAllLinkKeys()\n";
+
+static inline void WUDiDeleteAllLinkKeys(void) {
+    WUDCB* p = &_wcb;
+    WUDClearDeviceCallback pClearCallback;
+    s32 result;
+    BOOL enabled;
+
+    DEBUGPrint(extra_wud_delete_all_link_keys);
+    enabled = OSDisableInterrupts();
+
+    pClearCallback = p->clearDevCB;
+    result = WUDIsBusy() ? -1 /* WUD_RESULT_DELETE_BUSY */
+                           :
+                           WUD_RESULT_DELETE_WAITING;
+
+    OSRestoreInterrupts(enabled);
+
+    if (pClearCallback != NULL) {
+        pClearCallback(result);
+    } else {
+        WUDStartClearDevice();
+    }
+}
+
+void WUDiRegisterDevice(BD_ADDR addr) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    tBTA_STATUS status;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+    pInfo = WUDiGetDevInfo(addr);
+
+    status = BTA_DmAddDevice(pInfo->devAddr, pInfo->linkKey, 0, FALSE);
+    DEBUGPrint("BTA_DmAddDevice(): %d\n", status);
+
+    if (WUD_DEV_NAME_IS_CNT(pInfo->conf.devName)) {
+        tBTA_HH_DEV_DESCR desc;
+        desc.dl_len = sizeof(descriptor);
+        desc.dsc_list = descriptor;
+
+        DEBUGPrint("BTA_HhAddDev()\n");
+        BTA_HhAddDev(pInfo->devAddr, pInfo->hhAttrMask, pInfo->subclass, pInfo->appID, desc);
+    }
+
+    if (pInfo->sync_type == 0 || pInfo->sync_type == 4 || pInfo->sync_type == 2 || pInfo->sync_type == 5) {
+        p->devNums++;
+    } else {
+        p->devSmpNums++;
+    }
+
+    OSRestoreInterrupts(enabled);
+}
+
+void WUDiRemoveDevice(BD_ADDR addr) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    tBTM_STATUS status;
+    BOOL enabled = OSDisableInterrupts();
+
+    DEBUGPrint("WUDiRemoveDevice : \n");
+
+    pInfo = WUDiGetDevInfo(addr);
+
+    if (pInfo != NULL) {
+        DEBUGPrint(" handle : %d,  addr : %02x:%02x:%02x:%02x:%02x:%02x\n", pInfo->devHandle, pInfo->devAddr[0], pInfo->devAddr[1], pInfo->devAddr[2],
+                   pInfo->devAddr[3], pInfo->devAddr[4], pInfo->devAddr[5]);
+
+        DEBUGPrint("remove device info from database.\n");
+
+        if (WUD_DEV_NAME_IS_CNT(pInfo->conf.devName)) {
+            DEBUGPrint("BTA_HhRemoveDev()\n");
+            DEBUGPrint(" handle : %d\n", pInfo->devHandle);
+            BTA_HhRemoveDev(pInfo->devHandle);
+        }
+
+        status = BTA_DmRemoveDevice(pInfo->devAddr);
+        DEBUGPrint("BTA_DmRemoveDevice(): %d\n", status);
+
+        if (pInfo->sync_type == 0 || pInfo->sync_type == 2 || pInfo->sync_type == 4 || pInfo->sync_type == 5) {
+            p->devNums--;
+        } else {
+            p->devSmpNums--;
+        }
+
+        memset(pInfo, 0, sizeof *pInfo);
+    }
+
+    OSRestoreInterrupts(enabled);
+}
+
+WUDDevInfo* WUDiGetDevInfo(BD_ADDR addr) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    BOOL enabled;
+    int i;
+
+    pInfo = NULL;
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+        if (WUD_BDCMP(p->stdDevs[i].devAddr, addr) == 0) {
+            pInfo = &p->stdDevs[i];
+            break;
+        }
+    }
+
+    if (pInfo == NULL) {
+        for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+            if (WUD_BDCMP(p->smpDevs[i].devAddr, addr) == 0) {
+                pInfo = &p->smpDevs[i];
+                break;
+            }
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+    return pInfo;
+}
+
+static inline WUDDevInfo* WUDiGetDevInfoIndex(int idx) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+
+    if (0 <= idx && idx < WUD_MAX_DEV_ENTRY_FOR_STD) {
+        pInfo = &p->stdDevs[idx];
+    } else {
+        pInfo = &p->smpDevs[idx - WUD_MAX_DEV_ENTRY_FOR_STD];
+    }
+
+    OSRestoreInterrupts(enabled);
+    return pInfo;
+}
+
+WUDDevInfo* WUDiGetNewDevInfo(void) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    BOOL enabled;
+    int i;
+
+    pInfo = NULL;
+    enabled = OSDisableInterrupts();
+
+    if (p->syncType == WUD_SYNC_TYPE_STANDARD) {
+        for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+            if (p->stdDevs[i].status == 0) {
+                DEBUGPrint("new entry index is %d\n", i);
+                pInfo = &p->stdDevs[i];
+                break;
+            }
+        }
+    } else {
+        pInfo = p->smpListTail->devInfo;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return pInfo;
+}
+
+static inline void WUDiRemoveDevInfo(BD_ADDR addr) {
+    WUDDevInfo* pInfo;
+    BOOL enabled;
+
+    pInfo = WUDiGetDevInfo(addr);
+    if (pInfo == NULL) {
         return;
     }
-    BTM_DeviceReset((unsigned int)reset_again_cb);
+
+    enabled = OSDisableInterrupts();
+    memset(pInfo, 0, sizeof(WUDDevInfo));
+    OSRestoreInterrupts(enabled);
 }
 
-extern void BTM_DeviceReset(unsigned int);
-extern void BTM_VendorSpecificCommand(unsigned short, unsigned char, unsigned char *, void (*)(int));
-extern void reset_again_cb(void);
-extern unsigned char patch_install[];
-extern unsigned char install_num;
-extern unsigned char patch_num;
-void install_patch_cb(int a)
-{
-  unsigned char buf[0x100];
-  unsigned char count;
-  int new_var;
-  int n;
-  if (a != 0)
-  {
-    unsigned int i;
-    if (patch_num == install_num)
-    {
-      BTM_DeviceReset((unsigned int) reset_again_cb);
-      return;
-    }
-    n = patch_num - install_num;
-    count = (n < 0x13) ? (n) : (0x13);
-    buf[0] = count;
-    i = install_num;
-    new_var = count * 0xd;
-    memcpy(buf + 1, (patch_install + 1) + (i * 0xd), new_var);
-    install_num += count;
-    BTM_VendorSpecificCommand(0xfc4f, new_var + 1, buf, install_patch_cb);
-    return;
-  }
-  BTM_DeviceReset((unsigned int) reset_again_cb);
+static inline void WUDiClearDevice(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+
+    memset(p->stdDevs, 0, sizeof(WUDDevInfo) * WUD_MAX_DEV_ENTRY_FOR_STD);
+    memset(p->smpDevs, 0, sizeof(WUDDevInfo) * WUD_MAX_DEV_ENTRY_FOR_SMP);
+
+    p->devNums = 0;
+    p->devSmpNums = 0;
+
+    p->connectedNum = 0;
+    p->linkedNum = 0;
+    p->syncedNum = 0;
+
+    OSRestoreInterrupts(enabled);
 }
 
-extern int BTA_DmAddDevice(void *bd_addr, void *link_key, int trusted_mask, int is_trusted);
-extern const char lbl_804D0BCC[];
-extern char lbl_804D09C0[];
-extern const char lbl_804D0CE4[];
-extern char lbl_804D08E8[];
-void WUDiRegisterDevice(void *addr)
-{
-    char *dbg = lbl_804D08E8;
-    unsigned char *base = _wcb;
-    int level = OSDisableInterrupts();
-    unsigned char *info = WUDiGetDevInfo(addr);
-    unsigned char status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
-    WUD_DEBUGPrint(dbg + 0x6b0, status);
-    if (memcmp(info, dbg + 0x1c4, 0x10) != 0) {
-        unsigned long long descr = 0xd9;
-        WUD_DEBUGPrint(dbg + 0x6c8);
-        BTA_HhAddDev(info + 0x40, *(unsigned short *)(info + 0x5e), info[0x57], info[0x58], &descr);
-        if (info[0x5b] == 0 || info[0x5b] == 4 || info[0x5b] == 2) {
-        } else if (info[0x5b] == 5) {
-            base[0x12]++;
-        } else {
-            base[0x13]++;
-        }
-    }
-    OSRestoreInterrupts(level);
+static inline u8 WUDiGetDevNumber(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled = OSDisableInterrupts();
+
+    u8 num = p->devNums;
+
+    OSRestoreInterrupts(enabled);
+    return num;
 }
 
-void WUDiRemoveDevice(void *addr)
-{
-    char *dbg = lbl_804D08E8;
-    unsigned char *base = _wcb;
-    unsigned char *info;
-    int level = OSDisableInterrupts();
-    WUD_DEBUGPrint(dbg + 0x6d8);
-    info = WUDiGetDevInfo(addr);
-    if (info != 0) {
-        WUD_DEBUGPrint(dbg + 0x6f0, info[0x56], info[0x40], info[0x41], info[0x42], info[0x43], info[0x44], info[0x45]);
-        WUD_DEBUGPrint(dbg + 0x728);
-        if (memcmp(info, dbg + 0x1c4, 0x10) == 0) {
-            int r;
-            WUD_DEBUGPrint(dbg + 0x74c);
-            WUD_DEBUGPrint(dbg + 0x760, info[0x56]);
-            BTA_HhRemoveDev(info[0x56]);
-            r = BTA_DmRemoveDevice(info + 0x40);
-            WUD_DEBUGPrint(dbg + 0x770, (unsigned char)r);
-            if (info[0x5b] != 0 && info[0x5b] != 2) {
-                if (info[0x5b] == 4 || info[0x5b] == 5)
-                    base[0x12]--;
-                else
-                    base[0x13]--;
-            }
-            memset(info, 0, 0x60);
-        }
-    }
-    OSRestoreInterrupts(level);
+static inline u8 WUDiGetDevSmpNumber(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled = OSDisableInterrupts();
+
+    u8 num = p->devSmpNums;
+
+    OSRestoreInterrupts(enabled);
+    return num;
 }
 
-void* WUDiGetDevInfo(void* key)
-{
-    unsigned char* base = _wcb;
-    void* result = 0;
-    int level;
+static inline u8 WUDiGetConnNumber(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled = OSDisableInterrupts();
+
+    u8 num = p->connectedNum;
+
+    OSRestoreInterrupts(enabled);
+    return num;
+}
+
+static inline u8 WUDiGetLinkNum(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled = OSDisableInterrupts();
+
+    u8 num = p->linkedNum;
+
+    OSRestoreInterrupts(enabled);
+    return num;
+}
+
+void WUDiMoveTopSmpDevInfoPtr(WUDDevInfo* pInfo) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
     int i;
-    unsigned char* p;
-    level = OSDisableInterrupts();
-    p = base + 0x124;
-    for (i = 0; i < 10; i++) {
-        if (memcmp(p, key, 6) == 0) {
-            result = base + i * 0x60 + 0xe4;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+        if (WUD_BDCMP(p->smpList[i].devInfo->devAddr, pInfo->devAddr) != 0) {
+            continue;
+        }
+
+        if (WUD_BDCMP(p->smpListHead->devInfo->devAddr, p->smpList[i].devInfo->devAddr) == 0) {
             break;
         }
-        p += 0x60;
-    }
-    if (result == 0) {
-        p = base + 0x4e4;
-        for (i = 0; i < 6; i++) {
-            if (memcmp(p, key, 6) == 0) {
-                result = base + i * 0x60 + 0x4a4;
-                break;
-            }
-            p += 0x60;
+
+        p->smpList[i].prev->next = p->smpList[i].next;
+
+        if (WUD_BDCMP(p->smpListTail->devInfo->devAddr, p->smpList[i].devInfo->devAddr) == 0) {
+            p->smpListTail = p->smpList[i].prev;
+        } else {
+            p->smpList[i].next->prev = p->smpList[i].prev;
         }
-    }
-    OSRestoreInterrupts(level);
-    return result;
-}
 
-extern int __ct__Q210homebutton10HomeButtonFPC11HBMDataInfo(void*, void*);
-extern const char lbl_804D1074[];
-void* WUDiGetNewDevInfo(void)
-{
-    unsigned char* p = _wcb;
-    void* result = 0;
-    int level;
-    int i;
-    level = OSDisableInterrupts();
-    if (_wcb[0x6e9] == 0) {
-        for (i = 0; i < 10; i++) {
-            if (p[0x13d] == 0) {
-                WUD_DEBUGPrint(lbl_804D1074, i);
-                result = (_wcb + 0xe4) + i * 0x60;
-                p = _wcb;
-                break;
-            }
-            p += 0x60;
-        }
-        p = _wcb;
-    } else {
-        result = **(void***)(_wcb + 0x18);
-    }
-    OSRestoreInterrupts(level);
-    return result;
-}
+        p->smpList[i].next = p->smpListHead;
+        p->smpListHead->prev = &p->smpList[i];
+        p->smpListHead = &p->smpList[i];
 
-void WUDiMoveTopSmpDevInfoPtr(unsigned char* pInfo)
-{
-    int i;
-    int level;
-    unsigned char *base;
-    unsigned char *p;
-    unsigned char *node;
-    unsigned char *cur;
+        p->smpList[i].prev = NULL;
 
-    base = _wcb;
-    level = OSDisableInterrupts();
-    p = base;
-    for (i = 0; i < 6; i++, p += 0xc) {
-        if (memcmp(*(unsigned char**)(p + 0x1c) + 0x40, pInfo + 0x40, 6) != 0)
-            continue;
-        node = base + i * 0xc;
-        cur = *(unsigned char**)(node + 0x1c);
-        if (memcmp(cur + 0x40, **(unsigned char***)(base + 0x14), 6) != 0)
-            *(unsigned char**)(*(unsigned char**)(node + 0x24) + 4) = *(unsigned char**)(node + 0x20);
-        else
-            *(unsigned char**)(*(unsigned char**)(node + 0x24) + 8) = *(unsigned char**)(node + 0x20);
-        if (memcmp(cur + 0x40, **(unsigned char***)(base + 0x18), 6) == 0)
-            *(unsigned char**)(base + 0x18) = *(unsigned char**)(node + 0x20);
-        else
-            *(unsigned char**)(*(unsigned char**)(node + 0x24) + 4) = *(unsigned char**)(node + 0x20);
-        *(unsigned char**)(node + 0x24) = *(unsigned char**)(base + 0x14);
-        *(unsigned char**)(*(unsigned char**)(base + 0x14) + 4) = *(unsigned char**)(node + 0x1c);
-        *(unsigned char**)(base + 0x14) = *(unsigned char**)(node + 0x1c);
-        *(unsigned char**)(node + 0x20) = 0;
         break;
     }
-    OSRestoreInterrupts(level);
+
+    OSRestoreInterrupts(enabled);
 }
 
-void WUDiMoveBottomSmpDevInfoPtr(unsigned char* pInfo)
-{
-    int level;
-    unsigned char *node;
-    unsigned char *base;
+void WUDiMoveBottomSmpDevInfoPtr(WUDDevInfo* pInfo) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
     int i;
 
-    base = _wcb;
-    level = OSDisableInterrupts();
-    node = base;
-    for (i = 0; i < 6; i++, node += 0xc) {
-        if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, pInfo + 0x40, 6) == 0) {
-            node = base + i * 0xc;
-            if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, **(unsigned char***)(base + 0x18), 6) == 0) {
-                *(unsigned char**)(*(unsigned char**)(node + 0x24) + 4) = *(unsigned char**)(node + 0x20);
-            } else {
-                *(unsigned char**)(*(unsigned char**)(node + 0x20) + 8) = *(unsigned char**)(node + 0x24);
-            }
-            if (memcmp(*(unsigned char**)(node + 0x1c) + 0x40, **(unsigned char***)(base + 0x14), 6) == 0) {
-                *(unsigned char**)(base + 0x14) = *(unsigned char**)(node + 0x24);
-            } else {
-                *(unsigned char**)(*(unsigned char**)(node + 0x24) + 8) = *(unsigned char**)(node + 0x20);
-            }
-            *(unsigned char**)(base + 0x18) = *(unsigned char**)(node + 0x1c);
-            *(unsigned char**)(*(unsigned char**)(base + 0x18) + 4) = *(unsigned char**)(node + 0x20);
-            *(unsigned char**)(node + 0x20) = *(unsigned char**)(base + 0x18);
-            *(unsigned char**)(node + 0x24) = 0;
-            *(unsigned char**)(node + 0x20) = 0;
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+        if (WUD_BDCMP(p->smpList[i].devInfo->devAddr, pInfo->devAddr) != 0) {
+            continue;
+        }
+
+        if (WUD_BDCMP(p->smpListTail->devInfo->devAddr, p->smpList[i].devInfo->devAddr) == 0) {
             break;
         }
+
+        p->smpList[i].next->prev = p->smpList[i].prev;
+
+        if (WUD_BDCMP(p->smpListHead->devInfo->devAddr, p->smpList[i].devInfo->devAddr) == 0) {
+            p->smpListHead = p->smpList[i].next;
+        } else {
+            p->smpList[i].prev->next = p->smpList[i].next;
+        }
+
+        p->smpList[i].prev = p->smpListTail;
+        p->smpListTail->next = &p->smpList[i];
+        p->smpListTail = &p->smpList[i];
+
+        p->smpList[i].next = NULL;
+
+        break;
     }
-    OSRestoreInterrupts(level);
+
+    OSRestoreInterrupts(enabled);
 }
 
-void WUDiMoveTopOfDisconnectedSmpDevice(unsigned char *pInfo)
-{
-    unsigned char *base = _wcb;
-    int i;
-    int level;
-    unsigned char *node;
-    unsigned char *cur;
-    unsigned char *t;
-    unsigned char *h;
+static inline WUDDevInfo* WUDiGetRemoveSmpDevice(void) {
+    return _wcb.smpListTail->devInfo;
+}
 
-    level = OSDisableInterrupts();
-    node = base;
-    h = base + 0x1c;
-    for (i = 0; i < 6; i++, node += 0xc, h += 0xc) {
-        cur = *(unsigned char **)(node + 0x1c);
-        if (memcmp(cur + 0x40, pInfo + 0x40, 6) != 0)
+void WUDiMoveTopOfDisconnectedSmpDevice(WUDDevInfo* pInfo) {
+    WUDCB* p = &_wcb;
+    int i;
+    BOOL enabled;
+    WUDDevInfoList* pIt;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+        if (WUD_BDCMP(p->smpList[i].devInfo->devAddr, pInfo->devAddr) != 0) {
             continue;
-        t = *(unsigned char **)(base + 0x14);
-        while (t) {
-            if (memcmp(*(unsigned char **)t + 0x40, pInfo + 0x40, 6) != 0) {
-                /* next */
-            } else if (*(unsigned char *)(*(unsigned char **)t + 0x59) <= 1) {
-                if (memcmp(**(unsigned char ***)(base + 0x14) + 0x40, cur + 0x40, 6) != 0) {
-                    if (*(unsigned char **)(t + 8) != h) {
-                        *(unsigned char **)(base + 0x14) = h;
-                        break;
-                    }
-                } else {
-                    *(unsigned char **)(*(unsigned char **)(h + 8) + 8) = *(unsigned char **)(h + 4);
-                    *(unsigned char **)(*(unsigned char **)(h + 8) + 4) = *(unsigned char **)(h + 4);
-                    cur = *(unsigned char **)(base + 0x14);
-                    if (t != cur) {
-                        *(unsigned char **)(h + 4) = *(unsigned char **)(t + 4);
-                        *(unsigned char **)(h + 8) = t;
-                        *(unsigned char **)(*(unsigned char **)(t + 4) + 8) = h;
-                        *(unsigned char **)(t + 4) = h;
-                        break;
-                    }
-                    *(unsigned char **)(h + 4) = t;
-                    *(unsigned char **)(h + 8) = *(unsigned char **)(t + 8);
-                    *(unsigned char **)(*(unsigned char **)(t + 8) + 4) = h;
-                    *(unsigned char **)(t + 8) = h;
+        }
+
+        for (pIt = p->smpListHead; pIt; pIt = pIt->next) {
+            if (WUD_BDCMP(pIt->devInfo->devAddr, pInfo->devAddr) == 0) {
+                continue;
+            }
+
+            if (pIt->devInfo->status > 1) {
+                continue;
+            }
+
+            if (WUD_BDCMP(p->smpListHead->devInfo->devAddr, p->smpList[i].devInfo->devAddr) == 0) {
+                if (pIt == p->smpListHead->next) {
                     break;
                 }
-            }
-            t = *(unsigned char **)(t + 8);
-        }
-    }
-    OSRestoreInterrupts(level);
-}
 
-extern int OSDisableInterrupts();
-void WUDiMoveTopStdDevInfoPtr(unsigned char *pInfo)
-{
-    unsigned char *base = _wcb;
-    int level = OSDisableInterrupts();
-    int i;
-    unsigned char *node;
-    unsigned char *t;
-    unsigned char *cur;
-
-    node = base;
-    for (i = 0; i < 10; i++, node += 0xc) {
-        cur = *(unsigned char**)(node + 0x6c);
-        if (memcmp(cur + 0x40, pInfo + 0x40, 6) != 0)
-            continue;
-        t = base + i * 0xc + 0x6c;
-        if (memcmp(**(unsigned char***)(base + 0x64) + 0x40, *(unsigned char**)(t) + 0x40, 6) == 0)
-            continue;
-        *(unsigned char**)(*(unsigned char**)(t + 8) + 8) = *(unsigned char**)(t + 4);
-        if (memcmp(*(unsigned char**)(t) + 0x40, **(unsigned char***)(base + 0x68) + 0x40, 6) == 0)
-            *(unsigned char**)(base + 0x68) = *(unsigned char**)(t + 4);
-        else
-            *(unsigned char**)(*(unsigned char**)(t + 4) + 4) = *(unsigned char**)(t + 8);
-        *(unsigned char**)(t + 8) = *(unsigned char**)(base + 0x64);
-        *(unsigned char**)(*(unsigned char**)(base + 0x64) + 4) = t;
-        *(unsigned char**)(base + 0x64) = t;
-        *(unsigned char**)(t + 4) = 0;
-        break;
-    }
-    OSRestoreInterrupts(level);
-}
-
-void WUDiMoveBottomStdDevInfoPtr(unsigned char *pInfo)
-{
-    WUDCB2 *wcb = &_wcb2;
-    WUDDevInfoList2 *node;
-    WUDDevInfoList2 *t;
-    int i;
-    int level;
-
-    level = OSDisableInterrupts();
-    for (i = 0; i < 10; i++) {
-        node = &wcb->stdList[i];
-        if (memcmp(wcb->stdListHead->devInfo + 0x40, node->devInfo + 0x40, 6) == 0) {
-            t = wcb->stdListTail;
-            t->next = node;
-            node->prev = t;
-        }
-        if (memcmp(node->devInfo + 0x40, pInfo + 0x40, 6) != 0) {
-            continue;
-        }
-        if (node == wcb->stdListTail) {
-            wcb->stdListTail = node->prev;
-        } else {
-            node->prev->next = node->next;
-        }
-        node->next = 0;
-        node->prev = wcb->stdListTail;
-        wcb->stdListTail->next = node;
-        wcb->stdListTail = node;
-        break;
-    }
-    OSRestoreInterrupts(level);
-}
-
-void WUDiMoveTopOfDisconnectedStdDevice(unsigned char *pInfo)
-{
-    WUDMoveCB *wcb = _wcbp;
-    int i;
-    int level;
-    WUDMoveDevList *head;
-    WUDMoveDevList *iter;
-    WUDMoveDevList *node;
-    unsigned char *cur;
-
-    level = OSDisableInterrupts();
-    for (i = 0, node = wcb->stdList; i < 10; i++, node++) {
-        cur = node->devInfo;
-        if (memcmp(cur + 0x40, pInfo + 0x40, 6) != 0)
-            continue;
-        head = wcb->stdListHead;
-        for (iter = head; iter; iter = iter->next) {
-            unsigned char *d = iter->devInfo;
-            if (memcmp(d + 0x40, pInfo + 0x40, 6) != 0)
-                continue;
-            if (*(unsigned char *)(d + 0x59) > 1)
-                continue;
-            if (memcmp(head->devInfo + 0x40, cur + 0x40, 6) == 0) {
-                if (iter == head) {
-                    wcb->stdListHead = iter->prev;
-                    goto done;
-                }
-                iter->next->prev = iter->prev;
-                iter->prev->next = iter->next;
+                p->smpListHead = p->smpList[i].next;
             } else {
-                if (node == wcb->stdListHead)
-                    node->next = node->next;
-                else {
-                    node->prev->next = node->next;
-                    node->next->prev = node->prev;
-                }
-                node->next = wcb->stdListHead;
-                wcb->stdListHead->next = node;
-                wcb->stdListHead = node;
-                goto done;
+                p->smpList[i].prev->next = p->smpList[i].next;
             }
-          done:
-            node->prev = wcb->stdListHead;
-            node->next = wcb->stdListHead;
-            wcb->stdListHead->next = node;
-            wcb->stdListHead = node;
+
+            p->smpList[i].next->prev = p->smpList[i].prev;
+
+            if (pIt != p->smpListHead) {
+                p->smpList[i].prev = pIt->prev;
+                p->smpList[i].next = pIt;
+
+                pIt->prev->next = &p->smpList[i];
+                pIt->prev = &p->smpList[i];
+            } else {
+                p->smpList[i].prev = pIt;
+                p->smpList[i].next = pIt->next;
+
+                pIt->next->prev = &p->smpList[i];
+                pIt->next = &p->smpList[i];
+            }
+
             break;
         }
     }
-    OSRestoreInterrupts(level);
+
+    OSRestoreInterrupts(enabled);
 }
 
-int WUDIsBusy(void)
-{
-    unsigned char* b = _wcb;
-    int level = OSDisableInterrupts();
-    if (b[0xc] == 0 && b[0xd] == 0 && b[0xf] == 4 && b[0x10] == 5) {
-        OSRestoreInterrupts(level);
-        return 0;
+void WUDiMoveTopStdDevInfoPtr(WUDDevInfo* pInfo) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+    int i;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+        if (WUD_BDCMP(p->stdList[i].devInfo->devAddr, pInfo->devAddr) != 0) {
+            continue;
+        }
+
+        if (WUD_BDCMP(p->stdListHead->devInfo->devAddr, p->stdList[i].devInfo->devAddr) == 0) {
+            break;
+        }
+
+        p->stdList[i].prev->next = p->stdList[i].next;
+
+        if (WUD_BDCMP(p->stdListTail->devInfo->devAddr, p->stdList[i].devInfo->devAddr) == 0) {
+            p->stdListTail = p->stdList[i].prev;
+        } else {
+            p->stdList[i].next->prev = p->stdList[i].prev;
+        }
+
+        p->stdList[i].next = p->stdListHead;
+        p->stdListHead->prev = &p->stdList[i];
+        p->stdListHead = &p->stdList[i];
+
+        p->stdList[i].prev = NULL;
+
+        break;
     }
-    OSRestoreInterrupts(level);
-    return 1;
+
+    OSRestoreInterrupts(enabled);
 }
 
-void CleanupCallback(int a)
-{
-    unsigned char* base = _wcb;
-    if (a == 0) {
-        _initialized = 0;
-        base[0x708] = 0;
-    } else {
-        WUD_DEBUGPrint(lbl_804D108C);
+void WUDiMoveBottomStdDevInfoPtr(WUDDevInfo* pInfo) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+    int i;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+        if (WUD_BDCMP(p->stdList[i].devInfo->devAddr, pInfo->devAddr) != 0) {
+            continue;
+        }
+
+        if (WUD_BDCMP(p->stdListTail->devInfo->devAddr, p->stdList[i].devInfo->devAddr) == 0) {
+            break;
+        }
+
+        p->stdList[i].next->prev = p->stdList[i].prev;
+
+        if (WUD_BDCMP(p->stdListHead->devInfo->devAddr, p->stdList[i].devInfo->devAddr) == 0) {
+            p->stdListHead = p->stdList[i].next;
+        } else {
+            p->stdList[i].prev->next = p->stdList[i].next;
+        }
+
+        p->stdList[i].prev = p->stdListTail;
+        p->stdListTail->next = &p->stdList[i];
+        p->stdListTail = &p->stdList[i];
+
+        p->stdList[i].next = NULL;
+
+        break;
     }
+
+    OSRestoreInterrupts(enabled);
 }
 
-extern unsigned char _discRssi_80558421;
-extern unsigned char _discNumResps_80558422;
-extern unsigned char _discResp_805512F8[];
-extern unsigned char write_ram_params_804D17CC[];
-extern int BTM_WritePageTimeout(int n);
-void WUDSearchCallback(int event, unsigned char *p)
-{
-    char *dbg = lbl_804D08E8;
-    unsigned char *resp;
-    int timeout = 0x1800;
+static inline WUDDevInfo* WUDiGetRemoveStdDevice(void) {
+    return _wcb.stdListTail->devInfo;
+}
+
+void WUDiMoveTopOfDisconnectedStdDevice(WUDDevInfo* pInfo) {
+    WUDCB* p = &_wcb;
+    int i;
+    BOOL enabled;
+    WUDDevInfoList* pIt;
+
+    enabled = OSDisableInterrupts();
+
+    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_STD; i++) {
+        if (WUD_BDCMP(p->stdList[i].devInfo->devAddr, pInfo->devAddr) != 0) {
+            continue;
+        }
+
+        for (pIt = p->stdListHead; pIt; pIt = pIt->next) {
+            if (WUD_BDCMP(pIt->devInfo->devAddr, pInfo->devAddr) == 0) {
+                continue;
+            }
+
+            if (pIt->devInfo->status > 1) {
+                continue;
+            }
+
+            if (WUD_BDCMP(p->stdListHead->devInfo->devAddr, p->stdList[i].devInfo->devAddr) == 0) {
+                if (pIt == p->stdListHead->next)
+                    break;
+
+                p->stdListHead = p->stdList[i].next;
+            } else {
+                p->stdList[i].prev->next = p->stdList[i].next;
+            }
+
+            p->stdList[i].next->prev = p->stdList[i].prev;
+
+            if (pIt != p->stdListHead) {
+                p->stdList[i].prev = pIt->prev;
+                p->stdList[i].next = pIt;
+
+                pIt->prev->next = &p->stdList[i];
+                pIt->prev = &p->stdList[i];
+            } else {
+                p->stdList[i].prev = pIt;
+                p->stdList[i].next = pIt->next;
+
+                pIt->next->prev = &p->stdList[i];
+                pIt->next = &p->stdList[i];
+            }
+
+            break;
+        }
+    }
+
+    OSRestoreInterrupts(enabled);
+}
+
+BOOL WUDIsBusy(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled;
+
+    enabled = OSDisableInterrupts();
+
+    if (p->syncState == WUD_STATE_SYNC_START && p->deleteState == WUD_STATE_DELETE_START && p->stackState == WUD_STATE_STACK_INITIALIZED &&
+        p->initState == 5) {
+        OSRestoreInterrupts(enabled);
+        return FALSE;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return TRUE;
+}
+
+static void CleanupCallback(tBTA_STATUS status) {
+    WUDCB* p = &_wcb;
+
+    if (status == BTA_SUCCESS) {
+        _initialized = FALSE;
+        p->libStatus = WUD_LIB_STATUS_0;
+        return;
+    }
+
+    DEBUGPrint("WARNING: USB_CLOSE_FAILURE!\n");
+}
+
+void WUDSecurityCallback(tBTA_DM_SEC_EVT event, tBTA_DM_SEC* pData) {
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    u8 i;
+
+    tBTA_DM_ENABLE* pEnable;
+    tBTA_DM_LINK_UP* pLinkUp;
+    tBTA_DM_LINK_DOWN* pLinkDown;
+    tBTA_DM_PIN_REQ* pPinReq;
+    tBTA_DM_AUTH_CMPL* pAuthCmpl;
+
+    DEBUGPrint("WUDSecurityCallback: ");
 
     switch (event) {
-    case 0:
-        WUD_DEBUGPrint(dbg + 0xa44, p[0], p[1], p[2], p[3], p[4], p[5], p[6],
-                       p[7], p[8], (signed char)p[9]);
-        _discRssi_80558421 = p[9];
-        if (_wcb[0x6e7] == 1) {
-        } else if (_wcb[0x6e7] == 0) {
-            int level = OSDisableInterrupts();
-            unsigned char state = _wcb[0x6e5];
-            OSRestoreInterrupts(level);
-            if (state >= 3)
-                timeout = 0x8000;
-        } else {
+    case BTA_DM_ENABLE_EVT: {
+        pEnable = &pData->enable;
+        WUD_BDCPY(p->hostAddr, pEnable->bd_addr);
+
+        DEBUGPrint("BTA_ENABLE_EVT\n");
+        DEBUGPrint("host : %02x:%02x:%02x:%02x:%02x:%02x\n", p->hostAddr[0], p->hostAddr[1], p->hostAddr[2], p->hostAddr[3], p->hostAddr[4],
+                   p->hostAddr[5]);
+
+        WUDiEnableStack();
+        p->libStatus = WUD_LIB_STATUS_2;
+        break;
+    }
+
+    case BTA_DM_DISABLE_EVT: {
+        DEBUGPrint("BTA_DISABLE_EVT\n");
+
+        BTA_CleanUp(CleanupCallback);
+        break;
+    }
+
+    case BTA_DM_PIN_REQ_EVT: {
+        pPinReq = &pData->pin_req;
+
+        DEBUGPrint("BTA_DM_PIN_REQ_EVT\n");
+
+        WUDiSetPinCode(pPinReq->bd_addr);
+        break;
+    }
+
+    case BTA_DM_AUTH_CMPL_EVT: {
+        pAuthCmpl = &pData->auth_cmpl;
+
+        DEBUGPrint("BTA_DM_AUTH_CMPL_EVT\n");
+
+        DEBUGPrint("  addr : %02x:%02x:%02x:%02x:%02x:%02x\n", pAuthCmpl->bd_addr[0], pAuthCmpl->bd_addr[1], pAuthCmpl->bd_addr[2],
+                   pAuthCmpl->bd_addr[3], pAuthCmpl->bd_addr[4], pAuthCmpl->bd_addr[5]);
+
+        // clang-format off
+        DEBUGPrint("  key  : %02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x\n",
+                   pAuthCmpl->key[0],  pAuthCmpl->key[1],  pAuthCmpl->key[2],  pAuthCmpl->key[3],
+                   pAuthCmpl->key[4],  pAuthCmpl->key[5],  pAuthCmpl->key[6],  pAuthCmpl->key[7],
+                   pAuthCmpl->key[8],  pAuthCmpl->key[9],  pAuthCmpl->key[10], pAuthCmpl->key[11],
+                   pAuthCmpl->key[12], pAuthCmpl->key[13], pAuthCmpl->key[14], pAuthCmpl->key[15]);
+        // clang-format on
+
+        DEBUGPrint("  result = %d\n", pAuthCmpl->key_type);
+
+        if (pAuthCmpl->key_type == HCI_LKEY_TYPE_COMBINATION) {
             break;
         }
-        BTM_WritePageTimeout(timeout);
+
+        pInfo = WUDiGetDevInfo(pAuthCmpl->bd_addr);
+
+        if (WUD_BDCMP(_work.devAddr, pAuthCmpl->bd_addr) == 0) {
+            _work.status = 12;
+
+            if (pInfo == NULL) {
+                pInfo = &_work;
+            }
+        }
+
+        memcpy(pInfo->linkKey, pAuthCmpl->key, LINK_KEY_LEN);
         break;
-    case 1:
-        WUD_DEBUGPrint(dbg + 0xa88);
+    }
+
+    case BTA_DM_AUTHORIZE_EVT: {
+        DEBUGPrint("BTA_DM_AUTHORIZE_EVT\n");
         break;
-    case 2:
-        memcpy(_discResp_805512F8, p, 6);
-        memcpy(_discResp_805512F8 + 6, p + 6, 0x40);
-        *(unsigned int *)(_discResp_805512F8 + 0x100) = *(unsigned int *)(p + 0x100);
-        _discNumResps_80558422 = _discNumResps_80558422 + 1;
-        WUD_DEBUGPrint(dbg + 0xa9c, _discResp_805512F8[0], _discResp_805512F8[1],
-                       _discResp_805512F8[2], _discResp_805512F8[3],
-                       _discResp_805512F8[4], _discResp_805512F8[5],
-                       *(unsigned int *)(_discResp_805512F8 + 0x100));
+    }
+
+    case BTA_DM_LINK_UP_EVT: {
+        pLinkUp = &pData->link_up;
+
+        DEBUGPrint("BTA_DM_LINK_UP_EVT\n");
+
+        DEBUGPrint("   addr : %02x:%02x:%02x:%02x:%02x:%02x\n", pLinkUp->bd_addr[0], pLinkUp->bd_addr[1], pLinkUp->bd_addr[2], pLinkUp->bd_addr[3],
+                   pLinkUp->bd_addr[4], pLinkUp->bd_addr[5]);
+
+        pInfo = WUDiGetDevInfo(pLinkUp->bd_addr);
+        if (pInfo == NULL && WUD_BDCMP(pLinkUp->bd_addr, _work.devAddr) == 0) {
+            pInfo = &_work;
+        }
+
+        if (pInfo == NULL || WUDiGetLinkNum() == WUD_MAX_CHANNELS) {
+            btm_remove_acl(pLinkUp->bd_addr);
+
+            DEBUGPrint("%s --> %02x:%02x:%02x:%02x:%02x:%02x\n", pInfo == NULL ? "not paired" : "4 links exist", pLinkUp->bd_addr[0],
+                       pLinkUp->bd_addr[1], pLinkUp->bd_addr[2], pLinkUp->bd_addr[3], pLinkUp->bd_addr[4], pLinkUp->bd_addr[5]);
+            break;
+        }
+
+        pInfo->status = pInfo->status == 2 ? 12 : 3;
+        p->linkedNum++;
         break;
-    case 3:
-        WUD_DEBUGPrint(dbg + 0xadc);
-        _wcb[0xc] = 4;
+    }
+
+    case BTA_DM_LINK_DOWN_EVT: {
+        pLinkDown = &pData->link_down;
+
+        DEBUGPrint("BTA_DM_LINK_DOWN_EVT\n");
+
+        DEBUGPrint("   addr : %02x:%02x:%02x:%02x:%02x:%02x\n", pLinkDown->bd_addr[0], pLinkDown->bd_addr[1], pLinkDown->bd_addr[2],
+                   pLinkDown->bd_addr[3], pLinkDown->bd_addr[4], pLinkDown->bd_addr[5]);
+
+        DEBUGPrint("result: %d\n", pLinkDown->status);
+
+        pInfo = WUDiGetDevInfo(pLinkDown->bd_addr);
+        if (pInfo != NULL) {
+            pInfo->status = 1;
+            p->linkedNum--;
+
+            if (WUD_BDCMP(_work.devAddr, pLinkDown->bd_addr) == 0) {
+                p->syncState = WUD_STATE_SYNC_ERROR;
+            }
+
+            if (pLinkDown->status == HCI_ERR_PEER_POWER_OFF) {
+                for (i = 0; i < WUD_MAX_CHANNELS; i++) {
+                    if (WUD_BDCMP(_scArray.info[WUD_MAX_DEV_ENTRY_FOR_STD + i].bd_addr, pLinkDown->bd_addr) == 0) {
+                        memset(&_scArray.info[WUD_MAX_DEV_ENTRY_FOR_STD + i], 0, sizeof(SCBtDeviceInfo));
+
+                        _scFlush = TRUE;
+                    }
+                }
+            }
+        } else if (WUD_BDCMP(_work.devAddr, pLinkDown->bd_addr) == 0) {
+            p->syncState = WUD_STATE_SYNC_ERROR;
+            p->linkedNum--;
+        } else {
+            DEBUGPrint("this device in not paired\n");
+        }
+
+        if (p->linkedNum <= 255 && p->linkedNum >= 250) {
+            OSReport("WARNING: link num count is reset.\n");
+            p->linkedNum = 0;
+        }
         break;
-    case 4:
-        WUD_DEBUGPrint(dbg + 0xaf0);
-        BTM_VendorSpecificCommand(0xfc4c, 0x1c, write_ram_params_804D17CC, 0);
-        _discNumResps_80558422 = 0;
-        memset(_discResp_805512F8, 0, 0x108);
-        _wcb[0xc] = 4;
+    }
+
+    case BTA_DM_SIG_STRENGTH_EVT: {
+        DEBUGPrint("BTA_DM_SIG_STRENGTH_EVT\n");
         break;
-    default:
-        WUD_DEBUGPrint(dbg + 0xb00);
+    }
+
+    case BTA_DM_BUSY_LEVEL_EVT: {
+        DEBUGPrint("BTA_DM_BUSY_LEVEL_EVT\n");
         break;
+    }
     }
 }
 
-extern char lbl_804D14A8[];
-extern char lbl_804D14C4[];
-extern unsigned int _dev_handle_to_bda[];
-void WUDDeviceStatusCallback(unsigned int status)
-{
-    WUD_DEBUGPrint(lbl_804D14A8);
-    if (status == 2)
-        OSReport(lbl_804D14C4);
+void WUDSearchCallback(tBTA_DM_SEARCH_EVT event, tBTA_DM_SEARCH* pData) {
+    s32 timeout;
+
+    switch (event) {
+    case BTA_DM_INQ_RES_EVT: {
+        tBTA_DM_INQ_RES* pResp = &pData->inq_res;
+
+        // clang-format off
+        DEBUGPrint("INQUIRY RESULT: %02x:%02x:%02x:%02x:%02x:%02x   %02x%02x%02x   %d\n",
+                   pResp->bd_addr[0], pResp->bd_addr[1], pResp->bd_addr[2],
+                   pResp->bd_addr[3], pResp->bd_addr[4], pResp->bd_addr[5],
+                   pResp->dev_class[0], pResp->dev_class[1], pResp->dev_class[2],
+                   pResp->rssi);
+        // clang-format on
+
+        _discRssi = pResp->rssi;
+
+        if (_wcb.syncSkipChecks == TRUE || (_wcb.syncSkipChecks == FALSE && WUDiGetLinkNum() < WUD_MAX_CHANNELS - 1)) {
+            timeout = 6400;
+        } else {
+            timeout = 32768;
+        }
+
+        BTM_WritePageTimeout(timeout);
+        break;
+    }
+
+    case BTA_DM_INQ_CMPL_EVT: {
+        DEBUGPrint("INQUIRY_COMPLETED\n");
+        break;
+    }
+
+    case BTA_DM_DISC_RES_EVT: {
+        tBTA_DM_DISC_RES* dmDiscRes = &pData->disc_res;
+
+        WUD_BDCPY(_discResp.devAddr, dmDiscRes->bd_addr);
+        memcpy(_discResp.devName, dmDiscRes->bd_name, sizeof(_discResp.devName));
+
+        _discResp.services = dmDiscRes->services;
+        _discNumResps++;
+
+        // clang-format off
+        DEBUGPrint("DISCOVER RESULT:  %02x:%02x:%02x:%02x:%02x:%02x   %s (%04x)\n",
+                   _discResp.devAddr[0], _discResp.devAddr[1], _discResp.devAddr[2], 
+                   _discResp.devAddr[3], _discResp.devAddr[4], _discResp.devAddr[5],
+                   _discResp.devName, _discResp.services);
+        // clang-format on
+        break;
+    }
+
+    case BTA_DM_DISC_CMPL_EVT: {
+        DEBUGPrint("DISCOVER COMPLETED\n");
+        _wcb.syncState = WUD_STATE_SYNC_CHECK_SEARCH_RESULT;
+        break;
+    }
+
+    case BTA_DM_SEARCH_CANCEL_CMPL_EVT: {
+        DEBUGPrint("SEARCH CANCEL\n\n");
+        WUDiResetAuthFailCount();
+        ClearDiscoverResult();
+        _wcb.syncState = WUD_STATE_SYNC_CHECK_SEARCH_RESULT;
+        break;
+    }
+
+    default: {
+        DEBUGPrint("Warning: Search Callback returns invalid event\n");
+        break;
+    }
+    }
 }
 
-extern unsigned char _work[];
-extern char lbl_804D0E50[];
-void WUDPowerManagerCallback(unsigned char *pInfo, int pmResult, int a3, int pmMode)
-{
-    char *dbg = lbl_804D08E8;
-    unsigned char *info;
+void WUDVendorSpecificCallback(UINT8 len, UINT8* pData) {
+#pragma unused(len)
 
-    WUD_DEBUGPrint(dbg + 0xddc);
-    WUD_DEBUGPrint(dbg + 0xdf8, pmMode);
-    info = WUDiGetDevInfo(pInfo);
-    if (info == 0) {
-        if (memcmp(_work + 0x40, pInfo, 6) == 0) {
-            info = _work;
+    u8 event = pData[0];
+    WUDCB* p = &_wcb;
+
+    switch (event) {
+    case WUD_VSE_INITIATE_PAIRING: {
+        DEBUGPrint("VSE:- INITIATE_PAIRING\n");
+        WUDiAutoSync();
+        break;
+    }
+
+    case WUD_VSE_DELETE_ALL_KEYS: {
+        DEBUGPrint("VSE:- DELETE_ALL_KEYS\n");
+        WUDiDeleteAllLinkKeys();
+        break;
+    }
+
+    case WUD_VSE_SI_PORT_STATUS: {
+        DEBUGPrint("VSE:- SI_PORT_STATUS  status = %d\n", pData[1]);
+        p->serialPortStatus = pData[1];
+        break;
+    }
+
+    case WUD_VSE_WATCH_DOG_RESET_HW: {
+        DEBUGPrint("VSE:- WATCH_DOG_RESET  HW error = %d\n", pData[1]);
+
+        // clang-format off
+#line 4346
+        OS_ERROR("MODULE FATAL ERROR\n");
+        // clang-format on
+        break;
+    }
+    }
+}
+
+void WUDDeviceStatusCallback(tBTM_DEV_STATUS status) {
+    DEBUGPrint("WUDDeviceStatusCallback\n");
+
+    if (status == BTM_DEV_STATUS_CMD_TOUT) {
+        OSReport("---- WARNING: USB FATAL ERROR! ----\n");
+    }
+}
+
+void WUDStoredLinkKeyCallback(void* p1) {
+    tBTM_BD_ADDR_LINK_KEY_PAIR* pPair;
+    WUDCB* p = &_wcb;
+    WUDDevInfo* pInfo;
+    int i;
+
+    tBTM_STORED_LINK_KEYS_EVT* pData = p1;
+    tBTM_READ_STORED_LINK_KEY_COMPLETE* pRead;
+    tBTM_WRITE_STORED_LINK_KEY_COMPLETE* pWrite;
+    tBTM_DELETE_STORED_LINK_KEY_COMPLETE* pDelete;
+    tBTM_RETURN_LINK_KEYS_EVT* pReturn;
+
+    switch (pData->event) {
+    case BTM_CB_EVT_RETURN_LINK_KEYS: {
+        pReturn = p1;
+
+        DEBUGPrint("BTM_CB_EVT_RETURN_LINK_KEYS\n");
+
+        pPair = (tBTM_BD_ADDR_LINK_KEY_PAIR*)(pReturn + 1);
+        i = 0;
+
+        while (i < pReturn->num_keys) {
+            pInfo = WUDiGetDevInfo(pPair->bd_addr);
+
+            DEBUGPrint("BD_ADDR:  %02x:%02x:%02x:%02x:%02x:%02x\n", pPair->bd_addr[0], pPair->bd_addr[1], pPair->bd_addr[2], pPair->bd_addr[3],
+                       pPair->bd_addr[4], pPair->bd_addr[5]);
+
+            // clang-format off
+            DEBUGPrint("LINKKEY: %02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x:%02x\n",
+                       pPair->link_key[0],  pPair->link_key[1],  pPair->link_key[2],  pPair->link_key[3],
+                       pPair->link_key[4],  pPair->link_key[5],  pPair->link_key[6],  pPair->link_key[7],
+                       pPair->link_key[8],  pPair->link_key[9],  pPair->link_key[10], pPair->link_key[11],
+                       pPair->link_key[12], pPair->link_key[13], pPair->link_key[14], pPair->link_key[15]);
+            // clang-format on
+
+            if (pInfo == NULL) {
+                DEBUGPrint("this device is not stored in NAND\n");
+
+                pInfo = WUDiGetNewDevInfo();
+
+                if (pInfo == NULL) {
+                    for (i = 0; i < WUD_MAX_DEV_ENTRY_FOR_SMP; i++) {
+                        if (p->smpDevs[i].status == 0) {
+                            pInfo = &p->smpDevs[i];
+                            break;
+                        }
+                    }
+                }
+
+                if (pInfo) {
+                    pInfo->UNK_0x5C = 1;
+                    pInfo->status = 1;
+
+                    WUD_BDCPY(pInfo->devAddr, pPair->bd_addr);
+                    memcpy(pInfo->linkKey, pPair->link_key, LINK_KEY_LEN);
+                }
+            } else {
+                WUD_BDCPY(pInfo->devAddr, pPair->bd_addr);
+                memcpy(pInfo->linkKey, pPair->link_key, LINK_KEY_LEN);
+
+                if (pInfo->UNK_0x5C == 2) {
+                    pInfo->UNK_0x5C = 3;
+                }
+
+                WUD_BDCPY(p->pairAddr, pPair->bd_addr);
+                DEBUGPrint("   LAST: %02x:%02x:%02x:%02x:%02x:%02x\n", p->pairAddr[0], p->pairAddr[1], p->pairAddr[2], p->pairAddr[3], p->pairAddr[4],
+                           p->pairAddr[5]);
+            }
+
+            pPair++;
+            i++;
+        }
+
+        break;
+    }
+
+    case BTM_CB_EVT_READ_STORED_LINK_KEYS: {
+        pRead = p1;
+
+        DEBUGPrint("BTM_CB_EVT_READ_STORED_LINK_KEYS\n");
+        DEBUGPrint("  status: %d  max_keys: %d  num_keys: %d\n", pRead->status, pRead->max_keys, pRead->read_keys);
+
+        p->linkKeyState = WUD_STATE_LINK_KEY_START;
+        break;
+    }
+
+    case BTM_CB_EVT_WRITE_STORED_LINK_KEYS: {
+        pWrite = p1;
+
+        DEBUGPrint("BTM_CB_EVT_WRITE_STORED_LINK_KEYS\n");
+        DEBUGPrint("  status: %d  num_keys: %d\n", pWrite->status, pWrite->num_keys);
+
+        p->linkKeyState = WUD_STATE_LINK_KEY_START;
+        break;
+    }
+
+    case BTM_CB_EVT_DELETE_STORED_LINK_KEYS: {
+        pDelete = p1;
+
+        DEBUGPrint("BTM_CB_EVT_DELETE_STORED_LINK_KEYS\n");
+        DEBUGPrint("  status: %d  num_keys: %d\n", pDelete->status, pDelete->num_keys);
+
+        if (pDelete->num_keys == 0) {
+            DEBUGPrint("WARNING: no entry is deleted\n");
+        }
+
+        p->linkKeyState = WUD_STATE_LINK_KEY_START;
+        break;
+    }
+
+    default: {
+        // clang-format off
+#line 4498
+        OS_ERROR("Unknown event\n");
+        // clang-format on
+    }
+    }
+}
+
+void WUDPowerManagerCallback(BD_ADDR bd_addr, tBTM_PM_STATUS status, u16 value, u8 hci_status) {
+    WUDCB* p_wcb = &_wcb;
+    WUDDevInfo* p_info;
+
+    WUD_DEBUGPrint("WUDPowerManagerCallback\n");
+    WUD_DEBUGPrint("hci_status = %d\n", hci_status);
+
+    p_info = WUDiGetDevInfo(bd_addr);
+    if (p_info == NULL) {
+        if (!memcmp(_work.devAddr, bd_addr, BD_ADDR_LEN)) {
+            p_info = &_work;
         } else {
-            WUD_DEBUGPrint(dbg + 0xe0c);
-            WUD_DEBUGPrint(dbg + 0xe50, pInfo[0], pInfo[1], pInfo[2], pInfo[3], pInfo[4], pInfo[5], pmResult);
+            WUD_DEBUGPrint("Unknown device is connected and changes the connection type!!!!\n");
+            WUD_DEBUGPrint(" addr = %02x:%02x:%02x:%02x:%02x:%02x,  status = %d\n", bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4],
+                           bd_addr[5], status);
             return;
         }
     }
-    switch (pmResult) {
-    case 0:
-        info[0x59] = 8;
+    ASSERT(p_info != NULL);
+
+    switch (status) {
+    case BTM_PM_STS_ACTIVE:
+        p_info->status = 8;
         break;
-    case 2:
-        info[0x59] = 9;
+    case BTM_PM_STS_SNIFF:
+        p_info->status = 9;
+        break;
+    default:
+
         break;
     }
-    WUD_DEBUGPrint(dbg + 0xe50, info[0x40], info[0x41], info[0x42], info[0x43], info[0x44], info[0x45], info[0x59]);
+    WUD_DEBUGPrint(" addr = %02x:%02x:%02x:%02x:%02x:%02x,  status = %d\n", p_info->devAddr[0], p_info->devAddr[1], p_info->devAddr[2],
+                   p_info->devAddr[3], p_info->devAddr[4], p_info->devAddr[5], p_info->status);
 }
 
-unsigned int _WUDGetDevAddr(unsigned int index)
-{
-    int level = OSDisableInterrupts();
-    unsigned int value;
-    if (index < 16)
-        value = _dev_handle_to_bda[(unsigned char)index];
-    else
-        value = 0;
-    OSRestoreInterrupts(level);
-    return value;
+const char extra_wud_enable_test_mode[] __attribute__((section(".data"))) = "_WUDEnableTestMode\n";
+
+static inline BOOL _WUDEnableTestMode() {
+    tBTM_STATUS status;
+    BOOL enable;
+
+    WUD_DEBUGPrint(extra_wud_enable_test_mode);
+
+    status = BTM_EnableTestMode();
+    enable = (status == BTM_SUCCESS) ? TRUE : FALSE;
+
+    return enable;
 }
 
-#pragma global_optimizer off
-int _WUDGetQueuedSize(signed char chan) {
-    unsigned short value;
-    int level = OSDisableInterrupts();
-    if (chan >= 0 && chan < 16) {
-        value = _dev_handle_queue_size[chan];
-    } else {
-        value = 0;
+const char extra_wud_start_sync_device_extra[] __attribute__((section(".data"))) = "_WUDStartSyncDevice()\n";
+
+static inline void _WUDStartSyncDevice(BD_ADDR bd_addr, u8* bd_name) {
+    WUDCB* p_wcb = &_wcb;
+    BOOL enable;
+    u32 syncStatus;
+    u32 delStatus;
+    s32 status;
+
+    WUD_DEBUGPrint(extra_wud_start_sync_device_extra);
+
+    enable = OSDisableInterrupts();
+    status = p_wcb->libStatus;
+    syncStatus = p_wcb->syncState;
+    delStatus = p_wcb->deleteState;
+    OSRestoreInterrupts(enable);
+
+    if (status == 3) {
+        if (WUDIsBusy() == FALSE) {
+            WUD_DEBUGPrint("start\n");
+            enable = OSDisableInterrupts();
+            p_wcb->syncState = 5;
+            p_wcb->syncedNum = 0;
+            memcpy(_discResp.devName, bd_name, 64);
+            memcpy(_discResp.devAddr, bd_addr, BD_ADDR_LEN);
+            OSCreateAlarm(&p_wcb->alarm);
+            OSSetPeriodicAlarm(&p_wcb->alarm, OSGetTime(), OSMillisecondsToTicks(20), SyncHandler0);
+            OSRestoreInterrupts(enable);
+        }
     }
-    OSRestoreInterrupts(level);
-    return value;
 }
 
-extern unsigned short _dev_handle_notack_num[];
-int _WUDGetNotAckedSize(signed char chan) {
-    unsigned short value;
-    int level = OSDisableInterrupts();
-    if (chan >= 0 && chan < 16) {
-        value = _dev_handle_notack_num[chan];
+const char extra_wud_delete_store_device[] __attribute__((section(".data"))) = "_WUDDeleteStoreDevice()\n";
+const char extra_wud_dev_number[] __attribute__((section(".data"))) = "dev number = %d\n";
+
+static inline void _WUDDeleteStoredDevice() {
+    WUDCB* p_wcb = &_wcb;
+
+    WUD_DEBUGPrint(extra_wud_delete_store_device);
+
+    WUDiDeleteAllLinkKeys();
+
+    do {
+        ;
+    } while (p_wcb->deleteState != 0);
+
+    WUD_DEBUGPrint(extra_wud_dev_number, WUDiGetDevNumber());
+}
+
+BD_ADDR_PTR _WUDGetDevAddr(UINT8 handle) {
+    BD_ADDR_PTR pAddr;
+    BOOL enabled = OSDisableInterrupts();
+
+    if (handle < WUD_MAX_DEV_ENTRY) {
+        pAddr = _dev_handle_to_bda[handle];
+
     } else {
-        value = 0;
+        pAddr = NULL;
     }
-    OSRestoreInterrupts(level);
-    return value;
-}
 
-#pragma global_optimizer reset
-extern unsigned char s_usb_log;
-extern unsigned char s_usb_err;
-extern char lbl_80557480[4];
-extern char lbl_804CE658[];
-extern void vprintf(const char *, va_list);
-unsigned char _WUDGetLinkNumber(void)
-{
-    int enabled = OSDisableInterrupts();
-    unsigned char state = _wcb[0x6e5];
     OSRestoreInterrupts(enabled);
-    return state;
+    return pAddr;
 }
 
-#pragma global_optimizer off
-void bta_hh_co_data(int event, void *data, int length, int a, int b, int status);
-
-void bta_hh_co_open(void);
-
-void bta_hh_co_close(void);
-
-#pragma global_optimizer reset
-int bta_dm_co_get_compress_memory(void);
-
-void WUD_DEBUGPrint(const char *fmt, ...);
-
-extern unsigned char lbl_805526E8[];
-extern void fn_804293FC(int, void*, int);
-void fn_804293EC(int a);
-
-#pragma fp_contract off
-void fn_8042957C(int index, float x, float y);
-#pragma fp_contract reset
-void fn_8042960C(int i, float a, float b);
-
-extern unsigned char lbl_80552988[];
-void fn_80429628(int i, float a, float b);
-
-void fn_80429644(int i, float a, float b);
-
-void fn_80429660(int idx, float a, float b);
-
-#pragma fp_contract off
-void fn_804299E4(unsigned char *self, float *value, float target);
-#pragma fp_contract reset
-extern float lbl_805574C0;
-extern float kp_err_dist_min;
-extern float kp_dist_vv1;
-void fn_8042C2F8(void);
-
-#pragma fp_contract reset
-
-void fn_8042C398(int param_1);
-
-void fn_8042C3B4(int i);
-
-void fn_8042C6A8(int index, int result);
-
-extern char lbl_80557518[];
-extern char lbl_804D1AD8[];
-extern void OSPanic(char*, int, char*, ...);
-extern char lbl_80557518[8];
-void TPLBind(unsigned int* d);
-
-int TPLGet(unsigned char* p, unsigned int idx);
-
-extern float lbl_805574C0, kp_err_dist_min, kp_dist_vv1;
-extern const float lbl_8055F7CC;
-extern const char lbl_80557520[];
-extern const char lbl_804D1B08[];
-extern const char lbl_80557520[8];
-int ARCInitHandle(unsigned int *data, unsigned int *archive);
-
-int ARCFastOpen(unsigned int *archive, int index, unsigned int *entry);
-
-int ARCGetStartAddrInMem(unsigned int* p);
-
-unsigned int ARCGetLength(const unsigned int *words);
-
-int ARCClose(void);
-
-int ARCChangeDir(unsigned char* p);
-
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-
-int ARCReadDir(int* p, int* out);
-
-int ARCCloseDir(void);
-
-int THPInit(void);
-
-void init__Q210homebutton15FrameControllerFifff(unsigned char *p, int mode, float a, float b, float c);
-
-void initFrame__Q210homebutton15FrameControllerFv(unsigned char *self);
-
-extern char __vt__Q210homebutton18GroupAnmController[];
-void __ct__Q210homebutton18GroupAnmControllerFv(void **o);
-
-void *__dt__Q210homebutton18GroupAnmControllerFv(void *p, int f);
-
-void do_calc__Q210homebutton18GroupAnmControllerFv(char* self);
-
-int isVisible__Q310homebutton3gui9ComponentFv(void);
-
-extern unsigned char* p_bta_hh_cfg;
-extern unsigned char lbl_804C9A9C[];
-unsigned char isPointed__Q310homebutton3gui9ComponentFi(unsigned char* p, int n);
-
-void onMove__Q310homebutton3gui9ComponentFff(void);
-
-#pragma global_optimizer off
-void onEvent__Q310homebutton3gui7ManagerFUlUlPv(void *self);
-void onEvent__Q310homebutton3gui12EventHandlerFUlUlPv(void);
-
-int getID__Q310homebutton3gui9ComponentFv(char* p);
-
-void setPointed__Q310homebutton3gui9ComponentFib(int param_1, int param_2, unsigned char param_3);
-
-extern void* btm_read_trusted_mask(void*);
-extern void BTM_SecBond(void*, int, void*, void*);
-extern void BTM_PINCodeReply(void*, int, int, void*, void*);
-extern void BTM_ClearInqDb(int);
-extern void BTM_StartInquiry(void*, void*, void*);
-extern void bta_dm_inq_results_cb();
-extern void bta_dm_inq_cmpl_cb();
-void onPoint__Q310homebutton3gui9ComponentFv(void);
-
-void offPoint__Q310homebutton3gui9ComponentFv(void);
-
-void *__dt__Q310homebutton3gui7ManagerFv(unsigned char *p, int flag);
-
-#pragma optimize_for_size on
-void init__Q310homebutton3gui7ManagerFv(unsigned char *p);
-#pragma optimize_for_size reset
-void init__Q310homebutton3gui9ComponentFv(unsigned char *p);
-
-extern void *__nw__FUl(int);
-extern void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
-void addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(char *self, char *obj);
-
-void setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager(void* self, unsigned int v);
-
-void delComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component(unsigned char *p, void *obj);
-
-unsigned int getComponent__Q310homebutton3gui7ManagerFUl(unsigned char *p, int index);
-
-unsigned char isTriggerTarger__Q310homebutton3gui9ComponentFv(unsigned char* p);
-
-void onTrig__Q310homebutton3gui9ComponentFUlR3Vec(void *state, unsigned int mask, float *position);
-
-void calc__Q310homebutton3gui7ManagerFv(unsigned char* self);
-#pragma frame_pointer reset
-extern int BTM_IsInquiryActive(void);
-extern void BTM_CancelInquiry(void);
-void calc__Q310homebutton3gui9InterfaceFv(void);
-
-void draw__Q310homebutton3gui7ManagerFv(unsigned char *p);
-
-extern void bta_dm_discover_next_device(void);
-extern unsigned char lbl_804C90A0[];
-void draw__Q310homebutton3gui9InterfaceFv(void);
-
-void setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb(unsigned char *p, void *arg);
-#pragma global_optimizer reset
-#pragma optimize_for_size reset
-void setTriggerTarget__Q310homebutton3gui9ComponentFb(unsigned char* p, unsigned char v);
-
-void *__dt__Q310homebutton3gui13PaneComponentFv(void *p, int f);
-
-void *__dt__Q310homebutton3gui9ComponentFv(void *p, int f);
-
-extern unsigned int suIDCounter__Q310homebutton3gui11PaneManager;
-void createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void *self, unsigned char *arg);
-
-void addLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(void **o, unsigned char *a);
-
-void setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane(int a, int b);
-
-extern char typeInfo__Q36nw4hbm3lyt4Pane[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv(void);
-
-extern unsigned int btm_esco_defaults[];
-void delLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout(int **o, unsigned char *a);
-
-#pragma frame_pointer off
-unsigned int getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane(unsigned char *self, unsigned int key);
-
-#pragma global_optimizer off
-void setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb(unsigned char *self, int arg);
-#pragma global_optimizer reset
-
-int getDrawInfo__Q310homebutton3gui11PaneManagerFv(char* p);
-
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void *);
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int *);
-int fn_804325FC(void *arg0);
-
-unsigned char IsVisible__Q36nw4hbm3lyt4PaneFv(void* p);
-
-int GetParent__Q36nw4hbm3lyt4PaneCFv(int* p);
-
-int isVisible__Q310homebutton3gui13PaneComponentFv(int param_1);
-
-void draw__Q310homebutton3gui9InterfaceFRA3_A4_f(void);
-
-void create__Q310homebutton3gui9InterfaceFv(void);
-
-int update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv(void);
-
-void setDraggingButton__Q310homebutton3gui9ComponentFUl(void* self, int value);
-
-void onDrag__Q310homebutton3gui9ComponentFff(void);
-
-int getPane__Q310homebutton3gui13PaneComponentFv(char *p);
-
-#pragma global_optimizer off
-void setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler(void **self, void ***obj);
-#pragma global_optimizer reset
-void setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager(int* p, int v);
-
-int update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv(void);
-
-void setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo(void *self, void *arg);
-
-void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext(void);
-
-#pragma global_optimizer off
-unsigned char *__ct__Q210homebutton10ControllerFiPQ210homebutton9RemoteSpk(unsigned char *self, int index, int value);
-#pragma global_optimizer reset
-void clrKpadButton__Q210homebutton10ControllerFv(unsigned char* p);
-
-void setInValidPos__Q210homebutton10ControllerFv(unsigned char* p);
-
-void connect__Q210homebutton10ControllerFv(void *self);
-
-
-void disconnect__Q210homebutton10ControllerFv(void);
-
-void setSpeakerVol__Q210homebutton10ControllerFf(void* p, float f);
-
-void InitAxSound__10homebuttonFPCvPvUl(void *, int, int);
-void wpadConnectCallback__Q210homebutton10ControllerFll(void);
-void wpadExtensionCallback__Q210homebutton10ControllerFll(void);
-extern const float lbl_804959D8;
-void Play__Q210homebutton9RemoteSpkFliSc(int, int, int, int);
-long long OSGetTime(void);
-void playSound__Q210homebutton10ControllerFi(unsigned char *self, int value);
-
-extern void *mspAllocator__Q36nw4hbm3lyt6Layout[];
-extern int EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc(void *);
-extern void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-int isPlayingSoundId__Q210homebutton10ControllerCFi(int *self, int arg);
-
-void initSound__Q210homebutton10ControllerFv(unsigned char* p);
-
-extern int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-void isPlayReady__Q210homebutton10ControllerCFv(void *self);
-
-void getController__Q210homebutton10ControllerFv(void);
-
-void startMotor__Q210homebutton10ControllerFv(char *p);
-
-#pragma global_optimizer off
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *p);
-
-int getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(int *self, int arg);
-#pragma optimize_for_size reset
-
-#pragma global_optimizer reset
-void ControllerCallback__Q210homebutton10ControllerFll(int i, int status);
-
-int getBatteryFlag__Q210homebutton10ControllerCFv(int* p);
-
-void clrBatteryFlag__Q210homebutton10ControllerFv(int* p);
-
-extern char lbl_804CCCC4[];
-extern char *l2cu_find_lcb_by_bd_addr(void *);
-extern char *l2cu_find_lcb_by_handle(unsigned short);
-extern void l2cu_release_lcb(void *);
-extern int l2cu_find_lcb_by_state(int);
-extern void l2cu_create_conn(void);
-void ClearPcm__Q210homebutton9RemoteSpkFv(int *p);
-
-extern void UpdateSpeaker__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-extern unsigned int OS_BUS_CLOCK;
-void Start__Q210homebutton9RemoteSpkFv(unsigned char *p, int arg);
-
-void Stop__Q210homebutton9RemoteSpkFv(unsigned char *p);
-
-extern void OSGetAlarmUserData(void);
-extern void SpeakerOnCallback__Q210homebutton9RemoteSpkFll(int, int);
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern void WPADControlSpeaker(void *, int, void (*)(void));
-void DelaySpeakerOnCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-extern void SpeakerPlayCallback__Q210homebutton9RemoteSpkFll(void);
-void DelaySpeakerPlayCallback__Q210homebutton9RemoteSpkFP7OSAlarmP9OSContext(void);
-
-int isPlaying__Q210homebutton9RemoteSpkCFl(unsigned char* base, int i);
-
-int isPlayingId__Q210homebutton9RemoteSpkCFli(void *self, int index, int value);
-
-int isPlayReady__Q210homebutton9RemoteSpkCFl(void *self, int index);
-
-extern char *lbl_80554198;
-extern char *spInstance__Q210homebutton9RemoteSpk;
-extern char __vt__Q210homebutton9RemoteSpk[];
-extern void OSSendMessage(void *, int, int);
-extern int ARCInitHandle(unsigned int *, unsigned int *);
-void fn_80433DB8(void);
-
-extern int BTM_IsDeviceUp(void);
-extern unsigned char bta_dm_reg;
-extern unsigned char bta_dm_search_reg;
-void AxSoundMain__10homebuttonFv(void);
-
-extern void HBMMIXSetSoundMode(void (*callback)(void));
-void SetSoundMode__10homebuttonFUl(void (*cb)(void));
-
-int MEMAllocFromAllocator(void *, int);
-int MEMAllocFromAllocator(void *p, int value);
-int HBMAllocMem__FUl(int value);
-
-void HBMInit(void);
-
-void HBMCalc(void *p);
-
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-void draw__Q210homebutton10HomeButtonFv(void);
-void HBMDraw(void);
-int getSelectBtnNum__Q210homebutton10HomeButtonFv();
-void HBMGetSelectBtnNum(void);
-
-extern void* setAdjustFlag__Q210homebutton10HomeButtonFi(void* self, void* id);
-void HBMSetAdjustFlag(void* arg0);
-
-void startBlackOut__Q210homebutton10HomeButtonFv(void);
-void HBMStartBlackOut(void);
-
-unsigned char HBMIsReassignedControllers(void);
-
-void HBMSetBlackOutColor(unsigned char a, unsigned char b, unsigned char c);
-
-void HBMCreateSound(void *self, int a, int b);
-
-void update_sound__Q210homebutton10HomeButtonFv();
-void HBMUpdateSound(void);
-
-void *__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv(char *self, int flag);
-
-void createInstance__Q210homebutton10HomeButtonFPC11HBMDataInfo(void* a);
-
-unsigned char *getInstance__Q210homebutton10HomeButtonFv(void);
-
-void set_text__Q210homebutton10HomeButtonFv(unsigned char *p);
-
-void OSGetAlarmUserData(void);
-void stopMotor__Q210homebutton10ControllerFv(unsigned char *);
-void fn_804382BC(void);
-
-extern void OSSetAlarmUserData(void *, int);
-extern void OSSetAlarm(void *, long long, void (*)(void *, void *));
-extern void WPADStartFastSimpleSync(void);
-extern void WPADStopSimpleSync(void);
-#pragma opt_common_subs off
-void fn_804382E0(void *alarm, void *context);
-#pragma opt_common_subs reset
-void L2CA_DataWrite(unsigned short, void *);
-void *sdp_conn_originate(int, int, int);
-void fn_804383AC(int a);
-
-int getPaneNo__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(unsigned char *p, const char *record);
-
-int getSelectBtnNum__Q210homebutton10HomeButtonFv(void* self);
-
-void startPointEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4PanePv(void *, int, unsigned int *);
-void startLeftEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void startTrigEvent__Q210homebutton10HomeButtonFPCQ36nw4hbm3lyt4Pane(void *, int);
-void onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv(void **self, int unused, int event, unsigned int *flags);
-
-void setBlackOutColor__Q210homebutton10HomeButtonFUcUcUc(unsigned char* p, unsigned char a, unsigned char b, unsigned char c);
-
-void update_sound__Q210homebutton10HomeButtonFv(unsigned char* p);
-
-unsigned short GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv(const char *self);
-
-extern float lbl_80495D90[];
-extern unsigned char __vt__Q36nw4hbm3lyt18AnimTransformBasic[];
-#pragma global_optimizer off
-void __ct__Q36nw4hbm3lyt18AnimTransformBasicFv(unsigned char* p);
-
-#pragma global_optimizer reset
-#pragma global_optimizer reset
-int *__dt__Q36nw4hbm3lyt18AnimTransformBasicFv(int *self, int flag);
-
-void Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material(char *self, char *arg);
-
-#pragma global_optimizer reset
-void *fn_8043D68C(unsigned char *p, unsigned int key);
-
-int strcasecmp(const signed char *left, const signed char *right);
-int ARCChangeDir(unsigned char *p);
-int ARCOpenDir(unsigned char *p, int a2, int *out);
-int ARCReadDir(int *p, int *out);
-int ARCCloseDir(void);
-extern unsigned char lbl_804D2FD0[];
-extern unsigned char lbl_804D2FD4[];
-int fn_8043D6C0(unsigned char *self, int id);
-
-void *__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv(int *self);
-
-#pragma global_optimizer off
-int Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc(char *self, unsigned int *handle, const char *name);
-#pragma global_optimizer reset
-extern void fn_8043D79C(void*, void*, int, int, int);
-void GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl(unsigned char* self, int a, int b, int c);
-
-extern int strcmp(const char *, const char *);
-int GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc(char *self, char *name);
-
-extern void* __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(void*);
-extern char __vt__Q36nw4hbm3lyt8Bounding[];
-void* __ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet(void** p);
-
-extern void __dt__Q36nw4hbm3lyt4PaneFv(void *p, int flag);
-extern void __dl__FPv(void *p);
-void *__dt__Q36nw4hbm3lyt8BoundingFv(void *p, int flag);
-
-extern long long GetVtxPos__Q36nw4hbm3lyt4PaneCFv(void *);
-extern void DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color(long long *, void *, int *);
-void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(void ***self, char *other);
-
-void *__dt__Q36nw4hbm2ut5ColorFv(void *self, int deleting);
-
-extern char typeInfo__Q36nw4hbm3lyt8Bounding[];
-void *GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv(void);
-
-char* nandGetHomeDir(void);
-
-extern void wcsncpy(unsigned short *, const unsigned short *, int);
-extern int wcscmp(const unsigned short *, const unsigned short *);
-extern unsigned short lbl_805572A4[];
-extern unsigned char lbl_805572A0[];
-void NANDInitBanner(void *arg0, int arg1, const unsigned short *arg2, const unsigned short *arg3);
-
-#pragma pop
-// --- auto/text_8042C858.c
-typedef struct { unsigned int unk0; unsigned int unk4; } WUObj_8042C858;
-typedef struct {
-    unsigned short unk0;
-    unsigned short unk2;
-    unsigned int unk4;
-    unsigned int unk8;
-    unsigned int unkC;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    float unk1C;
-    unsigned char unk20;
-    unsigned char unk21;
-    unsigned char unk22;
-} WUEntry_8042C858;
-extern void GXInitTexObj(unsigned int *, unsigned int, unsigned short, unsigned short, unsigned int, unsigned int, unsigned int, int);
-extern void GXInitTexObjLOD(unsigned int *, unsigned int, unsigned int, float, unsigned int, unsigned int, float, float, float);
+u16 _WUDGetQueuedSize(s8 handle) {
+    u16 queuedSize;
+    BOOL enabled = OSDisableInterrupts();
+
+    if (0 <= handle && handle < WUD_MAX_DEV_ENTRY) {
+        queuedSize = _dev_handle_queue_size[handle];
+
+    } else {
+        queuedSize = 0;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return queuedSize;
+}
+
+u16 _WUDGetNotAckedSize(s8 handle) {
+    u16 notAckedSize;
+    BOOL enabled = OSDisableInterrupts();
+
+    if (0 <= handle && handle < WUD_MAX_DEV_ENTRY) {
+        notAckedSize = _dev_handle_notack_num[handle];
+    } else {
+        notAckedSize = 0;
+    }
+
+    OSRestoreInterrupts(enabled);
+    return notAckedSize;
+}
+
+u8 _WUDGetLinkNumber(void) {
+    WUDCB* p = &_wcb;
+    BOOL enabled = OSDisableInterrupts();
+
+    u8 num = p->linkedNum;
+
+    OSRestoreInterrupts(enabled);
+    return num;
+}
+
+static u8 write_ram_params[] = {
+    // bytes 0-3: destination address
+    (0x00083630) & 0xFF, (0x00083630 >> 8) & 0xFF, (0x00083630 >> 16) & 0xFF, (0x00083630 >> 24) & 0xFF,
+
+    // data (24 zeroes)
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
+static inline void WUDiResetAuthFailCount(void) {
+    BTM_VendorSpecificCommand(0xFC4C, sizeof(write_ram_params), (u8*)write_ram_params, NULL);
+}
+
+const char extra_wud_nintendo_wbc[] __attribute__((section(".data"))) = "Nintendo RVL-WBC";
+
+static inline WUDDevInfo* WUDiGetRemoveWbcDevice() {
+    WUDCB* p_wcb = &_wcb;
+    WUDDevInfo* p_info = NULL;
+    WUDDevInfoList* ptr;
+    BOOL enable;
+
+    enable = OSDisableInterrupts();
+    ptr = p_wcb->stdListHead;
+    while (ptr != NULL) {
+        if (!memcmp(ptr->devInfo->conf.devName, extra_wud_nintendo_wbc, 16)) {
+            p_info = ptr->devInfo;
+        }
+        ptr = ptr->next;
+    }
+    OSRestoreInterrupts(enable);
+
+    return p_info;
+}
