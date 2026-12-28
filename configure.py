@@ -14680,7 +14680,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/wud/WUD.c"),
             Object(Matching, "RVL_SDK/wud/debug_msg.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(NonMatching, "auto/text_804293EC.c"),
-            Object(NonMatching, "RVL_SDK/kpad/KPAD.c"),
+            Object(Matching, "RVL_SDK/kpad/KPAD.c", extra_cflags=["-Cpp_exceptions", "off", "-RTTI", "off", "-fp_contract", "off", "-ipa", "file"]),
             Object(Matching, "RVL_SDK/tpl/TPL.c", mw_version="GC/3.0a5", cflags=cflags_ref_forecast_1, align_symbols=True),
             Object(Matching, "RVL_SDK/arc/arc.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_0),
             Object(Matching, "RVL_SDK/thp/THPDec.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),

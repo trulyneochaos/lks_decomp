@@ -132,6 +132,8 @@ typedef union {
     KPADUnifiedWpadStatus w;
 } KPADTmpStatus;
 
+#define KPAD_RING_BUFFER_SIZE 16
+
 typedef void (*KPADControlDpdCallback)(s32 chan, s32 reason);
 typedef WPADCallback KPADCallback;
 typedef WPADChannel KPADChannel;
@@ -160,7 +162,7 @@ typedef struct {
     s16 valid_objs;
     u8 bufIdx;
     u8 bufCount;
-    KPADUnifiedWpadStatus uniRingBuf[120];
+    KPADUnifiedWpadStatus uniRingBuf[KPAD_RING_BUFFER_SIZE];
     f32 sec_length;
     Vec2 sec_nrm;
     f32 sec_dist;
