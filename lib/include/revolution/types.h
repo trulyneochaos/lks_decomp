@@ -25,6 +25,9 @@ typedef volatile f32 vf32;
 typedef volatile f64 vf64;
 
 typedef int BOOL;
+typedef unsigned int uBOOL;
+typedef volatile BOOL vBOOL;
+typedef volatile uBOOL vuBOOL;
 
 #include <stddef.h>
 #include <macros.h>

@@ -64,6 +64,10 @@
 #endif
 #endif
 
+#ifndef ROUNDDOWN
+#define ROUNDDOWN(x, a) (((x)) & ~((a) - 1))
+#endif
+
 #ifndef unk1_t
 #define unk1_t char
 #endif

@@ -53089,6 +53089,9 @@ RVL_SDK/os/OSSync.c:
 
 RVL_SDK/os/OSThread.c:
 	.text       start:0x803A1C84 end:0x803A3308
+	.bss        start:0x804F10F8 end:0x804F1B00
+	.sdata      start:0x805570C0 end:0x805570C8
+	.sbss       start:0x80557DD0 end:0x80557DE0
 
 RVL_SDK/os/OSTime.c:
 	.text       start:0x803A3308 end:0x803A371C

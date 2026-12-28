@@ -415,8 +415,8 @@ void OSClearContext(OSContext* ctx) {
     }
 }
 
-asm void OSInitContext(register OSContext* ctx, register void* _srr0,
-                       register void* stack) {
+asm void OSInitContext(register OSContext* ctx, register u32 _srr0,
+                       register u32 stack) {
     // clang-format off
     nofralloc
     

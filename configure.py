@@ -14561,7 +14561,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/os/OSMemory.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_0, align_symbols=True),
             Object(Matching, "RVL_SDK/os/OSReboot.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/os/OSRtc.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_0, align_symbols=True),
-            Object(NonMatching, "RVL_SDK/os/OSThread.c"),
+            Object(Matching, "RVL_SDK/os/OSThread.c", extra_cflags=["-Cpp_exceptions", "off", "-RTTI", "off", "-fp_contract", "off", "-ipa", "file"]),
             Object(Matching, "RVL_SDK/os/OSUtf.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_0, align_symbols=True),
             Object(Matching, "RVL_SDK/os/text_803A3954.c"),
             Object(Matching, "RVL_SDK/os/OSIpc.c"),

@@ -7,9 +7,9 @@
 extern "C" {
 #endif
 
-#ifndef OS_PRIORITY_MIN
+#define OS_THREAD_SPECIFIC_MAX 2
+
 #define OS_PRIORITY_MIN 0
-#endif
 #ifndef OS_PRIORITY_MAX
 #define OS_PRIORITY_MAX 31
 #endif
@@ -29,6 +29,11 @@ typedef enum  {
 typedef enum  {
     OS_THREAD_DETACHED = (1 << 0),
 } OSThreadFlag;
+
+#define OS_THREAD_ATTR_DETACH 1
+#define OS_THREAD_STATE_UNINITIALIZED OS_THREAD_STATE_EXITED
+#define OS_THREAD_STATE_WAITING OS_THREAD_STATE_SLEEPING
+#define OS_THREAD_STATE_DEAD OS_THREAD_STATE_MORIBUND
 
 typedef struct OSThreadQueue {
     struct OSThread* head; // at 0x0
@@ -88,6 +93,7 @@ typedef struct OSThread {
 typedef void (*OSSwitchThreadCallback)(OSThread* currThread,
                                        OSThread* newThread);
 typedef void* (*OSThreadFunc)(void* arg);
+typedef void (*OSIdleFunction)(void* param);
 
 OSSwitchThreadCallback
 OSSetSwitchThreadCallback(OSSwitchThreadCallback callback);
@@ -105,7 +111,7 @@ void __OSReschedule(void);
 void OSYieldThread(void);
 BOOL OSCreateThread(OSThread* thread, OSThreadFunc func, void* funcArg,
                     void* stackBegin, u32 stackSize, s32 prio, u16 flags);
-void OSExitThread(OSThread* thread);
+void OSExitThread(void* val);
 void OSCancelThread(OSThread* thread);
 BOOL OSJoinThread(OSThread* thread, void* val);
 void OSDetachThread(OSThread* thread);
@@ -113,7 +119,8 @@ s32 OSResumeThread(OSThread* thread);
 s32 OSSuspendThread(OSThread* thread);
 void OSSleepThread(OSThreadQueue* queue);
 void OSWakeupThread(OSThreadQueue* queue);
-BOOL OSSetThreadPriority(OSThread* thread, s32 prio);
+BOOL OSIsThreadSuspended(OSThread* thread);
+OSThread* OSSetIdleFunction(OSIdleFunction idleFunc, void* param, void* stack, u32 stackSize);
 void OSClearStack(u8 val);
 void OSSleepTicks(s64 ticks);
 

@@ -400,7 +400,7 @@ void* OSGetStackPointer(void);
 void OSSwitchFiber(void* func, void* stack);
 int OSSwitchFiberEx(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 pc, u32 newsp);
 void OSClearContext(OSContext* ctx);
-void OSInitContext(OSContext* ctx, void* _srr0, void* stack);
+void OSInitContext(OSContext* ctx, u32 _srr0, u32 stack);
 void OSDumpContext(const OSContext* ctx);
 void __OSContextInit(void);
 void OSFillFPUContext(OSContext* ctx);
