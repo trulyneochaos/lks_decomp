@@ -91,3 +91,30 @@ Top 20 C units from the table above, in the same order. `100%` is `matched/total
 | 18 | `RVL_SDK/ax/AXVPB` | 9/14 | __AXServiceVPB (—%), __AXSyncPBs (—%), fn_803B85BC (81.76%), __AXVPBInitCommon (—%), AXGetLpfCoefs (82.85%) | 3576 | 780 |
 | 19 | `MSL_C/scanf_803CD4C8` | 0/1 | __sformatter_803CD4C8 (—%) | 3424 | 0 |
 | 20 | `RVL_SDK/gx/GXTexture_803C2248` | 15/21 | GXGetTexObjLODAll (38.16%), GXLoadTexObjPreLoaded (—%), GXLoadTlut (93.76%), GXInitTlutRegion (78.75%), __SetSURegs (99.44%), __GXSetSUTexRegs (90.58%) | 2640 | 2296 |
+
+## C units: reference version check
+
+Top 20 C units compared between the unit's target function list (`report.json`) and the reference source names listed above. Counts include static definitions in the reference; target `fn_*`/`dtor_*` entries are unnamed and cannot be compared by name. "Same core" means every named target function appears in the reference; extra functions are listed when present.
+
+| # | Unit | Target funcs (named/unnamed) | Reference funcs | Version check |
+|---:|---|---:|---:|---|
+| 1 | `RVL_SDK/wpad/WPAD_80416600` | 65 (61/4) | 104 | different version; missing from reference: 1 (WPADGetRadioSensitivity); reference extra: 44 (IsAnalogChanged, IsButtonChanged, OnShutdown, WPADGetAddress, WPADRecalibrate, WPADSetClearDeviceCallback, WPADSetDataFormat, WPADSetDpdSensitivity, … (+36 more)); 4 unnamed target fn |
+| 2 | `RVL_SDK/dvd/dvd` | 53 (52/1) | 77 | different version; missing from reference: 1 (StampCommand); reference extra: 26 (Callback, CheckCancel, DVDCancelAllAsync, DVDCheckDiskAsync, DVDPause, IsDmaCommand, IsImmCommandWithResult, StampIntType, … (+18 more)); 1 unnamed target fn |
+| 3 | `RVL_SDK/wud/WUD` | 67 (67/0) | 134 | same core; reference extra: 67 (ClearDiscoverResult, ReverseAddr, StartSyncSimple, StartSyncStandard, StopSync, WUDGetConnectable, WUDSetClearDeviceCallback, WUDStartClearDevice, … (+59 more)) |
+| 4 | `RVL_SDK/kpad/KPAD` | 27 (12/15) | 42 | same core; reference extra: 30 (KPADDisableDPD, KPADEnableAimingMode, KPADEnableDPD, KPADEnableStickCrossClamp, KPADGetProjectionPos, KPADInit, KPADRead, KPADReset, … (+22 more)); 15 unnamed target fn |
+| 5 | `RVL_SDK/vi/vi` | 27 (25/2) | 74 | same core; reference extra: 49 (AdjustPosition, GetCurrentDisplayPosition, ImportAdjustingValues, OnShutdown, PrintDebugPalCaution, VIEnableDVDStopMotor, VIGetCurrentFrameBuffer, VIGetDVDStopMotorCount, … (+41 more)); 2 unnamed target fn |
+| 6 | `RVL_SDK/bte/bta_dm_act` | 56 (56/0) | 63 | same core; reference extra: 7 (bta_dm_adjust_roles, bta_dm_get_remname, bta_dm_init_compress, bta_dm_remote_name_request_cmd_failed, bta_dm_start_remote_name_response_timer, bta_dm_stop_remote_name_response_timer, bta_sys_check_compress) |
+| 7 | `RVL_SDK/bte/hidh_conn` | 16 (16/0) | 18 | same core; reference extra: 2 (find_conn_by_cid, hidh_conn_retry) |
+| 8 | `MSL_C/printf` | 14 (14/0) | 16 | same core; reference extra: 2 (fprintf, parse_format) |
+| 9 | `RVL_SDK/sc/scsystem` | 22 (22/0) | 35 | different version; missing from reference: 1 (SCReplaceIntegerItem); reference extra: 14 (ClearConfBuf, ErrorFromFlush, ErrorFromReload, FindItemByID, FinishFromFlush, ParseGetBEValue, SCFindIntegerItem, SetBgJobStatus, … (+6 more)) |
+| 10 | `RVL_SDK/mix/mix` | 4 (3/1) | 21 | same core; reference extra: 18 (MIXGetSoundMode, MIXInit, MIXInitChannel, MIXIsMute, MIXMute, MIXQuit, MIXReleaseChannel, MIXSetAuxA, … (+10 more)); 1 unnamed target fn |
+| 11 | `RVL_SDK/bte/bta_hh_act` | 18 (18/0) | 21 | same core; reference extra: 3 (bta_hh_get_trans_status, bta_hh_get_w4_event, bta_hh_hid_event_name) |
+| 12 | `RVL_SDK/vi/vi3in1` | 14 (13/1) | 26 | same core; reference extra: 13 (VISetClosedCaption, VISetRGBOverDrive, VISetWSS, __VISetCCSEL, __VISetCGMSClear, __VISetMacrovisionImm, __VISetOverSampling, __VISetRevolutionModeSimple, … (+5 more)); 1 unnamed target fn |
+| 13 | `RVL_SDK/os/OSThread` | 27 (26/1) | 34 | different version; missing from reference: 1 (UnsetRun); reference extra: 9 (OSClearStack, OSGetThreadPriority, OSInitMutexQueue, OSSetCurrentThread, OSSetThreadPriority, SetRun, UpdatePriority, __OSIsThreadActive, … (+1 more)); 1 unnamed target fn |
+| 14 | `RVL_SDK/fs/fs` | 27 (25/2) | 34 | same core; reference extra: 9 (ISFS_GetFileStatsAsync, ISFS_GetUsageAsync, ISFS_Rename, ISFS_RenameAsync, _FSGetAttrCb, _FSGetFileStatsCb, _FSGetStatsCb, _FSGetUsageCb, … (+1 more)); 2 unnamed target fn |
+| 15 | `MSL_C/strtold` | 3 (1/2) | 3 | same core; reference extra: 2 (atof, strtod); 2 unnamed target fn |
+| 16 | `RVL_SDK/os/OS` | 20 (20/0) | 22 | different version; missing from reference: 2 (ClearArena, ClearMEM2Arena); reference extra: 4 (CheckTargets, DisableWriteGatherPipe, MemClear, __OSGetHollywoodRev) |
+| 17 | `RVL_SDK/nand/NANDCore` | 24 (20/4) | 28 | same core; reference extra: 8 (NANDChangeDir, NANDChangeDirAsync, NANDGetType, nandChangeDir, nandChangeDirCallback, nandGetParentDirectory, nandGetRelativeName, nandIsRelativePath); 4 unnamed target fn |
+| 18 | `RVL_SDK/ax/AXVPB` | 14 (12/2) | 35 | same core; reference extra: 23 (AXGetDspCycles, AXGetMaxDspCycles, AXSetVoiceAdpcm, AXSetVoiceAdpcmLoop, AXSetVoiceCurrentAddr, AXSetVoiceEndAddr, AXSetVoiceItdOn, AXSetVoiceItdTarget, … (+15 more)); 2 unnamed target fn |
+| 19 | `MSL_C/scanf_803CD4C8` | 1 (1/0) | 5 | same core; reference extra: 4 (__StringRead, parse_format, sscanf, vsscanf) |
+| 20 | `RVL_SDK/gx/GXTexture_803C2248` | 21 (20/1) | 61 | same core; reference extra: 41 (GXGetTexBufferSize, GXGetTexObjAll, GXGetTexObjBiasClamp, GXGetTexObjData, GXGetTexObjEdgeLOD, GXGetTexObjLODBias, GXGetTexObjMagFilt, GXGetTexObjMaxAniso, … (+33 more)); 1 unnamed target fn |
