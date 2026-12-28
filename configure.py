@@ -14639,7 +14639,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/ipc/ipcProfile.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/nand/nand.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/nand/nand_803E36F0.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
-            Object(NonMatching, "RVL_SDK/nand/NANDCore.c"),
+            Object(Matching, "RVL_SDK/nand/NANDCore.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/nand/NANDCheck.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/nand/NANDLogging.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),
             Object(NonMatching, "RVL_SDK/sc/scsystem.c"),
