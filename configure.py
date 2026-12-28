@@ -14578,7 +14578,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/dvd/dvdDeviceError.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),
             Object(Matching, "RVL_SDK/dvd/dvd_broadway.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),
             Object(NonMatching, "RVL_SDK/vi/vi.c"),
-            Object(NonMatching, "RVL_SDK/vi/vi3in1.c"),
+            Object(Matching, "RVL_SDK/vi/vi3in1.c", extra_cflags=["-Cpp_exceptions", "off", "-RTTI", "off", "-fp_contract", "off", "-ipa", "file"]),
             Object(Matching, "RVL_SDK/ai/ai.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_mlab_decomp_0, align_symbols=True),
             Object(Matching, "RVL_SDK/ax/AX.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/ax/AXAlloc.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),

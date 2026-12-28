@@ -41,6 +41,7 @@ typedef enum _VIGamma {
 } VIGamma;
 
 void VISetTrapFilter(VIBool);
+void __VISetYUVSEL(VIBool outsel) NO_INLINE;
 
 #ifdef __cplusplus
 }
