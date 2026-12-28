@@ -53839,6 +53839,9 @@ RVL_SDK/euart/euart.c:
 
 RVL_SDK/fs/fs.c:
 	.text       start:0x803DF62C end:0x803E0BFC
+	.data       start:0x804C89B8 end:0x804C89D9
+	.sdata      start:0x80557268 end:0x80557278
+	.sbss       start:0x805582F0 end:0x80558308
 
 RVL_SDK/ipc/ipcMain.c:
 	.text       start:0x803E0BFC end:0x803E0CC8

@@ -14632,7 +14632,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/mem/mem_allocator.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(NonMatching, "RVL_SDK/mem/text_803DF170.c"),
             Object(Matching, "RVL_SDK/euart/euart.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_0),
-            Object(NonMatching, "RVL_SDK/fs/fs.c"),
+            Object(Matching, "RVL_SDK/fs/fs.c", extra_cflags=["-Cpp_exceptions", "off", "-RTTI", "off", "-fp_contract", "off", "-ipa", "file"]),
             Object(Matching, "RVL_SDK/ipc/ipcMain.c", cflags=[*cflags_base, "-Cpp_exceptions off"]),
             Object(Matching, "RVL_SDK/ipc/ipcclt.c", mw_version="GC/3.0a3", cflags=cflags_ref_petari_1, align_symbols=True),
             Object(Matching, "RVL_SDK/ipc/memory.c", mw_version="GC/3.0a5.2", cflags=cflags_ref_wii_sports_decompilation_0, align_symbols=True),

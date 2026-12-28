@@ -48,6 +48,11 @@ typedef enum  {
 
 typedef s32 (*IPCAsyncCallback)(s32 result, void* arg);
 
+typedef struct IPCIOVector {
+    void* base;
+    u32 length;
+} IPCIOVector;
+
 s32 IPCCltInit(void);
 s32 IOS_OpenAsync(const char* path, IPCOpenMode mode, IPCAsyncCallback callback,
                   void* callbackArg);
