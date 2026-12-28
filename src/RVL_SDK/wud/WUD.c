@@ -24,11 +24,37 @@ void WUDStoredLinkKeyCallback(void* p1);
 void WUDPowerManagerCallback(BD_ADDR addr, tBTM_PM_STATUS status, UINT16 value, UINT8 hciStatus);
 
 static void InitCore(void);
-static inline void WUDiResetAuthFailCount(void);
 
 static void WUDiRemovePatch(void);
 static void WUDiWritePatch(void);
 static void WUDiInstallPatch(void);
+
+static inline WUDClearDeviceCallback WUDSetClearDeviceCallback(WUDClearDeviceCallback pCallback);
+static inline BOOL WUDStartSyncDevice(void);
+static inline BOOL WUDStartSyncSimple(void);
+static inline BOOL WUDStartSyncSpDevice(u8 type);
+static inline BOOL WUDStartClearDevice(void);
+static inline u8 WUDGetConnectable(void);
+static inline void reset_again(void);
+static inline void WUDiGetFirmwareVersion(void);
+static inline void WUDiEnableStack(void);
+static inline void WUDiAutoSync(void);
+static inline void WUDiCancelSync(void);
+static inline void WUDiDeleteAllLinkKeys(void);
+static inline WUDDevInfo* WUDiGetDevInfoIndex(int idx);
+static inline void WUDiRemoveDevInfo(BD_ADDR addr);
+static inline void WUDiClearDevice(void);
+static inline u8 WUDiGetDevNumber(void);
+static inline u8 WUDiGetDevSmpNumber(void);
+static inline u8 WUDiGetConnNumber(void);
+static inline u8 WUDiGetLinkNum(void);
+static inline WUDDevInfo* WUDiGetRemoveSmpDevice(void);
+static inline WUDDevInfo* WUDiGetRemoveStdDevice(void);
+static inline BOOL _WUDEnableTestMode(void);
+static inline void _WUDStartSyncDevice(BD_ADDR bd_addr, u8* bd_name);
+static inline void _WUDDeleteStoredDevice(void);
+static inline void WUDiResetAuthFailCount(void);
+static inline WUDDevInfo* WUDiGetRemoveWbcDevice(void);
 
 WUDCB _wcb;
 WUDDevInfo _work;

@@ -37,7 +37,6 @@
 
 #include "gki_int.h"
 #include <revolution/OS.h>
-#include <revolution/WUD.h>
 
 #ifdef REVOLUTION
 /*****************************************************************************

@@ -14694,7 +14694,6 @@ config.libs = [
                 Matching,
                 "RVL_SDK/wud/WUD.c",
                 cflags=[
-                    "-i", "src/RVL_SDK/wud/include",
                     *[f for f in cflags_base if not f.startswith("-inline ")],
                     "-inline", "auto,level=3",
                     "-Cpp_exceptions", "off",
