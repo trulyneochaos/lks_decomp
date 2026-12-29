@@ -451,7 +451,7 @@ void AxManager::Shutdown()
 #pragma push
 extern char lbl_80479AC8[];
 void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
-void *fn_802734AC(void **p)
+void *GetZeroBufferAddress__Q44nw4r3snd6detail9AxManagerFv(void **p)
 {
     if (p[1] == 0)
         Panic__Q24nw4r2dbFPCciPCce(lbl_80479AC8, 0xf5, lbl_80479AC8 + 0x27);

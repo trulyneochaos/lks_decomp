@@ -24,8 +24,8 @@ template <typename T> inline T Clamp(T value, T min, T max) {
 }
 
 template <typename T> inline T Abs(T x) {
-    // Static cast needed to break abs optimization
-    return x < 0 ? static_cast<T>(-x) : static_cast<T>(x);
+    // LKS's nw4r lets the abs optimization through (srawi/xor/sub)
+    return x < 0 ? -x : x;
 }
 
 template <> f32 inline Abs(register f32 x) {

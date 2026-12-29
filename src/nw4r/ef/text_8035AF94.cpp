@@ -8,7 +8,7 @@ extern void Panic__Q24nw4r2dbFPCciPCce(const char *, int, const char *, ...);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern void *GetInstance__Q44nw4r3snd6detail9AxManagerFv(void);
-extern unsigned int fn_802734AC(void **p);
+extern unsigned int GetZeroBufferAddress__Q44nw4r3snd6detail9AxManagerFv(void **p);
 static inline void fn_80274D8C_lock(volatile int *pe) { *pe = OSDisableInterrupts(); }
 void StopAtPoint__Q44nw4r3snd6detail7AxVoiceFPCvUl(char *self, unsigned int a2, unsigned int a3)
 {
@@ -23,7 +23,7 @@ void StopAtPoint__Q44nw4r3snd6detail7AxVoiceFPCvUl(char *self, unsigned int a2, 
         OSRestoreInterrupts(lock0);
         return;
     }
-    u = fn_802734AC((void **)GetInstance__Q44nw4r3snd6detail9AxManagerFv());
+    u = GetZeroBufferAddress__Q44nw4r3snd6detail9AxManagerFv((void **)GetInstance__Q44nw4r3snd6detail9AxManagerFv());
     if (u != 0)
         u += 0x80000000;
     a = 0;

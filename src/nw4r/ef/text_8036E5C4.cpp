@@ -5,7 +5,7 @@
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int IsNeedNextUpdate__Q44nw4r3snd6detail7AxVoiceCFRCQ54nw4r3snd6detail7AxVoice8MixParam(void *, const unsigned short *);
-extern void fn_80276F64(void *, unsigned short *, int);
+extern void SetVoiceMix__Q44nw4r3snd6detail17AxVoiceParamBlockFRC8_AXPBMIXb(void *, unsigned short *, int);
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma name_mangling off
@@ -87,7 +87,7 @@ ready:
     mix[13] = d9;
     mix[15] = d10;
     mix[23] = d11;
-    fn_80276F64(voice, mix, 0);
+    SetVoiceMix__Q44nw4r3snd6detail17AxVoiceParamBlockFRC8_AXPBMIXb(voice, mix, 0);
     if (!src[0] || !d0) cur[0] = src[0];
     else cur[0] += d0 * 96;
     if (!src[1] || !d1) cur[1] = src[1];

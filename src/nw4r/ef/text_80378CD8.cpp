@@ -38,7 +38,7 @@ static inline void LockDtor(AutoInterruptLock *l) {
 }
 
 extern void GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(int, u16*, u16*, u16*, u16*, u16*);
-extern void fn_802774E4(int*, unsigned int, u16, ...);
+extern void SetVoiceRmtIIRCoefs__Q44nw4r3snd6detail17AxVoiceParamBlockFUse(int*, unsigned int, u16, ...);
 void SetRemoteFilter__Q44nw4r3snd6detail7AxVoiceFUc(int *p, int filter)
 {
     BOOL saved = OSDisableInterrupts();
@@ -60,7 +60,7 @@ void SetRemoteFilter__Q44nw4r3snd6detail7AxVoiceFUc(int *p, int filter)
     } else if (p[0] != 0 && *(u16 *)((char *)p[0] + 0x13c) == 2) {
         u16 b0, b1, b2, a1, a2;
         GetRemoteFilterCoefs__Q44nw4r3snd6detail4UtilFiPUsPUsPUsPUsPUs(filter, &b0, &b1, &b2, &a1, &a2);
-        fn_802774E4(p, 2, b0, b1, b2, a1, a2);
+        SetVoiceRmtIIRCoefs__Q44nw4r3snd6detail17AxVoiceParamBlockFUse(p, 2, b0, b1, b2, a1, a2);
     } else {
         RmtIIR iir;
         iir.on = 2;

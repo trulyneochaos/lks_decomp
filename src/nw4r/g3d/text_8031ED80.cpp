@@ -22,7 +22,7 @@ extern void OSRestoreInterrupts(int);
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
-void fn_802772E4(void *arg, u16 *src)
+void SetVoiceRmtMix__Q44nw4r3snd6detail17AxVoiceParamBlockFRC11_AXPBRMTMIX(void *arg, u16 *src)
 {
     u8 *p;
     u16 flags;
